@@ -531,6 +531,12 @@ The client targets **desktop as canonical** — the surface where design decisio
 Mobile adaptation is deferred until demand warrants it.
 Existing responsive layouts remain, but touch parity and future mobile layout needs do not constrain desktop interaction design.
 
+### Design size
+
+Layout, placement, and balance are judged at a 1440×900 window.
+1280×720 is the floor: there the only requirement is that nothing the player needs is covered or cut off.
+The styles tighten at 1399px wide or 850px tall and below (`client/src/style/tokens.css`), so the floor shows a different layout, not a smaller copy of the same one.
+
 ### Canonical (desktop / landscape)
 
 - The encounter screen places the player's chart on the left and the right-hand slot (the other chart, or the narrative column) on the right.
