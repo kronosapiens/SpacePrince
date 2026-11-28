@@ -2,9 +2,8 @@ import { useMemo } from "react";
 import { NODE_R } from "@/svg/map-style";
 import { GUIDE_COPY } from "@/copy/guide";
 import { INSTRUCTION } from "@/copy/instruction";
-import { nodeRuler } from "@/game/map-content";
-import { eligibleNext, TERMINAL_NODE_ID } from "@/game/map-gen";
-import { planetName, TermText } from "@/components/TermText";
+import { eligibleNext } from "@/game/map-gen";
+import { TermText } from "@/components/TermText";
 import {
   center,
   circleRect,
@@ -14,14 +13,13 @@ import {
   type GuideRects,
   type GuideShapes,
 } from "@/components/GuideOverlay";
-import type { MapState, PlanetName } from "@/game/types";
+import type { MapState } from "@/game/types";
 
 interface MapGuideProps {
   open: boolean;
   /** The map is waiting on the player's choice; otherwise the page clears. */
   choosing: boolean;
   map: MapState;
-  unlockedPlanets: PlanetName[];
   onOpen: () => void;
   onClose: () => void;
 }
@@ -57,13 +55,10 @@ const SHAPES: GuideShapes = {
   },
 };
 
-export function MapGuide({ open, choosing, map, unlockedPlanets, onOpen, onClose }: MapGuideProps) {
+export function MapGuide({ open, choosing, map, onOpen, onClose }: MapGuideProps) {
   const notes = useMemo<GuideNote[]>(() => {
     if (!choosing) return [];
     const reachable = eligibleNext(map.graph, map.currentNodeId, map.visitedNodeIds);
-    // The crossing has its own note, so the other two take their example
-    // from the rest.
-    const stops = reachable.filter((id) => id !== TERMINAL_NODE_ID);
 
     const mapNotes: GuideNote[] = [
       {
@@ -74,39 +69,19 @@ export function MapGuide({ open, choosing, map, unlockedPlanets, onOpen, onClose
         body: <TermText text={COPY.node.here.body} />,
       },
     ];
-    const relationalId = stops.find((id) => map.rolledNodes[id]?.kind === "relational");
-    const relational = relationalId ? map.rolledNodes[relationalId] : undefined;
-    if (relationalId && relational?.kind === "relational") {
-      const ruler = nodeRuler(relational, unlockedPlanets);
+    // Every stop the player can travel to is lit; the note hangs from the first.
+    if (reachable[0]) {
       mapNotes.push({
-        key: "encounter",
-        anchor: nodeAnchor(relationalId),
+        key: "reachable",
+        anchor: nodeAnchor(reachable[0]),
+        spotlights: reachable.map(nodeAnchor),
         placement: "right",
-        label: COPY.node.encounter.label,
-        body: <TermText text={COPY.node.encounter.body} vars={{ ruler: planetName(ruler) }} />,
-      });
-    }
-    const houseId = stops.find((id) => map.rolledNodes[id]?.kind === "narrative");
-    if (houseId) {
-      mapNotes.push({
-        key: "house",
-        anchor: nodeAnchor(houseId),
-        placement: "right",
-        label: COPY.node.house.label,
-        body: <TermText text={COPY.node.house.body} />,
-      });
-    }
-    if (reachable.includes(TERMINAL_NODE_ID)) {
-      mapNotes.push({
-        key: "crossing",
-        anchor: nodeAnchor(TERMINAL_NODE_ID),
-        placement: "right",
-        label: COPY.node.crossing.label,
-        body: <TermText text={COPY.node.crossing.body} />,
+        label: COPY.node.reachable.label,
+        body: <TermText text={COPY.node.reachable.body} />,
       });
     }
     return mapNotes;
-  }, [choosing, map, unlockedPlanets]);
+  }, [choosing, map]);
 
   return (
     <GuideOverlay

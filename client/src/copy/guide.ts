@@ -28,7 +28,6 @@
  *  `{placeholders}` are filled by `TermText`'s `vars`:
  *    encounter — {planet} the Other's acting planet; {amount} the amount of
  *      its move; {own} the player's chosen planet
- *    map — {ruler} a node's ruler
  *  `**…**` marks the words that name the choice a page waits on; they glow
  *  and breathe with the planets and stops the player can click.
  *  Variants are separate entries, never a conditional inside a string. */
@@ -73,19 +72,11 @@ export const GUIDE_COPY = {
     node: {
       here: {
         label: "You are here",
-        body: "You travel to gather Light. Click a stop joined to yours to go there. No turning back.",
+        body: "You travel a map gathering Light.",
       },
-      encounter: {
+      reachable: {
         label: "An encounter",
-        body: "Someone to meet. The colour shows its ruler, {ruler}, the planet that sets what the encounter is about.",
-      },
-      house: {
-        label: "A house",
-        body: "One of the twelve houses of your own chart, the domains of a life. A scene plays there.",
-      },
-      crossing: {
-        label: "The crossing",
-        body: "The way to the next map. A run crosses seven, ending early if all your planets go dark.",
+        body: "**Choose** your next stage. Relational encounters put you in contact with another, while narrative encounters put you inside a story.",
       },
     },
   },

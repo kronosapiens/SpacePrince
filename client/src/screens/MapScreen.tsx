@@ -120,7 +120,6 @@ export function MapScreen() {
           open={guideOpen}
           choosing={!openingActive}
           map={run.map}
-          unlockedPlanets={playerUnlocked}
           onOpen={openGuide}
           onClose={() => setGuideOpen(false)}
         />
