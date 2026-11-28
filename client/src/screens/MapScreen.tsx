@@ -3,7 +3,7 @@ import { useOutletContext } from "react-router-dom";
 import type { GameLayoutContext } from "./GameLayout";
 import { BeginButton } from "@/components/BeginButton";
 import { MapDiagram } from "@/components/MapDiagram";
-import { MapGuide, type MapGuidePhase } from "@/components/MapGuide";
+import { MapGuide } from "@/components/MapGuide";
 import { INSTRUCTION } from "@/copy/instruction";
 import { MAP_COPY } from "@/copy/map";
 import { Instruction } from "@/components/Instruction";
@@ -35,17 +35,13 @@ export function MapScreen() {
   const { setActive } = useActivePlanet();
   const { guideOpen, setGuideOpen, openingActive } = useOutletContext<GameLayoutContext>();
   const { current: card, enqueueCard } = useInfoCards();
-  const [guidePhase, setGuidePhase] = useState<MapGuidePhase>("map");
   const [crossing, setCrossing] = useState<"close" | "arrive" | null>(null);
   const runOver = !!prince && !!run && isOver(run, prince.chart, prince.numRelationalEncounters);
   const finished = !!prince && !!run && shouldRolloverMap(run, prince.chart, prince.numRelationalEncounters);
   const lastMap = !!run && run.mapsCompleted >= MAPS_PER_RUN - 1;
   // A finished map other than the seventh stays until the player crosses.
   const waiting = finished && !lastMap;
-  const openGuide = useCallback(() => {
-    setGuidePhase("map");
-    setGuideOpen(true);
-  }, [setGuideOpen]);
+  const openGuide = useCallback(() => setGuideOpen(true), [setGuideOpen]);
   useFirstGuide("map", !openingActive, openGuide);
 
   const settings = loadDevSettings();
@@ -73,10 +69,13 @@ export function MapScreen() {
   const handleNodeSelect = useCallback(
     (nodeId: string) => {
       if (!run || !prince || runOver || openingActive) return;
+      // The guide lasts until the screen changes; the map is this surface
+      // again on return, so travelling closes it.
+      setGuideOpen(false);
       enterNode(nodeId);
       playUISound("commit");
     },
-    [run, prince, runOver, openingActive, enterNode],
+    [run, prince, runOver, openingActive, enterNode, setGuideOpen],
   );
 
   // The seventh map ends the run in place, and queues the card its star arrives on.
@@ -115,37 +114,36 @@ export function MapScreen() {
 
   return (
     <>
-      <MapGuide
-        open={guideOpen}
-        phase={guidePhase}
-        map={run.map}
-        unlockedPlanets={playerUnlocked}
-        examplePlanet={playerUnlocked[0] ?? "Moon"}
-        onOpen={() => { if (!openingActive) openGuide(); }}
-        onClose={() => setGuideOpen(false)}
-        onPhaseChange={setGuidePhase}
-      />
+      {/* A finished map and a finished run leave nowhere to go, so no guide. */}
+      {!runOver && !waiting && (
+        <MapGuide
+          open={guideOpen}
+          choosing={!openingActive}
+          map={run.map}
+          unlockedPlanets={playerUnlocked}
+          onOpen={openGuide}
+          onClose={() => setGuideOpen(false)}
+        />
+      )}
       {!guideOpen && !openingActive && !runOver && !waiting && (
         <Instruction text={INSTRUCTION.map.node} />
       )}
       <div className={`map-content ${motion}`}>
         <div className="map-diagram-wrap">
-          <MapDiagram map={run.map} unlockedPlanets={playerUnlocked} onSelectNode={runOver || openingActive ? undefined : guideOpen ? noop : handleNodeSelect} />
+          <MapDiagram map={run.map} unlockedPlanets={playerUnlocked} onSelectNode={runOver || openingActive ? undefined : handleNodeSelect} />
         </div>
         <div className="map-index">
           <span className="map-index-v">{ROMAN[mapIndex]}</span>
         </div>
-        {waiting && <BeginButton onClick={cross} disabled={guideOpen || openingActive}>{MAP_COPY.continue}</BeginButton>}
+        {waiting && <BeginButton onClick={cross} disabled={openingActive}>{MAP_COPY.continue}</BeginButton>}
         {/* New Run waits until every queued card, the run's star among them, has closed. */}
         {runOver && !card && (
-          <BeginButton className="anim-announce-in" onClick={beginNew} disabled={guideOpen}>{MAP_COPY.newRun}</BeginButton>
+          <BeginButton className="anim-announce-in" onClick={beginNew}>{MAP_COPY.newRun}</BeginButton>
         )}
       </div>
     </>
   );
 }
-
-const noop = () => {};
 
 /** Pick a planet for the active-planet tint of a map screen. Prefer the
  *  current node's ruler (where the player is standing); fall back to the

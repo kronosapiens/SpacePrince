@@ -53,9 +53,9 @@ function click(selector: string) {
  *  arriving; close it to play. */
 function closeFirstGuide(label: string) {
   act(() => vi.advanceTimersByTime(TIMINGS.arrival.guide));
-  expect(document.querySelector('[role="dialog"]')?.getAttribute("aria-label")).toBe(label);
+  expect(document.querySelector(".guide-overlay")?.getAttribute("aria-label")).toBe(label);
   act(() => document.querySelector(".guide-close")!.dispatchEvent(new MouseEvent("click", { bubbles: true })));
-  expect(document.querySelector('[role="dialog"]')).toBeNull();
+  expect(document.querySelector(".guide-overlay")).toBeNull();
 }
 function playerChart() {
   return element(".chart-layout-chart .chart-svg");
@@ -86,6 +86,9 @@ describe("shared player chart", () => {
       expect(planetPositions()).toEqual(positions);
     };
 
+    // Travel goes through an open guide.
+    click('[aria-label="Study this map"]');
+    expect(document.querySelector(".guide-overlay")?.getAttribute("aria-label")).toBe("Choose where to go next");
     click(`[data-guide="node-${relationalNode}"]`);
     expectStableChart();
     expect(container.querySelector('[data-guide="chart-other"]')).toBeNull();
@@ -94,7 +97,7 @@ describe("shared player chart", () => {
     expect(element('[data-guide="chart-other"] .chart-svg')).not.toBe(chart);
     expect(container.querySelectorAll(".chart-svg")).toHaveLength(2);
     if (container.querySelector(".necessity-opening")) act(() => vi.runOnlyPendingTimers());
-    closeFirstGuide("Read the encounter");
+    closeFirstGuide("Choose a planet to respond");
     click('[data-guide="planet-self-moon"]');
     click('[data-guide="action-testimony"]');
     const relational = loadPrince()!.runs[0]!.encounter;
@@ -109,6 +112,8 @@ describe("shared player chart", () => {
     expectStableChart();
     click(".relational-continue");
     expect(element(".map-content")).toBeDefined();
+    // The map's guide ended when the screen changed; it does not return with the map.
+    expect(document.querySelector(".guide-overlay")).toBeNull();
     expect(container.querySelectorAll(".chart-svg")).toHaveLength(1);
     expectStableChart();
     const afterRelational = loadPrince()!;
@@ -119,7 +124,7 @@ describe("shared player chart", () => {
     expectStableChart();
     act(() => document.querySelector(".chorus-continue")!.dispatchEvent(new MouseEvent("click", { bubbles: true })));
     expectStableChart();
-    closeFirstGuide("Read the scene");
+    closeFirstGuide("Choose an action");
     expect(element('[data-guide="option-2"]').textContent).toContain(
       getScenario("home-libra-mara").options.find((option) => option.id === "name")!.text,
     );

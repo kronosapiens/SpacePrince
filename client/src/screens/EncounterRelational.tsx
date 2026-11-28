@@ -1,7 +1,7 @@
-import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type CSSProperties, useCallback, useEffect, useMemo, useState } from "react";
 import { Chart } from "@/components/Chart";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
-import { RelationalGuide, type RelationalGuidePhase } from "@/components/RelationalGuide";
+import { RelationalGuide } from "@/components/RelationalGuide";
 import { ENCOUNTER_OPENINGS, ENCOUNTER_RULES } from "@/copy/encounter-openings";
 import { INSTRUCTION } from "@/copy/instruction";
 import { Instruction } from "@/components/Instruction";
@@ -72,12 +72,6 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
   const [inspectedOpponent, setInspectedOpponent] = useState<PlanetName | null>(null);
   const [otherStudy, setOtherStudy] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
-  const [guidePhase, setGuidePhase] = useState<RelationalGuidePhase>("read");
-  const [guideAction, setGuideAction] = useState<Polarity | null>(null);
-  const guideSnapshot = useRef<{
-    selected: PlanetName | null;
-    study: boolean;
-  } | null>(null);
   const { animation, start: startAnimation, skip: skipAnimation } = useRelationalAnimation();
   const openingId = `${run.id}/${run.map.id}/${run.map.currentNodeId}/${encounter.id}`;
   // A wipe on entry still plays its opening; temporary dev playback must not restart it.
@@ -153,10 +147,10 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
     () => unlockedPlanets(prince.numRelationalEncounters, devUnlockAll),
     [prince.numRelationalEncounters, devUnlockAll],
   );
-  const guidePlanet = useMemo(
-    () => playerUnlocked.find(
+  const actable = useMemo(
+    () => playerUnlocked.filter(
       (planet) => !isCombusted(playerChart.planets[planet], run.state[planet]),
-    ) ?? null,
+    ),
     [playerUnlocked, playerChart, run.state],
   );
 
@@ -178,9 +172,8 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
   // Selection holds one planet's complete preview while its panel is open.
   const previewPlanet = selected ?? hovered;
 
-  // Hover/focus supplies the action; the guide keeps an example visible.
-  // Without a verb only the defensive preview is determined.
-  const indicatedVerb = previewAction ?? (guideOpen && guidePhase === "act" ? guideAction : null);
+  // Hover/focus supplies the action (`previewAction`). Without one only the
+  // defensive preview is determined.
   const projection = useMemo(() => {
     if (animation || openingActive) return null;
     if (!previewPlanet || !opponentTurn) return null;
@@ -192,23 +185,23 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
       opponentChart: encounter.opponentChart,
       playerPlanet: previewPlanet,
       opponentPlanet: opponentTurn,
-      playerValence: indicatedVerb ?? "Affliction",
+      playerValence: previewAction ?? "Affliction",
       opponentValence: opponentAction,
       playerState: run.state,
       opponentState: encounter.opponentState,
       playerAspects,
       opponentAspects,
       roster: encounter.roster,
-      modelPreemption: !!indicatedVerb,
+      modelPreemption: !!previewAction,
     });
-  }, [animation, openingActive, previewPlanet, indicatedVerb, opponentTurn, opponentAction, run.state, encounter.opponentState, encounter.opponentChart, encounter.roster, playerChart]);
+  }, [animation, openingActive, previewPlanet, previewAction, opponentTurn, opponentAction, run.state, encounter.opponentState, encounter.opponentChart, encounter.roster, playerChart]);
 
   // What this gesture would add to Light, under the ruler's rule. Gated
   // like the other verb-dependent previews — nothing until a verb is indicated
   // — and shown at zero too: that a planet cannot score on this node is
   // determined information, not a blank.
   const projectedLight =
-    !settled && indicatedVerb && previewPlanet && projection
+    !settled && previewAction && previewPlanet && projection
       ? {
           value: scoreBeats(ruler, projection.beats, {
             self: playerChart,
@@ -218,7 +211,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
             playerPlanet: previewPlanet,
             opponentAction,
           }),
-          color: VALENCE_COLOR[indicatedVerb],
+          color: VALENCE_COLOR[previewAction],
         }
       : null;
 
@@ -273,7 +266,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
       ? { verb: displayOpponentAction, amount: displayOpponentAmount }
       : null;
   const outgoingPlanet = animation?.playerPlanet ?? previewPlanet;
-  const outgoingVerb = animation?.playerValence ?? indicatedVerb;
+  const outgoingVerb = animation?.playerValence ?? previewAction;
   const incomingOther =
     !openingActive && !settled && outgoingPlanet && outgoingVerb
       ? {
@@ -293,16 +286,14 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
         setPreviewAction(null);
         return;
       }
-      if (guideOpen && guidePhase !== "act") return;
       if (!playerUnlocked.includes(planet)) return;
       if (isCombusted(playerChart.planets[planet], run.state[planet])) return;
       if (selected !== planet) playUISound("select");
       setSelected(planet);
       setHovered(null);
-      if (guideOpen) setGuideAction("Testimony");
       setPreviewAction(null);
     },
-    [animation, openingActive, encounter.resolved, playerChart, run.state, playerUnlocked, skipAnimation, guideOpen, guidePhase, selected],
+    [animation, openingActive, encounter.resolved, playerChart, run.state, playerUnlocked, skipAnimation, selected],
   );
 
   const handlePlayerHover = useCallback((planet: PlanetName | null) => {
@@ -312,7 +303,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
   // Commit the chosen action for a specific planet (the one whose panel is open).
   const handleCommit = useCallback(
     (planet: PlanetName, action: Polarity) => {
-      if (guideOpen || openingActive || animation || encounter.resolved || !opponentTurn) return;
+      if (openingActive || animation || encounter.resolved || !opponentTurn) return;
       if (isCombusted(playerChart.planets[planet], run.state[planet])) return;
       const rng = relationalTurnRng(run, encounter);
       const previousRun = run;
@@ -348,7 +339,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
       setHovered(null);
       setPreviewAction(null);
     },
-    [guideOpen, openingActive, animation, encounter, run, opponentTurn, opponentAction, playerChart, onCommitTurn, startAnimation],
+    [openingActive, animation, encounter, run, opponentTurn, opponentAction, playerChart, onCommitTurn, startAnimation],
   );
 
   // Dev console: fire any gesture on demand. Resolves a real turn (so deltas and
@@ -401,68 +392,28 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
             { verb: "Testimony", value: getEffectiveStats(playerChart, inspected).testimony },
             { verb: "Affliction", value: getEffectiveStats(playerChart, inspected).affliction },
           ],
-          preview: indicatedVerb,
-          onChoose: (v) => {
-            if (guideOpen) {
-              if (guideAction !== v) playUISound("select");
-              setGuideAction(v);
-            } else {
-              handleCommit(inspected, v);
-            }
-          },
+          preview: previewAction,
+          onChoose: (v) => handleCommit(inspected, v),
           onPreview: setPreviewAction,
         }
       : undefined;
 
   // Background clicks clear the selection only while choosing an action.
   const handleClearSelection = useCallback(() => {
-    if (animation || guideOpen) return;
+    if (animation) return;
     if (selected !== null) {
       playUISound("dismiss");
       setSelected(null);
       setHovered(null);
       setPreviewAction(null);
     }
-  }, [animation, guideOpen, selected]);
+  }, [animation, selected]);
 
-  const openGuide = useCallback(() => {
-    if (openingActive) return;
-    if (animation) skipAnimation();
-    guideSnapshot.current = { selected, study };
-    setSelected(null);
-    setGuideAction(null);
-    setHovered(null);
-    setPreviewAction(null);
-    setStudy(false);
-    setGuidePhase("read");
-    setGuideOpen(true);
-  }, [animation, openingActive, selected, skipAnimation, study]);
+  const openGuide = useCallback(() => setGuideOpen(true), []);
   useFirstGuide("relational", !openingActive && !encounter.resolved, openGuide);
-
-  const closeGuide = useCallback(() => {
-    const snapshot = guideSnapshot.current;
-    setGuideOpen(false);
-    setSelected(snapshot?.selected ?? null);
-    setGuideAction(null);
-    setStudy(snapshot?.study ?? false);
-    setHovered(null);
-    setPreviewAction(null);
-    guideSnapshot.current = null;
-  }, []);
-
-  const changeGuidePhase = useCallback((next: RelationalGuidePhase) => {
-    setGuidePhase(next);
-    setHovered(null);
-    setPreviewAction(null);
-    setStudy(false);
-    if (next === "act" && guidePlanet && !encounter.resolved) {
-      setSelected(guidePlanet);
-      setGuideAction("Testimony");
-      return;
-    }
-    setSelected(null);
-    setGuideAction(null);
-  }, [encounter.resolved, guidePlanet]);
+  // The choice the screen is waiting on, which the instruction names and the
+  // guide walks through.
+  const choosing = !openingActive && !animation && !encounter.resolved;
 
   usePlayerChart({
     props: {
@@ -475,7 +426,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
       passive: encounter.resolved || openingActive,
       side: "self",
       onPlanetClick: handlePlayerClick,
-      onPlanetHover: !openingActive && !animation && !selected && (!guideOpen || guidePhase === "act") ? handlePlayerHover : undefined,
+      onPlanetHover: !openingActive && !animation && !selected ? handlePlayerHover : undefined,
       projection: displayProjection.self ? { deltas: displayProjection.self } : undefined,
       activePlanet: animation?.playerPlanet ?? null,
       activePropagationKeys: activePropagationKeys.self,
@@ -488,13 +439,13 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
       statsPanelActions: playerActions,
       statsPanelReserveActions: true,
       statsPanelStudy: study,
-      onToggleStudy: guideOpen ? undefined : () => {
+      onToggleStudy: () => {
         playUISound(study ? "dismiss" : "select");
         setStudy(!study);
         setPreviewAction(null);
       },
       inviteInteraction: !openingActive && !animation && !encounter.resolved,
-      ringVerb: selected ? indicatedVerb : null,
+      ringVerb: selected ? previewAction : null,
     },
     onBackgroundClick: handleClearSelection,
     label: "SELF",
@@ -507,22 +458,21 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
           other down the right, matching the two charts. */}
       <PlanetBands className="relational-bands is-self" on={animation?.consumedProjections.self} current={struckSelf} />
       <PlanetBands className="relational-bands is-other" on={animation?.consumedProjections.other} current={struckOther} />
-      {/* A finished encounter keeps its guide, reduced to what is still on
-          the board: no move to answer, nothing to act with. */}
-      <RelationalGuide
-        open={guideOpen}
-        phase={guidePhase}
-        ruler={ruler}
-        rule={ENCOUNTER_RULES[ruler].rule}
-        opponentPlanet={encounter.resolved ? null : displayOpponentTurn}
-        examplePlanet={encounter.resolved ? null : guidePlanet}
-        previewAction={indicatedVerb}
-        projectedLight={projectedLight?.value ?? null}
-        onOpen={openGuide}
-        onClose={closeGuide}
-        onPhaseChange={changeGuidePhase}
-      />
-      {!guideOpen && !openingActive && !animation && !encounter.resolved && (
+      {/* A finished encounter leaves nothing to choose, so it has no guide. */}
+      {!encounter.resolved && (
+        <RelationalGuide
+          open={guideOpen}
+          choosing={choosing}
+          selected={selected}
+          actable={actable}
+          opponentPlanet={displayOpponentTurn}
+          opponentAction={displayOpponentAction}
+          opponentAmount={displayOpponentAmount}
+          onOpen={openGuide}
+          onClose={() => setGuideOpen(false)}
+        />
+      )}
+      {!guideOpen && choosing && (
         <Instruction text={selected ? INSTRUCTION.encounter.verb : INSTRUCTION.encounter.planet} />
       )}
       <div className="relational-content">
@@ -560,7 +510,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
                 be learned before it said anything, and the bar read as progress
                 toward a maximum regardless — the exact misread it was built to
                 avoid. */}
-            <div className="relational-light" data-guide="light">
+            <div className="relational-light">
               <span className="eyebrow">LIGHT</span>
               <span
                 className="relational-light-v"
@@ -602,13 +552,13 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
               colour and the bites on the candidates say the same thing wordlessly,
               and nothing else says which of them is Saturn. Once the encounter
               settles the slot holds the way out instead. */}
-          <div className="relational-announce">
+          <div className="relational-announce" data-guide="announce">
             {openingActive ? (
               <p className="relational-announce-line">
                 <span style={{ color: NEUTRAL.gold }}>Necessity</span> settles
               </p>
             ) : settled ? (
-              <EncounterContinue className="relational-continue" disabled={guideOpen} onContinue={onClearEncounter} />
+              <EncounterContinue className="relational-continue" onContinue={onClearEncounter} />
             ) : displayOpponentTurn && displayOpponentAction && (
               // Keyed by turn, so each turn's move fades in rather than replacing
               // the last in the frame its playback ends.
@@ -637,13 +587,13 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
             selectedPlanet={inspectedOpponent}
             hoveredPlanet={inspectedOpponent ? null : hoveredOpponent}
             side="other"
-            onPlanetHover={!openingActive && !animation && !guideOpen && !inspectedOpponent ? setHoveredOpponent : undefined}
-            onPlanetClick={!openingActive && !animation && !guideOpen ? (planet) => {
+            onPlanetHover={!openingActive && !animation && !inspectedOpponent ? setHoveredOpponent : undefined}
+            onPlanetClick={!openingActive && !animation ? (planet) => {
               playUISound(inspectedOpponent === planet ? "dismiss" : "select");
               setInspectedOpponent(inspectedOpponent === planet ? null : planet);
               setHoveredOpponent(null);
             } : undefined}
-            statsPanelPlanet={!openingActive && !animation && !guideOpen ? inspectedOpponent ?? hoveredOpponent : null}
+            statsPanelPlanet={!openingActive && !animation ? inspectedOpponent ?? hoveredOpponent : null}
             statsPanelStudy={otherStudy}
             onToggleStudy={() => {
               playUISound(otherStudy ? "dismiss" : "select");
@@ -654,11 +604,11 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
             // outcome of a decision not yet made. Until then the preview is the
             // defensive (self) side only.
             projection={
-              (indicatedVerb || animation) && displayProjection.other
+              (previewAction || animation) && displayProjection.other
                 ? { deltas: displayProjection.other }
                 : undefined
             }
-            passive={openingActive || !!animation || guideOpen}
+            passive={openingActive || !!animation}
             activePropagationKeys={activePropagationKeys.other}
             actionPulsePlanet={actionPulseOpponent}
             effectPlanets={effectOpponent}
@@ -680,8 +630,8 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
               {ruler}
             </span>
           </div>
-          <p className="relational-opening">
-            {/* How this meeting opens: what the Other seeks, one sentence per
+          <p className="relational-opening" data-guide="opening">
+            {/* What the ruling planet is, one line per
                 ruler (`copy/encounter-openings.ts`). Fixed for the whole
                 encounter, like the rule beneath it. */}
             {ENCOUNTER_OPENINGS[ruler]}

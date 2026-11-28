@@ -362,23 +362,18 @@ describe("encounter interactions", () => {
     expect(onCommitTurn).not.toHaveBeenCalled();
   });
 
-  it("keeps guide demonstrations safe and restores inspection and study without an action preview", () => {
+  it("leaves the selection and study as they stand when the guide opens and closes, and commits through it", () => {
     const { onCommitTurn } = setup();
     click(moon);
     click('[aria-label="Study Moon"]');
     click('[aria-label="Study this encounter"]');
-    click(".guide-step.is-primary");
-    expect(get(testimony).classList.contains("is-previewed")).toBe(true);
-    click(affliction);
-    click(affliction);
-    expect(get(affliction).classList.contains("is-previewed")).toBe(true);
-    expect(onCommitTurn).not.toHaveBeenCalled();
-    expect(vi.mocked(playUISound).mock.calls.some(([cue]) => cue === "commit")).toBe(false);
+    expect(get('[aria-label="Study Moon"]').getAttribute("aria-expanded")).toBe("true");
     click(".guide-close");
     expect(get('[aria-label="Study Moon"]').getAttribute("aria-expanded")).toBe("true");
-    expect(container.querySelector(".relational-light-delta")).toBeNull();
-    expect(container.querySelector(otherIncoming)).toBeNull();
     click('[aria-label="Study Moon"]');
+    click('[aria-label="Study this encounter"]');
     expect(container.querySelector(".ps-action.is-previewed")).toBeNull();
+    click(affliction);
+    expect(onCommitTurn).toHaveBeenCalledTimes(1);
   });
 });

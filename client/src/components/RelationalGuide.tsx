@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { GUIDE_COPY } from "@/copy/guide";
+import { INSTRUCTION } from "@/copy/instruction";
 import type { PlanetName, Polarity } from "@/game/types";
-import { fillLabel, planetName, TermText } from "@/components/TermText";
+import { planetName, TermText } from "@/components/TermText";
 import {
   chartGlyphs,
   chartShape,
@@ -23,32 +24,39 @@ import {
   type GuideShapes,
 } from "@/components/GuideOverlay";
 
-export type RelationalGuidePhase = "read" | "act";
-
 interface RelationalGuideProps {
   open: boolean;
-  phase: RelationalGuidePhase;
-  ruler: PlanetName;
-  rule: string;
+  /** The screen is waiting on the player's choice; otherwise the page clears. */
+  choosing: boolean;
+  /** The planet whose panel is open: the page turns from choosing a planet to
+   *  choosing its action. */
+  selected: PlanetName | null;
+  /** The player's planets that can act. */
+  actable: PlanetName[];
   opponentPlanet: PlanetName | null;
-  /** The planet the act view opens on; without one there is nothing to act with. */
-  examplePlanet: PlanetName | null;
-  previewAction: Polarity | null;
-  projectedLight: number | null;
+  opponentAction: Polarity | null;
+  /** The amount of their move, as the announce line states it. */
+  opponentAmount: number | null;
   onOpen: () => void;
   onClose: () => void;
-  onPhaseChange: (phase: RelationalGuidePhase) => void;
 }
 
 const COPY = GUIDE_COPY.encounter;
+
+/** What an encounter is, beneath the sentence that states their move. */
+const OVERVIEW = {
+  anchor: "announce",
+  label: COPY.overview.label,
+  body: <TermText text={COPY.overview.body} />,
+};
 
 /** The panel's outline is concentric with its card (the card's 14px plus the
  *  padding). */
 const PANEL_PAD = 8;
 const PANEL_RADIUS = 14 + PANEL_PAD;
 
-/** The chart's shapes first; past them, the encounter's own readouts, which
- *  each want their own padding. */
+/** The chart's shapes first; past them, the planet's panel, which wants its
+ *  own padding. */
 function encounterShape(id: string, rects: GuideRects, reachOf: (id: string) => number): GuideShape | undefined {
   const chart = chartShape(id, rects, reachOf);
   if (chart) return chart;
@@ -56,88 +64,75 @@ function encounterShape(id: string, rects: GuideRects, reachOf: (id: string) => 
   const rect = rectOf(id, rects);
   if (!rect) return undefined;
   if (id === "planet-panel") return boxShape(rect, PANEL_PAD, PANEL_PAD, PANEL_RADIUS);
-  if (id === "light") return boxShape(rect, 8, 6);
-  // The sentence sits 12px under the readouts; its line box already holds the
-  // descenders, so the box hugs it top and bottom to keep air between.
-  if (id === "opponent-move") return boxShape(rect, 8, 0);
   return undefined;
 }
 
 export function RelationalGuide({
   open,
-  phase,
-  ruler,
-  rule,
+  choosing,
+  selected,
+  actable,
   opponentPlanet,
-  examplePlanet,
-  previewAction,
-  projectedLight,
+  opponentAction,
+  opponentAmount,
   onOpen,
   onClose,
-  onPhaseChange,
 }: RelationalGuideProps) {
-  const phases: RelationalGuidePhase[] = examplePlanet ? ["read", "act"] : ["read"];
+  const step = selected ? "verb" : "planet";
 
   const notes = useMemo<GuideNote[]>(() => {
-    if (phase === "read") {
-      const readNotes: GuideNote[] = [
+    if (!choosing || !opponentPlanet || !opponentAction || opponentAmount == null) return [];
+    const planet = planetName(opponentPlanet);
+
+    if (selected) {
+      return [
         {
-          key: "self",
-          anchor: "label-self",
-          spotlights: ["wheel-self", "label-self"],
-          placement: "left",
-          label: COPY.notes.self.label,
-          body: <TermText text={COPY.notes.self.body} />,
+          key: "actions",
+          anchor: "planet-panel",
+          placement: "bottom",
+          label: COPY.verb.actions.label,
+          body: <TermText text={COPY.verb.actions.body} vars={{ own: planetName(selected), planet }} />,
         },
         {
           key: "ruler",
-          anchor: "ruler+rule",
+          anchor: "ruler+opening+rule",
           placement: "top",
-          label: COPY.notes.ruler.label,
-          body: <TermText text={COPY.notes.ruler.body} vars={{ ruler: planetName(ruler), rule }} />,
+          label: COPY.verb.ruler.label,
+          body: <TermText text={COPY.verb.ruler.body} />,
         },
       ];
-
-      if (opponentPlanet) {
-        readNotes.push({
-          key: "active-planet",
-          anchor: "opponent-move",
-          spotlights: ["opponent-move", planetAnchor("other", opponentPlanet)],
-          placement: "bottom",
-          label: COPY.notes.activePlanet.label,
-          body: <TermText text={COPY.notes.activePlanet.body} />,
-        });
-      }
-
-      return readNotes;
     }
 
-    const actionName = previewAction === "Affliction" ? "Afflict" : "Testify";
-    return [
+    const move = opponentAction === "Affliction" ? COPY.planet.movePress : COPY.planet.moveEase;
+    // The note hangs from their acting planet and stays on their wheel, off
+    // the player's own.
+    const planetNotes: GuideNote[] = [
       {
-        key: "actions",
-        anchor: "planet-panel",
-        // The preview is drawn on both charts.
-        spotlights: ["planet-panel", "wheel-self", "wheel-other"],
-        placement: "bottom",
-        label: COPY.notes.actions.label,
-        body: <TermText text={COPY.notes.actions.body} />,
-      },
-      {
-        key: "projection",
-        anchor: "light",
-        placement: "right",
-        label: fillLabel(COPY.notes.projection.label, { action: actionName }),
-        body: <TermText text={COPY.notes.projection.body} vars={{ light: projectedLight ?? 0 }} />,
+        key: "move",
+        anchor: planetAnchor("other", opponentPlanet),
+        placement: "inward",
+        label: move.label,
+        body: <TermText text={move.body} vars={{ planet, amount: opponentAmount }} />,
       },
     ];
-  }, [phase, ruler, rule, opponentPlanet, previewAction, projectedLight]);
+    // Every planet that can act is lit; the note hangs from the first.
+    if (actable[0]) {
+      planetNotes.push({
+        key: "choose",
+        anchor: planetAnchor("self", actable[0]),
+        spotlights: actable.map((own) => planetAnchor("self", own)),
+        placement: "outward",
+        label: COPY.planet.choose.label,
+        body: <TermText text={COPY.planet.choose.body} />,
+      });
+    }
+    return planetNotes;
+  }, [choosing, selected, actable, opponentPlanet, opponentAction, opponentAmount]);
 
   const shapes = useMemo<GuideShapes>(() => {
-    // The other's acting planet always carries its corona; in the act phase
-    // the example planet carries one too, for the verb being previewed.
+    // The other's acting planet always carries its corona.
     const actingId = opponentPlanet ? planetAnchor("other", opponentPlanet) : null;
-    const reachOf = (id: string) => (id === actingId || phase === "act" ? CORONA_REACH : PLANET_REACH);
+    const reachOf = (id: string) => (id === actingId ? CORONA_REACH : PLANET_REACH);
 
     return {
       measure: [...WHEELS, ...chartGlyphs("self"), ...chartGlyphs("other")],
@@ -148,23 +143,22 @@ export function RelationalGuide({
         const wheel = rects[wheelOf(anchor)];
         return wheel ? center(wheel) : undefined;
       },
+      inwardWithin: (anchor, rects) => rects[wheelOf(anchor)],
     };
-  }, [phase, opponentPlanet]);
+  }, [opponentPlanet]);
 
   return (
     <GuideOverlay
       open={open}
-      phase={phase}
-      phases={phases}
-      phaseLabel={COPY.phases}
+      page={step}
+      label={INSTRUCTION.encounter[step]}
       notes={notes}
+      overview={OVERVIEW}
       shapes={shapes}
-      revision={`${previewAction}:${projectedLight}`}
       openLabel={COPY.open}
       closeLabel={COPY.close}
       onOpen={onOpen}
       onClose={onClose}
-      onPhaseChange={onPhaseChange}
     />
   );
 }

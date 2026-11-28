@@ -71,41 +71,36 @@ const flushFrames = () => act(() => {
 
 function Guide() {
   const [open, setOpen] = useState(false);
-  const [phase, setPhase] = useState<"first" | "second">("first");
-  return <GuideOverlay open={open} phase={phase} phases={["first", "second"]}
-    phaseLabel={{ first: "First", second: "Second" }} notes={[]}
+  return <GuideOverlay open={open} page="first" label="First" notes={[]}
     openLabel="Open guide" closeLabel="Close guide"
-    onOpen={() => setOpen(true)} onClose={() => setOpen(false)} onPhaseChange={setPhase} />;
+    onOpen={() => setOpen(true)} onClose={() => setOpen(false)} />;
 }
 
 describe("overlay feedback", () => {
-  it("sounds guide steps once and keeps disabled back and returned focus quiet", () => {
+  it("sounds a guide's opening and closing once and keeps returned focus quiet", () => {
     act(() => root.render(<Guide />));
     expect(cues()).toEqual([]);
     click('[aria-label="Open guide"]');
-    click(".guide-step:not(.is-primary)");
+    click(".guide-bar");
     expect(cues()).toEqual(["select"]);
-    click(".guide-step.is-primary");
-    click(".guide-step:not(.is-primary)");
-    click(".guide-overlay");
-    click(".guide-step.is-primary");
-    expect(cues()).toEqual(["select", "select", "dismiss", "select", "dismiss"]);
+    click(".guide-close");
+    expect(cues()).toEqual(["select", "dismiss"]);
 
     const trigger = get('[aria-label="Open guide"]');
     vi.spyOn(trigger, "matches").mockReturnValue(true);
     flushFrames();
     expect(document.activeElement).toBe(trigger);
-    expect(cues()).toEqual(["select", "select", "dismiss", "select", "dismiss"]);
+    expect(cues()).toEqual(["select", "dismiss"]);
   });
 
   it("dismisses guides with Escape and ignores held Escape", () => {
     act(() => root.render(<Guide />));
     click('[aria-label="Open guide"]');
     key("Escape", true);
-    expect(get('[role="dialog"]')).toBeDefined();
+    expect(get(".guide-overlay")).toBeDefined();
     expect(cues()).toEqual(["select"]);
     key("Escape");
-    expect(document.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.querySelector(".guide-overlay")).toBeNull();
     expect(cues()).toEqual(["select", "dismiss"]);
   });
 
