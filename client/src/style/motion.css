@@ -244,8 +244,7 @@
 }
 
 /* Text uses the planets' shared glow and clock without dimming the characters. */
-.invite-text,
-:is(.guide-note-body, .guide-mobile-entry) strong {
+.invite-text {
   text-shadow: 0 0 var(--invite-glow-blur)
     color-mix(in srgb, currentColor calc(100% * var(--invite-glow-opacity)), transparent);
 }

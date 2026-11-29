@@ -29,8 +29,6 @@
  *  `{placeholders}` are filled by `TermText`'s `vars`:
  *    encounter — {planet} the Other's acting planet; {amount} the amount of
  *      its move; {own} the player's chosen planet
- *  `**…**` marks the words that name the choice a page waits on; they glow
- *  and breathe with the planets and stops the player can click.
  *  Variants are separate entries, never a conditional inside a string. */
 
 export const GUIDE_COPY = {
@@ -52,13 +50,13 @@ export const GUIDE_COPY = {
       },
       choose: {
         label: "Choose a planet to respond",
-        body: "**Choose** a planet to receive their action, and send a response. The gray arc shows Resolve, the tension a planet can bear.",
+        body: "Choose a planet to receive their action, and send a response. The gray arc shows Resolve, the tension the planet can bear.",
       },
     },
     verb: {
       actions: {
         label: "Choose your planet's response",
-        body: "**Choose** how your {own} responds to their {planet}. Afflict presses, creating tension, while Testify eases.",
+        body: "Choose how your {own} responds to their {planet}. Afflict presses, creating tension, while Testify eases.",
       },
       ruler: {
         label: "The ruling planet",

@@ -1570,13 +1570,6 @@
   padding: 11px 18px 12px;
   text-align: center;
 }
-/* `**…**` in a note names the choice the page waits on. It takes the invite's
-   glow and clock (`.invite-text`, motion.css), so the word breathes with the
-   planets or stops it sends the player to. */
-:is(.guide-note-body, .guide-mobile-entry) strong {
-  color: var(--gold-hi);
-  font-weight: 600;
-}
 .guide-controls {
   position: absolute;
   inset: 0;
