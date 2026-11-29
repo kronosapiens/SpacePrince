@@ -4,6 +4,7 @@ import { INSTRUCTION } from "@/copy/instruction";
 import type { PlanetName, Polarity } from "@/game/types";
 import { planetName, TermText } from "@/components/TermText";
 import {
+  aspectAnchor,
   chartGlyphs,
   chartShape,
   CORONA_REACH,
@@ -35,6 +36,8 @@ interface RelationalGuideProps {
   actable: PlanetName[];
   opponentPlanet: PlanetName | null;
   opponentAction: Polarity | null;
+  /** The planets their acting planet has a drawn line to. */
+  opponentAspected: PlanetName[];
   /** The amount of their move, as the announce line states it. */
   opponentAmount: number | null;
   onOpen: () => void;
@@ -74,6 +77,7 @@ export function RelationalGuide({
   actable,
   opponentPlanet,
   opponentAction,
+  opponentAspected,
   opponentAmount,
   onOpen,
   onClose,
@@ -85,6 +89,7 @@ export function RelationalGuide({
     const planet = planetName(opponentPlanet);
 
     if (selected) {
+      const lines = opponentAspected.map((other) => aspectAnchor("other", opponentPlanet, other));
       return [
         {
           key: "actions",
@@ -93,6 +98,16 @@ export function RelationalGuide({
           label: COPY.verb.actions.label,
           body: <TermText text={COPY.verb.actions.body} vars={{ own: planetName(selected), planet }} />,
         },
+        // Every line from their acting planet is lit, and the note hangs from
+        // the first; a planet with no lines has no note.
+        ...(lines[0] ? [{
+          key: "aspects",
+          anchor: lines[0],
+          spotlights: lines,
+          placement: "inward" as const,
+          label: COPY.verb.aspects.label,
+          body: <TermText text={COPY.verb.aspects.body} />,
+        }] : []),
         {
           key: "ruler",
           anchor: "ruler+opening+rule",
@@ -127,7 +142,7 @@ export function RelationalGuide({
       });
     }
     return planetNotes;
-  }, [choosing, selected, actable, opponentPlanet, opponentAction, opponentAmount]);
+  }, [choosing, selected, actable, opponentPlanet, opponentAction, opponentAspected, opponentAmount]);
 
   const shapes = useMemo<GuideShapes>(() => {
     // The other's acting planet always carries its corona.

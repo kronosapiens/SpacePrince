@@ -124,6 +124,17 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
     : null;
   const displayPlayerState = animation?.selfState ?? selfOpening.state;
   const displayOpponentState = animation?.otherState ?? otherOpening.state;
+  // The planets their acting planet has a line to, by the chart's own drawing
+  // rule: both ends fielded, neither combusted.
+  const opponentAspected = useMemo(() => {
+    const drawn = (planet: PlanetName) =>
+      encounter.roster.includes(planet) &&
+      !isCombusted(encounter.opponentChart.planets[planet], displayOpponentState[planet]);
+    if (!displayOpponentTurn || !drawn(displayOpponentTurn)) return [];
+    return getAspects(encounter.opponentChart)
+      .filter((aspect) => aspect.from === displayOpponentTurn && drawn(aspect.to))
+      .map((aspect) => aspect.to);
+  }, [displayOpponentTurn, displayOpponentState, encounter.opponentChart, encounter.roster]);
   const activePropagationKeys = animation?.activePropagationKeys ?? EMPTY_PROPAGATION_KEYS;
   const actionPulsePlayer = animation?.actionPulse.player ?? null;
   const actionPulseOpponent = animation?.actionPulse.opponent ?? null;
@@ -467,6 +478,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
           actable={actable}
           opponentPlanet={displayOpponentTurn}
           opponentAction={displayOpponentAction}
+          opponentAspected={opponentAspected}
           opponentAmount={displayOpponentAmount}
           onOpen={openGuide}
           onClose={() => setGuideOpen(false)}

@@ -259,7 +259,7 @@ describe("encounter advancement", () => {
     click(get('[data-guide="planet-self-moon"]'));
     // The planet's panel mounts a render after the page that names it.
     advanceTime(20);
-    expect(noteLabels()).toEqual([verbPage.actions.label, verbPage.ruler.label]);
+    expect(noteLabels()).toEqual([verbPage.actions.label, verbPage.aspects.label, verbPage.ruler.label]);
     click(Array.from(container.querySelectorAll(".ps-action")).find(el => el.textContent?.startsWith("Afflict"))!);
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(true);
     expect(document.querySelector(".guide-overlay")).toBeNull();
@@ -267,6 +267,16 @@ describe("encounter advancement", () => {
     expect(container.querySelector('[aria-label="Study this encounter"]')).toBeNull();
     click(get(".relational-continue"));
     expect(container.querySelector('[data-screen="map"]')).not.toBeNull();
+  });
+
+  it("leaves the note on the lines out when their acting planet has none", () => {
+    const { prince, encounter } = relational();
+    encounter.roster = ["Moon"];
+    mount(prince);
+    click(get('[aria-label="Study this encounter"]'));
+    click(get('[data-guide="planet-self-moon"]'));
+    advanceTime(20);
+    expect(noteLabels()).toEqual([verbPage.actions.label, verbPage.ruler.label]);
   });
 
   it("keeps an encounter open between turns", () => {

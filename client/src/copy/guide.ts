@@ -61,9 +61,13 @@ export const GUIDE_COPY = {
         label: "Choose your planet's response",
         body: "Choose how your planet responds. Afflict creates tension, reducing remaining Resolve, while Testify eases it.",
       },
+      aspects: {
+        label: "The lines between planets",
+        body: "The lines are Aspects, which carry effects between planets. Green keeps the effect, red inverts, and angle dissipates.",
+      },
       ruler: {
         label: "The ruling planet",
-        body: "This planet rules the encounter and decides what generates Light.",
+        body: "This planet rules the whole encounter and decides what generates Light.",
       },
     },
   },
