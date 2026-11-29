@@ -236,18 +236,14 @@ describe("narrative chart interaction", () => {
     expect(document.querySelector(".option.is-selected")).toBeNull();
   });
 
-  it("blocks target commitment in the guide and preserves targeting when closing it", () => {
+  it("keeps targeting when Escape closes the guide, and commits a target through the open guide", () => {
     const { onCommit } = mount(INTERACTION_SCENE.scenarioId, createStubPrince(), 216);
     click('[data-guide="option-4"]');
     click('[aria-label="Study this scene"]');
-    focus('[data-guide="planet-self-venus"]');
-    expect(element(".ps-effect").textContent).toContain("Testify");
-    vi.mocked(playUISound).mockClear();
-    choose("venus");
-    expect(onCommit).not.toHaveBeenCalled();
-    expect(playUISound).not.toHaveBeenCalled();
-    click('[aria-label="Close scene guide"]');
+    act(() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
+    expect(document.querySelector(".guide-overlay")).toBeNull();
     expect(element('[data-guide="option-4"]').getAttribute("aria-pressed")).toBe("true");
+    click('[aria-label="Study this scene"]');
     choose("venus");
     expect(onCommit).toHaveBeenCalledTimes(1);
     expect(playUISound).toHaveBeenLastCalledWith("commit");
@@ -275,21 +271,6 @@ describe("narrative chart interaction", () => {
     render(next);
     expect(element(".option.is-selected").getAttribute("data-guide")).toBe("option-3");
     expect(element('[data-guide="option-aside-3"]').textContent).toBe(aside);
-  });
-
-  it("blocks untargeted commitment and its sound while the guide is open", () => {
-    const { onCommit } = mount(INTERACTION_SCENE.scenarioId);
-    click('[aria-label="Study this scene"]');
-    vi.mocked(playUISound).mockClear();
-    click('[data-guide="option-3"]');
-    expect(onCommit).not.toHaveBeenCalled();
-    expect(playUISound).not.toHaveBeenCalled();
-    click('[aria-label="Close scene guide"]');
-    vi.mocked(playUISound).mockClear();
-    click('[data-guide="option-3"]');
-    expect(vi.mocked(playUISound).mock.calls).toEqual([["commit"]]);
-    expect(onCommit).toHaveBeenCalledTimes(1);
-    expect(onCommit.mock.calls[0]![0].light).toBe(132);
   });
 });
 

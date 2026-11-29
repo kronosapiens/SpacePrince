@@ -131,22 +131,22 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
     setHoveredPlanet(null);
   };
   const resetChoice = useCallback(() => {
-    if (guideOpen) return;
     if (selectedOptionId || selectedPlanet) playUISound("dismiss");
     setSelectedOptionId(null);
     setSelectedPlanet(null);
     setHoveredPlanet(null);
     setHoveredOptionId(null);
     setFocusedOptionId(null);
-  }, [guideOpen, selectedOptionId, selectedPlanet]);
+  }, [selectedOptionId, selectedPlanet]);
+  // Escape closes an open guide first, and leaves the choice as it stands.
   useEffect(() => {
-    if (resolved) return;
+    if (resolved || guideOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") resetChoice();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [resolved, resetChoice]);
+  }, [resolved, guideOpen, resetChoice]);
   const projection: ProjectionChips = { deltas: {} };
   if (!resolved && preview?.ok) {
     const afterChart = runChart(prince.chart, preview.success);
@@ -160,7 +160,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
   }
 
   const handleOption = (optionId: string, selection: Selection) => {
-    if (resolved || committedRef.current || guideOpen) return;
+    if (resolved || committedRef.current) return;
     const nextRun = resolveNarrative(run, prince, scenario, optionId, selection, devUnlockAll);
     if (!nextRun) return;
     committedRef.current = true;
@@ -260,19 +260,22 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
 
   return (
     <>
-      <NarrativeGuide
-        open={guideOpen}
-        resolved={resolved}
-        onOpen={openGuide}
-        onClose={() => setGuideOpen(false)}
-      />
+      {/* A chosen option leaves nothing to choose, so the scene has no guide. */}
+      {!resolved && (
+        <NarrativeGuide
+          open={guideOpen}
+          targets={targeting ? [...eligiblePlanets] : null}
+          onOpen={openGuide}
+          onClose={() => setGuideOpen(false)}
+        />
+      )}
       {!guideOpen && !resolved && (
         <Instruction text={targeting ? INSTRUCTION.narrative.target : INSTRUCTION.narrative.option} />
       )}
       <div className="narrative-column anim-surface-in">
-        <div className="narrative-body">
+        <div className="narrative-body" data-guide="narrative-scene">
           <div className="narrative-heading">
-            <svg className="narrative-coin" viewBox="-24 -24 48 48" aria-hidden="true">
+            <svg className="narrative-coin" data-guide="narrative-coin" viewBox="-24 -24 48 48" aria-hidden="true">
               <defs>
                 <radialGradient id="narrative-coin-glow">
                   <stop offset="0%" stopColor={PLANET_PRIMARY[rulerPlanet]} stopOpacity={HOUSE_COIN_GLOW.core} />
@@ -283,12 +286,12 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
               <circle r={HOUSE_COIN_GLOW.radius} fill="url(#narrative-coin-glow)" />
               <HouseCoin house={house.num} color={PLANET_PRIMARY[rulerPlanet]} />
             </svg>
-            <div className="narrative-house" data-guide="narrative-house">
+            <div className="narrative-house">
               {HOUSE_NAMES[house.num - 1]}
               <span className="narrative-house-gloss">{house.gloss}</span>
             </div>
           </div>
-          <p>{scenario.text}</p>
+          <p data-guide="narrative-text">{scenario.text}</p>
           {resultText && <p>{resultText}</p>}
           {occupants && <p className="narrative-occupants">{occupants}</p>}
         </div>
@@ -363,7 +366,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
           >
             {Math.round(run.light)}
           </span>
-          {continueShown && <EncounterContinue className="narrative-continue" disabled={guideOpen} onContinue={onClearEncounter} />}
+          {continueShown && <EncounterContinue className="narrative-continue" onContinue={onClearEncounter} />}
         </div>
       </div>
     </>

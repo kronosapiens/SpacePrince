@@ -224,11 +224,11 @@ describe("entry screens", () => {
     expect(container.querySelector(".map-screen .chart-svg .necessity-opening")).toBeNull();
     expect(container.querySelector(".necessity-title")).toBeNull();
     // A new Prince's first map opens its guide by itself, a moment after arriving.
-    expect(document.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.querySelector(".guide-overlay")).toBeNull();
     act(() => vi.advanceTimersByTime(TIMINGS.arrival.guide));
-    expect(document.querySelector('[role="dialog"]')!.getAttribute("aria-label")).toBe("Read the map");
+    expect(document.querySelector(".guide-overlay")!.getAttribute("aria-label")).toBe("Choose where to go next");
     click(document.querySelector(".guide-close")!);
-    expect(document.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.querySelector(".guide-overlay")).toBeNull();
     finishOpening();
     click(element('[role="button"][aria-label="Moon"]'));
     expect(element(".ps-name").textContent).toContain("MOON");
@@ -459,16 +459,10 @@ describe("entry screens", () => {
     expect(travel()).not.toBeNull();
   });
 
-  it("holds Continue while the map's guide is open", () => {
+  it("offers no guide on a finished map", () => {
     const { prince } = finishedMap(1);
     play(prince);
-    click(element('[aria-label="Study this map"]'));
-    click(element(".begin-btn"));
-    act(() => vi.advanceTimersByTime(TIMINGS.crossing.close));
-    expect(loadPrince()).toEqual(prince);
-    click(document.querySelector(".guide-close")!);
-    click(element(".begin-btn"));
-    act(() => vi.advanceTimersByTime(TIMINGS.crossing.close));
-    expect(loadPrince()!.runs[0]!.mapsCompleted).toBe(2);
+    expect(container.querySelector('[aria-label="Study this map"]')).toBeNull();
+    expect(element(".begin-btn")).toBeDefined();
   });
 });

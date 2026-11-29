@@ -42,8 +42,9 @@ export interface GuideNote {
   spotlights?: string[];
   /** The side the note prefers. `outward` leans away from the point
    *  `shapes.outwardFrom` names, so the note leaves the shape it belongs to
-   *  rather than crossing it. */
-  placement: GuidePlacement | "outward";
+   *  rather than crossing it. `inward` does the reverse: it leans toward the
+   *  centre of the box `shapes.inwardWithin` names and stays inside it. */
+  placement: GuidePlacement | "outward" | "inward";
   label: string;
   body: ReactNode;
 }
@@ -67,34 +68,55 @@ export interface GuideShapes {
   /** For `outward` notes: the point the note should move away from; `undefined`
    *  falls back to the `top` order. */
   outwardFrom?: (anchor: string, rects: GuideRects) => GuidePoint | undefined;
+  /** For `inward` notes: the box the note stays inside; `undefined` falls back
+   *  to the `top` order. */
+  inwardWithin?: (anchor: string, rects: GuideRects) => GuideRect | undefined;
 }
 
-export interface GuideOverlayProps<P extends string> {
+export interface GuideSize {
+  width: number;
+  height: number;
+}
+
+/** Words about the whole screen, which point at nothing: a box with no ring or
+ *  leader. It sits centred beneath the `data-guide` element `anchor` names, or
+ *  where `place` puts its top-left corner, worked out from the measured
+ *  elements (those `shapes.measure` lists) and the box's own size. */
+export type GuideOverview = { label: string; body: ReactNode } & (
+  | { anchor: string }
+  | { place: (rects: GuideRects, size: GuideSize) => GuidePoint | undefined }
+);
+
+export interface GuideOverlayProps {
   open: boolean;
-  phase: P;
-  phases: P[];
-  phaseLabel: Record<P, string>;
+  /** The page on show; its notes are measured afresh when it changes. */
+  page: string;
+  /** The page's name: the overlay's accessible name and the phone card's heading. */
+  label: string;
+  /** The page's notes; none while the screen waits on nothing, which leaves
+   *  only the close control. */
   notes: GuideNote[];
+  /** Stays while the pages turn and while a page has no notes; the notes keep
+   *  clear of it. */
+  overview?: GuideOverview;
+  /** Dim everything the notes do not light. False on a page where the whole
+   *  screen matters: nothing is dimmed, and the notes' targets keep their
+   *  rings. Defaults to true. */
+  dimmed?: boolean;
   shapes?: GuideShapes;
-  /** Re-measure when this changes: state the elements reflect that no id names. */
-  revision?: string;
   /** aria-label for the `?` trigger. */
   openLabel: string;
   /** aria-label for the close button. */
   closeLabel: string;
   onOpen: () => void;
   onClose: () => void;
-  onPhaseChange: (phase: P) => void;
-}
-
-interface GuideSize {
-  width: number;
-  height: number;
 }
 
 const NOTE_WIDTH = 320;
 const NOTE_HEIGHT = 96; // until measured
 const NOTE_GAP = 28;
+const OVERVIEW_WIDTH = 240; // until measured; `.guide-overview`'s max-width
+const OVERVIEW_GAP = 10;
 const EDGE = 18;
 /** Notes stay well off the bottom, where a screen keeps its own labels. */
 const EDGE_BOTTOM = 60;
@@ -162,7 +184,7 @@ function measureRect(element: Element): GuideRect {
   return { x, y, width: right - x, height: bottom - y };
 }
 
-function useGuideRects(open: boolean, phase: string, ids: string[], revision: string) {
+function useGuideRects(open: boolean, page: string, ids: string[]) {
   const [rects, setRects] = useState<GuideRects>({});
   const [viewport, setViewport] = useState({ width: window.innerWidth, height: window.innerHeight });
   const signature = ids.join("|");
@@ -171,7 +193,7 @@ function useGuideRects(open: boolean, phase: string, ids: string[], revision: st
     if (!open) return;
 
     // Looked up on every measure, not once: an element can mount a render
-    // after the phase that names it (the encounter's planet panel does).
+    // after the page that names it (the encounter's planet panel does).
     const find = () => ids.flatMap((id) => {
       const element = document.querySelector<Element>(`[data-guide="${id}"]`);
       return element ? [[id, element] as const] : [];
@@ -195,7 +217,7 @@ function useGuideRects(open: boolean, phase: string, ids: string[], revision: st
       window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", measure, true);
     };
-  }, [open, phase, signature, revision]);
+  }, [open, page, signature]);
 
   return { rects, viewport };
 }
@@ -310,22 +332,31 @@ function slidRects(centred: GuideRect, side: GuidePlacement, obstacles: GuideRec
     );
 }
 
-function clampRect(rect: GuideRect, viewport: GuideSize): GuideRect {
+function clampRect(rect: GuideRect, viewport: GuideSize, within?: GuideRect): GuideRect {
+  const inside = within
+    ? {
+        ...rect,
+        x: Math.max(within.x, Math.min(rect.x, within.x + within.width - rect.width)),
+        y: Math.max(within.y, Math.min(rect.y, within.y + within.height - rect.height)),
+      }
+    : rect;
   return {
-    ...rect,
-    x: Math.max(EDGE, Math.min(rect.x, viewport.width - rect.width - EDGE)),
-    y: Math.max(EDGE, Math.min(rect.y, viewport.height - rect.height - EDGE_BOTTOM)),
+    ...inside,
+    x: Math.max(EDGE, Math.min(inside.x, viewport.width - inside.width - EDGE)),
+    y: Math.max(EDGE, Math.min(inside.y, viewport.height - inside.height - EDGE_BOTTOM)),
   };
 }
 
 /** Pick the shortest clear connection among the centered and slid positions.
- *  Side preference breaks ties; every position stays inside the viewport. */
+ *  Side preference breaks ties; every position stays inside the viewport, and
+ *  inside `within` when the note has one. */
 function placeNote(
   focus: GuideRect,
   order: GuidePlacement[],
   size: GuideSize,
   viewport: GuideSize,
   hard: GuideRect[],
+  within?: GuideRect,
 ): { rect: GuideRect; side: GuidePlacement } {
   const bounds = boundsOf(focus);
   const clearOf = (rect: GuideRect, obstacles: GuideRect[]) =>
@@ -333,7 +364,7 @@ function placeNote(
   const candidates = order.flatMap((side) => {
     const centred = candidateRect(bounds, side, size);
     return [centred, ...slidRects(centred, side, hard)].map((candidate) => {
-      const rect = clampRect(candidate, viewport);
+      const rect = clampRect(candidate, viewport, within);
       const [from, to] = routeLeader(focus, rect, side);
       return { rect, side, distance: Math.round(Math.hypot(to.x - from.x, to.y - from.y)) };
     });
@@ -363,49 +394,37 @@ function routeLeader(focus: GuideRect, note: GuideRect, side: GuidePlacement): [
   }];
 }
 
-export function GuideOverlay<P extends string>({
+export function GuideOverlay({
   open,
-  phase,
-  phases,
-  phaseLabel,
+  page,
+  label,
   notes,
+  overview,
+  dimmed = true,
   shapes,
-  revision = "",
   openLabel,
   closeLabel,
   onOpen,
   onClose,
-  onPhaseChange,
-}: GuideOverlayProps<P>): ReactElement {
+}: GuideOverlayProps): ReactElement {
   const mobile = useMobileLayout();
   const mobileCardRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const restoringFocus = useRef(false);
-  const controlsRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const noteRefs = useRef<Record<string, HTMLElement | null>>({});
   const [sizes, setSizes] = useState<Record<string, GuideSize>>({});
+  const overviewRef = useRef<HTMLElement>(null);
+  const [overviewSize, setOverviewSize] = useState<GuideSize | null>(null);
   const [barRect, setBarRect] = useState<GuideRect | null>(null);
   const maskId = `guide-mask-${useId().replace(/:/g, "")}`;
-  const phaseIndex = phases.indexOf(phase);
   const close = useCallback(() => {
     playUISound("dismiss");
     onClose();
   }, [onClose]);
-  const advance = () => {
-    const next = phases[phaseIndex + 1];
-    if (next) {
-      playUISound("select");
-      onPhaseChange(next);
-    } else close();
-  };
-  const back = () => {
-    const previous = phases[phaseIndex - 1];
-    if (!previous) return;
-    playUISound("dismiss");
-    onPhaseChange(previous);
-  };
 
+  const overviewAnchor = overview && "anchor" in overview ? overview.anchor : undefined;
+  const overviewPlace = overview && "place" in overview ? overview.place : undefined;
   const litIds = useMemo(
     () => Array.from(new Set(notes.flatMap((note) => note.spotlights ?? [note.anchor]))),
     [notes],
@@ -414,17 +433,17 @@ export function GuideOverlay<P extends string>({
     () =>
       Array.from(
         new Set(
-          [...litIds, ...notes.map((note) => note.anchor)]
+          [...litIds, ...notes.map((note) => note.anchor), ...(overviewAnchor ? [overviewAnchor] : [])]
             .flatMap((id) => id.split("+"))
             .concat(shapes?.measure ?? []),
         ),
       ),
-    [notes, litIds, shapes],
+    [notes, litIds, shapes, overviewAnchor],
   );
-  const { rects, viewport } = useGuideRects(open, phase, ids, revision);
+  const { rects, viewport } = useGuideRects(open, page, ids);
 
   // Bring the first explained target above the phone's fixed note card.
-  // Only phase changes scroll; reading or previewing a value must not jump.
+  // Only a new page scrolls; reading or previewing a value must not jump.
   const firstAnchor = notes[0]?.anchor.split("+")[0];
   useEffect(() => {
     if (!open || !mobile || !firstAnchor) return;
@@ -440,7 +459,7 @@ export function GuideOverlay<P extends string>({
       window.scrollBy({ top: rect.top - desiredTop, behavior: "instant" });
     });
     return () => cancelAnimationFrame(frame);
-  }, [open, mobile, phase, firstAnchor]);
+  }, [open, mobile, page, firstAnchor]);
 
   // Notes are as tall as their copy; positions come from the rendered size.
   // The bar sits over the screen top-left, so its box is measured too and
@@ -458,6 +477,11 @@ export function GuideOverlay<P extends string>({
       if (!prev || prev.width !== size.width || prev.height !== size.height) changed = true;
     }
     if (changed) setSizes(next);
+
+    const box = overviewRef.current;
+    if (box && (overviewSize?.width !== box.offsetWidth || overviewSize?.height !== box.offsetHeight)) {
+      setOverviewSize({ width: box.offsetWidth, height: box.offsetHeight });
+    }
 
     const bar = barRef.current?.getBoundingClientRect();
     if (bar) {
@@ -481,8 +505,17 @@ export function GuideOverlay<P extends string>({
       const shape = shapeOf(id);
       return shape ? [{ id, ...shape }] : [];
     });
+    const under = overviewAnchor ? rectOf(overviewAnchor, rects) : null;
+    const boxSize = overviewSize ?? { width: OVERVIEW_WIDTH, height: NOTE_HEIGHT };
+    const corner = overviewPlace?.(rects, boxSize);
+    const overviewRect: GuideRect | null = under
+      ? { x: center(under).x - boxSize.width / 2, y: under.y + under.height + OVERVIEW_GAP, ...boxSize }
+      : corner
+        ? clampRect({ ...corner, ...boxSize }, viewport)
+        : null;
     const hard: GuideRect[] = [
       ...(barRect ? [barRect] : []),
+      ...(overviewRect ? [overviewRect] : []),
       ...spots.flatMap((spot) => [
         ...(!spot.lift ? [boundsOf(spot.rect)] : []),
         ...(spot.obstacles ?? []),
@@ -493,17 +526,20 @@ export function GuideOverlay<P extends string>({
       const focus = shapeOf(note.anchor);
       if (!anchor || !focus) return [];
       const from = note.placement === "outward" ? shapes?.outwardFrom?.(note.anchor, rects) : undefined;
-      const order = from ? outwardOrder(from, center(anchor)) : ORDER[note.placement === "outward" ? "top" : note.placement];
+      const within = note.placement === "inward" ? shapes?.inwardWithin?.(note.anchor, rects) : undefined;
+      const order = from ? outwardOrder(from, center(anchor))
+        : within ? outwardOrder(center(anchor), center(within))
+        : ORDER[note.placement === "outward" || note.placement === "inward" ? "top" : note.placement];
       const size = sizes[note.key] ?? { width: NOTE_WIDTH, height: NOTE_HEIGHT };
       const focusBounds = boundsOf(focus.rect);
-      const { rect, side } = placeNote(focus.rect, order, size, viewport, hard);
+      const { rect, side } = placeNote(focus.rect, order, size, viewport, hard, within);
       hard.push(rect);
       // A note the search had to drop onto its own target gets no leader.
       const leader = intersects(rect, focusBounds, 0) ? null : routeLeader(focus.rect, rect, side);
       return [{ note, rect, leader }];
     });
-    return { spots, placed };
-  }, [notes, litIds, rects, sizes, viewport, shapes, barRect]);
+    return { spots, placed, overviewRect };
+  }, [notes, litIds, rects, sizes, viewport, shapes, barRect, overviewAnchor, overviewPlace, overviewSize]);
 
   useEffect(() => {
     if (!open) return;
@@ -512,22 +548,9 @@ export function GuideOverlay<P extends string>({
     const frame = requestAnimationFrame(() => barRef.current?.focus());
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        if (!event.repeat) close();
-        return;
-      }
-      if (event.key !== "Tab") return;
-      const controls = Array.from(
-        controlsRef.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? [],
-      );
-      if (controls.length === 0) return;
-      const current = controls.indexOf(document.activeElement as HTMLButtonElement);
-      const next = event.shiftKey
-        ? (current <= 0 ? controls.length - 1 : current - 1)
-        : (current === controls.length - 1 ? 0 : current + 1);
+      if (event.key !== "Escape") return;
       event.preventDefault();
-      controls[next]?.focus();
+      if (!event.repeat) close();
     };
 
     window.addEventListener("keydown", onKeyDown);
@@ -562,123 +585,121 @@ export function GuideOverlay<P extends string>({
     );
   }
 
+  const paged = notes.length > 0;
+
   return createPortal(
-    <div
-      className="guide-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-label={phaseLabel[phase]}
-      onKeyDown={(event) => {
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        event.preventDefault();
-        event.stopPropagation();
-        if (event.repeat) return;
-        if (event.key === "ArrowRight") advance();
-        else back();
-      }}
-      onClick={(event) => {
-        event.stopPropagation();
-        advance();
-      }}
-    >
-      <svg
-        className="guide-veil"
-        viewBox={`0 0 ${viewport.width} ${viewport.height}`}
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <defs>
-          <mask id={maskId} maskUnits="userSpaceOnUse">
-            <rect width={viewport.width} height={viewport.height} fill="white" />
-            {layout.spots.map(({ id, rect, radius }) => (
+    // A click on the guide's own controls is not a click on the screen: React
+    // would otherwise bubble it out of the portal to the screen's handlers.
+    <div className="guide-overlay" role="region" aria-label={label} onClick={(event) => event.stopPropagation()}>
+      {paged && (
+        <>
+          <svg
+            className="guide-veil"
+            viewBox={`0 0 ${viewport.width} ${viewport.height}`}
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            {dimmed && (
+              <>
+                <defs>
+                  <mask id={maskId} maskUnits="userSpaceOnUse">
+                    <rect width={viewport.width} height={viewport.height} fill="white" />
+                    {layout.spots.map(({ id, rect, radius }) => (
+                      <rect
+                        key={id}
+                        x={rect.x}
+                        y={rect.y}
+                        width={rect.width}
+                        height={rect.height}
+                        rx={radius}
+                        transform={turnOf(rect)}
+                        fill="black"
+                      />
+                    ))}
+                  </mask>
+                </defs>
+                <rect
+                  width={viewport.width}
+                  height={viewport.height}
+                  fill="rgba(11, 10, 15, 0.64)"
+                  mask={`url(#${maskId})`}
+                />
+              </>
+            )}
+            {layout.spots.filter((spot) => !spot.lift).map(({ id, rect, radius }) => (
               <rect
                 key={id}
+                className="guide-ring"
                 x={rect.x}
                 y={rect.y}
                 width={rect.width}
                 height={rect.height}
                 rx={radius}
                 transform={turnOf(rect)}
-                fill="black"
+                pathLength={dashPathLength(rect, radius)}
               />
             ))}
-          </mask>
-        </defs>
-        <rect
-          width={viewport.width}
-          height={viewport.height}
-          fill="rgba(11, 10, 15, 0.64)"
-          mask={`url(#${maskId})`}
-        />
-        {layout.spots.filter((spot) => !spot.lift).map(({ id, rect, radius }) => (
-          <rect
-            key={id}
-            className="guide-ring"
-            x={rect.x}
-            y={rect.y}
-            width={rect.width}
-            height={rect.height}
-            rx={radius}
-            transform={turnOf(rect)}
-            pathLength={dashPathLength(rect, radius)}
-          />
-        ))}
-        {layout.placed.map(({ note, leader }) => leader && (
-          <polyline
-            key={note.key}
-            className="guide-leader"
-            points={leader.map((p) => `${p.x},${p.y}`).join(" ")}
-          />
-        ))}
-      </svg>
+            {layout.placed.map(({ note, leader }) => leader && (
+              <polyline
+                key={note.key}
+                className="guide-leader"
+                points={leader.map((p) => `${p.x},${p.y}`).join(" ")}
+              />
+            ))}
+          </svg>
 
-      <div className="guide-notes" aria-live="polite">
-        {layout.placed.map(({ note, rect }, index) => (
-          <section
-            key={note.key}
-            ref={(element) => { noteRefs.current[note.key] = element; }}
-            className="guide-note"
-            style={{ left: rect.x, top: rect.y, animationDelay: `${index * 55}ms` }}
-          >
-            <div className="guide-note-label">{note.label}</div>
-            <div className="guide-note-body">{note.body}</div>
-          </section>
-        ))}
-      </div>
+          <div className="guide-notes" aria-live="polite">
+            {layout.placed.map(({ note, rect }, index) => (
+              <section
+                key={note.key}
+                ref={(element) => { noteRefs.current[note.key] = element; }}
+                className="guide-note"
+                style={{ left: rect.x, top: rect.y, animationDelay: `${index * 55}ms` }}
+              >
+                <div className="guide-note-label">{note.label}</div>
+                <div className="guide-note-body">{note.body}</div>
+              </section>
+            ))}
+          </div>
+        </>
+      )}
 
-      <div className="guide-controls" ref={controlsRef}>
-        {/* Where the `?` was, opened out: the way out, then back and forward,
-            one pill. */}
-        <div className="guide-bar" ref={barRef} tabIndex={-1} onClick={(event) => event.stopPropagation()}>
+      {overview && layout.overviewRect && (
+        <section
+          ref={overviewRef}
+          className="guide-note guide-overview"
+          style={{ left: layout.overviewRect.x, top: layout.overviewRect.y }}
+        >
+          <div className="guide-note-label">{overview.label}</div>
+          <div className="guide-note-body">{overview.body}</div>
+        </section>
+      )}
+
+      <div className="guide-controls">
+        {/* Where the `?` was: the way out. */}
+        <div className="guide-bar" ref={barRef} tabIndex={-1}>
           <button type="button" className="guide-close" onClick={close} onPointerEnter={playHoverSound} onFocus={playFocusSound} aria-label={closeLabel}>
             ×
           </button>
-          <button
-            type="button"
-            className="guide-step"
-            onClick={back}
-            onPointerEnter={playHoverSound}
-            onFocus={playFocusSound}
-            disabled={phaseIndex <= 0}
-            aria-keyshortcuts="ArrowLeft"
-          >
-            Back
-          </button>
-          <button type="button" className="guide-step is-primary" onClick={advance} onPointerEnter={playHoverSound} onFocus={playFocusSound} aria-keyshortcuts="ArrowRight">
-            {phaseIndex === phases.length - 1 ? "Close" : "Next"}
-          </button>
         </div>
 
-        <section className="guide-mobile-card" ref={mobileCardRef} aria-live="polite" onClick={mobile ? (event) => event.stopPropagation() : undefined}>
-          <div className="guide-note-label">{phaseLabel[phase]}</div>
-          {notes.map((note) => (
-            <div key={note.key} className="guide-mobile-entry">
-              <span>{note.label}</span>
-              <div>{note.body}</div>
-            </div>
-          ))}
-        </section>
+        {paged && (
+          <section className="guide-mobile-card" ref={mobileCardRef} aria-live="polite">
+            <div className="guide-note-label">{label}</div>
+            {overview && (
+              <div className="guide-mobile-entry">
+                <span>{overview.label}</span>
+                <div>{overview.body}</div>
+              </div>
+            )}
+            {notes.map((note) => (
+              <div key={note.key} className="guide-mobile-entry">
+                <span>{note.label}</span>
+                <div>{note.body}</div>
+              </div>
+            ))}
+          </section>
+        )}
       </div>
     </div>,
     document.body,

@@ -1,55 +1,66 @@
-/** Guide copy — every player-facing word in the three tutorial guides
- *  (`RelationalGuide`, `MapGuide`, `NarrativeGuide`), gathered so the wording can
- *  be tuned in one place. Layout stays in the guides: note keys, anchors,
- *  spotlights, placements, and phase order are code.
- *  Register: direct game instructions, accurate to MECHANICS.md, limited to
- *  what the player needs to act on the screen — the instruction line already
- *  names what to click, and the screen shows its own numbers. Pair the
- *  game's terms with their descriptive words at first mention, once per
- *  screen's full tutorial: Afflict presses and creates tension, Testify
- *  eases it, Resolve is the tension a planet can take, and a combusted planet
- *  goes dark until it returns (SCREENS.md §1.2).
+/** Guide copy — every player-facing word in the three guides
+ *  (`RelationalGuide`, `MapGuide`, `NarrativeGuide`), gathered so the wording
+ *  can be tuned in one place. Each screen's entries are keyed by the step the
+ *  screen is waiting on, as `INSTRUCTION` is (`copy/instruction.ts`), and a
+ *  step's entries are the notes on its page. Layout stays in the guides: note
+ *  keys, anchors, spotlights and placements are code.
+ *  Register: a page motivates what is happening — who is on the screen, what
+ *  they are doing, and what the player's choice means. Say the plain thing
+ *  first and attach the game's term to it second; never explain a term with
+ *  another term of the game. State no amounts: the screen shows its own
+ *  numbers.
+ *  A chart is a person, and each planet on it is a part of that person. An
+ *  encounter's ruler sets what generates Light there; the wording never says
+ *  the Other wants something.
+ *  One plain word per term (SCREENS.md §1.2): Afflict presses, creating
+ *  tension; Testify eases it; Resolve is the tension a planet can bear; a
+ *  combusted planet goes dark.
  *  Casing per SCREENS.md §1.2: named quantities capped
- *  (Resolve, Fortune, Light, Afflict, Testify — TermText accents these,
+ *  (Resolve, Fortune, Light, Afflict, Affliction, Testify, Testimony —
+ *  TermText accents these,
  *  plus aspect/aspects and combust/combusted in any case);
  *  substances, processes, and stats lowercase in prose.
  *  A note runs two beats: the label names the thing, the body says what it is
- *  and what turns on it.
- *  `{placeholders}` are filled by `TermText`'s `vars` (bodies) or `fillLabel`
- *  (labels):
- *    encounter — {ruler} the encounter's ruler; {rule} how you gain Light
- *      under it; {light} the previewed gain; {action} Afflict or Testify
- *    map — {ruler} a node's ruler
+ *  and what turns on it. A note is at most 30 words, label included
+ *  (`tests/guide-copy.test.ts`).
+ *  An `overview` is the box about a whole screen, which points at nothing: on
+ *  the encounter it sits in the gap between the two charts, in a house in the open
+ *  space above the scene's text.
+ *  `{placeholders}` are filled by `TermText`'s `vars`:
+ *    encounter — {planet} the Other's acting planet; {amount} the amount of
+ *      its move; {own} the player's chosen planet
  *  Variants are separate entries, never a conditional inside a string. */
 
 export const GUIDE_COPY = {
   encounter: {
     open: "Study this encounter",
     close: "Close encounter guide",
-    phases: {
-      read: "Read the encounter",
-      act: "Choose an action",
+    overview: {
+      label: "A relational encounter",
+      body: "An encounter between yourself and another. The motions of planets represent dynamics between people.",
     },
-    notes: {
-      self: {
-        label: "Self",
-        body: "Your chart. The arc around each planet is its Resolve; at zero it combusts and goes dark until it returns.",
+    planet: {
+      movePress: {
+        label: "The other's action",
+        body: "Their {planet} intends to press you, creating {amount} tension via Afflict. Their action is set, and will resolve after yours.",
       },
-      activePlanet: {
-        label: "Incoming move",
-        body: "Their acting planet will press or ease the planet you choose, by this much. You act first, and your action lands on it.",
+      moveEase: {
+        label: "The other's action",
+        body: "Their {planet} intends to ease you, relieving {amount} tension via Testify. Their action is set, and will resolve after yours.",
+      },
+      choose: {
+        label: "Choose a planet to respond",
+        body: "Choose which planet receives their action and sends a response. The gray arc shows Resolve, the tension the planet can bear.",
+      },
+    },
+    verb: {
+      actions: {
+        label: "Choose your planet's response",
+        body: "Choose how your planet responds. Afflict creates tension, reducing remaining Resolve, while Testify eases it.",
       },
       ruler: {
-        label: "Ruler and scoring",
-        body: "Light is your run's score. The ruler, {ruler}, decides what generates it: {rule}.",
-      },
-      actions: {
-        label: "Press or ease",
-        body: "Afflict presses, creating tension; Testify eases it. Either can generate Light, depending on the ruler. Hover or focus to preview.",
-      },
-      projection: {
-        label: "{action} preview",
-        body: "This move would generate {light} Light.",
+        label: "The ruling planet",
+        body: "This planet rules the encounter and decides what generates Light.",
       },
     },
   },
@@ -57,30 +68,14 @@ export const GUIDE_COPY = {
   map: {
     open: "Study this map",
     close: "Close map guide",
-    phases: {
-      map: "Read the map",
-      chart: "Between encounters",
-    },
-    notes: {
+    node: {
       here: {
         label: "You are here",
-        body: "Gather Light, your run's score, on your way across the map.",
+        body: "You travel a map gathering Light.",
       },
-      encounter: {
-        label: "An encounter",
-        body: "Another chart to meet. Its ruler, {ruler}, decides what generates Light there.",
-      },
-      house: {
-        label: "A house",
-        body: "A story event. Its choices trade between Resolve and Light.",
-      },
-      chart: {
-        label: "Your chart",
-        body: "Tension carries from one encounter to the next. Click a planet to inspect it.",
-      },
-      crossing: {
-        label: "The crossing",
-        body: "Leads to the next map. A run lasts seven maps, or until every planet combusts.",
+      reachable: {
+        label: "Choose your next encounter",
+        body: "Relational encounters put you face-to-face with another, while narrative encounters put you inside a story.",
       },
     },
   },
@@ -88,17 +83,20 @@ export const GUIDE_COPY = {
   narrative: {
     open: "Study this scene",
     close: "Close scene guide",
-    phases: {
-      scene: "Read the scene",
+    overview: {
+      label: "A narrative encounter",
+      body: "A scene in one of the twelve houses, the domains of a life. Here you may seek ease, repair, or growth.",
     },
-    notes: {
-      house: {
-        label: "The house",
-        body: "A story event. Which choices appear depends on your planets and how they're faring.",
+    option: {
+      choose: {
+        label: "Choose your response",
+        body: "Choices may restore or revive planets, or increase their stats, in exchange for Light or taking tension.",
       },
-      commit: {
-        label: "Choose",
-        body: "Each option lists its costs and effects. Hover or focus to preview; your choice ends the scene.",
+    },
+    target: {
+      planet: {
+        label: "Choose a planet",
+        body: "This choice affects one planet only. Choose a planet, or click away to go back.",
       },
     },
   },

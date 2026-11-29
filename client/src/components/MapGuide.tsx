@@ -1,10 +1,9 @@
 import { useMemo } from "react";
 import { NODE_R } from "@/svg/map-style";
 import { GUIDE_COPY } from "@/copy/guide";
-import { nodeRuler } from "@/game/map-content";
-import { eligibleNext, ROOT_NODE_ID, TERMINAL_NODE_ID } from "@/game/map-gen";
-import { planetName, TermText } from "@/components/TermText";
-import { chartGlyphs, chartShape, planetAnchor, PLANET_REACH } from "@/components/chart-guide";
+import { INSTRUCTION } from "@/copy/instruction";
+import { eligibleNext } from "@/game/map-gen";
+import { TermText } from "@/components/TermText";
 import {
   center,
   circleRect,
@@ -14,24 +13,18 @@ import {
   type GuideRects,
   type GuideShapes,
 } from "@/components/GuideOverlay";
-import type { MapState, NodeContent, PlanetName } from "@/game/types";
-
-export type MapGuidePhase = "map" | "chart";
+import type { MapState } from "@/game/types";
 
 interface MapGuideProps {
   open: boolean;
-  phase: MapGuidePhase;
+  /** The map is waiting on the player's choice; otherwise the page clears. */
+  choosing: boolean;
   map: MapState;
-  unlockedPlanets: PlanetName[];
-  examplePlanet: PlanetName;
   onOpen: () => void;
   onClose: () => void;
-  onPhaseChange: (phase: MapGuidePhase) => void;
 }
 
 const COPY = GUIDE_COPY.map;
-
-const PHASES: MapGuidePhase[] = ["map", "chart"];
 
 /** Node rings are sized in the map's own units around the measured disc, not
  *  around the group — the halo and invite ring around it breathe, and a ring
@@ -52,129 +45,55 @@ function nodeCircle(id: string, rects: GuideRects): GuideRect | null {
   return circleRect(center(disc), NODE_REACH * scale);
 }
 
-/** A node holding `kind`: one the player can reach if there is one, else one
- *  still ahead, else any rolled node other than the root (which carries
- *  Fortune's mark, not content). */
-function pickNode(map: MapState, eligible: string[], kind: NodeContent["kind"]): string | null {
-  const holds = (id: string) => map.rolledNodes[id]?.kind === kind;
-  const ids = map.graph.nodes.map((n) => n.id).filter((id) => id !== ROOT_NODE_ID);
-  const ahead = ids.filter((id) => !map.visitedNodeIds.includes(id));
-  return eligible.find(holds) ?? ahead.find(holds) ?? ids.find(holds) ?? null;
-}
+const SHAPES: GuideShapes = {
+  // The diagram itself: nothing points at it, but observing it re-measures
+  // every node when the map resizes.
+  measure: ["map"],
+  shape: (id, rects) => {
+    const circle = id.startsWith("node-") ? nodeCircle(id, rects) : null;
+    return circle ? { rect: circle, radius: circle.width / 2 } : undefined;
+  },
+};
 
-export function MapGuide({
-  open,
-  phase,
-  map,
-  unlockedPlanets,
-  examplePlanet,
-  onOpen,
-  onClose,
-  onPhaseChange,
-}: MapGuideProps) {
+export function MapGuide({ open, choosing, map, onOpen, onClose }: MapGuideProps) {
   const notes = useMemo<GuideNote[]>(() => {
-    const eligible = eligibleNext(map.graph, map.currentNodeId, map.visitedNodeIds);
+    if (!choosing) return [];
+    const reachable = eligibleNext(map.graph, map.currentNodeId, map.visitedNodeIds);
 
-    if (phase === "map") {
-      const mapNotes: GuideNote[] = [
-        {
-          key: "here",
-          anchor: nodeAnchor(map.currentNodeId),
-          placement: "right",
-          label: COPY.notes.here.label,
-          body: <TermText text={COPY.notes.here.body} />,
-        },
-      ];
-      const relationalId = pickNode(map, eligible, "relational");
-      const relational = relationalId ? map.rolledNodes[relationalId] : undefined;
-      if (relationalId && relational?.kind === "relational") {
-        const ruler = nodeRuler(relational, unlockedPlanets);
-        mapNotes.push({
-          key: "encounter",
-          anchor: nodeAnchor(relationalId),
-          placement: "right",
-          label: COPY.notes.encounter.label,
-          body: <TermText text={COPY.notes.encounter.body} vars={{ ruler: planetName(ruler) }} />,
-        });
-      }
-      const houseId = pickNode(map, eligible, "narrative");
-      if (houseId) {
-        mapNotes.push({
-          key: "house",
-          anchor: nodeAnchor(houseId),
-          placement: "right",
-          label: COPY.notes.house.label,
-          body: <TermText text={COPY.notes.house.body} />,
-        });
-      }
-      return mapNotes;
-    }
-
-    const chartNotes: GuideNote[] = [
+    const mapNotes: GuideNote[] = [
       {
-        key: "chart",
-        anchor: planetAnchor("self", examplePlanet),
-        spotlights: ["chart", planetAnchor("self", examplePlanet)],
-        placement: "top",
-        label: COPY.notes.chart.label,
-        body: <TermText text={COPY.notes.chart.body} />,
+        key: "here",
+        anchor: nodeAnchor(map.currentNodeId),
+        placement: "right",
+        label: COPY.node.here.label,
+        body: <TermText text={COPY.node.here.body} />,
       },
     ];
-    if (map.currentNodeId !== TERMINAL_NODE_ID) {
-      chartNotes.push({
-        key: "crossing",
-        anchor: nodeAnchor(TERMINAL_NODE_ID),
+    // Every stop the player can travel to is lit; the note hangs from the first.
+    if (reachable[0]) {
+      mapNotes.push({
+        key: "reachable",
+        anchor: nodeAnchor(reachable[0]),
+        spotlights: reachable.map(nodeAnchor),
         placement: "right",
-        label: COPY.notes.crossing.label,
-        body: <TermText text={COPY.notes.crossing.body} />,
+        label: COPY.node.reachable.label,
+        body: <TermText text={COPY.node.reachable.body} />,
       });
     }
-    return chartNotes;
-  }, [phase, map, unlockedPlanets, examplePlanet]);
-
-  const shapes = useMemo<GuideShapes>(() => {
-    // The chart's outer ring sits at 96% of its box; the circle clears it.
-    const chartCircle = (rects: GuideRects): GuideRect | null => {
-      const rect = rects["chart"];
-      return rect ? circleRect(center(rect), rect.width / 2 + 6) : null;
-    };
-
-    return {
-      // The diagram itself: nothing points at it, but observing it re-measures
-      // every node when the map resizes.
-      measure: ["map", "wheel-self", ...chartGlyphs("self")],
-      shape: (id, rects) => {
-        if (id.startsWith("node-")) {
-          const circle = nodeCircle(id, rects);
-          return circle ? { rect: circle, radius: circle.width / 2 } : undefined;
-        }
-        if (id === "chart") {
-          const circle = chartCircle(rects);
-          return circle ? {
-            ...chartShape("wheel-self", rects, () => PLANET_REACH),
-            rect: circle,
-            radius: circle.width / 2,
-            lift: true,
-          } : undefined;
-        }
-        return chartShape(id, rects, () => PLANET_REACH);
-      },
-    };
-  }, []);
+    return mapNotes;
+  }, [choosing, map]);
 
   return (
     <GuideOverlay
       open={open}
-      phase={phase}
-      phases={PHASES}
-      phaseLabel={COPY.phases}
+      page="node"
+      label={INSTRUCTION.map.node}
       notes={notes}
-      shapes={shapes}
+      shapes={SHAPES}
       openLabel={COPY.open}
       closeLabel={COPY.close}
       onOpen={onOpen}
       onClose={onClose}
-      onPhaseChange={onPhaseChange}
     />
   );
 }

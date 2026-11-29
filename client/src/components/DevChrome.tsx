@@ -30,10 +30,17 @@ const PAGES: Page[] = [
   { label: "Gallery", kind: "gallery" },
 ];
 
-/** Dev chrome: four keys, and a small legend for
+/** `q` presses the screen's own control: the `?` that opens its guide, or the
+ *  guide's close once it is open. A screen showing neither ignores it. */
+function toggleGuide() {
+  document.querySelector<HTMLButtonElement>(".guide-close, .screen-help-button")?.click();
+}
+
+/** Dev chrome: five keys, and a small legend for
  *  them in the lower-left whose words are buttons too. `d` opens the console,
  *  `r` re-rolls the current surface — spawning a fresh real game there — and
- *  `p` lists the surfaces, where a digit picks one; `g` outlines layout boxes.
+ *  `p` lists the surfaces, where a digit picks one; `g` outlines layout boxes;
+ *  `q` opens and closes the screen's guide.
  *  The play surfaces all live at /play,
  *  so the current surface is read from state, not the URL. */
 export function DevChrome() {
@@ -127,6 +134,7 @@ export function DevChrome() {
       else if (event.key === "r") regenerate();
       else if (event.key === "p") togglePages();
       else if (event.key.toLowerCase() === "g") toggleGrid();
+      else if (event.key === "q") toggleGuide();
       else if (event.key === "Escape" && pagesOpen) togglePages();
       else if (pagesOpen && /^[1-7]$/.test(event.key)) {
         const page = PAGES[Number(event.key) - 1];
@@ -169,6 +177,10 @@ export function DevChrome() {
         <span aria-hidden>·</span>
         <button type="button" onClick={toggleGrid} onPointerEnter={playHoverSound} onFocus={playFocusSound} aria-pressed={gridOn}>
           <kbd>g</kbd>grid
+        </button>
+        <span aria-hidden>·</span>
+        <button type="button" onClick={toggleGuide} onPointerEnter={playHoverSound} onFocus={playFocusSound}>
+          <kbd>q</kbd>help
         </button>
       </div>
       {pagesOpen && (

@@ -266,7 +266,7 @@ Outside targeting, planet activation remains safe inspection.
 Only eligible targets invite selection; revival can select combusted planets without enabling them in relational encounters.
 Determined effects project on the chart through the same resolver used at commit.
 Unavailable purchases remain visible with an explanation.
-Guides permit demonstrations but prevent gameplay commitment and commit sounds.
+An open guide disables nothing: selections, previews, and commitments all go through it, and its page follows the step the screen is on.
 
 ### 3.6.1 Study annotations (the inspect "i")
 
@@ -340,7 +340,9 @@ The introduction celebrates the **position, not a person**: no voice line, becau
 **Screen-help cards** — the corner "?" on each gameplay surface — run three beats: one sentence of purpose carrying the screen's stakes (the test: it survives with the title deleted); two-three sentences of goals and affordances in one breath; a slightly longer close holding only the concepts that change decisions.
 Previews teach the numbers (§1.1); the card holds the frame the numbers sit in.
 Copy lives in `client/src/copy/help.ts` and follows the §1.2 register and casing.
-Each screen's **guide** (`client/src/copy/guide.ts`) opens by itself the first time a Prince meets that screen, a moment after the screen is seen bare, and waits for its `?` after that; it points at the controls in turn and permits previews but no commitment.
+Each screen's **guide** (`client/src/copy/guide.ts`) opens by itself the first time a Prince meets that screen, a moment after the screen is seen bare, and waits for its `?` after that.
+It walks the player through the screen: one page for each choice the screen waits on, following the player's clicks, with nothing shown where the only control is Continue or New Run.
+It lasts until the player closes it or the screen changes.
 
 ### 3.7 Chrome
 
@@ -389,8 +391,8 @@ Below, between the SELF and OTHER labels: the encounter's ruler, the sentence th
 - **The ruler, the opening, and the rule.**
   The encounter's ruler ([MECHANICS.md §11](../mechanics/MECHANICS.md#11-encounter--map--run-flow)), named in its own colour — the colour its node had on the map — tucked into the corner between the wheels just above their lower edge.
   Beneath it hang one sentence in bone that opens the meeting, and under that one line stating how you gain Light here (*Gain Light from tension eased in the Other*), the rule in the ruler's colour and Light itself neutral.
-  The opening says what the Other seeks from this exchange and leaves the player's response unwritten; one sentence per ruler lives in `client/src/copy/encounter-openings.ts`, beside the rule lines.
-  Its job is to make the rule beneath it emotionally legible: what the Other wants is what the rule rewards.
+  The opening says what the ruling planet is, without repeating its name; one line per ruler lives in `client/src/copy/encounter-openings.ts`, beside the rule lines.
+  Its job is to make the rule beneath it legible: the rule reads as following from what the planet is.
   The number's meaning changes per node, so the rule is stated for the whole encounter, in every state, rather than discovered, and the opening holds with it, unchanged as turns and acting planets change, from entry through resolution.
 
 **Out:**
@@ -485,7 +487,7 @@ The chorus selects independently from the encounter ruler’s YAML corpus, with 
 The full passage is ready immediately, and the player can read for as long as they wish.
 Continue reveals the same initialized encounter, followed by its existing opening effects and first-time guide.
 Even an encounter resolved by entry Necessity waits at the chorus before its opening plays and normal advancement resumes.
-The map guide permits route previews while blocking travel.
+Travel goes through an open map guide, which ends with the map screen.
 The finished run's map remains noninteractive, without invitations to travel.
 
 ### 4.2.1 Determinism

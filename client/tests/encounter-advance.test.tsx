@@ -12,6 +12,7 @@ import { unlockedPlanets } from "@/game/unlocks";
 import { TIMINGS } from "@/svg/timings";
 import { playUISound } from "@/audio/engine";
 import { createStubPrince } from "./fixtures";
+import { GUIDE_COPY } from "@/copy/guide";
 
 vi.hoisted(() => { HTMLCanvasElement.prototype.getContext = () => null; });
 vi.mock("@/audio/engine", () => ({ playNecessityNote: vi.fn(), setTheme: vi.fn(), playCombust: vi.fn(), playStrike: vi.fn(), playUISound: vi.fn() }));
@@ -94,7 +95,11 @@ const get = (selector: string) => {
   if (!el) throw new Error(`Missing ${selector}`);
   return el;
 };
-const noteLabels = () => [...document.querySelectorAll(".guide-note .guide-note-label")].map((el) => el.textContent);
+const { planet: planetPage, verb: verbPage } = GUIDE_COPY.encounter;
+const optionPage = GUIDE_COPY.narrative.option;
+// The page's notes: the encounter's overview box is not one of them.
+const noteLabels = () =>
+  [...document.querySelectorAll(".guide-note:not(.guide-overview) .guide-note-label")].map((el) => el.textContent);
 const click = (el: Element) => act(() => el.dispatchEvent(new MouseEvent("click", { bubbles: true })));
 const advanceTime = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 function commit(verb = "Afflict") {
@@ -185,7 +190,7 @@ describe("encounter advancement", () => {
     const { prince, run, encounter } = relational(2);
     run.mapsCompleted = 0;
     mount(prince, false);
-    const guide = () => document.querySelector('[role="dialog"]');
+    const guide = () => document.querySelector(".guide-overlay");
     const opening = Math.max(encounter.necessity?.length ?? 0, encounter.selfNecessity?.length ?? 0) * perPlanet;
     expect(opening).toBeGreaterThan(TIMINGS.arrival.guide);
     advanceTime(opening - 1);
@@ -196,7 +201,7 @@ describe("encounter advancement", () => {
     advanceTime(TIMINGS.arrival.guide - 1);
     expect(guide()).toBeNull();
     advanceTime(1);
-    expect(guide()!.getAttribute("aria-label")).toBe("Read the encounter");
+    expect(guide()!.getAttribute("aria-label")).toBe("Choose a planet to respond");
   });
 
   it("sounds selection and commitment separately, and leaves repeated selection silent", () => {
@@ -246,16 +251,20 @@ describe("encounter advancement", () => {
     expect(loadPrince()!.numRelationalEncounters).toBe(65);
   });
 
-  it("keeps the guide on a finished encounter with only what is still on the board, and holds Continue while it is open", () => {
+  it("follows a turn with the guide open, then leaves a finished encounter without it", () => {
     const { prince } = relational();
     mount(prince);
-    commit();
-    settle();
     click(get('[aria-label="Study this encounter"]'));
-    expect(noteLabels()).toEqual(["Self", "Ruler and scoring"]);
-    click(get(".relational-continue"));
-    expect(loadPrince()!.runs[0]!.encounter).not.toBeNull();
-    click(document.querySelector(".guide-close")!);
+    expect(noteLabels()).toEqual([planetPage.moveEase.label, planetPage.choose.label]);
+    click(get('[data-guide="planet-self-moon"]'));
+    // The planet's panel mounts a render after the page that names it.
+    advanceTime(20);
+    expect(noteLabels()).toEqual([verbPage.actions.label, verbPage.ruler.label]);
+    click(Array.from(container.querySelectorAll(".ps-action")).find(el => el.textContent?.startsWith("Afflict"))!);
+    expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(true);
+    expect(document.querySelector(".guide-overlay")).toBeNull();
+    settle();
+    expect(container.querySelector('[aria-label="Study this encounter"]')).toBeNull();
     click(get(".relational-continue"));
     expect(container.querySelector('[data-screen="map"]')).not.toBeNull();
   });
@@ -289,16 +298,19 @@ describe("encounter advancement", () => {
     expect(loadPrince()!.numRelationalEncounters).toBe(65);
   });
 
-  it("keeps the house guide on a finished scene with only its house note", () => {
+  it("takes a house choice with the guide open and drops the guide once it is made", () => {
     const prince = createStubPrince();
     const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
     run.encounter = beginNarrativeEncounter({ run, house: 4, scenarioId: "home-libra-mara" });
     run.mapsCompleted = 1;
     prince.runs = [run];
     mount(prince);
-    click(get('[data-guide="option-3"]'));
     click(get('[aria-label="Study this scene"]'));
-    expect(noteLabels()).toEqual(["The house"]);
+    expect(noteLabels()).toEqual([optionPage.choose.label]);
+    click(get('[data-guide="option-3"]'));
+    expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(true);
+    expect(document.querySelector(".guide-overlay")).toBeNull();
+    expect(container.querySelector('[aria-label="Study this scene"]')).toBeNull();
   });
 
   it("keeps a house's scene after a choice and leaves on Continue once it has landed, without counting it", () => {

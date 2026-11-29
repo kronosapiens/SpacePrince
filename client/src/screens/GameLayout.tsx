@@ -99,7 +99,7 @@ export function GameLayout() {
         unlockedPlanets={unlocked}
         mode={isCasting ? "passive" : prince ? "inspect" : "preview"}
         invite={isTitle}
-        disabled={opening.active || (!isTitle && (guideOpen || isEncounter))}
+        disabled={opening.active || (!isTitle && isEncounter)}
         activePlanet={isCasting ? casting.currentRevealing : null}
         hideResolveArc={isTitle || isCasting}
         onReroll={isTitle && !prince ? reroll : undefined}

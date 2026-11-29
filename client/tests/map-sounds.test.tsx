@@ -95,7 +95,7 @@ describe("map feedback", () => {
     savePrince(prince);
     act(() => root.render(<GameTest path="/play" />));
     act(() => vi.advanceTimersByTime(TIMINGS.arrival.guide));
-    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.querySelector(".guide-overlay")).toBeNull();
     expect(container.querySelector('.screen-help-button')).not.toBeNull();
     expect(loadPrince()!.numRelationalEncounters).toBe(0);
   });
@@ -145,17 +145,5 @@ describe("map feedback", () => {
     expect(onSelectNode).toHaveBeenCalledOnce();
     expect(cues()).toEqual([]);
     expect(get(node).closest('[role="button"]')).toBeNull();
-  });
-
-  it("never sounds a commitment while the map guide blocks entering a node", () => {
-    const { prince, node } = setup();
-    act(() => root.render(<GameTest path="/play" />));
-    if (container.querySelector(".necessity-opening")) act(() => vi.runOnlyPendingTimers());
-    click('.screen-help-button');
-    vi.mocked(playUISound).mockClear();
-    click(node);
-    press(node, "Enter");
-    expect(cues()).toEqual([]);
-    expect(loadPrince()).toEqual(prince);
   });
 });

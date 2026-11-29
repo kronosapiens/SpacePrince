@@ -1488,14 +1488,13 @@
 }
 
 /* Guide overlay — one translucent tracing sheet laid over the live screen.
-   Taps advance the guide while its bar keeps explicit navigation.
-   The sheet catches clicks before they reach the game beneath it. */
+   The sheet takes no pointer events, so the game beneath it plays as usual;
+   only the close control does. */
 .guide-overlay {
   position: fixed;
   inset: 0;
   z-index: 240;
-  pointer-events: auto;
-  cursor: pointer;
+  pointer-events: none;
   isolation: isolate;
 }
 .guide-veil {
@@ -1538,11 +1537,12 @@
   position: absolute;
   width: max-content;
   max-width: 320px;
-  padding: 12px 20px 13px 21px;
+  padding: 12px 20px 13px;
   background:
     linear-gradient(135deg, rgba(201, 169, 106, 0.08), transparent 48%),
     rgba(11, 10, 15, 0.9);
-  border-left: 1px solid rgba(201, 169, 106, 0.82);
+  /* About half the outlines' strength, so they stay the brightest gold. */
+  border: 1px solid rgba(201, 169, 106, 0.42);
   border-radius: 8px; /* the outlines' BOX_RADIUS */
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.32);
   animation: guide-note-in 420ms var(--ease-out) both;
@@ -1562,82 +1562,51 @@
   font-size: 17px;
   line-height: 1.28;
 }
+/* The overview: words about the whole screen, centred beneath the element it
+   hangs from. Narrower than a note, so on the encounter it stays in the gap
+   between the two charts. */
+.guide-overview {
+  max-width: 240px;
+  padding: 11px 18px 12px;
+  text-align: center;
+}
 .guide-controls {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
-.guide-controls button {
-  pointer-events: auto;
-}
-/* Where the `?` was, so opening and closing swap one mark for another. */
-/* Where the `?` was, opened out: the way out where the `?` stood, then back
-   and forward — one pill with one border, top-left, so the eye never has to
-   find it. The notes are told its box and keep off it. */
+/* Where the `?` was, so opening and closing swap one mark for another. The
+   notes are told its box and keep off it. */
 .guide-bar {
   position: fixed;
   top: 20px;
   left: 24px;
   display: flex;
-  align-items: stretch;
-  padding: 0;
   border: 1px solid rgba(201, 169, 106, 0.55);
   border-radius: 999px;
   background: rgba(11, 10, 15, 0.9);
-  outline: none; /* takes focus on open so no button wears a ring until Tab */
+  outline: none; /* takes focus on open so the button wears no ring until Tab */
   pointer-events: auto;
-  cursor: default;
 }
-.guide-bar button {
-  border-radius: 999px;
-  font-family: var(--sans);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-indent: 0.14em; /* balances the trailing tracking, as the labels do */
-  text-transform: uppercase;
-  transition: background 160ms ease, color 160ms ease;
-}
-.guide-bar button:focus-visible {
-  outline: 1px solid var(--gold-hi);
-  outline-offset: -3px;
-}
-/* The pill's round left end, exactly where the `?` sat; it fills on hover. */
 .guide-close {
   width: 32px;
   height: 32px;
   border: 0;
+  border-radius: 999px;
   background: transparent;
   color: var(--gold);
+  font-family: var(--sans);
   font-size: 18px;
   line-height: 1;
-  text-indent: 0;
+  transition: background 160ms ease, color 160ms ease;
 }
 .guide-close:hover {
   background: var(--gold);
   color: var(--void);
 }
-/* Each step fills the pill's height, so the lit one sits flush in its end. */
-.guide-step {
-  min-width: 76px;
-  padding: 0 16px;
-  color: var(--mist);
-}
-.guide-step:hover:not(:disabled) {
-  color: var(--bone);
-}
-.guide-step.is-primary {
-  background: var(--bone);
-  color: var(--void);
-}
-/* Dark on gold under the pointer, like the close button — the general hover
-   rule above would otherwise lighten the label onto the lit fill. */
-.guide-step.is-primary:hover {
-  background: var(--gold-hi);
-  color: var(--void);
-}
-.guide-step:disabled {
-  cursor: default;
-  opacity: 0.28;
+.guide-close:focus-visible {
+  outline: 1px solid var(--gold-hi);
+  outline-offset: -3px;
 }
 .guide-mobile-card {
   display: none;
@@ -1690,8 +1659,8 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
   }
-  /* The phone's top band is the readouts', so the bar goes to the bottom
-     edge, under the note card. */
+  /* The phone's top band is the readouts', so the close control goes to the
+     bottom edge, under the note card. */
   .guide-bar {
     top: auto;
     bottom: calc(10px + env(safe-area-inset-bottom));
@@ -2413,5 +2382,5 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   }
   .info-card-help { right: 64px; }
   .city-row { min-height: var(--mobile-touch-size); }
-  .guide-bar button { min-width: var(--mobile-touch-size); min-height: var(--mobile-touch-size); }
+  .guide-close { min-width: var(--mobile-touch-size); min-height: var(--mobile-touch-size); }
 }

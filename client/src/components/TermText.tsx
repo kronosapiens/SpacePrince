@@ -4,13 +4,15 @@ import { PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
 
 /** Named quantities and actions keep their prose capitals; aspect and
  *  combust take the gold accent regardless of capitalization. */
-const NAMED_TERMS = new Set(["Resolve", "Fortune", "Light", "Afflict", "Testify"]);
+const NAMED_TERMS = new Set(["Resolve", "Fortune", "Light", "Afflict", "Affliction", "Testify", "Testimony"]);
 const MECHANIC_TERM_RE = /^(?:aspects?|combust(?:ed)?)$/i;
-/** The two verbs take their action colours, as on the action buttons, in
- *  place of the gold the other terms share. */
+/** The two verbs and their nouns take their action colours, as on the action
+ *  buttons, in place of the gold the other terms share. */
 const VERB_COLOR: Record<string, string> = {
   Afflict: VALENCE_COLOR.Affliction,
+  Affliction: VALENCE_COLOR.Affliction,
   Testify: VALENCE_COLOR.Testimony,
+  Testimony: VALENCE_COLOR.Testimony,
 };
 
 /** `{name}` slots a template leaves for a caller's value. */
@@ -28,11 +30,6 @@ export function TermText({ text, vars }: { text: string; vars?: Record<string, R
   return text.split(VAR_RE).map((part, i) => (
     <Fragment key={i}>{i % 2 === 1 ? vars?.[part] : emphasis(part)}</Fragment>
   ));
-}
-
-/** The same fill for a label, which is plain text rather than a node. */
-export function fillLabel(text: string, vars: Record<string, string | number>): string {
-  return text.replace(/\{(\w+)\}/g, (whole, name: string) => String(vars[name] ?? whole));
 }
 
 /** A planet's name in its own colour — the other accented run in guide copy. */
