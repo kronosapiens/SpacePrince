@@ -76,8 +76,8 @@ export const GUIDE_COPY = {
         body: "You travel a map gathering Light.",
       },
       reachable: {
-        label: "An encounter",
-        body: "**Choose** your next stage. Relational encounters put you in contact with another, while narrative encounters put you inside a story.",
+        label: "Choose your next encounter",
+        body: "Relational encounters put you face-to-face with another, while narrative encounters put you inside a story.",
       },
     },
   },
@@ -87,12 +87,12 @@ export const GUIDE_COPY = {
     close: "Close scene guide",
     overview: {
       label: "A narrative encounter",
-      body: "A scene in one of the twelve houses, the domains of a life. Seek ease, repair, and growth.",
+      body: "A scene in one of the twelve houses, the domains of a life. Here you may seek ease, repair, or growth.",
     },
     option: {
       choose: {
         label: "Choose your response",
-        body: "Choices may restore or revive planets, or increase their stats, in exchange for Light or tension.",
+        body: "Choices may restore or revive planets, or increase their stats, in exchange for Light or taking tension.",
       },
     },
     target: {
