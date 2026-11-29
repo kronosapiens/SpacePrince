@@ -37,30 +37,30 @@ export const GUIDE_COPY = {
     close: "Close encounter guide",
     overview: {
       label: "A relational encounter",
-      body: "An encounter between yourself and another. The actions of planets represent dynamics between people.",
+      body: "An encounter between yourself and another. The motions of planets represent dynamics between people.",
     },
     planet: {
       movePress: {
         label: "The other's action",
-        body: "Their {planet} will press your chart, creating {amount} tension via Afflict.",
+        body: "Their {planet} intends to press you, creating {amount} tension via Afflict. Their action is set, and will resolve after yours.",
       },
       moveEase: {
         label: "The other's action",
-        body: "Their {planet} will ease your chart, relieving {amount} tension via Testify.",
+        body: "Their {planet} intends to ease you, relieving {amount} tension via Testify. Their action is set, and will resolve after yours.",
       },
       choose: {
         label: "Choose a planet to respond",
-        body: "Choose a planet to receive their action, and send a response. The gray arc shows Resolve, the tension the planet can bear.",
+        body: "Choose which planet receives their action and sends a response. The gray arc shows Resolve, the tension the planet can bear.",
       },
     },
     verb: {
       actions: {
         label: "Choose your planet's response",
-        body: "Choose how your {own} responds to their {planet}. Afflict presses, creating tension, while Testify eases.",
+        body: "Choose how your planet responds. Afflict creates tension, reducing remaining Resolve, while Testify eases it.",
       },
       ruler: {
         label: "The ruling planet",
-        body: "A planet rules each encounter and decides what generates Light, your score.",
+        body: "This planet rules the encounter and decides what generates Light.",
       },
     },
   },
