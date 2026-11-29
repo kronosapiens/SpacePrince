@@ -1542,16 +1542,19 @@
   overflow: visible;
   pointer-events: none;
 }
+/* The glow is cast by the rings as their mask leaves them, so it sits on the
+   group outside the mask. */
+.guide-rings { filter: drop-shadow(0 0 5px rgba(201, 169, 106, 0.42)); }
 /* Dash and gap sum to the component's DASH_PERIOD, which sets each ring's
-   pathLength so the pattern closes on itself. */
+   pathLength so the pattern closes on itself. The stroke is twice the line's
+   width: the rings' mask keeps its outer half. */
 .guide-ring {
   fill: none;
   stroke: var(--gold);
-  stroke-width: 1;
+  stroke-width: 2;
   stroke-opacity: 0.82;
   stroke-dasharray: 3 5;
   stroke-dashoffset: 1.5;
-  filter: drop-shadow(0 0 5px rgba(201, 169, 106, 0.42));
   animation: guide-ring-in 520ms var(--ease-out) both;
 }
 .guide-leader {

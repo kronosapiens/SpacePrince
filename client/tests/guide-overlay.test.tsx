@@ -288,9 +288,9 @@ describe("guide placement", () => {
       />
     </>);
     act(() => root.render(tutorial(true)));
-    expect(document.querySelector(".guide-veil mask")).not.toBeNull();
+    expect(document.querySelector(".guide-veil > rect[mask]")).not.toBeNull();
     act(() => root.render(tutorial(false)));
-    expect(document.querySelector(".guide-veil mask")).toBeNull();
+    expect(document.querySelector(".guide-veil > rect[mask]")).toBeNull();
     expect(document.querySelector(".guide-ring")).not.toBeNull();
   });
 

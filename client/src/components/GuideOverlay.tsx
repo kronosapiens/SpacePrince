@@ -279,6 +279,16 @@ export function boxShape(rect: GuideRect, padX = 6, padY = 5, radius = BOX_RADIU
   };
 }
 
+/** A ring's path. Its stroke is drawn at twice the line's width and the rings'
+ *  mask keeps the outer half, so the path sits half a pixel inside the shape
+ *  and the line that shows lands on the shape's own edge. */
+function ringOf({ rect, radius }: GuideShape): GuideShape {
+  return {
+    rect: { ...rect, x: rect.x + 0.5, y: rect.y + 0.5, width: rect.width - 1, height: rect.height - 1 },
+    radius: Math.max(0, radius - 0.5),
+  };
+}
+
 /** The stroke's pathLength: the perimeter rounded to whole dash periods, so
  *  the pattern meets itself with no seam. */
 function dashPathLength(rect: GuideRect, radius: number) {
@@ -418,6 +428,7 @@ export function GuideOverlay({
   const [overviewSize, setOverviewSize] = useState<GuideSize | null>(null);
   const [barRect, setBarRect] = useState<GuideRect | null>(null);
   const maskId = `guide-mask-${useId().replace(/:/g, "")}`;
+  const ringMaskId = `${maskId}-rings`;
   const close = useCallback(() => {
     playUISound("dismiss");
     onClose();
@@ -586,6 +597,7 @@ export function GuideOverlay({
   }
 
   const paged = notes.length > 0;
+  const rings = layout.spots.filter((spot) => !spot.lift).map((spot) => ({ id: spot.id, ...ringOf(spot) }));
 
   return createPortal(
     // A click on the guide's own controls is not a click on the screen: React
@@ -626,19 +638,42 @@ export function GuideOverlay({
                 />
               </>
             )}
-            {layout.spots.filter((spot) => !spot.lift).map(({ id, rect, radius }) => (
-              <rect
-                key={id}
-                className="guide-ring"
-                x={rect.x}
-                y={rect.y}
-                width={rect.width}
-                height={rect.height}
-                rx={radius}
-                transform={turnOf(rect)}
-                pathLength={dashPathLength(rect, radius)}
-              />
-            ))}
+            {/* The mask hides every ring inside its own shape and inside any
+                other ringed shape, so shapes that overlap share one outline. */}
+            <defs>
+              <mask id={ringMaskId} maskUnits="userSpaceOnUse">
+                <rect width={viewport.width} height={viewport.height} fill="white" />
+                {rings.map(({ id, rect, radius }) => (
+                  <rect
+                    key={id}
+                    x={rect.x}
+                    y={rect.y}
+                    width={rect.width}
+                    height={rect.height}
+                    rx={radius}
+                    transform={turnOf(rect)}
+                    fill="black"
+                  />
+                ))}
+              </mask>
+            </defs>
+            <g className="guide-rings">
+              <g mask={`url(#${ringMaskId})`}>
+                {rings.map(({ id, rect, radius }) => (
+                  <rect
+                    key={id}
+                    className="guide-ring"
+                    x={rect.x}
+                    y={rect.y}
+                    width={rect.width}
+                    height={rect.height}
+                    rx={radius}
+                    transform={turnOf(rect)}
+                    pathLength={dashPathLength(rect, radius)}
+                  />
+                ))}
+              </g>
+            </g>
             {layout.placed.map(({ note, leader }) => leader && (
               <polyline
                 key={note.key}
