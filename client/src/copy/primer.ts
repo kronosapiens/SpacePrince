@@ -12,8 +12,8 @@ export const PRIMER_FRAMING: string[] = [
   "Your time and place of birth define your chart: seven planets, each in its place, in a pattern that is yours alone.",
   "**Space Prince** is a game about yourself, your relationships, and the inner architecture that sustains you.",
   "**You are a cosmic entity, traveling the universe gathering Light.**",
-  "On your journey, you will meet others: their planets act and yours answer. A planet can Afflict, creating tension, or Testify, easing it. A planet's Resolve is the tension it can bear.",
-  "Answer according to the circumstance, and you generate Light. At journey's end, your Light becomes a star in your sky.",
+  "On your way, you will encounter wondrous others and navigate strange circumstances.",
+  "Respond well, and you generate Light. At journey's end, your Light becomes a star in the sky.",
 ];
 
 /** The instruction above the cast form. */
