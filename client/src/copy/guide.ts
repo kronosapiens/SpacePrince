@@ -23,8 +23,9 @@
  *  A note runs two beats: the label names the thing, the body says what it is
  *  and what turns on it. A note is at most 30 words, label included
  *  (`tests/guide-copy.test.ts`).
- *  The encounter's `overview` is the box about the whole encounter, which
- *  sits in the gap between the two charts.
+ *  An `overview` is the box about a whole screen, which points at nothing: on
+ *  the encounter it sits in the gap between the two charts, in a house in the open
+ *  space above the scene's text.
  *  `{placeholders}` are filled by `TermText`'s `vars`:
  *    encounter — {planet} the Other's acting planet; {amount} the amount of
  *      its move; {own} the player's chosen planet
@@ -50,13 +51,13 @@ export const GUIDE_COPY = {
         body: "Their {planet} will ease your chart, relieving {amount} tension via Testify.",
       },
       choose: {
-        label: "Receive and respond",
+        label: "Choose a planet to respond",
         body: "**Choose** a planet to receive their action, and send a response. The gray arc shows Resolve, the tension a planet can bear.",
       },
     },
     verb: {
       actions: {
-        label: "Afflict or testify",
+        label: "Choose your planet's response",
         body: "**Choose** how your {own} responds to their {planet}. Afflict presses, creating tension, while Testify eases.",
       },
       ruler: {
@@ -84,20 +85,20 @@ export const GUIDE_COPY = {
   narrative: {
     open: "Study this scene",
     close: "Close scene guide",
+    overview: {
+      label: "A narrative encounter",
+      body: "A scene in one of the twelve houses, the domains of a life. Seek ease, repair, and growth.",
+    },
     option: {
-      house: {
-        label: "The house",
-        body: "You are in one of the twelve houses of your own chart, the domains of a life.",
-      },
       choose: {
-        label: "Choose",
-        body: "Something happens here; **choose** how to respond. Each choice says what it does to your planets and your Light.",
+        label: "Choose your response",
+        body: "Choices may restore or revive planets, or increase their stats, in exchange for Light or tension.",
       },
     },
     target: {
       planet: {
         label: "Choose a planet",
-        body: "This choice falls on one part of you. Click a planet, or the background to go back.",
+        body: "This choice affects one planet only. Choose a planet, or click away to go back.",
       },
     },
   },

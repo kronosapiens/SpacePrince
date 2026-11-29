@@ -275,7 +275,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
       <div className="narrative-column anim-surface-in">
         <div className="narrative-body" data-guide="narrative-scene">
           <div className="narrative-heading">
-            <svg className="narrative-coin" viewBox="-24 -24 48 48" aria-hidden="true">
+            <svg className="narrative-coin" data-guide="narrative-coin" viewBox="-24 -24 48 48" aria-hidden="true">
               <defs>
                 <radialGradient id="narrative-coin-glow">
                   <stop offset="0%" stopColor={PLANET_PRIMARY[rulerPlanet]} stopOpacity={HOUSE_COIN_GLOW.core} />
@@ -291,7 +291,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
               <span className="narrative-house-gloss">{house.gloss}</span>
             </div>
           </div>
-          <p>{scenario.text}</p>
+          <p data-guide="narrative-text">{scenario.text}</p>
           {resultText && <p>{resultText}</p>}
           {occupants && <p className="narrative-occupants">{occupants}</p>}
         </div>

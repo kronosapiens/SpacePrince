@@ -73,13 +73,19 @@ export interface GuideShapes {
   inwardWithin?: (anchor: string, rects: GuideRects) => GuideRect | undefined;
 }
 
-/** Words about the whole screen, which point at nothing: a box centred beneath
- *  the `data-guide` element `anchor` names, with no ring or leader. */
-export interface GuideOverview {
-  anchor: string;
-  label: string;
-  body: ReactNode;
+export interface GuideSize {
+  width: number;
+  height: number;
 }
+
+/** Words about the whole screen, which point at nothing: a box with no ring or
+ *  leader. It sits centred beneath the `data-guide` element `anchor` names, or
+ *  where `place` puts its top-left corner, worked out from the measured
+ *  elements (those `shapes.measure` lists) and the box's own size. */
+export type GuideOverview = { label: string; body: ReactNode } & (
+  | { anchor: string }
+  | { place: (rects: GuideRects, size: GuideSize) => GuidePoint | undefined }
+);
 
 export interface GuideOverlayProps {
   open: boolean;
@@ -93,6 +99,10 @@ export interface GuideOverlayProps {
   /** Stays while the pages turn and while a page has no notes; the notes keep
    *  clear of it. */
   overview?: GuideOverview;
+  /** Dim everything the notes do not light. False on a page where the whole
+   *  screen matters: nothing is dimmed, and the notes' targets keep their
+   *  rings. Defaults to true. */
+  dimmed?: boolean;
   shapes?: GuideShapes;
   /** aria-label for the `?` trigger. */
   openLabel: string;
@@ -100,11 +110,6 @@ export interface GuideOverlayProps {
   closeLabel: string;
   onOpen: () => void;
   onClose: () => void;
-}
-
-interface GuideSize {
-  width: number;
-  height: number;
 }
 
 const NOTE_WIDTH = 320;
@@ -395,6 +400,7 @@ export function GuideOverlay({
   label,
   notes,
   overview,
+  dimmed = true,
   shapes,
   openLabel,
   closeLabel,
@@ -417,7 +423,8 @@ export function GuideOverlay({
     onClose();
   }, [onClose]);
 
-  const overviewAnchor = overview?.anchor;
+  const overviewAnchor = overview && "anchor" in overview ? overview.anchor : undefined;
+  const overviewPlace = overview && "place" in overview ? overview.place : undefined;
   const litIds = useMemo(
     () => Array.from(new Set(notes.flatMap((note) => note.spotlights ?? [note.anchor]))),
     [notes],
@@ -500,9 +507,12 @@ export function GuideOverlay({
     });
     const under = overviewAnchor ? rectOf(overviewAnchor, rects) : null;
     const boxSize = overviewSize ?? { width: OVERVIEW_WIDTH, height: NOTE_HEIGHT };
+    const corner = overviewPlace?.(rects, boxSize);
     const overviewRect: GuideRect | null = under
       ? { x: center(under).x - boxSize.width / 2, y: under.y + under.height + OVERVIEW_GAP, ...boxSize }
-      : null;
+      : corner
+        ? clampRect({ ...corner, ...boxSize }, viewport)
+        : null;
     const hard: GuideRect[] = [
       ...(barRect ? [barRect] : []),
       ...(overviewRect ? [overviewRect] : []),
@@ -529,7 +539,7 @@ export function GuideOverlay({
       return [{ note, rect, leader }];
     });
     return { spots, placed, overviewRect };
-  }, [notes, litIds, rects, sizes, viewport, shapes, barRect, overviewAnchor, overviewSize]);
+  }, [notes, litIds, rects, sizes, viewport, shapes, barRect, overviewAnchor, overviewPlace, overviewSize]);
 
   useEffect(() => {
     if (!open) return;
@@ -589,29 +599,33 @@ export function GuideOverlay({
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <defs>
-              <mask id={maskId} maskUnits="userSpaceOnUse">
-                <rect width={viewport.width} height={viewport.height} fill="white" />
-                {layout.spots.map(({ id, rect, radius }) => (
-                  <rect
-                    key={id}
-                    x={rect.x}
-                    y={rect.y}
-                    width={rect.width}
-                    height={rect.height}
-                    rx={radius}
-                    transform={turnOf(rect)}
-                    fill="black"
-                  />
-                ))}
-              </mask>
-            </defs>
-            <rect
-              width={viewport.width}
-              height={viewport.height}
-              fill="rgba(11, 10, 15, 0.64)"
-              mask={`url(#${maskId})`}
-            />
+            {dimmed && (
+              <>
+                <defs>
+                  <mask id={maskId} maskUnits="userSpaceOnUse">
+                    <rect width={viewport.width} height={viewport.height} fill="white" />
+                    {layout.spots.map(({ id, rect, radius }) => (
+                      <rect
+                        key={id}
+                        x={rect.x}
+                        y={rect.y}
+                        width={rect.width}
+                        height={rect.height}
+                        rx={radius}
+                        transform={turnOf(rect)}
+                        fill="black"
+                      />
+                    ))}
+                  </mask>
+                </defs>
+                <rect
+                  width={viewport.width}
+                  height={viewport.height}
+                  fill="rgba(11, 10, 15, 0.64)"
+                  mask={`url(#${maskId})`}
+                />
+              </>
+            )}
             {layout.spots.filter((spot) => !spot.lift).map(({ id, rect, radius }) => (
               <rect
                 key={id}

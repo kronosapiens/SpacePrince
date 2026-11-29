@@ -248,6 +248,52 @@ describe("guide placement", () => {
     expect(top >= 232 + 8 || top + 88 <= 144 - 8 || left >= 920 + 8 || left + 240 <= 680 - 8).toBe(true);
   });
 
+  it("puts an overview where its own placement says, from the measured elements", () => {
+    vi.stubGlobal("innerWidth", 1600);
+    vi.stubGlobal("innerHeight", 1000);
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(240);
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(88);
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      return this.dataset.guide === "coin" ? new DOMRect(800, 100, 76, 76) : new DOMRect();
+    });
+    act(() => root.render(<>
+      <div data-guide="coin" />
+      <GuideOverlay
+        open page="scene" label="Scene" notes={[]}
+        shapes={{ measure: ["coin"] }}
+        overview={{
+          label: "The screen", body: "About the screen",
+          // Its right edge 30px left of the coin, its top level with the coin's.
+          place: (rects, size) => rects.coin && { x: rects.coin.x - 30 - size.width, y: rects.coin.y },
+        }}
+        openLabel="Open guide" closeLabel="Close guide"
+        onOpen={() => {}} onClose={() => {}}
+      />
+    </>));
+    const overview = document.querySelector<HTMLElement>(".guide-overview")!;
+    expect([overview.style.left, overview.style.top]).toEqual(["530px", "100px"]);
+  });
+
+  it("leaves the screen undimmed on a page that asks for it, keeping the rings", () => {
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      return this.dataset.guide === "target" ? new DOMRect(300, 300, 200, 44) : new DOMRect();
+    });
+    const tutorial = (dimmed: boolean) => (<>
+      <div data-guide="target" />
+      <GuideOverlay
+        open page="scene" label="Scene" dimmed={dimmed}
+        notes={[{ key: "note", anchor: "target", placement: "bottom", label: "Note", body: "Explanation" }]}
+        openLabel="Open guide" closeLabel="Close guide"
+        onOpen={() => {}} onClose={() => {}}
+      />
+    </>);
+    act(() => root.render(tutorial(true)));
+    expect(document.querySelector(".guide-veil mask")).not.toBeNull();
+    act(() => root.render(tutorial(false)));
+    expect(document.querySelector(".guide-veil mask")).toBeNull();
+    expect(document.querySelector(".guide-ring")).not.toBeNull();
+  });
+
   it("stops avoiding an area when the next screen no longer highlights it", () => {
     vi.stubGlobal("innerWidth", 1600);
     vi.stubGlobal("innerHeight", 1000);

@@ -306,7 +306,7 @@ describe("encounter advancement", () => {
     prince.runs = [run];
     mount(prince);
     click(get('[aria-label="Study this scene"]'));
-    expect(noteLabels()).toEqual([optionPage.house.label, optionPage.choose.label]);
+    expect(noteLabels()).toEqual([optionPage.choose.label]);
     click(get('[data-guide="option-3"]'));
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(true);
     expect(document.querySelector(".guide-overlay")).toBeNull();
