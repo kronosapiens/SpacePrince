@@ -2,6 +2,7 @@ import { PLANETS } from "@/game/data";
 import type { PlanetName } from "@/game/types";
 import { CHART_SIZE } from "@/svg/viewbox";
 import {
+  boxShape,
   center,
   circleRect,
   crispRect,
@@ -27,6 +28,14 @@ export const CORONA_REACH = 86;
  *  past the line's ends. */
 const ASPECT_BREADTH = 14;
 const ASPECT_OVERRUN = 4;
+
+/** The outline round a planet's panel, and round a map node's card, which
+ *  wears the same card: concentric with it (the card's 14px corner plus the
+ *  padding). */
+const CARD_PAD = 8;
+export function cardShape(rect: GuideRect): GuideShape {
+  return boxShape(rect, CARD_PAD, CARD_PAD, 14 + CARD_PAD);
+}
 
 /** Whole wheels lift through the veil without a ring of their own.
  *  Notes may sit over the wheel while keeping its planets clear. */

@@ -492,7 +492,7 @@ The chorus selects independently from the encounter ruler’s YAML corpus, with 
 The full passage is ready immediately, and the player can read for as long as they wish.
 Continue reveals the same initialized encounter, followed by its existing opening effects and first-time guide.
 Even an encounter resolved by entry Necessity waits at the chorus before its opening plays and normal advancement resumes.
-Travel goes through an open map guide, which ends with the map screen; while a card is pinned the guide's page clears.
+Travel goes through an open map guide, which ends with the map screen; while a card is pinned the guide turns to a page on that card.
 The finished run's map remains noninteractive, without invitations to travel.
 
 ### 4.2.1 Determinism

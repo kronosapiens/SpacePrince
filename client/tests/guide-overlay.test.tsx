@@ -214,6 +214,38 @@ describe("guide placement", () => {
     expect(top + 110).toBeLessThanOrEqual(box.y + box.height);
   });
 
+  it("keeps a note off an area the screen asks it to avoid", () => {
+    vi.stubGlobal("innerWidth", 1600);
+    vi.stubGlobal("innerHeight", 1000);
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(320);
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(110);
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      return this.dataset.guide === "target" ? new DOMRect(700, 300, 200, 44) : new DOMRect();
+    });
+    // Under the target, where a note that prefers the bottom would sit.
+    const area = { x: 600, y: 360, width: 400, height: 200 };
+    const tutorial = (avoid: boolean) => (<>
+      <div data-guide="target" />
+      <GuideOverlay
+        open page="scene" label="Scene"
+        notes={[{ key: "note", anchor: "target", placement: "bottom", label: "Note", body: "Explanation" }]}
+        shapes={avoid ? { avoid: () => [area] } : undefined}
+        openLabel="Open guide" closeLabel="Close guide"
+        onOpen={() => {}} onClose={() => {}}
+      />
+    </>);
+    const covers = () => {
+      const note = document.querySelector<HTMLElement>(".guide-note")!;
+      const left = Number.parseFloat(note.style.left);
+      const top = Number.parseFloat(note.style.top);
+      return left < area.x + area.width && left + 320 > area.x && top < area.y + area.height && top + 110 > area.y;
+    };
+    act(() => root.render(tutorial(false)));
+    expect(covers()).toBe(true);
+    act(() => root.render(tutorial(true)));
+    expect(covers()).toBe(false);
+  });
+
   it("keeps an overview centred beneath its anchor, with or without notes", () => {
     vi.stubGlobal("innerWidth", 1600);
     vi.stubGlobal("innerHeight", 1000);

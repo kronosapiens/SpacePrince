@@ -532,6 +532,14 @@ export function Chart(props: ChartProps) {
         </g>
       )}
 
+      {/* Where the panel opens, marked for the guide, which keeps its notes off it. */}
+      {side && statsPanelReserveActions && (
+        <rect data-guide={`panel-slot-${side}`}
+          x={panelPlacement.cx - PLANET_STATS_PANEL_W / 2} y={panelPlacement.cy - panelHeight / 2}
+          width={PLANET_STATS_PANEL_W} height={panelHeight}
+          fill="none" pointerEvents="none" />
+      )}
+
       {/* Stats panel last = highest z. When it clashes with a planet in a busy
           chart, the panel sits on top — it's the focused read. */}
       {!mobile && panel}

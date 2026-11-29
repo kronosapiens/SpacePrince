@@ -4,6 +4,7 @@ import { GUIDE_COPY } from "@/copy/guide";
 import { INSTRUCTION } from "@/copy/instruction";
 import { eligibleNext } from "@/game/map-gen";
 import { TermText } from "@/components/TermText";
+import { cardShape } from "@/components/chart-guide";
 import {
   center,
   circleRect,
@@ -19,6 +20,9 @@ interface MapGuideProps {
   open: boolean;
   /** The map is waiting on the player's choice; otherwise the page clears. */
   choosing: boolean;
+  /** The node whose card is pinned: the page turns from choosing a node to
+   *  its card. */
+  pinned: string | null;
   map: MapState;
   onOpen: () => void;
   onClose: () => void;
@@ -36,6 +40,12 @@ function nodeAnchor(id: string) {
   return `node-${id}`;
 }
 
+/** The pinned card, and where the diagram marks a node's card as opening. */
+const CARD = "node-card";
+function slotAnchor(id: string) {
+  return `card-slot-${id}`;
+}
+
 /** A circle of `NODE_REACH` map units around a node's disc. The disc's box
  *  excludes its stroke, so its width is exactly the disc's diameter. */
 function nodeCircle(id: string, rects: GuideRects): GuideRect | null {
@@ -45,20 +55,25 @@ function nodeCircle(id: string, rects: GuideRects): GuideRect | null {
   return circleRect(center(disc), NODE_REACH * scale);
 }
 
-const SHAPES: GuideShapes = {
-  // The diagram itself: nothing points at it, but observing it re-measures
-  // every node when the map resizes.
-  measure: ["map"],
-  shape: (id, rects) => {
-    const circle = id.startsWith("node-") ? nodeCircle(id, rects) : null;
-    return circle ? { rect: circle, radius: circle.width / 2 } : undefined;
-  },
-};
+export function MapGuide({ open, choosing, pinned, map, onOpen, onClose }: MapGuideProps) {
+  const reachable = useMemo(
+    () => eligibleNext(map.graph, map.currentNodeId, map.visitedNodeIds),
+    [map],
+  );
 
-export function MapGuide({ open, choosing, map, onOpen, onClose }: MapGuideProps) {
   const notes = useMemo<GuideNote[]>(() => {
     if (!choosing) return [];
-    const reachable = eligibleNext(map.graph, map.currentNodeId, map.visitedNodeIds);
+    if (pinned) {
+      return [
+        {
+          key: "kind",
+          anchor: CARD,
+          placement: "bottom",
+          label: COPY.card.kind.label,
+          body: <TermText text={COPY.card.kind.body} />,
+        },
+      ];
+    }
 
     const mapNotes: GuideNote[] = [
       {
@@ -81,15 +96,34 @@ export function MapGuide({ open, choosing, map, onOpen, onClose }: MapGuideProps
       });
     }
     return mapNotes;
-  }, [choosing, map]);
+  }, [choosing, pinned, map, reachable]);
+
+  const shapes = useMemo<GuideShapes>(() => {
+    const slots = reachable.map(slotAnchor);
+    return {
+      // The diagram itself: nothing points at it, but observing it re-measures
+      // every node when the map resizes.
+      measure: ["map", ...slots],
+      shape: (id, rects) => {
+        if (id === CARD) return rects[id] ? cardShape(rects[id]) : undefined;
+        const circle = id.startsWith("node-") ? nodeCircle(id, rects) : null;
+        return circle ? { rect: circle, radius: circle.width / 2 } : undefined;
+      },
+      // A node under the pointer opens its card there. Once a card is pinned
+      // no other opens, and the notes keep off the pinned one as it stands.
+      avoid: (rects) => (pinned ? [] : slots.flatMap((id) => (rects[id] ? [rects[id]] : []))),
+    };
+  }, [reachable, pinned]);
 
   return (
     <GuideOverlay
       open={open}
-      page="node"
+      // One page per pinned node: pinning another moves the card, and a new
+      // page is what makes the overlay measure it again.
+      page={pinned ? `card-${pinned}` : "node"}
       label={INSTRUCTION.map.node}
       notes={notes}
-      shapes={SHAPES}
+      shapes={shapes}
       openLabel={COPY.open}
       closeLabel={COPY.close}
       onOpen={onOpen}

@@ -12,6 +12,7 @@ import { createStubPrince } from "./fixtures";
 import { GameTest } from "./game-layout";
 import { RESOLVE_ARC_R } from "@/svg/viewbox";
 import { TIMINGS } from "@/svg/timings";
+import { GUIDE_COPY } from "@/copy/guide";
 
 vi.hoisted(() => { HTMLCanvasElement.prototype.getContext = () => null; });
 vi.mock("@/audio/engine", () => ({ playNecessityNote: vi.fn(),
@@ -169,6 +170,28 @@ describe("shared player chart", () => {
     expect(playerChart()).toBe(chart);
     expect(planetPositions()).not.toEqual(positions);
     expect(frame).not.toHaveBeenCalled();
+  });
+});
+
+describe("map guide", () => {
+  it("turns to the pinned card's page and back", () => {
+    const prince = createStubPrince();
+    const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+    const node = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
+    run.map.rolledNodes[node] = { kind: "narrative", house: 4 };
+    prince.runs = [run];
+    savePrince(prince);
+    act(() => root.render(<GameTest path="/play" />));
+    if (container.querySelector(".necessity-opening")) act(() => vi.runOnlyPendingTimers());
+
+    const noteLabels = () => [...document.querySelectorAll(".guide-notes .guide-note-label")].map((el) => el.textContent);
+    const nodePage = [GUIDE_COPY.map.node.here.label, GUIDE_COPY.map.node.reachable.label];
+    click('[aria-label="Study this map"]');
+    expect(noteLabels()).toEqual(nodePage);
+    click(`[data-guide="node-${node}"]`);
+    expect(noteLabels()).toEqual([GUIDE_COPY.map.card.kind.label]);
+    click(`[data-guide="node-${node}"]`);
+    expect(noteLabels()).toEqual(nodePage);
   });
 });
 

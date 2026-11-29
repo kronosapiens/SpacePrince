@@ -18,20 +18,41 @@ interface MapNodeCardProps {
   onEnter?: () => void;
 }
 
+/** Where a node's card sits: outward from a side pillar, and to the left of a
+ *  centre node. `box` is the pinned card's, in the card's own units. */
+function cardFrame(node: PositionedNode, kind: NodeContent["kind"]) {
+  const side = node.pillar === "R" ? 1 : -1;
+  const height = NODE_CARD.height[kind];
+  return {
+    transform: `translate(${node.x + side * (NODE_R + NODE_CARD.gap)}, ${node.y}) scale(${NODE_CARD.scale})`,
+    box: { x: side > 0 ? 0 : -NODE_CARD.width, y: -height / 2, width: NODE_CARD.width, height },
+  };
+}
+
+/** The place a node's card opens, marked for the map guide, which keeps its
+ *  notes off it. */
+export function MapNodeCardSlot({ node, content }: Pick<MapNodeCardProps, "node" | "content">) {
+  const { transform, box } = cardFrame(node, content.kind);
+  return (
+    <g transform={transform}>
+      <rect data-guide={`card-slot-${node.id}`} {...box} fill="none" pointerEvents="none" />
+    </g>
+  );
+}
+
 /** The card beside a reachable node: the kind of encounter, and its ruler or
  *  its house. An HTML card in a `<foreignObject>` wearing the planet panel's
  *  classes (PlanetStatsPanel), so the two are one kind of thing. */
 export function MapNodeCard({ node, content, ruler, color, onEnter }: MapNodeCardProps) {
-  // Outward from a side pillar. A centre node's card opens to the left, away
-  // from the map guide's notes, which hang to the right of their nodes.
-  const side = node.pillar === "R" ? 1 : -1;
-  const height = NODE_CARD.height[content.kind];
+  const { transform, box } = cardFrame(node, content.kind);
   const house = content.kind === "narrative" ? HOUSES[content.house - 1]! : null;
   return (
-    <g transform={`translate(${node.x + side * (NODE_R + NODE_CARD.gap)}, ${node.y}) scale(${NODE_CARD.scale})`}>
-      <foreignObject className="map-node-fo"
-        x={side > 0 ? 0 : -NODE_CARD.width} y={-height / 2} width={NODE_CARD.width} height={height}>
-        <div className={`ps-card map-node-card${onEnter ? " is-pinned" : ""}`} onClick={(e) => e.stopPropagation()}>
+    <g transform={transform}>
+      <foreignObject className="map-node-fo" {...box}>
+        {/* Pinned, the card is what the map guide's second page points at. */}
+        <div className={`ps-card map-node-card${onEnter ? " is-pinned" : ""}`}
+          data-guide={onEnter ? "node-card" : undefined}
+          onClick={(e) => e.stopPropagation()}>
           <div className="ps-content">
             <div className="ps-title">
               <div className="map-node-kind">{MAP_COPY.kind[content.kind]}</div>

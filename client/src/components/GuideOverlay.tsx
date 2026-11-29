@@ -71,6 +71,9 @@ export interface GuideShapes {
   /** For `inward` notes: the box the note stays inside; `undefined` falls back
    *  to the `top` order. */
   inwardWithin?: (anchor: string, rects: GuideRects) => GuideRect | undefined;
+  /** Areas the notes keep clear of without lighting them: where a card the
+   *  screen may open would sit. */
+  avoid?: (rects: GuideRects) => GuideRect[];
 }
 
 export interface GuideSize {
@@ -531,6 +534,7 @@ export function GuideOverlay({
         ...(!spot.lift ? [boundsOf(spot.rect)] : []),
         ...(spot.obstacles ?? []),
       ]),
+      ...(shapes?.avoid?.(rects) ?? []),
     ];
     const placed = notes.flatMap((note) => {
       const anchor = rectOf(note.anchor, rects);

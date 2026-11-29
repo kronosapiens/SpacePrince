@@ -5,6 +5,7 @@ import type { PlanetName, Polarity } from "@/game/types";
 import { planetName, TermText } from "@/components/TermText";
 import {
   aspectAnchor,
+  cardShape,
   chartGlyphs,
   chartShape,
   CORONA_REACH,
@@ -14,7 +15,6 @@ import {
   WHEELS,
 } from "@/components/chart-guide";
 import {
-  boxShape,
   center,
   GuideOverlay,
   rectOf,
@@ -53,10 +53,8 @@ const OVERVIEW = {
   body: <TermText text={COPY.overview.body} />,
 };
 
-/** The panel's outline is concentric with its card (the card's 14px plus the
- *  padding). */
-const PANEL_PAD = 8;
-const PANEL_RADIUS = 14 + PANEL_PAD;
+/** Where the chart marks the panel's place on the player's wheel. */
+const PANEL_SLOT = "panel-slot-self";
 
 /** The chart's shapes first; past them, the planet's panel, which wants its
  *  own padding. */
@@ -66,7 +64,7 @@ function encounterShape(id: string, rects: GuideRects, reachOf: (id: string) => 
 
   const rect = rectOf(id, rects);
   if (!rect) return undefined;
-  if (id === "planet-panel") return boxShape(rect, PANEL_PAD, PANEL_PAD, PANEL_RADIUS);
+  if (id === "planet-panel") return cardShape(rect);
   return undefined;
 }
 
@@ -150,8 +148,11 @@ export function RelationalGuide({
     const reachOf = (id: string) => (id === actingId ? CORONA_REACH : PLANET_REACH);
 
     return {
-      measure: [...WHEELS, ...chartGlyphs("self"), ...chartGlyphs("other")],
+      measure: [...WHEELS, ...chartGlyphs("self"), ...chartGlyphs("other"), PANEL_SLOT],
       shape: (id, rects) => encounterShape(id, rects, reachOf),
+      // A planet under the pointer opens its panel there. Once a planet is
+      // selected the panel is lit, and the notes keep off it as it stands.
+      avoid: (rects) => (!selected && rects[PANEL_SLOT] ? [rects[PANEL_SLOT]] : []),
       // Above or below according to which half of its wheel the planet sits
       // in, so the note leaves the wheel rather than crossing it.
       outwardFrom: (anchor, rects): GuidePoint | undefined => {
@@ -160,7 +161,7 @@ export function RelationalGuide({
       },
       inwardWithin: (anchor, rects) => rects[wheelOf(anchor)],
     };
-  }, [opponentPlanet]);
+  }, [opponentPlanet, selected]);
 
   return (
     <GuideOverlay

@@ -138,8 +138,8 @@ export function MapScreen() {
       {!runOver && !waiting && (
         <MapGuide
           open={guideOpen}
-          // A pinned card waits on its one button, which has no page.
-          choosing={!openingActive && !pinnedNodeId}
+          choosing={!openingActive}
+          pinned={pinnedNodeId}
           map={run.map}
           onOpen={openGuide}
           onClose={() => setGuideOpen(false)}

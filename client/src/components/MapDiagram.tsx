@@ -4,7 +4,7 @@ import { layoutNodes, eligibleNext, ROOT_NODE_ID } from "@/game/map-gen";
 import { nodeRuler } from "@/game/map-content";
 import { HOUSES } from "@/data/houses";
 import { HouseCoin, romanHouse } from "@/components/HouseCoin";
-import { MapNodeCard } from "@/components/MapNodeCard";
+import { MapNodeCard, MapNodeCardSlot } from "@/components/MapNodeCard";
 import { NEUTRAL, PLANET_PRIMARY } from "@/svg/palette";
 import { FORTUNE_STYLE, HOUSE_BORDER, MAP_PADDING, NODE_GLOW, NODE_R, NODE_RING } from "@/svg/map-style";
 import { hexagramPoints } from "@/svg/geometry";
@@ -304,6 +304,10 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
       <defs>{edgeDefs}{haloDefs}</defs>
       {edgeEls}
       {nodeEls}
+      {onSelectNode && positioned.map((n) => {
+        const content = map.rolledNodes[n.id];
+        return eligible.has(n.id) && content ? <MapNodeCardSlot key={`slot-${n.id}`} node={n} content={content} /> : null;
+      })}
       {cardNode && cardContent && (
         <MapNodeCard
           node={cardNode}

@@ -82,6 +82,12 @@ export const GUIDE_COPY = {
       },
       reachable: {
         label: "Choose your next encounter",
+        body: "The glowing circles are where you can go next. Choose one to see what it holds.",
+      },
+    },
+    card: {
+      kind: {
+        label: "This encounter",
         body: "Relational encounters put you face-to-face with another, while narrative encounters put you inside a story.",
       },
     },
