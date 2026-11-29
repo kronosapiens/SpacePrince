@@ -45,11 +45,11 @@ export const GUIDE_COPY = {
     planet: {
       movePress: {
         label: "The other's action",
-        body: "Their {planet} intends to press you, creating {amount} tension via Afflict. Their action is set, and will resolve after yours.",
+        body: "Their {planet} intends to press you, creating tension through Afflict. Their action is fixed, and will resolve after yours.",
       },
       moveEase: {
         label: "The other's action",
-        body: "Their {planet} intends to ease you, relieving {amount} tension via Testify. Their action is set, and will resolve after yours.",
+        body: "Their {planet} intends to ease you, relieving tension through Testify. Their action is fixed, and will resolve after yours.",
       },
       choose: {
         label: "Choose a planet to respond",

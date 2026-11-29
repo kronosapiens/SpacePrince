@@ -9,11 +9,11 @@
 
 export const PRIMER_FRAMING: string[] = [
   "Astrology is one of humanity's oldest systems of knowledge. For millennia, people have made meaning through the stars.",
-  "Your time and place of birth define your chart: seven planets, each in its place, in a pattern that is yours alone.",
   "**Space Prince** is a game about yourself, your relationships, and the inner architecture that sustains you.",
-  "**You are a cosmic entity, traveling the universe gathering Light.**",
-  "On your way, you will encounter wondrous others and navigate strange circumstances.",
-  "Respond well, and you generate Light. At journey's end, your Light becomes a star in the sky.",
+  "Your **time** and **place of birth** define your chart: seven planets, each in its place, in a pattern that is yours alone.",
+  "**Your chart is the vehicle for a cosmic journey.**",
+  "Along the way, you will encounter wondrous others and navigate strange circumstances.",
+  "Respond well, and you generate Light. At each journey's end, your Light becomes a star in the sky.",
 ];
 
 /** The instruction above the cast form. */
