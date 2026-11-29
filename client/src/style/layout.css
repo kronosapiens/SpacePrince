@@ -507,6 +507,43 @@
   .map-content { height: auto; overflow: visible; }
   .map-diagram-wrap { flex: none; height: min(600px, 75svh); min-height: 0; }
 }
+/* The card beside a reachable node (MapNodeCard): the planet panel's card and
+   action button (`.ps-*`, below) around its own lines. The box it sits
+   in reserves the pinned height and takes no pointer, and the card takes one
+   only once pinned, so a card under the pointer never hides the map from it. */
+.map-node-fo { overflow: visible; pointer-events: none; }
+/* Over `.ps-card`'s full height: this card is as tall as its lines. */
+.ps-card.map-node-card { height: auto; }
+.map-node-card.is-pinned { pointer-events: auto; }
+/* Sentence case, as the panel sets its other labels: in the panel's capitals
+   the kind of encounter overruns the card. */
+.map-node-kind {
+  font-size: 22px;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+/* The house as the scene's heading names it (`.narrative-house`). */
+.map-node-house {
+  font-size: 26px;
+  letter-spacing: 0.01em;
+  color: var(--bone);
+  white-space: nowrap;
+}
+.map-node-gloss {
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--mist);
+}
+/* The panel fills an action while its effect is previewed; this button has
+   nothing to preview, so the pointer or focus fills it. */
+.map-node-card .ps-action:is(:hover, :focus-visible) {
+  background: var(--vc);
+  color: var(--void);
+  filter: drop-shadow(0 0 8px var(--vc));
+  transform: none;
+}
 
 /* ── Relational ────────────────────────────────────────────────────────────── */
 

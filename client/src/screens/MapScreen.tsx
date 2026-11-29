@@ -36,6 +36,7 @@ export function MapScreen() {
   const { guideOpen, setGuideOpen, openingActive } = useOutletContext<GameLayoutContext>();
   const { current: card, enqueueCard } = useInfoCards();
   const [crossing, setCrossing] = useState<"close" | "arrive" | null>(null);
+  const [pinned, setPinned] = useState<string | null>(null);
   const runOver = !!prince && !!run && isOver(run, prince.chart, prince.numRelationalEncounters);
   const finished = !!prince && !!run && shouldRolloverMap(run, prince.chart, prince.numRelationalEncounters);
   const lastMap = !!run && run.mapsCompleted >= MAPS_PER_RUN - 1;
@@ -66,17 +67,36 @@ export function MapScreen() {
     if (princeRuler) setTheme(princeRuler, "map");
   }, [princeRuler]);
 
-  const handleNodeSelect = useCallback(
+  // Travel waits on the player: a reachable node's card can be pinned and entered.
+  const travelling = !runOver && !openingActive;
+  const pinnedNodeId = travelling ? pinned : null;
+  const pinNode = useCallback((nodeId: string | null) => {
+    playUISound(nodeId ? "select" : "dismiss");
+    setPinned(nodeId);
+  }, []);
+
+  const handleNodeEnter = useCallback(
     (nodeId: string) => {
-      if (!run || !prince || runOver || openingActive) return;
+      if (!run || !prince || !travelling) return;
       // The guide lasts until the screen changes; the map is this surface
       // again on return, so travelling closes it.
       setGuideOpen(false);
+      setPinned(null);
       enterNode(nodeId);
       playUISound("commit");
     },
-    [run, prince, runOver, openingActive, enterNode, setGuideOpen],
+    [run, prince, travelling, enterNode, setGuideOpen],
   );
+
+  // Escape closes an open guide first, and leaves the pin as it stands.
+  useEffect(() => {
+    if (!pinnedNodeId || guideOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") pinNode(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [pinnedNodeId, guideOpen, pinNode]);
 
   // The seventh map ends the run in place, and queues the card its star arrives on.
   useEffect(() => {
@@ -118,7 +138,8 @@ export function MapScreen() {
       {!runOver && !waiting && (
         <MapGuide
           open={guideOpen}
-          choosing={!openingActive}
+          // A pinned card waits on its one button, which has no page.
+          choosing={!openingActive && !pinnedNodeId}
           map={run.map}
           onOpen={openGuide}
           onClose={() => setGuideOpen(false)}
@@ -127,9 +148,15 @@ export function MapScreen() {
       {!guideOpen && !openingActive && !runOver && !waiting && (
         <Instruction text={INSTRUCTION.map.node} />
       )}
-      <div className={`map-content ${motion}`}>
+      <div className={`map-content ${motion}`} onClick={pinnedNodeId ? () => pinNode(null) : undefined}>
         <div className="map-diagram-wrap">
-          <MapDiagram map={run.map} unlockedPlanets={playerUnlocked} onSelectNode={runOver || openingActive ? undefined : handleNodeSelect} />
+          <MapDiagram
+            map={run.map}
+            unlockedPlanets={playerUnlocked}
+            pinnedNodeId={pinnedNodeId}
+            onSelectNode={travelling ? (nodeId) => pinNode(nodeId === pinnedNodeId ? null : nodeId) : undefined}
+            onEnterNode={handleNodeEnter}
+          />
         </div>
         <div className="map-index">
           <span className="map-index-v">{ROMAN[mapIndex]}</span>

@@ -335,7 +335,7 @@ At any moment it should be obvious what the player can — or should — activat
 The signal is motion: every ambient glow is static, so a slow breath (the invite) marks available controls.
 It is one grammar everywhere — a breathing ring on a planet or map node, a breathing verb in the stats panel.
 Hover or keyboard focus makes a ring steady and previews determined consequences.
-Planet inspection stays selected while the player reaches its actions; narrative targeting marks the eligible planets.
+Planet inspection stays selected while the player reaches its actions, and a map node's card stays pinned while the player reaches Enter; narrative targeting marks the eligible planets.
 One activation executes a fully specified action, without an arming pulse or a repeated confirmation.
 Stillness remains the default for unavailable controls.
 

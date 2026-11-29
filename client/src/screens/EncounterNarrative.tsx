@@ -12,7 +12,7 @@ import { joyPresent, narrativeContext, previewOption, resolveNarrative, requires
 import { INSTRUCTION } from "@/copy/instruction";
 import { Instruction } from "@/components/Instruction";
 import { useFirstGuide } from "@/components/useFirstGuide";
-import { describeOptionParts, occupantLine } from "@/copy/narrative";
+import { describeOptionParts, HOUSE_NAMES, occupantLine } from "@/copy/narrative";
 import { newlyCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { runChart } from "@/game/chart";
@@ -34,12 +34,6 @@ const EFFECT_COLORS = {
   ...VALENCE_COLOR,
   Light: "color-mix(in srgb, var(--gold) 55%, var(--bone))",
 };
-
-const HOUSE_NAMES = [
-  "First House", "Second House", "Third House", "Fourth House",
-  "Fifth House", "Sixth House", "Seventh House", "Eighth House",
-  "Ninth House", "Tenth House", "Eleventh House", "Twelfth House",
-];
 
 interface NarrativeScreenProps {
   run: Run;
