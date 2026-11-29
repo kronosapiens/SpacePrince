@@ -1,7 +1,7 @@
 # The planetary chorus: sourcing record
 
 The chorus presents one complete curated excerpt when the player enters a relational or narrative encounter.
-It uses the encounter ruler's corpus, displays attribution beside the existing planetary composition, and waits for Continue before revealing the encounter.
+It uses the encounter ruler's corpus, shows the passage's author beside the existing planetary composition, and waits for Continue before revealing the encounter.
 Selection is independent at each entry; repeats are acceptable.
 The passage lives only in UI state until Continue.
 Reloading an encounter selects and shows a new passage, even after a previous dismissal.
@@ -40,7 +40,7 @@ Space Prince is intended for commercial distribution (its pricing is open; see [
 **Acceptable license tiers:**
 - **Public domain** — pre-1930 translations; unrestricted use.
 - **CC0** — creator has waived all rights; equivalent to PD in practice.
-- **CC-BY** — commercial use permitted with attribution. Attribution is recorded in the YAML `author` / `source` / `translation` fields already; no additional workflow change needed.
+- **CC-BY** — commercial use permitted with attribution. Attribution is recorded in the YAML `author` / `source` / `translation` fields already, which the client's Credits list shows; no additional workflow change needed.
 
 **Unacceptable license tiers:**
 - **CC-BY-NC** — non-commercial only. Excludes the William Davidson Talmud, JPS 1985 / 2006 / 2023, Koren Jerusalem Bible, and any other NC-licensed source regardless of voice fit. If a specific NC source becomes load-bearing, negotiate a separate commercial license with the rights holder rather than relying on the NC license.

@@ -22,7 +22,7 @@ These hold for any text written in a planet's voice, whichever surface carries i
 - **Authored, never generated.** The client composes from authored lines; it does not generate prose.
 - **Never explanatory.** A planet's voice accompanies a moment; it does not explain the mechanic beneath it. Plain explanation belongs to the study annotations and the glossary, which may name a symbol directly.
 - **Length follows the gesture.** A cut, a command, or a warning is one sentence; an opening, a reverie, or a gift may breathe. Never a paragraph.
-- **Attribution travels with quotation.** Any sourced line keeps its author and source; see the sourcing record.
+- **A quotation names its author.** Its work and translator are listed in the Credits, opened from About; see the sourcing record.
 
 ---
 

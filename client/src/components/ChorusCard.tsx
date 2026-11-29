@@ -27,11 +27,7 @@ export function ChorusCard({ planet, passage, kind, onContinue }: ChorusCardProp
         <div className="chorus-figure" aria-hidden="true"><KandinskyComposition planet={planet} size={240} /></div>
         <h1 className="chorus-name">{planet}</h1>
         <blockquote className="chorus-passage">{passage.text}</blockquote>
-        <div className="chorus-attribution">
-          <p>{passage.author}</p>
-          <a href={passage.source_url} target="_blank" rel="noopener noreferrer">{passage.source}</a>
-          {passage.translation && <p>{passage.translation}</p>}
-        </div>
+        <p className="chorus-author">{passage.author}</p>
       </div>
       <BeginButton className="chorus-continue" onClick={() => { playUISound("dismiss"); onContinue(); }}>
         {CHORUS_COPY.continue}

@@ -1714,9 +1714,13 @@
 }
 .codex-index-term[aria-current="true"] { color: var(--bone); }
 .codex-index-term:hover,
-.codex-see-term:hover { color: var(--bone); }
+.codex-see-term:hover,
+.about-credits:hover,
+.credits a:hover { color: var(--bone); }
 .codex-index-term:focus-visible,
-.codex-see-term:focus-visible {
+.codex-see-term:focus-visible,
+.about-credits:focus-visible,
+.credits a:focus-visible {
   outline: 1px solid var(--gold);
   outline-offset: 2px;
 }
@@ -1744,7 +1748,9 @@
   flex-wrap: wrap;
   gap: 4px 18px;
 }
-.codex-see-term {
+.codex-see-term,
+.about-credits,
+.credits a {
   padding: 0;
   color: var(--mist);
   font: inherit;
@@ -1778,7 +1784,12 @@
   padding: 0;
 }
 .about { min-height: 0; font-size: 15px; }
-.about p:last-child { margin-bottom: 0; }
+
+/* Credits — the About column, listing each author's works. */
+.credits h3 { margin: 24px 0 6px; font: inherit; }
+.credits ul { margin: 0; padding: 0; list-style: none; }
+.credits li { margin-bottom: 4px; color: var(--mist); }
+.credits li span::before { content: ", "; }
 
 /* Planet introduction — a ceremonial plate around an illustrated reading. */
 .planet-intro-modal .info-card-stage {
@@ -2283,10 +2294,7 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   font-size: var(--chorus-passage-size);
   line-height: var(--chorus-passage-leading);
 }
-.chorus-attribution { margin-top: var(--chorus-gap); color: var(--mist); font-size: var(--chorus-attribution-size); }
-.chorus-attribution p { margin: 0; }
-.chorus-attribution a { text-decoration: underline; text-underline-offset: 0.2em; }
-.chorus-attribution a:hover, .chorus-attribution a:focus-visible { color: var(--bone); }
+.chorus-author { margin: var(--chorus-gap) 0 0; color: var(--mist); font-size: var(--chorus-passage-size); }
 .chorus-continue { flex-shrink: 0; }
 .chart-layout:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {

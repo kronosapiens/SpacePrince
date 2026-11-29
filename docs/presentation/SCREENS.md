@@ -326,7 +326,7 @@ A card opens in three contexts:
 - **Summoned** — the player asks for it: **Inspect Prince**, the **Astral Codex**, and **About** from the settings menu (§9.5).
 - **Queued** — gameplay earns it (`InfoCardContext`): a queued card presents on returning to the map, one at a time, never over a running encounter.
 - **Encounter entry** — the planetary chorus presents after node entry is committed, before the encounter mounts.
-  It reuses the planet introduction’s abstract composition with a complete curated passage, author, linked work/locator, and translator when present.
+  It reuses the planet introduction’s abstract composition with a complete curated passage and its author.
   Its opaque backdrop keeps the initialized chart concealed until the opening can play; the chart stays mounted and cannot be inspected while reading.
   Continue, backdrop, ✕, and ESC all reveal the committed encounter.
   Reloading an encounter shows a newly selected passage, even after a previous dismissal.
@@ -690,6 +690,7 @@ A combined lobby surface — the player's entry point, and in the intended game 
   This is the only screen where the wordmark exists.
 - **One primary affordance:** **Begin** or **Continue** (see §9.2).
 - **The settings menu** (the corner gear, present on every surface) holds audio controls, the **Astral Codex** glossary (§9.6), **Inspect Prince** (§7), and **About**, a short account of the game (`client/src/copy/about.ts`).
+  About ends with a link to the **Credits**, which list the work and translator of every chorus passage by author (`client/src/copy/credits.ts`).
   Always available, never demanded.
 
 ### 9.2 Begin — state-dependent

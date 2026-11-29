@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { AudioControls } from "./AudioControls";
 import { Codex } from "./Codex";
+import { Credits } from "./Credits";
 import { InfoCard } from "./InfoCard";
 import { PrinceArtwork } from "./PrinceArtwork";
 import { usePrince } from "@/state/PrinceStore";
 import { ABOUT } from "@/copy/about";
+import { CREDITS } from "@/copy/credits";
 import { playUISound } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
 
@@ -13,7 +15,7 @@ export function SettingsMenu() {
   const panelId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState<"settings" | "prince" | "codex" | "about" | null>(null);
+  const [view, setView] = useState<"settings" | "prince" | "codex" | "about" | "credits" | null>(null);
   const close = useCallback(() => setView(null), []);
   const inspecting = view === "prince" && !!prince;
   const openView = (next: "prince" | "codex" | "about") => {
@@ -94,7 +96,21 @@ export function SettingsMenu() {
           <article className="about">
             <h2>{ABOUT.title}</h2>
             {ABOUT.paragraphs.map((text, i) => <p key={i}>{text}</p>)}
+            <button
+              type="button"
+              className="about-credits"
+              onPointerEnter={playHoverSound}
+              onFocus={playFocusSound}
+              onClick={() => { playUISound("select"); setView("credits"); }}
+            >
+              {CREDITS.title}
+            </button>
           </article>
+        </InfoCard>
+      )}
+      {view === "credits" && (
+        <InfoCard ariaLabel={CREDITS.title} className="about-modal" onClose={close}>
+          <Credits />
         </InfoCard>
       )}
       {view === "settings" && (
