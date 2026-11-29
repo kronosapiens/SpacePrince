@@ -133,7 +133,7 @@ describe("preview and outcome score the same beats", () => {
   it("the Sun reads the remaining Resolve before the turn, in outcome as in preview", () => {
     // Your acting planet starts one point ahead of every other lit planet, and
     // the Other's Affliction drops it behind them. It had the most when it
-    // acted, so its hits on the Other still count double.
+    // acted, so its hits on the Other still count.
     const { projection, result, turn, ruler } = compare(42, "Affliction", ({ run, enc, playerPlanet }) => {
       enc.opponentChart.ascendantSign = "Leo";
       enc.opponentActions[enc.turnIndex] = "Affliction";
@@ -146,7 +146,7 @@ describe("preview and outcome score the same beats", () => {
     expect(ruler).toBe("Sun");
     expect(result.log.playerDelta).toBeGreaterThan(1);
     expect(result.log.lightGain).toBe(
-      2 * (scoreBeats("Venus", projection.beats, turn) + scoreBeats("Mars", projection.beats, turn)),
+      scoreBeats("Venus", projection.beats, turn) + scoreBeats("Mars", projection.beats, turn),
     );
   });
 });

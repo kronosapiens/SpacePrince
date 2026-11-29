@@ -33,7 +33,7 @@ export interface ScoringRule {
    *  at the planet's full Resolve. */
   payout: "magnitude" | "resolve";
   /** Only your lit planet with the least (or most) remaining Resolve generates
-   *  Light, and its hits count double. */
+   *  Light. */
   actor?: "least" | "most";
 }
 
@@ -82,8 +82,7 @@ export function beatScore(ruler: PlanetName, beat: ScoredBeat, turn: ScoreTurn):
     return beat.kind === "combust" ? getEffectiveStatsFromPlacement(turn.other.planets[beat.target]).resolve : 0;
   }
   if (beat.kind !== "hit") return 0;
-  if (!rule.actor) return beat.magnitude;
-  return actorMatches(rule.actor, turn) ? 2 * beat.magnitude : 0;
+  return !rule.actor || actorMatches(rule.actor, turn) ? beat.magnitude : 0;
 }
 
 function polarityMatches(

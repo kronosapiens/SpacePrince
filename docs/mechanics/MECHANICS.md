@@ -398,8 +398,8 @@ As a general rule, each condition should offer roughly the same potential to gen
 | Mars | Affliction | Any | Applied magnitude |
 | Jupiter | Accord | Any | Applied magnitude |
 | Mercury | Contrary | Any | Applied magnitude |
-| Moon | Either | Least remaining Resolve | Twice the applied magnitude |
-| Sun | Either | Most remaining Resolve | Twice the applied magnitude |
+| Moon | Either | Least remaining Resolve | Applied magnitude |
+| Sun | Either | Most remaining Resolve | Applied magnitude |
 | Saturn | Combustion | Any | Target's Resolve |
 
 `Accord` means that a resolved beat has the same polarity as the Other's announced action.
@@ -409,7 +409,6 @@ The announced action remains the reference if the Other is preempted.
 
 Under the Moon and the Sun only one of the Prince's planets generates Light: the lit planet with the least remaining Resolve under the Moon, and the one with the most under the Sun.
 Remaining Resolve is read before the turn resolves, and planets tied for least or most all count.
-What that planet does to the Other's chart counts twice, and the other planets generate nothing.
 
 Per turn, the resolution is read as **beats** — the direct hit and each propagation hop, with a combust marker wherever a hit combusts a planet — and `lightGain` is the sum of the beats the ruler admits.
 The projection preview produces the same beats, so a previewed Light and an awarded one are one function.

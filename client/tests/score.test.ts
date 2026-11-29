@@ -41,16 +41,16 @@ const otherMarsResolve = getEffectiveStatsFromPlacement(other.planets.Mars).reso
 
 describe("RULER_RULES — each ruler counts what that planet values", () => {
   const expected: Record<PlanetName, number> = {
-    // Every hit on the Other's chart, doubled: the acting planet has the least
+    // Every hit on the Other's chart: the acting planet has the least
     // remaining Resolve.
-    Moon: 2 * (1 + 2),
+    Moon: 1 + 2,
     // Hits on the Other contrary to its announced Testimony.
     Mercury: 2,
     // Testimony hits on the Other.
     Venus: 1,
-    // Every hit on the Other's chart, doubled: the acting planet has the most
+    // Every hit on the Other's chart: the acting planet has the most
     // remaining Resolve.
-    Sun: 2 * (1 + 2),
+    Sun: 1 + 2,
     // Affliction hits on the Other.
     Mars: 2,
     // Hits on the Other in accord with its announced Testimony.
@@ -95,7 +95,7 @@ describe("the Moon and the Sun count the acting planet by its remaining Resolve"
     }
     return state;
   };
-  const doubled = 2 * (1 + 2);
+  const everyHit = 1 + 2;
   const score = (
     ruler: "Moon" | "Sun",
     playerPlanet: PlanetName,
@@ -105,12 +105,12 @@ describe("the Moon and the Sun count the acting planet by its remaining Resolve"
 
   const spread = { Mercury: 2, Venus: 3, Mars: 5 };
 
-  it("the Moon doubles every hit on the Other when the acting planet has the least", () => {
-    expect(score("Moon", "Mercury", spread)).toBe(doubled);
+  it("the Moon counts every hit on the Other when the acting planet has the least", () => {
+    expect(score("Moon", "Mercury", spread)).toBe(everyHit);
   });
 
-  it("the Sun doubles every hit on the Other when the acting planet has the most", () => {
-    expect(score("Sun", "Mars", spread)).toBe(doubled);
+  it("the Sun counts every hit on the Other when the acting planet has the most", () => {
+    expect(score("Sun", "Mars", spread)).toBe(everyHit);
   });
 
   it("the turn generates nothing when another lit planet has less, or more", () => {
@@ -123,22 +123,22 @@ describe("the Moon and the Sun count the acting planet by its remaining Resolve"
   it("planets tied for least, or for most, all count", () => {
     const tied = { Mercury: 2, Venus: 2, Mars: 5, Jupiter: 5 };
     const roster: PlanetName[] = ["Mercury", "Venus", "Mars", "Jupiter"];
-    expect(score("Moon", "Mercury", tied, roster)).toBe(doubled);
-    expect(score("Moon", "Venus", tied, roster)).toBe(doubled);
-    expect(score("Sun", "Mars", tied, roster)).toBe(doubled);
-    expect(score("Sun", "Jupiter", tied, roster)).toBe(doubled);
+    expect(score("Moon", "Mercury", tied, roster)).toBe(everyHit);
+    expect(score("Moon", "Venus", tied, roster)).toBe(everyHit);
+    expect(score("Sun", "Mars", tied, roster)).toBe(everyHit);
+    expect(score("Sun", "Jupiter", tied, roster)).toBe(everyHit);
   });
 
   it("a combusted planet is not compared", () => {
     // The fielded Moon is combusted, with no remaining Resolve; Mercury is still the least.
-    expect(score("Moon", "Mercury", spread, ["Moon", "Mercury", "Venus", "Mars"])).toBe(doubled);
+    expect(score("Moon", "Mercury", spread, ["Moon", "Mercury", "Venus", "Mars"])).toBe(everyHit);
   });
 
   it("a planet outside the roster is not compared", () => {
     // Unfielded Jupiter has less than Mercury and unfielded Saturn more than Mars.
     const left = { ...spread, Jupiter: 1, Saturn: 6 };
-    expect(score("Moon", "Mercury", left)).toBe(doubled);
-    expect(score("Sun", "Mars", left)).toBe(doubled);
+    expect(score("Moon", "Mercury", left)).toBe(everyHit);
+    expect(score("Sun", "Mars", left)).toBe(everyHit);
   });
 });
 
@@ -181,10 +181,10 @@ describe("logToBeats — the order the UI replays", () => {
     // only fielded planet, so it has both the least and the most remaining Resolve.
     const light = (ruler: PlanetName) =>
       turnLight(entry, ruler, { self, other, selfState: blankSideState(), roster: ["Sun"] });
-    expect(light("Moon")).toBe(14);
+    expect(light("Moon")).toBe(7);
     expect(light("Mercury")).toBe(7);
     expect(light("Venus")).toBe(0);
-    expect(light("Sun")).toBe(14);
+    expect(light("Sun")).toBe(7);
     expect(light("Mars")).toBe(7);
     expect(light("Jupiter")).toBe(0);
     expect(light("Saturn")).toBe(

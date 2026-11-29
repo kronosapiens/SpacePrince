@@ -130,20 +130,20 @@ describe("relational planning", () => {
     encounter.opponentState.Moon.tension = 12;
     const actions = [{ planet: "Moon" as const, verb: "Testimony" as const }];
     // The Moon rules, and the lone fielded Moon has the least remaining Resolve, so
-    // its 12 Testimony on the Other counts double: 24 Light. The Other's
+    // its 12 Testimony on the Other counts: 12 Light. The Other's
     // Testimony clears our 12. Next turn it equally afflicts 12 or testifies
     // to nothing: expected capacity is 114. Either way the best reply afflicts
-    // its cleared Moon for 12, doubled again: 48 Light. A later opening's three
+    // its cleared Moon for 12 more: 24 Light. A later opening's three
     // rolls each miss half the time for 20, costing 30 on average: 84 with entry anticipation.
     const immediate = evaluateRelational(play, run, actions, { anticipateEntry: true })[0]!;
-    expect(immediate.value).toEqual({ alive: 1, lit: 1, capacity: 120, light: 24 });
+    expect(immediate.value).toEqual({ alive: 1, lit: 1, capacity: 120, light: 12 });
     const defensive = evaluateRelational(play, run, actions, { horizon: 2 })[0]!;
-    expect(defensive.value).toEqual({ alive: 1, lit: 1, capacity: 114, light: 48 });
+    expect(defensive.value).toEqual({ alive: 1, lit: 1, capacity: 114, light: 24 });
     const entry = evaluateRelational(play, run, actions, { horizon: 2, anticipateEntry: true })[0]!;
     expect(entry.value.alive).toBeCloseTo(1);
     expect(entry.value.lit).toBeCloseTo(1);
     expect(entry.value.capacity).toBeCloseTo(84);
-    expect(entry.value.light).toBe(48);
+    expect(entry.value.light).toBe(24);
   });
 });
 
