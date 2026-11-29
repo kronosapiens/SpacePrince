@@ -2104,7 +2104,8 @@ body:has(.guide-overlay) .dev-keys { display: none; }
 }
 .dev-console-checks {
   display: flex;
-  gap: var(--pad-tight);
+  flex-wrap: wrap;
+  gap: 6px var(--pad-tight);
 }
 .dev-console-check {
   display: flex;

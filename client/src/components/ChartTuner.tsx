@@ -77,6 +77,19 @@ export function ChartTuner() {
           />
           House highlight
         </label>
+        <label className="dev-console-check">
+          <input
+            type="checkbox"
+            checked={tuning.instructionOnEveryMap}
+            onPointerEnter={playHoverSound}
+            onFocus={playFocusSound}
+            onChange={(e) => {
+              playUISound("select");
+              setTuning({ instructionOnEveryMap: e.target.checked });
+            }}
+          />
+          Instruction line
+        </label>
       </div>
 
       {TUNING_KNOBS.map((knob) => (
