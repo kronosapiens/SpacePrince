@@ -7,8 +7,9 @@
  *  Register: a page motivates what is happening — who is on the screen, what
  *  they are doing, and what the player's choice means. Say the plain thing
  *  first and attach the game's term to it second; never explain a term with
- *  another term of the game. State no amounts: the screen shows its own
- *  numbers.
+ *  another term of the game. The note on the Other's action states the
+ *  amount of their move; no other note states an amount, since the screen
+ *  shows its own numbers.
  *  A chart is a person, and each planet on it is a part of that person. An
  *  encounter's ruler sets what generates Light there; the wording never says
  *  the Other wants something.
@@ -26,9 +27,11 @@
  *  An `overview` is the box about a whole screen, which points at nothing: on
  *  the encounter it sits in the gap between the two charts, in a house in the open
  *  space above the scene's text.
- *  `{placeholders}` are filled by `TermText`'s `vars`:
- *    encounter — {planet} the Other's acting planet; {amount} the amount of
- *      its move; {own} the player's chosen planet
+ *  `{placeholders}` are filled by `TermText`'s `vars`, each only in the notes
+ *  named; written anywhere else, one renders as nothing:
+ *    encounter.planet.movePress, moveEase — {planet} the Other's acting
+ *      planet; {amount} the amount of its move
+ *    encounter.verb.actions — {own} the player's chosen planet; {planet}
  *  Variants are separate entries, never a conditional inside a string. */
 
 export const GUIDE_COPY = {
