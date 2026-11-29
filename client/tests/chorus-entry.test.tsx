@@ -51,6 +51,11 @@ function click(selector: string) {
   if (!element) throw new Error(`Missing ${selector}`);
   act(() => element.dispatchEvent(new MouseEvent("click", { bubbles: true })));
 }
+/** Pin the node's card, then travel from its button. */
+function enter(nodeId: string) {
+  click(`[data-guide="node-${nodeId}"]`);
+  click(".map-node-card .ps-action");
+}
 function current() { return loadPrince()!.runs.at(-1)!; }
 function setup(kind: "relational" | "narrative", prince = createStubPrince(), seed = 42) {
   const run = beginRun(prince.chart, seed, prince.numRelationalEncounters);
@@ -79,7 +84,7 @@ describe("chorus entry", () => {
     expect(randomSeed).toHaveBeenCalledTimes(1);
     vi.mocked(randomSeed).mockClear();
     const chart = document.querySelector(".chart-layout-chart .chart-svg");
-    click(`[data-guide="node-${nodeId}"]`);
+    enter(nodeId);
     const committed = current();
     expect(randomSeed).toHaveBeenCalledTimes(1);
     expect(committed).toEqual(expected);
@@ -111,7 +116,7 @@ describe("chorus entry", () => {
       const { prince, nodeId } = setup(kind);
       mount(prince);
       vi.mocked(randomSeed).mockClear();
-      click(`[data-guide="node-${nodeId}"]`);
+      enter(nodeId);
       const committed = current();
       const pool = CHORUS[chorusRuler(committed.encounter!)];
       expect(document.querySelector(".chorus-passage")!.textContent).toBe(pool[0]!.text);
@@ -141,7 +146,7 @@ describe("chorus entry", () => {
     const { prince, nodeId } = setup(kind);
     mount(prince);
     vi.mocked(randomSeed).mockClear();
-    click(`[data-guide="node-${nodeId}"]`);
+    enter(nodeId);
     const expected = current();
     if (method === "Escape") act(() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
     else click(method === "close" ? ".info-card-close" : ".chorus-modal");
@@ -155,7 +160,7 @@ describe("chorus entry", () => {
     const { prince, nodeId, run } = setup("narrative");
     prince.runs = [beginRun(prince.chart, 1, 64), run]; // Established Prince: no first-sight guide.
     mount(prince);
-    click(`[data-guide="node-${nodeId}"]`);
+    enter(nodeId);
     const stage = document.querySelector<HTMLElement>(".info-card-stage")!;
     act(() => stage.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", shiftKey: true, bubbles: true })));
     expect(document.activeElement).toBe(document.querySelector(".chorus-continue"));
@@ -170,13 +175,13 @@ describe("chorus entry", () => {
     const { prince, nodeId } = setup("relational");
     saveDevSettings({ unlockAll: true, forceRelational: false, forceNarrativeHouse: 8 });
     mount(prince);
-    click(`[data-guide="node-${nodeId}"]`);
+    enter(nodeId);
     expect(current().encounter).toMatchObject({ kind: "narrative", house: 8 });
     act(() => root.unmount());
     root = createRoot(container);
     saveDevSettings({ unlockAll: true, forceRelational: true, forceNarrativeHouse: null });
     mount(prince);
-    click(`[data-guide="node-${nodeId}"]`);
+    enter(nodeId);
     expect(current().encounter).toMatchObject({ kind: "relational" });
   });
 
@@ -192,7 +197,7 @@ describe("chorus entry", () => {
       }
     }
     mount(prince);
-    click(`[data-guide="node-${nodeId}"]`);
+    enter(nodeId);
     expect(current().encounter).toMatchObject({ resolved: true });
     act(() => vi.advanceTimersByTime(60_000));
     expect(current().encounter).not.toBeNull();
@@ -231,7 +236,7 @@ describe("chorus entry", () => {
     run.seenScenarioIds = PILOT_SCENES.filter((s) => s.house === 12 && s !== scene).map((s) => s.scenarioId);
     prince.runs = [run];
     mount(prince);
-    click(`[data-guide="node-${nodeId}"]`);
+    enter(nodeId);
     expect(current().encounter).toMatchObject({ scenarioId: scene.scenarioId, resolved: false });
     expect(current().state).toEqual(run.state);
     click(".chorus-continue");

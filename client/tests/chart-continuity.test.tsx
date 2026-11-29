@@ -90,6 +90,7 @@ describe("shared player chart", () => {
     click('[aria-label="Study this map"]');
     expect(document.querySelector(".guide-overlay")?.getAttribute("aria-label")).toBe("Choose where to go next");
     click(`[data-guide="node-${relationalNode}"]`);
+    click(".map-node-card .ps-action");
     expectStableChart();
     expect(container.querySelector('[data-guide="chart-other"]')).toBeNull();
     act(() => document.querySelector(".chorus-continue")!.dispatchEvent(new MouseEvent("click", { bubbles: true })));
@@ -121,6 +122,7 @@ describe("shared player chart", () => {
     expect(afterRelational.numRelationalEncounters).toBe(prince.numRelationalEncounters + 1);
 
     click(`[data-guide="node-${narrativeNode}"]`);
+    click(".map-node-card .ps-action");
     expectStableChart();
     act(() => document.querySelector(".chorus-continue")!.dispatchEvent(new MouseEvent("click", { bubbles: true })));
     expectStableChart();

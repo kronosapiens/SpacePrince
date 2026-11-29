@@ -481,13 +481,18 @@ The tiers grade *attention*, not information: meaning concentrates near the play
 
 The progression from faint (distant) through translucent (eligible) to full saturation + halo (current), with the walked path solid behind the player, reads as the map becoming real as it is walked.
 
-Hover or keyboard focus highlights an eligible node and its incoming route.
-One activation commits node entry and presents the planetary chorus; there is no separate selection or confirmation ring.
+Hover or keyboard focus highlights an eligible node and its incoming route, and opens a card beside the node.
+The card names the kind of encounter, then a relational encounter's ruler in the ruler's colour, or a narrative encounter's house and its gloss as the scene's heading gives them.
+It wears the planet panel's card and type, and opens to the left of a left-pillar or centre node and to the right of a right-pillar node.
+Activating the node pins the card, which gains an **Enter** button in the style of the panel's Afflict and Testify.
+Activating the pinned node again, the background, or Escape unpins it; activating another eligible node moves the pin.
+While a card is pinned it stays where it is, and hover or focus elsewhere still highlights a node and its route.
+Enter commits node entry and presents the planetary chorus.
 The chorus selects independently from the encounter ruler’s YAML corpus, with repeats permitted: the other chart’s ruler for relational encounters, the house’s fixed ruler for narratives.
 The full passage is ready immediately, and the player can read for as long as they wish.
 Continue reveals the same initialized encounter, followed by its existing opening effects and first-time guide.
 Even an encounter resolved by entry Necessity waits at the chorus before its opening plays and normal advancement resumes.
-Travel goes through an open map guide, which ends with the map screen.
+Travel goes through an open map guide, which ends with the map screen; while a card is pinned the guide's page clears.
 The finished run's map remains noninteractive, without invitations to travel.
 
 ### 4.2.1 Determinism

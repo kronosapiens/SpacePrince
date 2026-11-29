@@ -125,6 +125,7 @@ describe("entry screens", () => {
     click(element('[aria-label="Study Moon"]'));
     expect(element(".ps-study").textContent).not.toContain("Necessity");
     click(element(node));
+    click(element(".map-node-card .ps-action"));
     expect(loadPrince()!.runs[0]!.map.currentNodeId).toBe(next);
     expect(loadPrince()!.runs[0]!.encounter).not.toBeNull();
   });
@@ -152,6 +153,7 @@ describe("entry screens", () => {
     expect(document.querySelector('[role="dialog"]')!.getAttribute("aria-label")).toBe("Mercury unlocked");
     click(document.querySelector(".info-card-close")!);
     click(element(node));
+    click(element(".map-node-card .ps-action"));
     expect(loadPrince()!.runs[0]!.map.currentNodeId).toBe(next);
   });
 
@@ -287,7 +289,8 @@ describe("entry screens", () => {
     const next = eligibleNext(map.graph, map.currentNodeId, map.visitedNodeIds)[0]!;
     vi.mocked(playUISound).mockClear();
     click(element(`[data-guide="node-${next}"]`));
-    expect(vi.mocked(playUISound).mock.calls).toEqual([["commit"]]);
+    click(element(".map-node-card .ps-action"));
+    expect(vi.mocked(playUISound).mock.calls).toEqual([["select"], ["commit"]]);
     const run = loadPrince()!.runs[0]!;
     expect(run.map.currentNodeId).toBe(next);
     expect(run.encounter).not.toBeNull();

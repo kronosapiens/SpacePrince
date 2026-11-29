@@ -4,6 +4,7 @@ import { layoutNodes, eligibleNext, ROOT_NODE_ID } from "@/game/map-gen";
 import { nodeRuler } from "@/game/map-content";
 import { HOUSES } from "@/data/houses";
 import { HouseCoin, romanHouse } from "@/components/HouseCoin";
+import { MapNodeCard } from "@/components/MapNodeCard";
 import { NEUTRAL, PLANET_PRIMARY } from "@/svg/palette";
 import { FORTUNE_STYLE, HOUSE_BORDER, MAP_PADDING, NODE_R } from "@/svg/map-style";
 import { hexagramPoints } from "@/svg/geometry";
@@ -13,7 +14,13 @@ interface MapDiagramProps {
   map: MapState;
   /** The planets the Prince shown has unlocked; they set an unentered encounter's ruler. */
   unlockedPlanets: PlanetName[];
+  /** A reachable node was activated; its owner pins or unpins the node's card.
+   *  Omitted on a passive map. */
   onSelectNode?: (nodeId: string) => void;
+  /** The reachable node whose card is pinned. */
+  pinnedNodeId?: string | null;
+  /** The pinned card's button was activated. */
+  onEnterNode?: (nodeId: string) => void;
   style?: CSSProperties;
   /** When true (default), layer 1 sits at the bottom and the player walks upward. */
   bottomUp?: boolean;
@@ -34,10 +41,11 @@ const TIER = {
   background: { opacity: 0.42, stroke: 1.3 }, // distant — content visible but faint
 } as const;
 
-export function MapDiagram({ map, unlockedPlanets, onSelectNode, style, bottomUp = true }: MapDiagramProps) {
+export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = null, onEnterNode, style, bottomUp = true }: MapDiagramProps) {
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [focusedNodeId, setFocusedNodeId] = useState<string | null>(null);
   const indicatedNodeId = onSelectNode ? hoveredNodeId ?? focusedNodeId : null;
+  const pinnedId = onSelectNode ? pinnedNodeId : null;
 
   const positioned = useMemo(() => {
     const raw = layoutNodes(map.graph.nodes);
@@ -109,10 +117,11 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, style, bottomUp
     const eligibleEdge =
       (e.from === map.currentNodeId && eligible.has(e.to)) ||
       (e.to === map.currentNodeId && eligible.has(e.from));
-    // Hover or focus highlights the route to an eligible node.
+    // Hover, focus or a pin highlights the route to an eligible node.
     // At rest the nodes carry the invitation and edges stay quiet.
-    const isIndicatedEdge = eligibleEdge && indicatedNodeId !== null &&
-      (e.from === indicatedNodeId || e.to === indicatedNodeId);
+    const isIndicatedEdge = eligibleEdge && [indicatedNodeId, pinnedId].some(
+      (id) => id !== null && (e.from === id || e.to === id),
+    );
     const inReach = traversedEdge || isIndicatedEdge;
     const cA = nodeColor(e.from);
     const cB = nodeColor(e.to);
@@ -128,7 +137,7 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, style, bottomUp
     );
     // Tier:
     //   - Traversed: your committed past — gradient + TIER.traversed
-    //   - Hovered/focused: the previewed route — gradient + TIER.eligible
+    //   - Hovered/focused/pinned: the previewed route — gradient + TIER.eligible
     //   - Everything else: faint bone + TIER.background
     const tier = traversedEdge ? TIER.traversed : isIndicatedEdge ? TIER.eligible : TIER.background;
     const opacity = tier.opacity;
@@ -156,7 +165,8 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, style, bottomUp
       ? () => onSelectNode(n.id)
       : undefined;
     const isClickable = !!selectNode;
-    const isIndicated = isClickable && (indicatedNodeId === n.id || focusedNodeId === n.id);
+    const isIndicated = isClickable &&
+      (indicatedNodeId === n.id || focusedNodeId === n.id || pinnedId === n.id);
 
     // Content opacity by temporal tier. The whole map's content renders from
     // the start — a map's fate is fixed at creation (VRF seed onchain), so
@@ -191,6 +201,7 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, style, bottomUp
         role={isClickable ? "button" : undefined}
         tabIndex={isClickable ? 0 : undefined}
         aria-label={isClickable ? isNarrative ? `House ${romanHouse(content.house)}` : `${r ?? "Planet"} encounter` : undefined}
+        aria-pressed={isClickable ? pinnedId === n.id : undefined}
         onClick={selectNode ? (e) => { e.stopPropagation(); selectNode(); } : undefined}
         onKeyDown={selectNode ? (e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -217,7 +228,7 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, style, bottomUp
               stroke={color} strokeOpacity="0.95" strokeWidth={1.2} />
           </>
         )}
-        {/* Clickable nodes breathe until hover or focus makes the invitation steady. */}
+        {/* Clickable nodes breathe until hover, focus or a pin makes the invitation steady. */}
         {isClickable && (
           <>
             {/* Resting opacity comes from the class (the shared --breath clock);
@@ -275,6 +286,10 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, style, bottomUp
     );
   });
 
+  // The card of the pinned node, or else of the one under the pointer or focus.
+  const cardNode = positioned.find((n) => n.id === (pinnedId ?? indicatedNodeId) && eligible.has(n.id));
+  const cardContent = cardNode && map.rolledNodes[cardNode.id];
+
   return (
     <svg
       className="map-svg"
@@ -288,6 +303,15 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, style, bottomUp
       <defs>{edgeDefs}{haloDefs}</defs>
       {edgeEls}
       {nodeEls}
+      {cardNode && cardContent && (
+        <MapNodeCard
+          node={cardNode}
+          content={cardContent}
+          ruler={ruler(cardNode.id)}
+          color={nodeColor(cardNode.id)}
+          onEnter={onEnterNode && pinnedId === cardNode.id ? () => onEnterNode(cardNode.id) : undefined}
+        />
+      )}
     </svg>
   );
 }
