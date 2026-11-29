@@ -6,7 +6,7 @@ import { HOUSES } from "@/data/houses";
 import { HouseCoin, romanHouse } from "@/components/HouseCoin";
 import { MapNodeCard } from "@/components/MapNodeCard";
 import { NEUTRAL, PLANET_PRIMARY } from "@/svg/palette";
-import { FORTUNE_STYLE, HOUSE_BORDER, MAP_PADDING, NODE_R } from "@/svg/map-style";
+import { FORTUNE_STYLE, HOUSE_BORDER, MAP_PADDING, NODE_GLOW, NODE_R, NODE_RING } from "@/svg/map-style";
 import { hexagramPoints } from "@/svg/geometry";
 import type { MapState, PlanetName } from "@/game/types";
 
@@ -37,8 +37,8 @@ const ENCOUNTER_TRIANGLES = hexagramPoints(0, 0, NODE_R);
 // preserved so the walked > reachable > skeleton hierarchy still reads.
 const TIER = {
   traversed:  { opacity: 1,    stroke: 1.8 }, // the path you walked — fully realized
-  eligible:   { opacity: 0.75, stroke: 1.5 }, // immediate next steps — possibility, not yet real
-  background: { opacity: 0.42, stroke: 1.3 }, // distant — content visible but faint
+  eligible:   { opacity: 0.8,  stroke: 1.5 }, // immediate next steps — possibility, not yet real
+  background: { opacity: 0.6,  stroke: 1.3 }, // distant — content visible but faint
 } as const;
 
 export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = null, onEnterNode, style, bottomUp = true }: MapDiagramProps) {
@@ -172,7 +172,9 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
     // the start — a map's fate is fixed at creation (VRF seed onchain), so
     // hiding it would misstate what the player can actually know. The tiers
     // grade attention, not information: distance reads faint, not blank.
-    const op = isEligible ? TIER.eligible.opacity
+    // A reachable node comes up to full while it is hovered, focused or pinned.
+    const op = isIndicated ? 1
+      : isEligible ? TIER.eligible.opacity
       : isTraversed ? TIER.traversed.opacity
       : isDistant ? TIER.background.opacity
       : 1; // current
@@ -183,12 +185,12 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
     const isFortune = n.id === ROOT_NODE_ID;
     const strokeWidth = isCurrent ? 2.4 : isDistant ? TIER.background.stroke : 1.8;
 
-    // Halo gradient for the current node and for clickable nodes (the latter use
-    // it for the breathing "you can go here" glow, mirroring relational planets).
-    if (isCurrent || isClickable) {
+    // Halo gradient for clickable nodes: the breathing "you can go here" glow,
+    // mirroring relational planets.
+    if (isClickable) {
       haloDefs.push(
         <radialGradient key={`mh-${n.id}`} id={`m2-halo-${n.id}`}>
-          <stop offset="0%" stopColor={color} stopOpacity="0.7" />
+          <stop offset="0%" stopColor={color} stopOpacity={NODE_GLOW.core} />
           <stop offset="100%" stopColor={color} stopOpacity="0" />
         </radialGradient>,
       );
@@ -221,25 +223,24 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
         onBlur={isClickable ? () => setFocusedNodeId(null) : undefined}
         style={{ cursor: isClickable ? "pointer" : "default", color }}
       >
+        {/* Bone is state: where the player stands. */}
         {isCurrent && (
-          <>
-            <circle r={55} fill={`url(#m2-halo-${n.id})`} className="anim-map-current-halo" />
-            <circle r={NODE_R + 6} fill="none"
-              stroke={color} strokeOpacity="0.95" strokeWidth={1.2} />
-          </>
+          <circle r={NODE_RING.r} fill="none"
+            stroke={NEUTRAL.bone} strokeWidth={NODE_RING.stroke} />
         )}
         {/* Clickable nodes breathe until hover, focus or a pin makes the invitation steady. */}
         {isClickable && (
           <>
             {/* Resting opacity comes from the class (the shared --breath clock);
                 inline opacity only during preview, so it doesn't shadow the calc. */}
-            <circle r={NODE_R * 1.8} fill={`url(#m2-halo-${n.id})`}
+            <circle r={NODE_GLOW.radius} fill={`url(#m2-halo-${n.id})`}
               className={isIndicated ? undefined : "anim-invite-glow"}
               style={{ opacity: isIndicated ? 1 : undefined, pointerEvents: "none" }} />
-            {/* Stroke 3 ≈ the chart invite's heavy ring scaled to node radius. */}
-            <circle r={NODE_R + 6} fill="none" stroke={color} strokeWidth={3}
+            {/* Mist is affordance, as on a planet; the node and its glow carry
+                the ruler's colour. `color` sets the ring's own glow. */}
+            <circle r={NODE_RING.r} fill="none" stroke={NEUTRAL.mist} strokeWidth={NODE_RING.stroke}
               className={isIndicated ? "invite-ring" : "invite-ring anim-invite-ring"}
-              style={{ opacity: isIndicated ? 1 : undefined, pointerEvents: "none" }} />
+              style={{ color: NEUTRAL.mist, opacity: isIndicated ? 1 : undefined, pointerEvents: "none" }} />
           </>
         )}
         {isNarrative ? (

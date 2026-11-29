@@ -91,13 +91,6 @@
   animation: wordmark-ripple var(--wordmark-ripple-period) ease-in-out infinite both;
 }
 
-/* Slow, gentle breath on the map's current-node halo — same family as
-   the tint-overlay breath but applied to an SVG circle. */
-@keyframes map-current-halo-breath {
-  0%, 100% { opacity: 0.7;  transform: scale(0.96); }
-  50%      { opacity: 1.0;  transform: scale(1.04); }
-}
-
 /* Propagation — a bright head sweeps source → target along the aspect line,
    arriving as the target blooms, so the action reads directionally instead of
    the whole web flashing at once. pathLength is normalised to 100 (see
@@ -162,11 +155,6 @@
 .anim-combust-ripple-2 { animation: combust-ripple-2 var(--m-combust-ripple) var(--ease-out) both; transform-origin: center; transform-box: fill-box; }
 .anim-light-flash { animation: light-flash var(--m-light-flash) var(--ease-out) both; }
 .anim-light-pop   { animation: light-pop var(--m-light-pop) var(--ease-out) both; }
-.anim-map-current-halo {
-  animation: map-current-halo-breath 4s ease-in-out infinite;
-  transform-origin: center;
-  transform-box: fill-box;
-}
 
 /* Active (opponent-of-turn) planet halo — a breathing glow so the turn's focal
    planet is unmistakable. Rides the shared --breath clock below rather than its
@@ -320,7 +308,6 @@
   .anim-combust-ripple-2,
   .anim-light-flash,
   .anim-light-pop,
-  .anim-map-current-halo,
   .anim-star-twinkle,
   .wordmark-glow circle,
   .planet-corona,

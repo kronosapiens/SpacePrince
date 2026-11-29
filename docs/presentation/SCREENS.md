@@ -459,7 +459,7 @@ Each node also has one of four **temporal states** relative to the player's curr
 Together with content type, the state determines what's rendered:
 
 - **Current** — the player's standing position.
-  Node radius stays the same as every other state — emphasis comes from the node's planet halo (planet-color radial gradient), a colored ring around the disc, and a slightly heavier disc stroke.
+  Node radius stays the same as every other state — emphasis comes from a steady bone ring around the disc and a slightly heavier disc stroke.
   There is exactly one current node per map.
 - **Eligible-next** — every node **one edge away** from current that the player hasn't already visited and isn't behind them in the topology.
   Includes forward-layer neighbors *and* same-layer (horizontal) siblings, so a "sidestep" along the current layer is allowed.
@@ -479,7 +479,7 @@ This is the client-honesty rule (§1.1) applied to the map.
 The one thing not fixed at creation is a relational encounter's ruler, and the map shows it as it stands: an unlock can change the color of a relational node ahead (§4.3).
 The tiers grade *attention*, not information: meaning concentrates near the player while the distance stays faint but readable.
 
-The progression from faint (distant) through translucent (eligible) to full saturation + halo (current), with the walked path solid behind the player, reads as the map becoming real as it is walked.
+The progression from faint (distant) through translucent (eligible) to full saturation + ring (current), with the walked path solid behind the player, reads as the map becoming real as it is walked.
 
 Hover or keyboard focus highlights an eligible node and its incoming route, and opens a card beside the node.
 The card names the kind of encounter, then a relational encounter's ruler in the ruler's colour, or a narrative encounter's house and its gloss as the scene's heading gives them.

@@ -1,7 +1,22 @@
-// In map viewBox units; clears the current node's 55-unit halo at full breath.
+// In map viewBox units; room round the outermost nodes for a ring and its glow.
 export const MAP_PADDING = 60;
 
 export const NODE_R = 22;
+
+// The ring round a node in play: steady bone on the current node, breathing
+// mist on each one that can be chosen. The stroke is the chart's heavy
+// interaction ring scaled to the node's radius.
+export const NODE_RING = {
+  r: NODE_R + 6,
+  stroke: 3,
+} as const;
+
+// The glow behind a node that can be chosen, in the ruler's colour: how far it
+// reaches from the node's centre, and its opacity there before the breath.
+export const NODE_GLOW = {
+  radius: 55,
+  core: 1,
+} as const;
 
 // Inner ring inside the house node's 22-unit disc.
 export const HOUSE_BORDER = {

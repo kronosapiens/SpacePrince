@@ -136,7 +136,7 @@ describe("map feedback", () => {
     const onSelectNode = vi.fn();
     act(() => root.render(<MapDiagram map={map} unlockedPlanets={unlocked} onSelectNode={onSelectNode} />));
     const control = get(node).closest('[role="button"]')!;
-    const previewedRoute = () => container.querySelector('line[stroke-opacity="0.75"]');
+    const previewedRoute = () => container.querySelector('line[stroke-opacity="0.8"]');
     const ring = () => control.querySelector('.invite-ring')!;
     expect(previewedRoute()).toBeNull();
     act(() => control.dispatchEvent(new MouseEvent("mouseover", { bubbles: true })));
