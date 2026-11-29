@@ -630,7 +630,7 @@
 }
 .relational-foot > * { pointer-events: auto; }
 @media (min-width: 900px) {
-  .relational-topbar { transform: translateY(calc(-50% + var(--relational-chrome-shift))); }
+  .relational-topbar { transform: translateY(calc(-50% + var(--relational-topbar-shift))); }
   /* The foot hangs from the wheels' bottom edge. The ruler row alone is tucked
      up into the corner between the wheels, the chrome shift above that edge;
      the opening and the rule, too wide for the corner, hang below it. */

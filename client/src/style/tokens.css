@@ -69,10 +69,13 @@
   --chart-pad-block: 80px;
   --chart-pad-inline: 60px;
   --chart-gap: 32px;
-  --chart-label-gap: 12px;
-  /* How far the encounter's chrome steps in toward the wheels — the top bar
-     and labels down, the foot up — so the top bar clears the instruction. */
+  --chart-label-gap: 24px;
+  /* How far the encounter's chrome steps in toward the wheels — the labels
+     down, the ruler up. */
   --relational-chrome-shift: 8px;
+  /* The top bar's middle against the wheels' top edge; negative is above it,
+     which keeps the turn and Light on the labels' row. */
+  --relational-topbar-shift: -4px;
   /* The sentence that opens the encounter, hung under the wheels with the rule. */
   --relational-opening-size: 24px;
   --relational-opening-leading: 1.3;
