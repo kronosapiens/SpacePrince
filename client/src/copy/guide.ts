@@ -1,3 +1,5 @@
+import type { PlanetName } from "@/game/types";
+
 /** Guide copy — every player-facing word in the three guides
  *  (`RelationalGuide`, `MapGuide`, `NarrativeGuide`), gathered so the wording
  *  can be tuned in one place. Each screen's entries are keyed by the step the
@@ -32,6 +34,12 @@
  *    encounter.planet.movePress, moveEase — {planet} the Other's acting
  *      planet; {amount} the amount of its move
  *    encounter.verb.actions — {own} the player's chosen planet; {planet}
+ *    encounter.verb.rulerTurn — {planets} the player's planets that generate
+ *      Light this turn (the Moon's and the Sun's sentences); {yours} the
+ *      action that generates Light (the rest)
+ *  `rulerTurn` is the sentence that follows the ruling planet's note, one per
+ *  ruler: what its rule asks for this turn. The 30 words cover the note with
+ *  any one of them.
  *  Variants are separate entries, never a conditional inside a string. */
 
 export const GUIDE_COPY = {
@@ -67,8 +75,17 @@ export const GUIDE_COPY = {
       },
       ruler: {
         label: "The ruling planet",
-        body: "This planet rules the whole encounter and decides what generates Light.",
+        body: "This planet rules the encounter and decides what generates Light.",
       },
+      rulerTurn: {
+        Moon: "This turn, {planets} does, with any action.",
+        Sun: "This turn, {planets} does, with any action.",
+        Mercury: "This turn, {yours} does, from any planet.",
+        Venus: "This encounter, Testify does, from any planet.",
+        Mars: "This encounter, Afflict does, from any planet.",
+        Jupiter: "This turn, {yours} does, from any planet.",
+        Saturn: "This encounter, combusting any of their planets does.",
+      } satisfies Record<PlanetName, string>,
     },
   },
 

@@ -85,23 +85,47 @@ export function beatScore(ruler: PlanetName, beat: ScoredBeat, turn: ScoreTurn):
   return !rule.actor || actorMatches(rule.actor, turn) ? beat.magnitude : 0;
 }
 
+/** The polarity on the Other that generates Light under a condition, given
+ *  their announced action: the opposite of it under Contrary, the same under
+ *  Accord. Null when either polarity does. */
+export function scoringPolarity(condition: PolarityCondition, opponentAction: Polarity): Polarity | null {
+  if (condition === "Either") return null;
+  if (condition === "Accord") return opponentAction;
+  if (condition === "Contrary") return opponentAction === "Testimony" ? "Affliction" : "Testimony";
+  return condition;
+}
+
 function polarityMatches(
   condition: PolarityCondition,
   beatPolarity: Polarity,
   opponentAction: Polarity,
 ): boolean {
-  if (condition === "Either") return true;
-  if (condition === "Accord") return beatPolarity === opponentAction;
-  if (condition === "Contrary") return beatPolarity !== opponentAction;
-  return beatPolarity === condition;
+  const scoring = scoringPolarity(condition, opponentAction);
+  return scoring === null || beatPolarity === scoring;
+}
+
+type ScoreSide = Pick<ScoreTurn, "self" | "selfState" | "roster">;
+
+/** The player's lit planets, and the least (or most) remaining Resolve among
+ *  them. */
+function litBound(actor: "least" | "most", turn: ScoreSide) {
+  const remaining = (p: PlanetName) => remainingResolve(turn.self.planets[p], turn.selfState[p]);
+  const lit = turn.roster.filter((p) => !isCombusted(turn.self.planets[p], turn.selfState[p]));
+  return { remaining, lit, bound: (actor === "least" ? Math.min : Math.max)(...lit.map(remaining)) };
+}
+
+/** The player's lit planets with the least (or most) remaining Resolve: the
+ *  ones that generate Light under the Moon (or the Sun). Planets tied for it
+ *  are all returned. */
+export function scoringActors(actor: "least" | "most", turn: ScoreSide): PlanetName[] {
+  const { remaining, lit, bound } = litBound(actor, turn);
+  return lit.filter((p) => remaining(p) === bound);
 }
 
 /** Whether the acting planet has the least (or most) remaining Resolve of the
  *  player's lit planets. Planets tied for it all match. */
 function actorMatches(actor: "least" | "most", turn: ScoreTurn): boolean {
-  const remaining = (p: PlanetName) => remainingResolve(turn.self.planets[p], turn.selfState[p]);
-  const lit = turn.roster.filter((p) => !isCombusted(turn.self.planets[p], turn.selfState[p]));
-  const bound = (actor === "least" ? Math.min : Math.max)(...lit.map(remaining));
+  const { remaining, bound } = litBound(actor, turn);
   return remaining(turn.playerPlanet) === bound;
 }
 

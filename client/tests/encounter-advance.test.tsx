@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GameTest } from "./game-layout";
 import { useInfoCards } from "@/state/InfoCardContext";
 import { loadPrince, savePrince } from "@/state/prince";
-import { beginRelationalEncounter, beginNarrativeEncounter } from "@/game/encounter";
+import { beginRelationalEncounter, beginNarrativeEncounter, encounterRuler } from "@/game/encounter";
 import { beginRun, enterNode, isOver } from "@/game/run";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { eligibleNext } from "@/game/map-gen";
@@ -252,7 +252,7 @@ describe("encounter advancement", () => {
   });
 
   it("follows a turn with the guide open, then leaves a finished encounter without it", () => {
-    const { prince } = relational();
+    const { prince, encounter } = relational();
     mount(prince);
     click(get('[aria-label="Study this encounter"]'));
     expect(noteLabels()).toEqual([planetPage.moveEase.label, planetPage.choose.label]);
@@ -260,6 +260,10 @@ describe("encounter advancement", () => {
     // The planet's panel mounts a render after the page that names it.
     advanceTime(20);
     expect(noteLabels()).toEqual([verbPage.actions.label, verbPage.aspects.label, verbPage.ruler.label]);
+    // The ruling planet's note ends on what its rule asks for this turn.
+    const rulerNote = [...document.querySelectorAll(".guide-note")]
+      .find((note) => note.querySelector(".guide-note-label")?.textContent === verbPage.ruler.label)!;
+    expect(rulerNote.textContent).toContain(verbPage.rulerTurn[encounterRuler(encounter)].split("{")[0]);
     click(Array.from(container.querySelectorAll(".ps-action")).find(el => el.textContent?.startsWith("Afflict"))!);
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(true);
     expect(document.querySelector(".guide-overlay")).toBeNull();

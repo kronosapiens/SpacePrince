@@ -1,4 +1,5 @@
-import { useMemo } from "react";
+import { Fragment, useMemo, type ReactNode } from "react";
+import { ACTION_NAME } from "@/copy/encounter";
 import { GUIDE_COPY } from "@/copy/guide";
 import { INSTRUCTION } from "@/copy/instruction";
 import type { PlanetName, Polarity } from "@/game/types";
@@ -40,6 +41,11 @@ interface RelationalGuideProps {
   opponentAspected: PlanetName[];
   /** The amount of their move, as the announce line states it. */
   opponentAmount: number | null;
+  ruler: PlanetName;
+  /** What the ruler's rule asks for this turn: the player's planets that
+   *  generate Light (the Moon and the Sun), and the action on the Other that
+   *  does (the rest). */
+  rulerTurn: { planets: PlanetName[]; action: Polarity | null };
   onOpen: () => void;
   onClose: () => void;
 }
@@ -52,6 +58,14 @@ const OVERVIEW = {
   label: COPY.overview.label,
   body: <TermText text={COPY.overview.body} />,
 };
+
+/** Planets' names as alternatives: "A", "A or B", "A, B or C". */
+const ALTERNATIVES = new Intl.ListFormat("en-GB", { type: "disjunction" });
+function anyOf(planets: PlanetName[]): ReactNode {
+  return ALTERNATIVES.formatToParts(planets).map((part, i) => (
+    <Fragment key={i}>{part.type === "element" ? planetName(part.value as PlanetName) : part.value}</Fragment>
+  ));
+}
 
 /** Where the chart marks the panel's place on the player's wheel. */
 const PANEL_SLOT = "panel-slot-self";
@@ -77,6 +91,8 @@ export function RelationalGuide({
   opponentAction,
   opponentAspected,
   opponentAmount,
+  ruler,
+  rulerTurn,
   onOpen,
   onClose,
 }: RelationalGuideProps) {
@@ -111,7 +127,19 @@ export function RelationalGuide({
           anchor: "ruler+opening+rule",
           placement: "top",
           label: COPY.verb.ruler.label,
-          body: <TermText text={COPY.verb.ruler.body} />,
+          // The rule, then what it asks for this turn.
+          body: (
+            <>
+              <TermText text={COPY.verb.ruler.body} />{" "}
+              <TermText
+                text={COPY.verb.rulerTurn[ruler]}
+                vars={{
+                  planets: anyOf(rulerTurn.planets),
+                  yours: rulerTurn.action && <TermText text={ACTION_NAME[rulerTurn.action]} />,
+                }}
+              />
+            </>
+          ),
         },
       ];
     }
@@ -140,7 +168,7 @@ export function RelationalGuide({
       });
     }
     return planetNotes;
-  }, [choosing, selected, actable, opponentPlanet, opponentAction, opponentAspected, opponentAmount]);
+  }, [choosing, selected, actable, opponentPlanet, opponentAction, opponentAspected, opponentAmount, ruler, rulerTurn]);
 
   const shapes = useMemo<GuideShapes>(() => {
     // The other's acting planet always carries its corona.

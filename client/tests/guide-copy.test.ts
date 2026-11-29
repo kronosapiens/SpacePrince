@@ -17,4 +17,15 @@ describe("guide copy", () => {
     expect(notes(GUIDE_COPY).length).toBeGreaterThan(0);
     expect(notes(GUIDE_COPY).filter((note) => note.words > WORD_LIMIT)).toEqual([]);
   });
+
+  it("keeps the ruling planet's note within the limit with each ruler's sentence", () => {
+    const { ruler, rulerTurn } = GUIDE_COPY.encounter.verb;
+    const over = Object.entries(rulerTurn)
+      .map(([planet, sentence]) => ({
+        planet,
+        words: `${ruler.label} ${ruler.body} ${sentence}`.trim().split(/\s+/).length,
+      }))
+      .filter((note) => note.words > WORD_LIMIT);
+    expect(over).toEqual([]);
+  });
 });

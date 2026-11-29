@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { logToBeats, scoreBeats, turnLight, type ScoreTurn, type ScoredBeat } from "@/game/score";
+import {
+  logToBeats, scoreBeats, scoringActors, scoringPolarity, turnLight,
+  type ScoreTurn, type ScoredBeat,
+} from "@/game/score";
 import { blankSideState, seededChart } from "@/game/chart";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS } from "@/game/data";
@@ -139,6 +142,26 @@ describe("the Moon and the Sun count the acting planet by its remaining Resolve"
     const left = { ...spread, Jupiter: 1, Saturn: 6 };
     expect(score("Moon", "Mercury", left)).toBe(everyHit);
     expect(score("Sun", "Mars", left)).toBe(everyHit);
+  });
+
+  it("names the lit planets tied for the least, or for the most", () => {
+    // The fielded Moon is combusted and is not named.
+    const side = {
+      self,
+      selfState: stateWith({ Mercury: 2, Venus: 2, Mars: 5, Jupiter: 5 }),
+      roster: ["Moon", "Mercury", "Venus", "Mars", "Jupiter"] as PlanetName[],
+    };
+    expect(scoringActors("least", side)).toEqual(["Mercury", "Venus"]);
+    expect(scoringActors("most", side)).toEqual(["Mars", "Jupiter"]);
+  });
+});
+
+describe("the polarity on the Other that generates Light", () => {
+  it("is the opposite of their action under Contrary and the same under Accord", () => {
+    expect(scoringPolarity("Contrary", "Testimony")).toBe("Affliction");
+    expect(scoringPolarity("Contrary", "Affliction")).toBe("Testimony");
+    expect(scoringPolarity("Accord", "Testimony")).toBe("Testimony");
+    expect(scoringPolarity("Accord", "Affliction")).toBe("Affliction");
   });
 });
 

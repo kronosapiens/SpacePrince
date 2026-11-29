@@ -16,7 +16,7 @@ import { PLANETS } from "@/game/data";
 import { playUISound, setTheme } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
 import { encounterRuler } from "@/game/encounter";
-import { scoreBeats } from "@/game/score";
+import { RULER_RULES, scoreBeats, scoringActors, scoringPolarity } from "@/game/score";
 import { unlockedPlanets } from "@/game/unlocks";
 import { useActivePlanet } from "@/state/ActivePlanetContext";
 import { computeProjectedEffects, type ProjectedEffect } from "@/game/projections";
@@ -176,6 +176,20 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
     setTheme(ruler, "relational");
     setActive(ruler);
   }, [ruler, setActive]);
+
+  // What the ruler's rule asks for this turn, from the scorer and on the
+  // inputs the projected Light below is scored with: which of the player's
+  // planets generate Light under the Moon or the Sun, and which action on the
+  // Other does under the rest.
+  const rulerTurn = useMemo(() => {
+    const rule = RULER_RULES[ruler];
+    return {
+      planets: rule.actor
+        ? scoringActors(rule.actor, { self: playerChart, selfState: run.state, roster: encounter.roster })
+        : [],
+      action: scoringPolarity(rule.polarity, opponentAction),
+    };
+  }, [ruler, playerChart, run.state, encounter.roster, opponentAction]);
 
   // Inspection pins the panel so its action buttons remain reachable.
   const inspected = selected;
@@ -479,6 +493,8 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
           opponentPlanet={displayOpponentTurn}
           opponentAction={displayOpponentAction}
           opponentAspected={opponentAspected}
+          ruler={ruler}
+          rulerTurn={rulerTurn}
           opponentAmount={displayOpponentAmount}
           onOpen={openGuide}
           onClose={() => setGuideOpen(false)}
