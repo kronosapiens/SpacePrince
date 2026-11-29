@@ -87,10 +87,7 @@ describe("chorus entry", () => {
     const ruler = chorusRuler(committed.encounter!);
     const passage = CHORUS[ruler].find((p) => p.text === document.querySelector(".chorus-passage")!.textContent)!;
     expect(passage).toBeDefined();
-    expect(document.querySelector(".chorus-name")!.textContent).toBe(ruler);
-    const source = document.querySelector<HTMLAnchorElement>(".chorus-attribution a")!;
-    expect(source.href).toBe(passage.source_url);
-    expect(source.target).toBe("_blank");
+    expect(document.querySelector(".chorus-author")!.textContent).toBe(passage.author);
     expect(setTheme).toHaveBeenLastCalledWith(ruler, kind);
     expect(document.querySelector(".chart-layout-chart .chart-svg")).toBe(chart);
     expect(document.querySelector('.chart-layout-chart [role="button"]')).toBeNull();
