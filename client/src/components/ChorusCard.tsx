@@ -25,7 +25,6 @@ export function ChorusCard({ planet, passage, kind, onContinue }: ChorusCardProp
     <InfoCard className="chorus-modal" ariaLabel={CHORUS_COPY.label(planet)} onClose={onContinue} restoreFocus={false}>
       <div className="chorus-content">
         <div className="chorus-figure" aria-hidden="true"><KandinskyComposition planet={planet} size={240} /></div>
-        <h1 className="chorus-name">{planet}</h1>
         <blockquote className="chorus-passage">{passage.text}</blockquote>
         <p className="chorus-author">{passage.author}</p>
       </div>

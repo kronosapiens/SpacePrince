@@ -2285,9 +2285,8 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   animation: info-card-fade 280ms var(--ease-out) both;
 }
 .chorus-content { min-height: 0; overflow-y: auto; width: 100%; text-align: center; }
-.chorus-figure { width: var(--chorus-art-size); margin: auto; }
+.chorus-figure { width: var(--chorus-art-size); margin: 0 auto var(--chorus-gap); }
 .chorus-figure svg { display: block; width: 100%; height: auto; }
-.chorus-name { margin: 0 0 var(--chorus-gap); font-weight: 400; font-size: var(--chorus-name-size); }
 .chorus-passage {
   margin: 0;
   white-space: pre-line;
