@@ -7,6 +7,12 @@ export const ENCOUNTER_COPY = {
 
 /** The names of the two actions. */
 export const ACTION_NAME: Record<Polarity, string> = {
-  Testimony: "Testify",
-  Affliction: "Afflict",
+  Testimony: "Ease",
+  Affliction: "Press",
+};
+
+/** The two actions as verbs, in the line naming the Other's move ("Mars presses 12"). */
+export const ACTION_VERB: Record<Polarity, string> = {
+  Testimony: "eases",
+  Affliction: "presses",
 };

@@ -1,3 +1,4 @@
+import { ACTION_NAME } from "@/copy/encounter";
 import { displayStat, STAT_LABEL } from "@/game/relational";
 import { occupantLean, type NarrativeContext, type Occupant, type Option, type Outcome, type Selection, type Target } from "@/game/narrative";
 import type { Polarity } from "@/game/types";
@@ -24,7 +25,7 @@ const plainText = (parts: EffectTextPart[]) => parts.map((part) => part.text).jo
 
 function tensionParts(delta: number, target: string): EffectTextPart[] {
   return [
-    { text: `${delta < 0 ? "Testify" : "Afflict"} ${Math.abs(delta)}`, kind: valence(delta) },
+    { text: `${ACTION_NAME[valence(delta)]} ${Math.abs(delta)}`, kind: valence(delta) },
     { text: ` on ${target}` },
   ];
 }
@@ -41,15 +42,15 @@ function targetName(target: Target, ctx: NarrativeContext, selection: Selection)
     case "joy": return ctx.joyPlanet ?? "the house's joy";
     case "ruler": return ctx.rulerPlanet;
     case "allUnlocked": return "each lit planet";
-    case "mostTension": return "the lit planet with the most tension";
-    case "mostRemainingResolve": return "the lit planet with the most remaining Resolve";
+    case "mostTension": return "the lit planet that has lost the most Composure";
+    case "mostRemainingResolve": return "the lit planet with the most Composure";
   }
 }
 
 type PlanetOutcome = Exclude<Outcome, { kind: "light" }>;
 
 function planetParts(effect: PlanetOutcome, name: string, named: boolean): EffectTextPart[] {
-  if (effect.kind === "uncombust") return [{ text: `call back ${name} at half Resolve` }];
+  if (effect.kind === "uncombust") return [{ text: `call back ${name} at half Composure` }];
   if (effect.kind === "tension") return tensionParts(effect.delta, name);
   // A gain on the planet the previous effect named reads as the same planet.
   return [{ text: `+${displayStat(effect.stat, effect.amount)} ${STAT_LABEL[effect.stat]}${named ? "" : ` on ${name}`}` }];

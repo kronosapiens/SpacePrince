@@ -120,7 +120,7 @@ describe("narrative chart interaction", () => {
     expect(onCommit).not.toHaveBeenCalled();
     focus('[data-guide="planet-self-venus"]');
     expect(document.querySelector('[data-guide="arc-self-venus"] .arc-diff')).not.toBeNull();
-    expect(element(".ps-effect").textContent).toBe(`Testify ${run.state.Venus.tension / 2}`);
+    expect(element(".ps-effect").textContent).toBe(`Ease ${run.state.Venus.tension / 2}`);
     expect(document.querySelector(".ps-action")).toBeNull();
     expect(onCommit).not.toHaveBeenCalled();
     act(() => {
@@ -141,14 +141,14 @@ describe("narrative chart interaction", () => {
   it("previews multiple targets and applies the activated planet without a preceding hover", () => {
     const { onCommit } = mount(INTERACTION_SCENE.scenarioId);
     const aside = element('[data-guide="option-aside-2"]').textContent;
-    expect(aside).toBe("Testify 36 on a chosen planet");
+    expect(aside).toBe("Ease 36 on a chosen planet");
     click('[data-guide="option-2"]');
     hoverPlanet("moon");
     expect(element('[data-guide="option-aside-2"]').textContent).toBe(aside);
-    expect(element(".ps-effect").textContent).toBe("Testify 10");
+    expect(element(".ps-effect").textContent).toBe("Ease 10");
     hoverPlanet("mars");
     expect(element(".ps-name").textContent).toContain("MARS");
-    expect(element(".ps-effect").textContent).toBe("Testify 24");
+    expect(element(".ps-effect").textContent).toBe("Ease 24");
     expect(element('[data-guide="option-aside-2"]').textContent).toBe(aside);
     expect(onCommit).not.toHaveBeenCalled();
     click('[data-guide="planet-self-moon"]');
@@ -159,12 +159,12 @@ describe("narrative chart interaction", () => {
 
   it("keeps group healing at its authored amount while previewing and applying individual recovery", () => {
     const { run, onCommit } = mount(INTERACTION_SCENE.scenarioId);
-    const aside = "Testify 24 on each lit planet · Lose 24 Light";
+    const aside = "Ease 24 on each lit planet · Lose 24 Light";
     expect(element('[data-guide="option-aside-5"]').textContent).toBe(aside);
     choose("sun");
     hoverOption(5);
     expect(element(".ps-name").textContent).toContain("SUN");
-    expect(element(".ps-effect").textContent).toBe("Testify 10");
+    expect(element(".ps-effect").textContent).toBe("Ease 10");
     expect(document.querySelector('[data-guide="arc-self-sun"] .arc-diff')).not.toBeNull();
     expect(element('[data-guide="option-aside-5"]').textContent).toBe(aside);
     expect(onCommit).not.toHaveBeenCalled();
@@ -183,10 +183,10 @@ describe("narrative chart interaction", () => {
     hoverPlanet("sun");
     hoverOption(1);
     expect(element('.option.is-selected').getAttribute("data-guide")).toBe("option-2");
-    expect(element(".ps-effect").textContent).toBe("Afflict 48");
+    expect(element(".ps-effect").textContent).toBe("Press 48");
     leaveOption(1);
     hoverPlanet("moon");
-    expect(element(".ps-effect").textContent).toBe("Testify 10");
+    expect(element(".ps-effect").textContent).toBe("Ease 10");
     hoverOption(1);
     choose("mars");
     expect(onCommit.mock.calls[0]![0].state.Mars.tension).toBe(0);
@@ -203,7 +203,7 @@ describe("narrative chart interaction", () => {
     expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-1");
     hoverPlanet("moon");
     expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-2");
-    expect(element(".ps-effect").textContent).toBe("Testify 10");
+    expect(element(".ps-effect").textContent).toBe("Ease 10");
     act(() => element('[data-guide="planet-self-moon"]').dispatchEvent(new MouseEvent("mouseout", {
       bubbles: true, relatedTarget: element('[data-guide="option-1"]'),
     })));
@@ -214,7 +214,7 @@ describe("narrative chart interaction", () => {
     hoverOption(1);
     focus('[data-guide="planet-self-mars"]');
     expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-2");
-    expect(element(".ps-effect").textContent).toBe("Testify 24");
+    expect(element(".ps-effect").textContent).toBe("Ease 24");
     expect(onCommit).not.toHaveBeenCalled();
   });
 
@@ -256,7 +256,7 @@ describe("narrative chart interaction", () => {
     Object.assign(prince.chart.planets.Saturn, { sign: "Capricorn", dignity: "Domicile" });
     mount("home-capricorn-salting", prince);
     expect(element(".narrative-occupants").textContent).toBe("Saturn is in this house: the terms are better.");
-    expect(element('[data-guide="option-aside-1"]').textContent).toBe("Testify 24 on a chosen planet");
+    expect(element('[data-guide="option-aside-1"]').textContent).toBe("Ease 24 on a chosen planet");
   });
 
   it("commits an untargeted option on first activation and keeps its result highlighted", () => {
@@ -288,7 +288,7 @@ describe("narrative Resolve previews", () => {
     const trackBefore = arc().firstElementChild!.getAttribute("d");
     click('[data-guide="option-2"]');
     focus('[data-guide="planet-self-moon"]');
-    expect(element(".ps-ratio").textContent).toBe(`Resolve${remaining}/${resolve}→ ${remaining + (free ? 12 : 0)}/${resolve + 12}`);
+    expect(element(".ps-ratio").textContent).toBe(`Composure${remaining}/${resolve}→ ${remaining + (free ? 12 : 0)}/${resolve + 12}`);
     expect(arc().firstElementChild!.getAttribute("d")).not.toBe(trackBefore);
     expect(arc().querySelector(".arc-diff") !== null).toBe(free);
     expect(run.gains.Moon.resolve).toBe(0);

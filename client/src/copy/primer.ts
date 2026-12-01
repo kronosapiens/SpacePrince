@@ -4,7 +4,7 @@
  *  live here. One string per paragraph, rendered through `TermText`: `**…**`
  *  marks emphasis, and the named terms take their accent on their own.
  *  Register: spare, confident, unhurried — assumes no astrology. It names
- *  Afflict, Testify, and Resolve and says what each means; how they work is
+ *  Light and none of the actions or stats; Press, Ease and Composure are
  *  taught in play. */
 
 export const PRIMER_FRAMING: string[] = [

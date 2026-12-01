@@ -4,15 +4,13 @@ import { PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
 
 /** Named quantities and actions keep their prose capitals; aspect and
  *  combust take the gold accent regardless of capitalization. */
-const NAMED_TERMS = new Set(["Resolve", "Fortune", "Light", "Afflict", "Affliction", "Testify", "Testimony"]);
+const NAMED_TERMS = new Set(["Composure", "Fortune", "Light", "Press", "Ease"]);
 const MECHANIC_TERM_RE = /^(?:aspects?|combust(?:ed)?)$/i;
-/** The two verbs and their nouns take their action colours, as on the action
- *  buttons, in place of the gold the other terms share. */
+/** The two actions take their action colours, as on the action buttons, in
+ *  place of the gold the other terms share. */
 const VERB_COLOR: Record<string, string> = {
-  Afflict: VALENCE_COLOR.Affliction,
-  Affliction: VALENCE_COLOR.Affliction,
-  Testify: VALENCE_COLOR.Testimony,
-  Testimony: VALENCE_COLOR.Testimony,
+  Press: VALENCE_COLOR.Affliction,
+  Ease: VALENCE_COLOR.Testimony,
 };
 
 /** `{name}` slots a template leaves for a caller's value. */

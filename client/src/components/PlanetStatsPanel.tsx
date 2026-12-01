@@ -1,10 +1,11 @@
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CHART_CENTER, OUTER_RING_R } from "@/svg/viewbox";
 import type { Chart, PlanetName, PlanetStats, Polarity } from "@/game/types";
-import { deriveStatTable } from "@/game/relational";
+import { deriveStatTable, STAT_LABEL } from "@/game/relational";
 import { PLANET_ROLE } from "@/game/data";
 import { PLANET_GLOSS, describeStat } from "@/game/glossary";
 import { TermText } from "@/components/TermText";
+import { ACTION_NAME } from "@/copy/encounter";
 import { STAT_COLUMNS } from "@/copy/stats";
 import { VALENCE_COLOR } from "@/svg/palette";
 import { playUISound } from "@/audio/engine";
@@ -141,10 +142,10 @@ export function PlanetStatsPanel({
       >
         <div className="ps-content" ref={contentRef}>
           <div className={`ps-title ${study ? "is-open" : ""}`}>
-            {/* Name and remaining Resolve share the line. The panel is where
+            {/* Name and Composure share the line. The panel is where
                 numbers live, so this is the one place the arc's quantity is
-                stated outright, next to the Testify/Afflict figures below.
-                Remaining Resolve, not tension taken: the arc's bright span is what
+                stated outright, next to the Ease/Press figures below.
+                Composure, not tension taken: the arc's bright span is what
                 the planet can still absorb, so the number has to count the same
                 way or it captions the dark half of the mark. Floored like the
                 arc's own clamp, so the two can't disagree. */}
@@ -167,7 +168,7 @@ export function PlanetStatsPanel({
                 <span className="ps-epithet">{PLANET_ROLE[planet].toUpperCase()}</span>
               </span>
               <span className="ps-ratio">
-                <span className="ps-ratio-label">Resolve</span>
+                <span className="ps-ratio-label">{STAT_LABEL.resolve}</span>
                 {Math.max(0, table.resolve - tension)}/{table.resolve}
                 {resolvePreview && <span className="ps-ratio-preview">→ {Math.max(0, resolvePreview.resolve - resolvePreview.tension)}/{resolvePreview.resolve}</span>}
               </span>
@@ -226,7 +227,7 @@ export function PlanetStatsPanel({
               </table>
               {openKey && (
                 <div className="ps-blurb">
-                  {/* The blurb now leads with a named term ("Mars's Resolve is
+                  {/* The blurb now leads with a named term ("Mars's Composure is
                       …"), so it takes the same gold accent the help copy uses. */}
                   <TermText text={describeStat(chart.planets[planet], openKey)} />
                 </div>
@@ -266,14 +267,14 @@ export function PlanetStatsPanel({
                         actions.onPreview(hoveredAction.current);
                       }}
                     >
-                      {a.verb === "Testimony" ? "Testify" : "Afflict"} {a.value}
+                      {ACTION_NAME[a.verb]} {a.value}
                     </button>
                   ))}
                 </div>
               )}
               {effect && (
                 <div className="ps-effect" style={{ color: VALENCE_COLOR[effect.verb] }}>
-                  {effect.verb === "Testimony" ? "Testify" : "Afflict"} {effect.value}
+                  {ACTION_NAME[effect.verb]} {effect.value}
                 </div>
               )}
             </div>
