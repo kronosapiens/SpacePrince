@@ -133,6 +133,7 @@ The screens are related by what they share (the player chart) and by their place
 
 The player's chart and the other's chart, side by side as equals, drawn in one visual language (§3.4).
 There is no visual differentiation between yours and theirs beyond position.
+The one exception: while the player's choice is waited on, the other's chart sits at reduced brightness ([STYLE.md §7](STYLE.md#7-motion-language)).
 Nothing sits between them: no seam, no divider, no centre column.
 The acting planet, its verb, and its magnitude are all drawn on the charts themselves (§3.5.1) and named once in the sentence (§3.7).
 The chrome sits above and below the wheels rather than beside them, so the charts have the width.

@@ -18,8 +18,9 @@ import { useSyncExternalStore } from "react";
  * how you can tell at the call site that a number is decided. Put one back the
  * moment it is in question again; that costs a field, a default and a row.
  *
- * What is left is the breath period, which may still speed up, and five
- * multipliers on the pacing durations in `timings.ts`.
+ * What is left is the breath period, which may still speed up, the brightness
+ * of the dimmed half of the screen, and five multipliers on the pacing
+ * durations in `timings.ts`.
  *
  * CSS knobs use the stylesheet values as defaults and the console overrides
  * them as inline custom properties on :root (see `CSS_KNOBS`).
@@ -91,6 +92,7 @@ export const CSS_KNOBS: ReadonlyArray<{
   suffix: string;
 }> = [
   { prop: "--breath-period", label: "Breath period", min: 0.5, max: 4, step: 0.1, suffix: "s" },
+  { prop: "--dim-brightness", label: "Dimmed half brightness", min: 0.2, max: 1, step: 0.05, suffix: "" },
 ];
 
 /** The current CSS value, including any console override. */

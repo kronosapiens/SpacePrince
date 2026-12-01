@@ -474,6 +474,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
       ringVerb: selected ? previewAction : null,
     },
     onBackgroundClick: handleClearSelection,
+    dim: choosing ? "beside" : undefined,
     label: "SELF",
     guideId: "chart-self",
   });

@@ -248,6 +248,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
       animationEpoch: flash?.epoch,
     },
     onBackgroundClick: resolved ? undefined : resetChoice,
+    dim: resolved ? (continueShown ? "chart" : undefined) : targeting ? "beside" : "chart",
     onMouseEnter: () => setChartHovered(true),
     onMouseLeave: () => setChartHovered(false),
   });

@@ -13,6 +13,8 @@ interface Presentation {
   label?: string;
   guideId?: string;
   className?: string;
+  /** The half to dim: the one the awaited click is not in. */
+  dim?: "chart" | "beside";
 }
 
 const Context = createContext<{
@@ -30,9 +32,10 @@ export function usePlayerChart(presentation: Presentation): RefObject<HTMLDivEle
   return chartRef;
 }
 
-export function PlayerChartLayout({ children, className, ...chart }: ChartInspectionProps & {
+export function PlayerChartLayout({ children, className, dim, ...chart }: ChartInspectionProps & {
   children: ReactNode;
   className: string;
+  dim?: Presentation["dim"];
 }) {
   const [presentation, publish] = useState<Presentation | null>(null);
   const chartRef = useRef<HTMLDivElement>(null);
@@ -43,6 +46,7 @@ export function PlayerChartLayout({ children, className, ...chart }: ChartInspec
       <div
         tabIndex={-1}
         className={`chart-layout ${className} ${presentation?.className ?? ""}`}
+        data-dim={presentation ? presentation.dim : dim}
         onClick={presentation?.onBackgroundClick}
       >
         <div
