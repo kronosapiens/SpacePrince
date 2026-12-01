@@ -11,8 +11,8 @@ export const PRIMER_FRAMING: string[] = [
   "Astrology is one of humanity's oldest systems of knowledge. For millennia, people have made meaning through the stars.",
   "**Space Prince** is a game about yourself, your relationships, and the inner architecture that sustains you.",
   "**Your chart of seven planets is the vehicle for a cosmic journey.**",
-  "Along the way, you will encounter wondrous others and navigate strange circumstances, gathering Light.",
-  "You can expend Light to restore your planets and sustain your journey. After the game ends, your remaining Light becomes a star in the sky.",
+  "Along the way, you will encounter wondrous others and navigate strange circumstances.",
+  "The goal of the game is to gather Light. At journey's end, your Light becomes a permanent star in the sky.",
 ];
 
 /** The instruction above the cast form. */
