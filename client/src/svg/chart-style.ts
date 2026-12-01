@@ -1,4 +1,4 @@
-import { STROKE_EXTRA_HEAVY, STROKE_HEAVY, STROKE_LIGHT, STROKE_MEDIUM } from "@/svg/viewbox";
+import { CHART_SIZE, STROKE_EXTRA_HEAVY, STROKE_HEAVY, STROKE_LIGHT, STROKE_MEDIUM } from "@/svg/viewbox";
 
 /**
  * Every opacity / stroke-weight knob the Chart draws with, gathered in one
@@ -196,10 +196,20 @@ export const CHART_STYLE = {
      *  the ring), but every step past this one leaves the schedule. */
     diffStroke: STROKE_EXTRA_HEAVY,
   },
-  /** Active — combust: colored flare ripple + delayed bone shockwave. */
+  /** Active — combust, all in the combust-warning ember: a flash over the
+   *  wheel, two expanding rings, and the wheel shaking. */
   combust: {
-    ripple: { opacity: 0.95, stroke: STROKE_HEAVY },
-    shockwave: { opacity: 0.7, stroke: STROKE_MEDIUM },
+    /** `scale` is how far the ring grows from the planet's rim. */
+    ripple: { opacity: 0.95, stroke: STROKE_HEAVY, scale: 4 },
+    /** The second ring, a beat behind the first. */
+    shockwave: { opacity: 0.7, stroke: STROKE_MEDIUM, scale: 3 },
+    /** A radial wash centred on the planet and clipped to the wheel. The
+     *  radius is the wheel's diameter, so a planet at the rim still reaches
+     *  the far side. */
+    flash: { radius: CHART_SIZE, core: 0.9, mid: 0.4 },
+    /** Peak offset, as a percentage of the wheel's rendered width — about 6px
+     *  at the 1440×900 size. */
+    shake: { amplitude: 0.9 },
   },
 
   /** Radial-gradient glow ramps (core → mid → transparent edge). Halved from

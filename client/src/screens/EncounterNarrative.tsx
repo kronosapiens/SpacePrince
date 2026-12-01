@@ -163,7 +163,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
     setFrozenRows(rows);
 
     // Dramatize the resolution on the chart: heal/harm valence bloom per planet,
-    // a candle-out ripple for any combust, and a Light pulse (SCREENS.md §3.5).
+    // the combust flash, rings and shake for any combust, and a Light pulse (SCREENS.md §3.5).
     const effect = new Map<PlanetName, Polarity>();
     const combusting = new Set<PlanetName>(newlyCombusted(runChart(prince.chart, nextRun), run.state, nextRun.state));
     for (const p of PLANETS) {
@@ -180,16 +180,12 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
     });
     // Each planet the outcome touches rings its degree in the house ruler's
     // mode (MUSIC.md, "The strike grid"), so an
-    // outcome that touches several sounds as a chord. Combustion adds a
-    // breath to the planet's note, as in relational encounters.
+    // outcome that touches several sounds as a chord. A combusting planet
+    // plays the combust sound instead, which carries its note cut short.
     for (const p of effect.keys()) {
-      if (combusting.has(p)) continue;
-      playStrike(house.ruler, p);
+      if (!combusting.has(p)) playStrike(house.ruler, p);
     }
-    for (const p of combusting) {
-      playCombust();
-      playStrike(house.ruler, p);
-    }
+    for (const p of combusting) playCombust(house.ruler, p);
 
     onCommit(nextRun);
   };

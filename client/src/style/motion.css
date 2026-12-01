@@ -1,7 +1,7 @@
 /* Named motions per STYLE.md §7 / VIBES.md */
 
 /* Combustion — a planet dies. Flares hot, then collapses to desaturated ash.
-   The opening flare gives the irreversible beat real weight. */
+   The rings and the flash below, and the wheel's shake (Chart.tsx), play over it. */
 @keyframes combust {
   0%   { filter: saturate(1.5) brightness(1.7); opacity: 1; }
   12%  { filter: saturate(1.6) brightness(2);   opacity: 1; }
@@ -121,16 +121,25 @@
   100% { opacity: 0;   transform: scale(1.12); }
 }
 
+/* Both rings grow to the --combust-scale their element sets (chart-style.ts). */
 @keyframes combust-ripple {
-  0%   { transform: scale(1);   opacity: 1; }
-  100% { transform: scale(2.6); opacity: 0; }
+  0%   { transform: scale(1); opacity: 1; }
+  100% { transform: scale(var(--combust-scale)); opacity: 0; }
 }
 
-/* Second, slightly-delayed bone shockwave behind the colored ripple. */
+/* Second, slightly-delayed ring behind the first. */
 @keyframes combust-ripple-2 {
-  0%   { transform: scale(1);   opacity: 0; }
+  0%   { transform: scale(1); opacity: 0; }
   20%  { opacity: 0.7; }
-  100% { transform: scale(1.9); opacity: 0; }
+  100% { transform: scale(var(--combust-scale)); opacity: 0; }
+}
+
+/* The ember flash — spreads from the combusting planet over its wheel, then clears.
+   The fade is linear: on the shared ease-out it is gone within a few frames. */
+@keyframes combust-flash {
+  0%   { transform: scale(0.2); opacity: 0; }
+  15%  { opacity: 1; animation-timing-function: linear; }
+  100% { transform: scale(1);   opacity: 0; }
 }
 
 /* Light gain — flash behind the number + a brief pop, per resolution beat. */
@@ -153,6 +162,7 @@
 .anim-effect-bloom     { animation: effect-bloom var(--m-effect-bloom) var(--ease-out) both; transform-origin: center; transform-box: fill-box; }
 .anim-combust-ripple { animation: combust-ripple var(--m-combust-ripple) var(--ease-out) both; transform-origin: center; transform-box: fill-box; }
 .anim-combust-ripple-2 { animation: combust-ripple-2 var(--m-combust-ripple) var(--ease-out) both; transform-origin: center; transform-box: fill-box; }
+.anim-combust-flash { opacity: 0; animation: combust-flash var(--m-combust-flash) var(--ease-out) both; transform-origin: center; transform-box: fill-box; }
 .anim-light-flash { animation: light-flash var(--m-light-flash) var(--ease-out) both; }
 .anim-light-pop   { animation: light-pop var(--m-light-pop) var(--ease-out) both; }
 
@@ -306,6 +316,7 @@
   .anim-effect-bloom,
   .anim-combust-ripple,
   .anim-combust-ripple-2,
+  .anim-combust-flash,
   .anim-light-flash,
   .anim-light-pop,
   .anim-star-twinkle,

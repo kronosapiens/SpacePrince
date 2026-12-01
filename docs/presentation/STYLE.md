@@ -260,6 +260,7 @@ Three orthogonal signals share the chart and must read apart:
   Yours is live from the top of the turn, since their precommit is already drawn and its magnitude already fixed; theirs waits for an indicated verb, because until then your own outgoing amount is not determined and a number would assert a decision you have not made.
   Both ride through resolution rather than clearing at commit, and the stats panel is allowed to cover it.
 - **Combust warning** — combustion is on the table for this planet this turn.
+  The same ember marks the combustion itself, in the flash and rings that play when it happens (§7).
   A dedicated **luminant ember red** (`#FF5C33`, `COMBUST_WARNING` in `client/src/svg/palette.ts`): its own channel, kept off the valence amber (Press in flight), the luminant aspect red (edge language), the gold chrome (structure and invitation), and Mars vermillion (identity), which weight and kind separate it from besides.
   Luminance is the constraint here, not saturation — the opposite of the aspect red, where thin-line artifacting is what governs.
   The mark rides the Composure arc, whose whole vocabulary is *bright = still yours, dark = already spent*, so a dark ember (this was `#B03636`) reads as more spent and recedes into the track exactly where it should alarm.
@@ -355,9 +356,10 @@ A turn's playback runs a little over two seconds with no propagation and half a 
 When an effect travels along an aspect line, the player should *see* it travel; when a hard aspect inverts it, the colour that arrives is the other valence.
 The chart is a living system, and the propagation is its heartbeat.
 
-Propagation that combusts a planet should feel significant — a desaturation moment, a sound moment ([MUSIC.md](MUSIC.md)).
-Not dramatic in a blockbuster way.
-More like a candle going out.
+Combustion is the loudest event on the chart, wherever it happens — a turn, a house outcome, or a Necessity opening.
+An ember flash spreads from the planet over its wheel, the wheel shakes, two ember rings expand from the planet, and the planet falls to ash.
+It has its own sound ([MUSIC.md](MUSIC.md)).
+Only the wheel that owns the planet flashes and shakes, so in an encounter it is clear whose planet went.
 
 Narrative encounters do not use propagation animations.
 Resolution applies plain state-change flashes on affected planets — see [SCREENS.md §3.5](SCREENS.md#35-visual-climax).

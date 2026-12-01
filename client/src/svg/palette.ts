@@ -72,7 +72,8 @@ export const VALENCE_COLOR = {
  *  the ember that never needed fixing sits at 21.5. The diff separates by being
  *  darker than bone, which the base pair already is. */
 
-/** Combust warning — combustion is on the table for this planet this turn.
+/** Combust warning — combustion is on the table for this planet this turn —
+ *  and the combustion itself: the flash and rings when it happens.
  *  A luminant ember red: its own channel, kept off the valence amber (harm in
  *  flight), the luminant aspect red (edge language), and Mars vermillion
  *  (identity), which weight and kind separate it from besides.

@@ -7,15 +7,15 @@ import { BELL_VOICE, PLANET_VOICE } from "./voices";
 import type { PropagationNote } from "./propagation-phrases";
 import {
   DEFAULT_MUSIC_VOLUME, DEFAULT_SOUND_VOLUME, MASTER_VOLUME_DB, MUSIC_OUTPUT_GAIN,
-  SCORE_VOLUME, FX_VOLUME_DB, UI_VOLUME_DB, COMBUST_VOLUME_DB,
-  STRIKE_VELOCITY, COMBUST_VELOCITY, STAR_VELOCITIES, UI_VELOCITIES, SOUND_REVERB_WET,
+  SCORE_VOLUME, FX_VOLUME_DB, UI_VOLUME_DB, COMBUST_THUD_DB, COMBUST_NOISE_DB,
+  STRIKE_VELOCITY, COMBUST_NOTE_VELOCITY, STAR_VELOCITIES, UI_VELOCITIES, SOUND_REVERB_WET,
 } from "./levels";
 
 export type { ThemeSurface } from "./score";
 
 /**
- * The sound layer: ruler-relative effect and propagation tones, combustion
- * breaths, the star bell, and quiet UI cues (MUSIC.md, VIBES.md §Sound Design).
+ * The sound layer: ruler-relative effect and propagation tones, the combustion
+ * sound, the star bell, and quiet UI cues (MUSIC.md, VIBES.md §Sound Design).
  *
  * Module singleton, gesture-gated: Tone.js is imported and the AudioContext
  * started on the first pointer/key gesture (`installAudioUnlock`). Every
@@ -299,20 +299,52 @@ export function playNecessityNote(ruler: PlanetName, target: PlanetName, duratio
   return cancel;
 }
 
-/** A short pink-noise breath accompanies the combustion strike. */
-export function playCombust(): void {
-  if (!T || soundVolume === 0) return;
-  const noiseKey = "_combust_noise";
-  let noise = instruments.get(noiseKey) as import("tone").NoiseSynth | undefined;
-  if (!noise && reverb) {
-    noise = new T.NoiseSynth({
-      noise: { type: "pink" },
-      envelope: { attack: 0.01, decay: 0.5, sustain: 0 },
-      volume: COMBUST_VOLUME_DB,
-    }).connect(reverb);
-    instruments.set(noiseKey, noise as unknown as AnyInstrument);
+const COMBUST_SWEEP = { from: 5000, to: 150, seconds: 0.7 };
+let combustVoices: {
+  thud: import("tone").MembraneSynth;
+  noise: import("tone").NoiseSynth;
+  sweep: import("tone").Filter;
+  note: import("tone").PolySynth;
+} | null = null;
+
+/**
+ * Combustion, the loudest event sound: a low thud on the shared D, a noise
+ * burst whose cutoff falls, and the planet's own degree in the ruler's mode
+ * cut short.
+ */
+export function playCombust(ruler: PlanetName, target: PlanetName): void {
+  if (!T || !reverb || !soundOutput || soundVolume === 0) return;
+  if (!combustVoices) {
+    const sweep = new T.Filter(COMBUST_SWEEP.from, "lowpass").connect(reverb);
+    combustVoices = {
+      // Dry, so the low end stays tight.
+      thud: new T.MembraneSynth({
+        pitchDecay: 0.12,
+        octaves: 3,
+        envelope: { attack: 0.001, decay: 0.8, sustain: 0, release: 0.2 },
+        volume: COMBUST_THUD_DB,
+      }).connect(soundOutput),
+      noise: new T.NoiseSynth({
+        noise: { type: "pink" },
+        envelope: { attack: 0.005, decay: COMBUST_SWEEP.seconds, sustain: 0 },
+        volume: COMBUST_NOISE_DB,
+      }).connect(sweep),
+      sweep,
+      note: new T.PolySynth(T.FMSynth, {
+        ...PLANET_VOICE,
+        envelope: { ...PLANET_VOICE.envelope, release: 0.08 },
+        volume: FX_VOLUME_DB,
+      }).connect(reverb),
+    };
   }
-  noise?.triggerAttackRelease(0.5, T.now() + 0.4, COMBUST_VELOCITY);
+  const { thud, noise, sweep, note } = combustVoices;
+  const now = T.now();
+  thud.triggerAttackRelease("D2", 0.8, now);
+  sweep.frequency.cancelScheduledValues(now);
+  sweep.frequency.setValueAtTime(COMBUST_SWEEP.from, now);
+  sweep.frequency.exponentialRampToValueAtTime(COMBUST_SWEEP.to, now + COMBUST_SWEEP.seconds);
+  noise.triggerAttackRelease(COMBUST_SWEEP.seconds, now);
+  note.triggerAttackRelease(midiToFreq(strikeMidi(ruler, target)), 0.08, now, COMBUST_NOTE_VELOCITY);
 }
 
 /** A run's star taking its place — a quiet high bell, far away. */
@@ -464,6 +496,7 @@ function disposeAudio(): void {
   for (const instrument of instruments.values()) instrument.dispose();
   instruments.clear();
   uiSynth?.dispose();
+  if (combustVoices) Object.values(combustVoices).forEach((voice) => voice.dispose());
   reverb?.dispose();
   musicOutput?.dispose();
   soundOutput?.dispose();

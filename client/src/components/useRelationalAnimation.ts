@@ -354,16 +354,16 @@ function runScheduler(args: {
       }
 
       schedule(() => {
-        // Each hop rings the target's degree in the ruler's mode.
-        // A combust marker adds a short breath.
-        if (step.note === "Combusts") playCombust();
-        playStrike(ruler, step.target);
+        // Each hop rings the target's degree in the ruler's mode; a combust
+        // marker plays the combust sound, which carries that note cut short.
+        if (step.note === "Combusts") playCombust(ruler, step.target);
+        else playStrike(ruler, step.target);
         updateAnimation((state) => {
           const next = cloneAnimation(state);
           const targetState = isSelf ? next.selfState : next.otherState;
           if (step.note === "Combusts") {
             // The delta step already carried tension to its Resolve, which
-            // *is* combustion (derived); this beat adds the ripple + sound.
+            // *is* combustion (derived); this beat adds the flash, rings, shake and sound.
             next.combustingPlanets = {
               ...next.combustingPlanets,
               [side]: addToFlag(next.combustingPlanets[side], step.target),
@@ -431,8 +431,7 @@ function runScheduler(args: {
 
     if (actionCombust) {
       schedule(() => {
-        playCombust();
-        playStrike(ruler, actionPlanet);
+        playCombust(ruler, actionPlanet);
         updateAnimation((state) => {
           const next = cloneAnimation(state);
           next.combustingPlanets = {
