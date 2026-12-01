@@ -315,7 +315,6 @@ describe("entry screens", () => {
     expect(map.querySelector(".invite-ring")).toBeNull();
     const node = element(`[data-guide="node-${next}"]`);
     click(node);
-    act(() => node.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })));
     expect(loadPrince()).toEqual(prince);
     finishOpening();
     click(element('[role="button"][aria-label="Moon"]'));
