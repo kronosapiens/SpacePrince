@@ -491,8 +491,6 @@
   min-width: 0;
   height: calc(100svh - 2 * var(--chart-pad-block));
   min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -515,7 +513,7 @@
   display: flex;
 }
 @media (max-width: 899px) {
-  .map-content { height: auto; overflow: visible; }
+  .map-content { height: auto; }
   .map-diagram-wrap { flex: none; height: min(600px, 75svh); min-height: 0; }
 }
 /* The card beside a reachable node (MapNodeCard): the planet panel's card and
@@ -523,6 +521,9 @@
    in reserves the pinned height and takes no pointer, and the card takes one
    only once pinned, so a card under the pointer never hides the map from it. */
 .map-node-fo { overflow: visible; pointer-events: none; }
+/* The top node's card is taller than the room above its node and rises past
+   the map's edge into the page's margin, so the map does not clip. */
+.map-svg { overflow: visible; }
 /* Over `.ps-card`'s full height: this card is as tall as its lines. */
 .ps-card.map-node-card { height: auto; }
 .map-node-card.is-pinned { pointer-events: auto; }
