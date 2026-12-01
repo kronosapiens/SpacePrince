@@ -339,7 +339,7 @@ Planet inspection stays selected while the player reaches its actions, and a map
 One activation executes a fully specified action, without an arming pulse or a repeated confirmation.
 Stillness remains the default for unavailable controls.
 While a click is waited on, the half of the screen it is not in sits at reduced brightness (`--dim-brightness` in `client/src/style/tokens.css`).
-The dimmed half returns to full under the pointer or keyboard focus, since inspection works everywhere.
+The dimmed half stays dimmed under the pointer, and returns to full under keyboard focus.
 Nothing dims while no click is waited on, and the chrome above and below the charts never dims.
 
 Desktop interaction takes priority: hover and keyboard focus carry previews, and focus remains visible.

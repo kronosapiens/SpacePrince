@@ -76,14 +76,14 @@
 .chart-layout > .map-content { grid-column: 2; grid-row: 1; }
 .chart-layout > .relational-content { grid-column: 1 / -1; grid-row: 1; }
 /* The half the awaited click is not in sits dimmed (`data-dim`), and returns
-   to full under the pointer or keyboard focus. In an encounter the half beside
-   the chart is the other's chart alone; the bars above and below stay full. */
+   to full only under keyboard focus. In an encounter the half beside the chart
+   is the other's chart alone; the bars above and below stay full. */
 .chart-layout-chart,
 .narrative-column,
 .relational-side { transition: filter var(--m-dim) ease; }
-.chart-layout[data-dim="chart"] > .chart-layout-chart:not(:hover, :has(:focus-visible)),
-.chart-layout[data-dim="beside"] > .narrative-column:not(:hover, :has(:focus-visible)),
-.chart-layout[data-dim="beside"] .relational-side:not(:hover, :has(:focus-visible)) {
+.chart-layout[data-dim="chart"] > .chart-layout-chart:not(:has(:focus-visible)),
+.chart-layout[data-dim="beside"] > .narrative-column:not(:has(:focus-visible)),
+.chart-layout[data-dim="beside"] .relational-side:not(:has(:focus-visible)) {
   filter: brightness(var(--dim-brightness));
 }
 .chart-inspection { width: 100%; }
