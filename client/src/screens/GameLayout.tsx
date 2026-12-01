@@ -93,6 +93,7 @@ export function GameLayout() {
     <>
       <PlayerChartLayout
         className={surface}
+        dim={isMap && !opening.active && !card ? "chart" : undefined}
         chart={chart}
         state={isCasting ? undefined : opening.state}
         opening={opening.opening}

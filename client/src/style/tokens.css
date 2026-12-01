@@ -123,6 +123,7 @@
   --m-tint-shift: 2000ms;
   --m-map-arrival: 400ms;
   --m-leave: 600ms;
+  --m-dim: 400ms;
   --m-kandinsky-orbit: 36s;
   --m-kandinsky-orbit-inner: 48s;
 
@@ -133,6 +134,7 @@
 
   --tint-opacity: 0.08; /* v2 is more chromatic than v1; halved with the chart's glow ramps */
   --starfield-opacity: 0.8;
+  --dim-brightness: 0.5; /* the half of the screen the awaited click is not in (STYLE.md §7) */
 
   --pad: 24px;
   --pad-tight: 12px;
@@ -212,5 +214,6 @@ svg text,
     --m-tint-shift: 1ms;
     --m-map-arrival: 1ms;
     --m-leave: 1ms;
+    --m-dim: 1ms;
   }
 }
