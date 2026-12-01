@@ -159,7 +159,7 @@ describe("encounter interactions", () => {
     act(() => vi.advanceTimersByTime(perPlanet));
     expect(container.querySelector(".necessity-opening")).toBeNull();
     expect({ self: run.state, other: encounter.opponentState }).toEqual(committed);
-    expect(get('[data-guide="opponent-move"]').textContent).toContain("Moon");
+    expect(get('[data-guide="opponent-move"]').textContent).toContain("Their Moon");
     render();
     expect(container.querySelector(".necessity-opening")).toBeNull();
     click(moon);

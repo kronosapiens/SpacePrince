@@ -11,7 +11,11 @@ export const ACTION_NAME: Record<Polarity, string> = {
   Affliction: "Press",
 };
 
-/** The two actions as verbs, in the line naming the Other's move ("Mars presses 12"). */
+/** The word that opens the line naming the Other's move and says whose planet
+ *  acts ("Their Mars presses 12"). */
+export const MOVE_OWNER = "Their";
+
+/** The two actions as verbs, in the line naming the Other's move ("Their Mars presses 12"). */
 export const ACTION_VERB: Record<Polarity, string> = {
   Testimony: "eases",
   Affliction: "presses",

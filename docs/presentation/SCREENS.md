@@ -391,7 +391,7 @@ Below: the sentence naming the other's move, then the turn and Light — the thi
   Rejected: a row of pips, filled to the current turn.
   They separated three states where the fraction has two, and cost the strip a second visual language that could not share a baseline with the type beside it.
 - **The sentence.**
-  One line naming the turn's precommit — *"Jupiter presses 24"* — the planet in its own colour, the verb in its valence.
+  One line naming the turn's precommit — *"Their Jupiter presses 24"* — *Their* in bone to say whose planet acts, the planet in its own colour, the verb in its valence.
   The board already says all three wordlessly: the acting planet is the only one on its chart wearing a ring, that ring's colour is the verb, and the bites on the player's candidates are the magnitude.
   The sentence is the caption that teaches those marks, and the colour split is what makes it one — the name matches the disc on the other chart, the verb matches the corona around it.
   A glyph is not a name, and the audience premise is a player with no astrology, so this is the only place the other's planet is named at all.

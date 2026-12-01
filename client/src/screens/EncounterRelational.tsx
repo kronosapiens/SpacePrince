@@ -2,7 +2,7 @@ import { type CSSProperties, useCallback, useEffect, useMemo, useState } from "r
 import { Chart } from "@/components/Chart";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
 import { RelationalGuide } from "@/components/RelationalGuide";
-import { ACTION_NAME, ACTION_VERB } from "@/copy/encounter";
+import { ACTION_NAME, ACTION_VERB, MOVE_OWNER } from "@/copy/encounter";
 import { ENCOUNTER_RULES } from "@/copy/encounter-openings";
 import { INSTRUCTION } from "@/copy/instruction";
 import { Instruction } from "@/components/Instruction";
@@ -540,6 +540,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
               // Keyed by turn, so each turn's move fades in rather than replacing
               // the last in the frame its playback ends.
               <p key={displayTurnIndex} className="relational-announce-line anim-announce-in" data-guide="opponent-move">
+                {MOVE_OWNER}{" "}
                 <span style={{ color: PLANET_PRIMARY[displayOpponentTurn] }}>
                   {displayOpponentTurn}
                 </span>{" "}
