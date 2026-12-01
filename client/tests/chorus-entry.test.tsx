@@ -99,12 +99,12 @@ describe("chorus entry", () => {
     expect(document.querySelector(".chorus-modal")!.contains(document.activeElement)).toBe(true);
     act(() => vi.advanceTimersByTime(60_000));
     expect(current()).toEqual(committed);
-    expect(document.querySelector(".necessity-opening, .guide-overlay, .relational-foot, .narrative-column")).toBeNull();
+    expect(document.querySelector(".necessity-opening, .guide-overlay, .relational-rulerbar, .narrative-column")).toBeNull();
     expect(playNecessityNote).not.toHaveBeenCalled();
     click(".chorus-continue");
     expect(current()).toEqual(expected);
     expect(document.querySelector(".chorus-modal")).toBeNull();
-    expect(document.querySelector(kind === "relational" ? ".relational-foot" : ".narrative-column")).not.toBeNull();
+    expect(document.querySelector(kind === "relational" ? ".relational-rulerbar" : ".narrative-column")).not.toBeNull();
     act(() => root.render(<GameTest path="/play" />));
     expect(document.querySelector(".chorus-modal")).toBeNull();
     expect(randomSeed).toHaveBeenCalledTimes(1);
@@ -152,7 +152,7 @@ describe("chorus entry", () => {
     else click(method === "close" ? ".info-card-close" : ".chorus-modal");
     expect(current()).toEqual(expected);
     expect(document.querySelector(".chorus-modal")).toBeNull();
-    expect(document.querySelector(kind === "relational" ? ".relational-foot" : ".narrative-column")).not.toBeNull();
+    expect(document.querySelector(kind === "relational" ? ".relational-rulerbar" : ".narrative-column")).not.toBeNull();
     expect(randomSeed).toHaveBeenCalledTimes(1);
   });
 

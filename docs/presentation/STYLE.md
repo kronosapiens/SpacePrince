@@ -555,7 +555,7 @@ These earlier layout sketches can inform a later mobile client:
   The "two charts face each other" framing translates from horizontal to vertical without semantic change.
 - The map retains its diagrammatic shape but reduces in scale to fit the available width.
   Vertical scrolling is acceptable on the map; not in encounters.
-- Chrome that sits above and below the wheels on desktop stacks with them on mobile, the live chrome first.
+- Chrome that sits above and below the wheels on desktop stacks with them on mobile, the fixed chrome first.
 
 ### Switching rule
 

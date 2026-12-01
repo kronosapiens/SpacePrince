@@ -583,9 +583,9 @@
 .relational-bands.is-self  { left: 0; }
 .relational-bands.is-other { right: 0; }
 .relational-bands .planet-band.is-current { transition-duration: 80ms; }
-.relational-topbar {
+.relational-turnbar {
   position: absolute;
-  inset: 0 0 auto;
+  inset: auto 0 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -593,7 +593,7 @@
   z-index: 2;
   pointer-events: none;
 }
-.relational-topbar > * { pointer-events: auto; }
+.relational-turnbar > * { pointer-events: auto; }
 .relational-announce {
   display: flex;
   justify-content: center;
@@ -627,33 +627,25 @@
   align-items: baseline;
   gap: 12px;
 }
-.relational-foot {
+/* The ruler bar: the rule above the wheels, on the labels' row, and the
+   ruler's name under it in the corner between them. */
+.relational-rulerbar {
   position: absolute;
-  top: calc(100% + 12px);
+  bottom: calc(100% + var(--relational-rulerbar-clearance));
   left: 0;
   right: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--relational-rulerbar-gap);
   z-index: 2;
   pointer-events: none;
 }
-.relational-foot > * { pointer-events: auto; }
+.relational-rulerbar > * { pointer-events: auto; }
 @media (min-width: 900px) {
-  .relational-topbar { transform: translateY(calc(-50% + var(--relational-topbar-shift))); }
-  /* The foot hangs from the wheels' bottom edge. The ruler row alone is tucked
-     up into the corner between the wheels, the chrome shift above that edge;
-     the opening and the rule, too wide for the corner, hang below it. */
-  .relational-foot { top: 100%; }
-  .relational-foot > .relational-ruler {
-    position: absolute;
-    bottom: calc(100% + var(--relational-chrome-shift));
-    left: 0;
-    right: 0;
-    width: max-content;
-    margin-inline: auto;
-  }
+  /* The turn bar straddles the wheels' bottom edge: the Other's move in the
+     corner between the wheels, the turn and Light under it. */
+  .relational-turnbar { transform: translateY(calc(50% + var(--relational-turnbar-shift))); }
 }
 .relational-rule {
   margin: 0;
@@ -666,7 +658,6 @@
 }
 .relational-opening {
   margin: 0;
-  max-width: var(--relational-opening-width);
   font-family: var(--serif);
   font-size: var(--relational-opening-size);
   line-height: var(--relational-opening-leading);
@@ -1030,7 +1021,7 @@
 
 @media (max-width: 899px) {
   .relational-bands { width: 8px; }
-  .relational-foot { gap: 4px; }
+  .relational-rulerbar { gap: 4px; }
   .relational-light,
   .relational-ruler { gap: 6px; }
   .relational-turns-v,
@@ -2384,7 +2375,7 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   .chart-layout.relational { grid-template-rows: repeat(4, auto); }
   .relational .chart-layout-chart { grid-row: 3; }
   .chart-layout > .relational-content { display: contents; }
-  .relational-topbar, .relational-foot, .relational-side {
+  .relational-rulerbar, .relational-turnbar, .relational-side {
     position: relative;
     inset: auto;
     width: 100%;
@@ -2392,10 +2383,10 @@ body:has(.guide-overlay) .dev-keys { display: none; }
     justify-self: center;
     grid-column: 1;
   }
-  .relational-topbar { grid-row: 1; display: flex; }
+  .relational-rulerbar { grid-row: 1; }
+  .relational-turnbar { grid-row: 2; display: flex; }
   .relational-readouts { width: 100%; justify-content: space-around; }
   .relational-announce { position: static; font-size: 23px; }
-  .relational-foot { grid-row: 2; }
   .relational-side { grid-row: 4; }
   .chart-layout-label, .relational-side > .relational-side-label {
     position: static;

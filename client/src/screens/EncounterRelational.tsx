@@ -3,9 +3,10 @@ import { Chart } from "@/components/Chart";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
 import { RelationalGuide } from "@/components/RelationalGuide";
 import { ACTION_NAME, ACTION_VERB } from "@/copy/encounter";
-import { ENCOUNTER_OPENINGS, ENCOUNTER_RULES } from "@/copy/encounter-openings";
+import { ENCOUNTER_RULES } from "@/copy/encounter-openings";
 import { INSTRUCTION } from "@/copy/instruction";
 import { Instruction } from "@/components/Instruction";
+import { TermText } from "@/components/TermText";
 import { useFirstGuide } from "@/components/useFirstGuide";
 import { PlanetBands } from "@/components/PlanetBands";
 import { EncounterContinue } from "@/components/EncounterContinue";
@@ -506,7 +507,49 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
         <Instruction text={selected ? INSTRUCTION.encounter.verb : INSTRUCTION.encounter.planet} />
       )}
       <div className="relational-content">
-        <div className="relational-topbar">
+        {/* What is fixed for the whole encounter, above the wheels: the planet
+            that rules it — the colour its node carried on the map — and the
+            rule it sets. What moves (the turn, the score, the other's move)
+            reads below the wheels. */}
+        <div className="relational-rulerbar">
+          <p className="relational-rule" data-guide="rule">
+            {/* The rule in the ruler's colour, over the name in the same colour.
+                Light takes the gold the named terms share. */}
+            <TermText text={ENCOUNTER_RULES[ruler].lead} /> <span style={{ color: PLANET_PRIMARY[ruler] }}>{ENCOUNTER_RULES[ruler].rule}</span>
+          </p>
+          <div className="relational-ruler" data-guide="ruler">
+            <span className="eyebrow">RULER</span>
+            <span className="relational-ruler-v" style={{ color: PLANET_PRIMARY[ruler] }}>
+              {ruler}
+            </span>
+          </div>
+        </div>
+        <div className="relational-turnbar" data-guide="turn-bar">
+          {/* The sentence is the caption that teaches the marks — the ring's
+              colour and the bites on the candidates say the same thing wordlessly,
+              and nothing else says which of them is Saturn. Once the encounter
+              settles the slot holds the way out instead. */}
+          <div className="relational-announce">
+            {openingActive ? (
+              <p className="relational-announce-line">
+                <span style={{ color: NEUTRAL.gold }}>Necessity</span> settles
+              </p>
+            ) : settled ? (
+              <EncounterContinue className="relational-continue" onContinue={onClearEncounter} />
+            ) : displayOpponentTurn && displayOpponentAction && (
+              // Keyed by turn, so each turn's move fades in rather than replacing
+              // the last in the frame its playback ends.
+              <p key={displayTurnIndex} className="relational-announce-line anim-announce-in" data-guide="opponent-move">
+                <span style={{ color: PLANET_PRIMARY[displayOpponentTurn] }}>
+                  {displayOpponentTurn}
+                </span>{" "}
+                <span style={{ color: VALENCE_COLOR[displayOpponentAction] }}>
+                  {ACTION_VERB[displayOpponentAction]}
+                  {displayOpponentAmount != null && ` ${displayOpponentAmount}`}
+                </span>
+              </p>
+            )}
+          </div>
           <div className="relational-readouts">
             {/* Position in the encounter's turn sequence. Unlike Light this has
                 a real denominator — the sequence length — so a fraction states it
@@ -578,31 +621,6 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
               </span>
             </div>
           </div>
-          {/* The sentence is the caption that teaches the marks — the ring's
-              colour and the bites on the candidates say the same thing wordlessly,
-              and nothing else says which of them is Saturn. Once the encounter
-              settles the slot holds the way out instead. */}
-          <div className="relational-announce" data-guide="announce">
-            {openingActive ? (
-              <p className="relational-announce-line">
-                <span style={{ color: NEUTRAL.gold }}>Necessity</span> settles
-              </p>
-            ) : settled ? (
-              <EncounterContinue className="relational-continue" onContinue={onClearEncounter} />
-            ) : displayOpponentTurn && displayOpponentAction && (
-              // Keyed by turn, so each turn's move fades in rather than replacing
-              // the last in the frame its playback ends.
-              <p key={displayTurnIndex} className="relational-announce-line anim-announce-in" data-guide="opponent-move">
-                <span style={{ color: PLANET_PRIMARY[displayOpponentTurn] }}>
-                  {displayOpponentTurn}
-                </span>{" "}
-                <span style={{ color: VALENCE_COLOR[displayOpponentAction] }}>
-                  {ACTION_VERB[displayOpponentAction]}
-                  {displayOpponentAmount != null && ` ${displayOpponentAmount}`}
-                </span>
-              </p>
-            )}
-          </div>
         </div>
 
         <div className="relational-side" data-guide="chart-other">
@@ -646,32 +664,6 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
             incoming={incomingOther}
             animationEpoch={animationEpoch}
           />
-        </div>
-
-        {/* What is fixed for the whole encounter, under the wheels:
-            the planet that rules it — the colour its node
-            carried on the map — how the meeting opens, and the rule it sets.
-            What moves (the turn, the score, the other's move) reads above the
-            charts; this reads below. */}
-        <div className="relational-foot">
-          <div className="relational-ruler" data-guide="ruler">
-            <span className="eyebrow">RULER</span>
-            <span className="relational-ruler-v" style={{ color: PLANET_PRIMARY[ruler] }}>
-              {ruler}
-            </span>
-          </div>
-          <p className="relational-opening" data-guide="opening">
-            {/* What the ruling planet is, one line per
-                ruler (`copy/encounter-openings.ts`). Fixed for the whole
-                encounter, like the rule beneath it. */}
-            {ENCOUNTER_OPENINGS[ruler]}
-          </p>
-          <p className="relational-rule" data-guide="rule">
-            {/* The rule in the ruler's colour, under the name in the same colour.
-                Light itself stays neutral — no colour stands for it anywhere
-                else. */}
-            {ENCOUNTER_RULES[ruler].lead} <span style={{ color: PLANET_PRIMARY[ruler] }}>{ENCOUNTER_RULES[ruler].rule}</span>.
-          </p>
         </div>
       </div>
 

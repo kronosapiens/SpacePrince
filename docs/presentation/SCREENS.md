@@ -184,7 +184,7 @@ This means:
 - Both sides render with the same chart visual language.
   No special "boss" or "enemy" styling.
 - No visual cue that a chart is "yours" vs "someone else's" — they are both charts.
-- The narrative framing of *whose* chart it is and *why* you're facing them lives in encounter setup, not in visual differentiation; today that framing is the opening sentence and the rule beneath the wheels (§3.7).
+- The narrative framing of *whose* chart it is and *why* you're facing them lives in encounter setup, not in visual differentiation; today that framing is the rule and the ruler named above the wheels (§3.7).
 
 **Mirrored matchups.**
 The opponent fields exactly the planets the player has unlocked — Moon vs Moon at the first encounter, two-vs-two next, up to seven-vs-seven (per [MECHANICS.md §11.1](../mechanics/MECHANICS.md#111-planet-unlock-schedule)).
@@ -364,9 +364,9 @@ The encounter screen is allowed restrained, functional chrome where it does nece
 The aesthetic remains *sparse and ethereal* ([intent.md](../intent.md)), but that is an aesthetic provocation, not a hard ban on UI text.
 None of it is chart data, so it reads as chrome without becoming a HUD sitting over the wheels.
 
-**What moves sits above the charts; what is fixed sits below.**
-Above: the instruction, the turn, Light, and the sentence naming the other's move — the things that change during play.
-Below, between the SELF and OTHER labels: the encounter's ruler, the sentence that opens the meeting, and the rule, constant from the first turn to the last.
+**What is fixed sits above the charts; what moves sits below.**
+Above, under the instruction and between the SELF and OTHER labels: the rule, and under it the encounter's ruler, constant from the first turn to the last.
+Below: the sentence naming the other's move, then the turn and Light — the things that change during play.
 
 **Allowed:**
 
@@ -402,12 +402,11 @@ Below, between the SELF and OTHER labels: the encounter's ruler, the sentence th
   It sits top centre between the corner buttons, in bone, the same slot the map and narrative screens use for theirs.
   It shows on each run's first map only, and is absent while nothing waits on the player or the guide is open.
   Playtesters still found the game confusing with the invite rings alone, so the step is named outright.
-- **The ruler, the opening, and the rule.**
-  The encounter's ruler ([MECHANICS.md §11](../mechanics/MECHANICS.md#11-encounter--map--run-flow)), named in its own colour — the colour its node had on the map — tucked into the corner between the wheels just above their lower edge.
-  Beneath it hang one sentence in bone that opens the meeting, and under that one line stating how you gain Light here (*Gain Light from easing the Other*), the rule in the ruler's colour and Light itself neutral.
-  The opening says what the ruling planet is, without repeating its name; one line per ruler lives in `client/src/copy/encounter-openings.ts`, beside the rule lines.
-  Its job is to make the rule beneath it legible: the rule reads as following from what the planet is.
-  The number's meaning changes per node, so the rule is stated for the whole encounter, in every state, rather than discovered, and the opening holds with it, unchanged as turns and acting planets change, from entry through resolution.
+- **The rule and the ruler.**
+  One line stating how you gain Light here (*Gain Light from easing the Other*), above the wheels between the SELF and OTHER labels: the rule in the ruler's colour, and Light in the gold the named terms share.
+  Under it, in the corner between the wheels, the encounter's ruler ([MECHANICS.md §11](../mechanics/MECHANICS.md#11-encounter--map--run-flow)), named in its own colour — the colour its node had on the map.
+  One rule line per ruler lives in `client/src/copy/encounter-openings.ts`.
+  The number's meaning changes per node, so the rule is stated for the whole encounter, in every state, rather than discovered, unchanged as turns and acting planets change, from entry through resolution.
 
 **Out:**
 

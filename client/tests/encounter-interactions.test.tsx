@@ -3,7 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EncounterRelationalScreen } from "@/screens/EncounterRelational";
-import { ENCOUNTER_OPENINGS, ENCOUNTER_RULES } from "@/copy/encounter-openings";
+import { ENCOUNTER_RULES } from "@/copy/encounter-openings";
 import { beginRelationalEncounter, encounterRuler } from "@/game/encounter";
 import { beginRun } from "@/game/run";
 import { resolveTurn } from "@/game/turn";
@@ -135,12 +135,11 @@ describe("encounter interactions", () => {
     }
   });
 
-  it("opens with the ruler's sentence and states the ruler's rule beneath it", () => {
+  it("states the ruler's rule", () => {
     const { encounter } = setup();
     const ruler = encounterRuler(encounter);
     const { lead, rule } = ENCOUNTER_RULES[ruler];
-    expect(get(".relational-opening").textContent).toBe(ENCOUNTER_OPENINGS[ruler]);
-    expect(get(".relational-rule").textContent).toBe(`${lead} ${rule}.`);
+    expect(get(".relational-rule").textContent).toBe(`${lead} ${rule}`);
   });
 
   it.each(["self", "other"] as const)("waits for the longer %s opening before allowing the first action", (longer) => {

@@ -119,7 +119,7 @@ const NOTE_WIDTH = 320;
 const NOTE_HEIGHT = 96; // until measured
 const NOTE_GAP = 28;
 const OVERVIEW_WIDTH = 240; // until measured; `.guide-overview`'s max-width
-const OVERVIEW_GAP = 10;
+export const OVERVIEW_GAP = 10;
 const EDGE = 18;
 /** Notes stay well off the bottom, where a screen keeps its own labels. */
 const EDGE_BOTTOM = 60;

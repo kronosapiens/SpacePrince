@@ -18,8 +18,10 @@ import {
 import {
   center,
   GuideOverlay,
+  OVERVIEW_GAP,
   rectOf,
   type GuideNote,
+  type GuideOverview,
   type GuidePoint,
   type GuideRects,
   type GuideShape,
@@ -52,9 +54,15 @@ interface RelationalGuideProps {
 
 const COPY = GUIDE_COPY.encounter;
 
-/** What an encounter is, beneath the sentence that states their move. */
-const OVERVIEW = {
-  anchor: "announce",
+/** The turn bar under the wheels, which the overview sits above. */
+const TURN_BAR = "turn-bar";
+
+/** What an encounter is, centred above the turn bar, between the wheels. */
+const OVERVIEW: GuideOverview = {
+  place: (rects, size) => {
+    const bar = rects[TURN_BAR];
+    return bar && { x: center(bar).x - size.width / 2, y: bar.y - OVERVIEW_GAP - size.height };
+  },
   label: COPY.overview.label,
   body: <TermText text={COPY.overview.body} />,
 };
@@ -124,8 +132,8 @@ export function RelationalGuide({
         }] : []),
         {
           key: "ruler",
-          anchor: "ruler+opening+rule",
-          placement: "top",
+          anchor: "ruler+rule",
+          placement: "bottom",
           label: COPY.verb.ruler.label,
           // The rule, then what it asks for this turn.
           body: (
@@ -176,7 +184,7 @@ export function RelationalGuide({
     const reachOf = (id: string) => (id === actingId ? CORONA_REACH : PLANET_REACH);
 
     return {
-      measure: [...WHEELS, ...chartGlyphs("self"), ...chartGlyphs("other"), PANEL_SLOT],
+      measure: [...WHEELS, ...chartGlyphs("self"), ...chartGlyphs("other"), PANEL_SLOT, TURN_BAR],
       shape: (id, rects) => encounterShape(id, rects, reachOf),
       // A planet under the pointer opens its panel there. Once a planet is
       // selected the panel is lit, and the notes keep off it as it stands.
