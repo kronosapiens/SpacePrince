@@ -52,15 +52,15 @@ export const GUIDE_COPY = {
     planet: {
       movePress: {
         label: "The other's action",
-        body: "Their {planet} intends to Press you, wearing down your Composure. Their action is fixed, and will resolve after yours.",
+        body: "Their {planet} intends to Press you, wearing down your Composure. A planet pressed past its limit will Combust.",
       },
       moveEase: {
         label: "The other's action",
-        body: "Their {planet} intends to Ease you, restoring your Composure. Their action is fixed, and will resolve after yours.",
+        body: "Their {planet} intends to Ease you, restoring your Composure.",
       },
       choose: {
         label: "Choose a planet to respond",
-        body: "Choose which planet receives their action and sends a response. The gray arc shows the Composure a planet has left.",
+        body: "Choose which planet receives their action and sends a response. The gray arc shows the planet's Composure.",
       },
     },
     verb: {
