@@ -459,7 +459,8 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
       activePropagationKeys: activePropagationKeys.self,
       actionPulsePlanet: actionPulsePlayer,
       effectPlanets: effectPlayer,
-      combustingPlanets: combustingPlayer,
+      // The opening and a turn never play together, so the chart shows one or the other.
+      combustingPlanets: animation ? combustingPlayer : selfOpening.combusting,
       incoming: incomingSelf,
       animationEpoch,
       statsPanelPlanet: previewPlanet,
@@ -661,7 +662,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
             activePropagationKeys={activePropagationKeys.other}
             actionPulsePlanet={actionPulseOpponent}
             effectPlanets={effectOpponent}
-            combustingPlanets={combustingOpponent}
+            combustingPlanets={animation ? combustingOpponent : otherOpening.combusting}
             incoming={incomingOther}
             animationEpoch={animationEpoch}
           />

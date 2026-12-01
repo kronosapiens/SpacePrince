@@ -130,13 +130,15 @@ describe("encounter advancement", () => {
     click(get(".relational"));
     expect(loadPrince()!.numRelationalEncounters).toBe(31);
 
-    advanceTime(perPlanet);
+    // The Moon combusts as its amount lands, and its opening lasts until the rings clear.
+    const selfOpening = openingTiming.reveal + TIMINGS.turn.combustRippleDuration;
+    advanceTime(selfOpening);
     expect(container.querySelector('[data-guide="chart-self"] .necessity-opening')).toBeNull();
     expect(container.querySelector('[data-guide="chart-other"] .necessity-opening')).not.toBeNull();
     act(() => root!.render(<GameTest path="/play" />));
     expect(container.querySelector('[data-guide="chart-self"] .necessity-opening')).toBeNull();
     click(get(".relational"));
-    advanceTime((encounter.necessity!.length - 1) * perPlanet - 1);
+    advanceTime(encounter.necessity!.length * perPlanet - selfOpening - 1);
     expect(container.querySelector(".relational-continue")).toBeNull();
     expect(loadPrince()!.runs[0]).toEqual(committed);
     advanceTime(1);

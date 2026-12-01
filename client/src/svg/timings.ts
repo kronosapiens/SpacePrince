@@ -24,6 +24,10 @@ export const TIMINGS = {
     propagationClearOffset: 500,
     /** The JS schedule and both CSS ripples. */
     combustRippleDuration: 1000,
+    /** The ember flash over the wheel. */
+    combustFlash: 500,
+    /** The wheel's shake. */
+    combustShake: 400,
     endOffset: 500,
     /** Pause between the opponent's resolution phase and the player's, so the
      *  two charts read sequentially rather than simultaneously. */
@@ -46,6 +50,8 @@ export const TIMINGS = {
     /** The hold for each returning planet. */
     revival: 500,
     revivalReveal: 250,
+    /** The extra hold after a planet that combusts, before the next planet's beat. */
+    combust: 500,
   },
   /** After a house choice, the wait before Continue shows, so the choice lands first. */
   house: {
@@ -111,6 +117,7 @@ export function applyTimings(): void {
     "--m-prop-travel": turn.propagationTravel,
     "--m-effect-bloom": turn.effectBloom,
     "--m-combust-ripple": turn.combustRippleDuration,
+    "--m-combust-flash": turn.combustFlash,
     "--m-light-flash": turn.lightFlash,
     "--m-light-pop": turn.lightPop,
     "--m-planet-active": turn.actionGlow,

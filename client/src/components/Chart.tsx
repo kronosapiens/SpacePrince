@@ -28,6 +28,7 @@ import { PLANET_GLYPH, SIGN_GLYPH } from "@/svg/glyphs";
 import { ASPECT_COLOR, COMBUST_WARNING, NEUTRAL, PLANET_PRIMARY, PLANET_SECONDARY, VALENCE_COLOR } from "@/svg/palette";
 import { CHART_STYLE } from "@/svg/chart-style";
 import { hexagramPoints } from "@/svg/geometry";
+import { timings } from "@/svg/timings";
 import { useTuning, type ChartTuning } from "@/svg/tuning";
 import type {
   AspectConnection,
@@ -176,7 +177,8 @@ export interface ChartProps {
    *  Drives the glyph's in-place valence bloom (heal = testimony/violet,
    *  harm = affliction/amber). */
   effectPlanets?: ReadonlyMap<PlanetName, Polarity>;
-  /** Planets combusting this beat — desaturate the glyph + ripple a ring outward. */
+  /** Planets combusting this beat — the glyph desaturates, ember rings and a
+   *  flash spread from it, and the wheel shakes. */
   combustingPlanets?: ReadonlySet<PlanetName>;
   /** The verb and magnitude arriving at this chart, drawn at the centre. It sits
    *  there rather than on a planet because until the player commits, the blow
@@ -251,6 +253,23 @@ export function Chart(props: ChartProps) {
     pointerPlanet.current = null;
     focusPlanet.current = null;
   }, [canPreview]);
+
+  // The wheel shakes once for each planet that starts combusting. A second
+  // combust in the same chain restarts it, which a CSS class could not.
+  const svgRef = useRef<SVGSVGElement>(null);
+  const shaken = useRef<ReadonlySet<PlanetName>>(new Set());
+  useEffect(() => {
+    const previous = shaken.current;
+    shaken.current = combustingPlanets ?? new Set();
+    if (![...shaken.current].some((planet) => !previous.has(planet))) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const a = CHART_STYLE.combust.shake.amplitude;
+    const offsets: [number, number][] = [[0, 0], [1, -0.5], [-0.8, 0.4], [0.6, 0.3], [-0.4, -0.2], [0.2, 0.1], [0, 0]];
+    svgRef.current?.animate?.(
+      { translate: offsets.map(([x, y]) => `${x * a}% ${y * a}%`) },
+      { duration: timings().turn.combustShake },
+    );
+  }, [combustingPlanets]);
 
   const tuning = useTuning();
   const points = useMemo(() => buildPlanetPoints(chart, PLANET_R_REST), [chart]);
@@ -398,6 +417,7 @@ export function Chart(props: ChartProps) {
   return (
     <>
     <svg
+      ref={svgRef}
       viewBox={CHART_VIEWBOX}
       overflow="visible"
       className={["chart-svg", tuning.showGlow ? "" : "no-glow", className ?? ""].filter(Boolean).join(" ")}
@@ -436,6 +456,14 @@ export function Chart(props: ChartProps) {
             <stop offset="100%" stopColor={VALENCE_COLOR[pol]} stopOpacity="0" />
           </radialGradient>
         ))}
+        <radialGradient id="v2-combust-flash">
+          <stop offset="0%" stopColor={COMBUST_WARNING} stopOpacity={CHART_STYLE.combust.flash.core} />
+          <stop offset="40%" stopColor={COMBUST_WARNING} stopOpacity={CHART_STYLE.combust.flash.mid} />
+          <stop offset="100%" stopColor={COMBUST_WARNING} stopOpacity="0" />
+        </radialGradient>
+        <clipPath id="v2-wheel-clip">
+          <circle cx={CHART_CENTER} cy={CHART_CENTER} r={OUTER_RING_R} />
+        </clipPath>
       </defs>
 
       {/* Field layer */}
@@ -460,7 +488,7 @@ export function Chart(props: ChartProps) {
         const isActive = !opening && ((allActive && !combusted) || activePlanet === p.planet);
         const isHovered = !opening && hoveredPlanet === p.planet;
         const isActionPulse = !opening && actionPulsePlanet === p.planet;
-        const isCombusting = !opening && (combustingPlanets?.has(p.planet) ?? false);
+        const isCombusting = combustingPlanets?.has(p.planet) ?? false;
         const effectPolarity = opening ? undefined : effectPlanets?.get(p.planet);
         return (
           <PlanetGlyph
@@ -521,6 +549,15 @@ export function Chart(props: ChartProps) {
           />
         );
       })}
+
+      {/* Combust flash: over the planets and arcs, kept inside the wheel. */}
+      <g clipPath="url(#v2-wheel-clip)" pointerEvents="none">
+        {points.map((p) => combustingPlanets?.has(p.planet) ? (
+          <circle key={`flash-${p.planet}-${animationEpoch ?? 0}`} cx={p.cx} cy={p.cy}
+            r={CHART_STYLE.combust.flash.radius} fill="url(#v2-combust-flash)"
+            className="anim-combust-flash" />
+        ) : null)}
+      </g>
 
       {/* What is arriving here stays at the centre; the readout leaves it clear. */}
       {!opening && incoming && <IncomingMark verb={incoming.verb} amount={incoming.amount} />}
@@ -753,23 +790,22 @@ function PlanetGlyph({
             key={`ripple-${epoch}`}
             r={r + 2}
             fill="none"
-            stroke={c}
+            stroke={COMBUST_WARNING}
             strokeOpacity={CHART_STYLE.combust.ripple.opacity}
             strokeWidth={CHART_STYLE.combust.ripple.stroke}
             className="anim-combust-ripple"
-            style={{ pointerEvents: "none" }}
+            style={{ pointerEvents: "none", "--combust-scale": CHART_STYLE.combust.ripple.scale } as CSSProperties}
           />
-          {/* Second bone shockwave, slightly delayed — sells the death as a
-              flare-and-collapse rather than a single faint ring. */}
+          {/* A second ring, slightly delayed, behind the first. */}
           <circle
             key={`ripple2-${epoch}`}
             r={r + 2}
             fill="none"
-            stroke={NEUTRAL.bone}
+            stroke={COMBUST_WARNING}
             strokeOpacity={CHART_STYLE.combust.shockwave.opacity}
             strokeWidth={CHART_STYLE.combust.shockwave.stroke}
             className="anim-combust-ripple-2"
-            style={{ pointerEvents: "none" }}
+            style={{ pointerEvents: "none", "--combust-scale": CHART_STYLE.combust.shockwave.scale } as CSSProperties}
           />
         </>
       )}

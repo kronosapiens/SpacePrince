@@ -97,6 +97,7 @@ export function GameLayout() {
         chart={chart}
         state={isCasting ? undefined : opening.state}
         opening={opening.opening}
+        combustingPlanets={opening.combusting}
         unlockedPlanets={unlocked}
         mode={isCasting ? "passive" : prince ? "inspect" : "preview"}
         invite={isTitle}

@@ -7,8 +7,8 @@ import { blankSideState, chartRuler, seededChart } from "@/game/chart";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS } from "@/game/data";
 
-const audio = vi.hoisted(() => ({ play: vi.fn(), cancel: vi.fn() }));
-vi.mock("@/audio/engine", () => ({ playNecessityNote: audio.play }));
+const audio = vi.hoisted(() => ({ play: vi.fn(), cancel: vi.fn(), combust: vi.fn() }));
+vi.mock("@/audio/engine", () => ({ playNecessityNote: audio.play, playCombust: audio.combust }));
 
 type Input = Parameters<typeof useNecessityAnimation>[0];
 let result: ReturnType<typeof useNecessityAnimation>;
@@ -99,6 +99,32 @@ it("plays all seven planets in Macrobian order with progressive immutable state"
   expect(PLANETS.map((planet) => firstSnapshot[planet].tension)).toEqual(Array(7).fill(18));
   expect(props).toEqual(original);
   expect(audio.play.mock.calls.map((call) => call[1])).toEqual(PLANETS);
+});
+it("combusts a planet as its amount lands, holds the next planet, and ends once the rings clear", () => {
+  const props = input();
+  props.state.Moon.tension = getEffectiveStatsFromPlacement(chart.planets.Moon).resolve;
+  props.state.Mercury.tension = 12;
+  props.necessity = [{ planet: "Moon", amount: 6 }, { planet: "Mercury", amount: 12 }];
+  const rings = TIMINGS.turn.combustRippleDuration;
+  render(props);
+  expect(result.combusting.size).toBe(0);
+  advance(timing.reveal);
+  expect([...result.combusting]).toEqual(["Moon"]);
+  expect(audio.combust).toHaveBeenCalledExactlyOnceWith(chartRuler(chart), "Moon");
+  advance(timing.settle + timing.combust - 1);
+  expect(result.opening?.entries[0]?.planet).toBe("Moon");
+  advance(1);
+  expect(result.opening?.entries[0]?.planet).toBe("Mercury");
+  advance(rings - timing.settle - timing.combust - 1);
+  expect([...result.combusting]).toEqual(["Moon"]);
+  advance(1);
+  expect(result.combusting.size).toBe(0);
+
+  render({ ...props, id: "map-2", necessity: [props.necessity[0]!] });
+  advance(timing.reveal + rings - 1);
+  expect(result.active).toBe(true);
+  advance(1);
+  expect(result.active).toBe(false);
 });
 it("plays only recorded planets for a noncontiguous roster", () => {
   const props = input();
