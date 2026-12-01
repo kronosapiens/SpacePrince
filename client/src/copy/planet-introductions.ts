@@ -24,7 +24,7 @@ export const PLANET_INTRODUCTIONS: Record<PlanetName, Record<SignName, string>> 
     Cancer: "A familiar voice can reach a place in you that argument cannot. An old lullaby brings back the lamplight of a remembered room, and the feeling of being safe there.",
     Leo: "Your delight is difficult to keep to yourself. A welcome called across the room, answered with equal warmth, can make you feel at home before you have taken off your coat.",
     Virgo: "Putting one small thing in order helps you breathe. A cleared table or a carefully folded cloth can give you a little peace when your feelings are harder to arrange.",
-    Libra: "You feel the ease between people as a comfort of your own. A conversation that softens into companionable silence can stay with you long after you have gone home.",
+    Libra: "You feel the harmony between people as a comfort of your own. A conversation that softens into companionable silence can stay with you long after you have gone home.",
     Scorpio: "There are feelings you do not offer lightly. With someone who lets you keep your own pace, you may find yourself saying what you had meant to keep private.",
     Sagittarius: "Your spirits lift when the familiar streets give way to somewhere new. You can return from a walk with a little more room around the feeling that sent you out.",
     Capricorn: "You know how to remain composed when someone needs you. There is relief in a place where you can finally take off your coat and let that effort rest.",

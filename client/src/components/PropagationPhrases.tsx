@@ -7,6 +7,7 @@ import {
   ACTION_PHRASES, phraseNoteName, propagationPhrase, type PhraseVariant, type PropagationNote,
 } from "@/audio/propagation-phrases";
 import { THEMES } from "@/audio/themes";
+import { ACTION_NAME } from "@/copy/encounter";
 import { PLANETS } from "@/game/data";
 import type { PlanetName } from "@/game/types";
 import { PLANET_GLYPH } from "@/svg/glyphs";
@@ -21,8 +22,8 @@ const DESCRIPTIONS: Record<PhraseVariant, string> = {
 const INITIAL_RECIPIENTS: PlanetName[] = ["Mercury", "Saturn", "Venus"];
 const ARRANGEMENTS = [
   { label: "Current order", variant: "Current order" },
-  { label: "Testify", variant: ACTION_PHRASES.Testimony },
-  { label: "Afflict", variant: ACTION_PHRASES.Affliction },
+  { label: ACTION_NAME.Testimony, variant: ACTION_PHRASES.Testimony },
+  { label: ACTION_NAME.Affliction, variant: ACTION_PHRASES.Affliction },
   { label: "Necessity", variant: ACTION_PHRASES.Necessity },
 ] as const;
 

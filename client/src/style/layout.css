@@ -841,12 +841,10 @@
    Widths, measured in panel units (inside the foreignObject a CSS px is a chart
    viewBox unit). The column takes the wider of name-plus-triangle and epithet,
    which is the Sun's THE SOVEREIGN; the right column takes the wider of its two
-   lines, a three-digit Resolve fraction at 90u. At a 24u
-   epithet and a 28u gap that came to 334u against 330u of content box, with
-   Saturn landing on exactly 330 — so the Sun wrapped and every other planet sat
-   one word from wrapping. A 22u epithet and a 20u gap leave every planet at
-   least 17u of slack, Mercury being the tightest since its own name, not its
-   epithet, sets its column. */
+   lines, the label Composure at 117u. At a 22u epithet and a 20u gap the Sun
+   comes to 338u and Saturn to 334u against 330u of content box; centred, each
+   runs at most 4u into the 27u of padding either side. Every other planet
+   fits. */
 .ps-head {
   display: flex;
   align-items: center;
@@ -954,15 +952,15 @@
 }
 /* Reserve room for each label and keep columns fixed as planets change.
    Widths total the panel's 330-unit content box; nowrap exposes overflow. */
-.ps-table col.c-label { width: 99px; }
-.ps-table col.c-base { width: 76px; }
-.ps-table col.c-place { width: 84px; }
-.ps-table col.c-total { width: 71px; }
+.ps-table col.c-label { width: 112px; }
+.ps-table col.c-base { width: 72px; }
+.ps-table col.c-place { width: 80px; }
+.ps-table col.c-total { width: 66px; }
 /* The run's gains take a fifth column from the same 330 units. */
-.ps-table.has-gains col.c-base { width: 60px; }
-.ps-table.has-gains col.c-place { width: 64px; }
-.ps-table.has-gains col.c-gains { width: 48px; }
-.ps-table.has-gains col.c-total { width: 59px; }
+.ps-table.has-gains col.c-base { width: 57px; }
+.ps-table.has-gains col.c-place { width: 61px; }
+.ps-table.has-gains col.c-gains { width: 45px; }
+.ps-table.has-gains col.c-total { width: 55px; }
 .ps-table.has-gains :is(th, td) { padding-inline: 3px; }
 .ps-table thead th,
 .ps-table td.ps-rowlabel {
@@ -998,7 +996,7 @@
 /* Labels sit a step below the values they label — correct typography for a
    stats table, and the reason the panel could shrink at all: the headers and
    row labels are what set its minimum width, not the numbers. */
-.ps-table tbody td.ps-rowlabel { font-size: 18px; }
+.ps-table tbody td.ps-rowlabel { font-size: 16px; }
 .ps-statrow.is-open .ps-rowlabel,
 .ps-rowlabel:has(.ps-study-toggle:is(:hover, :focus-visible)) { opacity: 1; }
 

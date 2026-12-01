@@ -245,7 +245,7 @@ describe("chorus entry", () => {
     act(() => row.dispatchEvent(new MouseEvent("click", { bubbles: true })));
     act(() => document.querySelector('[data-guide="planet-self-moon"]')!
       .dispatchEvent(new MouseEvent("mouseover", { bubbles: true })));
-    expect(document.querySelector(".ps-effect")!.textContent).toBe("Afflict 1");
+    expect(document.querySelector(".ps-effect")!.textContent).toBe("Press 1");
     expect(current().light).toBe(0);
     click('[data-guide="planet-self-moon"]');
     expect(current()).toMatchObject({ light: 144, encounter: { resolved: true } });

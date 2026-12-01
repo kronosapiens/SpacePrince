@@ -54,33 +54,46 @@ When a design genuinely needs hidden information, it must be hidden onchain — 
 
 ### 1.2 Player-facing register: no martial language
 
-The game is about creating and relieving tension — being *with* others — and the player-facing vocabulary carries that.
+The game is about pressing and easing others — being *with* them — and the player-facing vocabulary carries that.
 The surfaces are **Map**, **Encounter**, and **Narrative**; the encounter shows **self** and **other**.
-Afflict creates tension, Testify eases it; planets combust and return; nothing fights, wounds, or wins.
+Press wears down Composure, Ease restores it; planets combust and return; nothing fights, wounds, or wins.
 Generated other-charts are named `Other N`, never `Adversary`.
 
 **Encounter** is the shared unit, with two types: **relational** and **narrative**.
 "Adversary" and "opponent" are internal names for the other chart (`MECHANICS.md`, code identifiers, this spec's internals).
 They do not reach player prose: not the openings, the scenes, the primer, the help, or labels and summaries.
-The mechanical terms the player sees are the verbs Afflict/Testify, the operational readouts Resolve and Fortune, and Light.
-The underlying stats are **affliction, testimony, Resolve, and luck**.
+The mechanical terms the player sees are the actions Press and Ease, the operational readouts Composure and Fortune, and Light.
+The underlying stats are **Press, Ease, Composure, and luck**.
 
-**One descriptive word per term.**
-Each game term is paired with one plain word, and never two: **press** for Afflict, **ease** for Testify, and **tension** for Resolve used up.
-Resolve is the total tension a planet can take; what it has left is its remaining Resolve.
-Affliction is how much tension a planet creates, and testimony how much it eases; neither names an amount that builds up on a planet.
-The screen guides (`client/src/copy/guide.ts`) and help (`client/src/copy/help.ts`) teach in these words too; damage, heal, and health are not used.
+**One plain word per term.**
+The two actions and what a planet has left each have one plain word, and never a second:
+
+| Word | Means |
+|---|---|
+| **Press** | the action that wears down Composure, and the stat behind it |
+| **Ease** | the action that restores Composure, and the stat behind it |
+| **Composure** | what a planet has left; a planet that loses its Composure combusts |
+
+One Composure serves both senses, read from context: "Composure 36/48" in the planet panel and "least Composure" in a rule line are what a planet has now; "+12 Composure" for a gain and "at half Composure" for a planet called back are the stat.
+"Max", "full" and "remaining" Composure are not used anywhere.
+The references may write "Composure stat" where a rule has to mean the stat; that phrase never appears on screen.
+On screen, the words Press and Ease name only the two actions; the exceptions are the Venus opening, the house text (the scenes and the house guide's overview), and the chorus passages, which are quoted as written.
+Tension is not an amount on screen: nothing on screen gives it a number or compares it.
+As plain English it may appear in prose, as in the Venus opening, "Pleasure, where tension finds ease".
+Astrology's own words — afflicted, testifies, testimony — appear only in the codex, in the titles and traditional paragraphs of its Affliction and Testimony entries.
+The screen guides (`client/src/copy/guide.ts`) and help (`client/src/copy/help.ts`) teach in Press, Ease and Composure too; damage, heal, and health are not used.
 
 **Casing.**
-Named quantities are capitalized in prose — **Resolve, Fortune, Light** — the capital marking the term of art against the common noun ("resolving tension restores its Resolve").
-Other substances, processes, and stats stay lowercase — affliction, testimony, tension, combustion, aspects, and luck in flowing text; the fortune roll is a process and stays lowercase.
-Verbs follow mention vs use: named as actions they are capped ("choose Afflict or Testify"); used as English they are not ("afflict their actor before it swings").
+Named quantities are capitalized in prose — **Composure, Fortune, Light** — the capital marking the term of art against the common noun.
+Press, Ease and Composure are capitalized in their base form wherever they appear, on screen and in the references, whether used as a verb ("intends to Press you") or as a stat name ("fire its Press"); their other forms (presses, pressing, eased) are lowercase.
+The About text is the exception: it keeps "press" and "ease" lowercase, in quotation marks.
+Other substances, processes, and stats stay lowercase — tension, combustion, aspects, and luck in flowing text; the fortune roll is a process and stays lowercase.
 Display labels — table headers, stat lines, the uppercase micro-type (SELF, OTHER) — take title or upper case as chrome styling, independent of prose casing.
 Personification rides the capitalized form ("Fortune turns at the crossing").
 
 On player surfaces the named terms render in **gold** (`--gold`) — accent color replaces bold, the game-vernacular form of emphasis, and gold is already the attention color (selection rings, card titles, the chart ring).
 Gold marks terms of art only, never free emphasis; the wrapping is mechanical (`TermText`), keyed off the capitalized forms, so copy stays plain strings.
-Afflict and Testify are the exception: they render in their valence colors, amber and violet, so the word in prose matches the button it names.
+Press and Ease are the exception: they render in their valence colors, amber and violet, so the word in prose matches the button it names.
 
 ---
 
@@ -190,21 +203,21 @@ The per-motion durations live in `client/src/svg/timings.ts`.
 
 **Narrative.**
 During the **decision phase**, the player's chart is *gently active* — planets that gate a current option (per [ENCOUNTERS.md, Current predicates](../mechanics/ENCOUNTERS.md#43-current-predicates)) carry a soft Field-layer halo so the player can see *why* the option exists.
-On **resolution**, affected planets receive plain state-change flashes (tension eased or created, combust applied).
+On **resolution**, affected planets receive plain state-change flashes (Composure restored or worn down, combust applied).
 No propagation through aspect lines — propagation is specific to relational encounters.
 The heading does not animate during resolution; it remains the steady framing presence.
 
-### 3.5.1 The Resolve arc
+### 3.5.1 The Composure arc
 
-Resolve is drawn as an arc around each planet, at **1 point = 2°**.
-Resolve is a multiple of 12 ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion)).
-A full circle represents 180 Resolve, the provisional per-planet maximum for future run upgrades.
+Composure is drawn as an arc around each planet, at **1 point = 2°**.
+The Composure stat is a multiple of 12 ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion)).
+A full circle represents a Composure stat of 180, the provisional per-planet maximum for future run upgrades.
 
-- The **faint track** is the planet's Resolve.
-  Its length is proportional to Resolve, so a resting chart shows which planets are sturdy without a number.
-- The **bright span** is the planet's remaining Resolve, what it can still absorb.
+- The **faint track** is the planet's Composure stat.
+  Its length is proportional to the Composure stat, so a resting chart shows which planets are sturdy without a number.
+- The **bright span** is the planet's Composure, what it can still absorb.
 - The **combustion end is pinned at 6 o'clock**, and tension accumulates toward it, so the bright span shortens by its free end descending into the anchor and every planet dies at the same point on the dial.
-- The **projected span** is the change the declared blow would make to the boundary — amber for harm, violet for heal, ember when it would close the span ([STYLE.md §5](STYLE.md#5-color-rules)).
+- The **projected span** is the change the declared action would make to the boundary — amber for Press, violet for Ease, ember when it would close the span ([STYLE.md §5](STYLE.md#5-color-rules)).
 - A **combusted planet drops the arc.**
   All that is left of it is the spent track, which gauges a capacity the planet no longer has; the dimmed disc and glyph already say it is out.
 
@@ -214,7 +227,7 @@ It also flattens the resting chart, since every undamaged planet would look iden
 
 **The projected span is focused only.**
 It appears on the planet under consideration — hovered, focused, or inspected — and nowhere else.
-A planet that cannot survive has its **whole remaining span** go ember, because the span clamps at Resolve — so combustion reads as geometry rather than as a warned number, and the read is categorical (this one dies) rather than a comparison of lengths.
+A planet that cannot survive has its **whole remaining span** go ember, because the span clamps at the Composure stat — so combustion reads as geometry rather than as a warned number, and the read is categorical (this one dies) rather than a comparison of lengths.
 
 Rejected: the precommit's bite drawn on every live candidate at rest.
 The magnitude does not depend on which planet catches it, so the resting menu and the focused preview were the same mark answering different questions — *what each planet would absorb*, against *what happens if I send this one* — and focusing read as six threats disappearing rather than as the question narrowing.
@@ -232,7 +245,7 @@ Mobile adaptation is deferred.
 - **Activate a planet:** inspect.
   The chart highlights the planet's aspect web, narrows the defensive preview to that planet (below), and opens the inspect panel with its two actions.
   The inspected planet's ring goes steady.
-- **Hover or focus an action (Afflict / Testify):** preview the full turn and Light gain.
+- **Hover or focus an action (Press / Ease):** preview the full turn and Light gain.
   Activate the action once to resolve the turn.
 - **Activate a different planet:** switch inspection without committing.
 - **Activate an opponent planet:** inspect the same information as an own planet.
@@ -279,21 +292,21 @@ A player who never touches it sees the plain panel; the annotations exist only w
 
 With study **off**, the panel shows only **operational numbers** — what matters this turn:
 
-- **Resolve** — the total tension a planet can take ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion)): how much tension the planet endures before it gives out.
-  Now that combustion is deterministic, this is literally its HP.
-  It is the planet's base Resolve plus placement bonuses, shown directly.
+- **Composure** — what a planet has left ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion)), shown against its Composure stat: how much more the planet endures before it gives out.
+  The arc shows the Composure a planet has left.
+  The Composure stat is the planet's base plus placement bonuses, shown directly.
 - **Fortune %** — the fortune roll, `luck / 120` ([MECHANICS.md §7](../mechanics/MECHANICS.md#7-randomness)): the planet's odds of uncombusting at map openings, and the odds that each of its three necessity rolls adds nothing.
-  Necessity applies independently to both charts at each relational encounter opening: each missed roll adds a sixth of the planet's Resolve, to the player's carried tension and to the Other's fresh state.
-  Each sweep gives every fielded planet one beat: the tension it takes appears on its arc, then settles into the resulting state.
+  Necessity applies independently to both charts at each relational encounter opening: each missed roll adds a sixth of the planet's Composure stat, to the player's carried tension and to the Other's fresh state.
+  Each sweep gives every fielded planet one beat: the Composure it loses appears on its arc, then settles into the resulting state.
   Wounded planets can combust at entry; fresh planets always survive it.
   Both charts show their opening sweep before the first action becomes available.
   If the player's entire roster combusts during the opening, both sweeps finish before the encounter advances without an action.
   Map openings show revival only; a new run begins with zero tension.
   These rolls settle before play; action resolution remains deterministic.
-- **Afflict / Testify** — the planet's affliction and testimony amounts, carried by the two action buttons.
+- **Press / Ease** — the planet's Press and Ease amounts, carried by the two action buttons.
 
-Afflict and Testify show their matching stat amounts directly.
-Resolve is also shown directly; luck determines Fortune.
+Press and Ease show their matching stat amounts directly.
+The Composure stat is also shown directly; luck determines Fortune.
 
 With study **on**, the box **drops open downward** (its top fixed) and the action buttons clear to make room for two things:
 
@@ -377,20 +390,20 @@ Below, between the SELF and OTHER labels: the encounter's ruler, the sentence th
   Rejected: a row of pips, filled to the current turn.
   They separated three states where the fraction has two, and cost the strip a second visual language that could not share a baseline with the type beside it.
 - **The sentence.**
-  One line naming the turn's precommit — *"Jupiter afflicts 24"* — the planet in its own colour, the verb in its valence.
+  One line naming the turn's precommit — *"Jupiter presses 24"* — the planet in its own colour, the verb in its valence.
   The board already says all three wordlessly: the acting planet is the only one on its chart wearing a ring, that ring's colour is the verb, and the bites on the player's candidates are the magnitude.
   The sentence is the caption that teaches those marks, and the colour split is what makes it one — the name matches the disc on the other chart, the verb matches the corona around it.
   A glyph is not a name, and the audience premise is a player with no astrology, so this is the only place the other's planet is named at all.
   It is the one piece of prose on the relational surface, kept deliberately against a direction that otherwise removed words until the board carried none.
   The sentence clears after the final animation; its space remains so the charts stay still during the pause before advancing.
 - **The instruction.**
-  One line naming the player's next step — *Choose a planet to respond*, then *Choose Afflict or Testify* once a planet is selected.
+  One line naming the player's next step — *Choose a planet to respond*, then *Choose Press or Ease* once a planet is selected.
   It sits top centre between the corner buttons, in bone, the same slot the map and narrative screens use for theirs.
   It shows on each run's first map only, and is absent while nothing waits on the player or the guide is open.
   Playtesters still found the game confusing with the invite rings alone, so the step is named outright.
 - **The ruler, the opening, and the rule.**
   The encounter's ruler ([MECHANICS.md §11](../mechanics/MECHANICS.md#11-encounter--map--run-flow)), named in its own colour — the colour its node had on the map — tucked into the corner between the wheels just above their lower edge.
-  Beneath it hang one sentence in bone that opens the meeting, and under that one line stating how you gain Light here (*Gain Light from tension eased in the Other*), the rule in the ruler's colour and Light itself neutral.
+  Beneath it hang one sentence in bone that opens the meeting, and under that one line stating how you gain Light here (*Gain Light from easing the Other*), the rule in the ruler's colour and Light itself neutral.
   The opening says what the ruling planet is, without repeating its name; one line per ruler lives in `client/src/copy/encounter-openings.ts`, beside the rule lines.
   Its job is to make the rule beneath it legible: the rule reads as following from what the planet is.
   The number's meaning changes per node, so the rule is stated for the whole encounter, in every state, rather than discovered, and the opening holds with it, unchanged as turns and acting planets change, from entry through resolution.
@@ -400,7 +413,7 @@ Below, between the SELF and OTHER labels: the encounter's ruler, the sentence th
 - Section titles ("ENCOUNTER", "MAP") on the screens themselves — the player knows where they are.
 - The wordmark "SPACE PRINCE" inside the encounter — it lives on the title screen.
 - HP bars, "+N attack" registers, blockbuster game-UI flourishes.
-  The Resolve arc is not one of these, and the distinction is the point: an HP bar fills against an invented maximum, while the arc's track is a real ceiling the game already has ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion)).
+  The Composure arc is not one of these, and the distinction is the point: an HP bar fills against an invented maximum, while the arc's track is the planet's Composure stat, which the game already has ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion)).
   Light, which has no ceiling to fill against, is a numeral rather than any kind of bar.
 - Always-visible logs of past turns (those are dev-only).
 - Run-management affordances inside an active run.
@@ -415,7 +428,7 @@ The durations live in `client/src/svg/timings.ts`.
 ### 3.9 Open questions
 
 - How a **zero-effect ripple** should read.
-  On an afflict turn a hard aspect inverts to testimony, and a target already at zero tension has nothing to ease — so the arc draws nothing at all, and the player sees a lit aspect line with no consequence.
+  On a Press turn a hard aspect inverts to Ease, and a target that has lost no Composure has nothing to restore — so the arc draws nothing at all, and the player sees a lit aspect line with no consequence.
   The retired projection badge covered this by showing a violet zero.
 - Accessibility (color-channel parallel signal) — [STYLE.md §14](STYLE.md#14-open-questions).
 - What the encounter says about itself before, during, and after — the reading layer proposed in [#26](https://github.com/kronosapiens/SpacePrince/issues/26), now selected work under [#35](https://github.com/kronosapiens/SpacePrince/issues/35).
@@ -430,7 +443,7 @@ Renders the Sephirot-pattern node graph from [MAP.md](../mechanics/MAP.md) again
 ### 4.1 Layout
 
 - **The diagram** sits beside the player's chart, with the breathing room [STYLE.md §10](STYLE.md#10-the-maps-visual-treatment) asks for, and a Roman numeral naming which map of the run this is.
-- **The chart** is the same full-size, inspectable chart the layout keeps on every surface (§1), in its current state — combusts dimmed, tension on the arc (§3.5.1).
+- **The chart** is the same full-size, inspectable chart the layout keeps on every surface (§1), in its current state — combusts dimmed, Composure on the arc (§3.5.1).
   The "chart is always present" principle made literal on this surface.
   At a map's first node the chart plays the opening's revival rolls before the map can be entered ([MECHANICS.md §11.3](../mechanics/MECHANICS.md#113-necessity-at-relational-openings-and-revival-at-map-openings)).
   After a crossing, the returning planets stay combusted until the new map has arrived, then play.
@@ -484,7 +497,7 @@ The progression from faint (distant) through translucent (eligible) to full satu
 Hover or keyboard focus highlights an eligible node and its incoming route, and opens a card beside the node.
 The card names the kind of encounter, then a relational encounter's ruler in the ruler's colour, or a narrative encounter's house and its gloss as the scene's heading gives them.
 It wears the planet panel's card and type, and opens to the left of a left-pillar or centre node and to the right of a right-pillar node.
-Activating the node pins the card, which gains an **Enter** button in the style of the panel's Afflict and Testify.
+Activating the node pins the card, which gains an **Enter** button in the style of the panel's Press and Ease.
 Activating the pinned node again, the background, or Escape unpins it; activating another eligible node moves the pin.
 While a card is pinned it stays where it is, and hover or focus elsewhere still highlights a node and its route.
 Enter commits node entry and presents the planetary chorus.
@@ -656,7 +669,7 @@ The point is to look at the web, not to act on it.
 
 ### 7.3 What's shown
 
-The chart at full size, in its current state — combusts grayed, tension visible per the chart-rendering rules in [STYLE.md §11](STYLE.md#11-the-charts-visual-treatment); the title hides tension, since nothing is at stake there.
+The chart at full size, in its current state — combusts grayed, Composure visible per the chart-rendering rules in [STYLE.md §11](STYLE.md#11-the-charts-visual-treatment); the title hides it, since nothing is at stake there.
 
 ### 7.4 Earned layers (deferred)
 
@@ -736,7 +749,7 @@ The game's explanatory copy surfaces in two places, by length:
 - **The framing** — the short intent-and-stakes beat: six brief paragraphs in `client/src/copy/primer.ts`.
   Shown **once**, at first arrival, between the Title (§9.4) and Mint (§5).
   It says what the player is (a cosmic entity travelling the universe gathering Light) and what they will do: meet others, whose planets act and whose own planets answer.
-  It names Afflict, Testify, and Resolve and says what each means; how they work is taught in play.
+  It names Light and none of the actions or stats; Press, Ease and Composure are taught in play.
   It says what Light is: generated by answering according to the circumstance, and becoming a star at a journey's end.
   It previews only enough to intrigue and orient, and stays short enough that **`Continue`** remains above the fold at 800px tall.
   "Clicking past" the framing *is* choosing to begin — the gesture leads into the mint, not around it.

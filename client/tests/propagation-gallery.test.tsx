@@ -38,7 +38,7 @@ afterEach(() => {
 });
 
 const button = (label: string) => [...container.querySelectorAll<HTMLButtonElement>("button")].find((element) => element.getAttribute("aria-label") === label || element.textContent === label)!;
-async function play(action = "Testify") { await act(async () => button(`Play ${action} phrase`).click()); }
+async function play(action = "Ease") { await act(async () => button(`Play ${action} phrase`).click()); }
 function select(index: number, value: string) {
   act(() => {
     const control = container.querySelectorAll("select")[index]!;
@@ -109,7 +109,7 @@ it("does not start a phrase after a pending unlock is stopped or replaced", asyn
 it("shows mute and retry feedback without changing the user's sound setting", async () => {
   audio.sound = 0;
   act(() => root.render(<PropagationPhrases />));
-  expect(button("Play Testify phrase").disabled).toBe(true);
+  expect(button("Play Ease phrase").disabled).toBe(true);
   expect(container.textContent).toContain("Sound is muted");
   audio.sound = 1;
   act(() => root.render(<PropagationPhrases />));
@@ -170,8 +170,8 @@ it("sustains by default and can compare individual plucks, clearing notes on rel
 it("plays the phrase assigned to each action and keeps the current-order reference", async () => {
   const examples = [
     ["Current order", "Current order", [74, 78, 76, 69]],
-    ["Testify", "Thirds", [74, 78, 81, 76]],
-    ["Afflict", "Falling thirds", [74, 64, 69, 66]],
+    ["Ease", "Thirds", [74, 78, 81, 76]],
+    ["Press", "Falling thirds", [74, 64, 69, 66]],
     ["Necessity", "Arch", [74, 76, 81, 78]],
   ] as const;
   for (const [action, variant, pitches] of examples) {

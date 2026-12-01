@@ -2,6 +2,7 @@ import { type CSSProperties, useCallback, useEffect, useMemo, useState } from "r
 import { Chart } from "@/components/Chart";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
 import { RelationalGuide } from "@/components/RelationalGuide";
+import { ACTION_NAME, ACTION_VERB } from "@/copy/encounter";
 import { ENCOUNTER_OPENINGS, ENCOUNTER_RULES } from "@/copy/encounter-openings";
 import { INSTRUCTION } from "@/copy/instruction";
 import { Instruction } from "@/components/Instruction";
@@ -595,7 +596,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
                   {displayOpponentTurn}
                 </span>{" "}
                 <span style={{ color: VALENCE_COLOR[displayOpponentAction] }}>
-                  {displayOpponentAction === "Testimony" ? "testifies" : "afflicts"}
+                  {ACTION_VERB[displayOpponentAction]}
                   {displayOpponentAmount != null && ` ${displayOpponentAmount}`}
                 </span>
               </p>
@@ -743,11 +744,11 @@ function DevAnimationPanel({
               <button className={`anim-console-seg${valence === "Testimony" ? " is-on" : ""}`} onPointerEnter={playHoverSound} onFocus={playFocusSound} onClick={() => {
                 if (valence !== "Testimony") playUISound("select");
                 setValence("Testimony");
-              }}>Testify</button>
+              }}>{ACTION_NAME.Testimony}</button>
               <button className={`anim-console-seg${valence === "Affliction" ? " is-on" : ""}`} onPointerEnter={playHoverSound} onFocus={playFocusSound} onClick={() => {
                 if (valence !== "Affliction") playUISound("select");
                 setValence("Affliction");
-              }}>Afflict</button>
+              }}>{ACTION_NAME.Affliction}</button>
             </div>
           </div>
           <div className="anim-console-checks">

@@ -6,8 +6,8 @@
  *  them) and, for affliction, testimony and combustion, from the common
  *  traditional usage; `inPlay` appears only where the game really uses the
  *  concept, accurate to MECHANICS.md and client/src/game. Vocabulary per the
- *  copy/help.ts header: encounter / self / other; Resolve, Fortune, Light
- *  capped; stats and processes lowercase. One string per paragraph, rendered
+ *  copy/help.ts header: encounter / self / other; Composure, Fortune, Light,
+ *  Press and Ease capped; luck and processes lowercase. One string per paragraph, rendered
  *  through `TermText`. `see` lists related entry ids. */
 
 export interface CodexEntry {
@@ -44,7 +44,7 @@ export const CODEX: CodexGroup[] = [
           "To the ancients a planet was a wandering star — any light that moves against the fixed stars. Seven can be followed with the naked eye: the Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn. Babylon named them.",
           "Each is a way of acting — a will, a mood, a kind of force.",
         ],
-        inPlay: "Your planets are what you send. Each has its own affliction, testimony, Resolve and luck, set by its nature and lifted by its sign. They unlock one at a time, the Moon first.",
+        inPlay: "Your planets are what you send. Each has its own Press, Ease, Composure and luck, set by its nature and lifted by its sign. They unlock one at a time, the Moon first.",
         see: ["natal-chart", "rulership", "sect"],
       },
       {
@@ -54,7 +54,7 @@ export const CODEX: CodexGroup[] = [
           "The band of sky the Sun, Moon and planets travel through, divided into twelve signs of 30° each, from Aries to Pisces. The 360° circle and the twelve signs come from Babylon.",
           "Its arithmetic is base sixty, which divides by 2, 3, 4, 5, 6, 10 and 12 — so halves, thirds and quarters of the sky come out whole. Western astrology fixes the zodiac to the seasons: 0° Aries is the spring equinox.",
         ],
-        inPlay: "The game's numbers use the same arithmetic. Stats and Resolve are multiples of 12, aspects carry fractions of the circle, and odds are counted in sixtieths.",
+        inPlay: "The game's numbers use the same arithmetic. Stats are multiples of 12, aspects carry fractions of the circle, and odds are counted in sixtieths.",
         see: ["element", "modality", "aspect"],
       },
       {
@@ -89,7 +89,7 @@ export const CODEX: CodexGroup[] = [
           "Each sign belongs to one of four elements, three signs apiece, spaced evenly around the circle. Fire: Aries, Leo, Sagittarius. Earth: Taurus, Virgo, Capricorn. Air: Gemini, Libra, Aquarius. Water: Cancer, Scorpio, Pisces.",
           "The signs are older than the scheme laid over them. It became systematic in the 2nd century, when Ptolemy fitted astrology to Aristotle's physics of hot and cold, wet and dry.",
         ],
-        inPlay: "A planet's element lifts one stat: fire its affliction, water its testimony, earth its Resolve, air its luck.",
+        inPlay: "A planet's element lifts one stat: fire its Press, water its Ease, earth its Composure, air its luck.",
         see: ["modality", "trine", "sextile"],
       },
       {
@@ -99,7 +99,7 @@ export const CODEX: CodexGroup[] = [
           "Each season holds three signs. Cardinal signs open it and begin things: Aries, Cancer, Libra, Capricorn. Fixed signs hold its middle and sustain: Taurus, Leo, Scorpio, Aquarius. Mutable signs close it and turn toward what comes next: Gemini, Virgo, Sagittarius, Pisces.",
           "A Greek innovation. The Babylonians had the twelve signs but not this seasonal logic, which works only because the zodiac is fixed to the solstices and equinoxes.",
         ],
-        inPlay: "A planet's modality lifts one stat: cardinal its affliction, mutable its testimony, fixed its Resolve. Modality never touches luck.",
+        inPlay: "A planet's modality lifts one stat: cardinal its Press, mutable its Ease, fixed its Composure. Modality never touches luck.",
         see: ["element", "square"],
       },
     ],
@@ -112,9 +112,9 @@ export const CODEX: CodexGroup[] = [
         term: "Aspect",
         paragraphs: [
           "An angle between two planets. The word is Latin, aspectus — beholding: planets in aspect see each other across the circle. Hellenistic astrologers counted four, sign to sign: sextile, square, trine and opposition.",
-          "The sextile and trine are soft, and ease. The square and opposition are hard, and strain.",
+          "The sextile and trine are soft, and flow. The square and opposition are hard, and strain.",
         ],
-        inPlay: "Aspects are the lines on your chart, and effects travel along them at the aspect's share of the circle. Hard aspects turn an effect over: affliction arrives as testimony, testimony as affliction.",
+        inPlay: "Aspects are the lines on your chart, and effects travel along them at the aspect's share of the circle. Hard aspects turn an effect over: Press arrives as Ease, Ease as Press.",
         see: ["conjunction", "sextile", "square", "trine", "opposition", "aversion"],
       },
       {
@@ -249,7 +249,7 @@ export const CODEX: CodexGroup[] = [
         paragraphs: [
           "A planet is afflicted when something harms it — the malefics Mars and Saturn, a hard aspect from them, or standing too near the Sun. An afflicted planet struggles to deliver what it signifies.",
         ],
-        inPlay: "Afflict is one of the two verbs: a planet sends its affliction, creating tension that wears down the Resolve of what it reaches. The arc around each planet shows the Resolve it has left.",
+        inPlay: "Press is drawn from this: a planet presses another, wearing down its Composure. The arc around each planet shows the Composure it has left.",
         see: ["testimony", "combustion"],
       },
       {
@@ -258,7 +258,7 @@ export const CODEX: CodexGroup[] = [
         paragraphs: [
           "A planet testifies to a matter when it bears witness to it — aspecting it, ruling it, lending it strength. The more testimony a matter gathers, the surer its outcome.",
         ],
-        inPlay: "Testify is the other verb: a planet sends its testimony, which eases tension and restores Resolve. It defends a planet, but never brings back one that has combusted.",
+        inPlay: "Ease is drawn from this: a planet eases another, restoring its Composure. It defends a planet, but never brings back one that has combusted.",
         see: ["affliction", "combustion"],
       },
       {
@@ -267,7 +267,7 @@ export const CODEX: CodexGroup[] = [
         paragraphs: [
           "A planet too close to the Sun is combust — its light overwhelmed, unable to show itself or act. The tradition counted it among the worst conditions a planet could suffer.",
         ],
-        inPlay: "A planet combusts when its Resolve runs out, and goes dark. It can return between maps on a roll of its Fortune, or be called back in a house — at half Resolve.",
+        inPlay: "A planet combusts when it loses its Composure, and goes dark. It can return between maps on a roll of its Fortune, or be called back in a house — at half Composure.",
         see: ["affliction", "testimony"],
       },
     ],

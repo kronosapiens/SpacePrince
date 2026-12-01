@@ -55,7 +55,7 @@ describe("single-decision narrative", () => {
     expect(preview.success.light).toBe(0);
     expect(preview.success.state.Moon.tension).toBe(0);
     expect(run.state.Moon.tension).toBe(12);
-    expect(describeOption(context(), option("pass"), { chosen: "Moon" })).toBe("Testify 24 on Moon · Lose 24 Light");
+    expect(describeOption(context(), option("pass"), { chosen: "Moon" })).toBe("Ease 24 on Moon · Lose 24 Light");
   });
 
   it("keeps authored group recovery amounts independent of current resources", () => {
@@ -64,7 +64,7 @@ describe("single-decision narrative", () => {
     run.state.Moon.tension = 48;
     for (const light of [0, 5, 120]) {
       run.light = light;
-      expect(describeOption(context(), option("loft"))).toBe("Testify 12 on each lit planet · Lose 48 Light");
+      expect(describeOption(context(), option("loft"))).toBe("Ease 12 on each lit planet · Lose 48 Light");
     }
   });
 
@@ -113,7 +113,7 @@ describe("single-decision narrative", () => {
     expect(next.map.outcomes[run.map.currentNodeId]).toMatchObject({ lightDelta: 48, combusts: ["Moon"] });
     expect(isOver(next, prince.chart, 0)).toBe(true);
     expect(run).toEqual(before);
-    expect(describeOption(context(), option("work"), selection)).toBe("Afflict 48 on Moon · Gain 48 Light");
+    expect(describeOption(context(), option("work"), selection)).toBe("Press 48 on Moon · Gain 48 Light");
   });
 
   it("mostRemainingResolve means the greatest remaining Resolve", () => {
@@ -221,7 +221,7 @@ describe("accepted house-and-sign scenes", () => {
     Object.assign(prince.chart.planets.Saturn, { sign: "Capricorn", dignity: "Domicile" });
     run.state.Moon.tension = 36;
     expect(occupantLine(context().occupants)).toBe("Saturn is in this house: the terms are better.");
-    expect(describeOption(context(), offeredOptions(scenario, context()).find((o) => o.id === "salt")!)).toBe("+12 Resolve on a chosen planet");
+    expect(describeOption(context(), offeredOptions(scenario, context()).find((o) => o.id === "salt")!)).toBe("+12 Composure on a chosen planet");
     const next = resolveNarrative(run, prince, scenario, "cook", { chosen: "Moon" })!;
     expect(next.light).toBe(run.light);
     expect(next.state.Moon.tension).toBe(12);
@@ -256,7 +256,7 @@ describe("accepted house-and-sign scenes", () => {
     const reversed = applyOutcomes(run, context(), [RESOLVE, A(12)], { chosen: "Moon" });
     expect(reversed.ok && reversed.run.state.Moon.tension).toBe(resolve + 6);
     expect(describeOption(context(), { id: "salt", text: "", result: { effects: salt } }, { chosen: "Moon" }))
-      .toBe("Afflict 12 on Moon · +12 Resolve");
+      .toBe("Press 12 on Moon · +12 Composure");
   });
 
   it("applies recovery after harm within the same choice", () => {

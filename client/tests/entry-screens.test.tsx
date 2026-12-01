@@ -267,7 +267,7 @@ describe("entry screens", () => {
     act(() => vi.advanceTimersByTime(6000));
     expect(element(".title .chart-svg").getAttribute("aria-label")).toBe("Stub natal chart");
     click(element('[role="button"][aria-label="Moon"]'));
-    expect(element(".ps-ratio").textContent).toBe(`Resolve0/${getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve}`);
+    expect(element(".ps-ratio").textContent).toBe(`Composure0/${getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve}`);
     expect(loadPrince()).toEqual(prince);
   });
 
@@ -319,7 +319,7 @@ describe("entry screens", () => {
     expect(loadPrince()).toEqual(prince);
     finishOpening();
     click(element('[role="button"][aria-label="Moon"]'));
-    expect(element(".ps-ratio").textContent).toBe(`Resolve0/${getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve}`);
+    expect(element(".ps-ratio").textContent).toBe(`Composure0/${getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve}`);
 
     vi.mocked(playUISound).mockClear();
     click(element(".begin-btn"));

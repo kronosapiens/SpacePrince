@@ -102,7 +102,7 @@ const noteLabels = () =>
   [...document.querySelectorAll(".guide-note:not(.guide-overview) .guide-note-label")].map((el) => el.textContent);
 const click = (el: Element) => act(() => el.dispatchEvent(new MouseEvent("click", { bubbles: true })));
 const advanceTime = (ms: number) => act(() => vi.advanceTimersByTime(ms));
-function commit(verb = "Afflict") {
+function commit(verb = "Press") {
   click(get('[data-guide="planet-self-moon"]'));
   const action = Array.from(container.querySelectorAll(".ps-action")).find(el => el.textContent?.startsWith(verb))!;
   click(action);
@@ -221,7 +221,7 @@ describe("encounter advancement", () => {
   it("waits after playback until Continue, ignoring the background and the charts, then leaves once", () => {
     const { prince } = relational();
     mount(prince);
-    commit("Testify");
+    commit("Ease");
     const committed = loadPrince()!;
     const encounter = committed.runs[0]!.encounter!;
     expect(encounter.resolved).toBe(true);
@@ -264,7 +264,7 @@ describe("encounter advancement", () => {
     const rulerNote = [...document.querySelectorAll(".guide-note")]
       .find((note) => note.querySelector(".guide-note-label")?.textContent === verbPage.ruler.label)!;
     expect(rulerNote.textContent).toContain(verbPage.rulerTurn[encounterRuler(encounter)].split("{")[0]);
-    click(Array.from(container.querySelectorAll(".ps-action")).find(el => el.textContent?.startsWith("Afflict"))!);
+    click(Array.from(container.querySelectorAll(".ps-action")).find(el => el.textContent?.startsWith("Press"))!);
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(true);
     expect(document.querySelector(".guide-overlay")).toBeNull();
     settle();

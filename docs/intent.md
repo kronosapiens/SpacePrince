@@ -14,7 +14,7 @@ The chart is the character sheet, the save file, and the artifact the player own
 Play is a journey of encounters, with other charts and with the houses of the player's own, informed by Siddhartha's attention to lived experience (below).
 In each encounter the player chooses which planet answers and how, and the chart's own structure, its signs and aspects, carries the consequences.
 The Prince generates **Light** by responding skillfully to each circumstance: energy gathered across the journey and expended to restore the chart, with what is left at a journey's end becoming one star in the Prince's sky.
-Tension wears down each planet's Resolve, planets combust and return, and a run ends by completion or by every planet going dark.
+Composure wears down, planets combust and return, and a run ends by completion or by every planet going dark.
 Nothing resets.
 A run ends in combustion as readily as in completion, and either way the world records the Light that remains.
 
@@ -40,7 +40,7 @@ A newcomer should arrive knowing why this matters and what they will do, enough 
 Exposition is generous in availability and invisible by default.
 It is delivered deepest-on-demand: a short framing at first arrival, each screen's guide the first time a Prince meets it, the inspect annotations and the glossary when summoned, and the long-form primer for whoever wants it.
 Offer a foothold; never force a lesson.
-The guides teach in the game's own words, each paired with one plain descriptive word ([SCREENS.md §1.2](presentation/SCREENS.md)).
+The guides teach in the game's own words, one plain word per term ([SCREENS.md §1.2](presentation/SCREENS.md)).
 
 ## The experience
 
@@ -167,7 +167,7 @@ What happens if a game reaches a gas limit remains open ([#31](https://github.co
 The plan for completing the design is [#51](https://github.com/kronosapiens/SpacePrince/issues/51): three items that decide whether chart-to-chart encounters land, then four that finish the design.
 
 - [#52](https://github.com/kronosapiens/SpacePrince/issues/52): what Light is, and what has to change to fit it.
-- [#24](https://github.com/kronosapiens/SpacePrince/issues/24): making the Other respond to the player, by remaining Resolve or by answering in kind.
+- [#24](https://github.com/kronosapiens/SpacePrince/issues/24): making the Other respond to the player, by Composure or by answering in kind.
 - [#35](https://github.com/kronosapiens/SpacePrince/issues/35): the chart-to-chart encounter's words at every level.
 - [#34](https://github.com/kronosapiens/SpacePrince/issues/34): the end-of-run beat, where the run's Light becomes a star.
 - [#31](https://github.com/kronosapiens/SpacePrince/issues/31): the per-run gas budget, maturity, and a free sample run.

@@ -7,13 +7,13 @@ Narrative encounters are specified in [ENCOUNTERS.md](ENCOUNTERS.md) and their r
 **Number model — the sexagesimal lattice.** The mechanics use the arithmetic of their source material: the 360° circle.
 Stat divisions in relational encounters produce whole numbers without rounding.
 Effective stats are multiples of `12` — the smallest number every aspect fraction (§9) divides — so halves, thirds, quarters, and sixths of any stat are integers.
-Resolve is the tension at which a planet combusts, also a multiple of `12` (§10).
-Necessity adds a sixth of a planet's Resolve for each of three Fortune rolls it misses (§11.3).
-On the player's chart its addition is limited to the planet's remaining Resolve, and a planet with none left combusts.
+The Composure stat is the tension at which a planet combusts, also a multiple of `12` (§10).
+Necessity adds a sixth of a planet's Composure stat for each of three Fortune rolls it misses (§11.3).
+On the player's chart its addition is limited to the planet's Composure, and a planet with none left combusts.
 Probabilities are stated in sixtieths (§7); percentages appear only as glosses.
 Lattice membership is an invariant: never introduce a buff, multiplier, or knob that steps off it.
 Exempt from the lattice: the planet-unlock schedule (`2^i` — temporal pacing, not an operand), the seven planets themselves, and economy numbers (Light totals, narrative prices) — sums and payments, never divided.
-Tension accumulates toward deterministic combustion at Resolve, and is capped there — a combusted planet holds tension equal to its Resolve, never more.
+Tension accumulates toward deterministic combustion at the Composure stat, and is capped there — a combusted planet holds tension equal to its Composure stat, never more.
 
 ## 1. Entities
 
@@ -34,12 +34,12 @@ The role is the player's first read on the planet; the stats are the role's mech
 The short display label per planet (e.g., "the warrior") lives in `client/src/game/data.ts` as `PLANET_ROLE`.
 
 - **Sun** — balanced presence in every stat; the centered self.
-- **Moon** — top testimony, fragile elsewhere; the reflective interior.
+- **Moon** — top Ease, fragile elsewhere; the reflective interior.
 - **Mercury** — top luck, average elsewhere; paradox, the turn.
-- **Venus** — strong testimony with more Resolve and less luck than the Moon; beauty, relation, the sensed world.
-- **Mars** — top affliction, brittle elsewhere; the decisive cut.
+- **Venus** — strong Ease with more Composure and less luck than the Moon; beauty, relation, the sensed world.
+- **Mars** — top Press, brittle elsewhere; the decisive cut.
 - **Jupiter** — balanced and generous across all stats; expansion, gift.
-- **Saturn** — top Resolve, slow elsewhere; limit, time, endurance.
+- **Saturn** — top Composure, slow elsewhere; limit, time, endurance.
 
 Current base values live in [`PLANET_BASE_STATS`](../../client/src/game/data.ts), the base stat table the game reads.
 
@@ -74,7 +74,7 @@ A planet's effective stat is base + buffs — the value used in relational encou
 
 Element — each element buffs the one stat it expresses:
 
-| Element | Affliction | Testimony | Resolve | Luck |
+| Element | Press | Ease | Composure | Luck |
 |---------|:------:|:-------:|:----------:|:----:|
 | Fire    |  +12   |         |            |      |
 | Water   |        |  +12    |            |      |
@@ -83,7 +83,7 @@ Element — each element buffs the one stat it expresses:
 
 Modality — three of the four stats; modality does not touch luck:
 
-| Modality | Affliction | Testimony | Resolve | Luck |
+| Modality | Press | Ease | Composure | Luck |
 |----------|:------:|:-------:|:----------:|:----:|
 | Cardinal |  +12   |         |            |      |
 | Mutable  |        |  +12    |            |      |
@@ -104,10 +104,10 @@ Mercury has no fixed sect — it takes `Day` or `Night` from its solar phase (ec
 
 Each turn, both sides commit one planet to one of two actions.
 
-- **Afflict** — uses the planet's `affliction` stat.
-- **Testify** — uses the planet's `testimony` stat.
+- **Press** — uses the planet's `affliction` stat.
+- **Ease** — uses the planet's `testimony` stat.
 
-Affliction is how much tension a planet creates, and testimony how much it eases; tension is what a planet has accumulated.
+Press is how much tension a planet creates, and Ease how much it eases; tension is what a planet has accumulated.
 
 Action is set per side:
 
@@ -126,14 +126,14 @@ Resolution is **sequential**, in two phases — the intent → act → response 
 2. **The opponent's action → your chart.** Read *after* phase 1 — so a planet you combusted in phase 1 outputs nothing; its phase-2 response is **preempted**.
 
 The opponent's verb is precommitted (§5), so you choose with full information and you always act first.
-This is the core tactical lever: afflict a threatening opponent planet hard enough to combust it before it swings.
+This is the core tactical lever: Press a threatening opponent planet hard enough to combust it before it swings.
 Preemption only fires on combustion — a planet hits at full stat until it goes — so it is a finisher, not a guaranteed negate.
-Conversely, letting a *testifying* opponent planet resolve is free relief — longevity, not Light (§12) — that combusting it would deny.
+Conversely, letting an *easing* opponent planet resolve is free relief — longevity, not Light (§12) — that combusting it would deny.
 
 Base amount is the stat for the action:
 
-- `Afflict`: `affliction`
-- `Testify`: `testimony`
+- Press: `affliction`
+- Ease: `testimony`
 
 Raw direct amount:
 
@@ -145,7 +145,7 @@ Magnitude is the planet's own stat; sect and element/modality buffs (§4) are th
 
 Randomness never decides how a committed action resolves; it only decides what is revealed next.
 
-When the player commits an action, its full outcome — affliction, testimony, propagation, combustion, Light — is computable from state the client already holds.
+When the player commits an action, its full outcome — Press, Ease, propagation, combustion, Light — is computable from state the client already holds.
 The client renders the resolution immediately; the transaction confirms the same result behind the animation.
 There are no crits and no hidden rolls: anything derivable before commitment is shown (client honesty, [SCREENS.md §1.1](../presentation/SCREENS.md#11-client-honesty)), and anything not derivable is genuinely unknown to everyone — including the contract — until the transaction lands.
 
@@ -155,7 +155,7 @@ Fresh randomness enters only where the game is already pausing to reveal somethi
   These are settled and displayed before the first node is entered.
 - **Relational encounter arrival.** Both charts receive necessity before the first action (§11.3).
   In the prototype, each chart's opening tension uses a separate seeded stream from the other's and from the turn sequence.
-  The Other's first move is drawn after its necessity, because some rulers read its remaining Resolve (§11.4).
+  The Other's first move is drawn after its necessity, because some rulers read its Composure (§11.4).
 - **Turn boundaries.** The transaction that resolves turn N also draws the opponent's next precommit — planet and verb (§5, §11.4).
   By the time the resolution animation finishes, the next move has landed.
   Randomness in relational encounters is not knowing what comes next — never not knowing what your committed action will do.
@@ -163,7 +163,7 @@ Fresh randomness enters only where the game is already pausing to reveal somethi
 Narrative choices roll nothing: every option's effect is determined and previewed before commitment ([ENCOUNTERS.md](ENCOUNTERS.md)).
 
 Luck is therefore not a stat used during relational turns.
-Affliction, testimony, and Resolve decide what a planet does inside an encounter; luck decides uncombust rolls and relief from necessity.
+Press, Ease, and Composure decide what a planet does inside an encounter; luck decides uncombust rolls and relief from necessity.
 The **fortune roll**, `luck / 120` — in sixtieths, `(luck/2) / 60` — is the one luck-based probability: the chance a combusted planet uncombusts at a map opening, and the chance each of a planet's three necessity rolls adds nothing (§11.3).
 One roll, one name: the UI surfaces it as `Fortune`, and a planet's displayed Fortune is its odds wherever fate is asked.
 
@@ -183,7 +183,7 @@ The conjunction stands apart — union, not aspect:
 - Opposition (180°): `-1/2`
 
 An aspect is a transmission across distance — *aspectus*, beholding — so the multiplier is readable off the chart itself: the wider the arc, the stronger the effect; soft aspects transmit, hard aspects invert.
-The conjunction is classically not an aspect but **co-presence** ([ASTROLOGY.md](../research/ASTROLOGY.md)): planets in one sign do not behold each other across the circle — they share a place, so a blow that lands on one lands on the household.
+The conjunction is classically not an aspect but **co-presence** ([ASTROLOGY.md](../research/ASTROLOGY.md)): planets in one sign do not behold each other across the circle — they share a place, so an action that lands on one lands on the household.
 Its `+1` is the absence of transmission, not its maximum; "wider arc, stronger effect" governs the four aspects, and the conjunction sits outside it.
 The angle→effect mapping is piecewise by design: separations of 30° and 150° transmit nothing — signs that cannot see each other are in **aversion**.
 This preserves the traditional strength ordering — trine over sextile, opposition over square, the conjunction most powerful of all.
@@ -198,39 +198,39 @@ Rules:
 - propagation applies the same integer effect model as direct effects
 - combusted targets are skipped
 - unfielded targets are skipped — only the roster conducts (§11.1)
-- combustion resolves before propagation: if the blow combusts the planet it lands on, that planet conducts nothing onward — propagation is short-circuited, not computed then negated
+- combustion resolves before propagation: if the action combusts the planet it lands on, that planet conducts nothing onward — propagation is short-circuited, not computed then negated
 
 ## 10. Combustion
 
-Each planet's tension rises **at most once** per turn — by the direct blow if it is the acting planet, otherwise by a single propagated ripple if aspected to it.
+Each planet's tension rises **at most once** per turn — by the direct action if it is the acting planet, otherwise by a single propagated ripple if aspected to it.
 Combustion is checked once, at that application, and only when tension rises.
 
-Tension accumulates toward **Resolve**, the total a planet can take.
-**Remaining Resolve** is what a planet has left, its Resolve less its tension; [SCREENS.md §1.2](../presentation/SCREENS.md) holds the player-facing words.
-A planet combusts **the moment its tension reaches its Resolve** — deterministic, no roll:
+Tension accumulates toward the **Composure stat**, the total a planet can take.
+**Composure** is what a planet has left, its Composure stat less its tension; [SCREENS.md §1.2](../presentation/SCREENS.md) holds the player-facing words.
+A planet combusts **the moment its tension reaches its Composure stat** — deterministic, no roll:
 
-- Resolve is `base.resolve + buffs.resolve` (§4), in the same units as affliction and testimony.
-- combust when `tension >= Resolve`
+- The Composure stat is `base.resolve + buffs.resolve` (§4), in the same units as Press and Ease.
+- combust when `tension >= resolve`
 
-**Provisional maximum for future run upgrades: 180 Resolve per planet**, including base stats, placement bonuses, and run bonuses.
-At 2° per point, this fills one Resolve arc.
+**Provisional maximum for future run upgrades: a Composure stat of 180 per planet**, including base stats, placement bonuses, and run bonuses.
+At 2° per point, this fills one Composure arc.
 
-Resolve reads directly as how much tension a planet absorbs before it goes out — durable planets soak many blows; fragile ones fold in a few.
-Tension **below** Resolve is recoverable: a planet never combusts from a hit that leaves it under the line, and easing tension back down restores its remaining Resolve in full.
+The Composure stat reads directly as how much tension a planet absorbs before it goes out — durable planets soak many actions; fragile ones fold in a few.
+Tension **below** the Composure stat is recoverable: a planet never combusts from a hit that leaves it under the line, and easing tension back down restores its Composure in full.
 During an exchange, the player can read the exact combustion outcome before acting.
 Relational entry adds Necessity (§11.3), so preparation must account for its possible amounts.
 
-Tension is **capped at Resolve** — a combusted planet holds `tension = Resolve`, never more.
-Within encounters, combustion is terminal: a combusted planet is zero-output, takes no further tension, receives no testimony, and is skipped by propagation.
-Testimony defends remaining Resolve; it never resurrects.
+Tension is **capped at the Composure stat** — a combusted planet holds `tension = resolve`, never more.
+Within encounters, combustion is terminal: a combusted planet is zero-output, takes no further tension, receives no Ease, and is skipped by propagation.
+Ease defends Composure; it never resurrects.
 
-The cap makes combustion **derived state**: a planet is combusted exactly when `tension >= Resolve`, so no combust flag is stored anywhere ([STATE.md](STATE.md)) — tension is the whole per-planet state.
+The cap makes combustion **derived state**: a planet is combusted exactly when `tension >= resolve`, so no combust flag is stored anywhere ([STATE.md](STATE.md)) — tension is the whole per-planet state.
 
 A combusted planet returns only by **uncombusting**, and uncombusting never happens in relational encounters.
 Two processes exist: the map-boundary fortune roll (§11.3) and narrative revival choices ([ENCOUNTERS.md §2](ENCOUNTERS.md#2-outcomes-and-payment)).
-Both return the planet at `tension = Resolve / 2` — back, but scarred, with half its Resolve already spent.
+Both return the planet at `tension = resolve / 2` — back, but scarred, with half its Composure stat already spent.
 Combustion is intended to be **frequent and recoverable**.
-A strong Mars can combust a clean Moon in one action, while a clean Saturn survives that blow.
+A strong Mars can combust a clean Moon in one action, while a clean Saturn survives that action.
 Revival choices appear in scenes whose house supports a return ([ENCOUNTERS.md §4.6](ENCOUNTERS.md#46-composing-and-revising-a-scenario)), alongside the boundary rolls.
 Combustion scores only under Saturn's rule (§12); under every other ruler, combusting an opponent planet is a trade: denying its swing against forfeiting the harvest banked on it.
 
@@ -258,7 +258,7 @@ Per encounter:
   The Other is then a chart whose Ascendant that planet rules (`RULERSHIP` in `client/src/game/data.ts`, `chartRuler` in `chart.ts`).
   One planet drives three surfaces: the node's colour on the map, the relational theme ([MUSIC.md](../presentation/MUSIC.md)), and the encounter's scoring rule (§12).
   Narrative encounters use their house's [fixed game ruler](HOUSES.md#house) for presentation.
-- Both charts receive **Necessity at relational entry** (§11.3), up to half of each fielded planet's Resolve as tension: the player adds it to carried tension, while the Other begins with fresh state.
+- Both charts receive **Necessity at relational entry** (§11.3), up to half of each fielded planet's Composure stat as tension: the player adds it to carried tension, while the Other begins with fresh state.
   Fortune can leave a planet with no added tension, and every fielded planet on the Other's chart arrives lit.
 - Opponent planet is drawn randomly each turn from its non-combusted **fielded** planets (the roster mirrors the player's unlock tier, §11.1), at odds the ruler sets (§11.4).
   The VRF request for turn N+1 happens at turn N's resolution — the encounter arrival request covers the first — so the reveal rides a transaction already in flight (§7).
@@ -299,7 +299,7 @@ Necessity applies at every relational opening without a depth multiplier; the pl
 On a first run the unlock schedule and the map number rise roughly together, so the two ramps stay aligned; for a veteran at full roster, length reads purely as stakes.
 Both sides may send the same planet on more than one turn, so a one-planet player still plays every turn with the Moon alone.
 Only fielded planets conduct: propagation (§9) ripples through the roster's aspect web alone, so an unfielded planet takes nothing, passes nothing on, and scores nothing — the web the game resolves is the web the chart draws.
-Rejected: fixed 3-turn encounters — the final turn made afflict-for-setup dead and the initial tension was too deep to drain in three turns, so the first and last turns were near-forced and the build beat never became necessary; and three random draws could meet at most three planets of a seven-planet roster.
+Rejected: fixed 3-turn encounters — the final turn made pressing for setup dead and the initial tension was too deep to drain in three turns, so the first and last turns were near-forced and the build beat never became necessary; and three random draws could meet at most three planets of a seven-planet roster.
 
 Each unlock happens **between encounters**, on the Map screen: surfacing from the encounter that crossed a threshold presents the new planet's introduction card, and on dismissal the planet stands lit in its computed sign on the chart ([SCREENS.md §3.6.2](../presentation/SCREENS.md#362-the-info-card-summoned-and-queued)).
 
@@ -328,25 +328,25 @@ Candidates that depend on lasting narrative consequences stay provisional, since
 
 Necessity is the tension a chart brings into a new situation; Fortune offers relief from it.
 It applies to both charts at every relational encounter opening, by one rule (`client/src/game/necessity.ts`).
-Each fielded planet rolls Fortune (`luck / 120`, §7) three times, and each miss adds a sixth of its Resolve as tension.
-A planet takes between none and half of its Resolve, and the higher its Fortune the less it takes.
-Its average is half its Resolve times its chance of missing a roll.
-Resolve is a multiple of `12`, so every amount is a whole number.
+Each fielded planet rolls Fortune (`luck / 120`, §7) three times, and each miss adds a sixth of its Composure stat as tension.
+A planet takes between none and half of its Composure stat, and the higher its Fortune the less it takes.
+Its average is half its Composure stat times its chance of missing a roll.
+The Composure stat is a multiple of `12`, so every amount is a whole number.
 
 **The player.** The player's state carries forward (`applyNecessity`).
-Each available fielded planet adds its Necessity to the tension it already carries, capped at Resolve.
-Reaching Resolve combusts the planet.
-A planet carrying no tension always survives the opening: the most it can take is half its Resolve.
+Each available fielded planet adds its Necessity to the tension it already carries, capped at the Composure stat.
+Reaching the Composure stat combusts the planet.
+A planet carrying no tension always survives the opening: the most it can take is half its Composure stat.
 
 **The Other.** Each other chart begins with fresh state (`applyOtherNecessity`), so every fielded planet arrives lit.
-The intent is that an Other arrives with between a half and two-thirds of its Resolve remaining; on base stats the chart averages 40% of its Resolve as tension.
+The intent is that an Other arrives with its Composure between a half and two-thirds of its Composure stat; on base stats the chart averages 40% of its Composure stat as tension.
 
 Combusted and unfielded planets receive nothing.
 There is no map-depth multiplier, and necessity does not propagate or award Light.
 If Necessity combusts the player's entire fielded roster, the encounter resolves with zero actions and zero Light.
 Clearing that encounter still advances the lifetime relational encounter count; a newly unlocked planet can keep the run alive.
 
-Map openings apply revival only: each combusted fielded planet rolls Fortune and, on success, returns at half Resolve (§10).
+Map openings apply revival only: each combusted fielded planet rolls Fortune and, on success, returns at half Composure (§10).
 Available planets retain their existing tension, and revived planets receive no further tension at the boundary.
 A new run starts at zero tension, with no combusted planets to revive.
 Narrative entry applies no Necessity, and relational entry provides no resurrection.
@@ -363,13 +363,13 @@ Under every ruler the move is drawn twice, and the ruler says which of the two i
 
 | Ruler | Drawn twice | Kept |
 |---|---|---|
-| Venus | Planet | More Testimony |
-| Mars | Planet | More Affliction |
+| Venus | Planet | More Ease |
+| Mars | Planet | More Press |
 | Jupiter | Action | The action the player last used |
 | Mercury | Action | The action the player last used |
-| Moon | Planet | Less remaining Resolve |
-| Sun | Planet | More remaining Resolve |
-| Saturn | Planet | Less remaining Resolve |
+| Moon | Planet | Less Composure |
+| Sun | Planet | More Composure |
+| Saturn | Planet | Less Composure |
 
 Where the planet is drawn twice, two of the Other's lit fielded planets are picked at random, and the action is then one stat-weighted draw for the planet kept (§5).
 The same planet may be picked twice, so every lit planet can still act, and a tie keeps the first picked.
@@ -380,35 +380,35 @@ The action the player last used is announced if either draw gives it.
 An encounter's first move has no last action, so it is a single draw.
 A planet that would give that action half the time gives it three times in four.
 
-Remaining Resolve is read as the Other's chart stands when the move is drawn: after its Necessity for the first move (§11.3), and after the turn's resolution for each later one.
+Composure is read as the Other's chart stands when the move is drawn: after its Necessity for the first move (§11.3), and after the turn's resolution for each later one.
 The rule reads the two charts as they stand and the action just resolved, and never tries moves out, so it needs no further VRF request and stores nothing ([STATE.md](STATE.md), "Randomness").
 
 ## 12. Scoring (Light)
 
 UI label: `Light`.
 
-Light sums integer magnitudes from the turn log, or Resolve, which is a multiple of `12`.
+Light sums integer magnitudes from the turn log, or the Composure stat, which is a multiple of `12`.
 What gathers it is decided by the encounter's **ruler** (§11): each ruler admits a different set of beats (`RULER_RULES` in `client/src/game/score.ts`).
 Only effects on the Other's chart generate Light, direct and propagated alike.
 As a general rule, each condition should offer roughly the same potential to generate Light.
 
 | Ruler | Counts | Acting planet | Payout |
 |---|---|---|---|
-| Venus | Testimony | Any | Applied magnitude |
-| Mars | Affliction | Any | Applied magnitude |
+| Venus | Ease | Any | Applied magnitude |
+| Mars | Press | Any | Applied magnitude |
 | Jupiter | Accord | Any | Applied magnitude |
 | Mercury | Contrary | Any | Applied magnitude |
-| Moon | Either | Least remaining Resolve | Applied magnitude |
-| Sun | Either | Most remaining Resolve | Applied magnitude |
-| Saturn | Combustion | Any | Target's Resolve |
+| Moon | Either | Least Composure | Applied magnitude |
+| Sun | Either | Most Composure | Applied magnitude |
+| Saturn | Combustion | Any | Target's Composure stat |
 
 `Accord` means that a resolved beat has the same polarity as the Other's announced action.
 `Contrary` means that it has the opposite polarity.
 Each beat is checked after any aspect inversion, so one action can produce both Accord and Contrary beats.
 The announced action remains the reference if the Other is preempted.
 
-Under the Moon and the Sun only one of the Prince's planets generates Light: the lit planet with the least remaining Resolve under the Moon, and the one with the most under the Sun.
-Remaining Resolve is read before the turn resolves, and planets tied for least or most all count.
+Under the Moon and the Sun only one of the Prince's planets generates Light: the lit planet with the least Composure under the Moon, and the one with the most under the Sun.
+Composure is read before the turn resolves, and planets tied for least or most all count.
 
 Per turn, the resolution is read as **beats** — the direct hit and each propagation hop, with a combust marker wherever a hit combusts a planet — and `lightGain` is the sum of the beats the ruler admits.
 The projection preview produces the same beats, so a previewed Light and an awarded one are one function.
@@ -416,9 +416,9 @@ The run's `light` accumulates `lightGain`.
 
 Applied-magnitude rules pay the actual magnitude after clamping, not the attempted magnitude.
 A hit that causes combustion remains an applied-effect beat and also emits a separate combust marker.
-Only Saturn admits the marker, and Saturn pays the target's Resolve rather than the hit magnitude.
+Only Saturn admits the marker, and Saturn pays the target's Composure stat rather than the hit magnitude.
 
-Under Venus only real reductions count — testifying a planet already at zero tension scores nothing — so each turn is a two-beat: afflict to set up, testify to cash.
+Under Venus only real reductions count — easing a planet already at zero tension scores nothing — so each turn is a two-beat: Press to set up, Ease to cash.
 Under Mars the two-beat inverts.
 Mercury and Jupiter instead ask whether each effect runs contrary to or in accord with the Other's announced action.
 The rule is stated on the encounter screen for the whole encounter, beneath a sentence saying what the Other seeks from the exchange ([SCREENS.md §3.7](../presentation/SCREENS.md#37-chrome)), and the node's colour on the map is the same ruler, so a route is chosen with the rotation in view.

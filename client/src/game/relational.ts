@@ -50,15 +50,15 @@ export function getEffectiveStats(chart: Chart, planet: PlanetName): PlanetStats
   return getEffectiveStatsFromPlacement(chart.planets[planet]);
 }
 
-// Testify leads, matching the verb pair in the panel's action buttons.
+// Ease leads, matching the verb pair in the panel's action buttons.
 const STAT_KEYS = ["testimony", "affliction", "resolve", "luck"] as const;
 
 /** The one player-facing name per stat — there is no second, "inner" vocabulary.
  *  These are the words on the buttons, the headline, and the table alike. */
 export const STAT_LABEL: Record<keyof PlanetStats, string> = {
-  affliction: "Afflict",
-  testimony: "Testify",
-  resolve: "Resolve",
+  affliction: "Press",
+  testimony: "Ease",
+  resolve: "Composure",
   luck: "Fortune",
 };
 
