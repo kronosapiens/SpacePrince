@@ -12,7 +12,7 @@ Necessity adds a sixth of a planet's Composure stat for each of three Fortune ro
 On the player's chart its addition is limited to the planet's Composure, and a planet with none left combusts.
 Probabilities are stated in sixtieths (§7); percentages appear only as glosses.
 Lattice membership is an invariant: never introduce a buff, multiplier, or knob that steps off it.
-Exempt from the lattice: the planet-unlock schedule (`2^i` — temporal pacing, not an operand), the seven planets themselves, and economy numbers (Light totals, narrative prices) — sums and payments, never divided.
+Exempt from the lattice: the planet-unlock schedule (`2^i` — temporal pacing, not an operand), the seven planets themselves, and economy numbers (Light totals, the Light a house option expends) — sums, never divided.
 Tension accumulates toward deterministic combustion at the Composure stat, and is capped there — a combusted planet holds tension equal to its Composure stat, never more.
 
 ## 1. Entities
@@ -227,14 +227,14 @@ Ease defends Composure; it never resurrects.
 The cap makes combustion **derived state**: a planet is combusted exactly when `tension >= resolve`, so no combust flag is stored anywhere ([STATE.md](STATE.md)) — tension is the whole per-planet state.
 
 A combusted planet returns only by **uncombusting**, and uncombusting never happens in relational encounters.
-Two processes exist: the map-boundary fortune roll (§11.3) and narrative revival choices ([ENCOUNTERS.md §2](ENCOUNTERS.md#2-outcomes-and-payment)).
+Two processes exist: the map-boundary fortune roll (§11.3) and narrative revival choices ([ENCOUNTERS.md §3](ENCOUNTERS.md#3-how-an-option-resolves)).
 Both return the planet at `tension = resolve / 2` — back, but scarred, with half its Composure stat already spent.
 Combustion is intended to be **frequent and recoverable**.
 A strong Mars can combust a clean Moon in one action, while a clean Saturn survives that action.
-Revival choices appear in scenes whose house supports a return ([ENCOUNTERS.md §4.6](ENCOUNTERS.md#46-composing-and-revising-a-scenario)), alongside the boundary rolls.
+Revival choices appear at the four angles, where the planet gives up one step of a stat to return ([ENCOUNTERS.md §1](ENCOUNTERS.md#1-places-and-exchanges)), alongside the boundary rolls.
 Combustion scores only under Saturn's rule (§12); under every other ruler, combusting an opponent planet is a trade: denying its swing against forfeiting the harvest banked on it.
 
-**Dignity is not an input to relational encounters.** Essential dignity (a planet's strength by sign — domicile, exaltation, detriment, fall) is reserved for the **house-encounter** system ([HOUSES.md](HOUSES.md)), where a planet in the encounter's house makes the terms of its choices better or worse ([ENCOUNTERS.md §4.2](ENCOUNTERS.md#42-occupants-and-dignity)).
+**Dignity is not an input to relational encounters.** Essential dignity (a planet's strength by sign — domicile, exaltation, detriment, fall) is reserved for the **house-encounter** system ([HOUSES.md](HOUSES.md)), where a planet in the encounter's house makes the terms of its choices better or worse ([ENCOUNTERS.md §5](ENCOUNTERS.md#5-planets-in-the-house)).
 The chart still computes each planet's dignity; relational encounters simply do not read it.
 
 ## 11. Encounter / Map / Run Flow
@@ -257,7 +257,7 @@ Per encounter:
 - Every relational encounter has a **ruler**, chosen when the encounter starts from the planets the player holds (§11.1).
   The Other is then a chart whose Ascendant that planet rules (`RULERSHIP` in `client/src/game/data.ts`, `chartRuler` in `chart.ts`).
   One planet drives three surfaces: the node's colour on the map, the relational theme ([MUSIC.md](../presentation/MUSIC.md)), and the encounter's scoring rule (§12).
-  Narrative encounters use their house's [fixed game ruler](HOUSES.md#house) for presentation.
+  Narrative encounters use their house's [fixed game ruler](HOUSES.md#1-what-a-house-fixes) for presentation.
 - Both charts receive **Necessity at relational entry** (§11.3), up to half of each fielded planet's Composure stat as tension: the player adds it to carried tension, while the Other begins with fresh state.
   Fortune can leave a planet with no added tension, and every fielded planet on the Other's chart arrives lit.
 - Opponent planet is drawn randomly each turn from its non-combusted **fielded** planets (the roster mirrors the player's unlock tier, §11.1), at odds the ruler sets (§11.4).
@@ -322,7 +322,7 @@ Achievements carry a Prince's progression past the planet unlocks.
 The Prince artifact reserves a fixed set of achievement slots, drawn as empty rings until earned ([NFT.md](../presentation/NFT.md), Placement).
 Twelve candidate marks are defined in `client/src/data/achievements.ts`, selected from the [achievement research](../research/ACHIEVEMENTS.md) — first completed run, a run without a combustion, every ruler scored under, and the like.
 Earning is not implemented: the bitmap exists on the Prince ([STATE.md](STATE.md)) but no condition is evaluated yet, and the artwork preview shows every assigned mark as earned until it is.
-Candidates that depend on lasting narrative consequences stay provisional, since the narrative system has no persistent effects ([ENCOUNTERS.md §11](ENCOUNTERS.md#11-deferred-decisions)).
+Candidates that depend on lasting narrative consequences stay provisional, since the narrative system has no persistent effects ([ENCOUNTERS.md §7](ENCOUNTERS.md#7-one-decision)).
 
 ### 11.3 Necessity at relational openings and revival at map openings
 

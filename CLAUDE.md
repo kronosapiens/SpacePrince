@@ -53,7 +53,7 @@ README.md     Design pitch
 - `docs/intent.md` holds premise, audience, experience, and influences.
 - `docs/mechanics/` holds the rules: `MECHANICS.md` (relational encounters), `ENCOUNTERS.md` and `HOUSES.md` (house scenes), `STATE.md` (data), `CHART.md`, `MAP.md`.
 - `docs/presentation/` holds `SCREENS.md`, `STYLE.md`, `MUSIC.md`, and `NFT.md`.
-- `docs/writing/` holds the authoring guide, the matrices, the planetary archetypes, the primer, and the 720 scene briefs.
+- `docs/writing/` holds the authoring guide, the matrices, the planetary archetypes, and the primer.
 - `docs/research/` holds sources and historical findings; a recommendation there is not a rule.
 - GitHub issues hold proposals, experiments, and open questions.
 - Docs record intended behavior; code records implemented behavior.

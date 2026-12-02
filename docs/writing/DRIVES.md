@@ -78,7 +78,7 @@ When developing an entry, ask:
 These are drafting and review questions, not required fields for every entry.
 Keep source fidelity, usefulness for writing scenes, and eventual player experience as separate assessments.
 Fresh scene writing can test whether an interpretation is productive; playtesting is needed to assess the experience it actually produces.
-A literary burden does not establish an economic cost: mechanics and prices remain a separate design task.
+A literary burden does not establish an economic cost: mechanics and amounts remain a separate design task.
 
 ## Research basis
 

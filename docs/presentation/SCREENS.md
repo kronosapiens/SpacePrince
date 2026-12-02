@@ -77,7 +77,7 @@ The two actions and what a planet has left each have one plain word, and never a
 One Composure serves both senses, read from context: "Composure 36/48" in the planet panel and "least Composure" in a rule line are what a planet has now; "+12 Composure" for a gain and "at half Composure" for a planet called back are the stat.
 "Max", "full" and "remaining" Composure are not used anywhere.
 The references may write "Composure stat" where a rule has to mean the stat; that phrase never appears on screen.
-On screen, the words Press and Ease name only the two actions; the exceptions are the Venus opening, the house text (the scenes and the house guide's overview), and the chorus passages, which are quoted as written.
+On screen, the words Press and Ease name only the two actions; the exceptions are the Venus opening, the house guide's overview, and the chorus passages, which are quoted as written.
 Tension is not an amount on screen: nothing on screen gives it a number or compares it.
 As plain English it may appear in prose, as in the Venus opening, "Pleasure, where tension finds ease".
 Astrology's own words — afflicted, testifies, testimony — appear only in the codex, in the titles and traditional paragraphs of its Affliction and Testimony entries.
@@ -152,13 +152,13 @@ The border, the overlap, and the height budget the wheel is sized from are decid
 - **Left half:** the player's chart, drawn per [STYLE.md §11](STYLE.md#11-the-charts-visual-treatment).
 - **Right half:** a column carrying the narrative encounter, top to bottom:
   - **Heading:** the house's coin in its fixed game ruler's colour, the house name, and its one-line gloss — the steady presence of the encounter.
-  - **Prompt:** the scene's text, which stays after commitment, with the chosen option's consequence beneath it where one is written.
-  - **Occupants:** one line naming the planets in the house and how their dignity changes the terms, when any planet occupies it.
-  - **Options:** the single decision's options, each with its aside of costs and effects after occupant terms, and a reason when it cannot be taken.
+  - **Prompt:** the scene's setting, which stays after commitment; the result shows on the chart, with no text of its own.
+  - **Occupants:** one line naming the planets in the house and how their dignity changes the terms, when any planet occupies it; not shown at an angle, where they change nothing.
+  - **Options:** the single decision's options, each with its aside of Light expended and effects after occupant terms; an option that cannot be taken is shown disabled.
   - **Light:** the run's total, with **Continue** beside it once the choice has landed; the scene leaves for the map when the player activates it.
 
 The heading stays put while the player selects targets and the decision resolves.
-The copy rules for each piece are in [ENCOUNTERS.md §9](../mechanics/ENCOUNTERS.md#9-prose-and-mechanical-copy).
+The scene's setting and lines follow [SCENES.md](../writing/SCENES.md); the asides are worded in `client/src/copy/narrative.ts`.
 
 ### 3.3 Mobile portrait (deferred)
 
@@ -203,7 +203,7 @@ A turn's playback runs a little over two seconds with no propagation and half a 
 The per-motion durations live in `client/src/svg/timings.ts`.
 
 **Narrative.**
-During the **decision phase**, the player's chart is *gently active* — planets that gate a current option (per [ENCOUNTERS.md, Current predicates](../mechanics/ENCOUNTERS.md#43-current-predicates)) carry a soft Field-layer halo so the player can see *why* the option exists.
+During the **decision phase**, the player's chart is *gently active* — the house's joy planet, while present ([ENCOUNTERS.md §4](../mechanics/ENCOUNTERS.md#4-the-joy-option)), carries a soft Field-layer halo so the player can see *why* the joy option exists.
 On **resolution**, affected planets receive plain state-change flashes (Composure restored or worn down, combust applied).
 No propagation through aspect lines — propagation is specific to relational encounters.
 The heading does not animate during resolution; it remains the steady framing presence.
@@ -279,7 +279,7 @@ Choosing another option replaces the selection; background click or Escape cance
 Outside targeting, planet activation remains safe inspection.
 Only eligible targets invite selection; revival can select combusted planets without enabling them in relational encounters.
 Determined effects project on the chart through the same resolver used at commit.
-Unavailable purchases remain visible with an explanation.
+An option that cannot be taken remains visible, disabled.
 An open guide disables nothing: selections, previews, and commitments all go through it, and its page follows the step the screen is on.
 
 ### 3.6.1 Study annotations (the inspect "i")
@@ -550,7 +550,7 @@ This presentation convention uses the traditional ruler of the sign assigned by 
 It gives every VI node Mercury's color, regardless of the natal sign occupying VI.
 
 The fixed game ruler and joy assignment are both House attributes with different uses: the ruler supplies the color, while the joyful planet's current condition enables additional options.
-The [encounter model](../mechanics/HOUSES.md#3-chart-conditioning-model) distinguishes both from occupants and the natal sign ruler.
+The [houses reference](../mechanics/HOUSES.md#1-what-a-house-fixes) distinguishes both from occupants and the natal sign ruler.
 
 ### 4.6 Map ambient tint
 
@@ -558,7 +558,7 @@ The map takes the colour of the node the player stands on — its ruler, the pla
 
 ### 4.7 Open questions
 
-- Whether traversed nodes need outcome inspection, and whether a narrative node should show its house's valence at a glance — both under [#32](https://github.com/kronosapiens/SpacePrince/issues/32).
+- Whether traversed nodes need outcome inspection, and whether a narrative node should show its house's place at a glance — both under [#32](https://github.com/kronosapiens/SpacePrince/issues/32).
 
 ---
 
@@ -805,8 +805,8 @@ The player knows where they are because the screen tells them by being itself.
 - [intent.md](../intent.md) — the audience, the felt qualities, and the influences each screen should serve.
 - [MAP.md](../mechanics/MAP.md) — map topology (rendered on the Map screen).
 - [CHART.md](../mechanics/CHART.md) — chart computation (rendered on the Encounter screen and at inspection).
-- [HOUSES.md](../mechanics/HOUSES.md) — narrative reference attributes and chart dependencies.
-- [ENCOUNTERS.md](../mechanics/ENCOUNTERS.md) — narrative composition, eligibility, and resolution.
+- [HOUSES.md](../mechanics/HOUSES.md) — what each house fixes and what the chart and run supply.
+- [ENCOUNTERS.md](../mechanics/ENCOUNTERS.md) — the house encounter's options, eligibility, and resolution.
 - [MECHANICS.md](../mechanics/MECHANICS.md) — relational resolution.
 - [NFT.md](NFT.md) — the on-chain SVG chart artifact (what Inspect Prince renders).
 - [PLANETS.md](../writing/PLANETS.md) — the planetary archetypes the study glosses and introductions draw on.

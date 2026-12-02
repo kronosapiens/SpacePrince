@@ -33,11 +33,19 @@ describe("run gains", () => {
     for (const r of table.rows) expect(r.core + r.placement + r.gains).toBe(r.total);
   });
 
+  it("lower effective stats and the stat table when a stat is given up", () => {
+    const run = gain(beginRun(prince.chart, 1), "Moon", "testimony", -12);
+    const moon = runChart(prince.chart, run).planets.Moon;
+    expect(getEffectiveStats(runChart(prince.chart, run), "Moon").testimony).toBe(getEffectiveStats(prince.chart, "Moon").testimony - 12);
+    const row = deriveStatTable(moon).rows.find((r) => r.key === "testimony")!;
+    expect(row).toMatchObject({ gains: -12, total: row.core + row.placement - 12 });
+  });
+
   it("last from a narrative choice through later encounters and maps, and reset at a new run", () => {
-    const scenario = getScenario("home-capricorn-salting");
+    const scenario = getScenario("house-12-gemini");
     let run = beginRun(prince.chart, 3, prince.numRelationalEncounters);
-    run = { ...run, encounter: beginNarrativeEncounter({ run, house: 4, scenarioId: scenario.scenarioId }) };
-    const next = resolveNarrative(run, prince, scenario, "salt", { chosen: "Sun" })!;
+    run = { ...run, encounter: beginNarrativeEncounter({ run, house: 12, scenarioId: scenario.scenarioId }) };
+    const next = resolveNarrative(run, prince, scenario, "take", { chosen: "Sun" })!;
     expect(next.gains.Sun.resolve).toBe(12);
     const relational = { ...next, encounter: beginRelationalEncounter({ run: next, opponentSeed: 5, lifetimeRelationalEncounterCount: 64 }) };
     const turn = resolveTurn(relational, prince.chart, "Sun", "Testimony", mulberry32(1))!;

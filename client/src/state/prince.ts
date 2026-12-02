@@ -3,10 +3,10 @@ import { refreshChartStats, runChart } from "@/game/chart";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS } from "@/game/data";
 
-// v7: per-planet state stores `tension`.
-const PRINCE_KEY = "sp:prince:v7";
+// v8: a house encounter names one of the 144 house–sign scenes.
+const PRINCE_KEY = "sp:prince:v8";
 // Obsolete prototype shapes; cleared on first load (no migration).
-const LEGACY_KEYS = ["sp:profile:v1", "sp:run:v1", "sp:prince:v1", "sp:prince:v2", "sp:prince:v3", "sp:prince:v4", "sp:prince:v5", "sp:prince:v6"];
+const LEGACY_KEYS = ["sp:profile:v1", "sp:run:v1", "sp:prince:v1", "sp:prince:v2", "sp:prince:v3", "sp:prince:v4", "sp:prince:v5", "sp:prince:v6", "sp:prince:v7"];
 
 function capSavedTension(chart: Chart, state: SideState): void {
   for (const planet of PLANETS) {

@@ -1,150 +1,109 @@
-# Writing narrative scenes
+# Writing house scenes
 
-The maintained guide for the house–sign scene catalogue: how a scene is developed, how its choices are composed, and how drafts are compared.
+The guide for the house scenes, one for each of the 144 house–sign pairs, in the [house modules](../../client/src/data/narrative).
 The [prose and voice guide](VOICE.md) keeps the narrator plain and gives convictions to speakers, with *The Little Prince* and *The Prophet* as references.
 The [setting guide](SETTING.md) describes the cosmic fable, its strange details, and encounters that work in any order.
-The catalogue holds 720 scenes, five for each of the 144 house–sign pairs, in the [house modules](../../client/src/data/narrative) assembled by [narrative-scenarios.ts](../../client/src/data/narrative-scenarios.ts).
-Each scene's one-line brief, with its source reasoning, sits in the [briefs](#briefs) beside this file.
-Economic terms, eligibility, and resolution are specified in [ENCOUNTERS.md](../mechanics/ENCOUNTERS.md); the references a scene draws on are grouped in [HOUSES.md §3](../mechanics/HOUSES.md#3-chart-conditioning-model).
-The [narrative voice research](../research/NARRATIVE_VOICE.md) retains the source comparisons and reader feedback behind the guidance.
-The catalogue is complete; this guide serves revisions, replacements, and additions, and its prices follow the balancing work tracked in [issue #12](https://github.com/kronosapiens/SpacePrince/issues/12).
+The rules a scene's options follow are in [ENCOUNTERS.md](../mechanics/ENCOUNTERS.md), and the houses in [HOUSES.md](../mechanics/HOUSES.md).
+Each house's sourced meanings are in the [house matrix](HOUSE_MATRIX.md), and each sign's in the [sign notes](../research/SIGN_NOTES.md).
+The [narrative voice research](../research/NARRATIVE_VOICE.md) retains the source comparisons and reader feedback behind this guidance.
 
-## Authoring workflow
+## The format
 
-1. Develop a [brief](#plan-variety-with-briefs) from the house and sign references, identifying the people, their concern or pleasure, and possible participation.
-   Use [SETTING.md](SETTING.md) to choose the inhabitants, surroundings, and a few details that establish the place.
-2. Draft the scene and possible actions using the source passages and instructions in [VOICE.md](VOICE.md).
-   Keep the situation understandable without the author's explanation.
-3. [Review the prose](#review-the-prose) before assigning prices or mechanical effects.
-   Use [comparisons](#review-through-comparisons) when a writing question remains unresolved.
-4. [Compose the economic offers](#choices-and-economics) from the participation the scene supports.
-5. Review the integrated scene and choices, then validate their resolution under [ENCOUNTERS.md](../mechanics/ENCOUNTERS.md#10-validation).
-   If an economic change alters the fiction, return it to prose review.
+A scene is a setting of two or three sentences and one line per option.
+Every house has two options and a house with a joy a third, so a scene has two or three lines.
+The options and their amounts come from the house's row ([ENCOUNTERS.md §2](../mechanics/ENCOUNTERS.md#2-the-twelve-houses)); the scene supplies only the words, and the screen sets each option's amounts beside its line.
+A Prince meets the same scene on every visit to a house.
 
-## Develop the scene and participation together
+## The house fixes the situation
 
-Use the selected [house and sign references](../mechanics/HOUSES.md#3-chart-conditioning-model) to establish a particular situation.
-Give someone an understandable concern or feeling: Mara wants to be addressed by name; a brother wants one sausage for the dark.
-Include a few possible directions for participation.
-These are enough to assess the scene without enumerating every action or assembling a finished menu.
+All twelve scenes for a house suit the same options, so each house has one situation that every sign's scene is a version of.
 
-Ask what makes participating a meaningful decision.
-Most decision encounters need something unresolved: a demand, competing wants, an opportunity with conditions, or a reason different forms of participation matter.
-Pleasure can contain tension without becoming a quarrel.
-Avoid making every encounter a moral confrontation.
-Let the situation determine the number of choices; an additional character needs a purpose beyond supplying another option.
+| House | The exchange | Every scene is about |
+|---|---|---|
+| I Self | Give up Composure to come back | Someone tends your body and insists you drop your guard: a physician, a bather, a tailor. You are put right, and leave less hardened. |
+| II Livelihood | Take tension, gain Ease | There is not enough to go round. Going short yourself is hard and teaches you what others need; keeping your share is the uncomfortable way out. |
+| III Communication | Expend Light to restore | A small break between people who know each other. Mending it means saying the awkward thing or carrying the word yourself. |
+| IV Home | Give up Ease to come back | A household takes you back on its own terms. You are looked after, not the one looking after, and lose some readiness to tend others. |
+| V Creativity | Expend Light to restore | Something is being made or played. Joining in means performing unpractised in front of others. |
+| VI Labor | Take tension, gain Press | Necessary work lands on you. Doing it is hard and leaves you stronger; getting out of it leaves someone else to carry it. |
+| VII Relationships | Give up Press to come back | A partner or rival lets you back in if you lay down a claim against them: a grudge, a point, the last word. |
+| VIII Transformation | Take tension, gain Fortune | Something has ended and left something behind. Taking it up is heavy and brings luck that was someone else's; declining means refusing the bereaved. |
+| IX Pilgrimage | Expend Light to restore | A far place has a practice that asks the body or the pride: a climb, a fast, a rite done badly among those who do it well. |
+| X Achievement | Give up Fortune to come back | You are restored to standing by accepting a public tie: a title, a post, an oath. It puts you on your feet and closes off other chances. |
+| XI Friendship | Expend Light to restore | Friends offer help. Accepting means asking, or being seen in need. |
+| XII The Hidden | Take tension, gain Composure | A stretch of solitude or confinement to sit through. Enduring it enlarges what you can bear; slipping out leaves someone alone with it. |
 
-Keep the Prince's motive open during this pass.
-Other characters can express wants directly; the Prince's eventual drive and the player's experience remain distinct under [DRIVES.md](DRIVES.md).
-
-## Let the sign describe the house's people and places
+## The sign supplies the people and the place
 
 Under whole-sign houses a Prince always meets the same sign in each house, so the sign makes that house the Prince's own.
-Following the [sign notes](../research/SIGN_NOTES.md#how-a-sign-qualifies-a-house), the sign describes the people, places, season, and manner of the house's affairs, not the Prince.
-In the House IV test, Libra gave a household arguing over courtesy, Capricorn the longest night and the winter stores, Leo a father's harvest title, and Pisces a flooded house that keeps taking people in.
-Each changed who was present and what they wanted, not only the backdrop.
-
+Following the [sign notes](../research/SIGN_NOTES.md#how-a-sign-qualifies-a-house), the sign supplies the people, the place, the season, and the manner of the house's situation, not the Prince.
+It should change who is present and what they want, not only the backdrop.
 A sign's planets of dignity and debility often name its tensions: Capricorn's Saturn, Mars, Moon, and Jupiter map onto thrift, labor, comfort, and generosity deferred.
 Use them as a source of situations, not as a checklist.
 
-## Characters
+## Expending Light
 
-Names are for flavor.
-Each scene's relationships stand alone: a Prince's rising sign selects a pool of 60 scenes, and they need not agree on who that Prince's mother or brother is.
-Supply enough context for the encounter to be meaningful in any order, without earlier meetings or a later payoff.
-Write so a scene does not depend on the Prince having exactly one of anyone.
-Villains, antagonists, and epic stakes are out of register; the people in a scene want ordinary things for understandable reasons.
+Expending Light in a scene is a challenging physical exertion, an uncomfortable social situation, or doing something ethically ambiguous.
+Nobody is paid.
+In an averse house the first option is already the hard work, so the option that expends Light leans on the social or the ethically ambiguous, as handing the shovel back does in the VI scene below.
 
-## Voice and length
+## An angle's two readings
 
-Use [VOICE.md](VOICE.md) for the narrator's prose and the speakers' dialogue.
-For house scenes:
+At an angle both options are the same act, giving up the house's stat, and the scene needs two readings of it, one per option.
+In one you come back whole: the option restores a lit planet in full.
+In the other someone absent is brought back: the option calls back a combusted planet, as "the one still out in the dark" is in the VII scene below.
+When neither can be taken the screen adds a shared leave, "Go on your way.", which every angle's setting must allow.
 
-- Aim for **30–50 words in one paragraph**, excluding participation notes; reconsider anything above 60.
-  Shorter scenes need no padding, and necessary context can justify an exception.
-  The [selected FTL and Slay the Spire openings](../research/NARRATIVE_VOICE.md#opening-length-comparison) inform this target without establishing a corpus average.
+## The joy line
+
+In the seven houses with a joy, the third line is shown only while the joy planet is present, and it applies the house's exchange to every planet.
+Write it as the same act reaching everyone: the whole hall taught the round, all six ovens stoked at once.
+The setting must stand without it, since the joy planet is often not present.
+The [house and planet matrix](HOUSE_PLANET_MATRIX.md) gives the joy planet's want in its house.
+
+## Words
+
+- Amounts stay in the aside beside each line; the setting and the lines carry none.
+- Press and Ease are not used as ordinary words in the scene text.
+- Light is never money, a fee, or a wage.
+- Names are for flavor.
+  Each scene stands alone: a Prince meets twelve scenes, one per house, and they need not agree on who that Prince's mother or brother is.
+  Supply enough context for the scene to be meaningful in any order, without earlier meetings or a later payoff, and do not depend on the Prince having exactly one of anyone.
+- The people in a scene want ordinary things for understandable reasons; villains, antagonists, and epic stakes are out of register.
 - Avoid generic reassurance, unsupported predictions, prescribed responses, and assumptions about the Prince's personality.
-  The encounter's sign is not necessarily the Prince's Sun sign.
-- Keep mechanics out of the prose; amounts and costs belong in the option's aside ([ENCOUNTERS.md §9](../mechanics/ENCOUNTERS.md#9-prose-and-mechanical-copy)).
+  The house's sign is not necessarily the Prince's Sun sign.
+- Promise nothing the game does not track: no future reward, debt, or relationship that carries on.
+
+## Reading down a house and across a sign
+
+Write one house at a time, all twelve signs, and read down the house and across each sign for repeated situations before moving on.
+Down a house the twelve scenes share one situation, so vary the people, the place, the season, and the sentence shapes.
+Across a sign, watch for one idea taking over, such as every Capricorn scene turning on thrift, and for uniformly wise or solemn speakers.
 
 ## Review the prose
 
-Read the scene and possible participation before its drafting rationale.
+Read the setting and its lines before any rationale for them.
 Apply [VOICE.md](VOICE.md) and [SETTING.md](SETTING.md) while checking:
 
 - What is happening, and what matters to the people here?
-- What does each response change, and is that understandable without interpreting a metaphor?
+- What does each line change, and is that understandable without interpreting a metaphor?
 - Can the scene be understood on its own, including the practical consequences of any unfamiliar condition?
 - Do a few concrete details establish the place without burdening the scene with explanation?
-- What does the imagery or reflection add to the reader's understanding?
 - Do the sentences flow when read aloud, and does the dialogue suit the speaker?
 - Does the Prince retain room to respond without accepting an assigned motive or feeling?
 
-Across a batch, check for repeated situations, sentence shapes, and uniformly wise or solemn speakers.
-Vary places, inhabitants, and material surroundings, allowing setting to provide atmosphere as well as shape decisions.
 Revise unclear situations before polishing their cadence.
-
-## Choices and economics
-
-Once the scene and participation are convincing, turn the participation into choices.
-A developed option is **choice narration and economic effect**; there is no separate outcome narration.
-Use the [encounter economy and eligibility rules](../mechanics/ENCOUNTERS.md) and the going rates in [economy.ts](../../client/src/data/economy.ts).
-
-- **Compose a small set of choices.**
-  Trades exchange Light, tension, recovery, or run-long stat gains.
-  Gifts and mutually exclusive benefits need no matching payment: choosing one can mean forgoing another.
-  Include a valid way through at zero Light and every unlock tier; it may be a gift, an exit, or a harmful or fatal choice.
-  A compulsory cost follows from the situation already entered, rather than a penalty invented for declining an optional offer.
-- **Vary the decision.**
-  Use the [choice structures in ENCOUNTERS.md §1.2](../mechanics/ENCOUNTERS.md#12-choice-families): choose a benefit, commitment size, payment, or concentrated versus distributed effects.
-  Their example amounts are provisional; let the situation justify the offers.
-  Compare recovery with Resolve's immediate capacity, group effects with actual lit recipients, and costs after occupant terms.
-  Keep the whole visible menu within five choices, including joy and revival, and use at most one independently chosen planet per option.
-- **The house guides the terms.**
-  Houses that aspect the Ascendant generally offer milder, more dependable benefits and occasional unavoidable costs; II, VI, VIII, and XII can carry more entry risk and greater potential benefits.
-  Use the going rates as a reference and compare opportunities across the house–sign pool and representative run states.
-  Do not require the same surplus from every choice.
-  Count harmless choices across the whole menu, including free benefits and Light losses clamped at zero.
-  Compare complete outcomes: recovery or Resolve can offset a nominal tension payment, and joy or favorable occupants may remove a cost.
-  Value recovery at 2 Light per point and tension taken at 3, as in [ENCOUNTERS.md §6](../mechanics/ENCOUNTERS.md#6-provisional-amounts).
-- **The fiction justifies each exchange.**
-  Revise the fiction if it does not support the proposed exchange.
-  A disagreement alone does not justify tension; leaving shelter, hard work, or a cold floor can.
-  An obvious response should not disappear solely to manufacture a cost.
-- **Joy houses add a joy choice.**
-  In the seven houses with a joy, each scene also writes one choice for its joyful planet, shown when that planet is present under [ENCOUNTERS.md §4.1](../mechanics/ENCOUNTERS.md#41-planetary-joys).
-  It offers better terms than the scene's trades, or an exchange they lack, in that planet's manner.
-  It can change the action, benefit, or recipients as well as the price.
-- **Revival where a return fits.**
-  Add a revival choice where the house supports a return; every House IV scene has one.
-  It costs the flat revival price and appears only when a planet is combusted.
-- **Planets in the house are not written.**
-  Their effect on existing costs is computed under [ENCOUNTERS.md §4.2](../mechanics/ENCOUNTERS.md#42-occupants-and-dignity); write scenes that work for any occupant.
-
-Options may deliberately offer unequal economic value when the difference gives the player a meaningful reason to sacrifice an advantage.
-The morally troubling choice may be the economically strongest one, as when letting Mara's correction pass buys a cheap supper.
-Make the advantage being surrendered clear, and let the player decide whether refusing it is worth the cost.
-Avoid automatically compensating that refusal with another reward, or making every decent act expensive.
-
-## Plan variety with briefs
-
-Before writing prose, give each scene a one-line brief: who is there, which side of the sign drives it (season, trade, place, or manner), its register (gift, pleasure, dilemma, burden, or quarrel), and its economic choices.
-Review the briefs down each house and across each sign before writing, to catch repetition such as every Capricorn scene turning on thrift.
-Five scenes in one house–sign pair should differ in people, surroundings, register, and economic decisions.
-Mix the choice structures where the fiction supports them; there is no requirement to assign one scene to each structure.
-Apply the [authoring workflow](#authoring-workflow) to each batch.
-Review across batches for repeated situations and economic menus, and playtest several rising signs so coverage is not judged from one Prince alone.
 
 ## Review through comparisons
 
 Use comparisons when a question about the scene or voice remains unresolved.
 Compare a small number of scenes before expanding a change.
-Show the scene and possible participation without an explanation of why the writing is supposed to work.
+Show the setting and its lines without an explanation of why the writing is supposed to work.
 
-1. Establish whether the situation holds interest and whether participation matters.
+1. Establish whether the situation holds interest and whether the choice matters.
    If neither version does, revise the situation before comparing sentence polish.
 2. Compare two constructions that test an unresolved writing question.
-   Keep the circumstances and participation directions steady where possible, and identify when the comparison changes more than wording.
+   Keep the circumstances and lines steady where possible, and identify when the comparison changes more than wording.
    Avoid retesting an accepted preference through nearly identical examples.
 3. Invite **A, B, both, or neither**, with a reason or the detail that decided it.
    Distinguish the reader's feedback from our interpretation and proposed revision.
@@ -155,114 +114,34 @@ Show the scene and possible participation without an explanation of why the writ
 
 The [research record](../research/NARRATIVE_VOICE.md#scene-development-feedback) retains the reader feedback from catalogue development.
 
-## House IV worked examples
+## Worked examples
 
-House IV aspects the Ascendant, so its offers generally favor the Prince.
-The gains below measure each offer against its exit at the going rates in [ENCOUNTERS.md §6](../mechanics/ENCOUNTERS.md#6-provisional-amounts): recovery at 2 Light per point, tension taken at 3.
-The scenes deliberately offer different values and do not establish balance across signs.
-Newer scenes also use the [expanded choice structures](../mechanics/ENCOUNTERS.md#12-choice-families), including gifts whose tradeoff is the benefit forgone.
-House IV has no joy.
-Every scene adds a revival choice for 180 Light when a planet is combusted.
+Three scenes of the accepted shape, with each line's aside as the screen shows it.
 
-### IV / Libra — Mara
+**V · Creativity in Gemini**
 
-**Brief:** an uncle and the woman who raised you; Libra's courtesy and fairness; dilemma; a cheap recovery or tension for Light.
+> Two sisters are teaching a hall of talking birds a song, one verse each, and the birds keep singing both verses at once.
+> "It wants a third voice," the elder says, "to keep us apart."
 
-> At supper, your uncle calls for “the girl.”
-> The woman who taught you to tie your shoes sets down the bread.
-> “My name is Mara,” she says.
+- Sing the middle part. *Expend 48 Light · Ease 24 on a chosen planet*
+- With Venus present: Teach the whole hall the round. *Expend 96 Light · Ease 24 on each lit planet*
+- Listen from the doorway, then go on. *Leave*
 
-| Choice | Effect | Gain |
-| --- | --- | --- |
-| Let it pass, and finish your supper. | Pay 24 Light: recover 24 on a chosen planet | +24 |
-| Tell your uncle her name, and leave his table. | Take 24 tension on a chosen planet: +96 Light | +24 |
-| Thank Mara by name. | Exit | 0 |
-| *If a planet is combusted:* Ask Mara to set another place. | Pay 180 Light: revive a chosen planet | |
+**VII · Relationships in Capricorn**
 
-The comfortable choice is the bargain, and the decent middle course takes nothing.
-Leaving costs the supper and a night on the road rather than the disagreement itself.
+> On the longest night the gatekeeper opens for anyone who hands her a grudge, and a basketful sits by her stove: a bent nail, a letter, half a ring.
+> "They burn well," she says.
+> "Yours looks dry."
 
-### IV / Capricorn — the sausage
+- Hand it over for the one still out in the dark. *−12 Press on a chosen planet · call it back at half Composure*
+- Hand yours over and come in to the fire. *−12 Press on a chosen planet · restore all of its Composure*
 
-**Brief:** a mother and a brother; the longest night and the winter stores; dilemma; a cheap recovery or tension for Resolve.
+**VI · Labor in Leo**
 
-> It is the longest night, and your mother is salting the whole pig for spring.
-> Your brother comes in red from the cold, holding up one sausage he kept back.
-> “Just one,” he says, “for the dark.”
-> Your mother doesn't look up.
-> “Ask him what we eat in March.”
+> It is noon in high summer, and the baker's ovens cannot go out before the feast.
+> The boy who feeds them has fainted in the yard, and she puts his shovel in your hands.
+> "It bites," she says, "and then you learn to bite back."
 
-| Choice | Effect | Gain |
-| --- | --- | --- |
-| Cook it with him at the hearth. | Pay 24 Light: recover 24 on a chosen planet | +24 |
-| Take the knife and salt with your mother until dawn. | Take 12 tension on a chosen planet: +12 Resolve on it | +24 |
-| Hang it with the rest. | Exit | 0 |
-| *If a planet is combusted:* Bring whoever's out in the cold to the fire. | Pay 180 Light: revive a chosen planet | |
-
-An earlier direction, promising your mother your own share in March, was dropped because the game cannot track the promise.
-
-**With planets in the house**, under [ENCOUNTERS.md §4.2](../mechanics/ENCOUNTERS.md#42-occupants-and-dignity):
-
-| In the Fourth | Cook | Salt | Revive |
-| --- | --- | --- | --- |
-| Empty | Pay 24, recover 24 (+24) | Take 12, +12 Resolve (+24) | 180 |
-| Mercury, neutral | Pay 24, recover 24 (+24) | Take 12, +12 Resolve (+24) | 180 |
-| Saturn, domicile | Recover 24, free (+48) | +12 Resolve, free (+60) | 156 |
-| Moon, detriment | Pay 48, recover 24 (0) | Take 24, +12 Resolve (−12) | 204 |
-| Saturn and Moon | As Mercury | As Mercury | 180 |
-
-### IV / Leo — the harvest wrestle
-
-**Brief:** a father and the farmhands; Leo's harvest and pride; pleasure with a challenge; tension for Afflict or a larger sum of Light.
-
-> Every harvest, your father wrestles the strongest hand on the farm, and every harvest he wins.
-> This year his knee is strapped, and the farmhands are looking at you.
-> He is already rolling up his sleeves.
-> “Well?” he says.
-> “Someone has to lose to me.”
-
-| Choice | Effect | Gain |
-| --- | --- | --- |
-| Wrestle him in earnest. | Take 12 tension on a chosen planet: +12 Afflict on it | 0 |
-| Take his place against the strongest hand. | Take 36 tension on a chosen planet: +132 Light | +24 |
-| Wrestle, and let him win. | Exit | 0 |
-| *If a planet is combusted:* Save a place at the harvest table for the one who's been away. | Pay 180 Light: revive a chosen planet | |
-
-The Afflict trade comes out even at the going rates.
-An early risk was drift toward House V's games; the father's injury and title keep it a household matter.
-
-### IV / Pisces — the flood
-
-**Brief:** an aunt, a fisherman's widow and her boys; Pisces' water and open house; dilemma; tension for Fortune or Light for recovery across the chart.
-
-> The river is over the mill-race again, and your aunt has taken in another family: a fisherman's widow and her boys, asleep by the stove.
-> That makes eleven under this roof.
-> “They could have your bed,” she says, already apologizing, “just until the water goes down.”
-
-| Choice | Effect | Gain |
-| --- | --- | --- |
-| Give them your bed. | Take 12 tension on a chosen planet: +6 Fortune on it | 0 |
-| Offer the barn loft instead. | Pay 48 Light: recover 12 on every lit planet | −24 to +120 |
-| Tell your aunt the house is full. | Exit | 0 |
-| *If a planet is combusted:* Make room for one more. | Pay 180 Light: revive a chosen planet | |
-
-The loft's gain depends on how many planets are lit: −24 with one, +48 with four, and +120 with seven, assuming each receives the full recovery.
-
-## Briefs
-
-One line per scene: who is there, which side of the sign drives it, its register, and its economic choices, with the house's source rationale at the top of each file.
-The briefs precede pricing; the finished prose and offers are in the runtime house modules.
-Every brief id matches a scene id in the catalogue (all 720 checked on 2026-11-05).
-
-- [House I · Self](briefs/house-01.md)
-- [House II · Livelihood](briefs/house-02.md)
-- [House III · Communication](briefs/house-03.md)
-- [House IV · Home](briefs/house-04.md)
-- [House V · Creativity](briefs/house-05.md)
-- [House VI · Labor](briefs/house-06.md)
-- [House VII · Relationships](briefs/house-07.md)
-- [House VIII · Transformation](briefs/house-08.md)
-- [House IX · Pilgrimage](briefs/house-09.md)
-- [House X · Achievement](briefs/house-10.md)
-- [House XI · Friendship](briefs/house-11.md)
-- [House XII · The Hidden](briefs/house-12.md)
+- Feed the ovens until the bread is out. *Press 24 on a chosen planet · +12 Press*
+- With Mars present: Stoke all six at once. *Press 24 on each lit planet · +12 Press each*
+- Hand the shovel back and go. *Expend 48 Light*

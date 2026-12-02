@@ -1,102 +1,53 @@
 import { describe, expect, it } from "vitest";
-import { NARRATIVE_ECONOMY } from "@/data/economy";
-import { HOUSES } from "@/data/houses";
-import { getScenario, NARRATIVE_SCENARIOS, pickScenario, SCENARIOS_BY_HOUSE } from "@/data/narrative-scenarios";
+import { HOUSE_OPTIONS, HOUSES } from "@/data/houses";
+import { NARRATIVE_SCENARIOS, pickScenario, SCENARIOS_BY_HOUSE } from "@/data/narrative-scenarios";
 import { SIGNS, UNLOCK_THRESHOLDS } from "@/game/data";
-import {
-  anyCombusted, joyPresent, narrativeContext, previewOption, requiresPlanet, resolveNarrative,
-  visibleOptions,
-} from "@/game/narrative";
-import { mulberry32 } from "@/game/rng";
-import { BASE_PRINCE, chartFor, stateFor } from "./narrative-catalogue-fixtures";
+import { narrativeContext, previewOption, resolveNarrative, visibleOptions } from "@/game/narrative";
+import { BASE_PRINCE, chartFor, stateFor, type Condition, type Occupancy } from "./narrative-catalogue-fixtures";
 
+const CONDITIONS: Condition[] = ["clean", "injured", "near combustion", "one lit"];
 
 describe("narrative catalogue", () => {
-  it("contains exactly five distinct scenes for all 144 house–sign pairs", () => {
-    expect(NARRATIVE_SCENARIOS).toHaveLength(720);
-    expect(new Set(NARRATIVE_SCENARIOS.map((s) => s.scenarioId)).size).toBe(720);
-    expect(new Set(NARRATIVE_SCENARIOS.map((s) => s.text)).size).toBe(720);
+  it("holds one scene for each house–sign pair, with a line for each of its house's options", () => {
+    expect(NARRATIVE_SCENARIOS).toHaveLength(144);
+    expect(new Set(NARRATIVE_SCENARIOS.map((s) => s.scenarioId)).size).toBe(144);
     for (const house of HOUSES) for (const sign of SIGNS) {
-      expect(SCENARIOS_BY_HOUSE[house.num]!.filter((s) => s.sign === sign), `${house.num}/${sign}`).toHaveLength(5);
-    }
-    for (const id of ["home-libra-mara", "home-capricorn-salting", "home-leo-harvest", "home-pisces-flood"]) {
-      expect(getScenario(id).house).toBe(4);
+      const label = `${house.num}/${sign}`;
+      const [scene, ...rest] = SCENARIOS_BY_HOUSE[house.num]!.filter((s) => s.sign === sign);
+      expect(rest, label).toEqual([]);
+      expect(scene!.text.trim(), label).not.toBe("");
+      expect(Object.keys(scene!.lines).sort(), label).toEqual(HOUSE_OPTIONS[house.num - 1]!.map((o) => o.id).sort());
+      for (const line of Object.values(scene!.lines)) expect(line.trim(), label).not.toBe("");
+      expect(pickScenario(house.num, sign, [scene!.scenarioId], () => 0.5), label).toBe(scene);
     }
   });
 
-  it("selects every matching scene before repeating, without borrowing another sign", () => {
-    for (const house of HOUSES) for (const sign of SIGNS) {
-      const seen: string[] = [];
-      const rng = mulberry32(house.num * 12 + SIGNS.indexOf(sign));
-      for (let i = 0; i < 5; i++) {
-        const next = pickScenario(house.num, sign, seen, rng);
-        expect(next).toMatchObject({ house: house.num, sign });
-        expect(seen).not.toContain(next.scenarioId);
-        seen.push(next.scenarioId);
-      }
-      const repeat = pickScenario(house.num, sign, seen, rng);
-      expect(repeat).toMatchObject({ house: house.num, sign });
-      expect(seen).toContain(repeat.scenarioId);
-    }
-  });
-
-  it("uses supported effects, one selected planet, the number lattice, and additive joy/revival choices", () => {
-    for (const scene of NARRATIVE_SCENARIOS) {
-      const label = scene.scenarioId;
-      expect(scene.house, label).toBeGreaterThanOrEqual(1);
-      expect(scene.house, label).toBeLessThanOrEqual(12);
-      expect(SIGNS, label).toContain(scene.sign);
-      expect(scene.text.trim(), label).not.toBe("");
-      expect(scene.options.length, label).toBeLessThanOrEqual(5);
-      expect(new Set(scene.options.map((o) => o.id)).size, label).toBe(scene.options.length);
-      expect(scene.options.filter((o) => o.visibleIf === joyPresent), label)
-        .toHaveLength(HOUSES[scene.house - 1]!.joy ? 1 : 0);
-      const revivals = scene.options.filter((o) => o.result.effects.some((e) => e.kind === "uncombust"));
-      if (scene.house === 4) expect(revivals, label).toHaveLength(1);
-      for (const option of scene.options) {
-        expect(option.id.trim(), label).not.toBe("");
-        expect(option.text.trim(), `${label}/${option.id}`).not.toBe("");
-        expect([undefined, joyPresent, anyCombusted], label).toContain(option.visibleIf);
-        expect(option.result.text, label).toBeUndefined();
-        expect(Number.isFinite(option.cost ?? 0), label).toBe(true);
-        expect(option.cost ?? 0, label).toBeGreaterThanOrEqual(0);
-        expect((option.cost ?? 0) % 12, label).toBe(0);
-        for (const effect of option.result.effects) {
-          expect(["tension", "light", "gain", "uncombust"], label).toContain(effect.kind);
-          if ("target" in effect) {
-            expect(["chosen", "allUnlocked", "mostTension", "mostRemainingResolve", "joy", "ruler"], label).toContain(effect.target);
-            if (effect.target === "joy") expect(option.visibleIf, label).toBe(joyPresent);
-          }
-          if ("delta" in effect) {
-            expect(Number.isFinite(effect.delta), label).toBe(true);
-            expect(effect.delta % 12, label).toBeCloseTo(0);
-          }
-          if (effect.kind === "gain") {
-            expect(["resolve", "affliction", "luck"], label).toContain(effect.stat);
-            expect(effect.amount, label).toBeGreaterThan(0);
-            expect(effect.amount % 12, label).toBe(0); // Fortune's displayed +6 is raw Luck +12.
-          }
-          if (effect.kind === "uncombust") {
-            expect(effect.target, label).toBe("chosen");
-            expect(option.visibleIf, label).toBe(anyCombusted);
-            expect(option.cost, label).toBe(NARRATIVE_ECONOMY.revive.cost);
-          }
+  it("gives each house its place's options, a joy option where it has a joy, and amounts on the lattice", () => {
+    const ordinary = { angle: ["revive", "restore"], favorable: ["restore", "leave"], averse: ["take", "spare"] };
+    for (const house of HOUSES) {
+      const row = HOUSE_OPTIONS[house.num - 1]!;
+      expect(row.filter((o) => !o.joy).map((o) => o.id), house.name).toEqual(ordinary[house.place]);
+      expect(row.filter((o) => o.joy), house.name).toHaveLength(house.joy ? 1 : 0);
+      for (const option of row) {
+        expect((option.cost ?? 0) % 12, house.name).toBe(0);
+        for (const effect of option.effects) {
+          if (effect.kind === "tension") expect(Math.abs(effect.delta) % 12, house.name).toBe(0);
+          if (effect.kind === "gain") expect(Math.abs(effect.amount) % 12, house.name).toBe(0); // Fortune's 6 is 12 raw.
         }
       }
     }
   });
 
-  it.each(HOUSES)("$name remains playable at zero Light through every unlock tier and chart condition", (house) => {
-    for (const scene of SCENARIOS_BY_HOUSE[house.num] ?? []) {
+  it.each(HOUSES)("$name offers a selectable option at every unlock tier, at zero Light, in any tension state", (house) => {
+    for (const scene of SCENARIOS_BY_HOUSE[house.num]!) {
       for (const occupancy of ["empty", "favorable", "adverse"] as const) {
         const chart = chartFor(scene, occupancy);
         for (const numRelationalEncounters of UNLOCK_THRESHOLDS) {
           const prince = { ...BASE_PRINCE, chart, numRelationalEncounters };
-          for (const condition of ["clean", "injured", "near combustion", "one lit"] as const) {
-            const run = stateFor(scene, prince, condition, 0);
+          for (const condition of CONDITIONS) for (const stopped of [false, true]) {
+            const run = stateFor(scene, prince, condition, 0, stopped);
             const offered = visibleOptions(run, narrativeContext(prince, run, scene.house), scene);
-            const label = `${scene.scenarioId}/${numRelationalEncounters}/${occupancy}/${condition}`;
-            expect(offered.length, label).toBeLessThanOrEqual(5);
+            const label = `${scene.scenarioId}/${numRelationalEncounters}/${occupancy}/${condition}/${stopped}`;
             expect(offered.some(({ selections }) => selections.length), label).toBe(true);
           }
         }
@@ -104,28 +55,49 @@ describe("narrative catalogue", () => {
     }
   });
 
-  it.each(HOUSES)("$name previews and commits the same effects for every eligible selection", (house) => {
-    const cases = [
+  it("adds a leave in any house where nothing else can be taken; a favorable house has its own", () => {
+    for (const house of HOUSES) {
+      const scene = SCENARIOS_BY_HOUSE[house.num]![0]!;
+      const prince = { ...BASE_PRINCE, chart: chartFor(scene, "empty") };
+      const offered = (condition: Condition) => {
+        const run = stateFor(scene, prince, condition, 0);
+        return visibleOptions(run, narrativeContext(prince, run, house.num), scene);
+      };
+      const leaves = (condition: Condition) => offered(condition).some(({ option }) => option.id === "leave");
+      // Something can be taken with tension to remove.
+      expect(leaves("injured"), house.name).toBe(house.place === "favorable");
+      // A clean chart gives an angle nothing to bring back; an averse house still has its tension to take.
+      expect(leaves("clean"), house.name).toBe(house.place !== "averse");
+      if (house.place === "angle") {
+        const clean = offered("clean");
+        expect(clean.at(-1)!.option.id, house.name).toBe("leave");
+        expect(clean.slice(0, -1).every(({ selections }) => !selections.length), house.name).toBe(true);
+      }
+    }
+  });
+
+  it.each(HOUSES)("$name commits every offered selection as previewed", (house) => {
+    const cases: { occupancy: Occupancy; condition: Condition; light: number; stopped?: boolean }[] = [
       { occupancy: "empty", condition: "clean", light: 360 },
       { occupancy: "neutral", condition: "injured", light: 24 },
       { occupancy: "favorable", condition: "injured", light: 48 },
       { occupancy: "adverse", condition: "injured", light: 360 },
       { occupancy: "balanced", condition: "one lit", light: 360 },
-    ] as const;
-    for (const scene of SCENARIOS_BY_HOUSE[house.num] ?? []) {
+      { occupancy: "empty", condition: "one lit", light: 360, stopped: true },
+    ];
+    for (const scene of SCENARIOS_BY_HOUSE[house.num]!) {
       const executable = new Set<string>();
-      for (const { occupancy, condition, light } of cases) {
+      for (const { occupancy, condition, light, stopped } of cases) {
         const prince = { ...BASE_PRINCE, chart: chartFor(scene, occupancy) };
-        const run = stateFor(scene, prince, condition, light, true);
+        const run = stateFor(scene, prince, condition, light, stopped);
         const ctx = narrativeContext(prince, run, scene.house);
         const before = JSON.stringify(run);
         for (const { option, selections } of visibleOptions(run, ctx, scene)) {
           for (const selection of selections) {
             const label = `${scene.scenarioId}/${option.id}/${occupancy}/${selection.chosen ?? "all"}`;
-            expect(Object.keys(selection), label).toHaveLength(requiresPlanet(option) ? 1 : 0);
-            if (selection.chosen) expect(ctx.unlocked, label).toContain(selection.chosen);
+            expect(Object.keys(selection), label).toHaveLength(option.target === "chosen" ? 1 : 0);
             const preview = previewOption(run, ctx, option, selection);
-            if (!preview.ok) throw new Error(`${label}: ${preview.reason}`);
+            if (!preview.ok) throw new Error(`${label}: refused`);
             const next = resolveNarrative(run, prince, scene, option.id, selection)!;
             expect(next, label).not.toBeNull();
             expect({ state: next.state, gains: next.gains, light: next.light }, label)
@@ -137,7 +109,7 @@ describe("narrative catalogue", () => {
         }
         expect(JSON.stringify(run), scene.scenarioId).toBe(before);
       }
-      expect([...executable].sort(), scene.scenarioId).toEqual(scene.options.map((o) => o.id).sort());
+      expect([...executable], scene.scenarioId).toEqual(expect.arrayContaining(HOUSE_OPTIONS[house.num - 1]!.map((o) => o.id)));
     }
   });
 });

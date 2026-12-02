@@ -1,365 +1,88 @@
-import type { NarrativeScenario } from "@/game/narrative";
-import { A, G, L, scene, trade } from "./shared";
+import type { HouseScenes } from "./shared";
 
-export const HOUSE_07_SCENARIOS: NarrativeScenario[] = [
-  scene("relationships-aries-first-oar", 7, "Aries",
-    "The new ferryman pushes off before you have chosen between passage and work. “First customer,” he says proudly. His partner names the fare and points to the spare oar. The canal carries you past the near landing; reaching it again will mean rowing against his enthusiastic turn.", [
-      trade("row", "Take the second oar and earn the full crossing's wage.", [A("chosen", 24), L(84)]),
-      trade("passage", "Pay for passage and let the new ferryman row.", [], { cost: 36 }),
-      trade("shore", "Row against the turn and return to the nearer landing.", [A("chosen", 12)]),
-    ]),
-  scene("relationships-aries-wedding-fire", 7, "Aries",
-    "Each partner brings a living coal from the hearth that raised them. The coals whisper different songs in their pans. Neither wants to enter the wedding brazier second. You stand between the hot handles while both fires diminish, still singing of places that once kept them warm.", [
-      trade("tinder", "Buy fresh tinder and kindle both coals together for the gathering.", [A("allUnlocked", -24)], { cost: 48 }),
-      trade("hold", "Hold the hot pans steadily until their flames meet.", [A("chosen", 12), G("chosen", "resolve", 12)]),
-      trade("wait", "Leave the first flame for the partners to agree.", []),
-    ]),
-  scene("relationships-aries-challenge", 7, "Aries",
-    "Your old practice partner switches off the lesson's painted opponent and hands you a padded stick. “That one lets me win.” She offers you either weight, then lays out the stretches she uses afterward. The artificial figure continues bowing in the corner until she remembers to unplug it.", [
-      trade("practice", "Practice with her until your arms ache and your strokes strengthen.", [A("chosen", 12), G("chosen", "affliction", 12)]),
-      trade("stretch", "Take the slow stretching session she offers.", [A("chosen", -24)]),
-      trade("sit", "Sit by the mat and leave both sticks down.", []),
-    ]),
-  scene("relationships-aries-lambing", 7, "Aries",
-    "The shepherd wraps you and the newborn winged lamb in a dry cloak. His wife arrives soaked and recognizes the clasp. “Mine,” she says. He looks down at the sleeping creature as though it might explain borrowing. You can feel its little wings opening against the wool.", [
-      trade("clean", "Pay to clean the cloak and keep its warmth for now.", [A("chosen", -36)], { cost: 36 }),
-      trade("rain", "Give her the shelter and take the long watch in the rain.", [A("chosen", 12), G("chosen", "resolve", 12)]),
-      trade("return", "Return the cloak and put the lamb in its keeper's arms.", []),
-    ]),
-  scene("relationships-aries-apology", 7, "Aries",
-    "The builder apologizes through the same speaking horn he used to shout at you. Every window opens. He lowers it at last and offers bread in his ordinary voice. The roof you disputed is finished; he will pay for a difficult inspection, or share supper here below it.", [
-      trade("meal", "Accept his bread and stay for the meal.", [A("chosen", -24)]),
-      trade("roof", "Make the paid climb and inspect the high roof together.", [A("chosen", 24), L(84)]),
-      trade("words", "Accept the spoken apology and leave the other offers.", []),
-    ]),
-  scene("relationships-taurus-bench", 7, "Taurus",
-    "The bench is lodged halfway through your companion's round doorway, with its outer weight in your arms. “It fitted the old house.” The new house has grown a narrower entrance. A passing porter offers to take your end; she offers payment if you finish the lift together.", [
-      trade("lift", "Lift the heavy bench through for her offered fee.", [A("chosen", 24), L(84)]),
-      trade("meal", "Pay the porter to take your end of the bench.", [], { cost: 24 }),
-      trade("go", "Crouch beneath the sill and lower the weight carefully.", [A("chosen", 12)]),
-    ]),
-  scene("relationships-taurus-last-slice", 7, "Taurus",
-    "The baker gives you a slice and her husband a larger one. He pushes his toward you; she puts it back. His broad horns lean over the plate as he insists again. “You could both eat,” she says. The cake has made no objection yet.", [
-      trade("accept", "Take the rich portion he keeps offering you.", [A("chosen", -36)]),
-      trade("divide", "Cut enough smaller slices for everyone at the table.", [A("allUnlocked", -12)]),
-      trade("leave", "Leave him the serving his wife chose.", []),
-    ]),
-  scene("relationships-taurus-draught", 7, "Taurus",
-    "Your farming partner agrees to share the work, but his great burrowing animal follows only his voice. That leaves you the heavy plough handle. He offers wages for holding it or a price for finishing alone. The animal rests its chin on the soil while you settle the human part.", [
-      trade("handle", "Work the heavy handle beside him for the agreed wage.", [A("chosen", 24), L(84)]),
-      trade("fee", "Pay him to finish and take a long sheltered rest.", [A("chosen", -36)], { cost: 36 }),
-      trade("cancel", "End the bargain before either of you starts the furrow.", []),
-    ]),
-  scene("relationships-taurus-duet", 7, "Taurus",
-    "The singer's lowest note makes the cups tremble. She invites you into her duet but will not lift it. “This is where my voice has room.” An accompanist offers to arrange your part for a fee. She waits beside the vibrating cups, leaving the next sound to you.", [
-      trade("low", "Practice the difficult low part until your tired voice holds it.", [A("chosen", 12), G("chosen", "resolve", 12)]),
-      trade("transpose", "Pay for a part that supports your voice alongside hers.", [G("chosen", "resolve", 12)], { cost: 36 }),
-      trade("listen", "Rest and listen while she sings in her own range.", [A("chosen", -12)]),
-    ]),
-  scene("relationships-taurus-ring", 7, "Taurus",
-    "The potter sets out new cups for the anniversary. Her partner fetches the old chipped pair from the shelf. You can see where both thumbs have worn the glaze. She offers to repair them for a fee, or serve tea in the new ones. The kettle steams between the generations.", [
-      trade("repair", "Pay to mend the old cups and linger over their tea.", [A("chosen", -36)], { cost: 36 }),
-      trade("new", "Accept a warm cup from the new pair.", [A("chosen", -24)]),
-      trade("them", "Leave the couple to choose what holds their tea.", []),
-    ]),
-  scene("relationships-gemini-translation", 7, "Gemini",
-    "The entrance sign changes language halfway down the stairs. Your interpreter discovers that the merchant meant the door on the other side. The sample case presses into your arms. Both offer a carrying fee; a porter waits below, and the nearest place to set it down is three steps behind you.", [
-      trade("case", "Carry the samples to the other entrance for their fee.", [A("chosen", 24), L(84)]),
-      trade("lunch", "Pay the porter and settle the directions with the interpreter.", [], { cost: 36 }),
-      trade("cancel", "Lift the case back onto the landing and end the arrangement.", [A("chosen", 12)]),
-    ]),
-  scene("relationships-gemini-sides", 7, "Gemini",
-    "The two debaters ask you to change sides during their rehearsal. One objects immediately: he has written replies only to the person he expected you to be. His partner places a practice fee on the table. You may take the short part, or stay and try the whole exchange.", [
-      trade("short", "Play the expected side for the short rehearsal fee.", [L(24)]),
-      trade("full", "Change sides midway and work out the argument together.", [G("chosen", "luck", 12)]),
-      trade("watch", "Leave them to exchange their own parts.", []),
-    ]),
-  scene("relationships-gemini-window", 7, "Gemini",
-    "The new neighbor calls you to a window scratched with an old private alphabet. He has decoded most of it, except the tiny line beside the latch. You recognize the hand of someone you once knew. He offers tea before asking you to make the marks speak for him.", [
-      trade("tea", "Sit with the new neighbor and his offered tea.", [A("chosen", -24)]),
-      trade("trace", "Copy the small marks together and work out their meaning.", [G("chosen", "luck", 12)]),
-      trade("unread", "Leave the message unread on the glass today.", []),
-    ]),
-  scene("relationships-gemini-double-booking", 7, "Gemini",
-    "The musician has promised you an hour alone in her listening room. Another guest arrives with the same promise written on the same blue paper. She lays out both deposits. “I remembered two people and one appointment.” A shared session costs less; the following hour is still private.", [
-      trade("share", "Pay the reduced price and share the quiet session.", [A("allUnlocked", -12)], { cost: 24 }),
-      trade("alone", "Buy the following hour for uninterrupted private rest.", [A("chosen", -48)], { cost: 48 }),
-      trade("refund", "Take your deposit back and end the booking.", [L(24)]),
-    ]),
-  scene("relationships-gemini-handshake", 7, "Gemini",
-    "The conjurer produces coins from the handkerchief you have been holding. He calls them your prize, then offers the trick instead if you return his cloth. You inspect his open hands. He waits with the mild expression of someone whose best explanation may still be another performance.", [
-      trade("learn", "Return the cloth and learn how he made the coins appear.", [G("chosen", "luck", 12)]),
-      trade("money", "Take the coin prize and give him back his handkerchief.", [L(36)]),
-      trade("end", "Return both cloth and prize and finish the exchange.", []),
-    ]),
-  scene("relationships-cancer-tide", 7, "Cancer",
-    "Your boat companion orders bread for two at the tavern where her late husband always waited for the tide. She notices the extra plate only when you sit down. The boat still needs preparing. She offers you the bread or pay for taking her turn while she stays here.", [
-      trade("table", "Stay beside her and eat the bread she ordered.", [A("chosen", -24)]),
-      trade("boat", "Prepare the boat's heavy gear for her offered wage.", [A("chosen", 12), L(48)]),
-      trade("bank", "Wait for the rising tide outside on the bank.", []),
-    ]),
-  scene("relationships-cancer-room", 7, "Cancer",
-    "The innkeeper brings the key to the room you once shared. Your companion sets a separate bag on the counter, and the keeper returns with two smaller keys. Outside, frost closes the harbor. She offers equal prices for separate shelter or the old room alone, leaving the choice unnamed.", [
-      trade("separate", "Buy two rooms so each person can rest separately.", [A("allUnlocked", -24)], { cost: 48 }),
-      trade("old", "Buy the old room for an uninterrupted rest by yourself.", [A("chosen", -48)], { cost: 48 }),
-      trade("decline", "Leave the keys on the counter and decline the lodging.", []),
-    ]),
-  scene("relationships-cancer-recipe", 7, "Cancer",
-    "Your partner catches you trying to identify the spice in her mother's stew. “She taught me how much, not what to call it.” She puts the jar beside your bowl anyway. It smells of a shoreline neither of you can see from this kitchen, high above the city.", [
-      trade("supper", "Eat the warm stew without another guess.", [A("chosen", -24)]),
-      trade("taste", "Taste the spice and learn how she measures it.", [G("chosen", "luck", 12)]),
-      trade("table", "Set the jar down and help arrange the table.", []),
-    ]),
-  scene("relationships-cancer-gangplank", 7, "Cancer",
-    "The gangplank tilts as your older companion catches the rail with her walking stick. Both bags slide onto your shoulder. “I used to carry yours.” A dockhand offers a steadying rope for a fee; she offers you payment for the bags, with the same firmness she once used for help.", [
-      trade("accept", "Pay the dockhand to steady the plank and take the bags.", [], { cost: 24 }),
-      trade("both", "Carry both heavy bags across for her fee.", [A("chosen", 24), L(84)]),
-      trade("divide", "Divide the straps again and make the rough crossing together.", [A("chosen", 12)]),
-    ]),
-  scene("relationships-cancer-quiet-cup", 7, "Cancer",
-    "The brewer has turned down the music you asked her to stop. She sets a cup within your reach and shifts the comfortable chair out of the draft. You hear the last soft notes above the kettle. She leaves the invitation in the furniture, without repeating the argument.", [
-      trade("stay", "Take the comfortable chair and stay for the long warm cup.", [A("chosen", -36)]),
-      trade("share", "Pour the remaining tea for everyone at the table.", [A("allUnlocked", -12)]),
-      trade("leave", "Leave the offered cup where she placed it.", []),
-    ]),
-  scene("relationships-leo-bow", 7, "Leo",
-    "Your duet partner pushes the collection purse into your hand while the audience calls her name. You carried the rhythm; she carried the bright melody they remember. “They heard me because you stayed,” she says. Beside the emptying dance floor, the supper stall is still lit.", [
-      trade("purse", "Accept the full collection she offers you.", [L(48)]),
-      trade("supper", "Use the collection to feed the company together.", [A("allUnlocked", -12)]),
-      trade("hers", "Leave her the purse and send her back for the bow.", []),
-    ]),
-  scene("relationships-leo-shade", 7, "Leo",
-    "The desert hunter gives you the only shaded chair and retells the journey you shared. His beast acquires another pair of horns at every pause. You can still see the actual hide above the door. A drinks seller passes; the hunter looks at you before improving the ending.", [
-      trade("listen", "Keep the shaded seat and listen to the larger ending.", [A("chosen", -24)]),
-      trade("drinks", "Buy cold drinks for the gathering and tell your part.", [A("allUnlocked", -24)], { cost: 48 }),
-      trade("correct", "Correct the account and decline further hospitality.", []),
-    ]),
-  scene("relationships-leo-banner", 7, "Leo",
-    "Your rival insists the two banners stay level as the parade turns into the wind. Both poles pull at your shoulders. The organizer offers the front rank's fee or hired bearers. Beside you, a sheltered lane would let both colors come down without either descending first.", [
-      trade("carry", "Hold the front rank through the full paid procession.", [A("chosen", 24), L(84)]),
-      trade("bearers", "Hire bearers and walk together without the poles.", [], { cost: 48 }),
-      trade("decline", "Carry the banners into shelter and lower them side by side.", [A("chosen", 12)]),
-    ]),
-  scene("relationships-leo-feast", 7, "Leo",
-    "The dining machine produces another splendid course for the two of you. Your host insists the order was correct; his untouched plate suggests otherwise. Musicians wait in the doorway, watching the dishes arrive. He lowers his voice. “You might tell them we meant to invite them.”", [
-      trade("eat", "Remain the honored guest and eat slowly at leisure.", [A("chosen", -36)]),
-      trade("invite", "Invite the musicians to share the whole extravagant meal.", [A("allUnlocked", -12)]),
-      trade("cup", "Take only the cup already beside your place.", []),
-    ]),
-  scene("relationships-leo-rematch", 7, "Leo",
-    "The woman who outthrew you has brought both stones and a small purse. The heavier stone still carries its old scrape. She offers first choice, then notices your glance at the money. “For coming back,” she says. “You don't have to make an arm ache for everything.”", [
-      trade("practice", "Practice the heavy throw beside her until your arm tires.", [A("chosen", 12), G("chosen", "affliction", 12)]),
-      trade("gift", "Accept the welcome gift without taking up a stone.", [L(24)]),
-      trade("thanks", "Congratulate her and leave both stones resting.", []),
-    ]),
-  scene("relationships-virgo-mended-cuff", 7, "Virgo",
-    "The tailor's measuring moth lands on the uneven cuff and begins signaling corrections. Your partner made those stitches. You see the tailor understand as she lifts the moth away. She offers a comfortable paid repair or a lesson in making it sound; the old thread has not been cut.", [
-      trade("repair", "Pay for the careful repair and rest in its comfortable fit.", [A("chosen", -36)], { cost: 36 }),
-      trade("learn", "Learn the repair and place the next stitch yourself.", [G("chosen", "luck", 12)]),
-      trade("keep", "Keep the existing thread and its uneven course.", []),
-    ]),
-  scene("relationships-virgo-contract", 7, "Virgo",
-    "The carrier's cart folds its tired legs in the narrow passage, leaving your bags across the exit. She reads the agreement aloud, then stops. “It promises arrival. It doesn't explain this.” She offers a carrying fee if you help, or another cart at a shared cost.", [
-      trade("fair", "Pay your share of a second cart to clear the bags.", [], { cost: 36 }),
-      trade("shared", "Carry the heavy bags together for her offered fee.", [A("chosen", 24), L(84)]),
-      trade("cancel", "Haul your bags back through the passage and cancel the rest.", [A("chosen", 12)]),
-    ]),
-  scene("relationships-virgo-seeds", 7, "Virgo",
-    "Your gardening partner spreads the seeds you saved together beneath a lens. Several have split before their season. She offers to buy your share or pay you to sort the whole stock. You can see green beginning in the damaged ones; beginning does not make them ready for this journey.", [
-      trade("sort", "Sort the whole stock through the long cramped session.", [A("chosen", 12), L(48)]),
-      trade("share", "Accept the smaller payment for your share.", [L(24)]),
-      trade("plant", "Leave the seeds spread out for today.", []),
-    ]),
-  scene("relationships-virgo-footnotes", 7, "Virgo",
-    "The scholar has cleared a chair for you in her floating study. Her written invitation reserves every shelf for herself, but supplies two books she thinks you will like. You steady one against the drift. She has imagined your comfort very thoroughly, including what you ought to read.", [
-      trade("chosen", "Study the two chosen books with steady attention.", [G("chosen", "resolve", 12)]),
-      trade("shelves", "Choose from the shelves and compare your findings with hers.", [G("chosen", "luck", 12)]),
-      trade("decline", "Decline the afternoon's carefully arranged invitation.", []),
-    ]),
-  scene("relationships-virgo-bandage", 7, "Virgo",
-    "The healer offers her own quick hands or her apprentice's slower ones. The prices are a full fee and nothing. You watch the apprentice fold the warmed cloth again, making its edges meet. “She has time,” the healer says. “I have practice.” Both wait for your answer.", [
-      trade("healer", "Buy the healer's thorough practiced treatment.", [A("chosen", -48)], { cost: 48 }),
-      trade("apprentice", "Accept the apprentice's modest, unhurried care.", [A("chosen", -12)]),
-      trade("leave", "Leave your present dressing in place for now.", []),
-    ]),
-  scene("relationships-libra-uninvited-guest", 7, "Libra",
-    "Only after supper does your partner admit she invited your former rival to reconcile you. The rival asks for the bill. You have all eaten well, which settles none of the other questions. The keeper offers your meal's price, dishwashing instead, or a longer kitchen turn with wages left over.", [
-      trade("supper", "Pay your meal's share and end the evening here.", [], { cost: 24 }),
-      trade("drink", "Wash enough dishes to settle your supper.", [A("chosen", 12)]),
-      trade("leave", "Work the full kitchen turn and collect the remaining wages.", [A("chosen", 24), L(60)]),
-    ]),
-  scene("relationships-libra-dance", 7, "Libra",
-    "Your partner has three hands and offers each in turn while asking you to lead. She knows the unfamiliar dance better and keeps apologizing for it. “We could stop being polite for a moment.” A broad bench waits beside the floor, requiring no agreement about whose foot moves first.", [
-      trade("learn", "Practice the difficult turn with her until your feet learn it.", [A("chosen", 12), G("chosen", "luck", 12)]),
-      trade("easy", "Choose an easy dance and enjoy it together.", [A("chosen", -24)]),
-      trade("watch", "Rest on the bench with the waiting company.", [A("allUnlocked", -12)]),
-    ]),
-  scene("relationships-libra-seal", 7, "Libra",
-    "The merchant rests one finger on the seal of the chest holding your agreed payment. He wants it opened together so neither can be accused of changing the contents. A clerk offers to witness for part of your fee. You can hear small coins shift when the merchant breathes.", [
-      trade("together", "Open the chest together and take the full agreed payment.", [L(48)]),
-      trade("witness", "Pay the witness from your fee and accept the remainder.", [L(24)]),
-      trade("withdraw", "Withdraw the claim before anyone breaks the seal.", []),
-    ]),
-  scene("relationships-libra-two-gifts", 7, "Libra",
-    "Your former lover brings a gift equal in value to the one you returned. The jeweler has attached a receipt with exceptional care. You stand beside a supper place you both remember. “That should make us even,” your companion says, without looking at either the receipt or the empty table.", [
-      trade("value", "Accept the gift and exchange it for its stated value.", [L(48)]),
-      trade("meal", "Use its value for one long, comfortable supper together.", [A("chosen", -36)]),
-      trade("return", "Return the gift without starting another exchange.", []),
-    ]),
-  scene("relationships-libra-veranda", 7, "Libra",
-    "Your host offers the cool veranda cheaply if you sit with a guest she cannot bring herself to dismiss. The guest remembers the first tree planted here and intends to describe all the others. A private room costs more. Your host tells you both prices without pretending the shade is different.", [
-      trade("veranda", "Buy the inexpensive veranda and rest through the long account.", [A("chosen", -36)], { cost: 12 }),
-      trade("room", "Pay for the separate room and its deeper quiet.", [A("chosen", -48)], { cost: 48 }),
-      trade("leave", "Leave your host to the unfinished conversation.", []),
-    ]),
-  scene("relationships-scorpio-cellar-key", 7, "Scorpio",
-    "Your business partner gives you the cellar key while keeping his hand against the door. Inside are the coins and cordial from your shared venture. “Which are you taking?” he asks. You have access, but he still wants the division spoken before either of you reaches into the dark.", [
-      trade("cash", "Name your share and take the cash waiting inside.", [L(48)]),
-      trade("cordial", "Choose the cordial and settle beside him to drink your share.", [A("chosen", -36)]),
-      trade("close", "Close the account without claiming a portion.", []),
-    ]),
-  scene("relationships-scorpio-thorn", 7, "Scorpio",
-    "The gardener flinches from the thorn beneath her nail and knocks hot lamp oil over your hand. The healer pulls up another chair. Your patient has become your fellow patient. A paid dressing would support the burn; keeping the lamp steady through her treatment earns a fee.", [
-      trade("care", "Buy the dressing and a firm supporting wrap.", [G("chosen", "resolve", 12)], { cost: 36 }),
-      trade("lamp", "Hold the lamp through the long treatment despite the sting.", [A("chosen", 24), L(84)]),
-      trade("set", "Cool your hand in the plain basin and leave with the burn.", [A("chosen", 12)]),
-    ]),
-  scene("relationships-scorpio-retraction", 7, "Scorpio",
-    "The trader admits he mistook your hired sled for the one missing from his yard. He will retract his accusation publicly if you stand beside him through the cold hearing, with compensation. Or he offers a private meal now. You can see that each proposal repairs a different part of the day.", [
-      trade("hearing", "Stand through the cold public hearing for his compensation.", [A("chosen", 24), L(84)]),
-      trade("private", "Accept the private settlement over the warm meal.", [A("chosen", -24)]),
-      trade("refuse", "Refuse both of the arrangements he offers.", []),
-    ]),
-  scene("relationships-scorpio-bitter-fruit", 7, "Scorpio",
-    "Your companion opens a dark fruit grown below the orchard's roots. She eats first and lets the bitterness show on her face. “Ripe,” she says. “Also bitter.” Two uncut fruits wait beside the knife. You can learn the difference without needing either taste to become something kinder.", [
-      trade("fruit", "Eat the ripe half she offers and rest beside her.", [A("chosen", -24)]),
-      trade("learn", "Learn how she distinguishes the fruit before tasting it.", [G("chosen", "luck", 12)]),
-      trade("own", "Leave the cut fruit with her and keep your own provisions.", []),
-    ]),
-  scene("relationships-scorpio-duel-ended", 7, "Scorpio",
-    "Your old practice partner lays the padded sticks between you. He asks for one last lesson in the movement he never answered. In return he offers a fee or the technique he kept private. “Then we finish.” His open hand waits beside the tools rather than reaching for them.", [
-      trade("teach", "Teach the full strenuous lesson for his offered fee.", [A("chosen", 24), L(84)]),
-      trade("exchange", "Trade lessons and work through the tiring movement he offers.", [A("chosen", 12), G("chosen", "affliction", 12)]),
-      trade("hands", "Take his hand and let the practice end here.", []),
-    ]),
-  scene("relationships-sagittarius-wrong-road", 7, "Sagittarius",
-    "At the ridge, your guide admits the longer route was chosen for the view. Below, the road you requested winds through the plain. She offers part of her fee if you continue climbing. A passing cart can take you down; the direct descent is rough enough to remember in your knees.", [
-      trade("climb", "Make the harder onward climb for her offered payment.", [A("chosen", 24), L(84)]),
-      trade("ride", "Pay the cart driver to take you down.", [], { cost: 36 }),
-      trade("short", "Descend the rough slope to rejoin the shorter road.", [A("chosen", 12)]),
-    ]),
-  scene("relationships-sagittarius-tent", 7, "Sagittarius",
-    "Your companion gives you the tent and announces she will sleep beneath the migrating lights. When you take its rope, she admits she hoped you would stay outside too. “It's still yours.” She opens the blanket roll so you can see how much warmth each arrangement would leave.", [
-      trade("tent", "Accept the tent and take its sheltered rest alone.", [A("chosen", -36)]),
-      trade("blankets", "Spread the blankets for shared rest beneath the lights.", [A("allUnlocked", -12)]),
-      trade("night", "Wish her a clear night and choose your own stopping place.", []),
-    ]),
-  scene("relationships-sagittarius-table", 7, "Sagittarius",
-    "A stranger invites you to supper and asks for help proposing a journey to his beloved. His speech has several endings; none mentions that he has already packed. He offers a small rehearsal fee if you answer aloud. “Eat first,” he adds. “The food isn't conditional.”", [
-      trade("eat", "Eat at leisure while he tries his different endings.", [A("chosen", -24)]),
-      trade("reply", "Take the rehearsal fee and answer as plainly as you can.", [L(24)]),
-      trade("brief", "Offer a brief opinion and leave him the table.", []),
-    ]),
-  scene("relationships-sagittarius-boundary", 7, "Sagittarius",
-    "Your traveling partner stops where the ridge opens onto the whole valley. He has seen enough and no longer wants to cross. The shelter nearby charges for rest; he will pay you to carry both bags there. His map still shows a route, but he is no longer asking it for one.", [
-      trade("bags", "Take his carrying fee and bear both bags to shelter.", [A("chosen", 12), L(48)]),
-      trade("shelter", "Pay your share and take a long sheltered rest beside him.", [A("chosen", -36)], { cost: 36 }),
-      trade("part", "Part at the ridge without accepting another arrangement.", []),
-    ]),
-  scene("relationships-sagittarius-pardon", 7, "Sagittarius",
-    "Your rival at the card table laughs at your sharp farewell and offers another drink. “A good answer deserves one.” You have not agreed to another game. He leaves the purse open between you, generous enough to make staying easy and still waiting for you to say whether you will.", [
-      trade("accept", "Accept the drink and rest in his company.", [A("chosen", -24)]),
-      trade("round", "Pay for a cooling round to pass around the table.", [A("allUnlocked", -24)], { cost: 48 }),
-      trade("farewell", "Repeat the farewell plainly and take your leave.", []),
-    ]),
-  scene("relationships-capricorn-snowline", 7, "Capricorn",
-    "Snow erases the survey trench behind you faster than your partner can mark it. Her apprentice studies the broken footholds beneath your weighted pack. You can finish the work together, climb back, or hire the sledge waiting above the bank. The neat line on the chart has become a difficult place.", [
-      trade("pack", "Finish the weighted survey and learn the hard footing.", [A("chosen", 24), G("chosen", "affliction", 12), G("chosen", "luck", 12)]),
-      trade("hands", "Pay for the sledge to carry you and the packs across.", [], { cost: 36 }),
-      trade("stop", "Climb back through the broken footholds and end the survey.", [A("chosen", 12)]),
-    ]),
-  scene("relationships-capricorn-kiln", 7, "Capricorn",
-    "The smith's partner has carried supper to the forge for thirty years. Tonight she sets the covered dish down and asks him to come to her table. You hear the bellows draw another breath. He offers you the paid watch, then waits with her to see whether the fire can release him.", [
-      trade("bellows", "Work the long bellows watch for his offered wage.", [A("chosen", 24), L(84)]),
-      trade("pause", "Share a warm supper pause while the fire settles.", [A("chosen", -12)]),
-      trade("leave", "Leave the pair to arrange their own departure.", []),
-    ]),
-  scene("relationships-capricorn-joke", 7, "Capricorn",
-    "The stonecutter proposes a partnership as though delivering a joke, then stops smiling when you laugh. He turns the stone between you. A paid trial today, he suggests, or a shorter lesson for a fee. The work has given him clear terms that the invitation could not find.", [
-      trade("trial", "Take the hard paid trial beside him.", [A("chosen", 24), L(84)]),
-      trade("lesson", "Buy the shorter supported lesson with the same tools.", [G("chosen", "affliction", 12)], { cost: 24 }),
-      trade("no", "Decline the proposed arrangement in plain words.", []),
-    ]),
-  scene("relationships-capricorn-cloak", 7, "Capricorn",
-    "Your companion has mended the winter cloak so well that the tear is visible only when the cloth catches starlight. She refuses the fee you agreed. Across the road, a supper stall begins setting out hot bowls. “You can still spend it,” she says. “I just don't want to sell you this.”", [
-      trade("warmth", "Wear the repaired cloak and rest in its warmth.", [A("chosen", -24)]),
-      trade("meal", "Buy a substantial meal for everyone traveling with you.", [A("allUnlocked", -24)], { cost: 48 }),
-      trade("thanks", "Thank her and leave the exchange complete.", []),
-    ]),
-  scene("relationships-capricorn-last-step", 7, "Capricorn",
-    "Your older climbing partner urges you toward the lookout first, then corrects your leading foot. “Go on. The other one.” You stand above a broad ledge where the wind is gentle. She glances back at it and admits the view is almost the same, except for the satisfaction of arriving higher.", [
-      trade("ascent", "Practice the hard final rise under her corrections.", [A("chosen", 12), G("chosen", "resolve", 12)]),
-      trade("ledge", "Rest together on the sheltered ledge.", [A("chosen", -24)]),
-      trade("lead", "Let her choose the last foothold and go first.", []),
-    ]),
-  scene("relationships-aquarius-pipe", 7, "Aquarius",
-    "On a frozen reservoir, two greenhouse owners show you the pipe they share. It bursts over your coat. Each points at the other’s valve. The bathkeeper arrives with dry clothes for hire; the owners, suddenly in agreement, offer you a fee to mend it.", [
-      trade("whole", "Brace the pipe through the long repair and collect their fee.", [A("chosen", 24), L(84)]),
-      trade("pans", "Hire dry clothes and leave the pipe with its owners.", [], { cost: 36 }),
-      trade("leave", "Take the cold road in your dripping coat.", [A("chosen", 12)]),
-    ]),
-  scene("relationships-aquarius-separate-rooms", 7, "Aquarius",
-    "Your host has built silent rooms around a noisy bath. Beyond the windows, snow climbs the mountain on the wind. He quotes both prices, then admits he sleeps beside the pool. “I like knowing someone’s there, even when I don’t want to talk.”", [
-      trade("private", "Buy a quiet room and rest with the door closed.", [A("chosen", -48)], { cost: 48 }),
-      trade("bath", "Pay to join the bath and share its warmth.", [A("allUnlocked", -12)], { cost: 24 }),
-      trade("leave", "Thank him for showing you around and leave.", []),
-    ]),
-  scene("relationships-aquarius-example", 7, "Aquarius",
-    "The glassworker sets your disputed lens between you and shines a bottled star through it. Two stars appear on the wall. “The crack isn’t hidden,” she says. “You were looking through it.” She offers a lesson, or the furnace and her tools.", [
-      trade("demonstration", "Pay her to show you where the glass went wrong.", [G("chosen", "luck", 12)], { cost: 24 }),
-      trade("practice", "Shape a new lens beside her, through the furnace heat.", [A("chosen", 12), G("chosen", "luck", 12)]),
-      trade("withdraw", "Withdraw your complaint and leave her the lens.", []),
-    ]),
-  scene("relationships-aquarius-cistern", 7, "Aquarius",
-    "At a well beneath the ice, the keeper gives your travelling companion a jug. She tips it toward the public basin, then stops to drink from the spout. “It belongs to everyone,” she says, wiping her mouth. “I’m one of everyone.”", [
-      trade("cup", "Keep the jug between you and rest beside the well.", [A("chosen", -36)]),
-      trade("share", "Pour what remains into the basin for everyone to drink.", [A("allUnlocked", -12)]),
-      trade("keeper", "Return the jug to the keeper.", []),
-    ]),
-  scene("relationships-aquarius-terms", 7, "Aquarius",
-    "The freight contract gives you equal shares. Your partner signs with a thumb as broad as your palm, then lifts two crates under one arm. “Equal work, too,” he says. He will buy your share if you prefer; he has brought his own straps.", [
-      trade("equal", "Sign for the full share and carry your half of the freight.", [A("chosen", 24), L(84)]),
-      trade("buyout", "Take his smaller payment and hand over your share.", [L(24)]),
-      trade("decline", "Leave your name off the contract.", []),
-    ]),
-  scene("relationships-pisces-two-boats", 7, "Pisces",
-    "Your companion ties the two boats together because she has not finished talking. A loop catches your wrist as their currents pull apart. She reaches for the oars and offers the money meant for a towman. He waits nearby with a long hook, ready to bring both conversations ashore.", [
-      trade("row", "Row the joined boats hard toward shore for her fee.", [A("chosen", 24), L(84)]),
-      trade("tow", "Pay the towman to take the strain and bring both boats in.", [], { cost: 24 }),
-      trade("untie", "Work the taut loop off your wrist and separate now.", [A("chosen", 12)]),
-    ]),
-  scene("relationships-pisces-wet-hem", 7, "Pisces",
-    "You sit for your portrait while the painter watches the door for her missing dog. Your wet coat dries by her stove. At last she offers your fee back. The canvas holds one careful ear and no face. “I haven't looked properly,” she says, and puts another log on the fire.", [
-      trade("warmth", "Stay beside the stove and accept its warm rest.", [A("chosen", -24)]),
-      trade("refund", "Take back your sitting fee and end the session.", [L(24)]),
-      trade("leave", "Leave the fee with her and free her to watch the door.", []),
-    ]),
-  scene("relationships-pisces-pardon", 7, "Pisces",
-    "Your counterpart pushes the repayment back across the table, forgiving the old debt and apologizing for the journey you made to settle it. You can still leave the money, take it back, or turn it into supper. The server waits with two bowls and no interest in who owed whom.", [
-      trade("accept", "Accept the returned money and close the debt.", [L(48)]),
-      trade("supper", "Spend the returned share on supper for the table.", [A("allUnlocked", -12)]),
-      trade("settle", "Leave the repayment with her and finish the settlement.", []),
-    ]),
-  scene("relationships-pisces-net", 7, "Pisces",
-    "The creature in the torn net carries a moving picture of the sky beneath each transparent fin. The fisher wants to release it; his partner asks who will pay for the tear. You are offered a place beside the mending basket. Beauty has arrived with a very ordinary repair bill.", [
-      trade("pay", "Pay for the torn net so the creature can go.", [], { cost: 24 }),
-      trade("mend", "Mend through the tight knots and learn their pattern.", [A("chosen", 12), G("chosen", "luck", 12)]),
-      trade("owners", "Leave the catch and its cost with the owners.", []),
-    ]),
-  scene("relationships-pisces-silence", 7, "Pisces",
-    "The traveling priest makes room for you beside a warm pool. She has listened to troubles all day. “For a little while, could we let each other be?” A wider basin holds other bathers beyond the reeds. Her invitation includes a dry stone and leaves your answer entirely unfilled.", [
-      trade("quiet", "Take the quiet place and rest beside her.", [A("chosen", -36)]),
-      trade("pool", "Join the wider basin and share its warmth with the bathers.", [A("allUnlocked", -12)]),
-      trade("solitude", "Leave her the stone and the silence.", []),
-    ]),
-];
+export const HOUSE_07_SCENES: HouseScenes = {
+  Aries: {
+    text: "You and a builder with a hod of bricks reach the narrow gate of the walled village together, and neither of you gives way. Inside, a new roof is going up before the spring storms. \"Bricks go first,\" he says, \"they're heavier.\"",
+    lines: {
+      revive: "Give way for the one waiting outside the wall.",
+      restore: "Give way, and follow the bricks in.",
+    },
+  },
+  Taurus: {
+    text: "While you slept in his meadow, the farmer's ox ate the strap off your pack, and the farmer stands between you and the beast with his supper pail. He will share the supper, but he will not hear a word against the ox.",
+    lines: {
+      revive: "Forgive the ox, and fetch in the one beyond the hedge.",
+      restore: "Forgive the ox and sit down to supper.",
+    },
+  },
+  Gemini: {
+    text: "Under the May trees the young people play at rhymes in pairs, and your partner has stopped the game over your last one. Half the orchard turns to listen. \"A rhyme you have to explain,\" she says, \"is a rhyme you lost.\"",
+    lines: {
+      revive: "Concede the point, and let the one left out play.",
+      restore: "Concede the point and play on.",
+    },
+  },
+  Cancer: {
+    text: "At low tide you find a cockle bed that nobody seems to work, until an old woman comes sideways across the flats to say her grandmother's grandmother worked it. The tide is turning, and hers is the only boat on the sand.",
+    lines: {
+      revive: "Call it hers, and pull aboard the one stranded on the flats.",
+      restore: "Call it hers, and climb into the boat.",
+    },
+  },
+  Leo: {
+    text: "Your sickle and a reaper's cut the last sheaf together, and she has it over her head before you straighten up. Whoever cut it sits at the head of tonight's table, and she is already offering you the seat beside hers.",
+    lines: {
+      revive: "Let it be hers, and seat the one missing from the table.",
+      restore: "Let it be hers, and take the seat beside her.",
+    },
+  },
+  Virgo: {
+    text: "The clerk at the guesthouse has written your name in his book with one letter wrong, in ink, on a clean page. He crosses nothing out, and the beds are only for names in the book. \"It's a better name this way,\" he says.",
+    lines: {
+      revive: "Answer to it, and have him add the one who never arrived.",
+      restore: "Answer to his spelling, and go up to bed.",
+    },
+  },
+  Libra: {
+    text: "Halfway up the slope the pole you and a picker carried between you snapped, and a whole basket of grapes went down the hill. She has fetched a new pole and holds out your end. \"It wasn't me who tripped,\" she says.",
+    lines: {
+      revive: "Take the blame, and pass your end to the one left out.",
+      restore: "Take the blame, and pick up your end of the pole.",
+    },
+  },
+  Scorpio: {
+    text: "The vintner's household is singing by lamplight in the long kitchen, and behind them the cellarer is topping up the new wine with a jug of rainwater. He looks up, finds you in the doorway, and comes over to hear what you saw.",
+    lines: {
+      revive: "See nothing, and let in the one locked out.",
+      restore: "See nothing, and join the singing.",
+    },
+  },
+  Sagittarius: {
+    text: "The guide has argued with you all the way up the hill, and at the lodge door he has forgotten what about. He holds the door against the wind and will not move from it until he has had the last word.",
+    lines: {
+      revive: "Let him have it, and shout down for the one left below.",
+      restore: "Let him have it, and step in out of the wind.",
+    },
+  },
+  Capricorn: {
+    text: "On the longest night the gatekeeper opens for anyone who hands her a grudge, and a basketful sits by her stove: a bent nail, a letter, half a ring. \"They burn well,\" she says. \"Yours looks dry.\"",
+    lines: {
+      revive: "Hand it over for the one still out in the dark.",
+      restore: "Hand yours over and come in to the fire.",
+    },
+  },
+  Aquarius: {
+    text: "The household sleeps together in the attic through the hard frost, packed around the chimney, and while you were down at the spring someone rolled into your place. He lifts a corner of the blanket. \"There are no places up here,\" he says, \"only room.\"",
+    lines: {
+      revive: "Give up the place to whoever is still knocking below.",
+      restore: "Give up the place and crawl in where there's room.",
+    },
+  },
+  Pisces: {
+    text: "The miller opened the sluice without looking and soaked everything you had laid out to dry on the bank. Now she stands in the mill door crying harder than the rain, holding it open with one hand and her apron to her face with the other.",
+    lines: {
+      revive: "Tell her it's nothing, and wave in the one across the river.",
+      restore: "Tell her it's nothing, and go in to dry off.",
+    },
+  },
+};

@@ -8,11 +8,11 @@ Houses: [I Self](#i-self) · [II Livelihood](#ii-livelihood) · [III Communicati
 
 ## Reading the entries
 
-The house supplies the situation; the occupying planet supplies a concern or form of agency; the sign shapes its expression.
+The house supplies the situation; the planet supplies a concern or form of agency; the sign shapes its expression.
 This matrix is indexed by **House + Planet**; the Prince's natal chart determines which of its 84 pairings are occupied.
 Each house introduction includes its [fixed House attributes](HOUSE_MATRIX.md#house-structure), such as angularity and favorability, once for all seven entries.
 The occupant's Sign supplies expression through the separate Planet–Sign reference, and that pairing also determines dignity.
-The [encounter lookup model](../mechanics/HOUSES.md#3-chart-conditioning-model) and [composition guidance](../mechanics/ENCOUNTERS.md#46-composing-and-revising-a-scenario) describe how these references contribute to options and economic terms.
+The [houses reference](../mechanics/HOUSES.md#2-what-the-chart-supplies) describes how the chart puts planets in a house, and the [house rules](../mechanics/ENCOUNTERS.md#5-planets-in-the-house) how their dignity changes its terms; scenes do not mention them.
 The Prince takes the action and can want pleasure, company, power, possession, recognition, relief, or an answer without becoming an example of good conduct.
 The [drives guidance](DRIVES.md) distinguishes the Prince's motives from the player's experience.
 Its vocabulary remains provisional; the entries do not allocate each planet a single drive or require every scene to end in growth.
@@ -744,9 +744,8 @@ This dynamic combines Houlding's house account with Saturnian restraint; it is a
 
 ## Using the research
 
-Choose a house situation, identify what this Prince wants through an occupying planet, and use the sign reference to shape the approach.
+Use an entry for a joy line: the joy planet's want in its house, with the sign reference shaping its voice.
 The entries are starting points for new scenes, not a requirement to offer the same two responses.
 Compare neighboring entries when the planet or house could be swapped without changing the scene's reason for existing.
 
-Complete encounter menus, economic comparison, chart eligibility, and implementation remain subsequent work.
-The research does not change the [economy table](../../client/src/data/economy.ts) or [narrative resolver](../../client/src/game/narrative.ts).
+The research informs the writing only; it does not change the [houses' options](../../client/src/data/houses.ts) or the [narrative resolver](../../client/src/game/narrative.ts).

@@ -1,371 +1,88 @@
-import type { NarrativeScenario } from "@/game/narrative";
-import { A, G, L, scene, trade } from "./shared";
+import type { HouseScenes } from "./shared";
 
-export const HOUSE_02_SCENARIOS: NarrativeScenario[] = [
-  scene("livelihood-aries-first-loaf", 2, "Aries",
-    "The dawn train rocks while you finish its first warm loaf. The baker sets the bill beside your empty plate, then braces a tray with his knee. Passengers are waking in the next carriage. He will take help instead of coins; carrying the whole batch earns a wage as well.", [
-      trade("heel", "Pay for the breakfast already eaten.", [], { cost: 24 }),
-      trade("loaf", "Scrub the train's heavy baking pans until your breakfast is paid.", [A("chosen", 12)]),
-      trade("tray", "Carry the hot batch through the swaying train for breakfast and wages.", [A("chosen", 24), L(132)]),
-    ]),
-  scene("livelihood-aries-fleece", 2, "Aries",
-    "The buyer weighs your fleece with half the hillside still caught in it. A shearer opens the steaming wash trough. Clean wool brings more, but holds water like a cloud. The hired washer rolls up his sleeves and waits for you to decide whose hands will wring it.", [
-      trade("dirty", "Sell the fleece with its hillside still attached.", [L(24)]),
-      trade("wash", "Wash and wring the heavy wool for the larger payment.", [A("chosen", 12), L(84)]),
-      trade("washer", "Hire the washer and sell the cleaned fleece.", [L(60)], { cost: 24 }),
-      trade("keep", "Lift your wool from the scales and keep it.", []),
-    ]),
-  scene("livelihood-aries-first-wages", 2, "Aries",
-    "The apprentice runs from the foundry with his first pay sealed in a cooling bead. He names the meal you once bought him and presses the bead toward you. Soot lies in every crease of his hands. Through the bathhouse door, clean towels are being hung for the morning.", [
-      trade("accept", "Accept the wages he has chosen to set aside for you.", [L(36)]),
-      trade("wash", "Buy a wash for everyone with part of his gift and keep the rest.", [L(12), A("allUnlocked", -12)]),
-      trade("return", "Return the bead to his hand and call the old meal a gift.", []),
-    ]),
-  scene("livelihood-aries-coals", 2, "Aries",
-    "A gust sends furnace grit into your boots as you reach the salvage yard. Beyond a clear patch, fallen star fragments glow among the cinders. The worker points out where to empty your boots, then names his prices for the near pieces and the whole heap. None have cooled yet.", [
-      trade("sweepings", "Cross the hot ground and shake the grit from your boots.", [A("chosen", 12)]),
-      trade("pieces", "Rake out the near fragments through the heat for his payment.", [A("chosen", 24), L(120)]),
-      trade("haul", "Shovel the whole glowing heap clear for the full salvage wage.", [A("chosen", 36), L(180)]),
-    ]),
-  scene("livelihood-aries-new-tongs", 2, "Aries",
-    "At the shellfish docks, a smith demonstrates tongs meant to open the spring oysters. Her apprentice can close them only once. She offers a fee to anyone who manages twice, then points out the practice bench. The oysters continue opening and shutting without assistance.", [
-      trade("practice", "Buy a practice session and learn a controlled closing grip.", [G("chosen", "affliction", 12)], { cost: 48 }),
-      trade("demonstrate", "Force the tongs shut for the demonstration fee.", [A("chosen", 12), L(36)]),
-      trade("leave", "Set the tongs down for the apprentice to recover.", []),
-    ]),
-  scene("livelihood-taurus-cheese", 2, "Taurus",
-    "You descend into the dairy vault, where cheeses ripen in the cool belly of a hill. The keeper winds her delivery cradle upward. The return ladder is long and awkward; her largest wheel carries a hauling fee. She can also lift you with a portion to eat on the way.", [
-      trade("heel", "Climb the long ladder back into daylight.", [A("chosen", 12)]),
-      trade("carry", "Carry the heaviest cheese up the ladder for its wage.", [A("chosen", 36), L(168)]),
-      trade("portion", "Buy the cradle ride and a generous portion to eat.", [A("chosen", -36)], { cost: 48 }),
-      trade("cradle", "Pay for the ride alone and leave the cheese below.", [], { cost: 24 }),
-    ]),
-  scene("livelihood-taurus-good-bowl", 2, "Taurus",
-    "The potter fits her thumb into your bowl's crack. Its clay can mend three others, or she can keep this one useful for tonight's stew. Her grinding stone waits beside the wet clay. You can hear bowls touching spoons in the room where her household has begun eating.", [
-      trade("sell", "Sell the bowl for the repairs its clay can make.", [L(36)]),
-      trade("repair", "Pay for its repair and join the waiting supper.", [A("chosen", -36)], { cost: 48 }),
-      trade("grind", "Grind the patch yourself through aching hands, then eat from the mended bowl.", [A("chosen", 12), A("chosen", -36)]),
-      trade("keep", "Wrap the cracked bowl and take it with you.", []),
-    ]),
-  scene("livelihood-taurus-two-handles", 2, "Taurus",
-    "The antlered farmer returns a carrying yoke you once sold him. Years of use have polished its handles smooth. “For you,” he says, lifting it over his antlers with difficulty. The tool dealer nearby offers money before he has quite managed to let it go.", [
-      trade("sell", "Accept the old yoke and sell it to the waiting dealer.", [L(24)]),
-      trade("try", "Practice balancing its load, then put it back into the farmer's hands.", [G("chosen", "resolve", 12)]),
-      trade("keep", "Tell him the worn handles belong with the hands that wore them.", []),
-    ]),
-  scene("livelihood-taurus-full-larder", 2, "Taurus",
-    "The cook owes you supper, and the cream jars are crowding her floating pantry. Another milk boat is coming. She can serve one rich meal, divide simpler food among everyone, or pay the supper's value. A jar bumps against her elbow each time she reaches for a plate.", [
-      trade("rich", "Eat the rich supper she sets aside for you.", [A("chosen", -36)]),
-      trade("shared", "Have the simpler food served in portions for everyone.", [A("allUnlocked", -12)]),
-      trade("coins", "Take the meal's value and leave her the crowded pantry.", [L(48)]),
-    ]),
-  scene("livelihood-taurus-worn-handle", 2, "Taurus",
-    "Your basket handle parts at the orchard stall. You catch the load before it falls, holding the rough ends together. The seller brings tough winding cord and a finished handle. A soft fruit rolls against your knuckles; the basket is still full of things too good to drop.", [
-      trade("show", "Lower the basket and carry it by the rough rim despite the strain.", [A("chosen", 24)]),
-      trade("grip", "Bind a fresh grip with the stiff cord while your fingers ache.", [A("chosen", 12), G("chosen", "affliction", 12)]),
-      trade("drink", "Buy the fitted handle and carry the load with firm support.", [G("chosen", "resolve", 24)], { cost: 48 }),
-    ]),
-  scene("livelihood-gemini-two-purses", 2, "Gemini",
-    "The money changer pays your commission from her left purse, answers a question through her second mouth, and pays again from the right. Both mouths wish you a pleasant day. Above the counter, a little sign promises that every payment receives two independent checks.", [
-      trade("both", "Take both payments and return the farewell.", [L(48)]),
-      trade("excess", "Point out the extra payment and accept the small thanks she adds.", [L(36)]),
-      trade("cancel", "Return both sums and withdraw from the exchange.", []),
-    ]),
-  scene("livelihood-gemini-mixed-lot", 2, "Gemini",
-    "The herb seller's sample begins burning your wrists. His partner lifts its matching bundle and finds the exchanged label. She brings water and a protective dressing while he looks at the rest of his stock. Every bundle has the same neat knot. He offers a fee for sorting them.", [
-      trade("soothing", "Buy the protective dressing after the sharp rub is washed away.", [G("chosen", "resolve", 24)], { cost: 48 }),
-      trade("sharp", "Scrub your wrists with plain water and bear the raw skin.", [A("chosen", 12)]),
-      trade("sort", "Sort the biting herbs through sore hands for his full fee.", [A("chosen", 36), L(156)]),
-    ]),
-  scene("livelihood-gemini-songs-for-supper", 2, "Gemini",
-    "At the inn under the radio tower, the keeper offers supper for one song or coins for three. Her son says your greeting already had a tune. She fills your cup anyway. Outside, distant voices pass through the aerials; inside, a fiddle waits against an empty chair.", [
-      trade("song", "Give the room one song and eat the offered supper.", [A("chosen", -24)]),
-      trade("three", "Sing the full paid set through the strain of its last verses.", [A("chosen", 24), L(120)]),
-      trade("cup", "Drink the warm cup and listen to another singer.", [A("chosen", -12)]),
-    ]),
-  scene("livelihood-gemini-travel-chest", 2, "Gemini",
-    "Your chest wedges across the broker's spiral stair, leaving its handle loose in your hand. A carpenter below wants the hinges; the broker above wants it whole. Between their offers, a porter names his lifting price. The chest has become more valuable without becoming any easier to move.", [
-      trade("whole", "Drag the chest downstairs and sell it whole despite the strain.", [A("chosen", 24), L(96)]),
-      trade("hinges", "Brace it and pry off the stiff fittings for the larger price.", [A("chosen", 36), L(168)]),
-      trade("refuse", "Squeeze painfully past the chest and abandon the sale.", [A("chosen", 12)]),
-      trade("porter", "Hire the porter to free both the chest and your passage.", [], { cost: 36 }),
-    ]),
-  scene("livelihood-gemini-trade-language", 2, "Gemini",
-    "A merchant hears you repeat her market call with a different emphasis. She offers coins to hear it again, then teaches you the answering gesture for an outrageous price. Across the aisle, a customer uses it with both hands. The merchant waves back as if receiving flowers.", [
-      trade("coins", "Repeat the call for the coins she offers.", [L(24)]),
-      trade("answers", "Take a few useful answers instead of payment.", [G("chosen", "luck", 12)]),
-      trade("lesson", "Buy the full lesson and practice both parts of the bargain.", [G("chosen", "luck", 24)], { cost: 48 }),
-    ]),
-  scene("livelihood-cancer-saved-supper", 2, "Cancer",
-    "The ferry tavern kept your supper warm through two late arrivals. Now your bowl is empty and the keeper brings its bill. New sacks wait at the landing. She will count carrying one against the meal; unloading the entire delivery earns wages beyond what you have eaten.", [
-      trade("buy", "Pay for the supper she kept and you have eaten.", [], { cost: 36 }),
-      trade("sack", "Carry the replacement sack inside to settle the meal.", [A("chosen", 12)]),
-      trade("broth", "Unload the heavy delivery for supper and the remaining wage.", [A("chosen", 36), L(156)]),
-    ]),
-  scene("livelihood-cancer-grain-boat", 2, "Cancer",
-    "The grain boat settles into river mud beneath you. Its merchant looks from the swollen sacks to the gangplank, now short of the bank. A skiff noses alongside. He needs the wet cargo unloaded before the next tide; you need a way back to solid ground.", [
-      trade("bowl", "Pay the skiff's fare to the bank.", [], { cost: 36 }),
-      trade("dry", "Wade through the deep, clinging mud without cargo.", [A("chosen", 24)]),
-      trade("wet", "Haul the soaked sacks into the skiff for the full salvage payment.", [A("chosen", 48), L(192)]),
-      trade("leave", "Climb the mooring rope back to the bank.", [A("chosen", 12)]),
-    ]),
-  scene("livelihood-cancer-copper-cup", 2, "Cancer",
-    "The brewer returns the copper cup you left with her. One of her claws has dented it exactly where your thumb rests. She puts its full price beside your usual drink. The claw stays folded against her palm while she waits for you to examine the damage.", [
-      trade("price", "Accept the compensation beside the cup.", [L(36)]),
-      trade("drink", "Take the familiar drink and stay awhile instead of taking money.", [A("chosen", -24)]),
-      trade("release", "Rest your thumb in the dent and return the unused coins.", []),
-    ]),
-  scene("livelihood-cancer-emergency-jar", 2, "Cancer",
-    "The provisioner keeps a jar for travelers whose arrival surprised somebody. She opens it for you: cakes above, coins beneath. A larger jar waits on the floor, too heavy for her narrow arms. She offers more from it if you help put the winter reserve back on its shelf.", [
-      trade("cakes", "Eat the cakes she has set within reach.", [A("chosen", -24)]),
-      trade("coins", "Take the coins kept beneath the food.", [L(36)]),
-      trade("lift", "Lift the heavy reserve jar back for a larger share.", [A("chosen", 12), L(84)]),
-    ]),
-  scene("livelihood-cancer-kept-earnings", 2, "Cancer",
-    "The boatwoman returns the purse she kept for you. Your pay is inside, along with extra coins wrapped separately. “Those must have been there,” she says. Across the landing, the rest house has lit its warm benches. She has been standing at the tiller since before dawn.", [
-      trade("all", "Accept the whole purse without separating its contents.", [L(36)]),
-      trade("own", "Take only the wages you recognize as yours.", [L(24)]),
-      trade("rest", "Spend the extra on a rest together and keep your earned pay.", [L(24), A("allUnlocked", -12)]),
-    ]),
-  scene("livelihood-leo-best-cut", 2, "Leo",
-    "The butcher presents a crimson slice as the king of supper. Its meat comes from a fruit large enough to sleep inside. His assistant points to a cheaper cut that feeds several. “The king has cousins.” The butcher permits this because you have not stopped considering his finest piece.", [
-      trade("best", "Buy the finest cut and have it cooked for you.", [A("chosen", -36)], { cost: 60 }),
-      trade("share", "Buy the generous cheaper cut for a shared supper.", [A("allUnlocked", -12)], { cost: 48 }),
-      trade("taste", "Accept the warm taste balanced on the butcher's knife.", [A("chosen", -12)]),
-    ]),
-  scene("livelihood-leo-gold-chain", 2, "Leo",
-    "The jeweler tests your gold chain and its stiff clasp closes against your neck. She sets the scales aside. Fine cutters can preserve most of the links; a fitted clasp costs more. The gold buyer waits nearby, now watching your hands rather than the weight on the scale.", [
-      trade("sell", "Hold the chain taut through painful cutting and sell the freed gold.", [A("chosen", 24), L(132)]),
-      trade("repair", "Pay for careful release and a well-fitted supporting clasp.", [G("chosen", "resolve", 24)], { cost: 48 }),
-      trade("keep", "Work the old clasp open yourself, scraping your neck.", [A("chosen", 12)]),
-    ]),
-  scene("livelihood-leo-prize-fruit", 2, "Leo",
-    "The melon you bought has ripened into a perfect little moon, pale above its velvet cushion. When you lift the knife, the grower offers to refund you. He has spent all season making something fit to eat and now cannot bear to see anyone begin.", [
-      trade("cut", "Cut the ripe moon and eat it at its best.", [A("chosen", -36)]),
-      trade("display", "Take the refund and leave his showpiece untouched.", [L(60)]),
-      trade("share", "Divide the melon among the people admiring it.", [A("allUnlocked", -12)]),
-      trade("gift", "Leave him the melon without accepting its price back.", []),
-    ]),
-  scene("livelihood-leo-purse-string", 2, "Leo",
-    "Your employer records a speech praising his workers and presents you with a small shining purse. It holds less than your unpaid wages. Between recordings he asks which payment you want. His assistants remain close enough to hear; the little red recording lamp has gone dark.", [
-      trade("purse", "Accept the ceremonial purse as your settlement.", [L(24)]),
-      trade("public", "Name the full wages where the assistants can hear and collect them.", [L(48)]),
-      trade("quiet", "Ask quietly for your earned wages and take them.", [L(48)]),
-    ]),
-  scene("livelihood-leo-summer-ice", 2, "Leo",
-    "Noon lasts a week here. You reach the ice cart hot and trembling, with the unshaded ridge still ahead. The seller offers a cooled place under his awning for a fare. He also needs the heavy cart pushed uphill. Its dripping wheels have darkened a small circle around his feet.", [
-      trade("ice", "Buy the cooled ride and settle into its supporting seat.", [G("chosen", "resolve", 24)], { cost: 48 }),
-      trade("shade", "Walk the steep exposed road under your own strength.", [A("chosen", 24)]),
-      trade("chest", "Push the laden cart up through the heat for his full wage.", [A("chosen", 36), L(168)]),
-    ]),
-  scene("livelihood-virgo-short-weight", 2, "Virgo",
-    "The grain seller finds her scales set for a world with weaker gravity. Your portion was smaller than she promised. She lays out the missing grain, warm from the pan, and its price in coins. “They came further than I did,” she says, tapping the scales.", [
-      trade("grain", "Eat the warm grain she sets beside your emptied bowl.", [A("chosen", -12)]),
-      trade("coins", "Accept the refund and let her keep the grain.", [L(24)]),
-    ]),
-  scene("livelihood-virgo-unclaimed-pay", 2, "Virgo",
-    "At the dock's pay window, a machine declares your old wages settled. The clerk finds an unpaid hour and turns its voice down. He offers the missing coins, then points to a day's worth of unchecked slips. Steam from the neighboring baths drifts through his open window.", [
-      trade("owed", "Pocket the missing hour's pay.", [L(24)]),
-      trade("count", "Earn the larger fee bent over the day's remaining slips.", [A("chosen", 24), L(120)]),
-      trade("bath", "Spend the corrected wages on a quiet soak next door.", [A("chosen", -24)]),
-    ]),
-  scene("livelihood-virgo-leftovers", 2, "Virgo",
-    "Below the harbor, fish watch you finish supper through the canteen wall. The cook sets down your bill beside the washing allowance. Her smallest arm points to the pans; the others are already putting chairs away. There is extra pay for clearing the whole heavy stack.", [
-      trade("plate", "Settle the supper bill in coins.", [], { cost: 24 }),
-      trade("portions", "Lift and scrub enough heavy pans to pay for supper.", [A("chosen", 12)]),
-      trade("clear", "Wash the whole stack despite aching arms, earning supper and wages.", [A("chosen", 24), L(120)]),
-    ]),
-  scene("livelihood-virgo-unravel", 2, "Virgo",
-    "The repairer opens your worn coat and holds its silver thread against her cheek. It still gives warmth. Whole, she can weave it into another coat; cut short, it will warm a child's gloves. Her scissors lie beside the sleeve. Either way, she will pay.", [
-      trade("cut", "Cut out the thread for the gloves and take the smaller payment.", [L(12)]),
-      trade("unwind", "Unwind an unbroken length through cramping fingers and collect the larger sum.", [A("chosen", 12), L(48)]),
-      trade("learn", "Trade the thread for a lesson in handling it with her sure grip.", [G("chosen", "affliction", 12)]),
-      trade("keep", "Slip your hand into the warm sleeve and keep the coat.", []),
-    ]),
-  scene("livelihood-virgo-blunt-knife", 2, "Virgo",
-    "In the orchard ship, a weed winds around your wrist and the blunt knife in your hand. The gardener catches the stem before it tightens further. She sells padded grips and lessons in cutting these plants; she also pays for clearing them. “They like a warm hand.”", [
-      trade("scrap", "Wrench your wrist and knife free, scraping the skin.", [A("chosen", 12)]),
-      trade("guided", "Buy a padded grip and learn to cut the stem without straining your hand.", [G("chosen", "resolve", 12), G("chosen", "affliction", 12)], { cost: 48 }),
-      trade("stone", "Cut your way free and clear the bed through aching wrists for her wage.", [A("chosen", 24), L(132)]),
-    ]),
-  scene("livelihood-libra-split-loaf", 2, "Libra",
-    "You return the two festival masks you hired: one laughing, one solemn. The maker has charged equally for both. She lays out the bill, then points to the heavy bowls of clay behind her. Cleaning them can settle the hire; kneading the whole batch earns a little beyond it.", [
-      trade("raisins", "Pay the agreed hire for both masks.", [], { cost: 24 }),
-      trade("plain", "Lift and scrub enough clay bowls to settle the bill.", [A("chosen", 12)]),
-      trade("crumb", "Knead the full heavy batch for the hire and an additional wage.", [A("chosen", 24), L(120)]),
-    ]),
-  scene("livelihood-libra-tasting", 2, "Libra",
-    "Two vintners pour their autumn wines into matching glasses for you. Each promises drink or money for a judgment; each watches the other's pour. One wine tastes of the earth below, the other of a rain that fell upward. Both growers want to know which difference you noticed first.", [
-      trade("wine", "Take a quiet glass instead of a tasting fee.", [A("chosen", -12)]),
-      trade("coins", "Give your account and accept the offered coins.", [L(24)]),
-      trade("understand", "Ask them to teach you their differences in place of payment.", [G("chosen", "luck", 12)]),
-    ]),
-  scene("livelihood-libra-fee", 2, "Libra",
-    "You recognize the owner of the lost purse across the market and point him out. The broker has kept it dry through a season of rain. She offers half the reward for your gesture, holding her hand out before you have even lowered yours.", [
-      trade("half", "Take the half-share she freely offers.", [L(60)]),
-      trade("share", "Accept a smaller portion for the brief help you gave.", [L(24)]),
-      trade("hers", "Leave the reward with the person who kept the purse safe.", []),
-    ]),
-  scene("livelihood-libra-counterweight", 2, "Libra",
-    "The trading platform sinks beneath you as its counterweight slides upward. Your payment remains on the table above. The weighmaster braces the brake while a repairer names her fee. A rope ladder hangs alongside the trapped goods; lifting those as well earns salvage money beyond what you are owed.", [
-      trade("balance", "Climb the swaying ladder to claim your payment.", [A("chosen", 24), L(96)]),
-      trade("care", "Pay for the brake repair and a safe lift back up.", [], { cost: 36 }),
-      trade("settle", "Haul the trapped goods with you for payment and salvage wages.", [A("chosen", 36), L(168)]),
-    ]),
-  scene("livelihood-libra-third-plate", 2, "Libra",
-    "The market cook arranges two exquisite plates beneath a suspended lamp. Their trimmings fill a third large enough to share. A customer behind you offers coins for your place in line. The cook moves the generous plate into the light before anyone can dismiss it as scraps.", [
-      trade("fine", "Buy one carefully composed plate for yourself.", [A("chosen", -36)], { cost: 60 }),
-      trade("share", "Buy the abundant trimmings for everyone at the table.", [A("allUnlocked", -12)], { cost: 24 }),
-      trade("place", "Sell your place to the impatient customer behind you.", [L(12)]),
-    ]),
-  scene("livelihood-scorpio-hidden-seam", 2, "Scorpio",
-    "The pawnbroker finds a hidden seam in the coat you have brought to sell. Coins fall into her palm. She sets them beside her offer, then smooths the torn lining that has been chafing your skin. Her needle is already threaded; she waits to learn which possession you mean to part with.", [
-      trade("coins", "Keep the coat and pocket its forgotten coins.", [L(24)]),
-      trade("sell", "Sell the coat too and collect both sums.", [L(60)]),
-      trade("mend", "Use the found money for a mended lining and a rest while she works.", [A("chosen", -24)]),
-    ]),
-  scene("livelihood-scorpio-cellar-cask", 2, "Scorpio",
-    "You step into the wine cellar as a swollen cask rolls against the door. Its keeper braces it, and dark wine runs around your boots. There is a narrow hatch behind the shelves. He will pay for a careful salvage; an outside porter can instead lift the cask clear for a fee.", [
-      trade("turn", "Squeeze through the cramped hatch and leave the cask behind.", [A("chosen", 12)]),
-      trade("move", "Hold and drain the heavy cask into clean vessels for the full fee.", [A("chosen", 36), L(168)]),
-      trade("glass", "Pay the porter to free the cellar door.", [], { cost: 36 }),
-    ]),
-  scene("livelihood-scorpio-hidden-change", 2, "Scorpio",
-    "The money keeper follows you to the door with a coin found under her counting tray. A small pot simmers behind her, and she offers food instead if you prefer. She has set out only one bowl so far; on the shelf, a second is within easy reach.", [
-      trade("coin", "Take the overlooked coin and finish the exchange.", [L(12)]),
-      trade("supper", "Accept a small helping in place of the coin.", [A("chosen", -12)]),
-      trade("full", "Add your payment for a full hot meal beside the stove.", [A("chosen", -48)], { cost: 36 }),
-    ]),
-  scene("livelihood-scorpio-root-basket", 2, "Scorpio",
-    "The garden path gives under your boot beside beds of pale roots. The gardener reaches a plank toward you. Her broad-wheeled frame can cross the soft ground for its usual hire; the loaded baskets beyond it need bringing back as well. She names a carrying wage while testing the plank herself.", [
-      trade("taste", "Pull your boots free and struggle back through the mud.", [A("chosen", 12)]),
-      trade("bowl", "Hire the broad-wheeled frame for a safe return with your load.", [], { cost: 24 }),
-      trade("dig", "Haul her heavy root baskets out for the carrying wage.", [A("chosen", 36), L(156)]),
-    ]),
-  scene("livelihood-scorpio-old-price", 2, "Scorpio",
-    "The trader remembers what she promised for your clasp, although today's price is lower. She counts the older sum without looking at her new sign. The clasp's hard spring closes against your thumb. You can still use it; she can still sell it; neither fact changes the promise she remembers.", [
-      trade("old", "Accept the older, higher price she has kept for you.", [L(48)]),
-      trade("today", "Sell the clasp at the lower price on today's sign.", [L(24)]),
-      trade("practice", "Keep it and practice controlling the strong spring.", [G("chosen", "affliction", 12)]),
-    ]),
-  scene("livelihood-sagittarius-overfilled", 2, "Sagittarius",
-    "When you mention the hill road, the provisioner adds another piece to your parcel. Then another. Her assistant begins making smaller bundles before the counter vanishes. She sells a proper meal too, but these extras are already yours; her own lunch sits untouched behind the growing paper mountain.", [
-      trade("gift", "Eat the generous parcel she has given you.", [A("chosen", -24)]),
-      trade("meal", "Buy the full meal and stay at her table before climbing.", [A("chosen", -60)], { cost: 60 }),
-      trade("share", "Divide the extras among the people waiting nearby.", [A("allUnlocked", -12)]),
-    ]),
-  scene("livelihood-sagittarius-borrowed-saddle", 2, "Sagittarius",
-    "The borrowed saddle twists as your pack goat starts up the practice hill. Its horns are taller than the groom. He catches the bridle and offers a sound girth at its price. The animal still needs exercise, and he will pay if you finish the long circuit without a saddle.", [
-      trade("borrow", "Slide off the twisted saddle and land hard beside the goat.", [A("chosen", 12)]),
-      trade("fit", "Buy the secure girth and complete the supported riding exercise.", [G("chosen", "resolve", 24)], { cost: 48 }),
-      trade("bareback", "Ride the long uphill circuit bareback for the groom's wage.", [A("chosen", 36), L(168)]),
-    ]),
-  scene("livelihood-sagittarius-foreign-spice", 2, "Sagittarius",
-    "The spice seller offers you a taste while describing the port it came from. Heat floods your mouth before he finishes its name. He points apologetically toward the milk stall, then toward his heavy chest blocking the aisle. Moving it earns a wage; the milk has its own price.", [
-      trade("taste", "Drink plain water and wait through the burning mouthful.", [A("chosen", 12)]),
-      trade("bowl", "Buy the cooling milk and let the sting subside.", [], { cost: 24 }),
-      trade("chest", "Carry the heavy spice chest across the market for his payment.", [A("chosen", 24), L(132)]),
-    ]),
-  scene("livelihood-sagittarius-extra-share", 2, "Sagittarius",
-    "The wood seller pays your bonus, walks around his long stall, and pays it again. His assistant reminds him it was one job. “An excellent one.” He has sold almost everything today. The last bundles are stacked beside a fire pit where the evening customers are beginning to gather.", [
-      trade("both", "Accept the second bonus he intends you to have.", [L(48)]),
-      trade("one", "Keep one share and return the extra.", [L(24)]),
-      trade("fire", "Spend one share on a fire for everyone and keep the other.", [L(24), A("allUnlocked", -12)]),
-    ]),
-  scene("livelihood-sagittarius-plain-answer", 2, "Sagittarius",
-    "The vendor's advertising birds call his strengthening tonic delicious. He covers their cage. “It tastes awful. The soup is good.” He wants a new sign and offers you a sample for an opinion. Beneath the cloth, one bird quietly practices the word awful.", [
-      trade("soup", "Buy the fragrant soup and eat beside his stall.", [A("chosen", -24)], { cost: 36 }),
-      trade("tonic", "Buy the bitter tonic and undertake its strengthening exercise.", [G("chosen", "affliction", 12)], { cost: 48 }),
-      trade("sign", "Suggest the plain truth and accept a warm spoonful of soup.", [A("chosen", -12)]),
-    ]),
-  scene("livelihood-capricorn-last-sack", 2, "Capricorn",
-    "The winter bakery's last flour sack opens along its old seam. Dust fills the narrow passage around you. The baker offers a close-fitting face cloth at the posted price; she pays far more for saving the spilled stock. Her oven is warm, but the next batch has nothing left to rise from.", [
-      trade("portion", "Cover your mouth with your sleeve and push through the flour dust.", [A("chosen", 12)]),
-      trade("rich", "Buy the fitted cloth and leave the dusty passage safely.", [], { cost: 24 }),
-      trade("knead", "Gather and sift the heavy spill for the winter reserve's wage.", [A("chosen", 36), L(168)]),
-    ]),
-  scene("livelihood-capricorn-warm-stones", 2, "Capricorn",
-    "The mason sells stones that keep a kiln's warmth through the winter night. Seeing your hands, she lends you a small one. A basket of larger stones waits beside the public benches. She names its price plainly, then closes your fingers around the free warmth before discussing any sale.", [
-      trade("hands", "Warm your hands around the small borrowed stone.", [A("chosen", -12)]),
-      trade("benches", "Buy the larger stones to warm the shared benches.", [A("allUnlocked", -12)], { cost: 36 }),
-    ]),
-  scene("livelihood-capricorn-reserve", 2, "Capricorn",
-    "The old pay clerk's brass hands have kept your final wages separate for three winters. He adds a little for the delay. His booth is as cold as ever; the neighboring cook can bring a hot meal. He counts the extra twice, though the wages needed only one pass.", [
-      trade("whole", "Collect the wages and the added payment.", [L(72)]),
-      trade("wages", "Take only what you originally earned.", [L(48)]),
-      trade("meal", "Keep your earned wages and use the addition for a hot meal in his booth.", [L(48), A("chosen", -12)]),
-    ]),
-  scene("livelihood-capricorn-old-tools", 2, "Capricorn",
-    "Your old tongs twist against a hot hoop, bruising your palm through the glove. The smith recognizes the spring he made years ago. He brings a wedge and a padded grip. The cooper needs more hoops finished before dark and offers wages to hands still willing to work beside the heat.", [
-      trade("scrap", "Slip off the glove and put down the tongs with your hand still sore.", [A("chosen", 12)]),
-      trade("use", "Buy a supporting wrap and a new grip fitted to the old tool.", [G("chosen", "resolve", 24)], { cost: 48 }),
-      trade("together", "Work the stubborn hoops through the heat for wages and a stronger grip.", [A("chosen", 24), L(108), G("chosen", "affliction", 12)]),
-    ]),
-  scene("livelihood-capricorn-holiday-crust", 2, "Capricorn",
-    "The baker lives under a warm dome now, but still observes the old winter holiday by selling crusts cheaply. Most of each crust is cake. “This knife,” he says when you notice. It cuts another straight, generous slice while snow falls silently inside his little glass calendar.", [
-      trade("rich", "Buy a thick crust and enjoy the cake attached to it.", [A("chosen", -24)], { cost: 12 }),
-      trade("plate", "Buy smaller crusts to pass around the table.", [A("allUnlocked", -12)], { cost: 24 }),
-      trade("crumb", "Take the piece he has left beside your hand.", [A("chosen", -12)]),
-    ]),
-  scene("livelihood-aquarius-same-price", 2, "Aquarius",
-    "You pull the equal-portion lever, and the heavy soup pot tilts into your hip. The inventor catches the handle. She had tested it only empty. Her assistant brings a support frame for hire; she offers payment if you can hold the pot long enough to serve the waiting meal.", [
-      trade("large", "Brace your back and lower the heavy pot to the ground.", [A("chosen", 12)]),
-      trade("small", "Hire the frame to take the weight off your body.", [], { cost: 24 }),
-      trade("test", "Hold the full pot through the tiring service for the promised fee.", [A("chosen", 24), L(132)]),
-    ]),
-  scene("livelihood-aquarius-fountain-cup", 2, "Aquarius",
-    "The fountain keeper offers you a cup of free water. Her hot drink has a price: she grows the leaves, cuts the fuel, and makes it herself. Now the fuel basket is empty. She looks toward the distant stack, then names a wage for bringing enough wood back.", [
-      trade("water", "Fill the free cup and drink beside the fountain.", [A("chosen", -12)]),
-      trade("hot", "Buy the hot drink and rest by her stove.", [A("chosen", -24)], { cost: 36 }),
-      trade("fuel", "Carry the heavy fuel back for the stated wage.", [A("chosen", 12), L(36)]),
-    ]),
-  scene("livelihood-aquarius-glass-scraps", 2, "Aquarius",
-    "Your scrap basket breaks over the glassmakers' sorting pit. You catch yourself on its narrow rim while clear and colored pieces fall below. One buyer lowers a rough ladder; another offers a padded sling at its price. They will pay well if you stay to separate the useful colors.", [
-      trade("clear", "Edge along the rim and climb the rough ladder.", [A("chosen", 12)]),
-      trade("colored", "Pay for the padded sling to lift you safely clear.", [], { cost: 36 }),
-      trade("both", "Crouch through the long sorting shift for both buyers' full payment.", [A("chosen", 36), L(180)]),
-    ]),
-  scene("livelihood-aquarius-empty-crate", 2, "Aquarius",
-    "The carrier eats beside his idle lifting frame. Its counterweight follows the smallest movement of his hand. He offers you a supported exercise while he rests, or coins simply to watch it. A longer session with the weight adjusted to your body has a price chalked on the frame.", [
-      trade("try", "Try the free supported movement while the frame is idle.", [G("chosen", "resolve", 12)]),
-      trade("adjust", "Buy the longer exercise with its weight adjusted to you.", [G("chosen", "resolve", 24)], { cost: 48 }),
-      trade("watch", "Watch the frame through his meal and collect the small fee.", [L(24)]),
-    ]),
-  scene("livelihood-aquarius-winter-share", 2, "Aquarius",
-    "At the winter storehouse, the keeper has set food and coins out for strangers. You begin giving your name. She points to the portions, leaving the introduction for later. A pot large enough for a shared meal stands behind her, with its price plainly marked beside the free shares.", [
-      trade("food", "Choose the ready portion and eat in the warm storehouse.", [A("chosen", -24)]),
-      trade("coins", "Take the coins she has allotted for a visitor.", [L(36)]),
-      trade("meal", "Buy the large pot for a meal everyone can share.", [A("allUnlocked", -12)], { cost: 48 }),
-    ]),
-  scene("livelihood-pisces-fish-supper", 2, "Pisces",
-    "The fisher has cooked for more people than came ashore. She offers you supper while small winged creatures gather above the unsold catch. There is a larger meal at a price and a carrying wage for getting the remaining baskets indoors. One creature has already learned to lift a lid.", [
-      trade("supper", "Eat the supper she offers without charge.", [A("chosen", -12)]),
-      trade("share", "Buy the larger meal for everyone waiting by the landing.", [A("allUnlocked", -12)], { cost: 36 }),
-      trade("catch", "Carry the heavy catch inside before the creatures open more baskets.", [A("chosen", 24), L(120)]),
-    ]),
-  scene("livelihood-pisces-two-nets", 2, "Pisces",
-    "Copper weights slide from your torn net into the pond, tightening its rope around your ankle. A fisher holds the other end while his partner brings shears. The scrap boat will still buy the metal. Beneath the cloudy water, the weights pull steadily toward a deeper place.", [
-      trade("copper", "Haul the heavy weights back through mud and sell their copper.", [A("chosen", 36), L(168)]),
-      trade("pond", "Work your ankle free while the fisher holds the net.", [A("chosen", 12)]),
-      trade("ropes", "Buy a clean cut through the rope and a supporting ankle wrap.", [G("chosen", "resolve", 24)], { cost: 48 }),
-    ]),
-  scene("livelihood-pisces-soft-bread", 2, "Pisces",
-    "Thaw water has reached the sanctuary bakery. The baker gives away its softened bread and sells the soup that makes a meal of it. Dry flour waits high in a cart outside. She offers a carrying wage, watching the water climb the wheels one spoke at a time.", [
-      trade("bread", "Eat a little of the softened bread she gives you.", [A("chosen", -12)]),
-      trade("soup", "Buy warm soup and make a proper meal of the bread.", [A("chosen", -24)], { cost: 36 }),
-      trade("flour", "Lift the heavy dry sacks from the cart and carry them inside.", [A("chosen", 24), L(60)]),
-    ]),
-  scene("livelihood-pisces-unfinished-basket", 2, "Pisces",
-    "The reed seller hears you count your coins twice. After you pay, she pushes the money back and bends over an unfinished basket. “Forgot what we agreed.” The reeds are woven in perfect repeating rows. Across the channel, the wash stall is hanging fresh towels between two poles.", [
-      trade("accept", "Keep the money she has returned to your side of the counter.", [L(36)]),
-      trade("repay", "Place the full price back beside her careful weaving.", []),
-      trade("wash", "Spend part on a wash together and keep what remains.", [L(12), A("allUnlocked", -12)]),
-    ]),
-  scene("livelihood-pisces-drifting-wood", 2, "Pisces",
-    "The sluice closes behind you on the driftwood ledge. Above, the miller apologizes and points to the slick return ladder or his hauling cradle, which costs a fare. He will pay for the wood as well. A bird grips the finest branch, its nest tucked into the fork.", [
-      trade("loose", "Climb the slippery ladder back to the mill yard.", [A("chosen", 12)]),
-      trade("careful", "Haul the heavy wood up while leaving the nesting branch in place.", [A("chosen", 24), L(120)]),
-      trade("all", "Lift the entire heap, including the bird's branch, for the larger payment.", [A("chosen", 36), L(180)]),
-      trade("fire", "Pay for the cradle to carry you back to the yard.", [], { cost: 24 }),
-    ]),
-];
+export const HOUSE_02_SCENES: HouseScenes = {
+  Aries: {
+    text: "On the new year's first morning the hens are laying again, and the boy who keeps them hands an egg to each person at the coop. His basket is nearly empty, and the line behind you is not. He puts one in your hand and is already reaching past you.",
+    lines: {
+      take: "Hand your egg to the last one in line.",
+      spare: "Keep your egg as he turns the late ones away.",
+    },
+  },
+  Taurus: {
+    text: "The cow has calved at last in the low cottage. The dairywoman shares out what the calf leaves, filling your cup to the brim as a guest's is filled in this house. Her children each get a finger's depth, and watch yours.",
+    lines: {
+      take: "Pour your cup out among the children.",
+      spare: "Drink your full cup with the children looking on.",
+    },
+  },
+  Gemini: {
+    text: "\"Whoever asked first,\" says one of the twins who keep the crossroads inn, and the other says, \"Whoever's legs are worse.\" Each has promised the last bed, one to you and one to an old tinker who has walked all day. They argue it out on the stair.",
+    lines: {
+      take: "Give the tinker the bed and sleep in the hayloft.",
+      spare: "Go up to the bed and leave the tinker the hayloft.",
+    },
+  },
+  Cancer: {
+    text: "A grandmother on the quay is laying out the morning's thin catch in heaps, one for each family. She has made you one as big as the sailmaker's, and he has a houseful. \"Whoever eats with us is family,\" she says, \"for today.\"",
+    lines: {
+      take: "Push your heap over onto the sailmaker's.",
+      spare: "Carry your heap away past the sailmaker's door.",
+    },
+  },
+  Leo: {
+    text: "In the worst of the heat the caravan stops beside the only rock for a day's walk. Its shadow cannot hold everyone, and the master, in a gold-trimmed hat, waves you into the deepest part. \"Guests in the shade,\" he declares, \"and drivers in the sun.\"",
+    lines: {
+      take: "Send a driver into the shade in your place.",
+      spare: "Stay in the deep shade with the drivers in the sun.",
+    },
+  },
+  Virgo: {
+    text: "The granary's steward has written every name in the village beside a measure of flour, because the threshing came up short. Yours is on the list. A shepherd's family came down from the hills after she closed the book, and she will not add a line to it.",
+    lines: {
+      take: "Ask her to give your measure to the shepherd's family.",
+      spare: "Collect your measure with the shepherd's family at the door.",
+    },
+  },
+  Libra: {
+    text: "When the grapes are in, the owner weighs the gleanings on a brass scale: the same for each picker and for you. A picker with her children at the gate watches the pans settle. \"Equal is fair,\" says the owner, \"and what you do with yours is your affair.\"",
+    lines: {
+      take: "Tip your share into the picker's basket.",
+      spare: "Fill your own basket and walk out past the gate.",
+    },
+  },
+  Scorpio: {
+    text: "In the cold of the sowing season a woman in a heavy cloak leads you down to her cellar, where a barrel of apples sits under sacking. The family upstairs has been living on turnip tops. She has told them nothing, and she fills your hands.",
+    lines: {
+      take: "Leave the apples and go up hungry.",
+      spare: "Eat your fill and say nothing upstairs.",
+    },
+  },
+  Sagittarius: {
+    text: "The drovers burned their firewood freely at dusk, and by midnight on the windy ridge the embers warm only a tight ring of sleepers. The head drover has kept you a place in it. \"We burned it like it was summer,\" he says, laughing, \"and the youngest gets the wind.\"",
+    lines: {
+      take: "Swap places with the youngest and sleep in the wind.",
+      spare: "Sleep in the warm ring and leave the youngest to the wind.",
+    },
+  },
+  Capricorn: {
+    text: "The old cobbler has cut the last of his leather into a pair of boots. His apprentice has been barefoot since the first snow, and the cobbler sets the boots before you instead. \"The road is colder than my workshop,\" he says.",
+    lines: {
+      take: "Set the boots by the apprentice's bare feet.",
+      spare: "Lace the boots on in front of the apprentice.",
+    },
+  },
+  Aquarius: {
+    text: "At the year's turning feast a young cupbearer pours hot cider down the long table from a tilted urn. He pours strictly in order, and the urn will be dry well before the far end. You are seated near the head.",
+    lines: {
+      take: "Pass your cup down to the far end.",
+      spare: "Empty your cup and let the urn run dry.",
+    },
+  },
+  Pisces: {
+    text: "The thaw has flooded the water-meadow, and the ferryman's boat is full once you are in it. A woman holding a goose under each arm is still on the bank. The ferryman leans on his pole and waits to see who will move.",
+    lines: {
+      take: "Climb out and help the woman with the geese aboard.",
+      spare: "Keep your seat and let him push off.",
+    },
+  },
+};

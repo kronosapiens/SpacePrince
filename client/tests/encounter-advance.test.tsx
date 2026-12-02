@@ -317,7 +317,7 @@ describe("encounter advancement", () => {
   it("takes a house choice with the guide open and drops the guide once it is made", () => {
     const prince = createStubPrince();
     const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
-    run.encounter = beginNarrativeEncounter({ run, house: 4, scenarioId: "home-libra-mara" });
+    run.encounter = beginNarrativeEncounter({ run, house: 5, scenarioId: "house-05-scorpio" });
     run.mapsCompleted = 1;
     prince.runs = [run];
     mount(prince);
@@ -332,7 +332,7 @@ describe("encounter advancement", () => {
   it("keeps a house's scene after a choice and leaves on Continue once it has landed, without counting it", () => {
     const prince = createStubPrince({ numRelationalEncounters: 31 });
     const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
-    run.encounter = beginNarrativeEncounter({ run, house: 4, scenarioId: "home-libra-mara" });
+    run.encounter = beginNarrativeEncounter({ run, house: 5, scenarioId: "house-05-scorpio" });
     run.mapsCompleted = 1;
     prince.runs = [run];
     mount(prince);

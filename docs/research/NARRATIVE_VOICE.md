@@ -53,7 +53,7 @@ The other rows count one opening passage.
 The transcriptions were read from accessible page content or full dialogue sections returned by search; these counts were not independently checked against a running game.
 
 On 2026-10-08, the 24 [client prompts](../../client/src/data/narrative-scenarios.ts) ranged from 22 to 38 words, with a median of 30.
-The [existing authoring guidance](../mechanics/ENCOUNTERS.md#9-prose-and-mechanical-copy) already calls for one or two concrete prompt sentences.
+The authoring guidance of the time already called for one or two concrete prompt sentences.
 
 ## What the walking simulator references offer
 

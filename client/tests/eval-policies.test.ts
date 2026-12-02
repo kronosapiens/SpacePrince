@@ -1,9 +1,7 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import * as catalogue from "@/data/narrative-scenarios";
+import { describe, expect, it } from "vitest";
 import { relationalActions, narrativeOptions, snapshot, type Policy, type PlayContext } from "@/eval/play";
 import { forecast, lightPolicy, survivalPolicy } from "@/eval/policies";
-import { A, L, scene as defineScene, trade } from "@/data/narrative/shared";
-import { getScenario, SCENARIOS_BY_HOUSE } from "@/data/narrative-scenarios";
+import { getScenario } from "@/data/narrative-scenarios";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS } from "@/game/data";
 import { beginRelationalEncounter, beginNarrativeEncounter } from "@/game/encounter";
@@ -20,7 +18,6 @@ const context = (prince: Prince, policy: Policy): PlayContext => ({
 });
 
 describe("strategic policies", () => {
-  afterEach(() => vi.restoreAllMocks());
   const prince = createStubPrince();
   // Three candidates of both kinds, on a map whose relational encounters run three turns.
   const run: Run = { ...beginRun(prince.chart, 2, prince.numRelationalEncounters), mapsCompleted: 2 };
@@ -66,14 +63,10 @@ describe("strategic policies", () => {
     const chooser = createStubPrince({ seed: 3 });
     chooser.chart.ascendantSign = "Cancer";
     for (const p of PLANETS) chooser.chart.planets[p].sign = "Aries";
-    const scenario = defineScene("fixture-policy", 4, "Libra", "A job offers two shifts or an exit.", [
-      trade("finish", "Work the full shift.", [A("chosen", 48), L(48)]),
-      trade("rough", "Work a short shift.", [A("chosen", 24), L(24)]),
-      trade("sleep", "Decline the work.", []),
-    ]);
-    vi.spyOn(catalogue, "getScenario").mockReturnValue(scenario);
+    // House VI, in Sagittarius here: take the tension for Press, or expend Light to be spared it.
+    const scenario = getScenario("house-06-sagittarius");
     const scene = (state: (r: Run) => void): Run => {
-      const r = beginRun(chooser.chart, 1, chooser.numRelationalEncounters);
+      const r = { ...beginRun(chooser.chart, 1, chooser.numRelationalEncounters), light: 120 };
       for (const p of PLANETS) r.state[p].tension = 0;
       state(r);
       return { ...r, encounter: beginNarrativeEncounter({ run: r, house: scenario.house, scenarioId: scenario.scenarioId }) };
@@ -82,15 +75,15 @@ describe("strategic policies", () => {
       policy.narrative(context(chooser, policy), r, narrativeOptions(r, chooser, scenario));
 
     const fresh = scene(() => {});
-    expect(choose(survivalPolicy, fresh)).toMatchObject({ optionId: "sleep" });
-    expect(choose(lightPolicy, fresh)).toMatchObject({ optionId: "finish" });
+    expect(choose(survivalPolicy, fresh)).toMatchObject({ optionId: "spare" });
+    expect(choose(lightPolicy, fresh)).toMatchObject({ optionId: "take" });
 
-    // Saturn is the last lit planet, and finishing would combust it exactly.
+    // Saturn is the last lit planet, and taking the tension would combust it.
     const lastLight = scene((r) => {
       for (const p of PLANETS) r.state[p].tension = getEffectiveStatsFromPlacement(chooser.chart.planets[p]).resolve;
-      r.state.Saturn.tension -= 48;
+      r.state.Saturn.tension -= 12;
     });
-    expect(choose(lightPolicy, lastLight)).toEqual({ optionId: "rough", selection: { chosen: "Saturn" } });
+    expect(choose(lightPolicy, lastLight)).toEqual({ optionId: "spare", selection: {} });
   });
 
   it("ranks relational actions by each strategy's criteria", () => {
@@ -127,7 +120,7 @@ describe("strategic policies", () => {
 
   it("uses run gains when selecting planets and valuing narrative growth", () => {
     const chooser = createStubPrince();
-    chooser.chart.ascendantSign = "Libra";
+    chooser.chart.ascendantSign = "Aquarius"; // House XII holds Capricorn
     for (const p of PLANETS) chooser.chart.planets[p].sign = "Aries";
     Object.assign(chooser.chart.planets.Saturn, { sign: "Capricorn", dignity: "Domicile" });
     const r = beginRun(chooser.chart, 1, chooser.numRelationalEncounters);
@@ -136,19 +129,19 @@ describe("strategic policies", () => {
     const relational = beginRelationalEncounter({ run: r, opponentSeed: 5, lifetimeRelationalEncounterCount: chooser.numRelationalEncounters });
     expect(relationalActions(r, chooser.chart, relational).map(a => a.planet)).toEqual(["Moon", "Moon"]);
 
-    const scenario = getScenario("home-capricorn-salting");
-    r.encounter = beginNarrativeEncounter({ run: r, house: 4, scenarioId: scenario.scenarioId });
-    const options = narrativeOptions(r, chooser, scenario).filter(({option}) => ["salt", "hang"].includes(option.id));
+    // Saturn in the house eases its terms to 12 tension for 12 Composure, so the
+    // Moon keeps what it has; sparing it would cost the Light.
+    const scenario = getScenario("house-12-capricorn");
+    r.light = 48;
+    r.encounter = beginNarrativeEncounter({ run: r, house: 12, scenarioId: scenario.scenarioId });
     const play = { ...context(chooser, survivalPolicy), rng: () => 0.99 };
-    expect(survivalPolicy.narrative(play, r, options)).toEqual({ optionId: "salt", selection: { chosen: "Moon" } });
+    expect(survivalPolicy.narrative(play, r, narrativeOptions(r, chooser, scenario))).toEqual({ optionId: "take", selection: { chosen: "Moon" } });
     expect(snapshot(r).gains.Moon.resolve).toBe(12);
   });
 
   it("routes by forecasting each candidate's encounter", () => {
-    // Fix the authored offer so this policy test remains independent of which
-    // scene the expanding catalogue would randomly select.
-    const useMara = (r: Run): Run => {
-      r.seenScenarioIds = SCENARIOS_BY_HOUSE[4]!.filter((s) => s.sign === "Libra" && s.scenarioId !== "home-libra-mara").map((s) => s.scenarioId);
+    // Every house on the map is the Fourth, an angle: it brings a planet back or lets you leave.
+    const useHome = (r: Run): Run => {
       for (const [id, content] of Object.entries(r.map.rolledNodes)) {
         if (content.kind === "narrative") r.map.rolledNodes[id] = { kind: "narrative", house: 4 };
       }
@@ -158,7 +151,7 @@ describe("strategic policies", () => {
     const at = (mapsCompleted: number, tension: (p: PlanetName) => number): Run => {
       const r = { ...beginRun(prince.chart, 133, prince.numRelationalEncounters), mapsCompleted };
       for (const p of PLANETS) r.state[p].tension = tension(p);
-      return useMara(r);
+      return useHome(r);
     };
     const clean = at(0, () => 0);
     const ids = eligibleNext(clean.map.graph, clean.map.currentNodeId, clean.map.visitedNodeIds);
@@ -170,14 +163,14 @@ describe("strategic policies", () => {
     const spent = at(2, (p) => resolve(p) - (p === "Moon" ? 1 : 0));
     expect(route(survivalPolicy, spent)).toBe("3C");
     expect(route(lightPolicy, spent)).toBe("3C");
-    // With no tension every candidate is survived. The scene offers recovery
-    // for survival; its Light for accepting a burden (768 over the samples)
-    // falls short of the Venus-ruled encounter at 2L (810).
+    // With no tension every candidate is survived. The house changes nothing,
+    // which survival prefers; it generates no Light, so Light takes the
+    // Venus-ruled encounter at 2L.
     expect(route(survivalPolicy, clean)).toBe("3C");
     expect(route(lightPolicy, clean)).toBe("2L");
 
     // Two scenes forecast alike; survival takes the one nearer the map's exit.
-    const tied = useMara(beginRun(prince.chart, 61, prince.numRelationalEncounters));
+    const tied = useHome(beginRun(prince.chart, 61, prince.numRelationalEncounters));
     const estimate = (id: string) => forecast(context(prince, survivalPolicy), tied, id);
     expect(estimate("2R")).toEqual(estimate("3C"));
     expect(survivalPolicy.route(context(prince, survivalPolicy), tied, ["3C", "2R"])).toBe("3C");

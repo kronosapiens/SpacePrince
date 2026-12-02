@@ -1,368 +1,88 @@
-import type { NarrativeScenario } from "@/game/narrative";
-import { A, G, L, revival, scene, trade } from "./shared";
+import type { HouseScenes } from "./shared";
 
-export const HOUSE_08_SCENARIOS: NarrativeScenario[] = [
-  scene("transformation-aries-forge", 8, "Aries",
-    "Your arms ache beside the dead smith's last firing. The little sun inside his forge must be extinguished before the sale, but his apprentice has one piece unfinished. She offers its finishing wage or a paid lesson at the cool bench. Her hammer is warm where his hand once held it.", [
-      trade("work", "Finish the piece through the long hammering for its wage.", [A("chosen", 36), L(168)]),
-      trade("stroke", "Buy a supported lesson in his strongest stroke at the cool bench.", [G("chosen", "affliction", 24)], { cost: 48 }),
-      trade("cold", "Set down the hammer with the firing's strain still in your arms.", [A("chosen", 12)]),
-    ]),
-  scene("transformation-aries-unfinished-race", 8, "Aries",
-    "The runner's widow meets you at the hill course with his unused entry purse. The starting gate still knows his name. She asks whether you will run it today. “You can take the corners differently,” she adds. “He always thought slowing down was an insult to the road.”", [
-      trade("run", "Run the hard hill course for the purse she offers.", [A("chosen", 24), L(60)]),
-      trade("sit", "Sit with her beside the waiting gate.", [A("chosen", -12)]),
-      trade("return", "Leave the purse and the course in her hands.", []),
-    ]),
-  scene("transformation-aries-cut-cord", 8, "Aries",
-    "The heirs begin measuring the tent before you have folded your sleeping blanket. Its living canvas stretches away from the scissors. Your final lodging bill is due; the keeper accepts coins or dismantling work. One heir offers wages for clearing the whole camp after that debt is settled.", [
-      trade("shelter", "Pay the lodging bill and leave before the cutting begins.", [], { cost: 48 }),
-      trade("dismantle", "Dismantle the heavy camp and take the wages left after lodging.", [A("chosen", 36), L(156)]),
-      trade("relinquish", "Strike your own portion of camp to settle the bill.", [A("chosen", 24)]),
-    ]),
-  scene("transformation-aries-first-flame", 8, "Aries",
-    "The funeral keeper offers you the taper, then admits this is her first rite without her teacher. She has his notes and all the right words. You see her glance toward his empty place. Beside the return bowl lie the ceremony's fee dish and wages for a long tending watch.", [
-      trade("tend", "Keep the hot tending watch for its offered wage.", [A("chosen", 24), L(60)]),
-      trade("stand", "Stand beside her while she lights the first flame.", []),
-      revival("Pay for the return and speak a name over the bowl."),
-    ]),
-  scene("transformation-aries-smashed-lock", 8, "Aries",
-    "The creditor has broken open the surrendered chest when its owner arrives with the key. You watch her set it beside the splintered lock. A small balance remains; the creditor offers a carrying fee if the contents are divided now. Neither document mentions the smell of cedar escaping into the street.", [
-      trade("carry", "Take the carrying fee and shoulder the chest’s heavy contents.", [A("chosen", 24), L(60)]),
-      trade("settle", "Pay the remaining balance and leave her the chest.", [], { cost: 36 }),
-      trade("refuse", "Take no part in the proposed division.", []),
-    ]),
-  scene("transformation-taurus-orchard", 8, "Taurus",
-    "The orchard has been sold, roots and fruit together. Your unpaid pruning bill lies beside the papers. You may settle it in coins or clearing work; harvesting the hanging crop as well would earn a larger payment. Your aunt turns one pear over, testing its ripeness without choosing a basket.", [
-      trade("fruit", "Pay the pruning bill and close your share in the orchard.", [], { cost: 48 }),
-      trade("harvest", "Clear the cuttings and harvest the full crop for the remaining wages.", [A("chosen", 48), L(192)]),
-      trade("leave", "Clear the heavy cuttings to settle the bill without coins.", [A("chosen", 24)]),
-    ]),
-  scene("transformation-taurus-chair", 8, "Taurus",
-    "The widower gives you his wife's chair, grown from a vine that still leans toward his seat. A dealer waits outside with an offer. When you sit, he adjusts the cushion before asking whether you will take it. The vine has found its old position again, for the moment.", [
-      trade("rest", "Stay in the chair and rest beside him.", [A("chosen", -24)]),
-      trade("sale", "Accept the dealer's price for the chair you were given.", [L(48)]),
-      trade("return", "Give the chair back without asking him to offer it again.", []),
-    ]),
-  scene("transformation-taurus-feast", 8, "Taurus",
-    "The funeral cook warms your plate between her broad palms before filling it. “He hated cold food.” She serves as though the absent guest might still inspect the portions. Farther down the table, dishes have stopped moving between people. The food remains warm enough to pass, whether anyone finds words or not.", [
-      trade("seconds", "Eat the full sustaining portion she gives you.", [A("chosen", -36)]),
-      trade("pass", "Pass the dishes until everyone at the table has a share.", [A("allUnlocked", -12)]),
-      trade("thanks", "Thank her and leave the warmed plate for another guest.", []),
-    ]),
-  scene("transformation-taurus-bull", 8, "Taurus",
-    "The estate's old bull leans against the rope in your hands. His groom has gone to the buyer with the empty harness. You stand between the hard short road and a longer grassy one, each with its delivery fee. A hired drover waits while the bull keeps choosing the grass.", [
-      trade("short", "Lead him down the hard short road for its fee.", [A("chosen", 24), L(96)]),
-      trade("grass", "Take the full grassy route for the larger payment.", [A("chosen", 36), L(168)]),
-      trade("decline", "Pay the waiting drover to take over the pulling rope.", [], { cost: 48 }),
-    ]),
-  scene("transformation-taurus-cellar", 8, "Taurus",
-    "The wine shop's last bottle stands open between its separating owners. You have a settlement waiting beside it. One offers coins; the other offers your share as a long cup at their table. Their argument about the chairs is finally over, leaving three places to sit among the packed crates.", [
-      trade("cash", "Take the counted money and close the account.", [L(48)]),
-      trade("bottle", "Choose the bottle's warmth and linger at their table.", [A("chosen", -24)]),
-      trade("release", "Leave them both your share and the open bottle.", []),
-    ]),
-  scene("transformation-gemini-two-wills", 8, "Gemini",
-    "One will speaks from a little cylinder; the other lies on paper and disagrees. The executors have finished your copy of the account anyway. Its bill must be paid in coins or indexing work. You can earn more by carrying the heavy archive once the copying debt is covered.", [
-      trade("cash", "Pay the copying bill and take the finished account.", [], { cost: 48 }),
-      trade("papers", "Index the conflicting instructions through the long cramped session.", [A("chosen", 24), G("chosen", "luck", 24)]),
-      trade("waive", "Carry the archive and collect the wages left after the bill.", [A("chosen", 36), L(168)]),
-    ]),
-  scene("transformation-gemini-last-letter", 8, "Gemini",
-    "The courier's final delivery is a recipe annotated with rude jokes. His sister has cooked it for the vigil and asks you to read during the paid night watch. You smell the warm dish behind her. “I followed everything except the comment about the mayor,” she says. “That needed no salt.”", [
-      trade("vigil", "Keep the cold vigil and read the letter through the night.", [A("chosen", 24), L(60)]),
-      trade("supper", "Share the warm dish she made from his instructions.", [A("chosen", -24)]),
-      trade("letter", "Return the folded letter without reading it aloud.", []),
-    ]),
-  scene("transformation-gemini-parting-act", 8, "Gemini",
-    "The conjurers divide their props around you, but one illusion requires both pairs of hands. They explain it without their usual interruptions. You may learn a part or earn a share of the final show by carrying its heavy cabinet. Inside the cabinet, two painted doors still open onto the same place.", [
-      trade("learn", "Learn one half of the illusion from its departing makers.", [G("chosen", "luck", 12)]),
-      trade("show", "Carry the cabinet through the final show for a share.", [A("chosen", 24), L(60)]),
-      trade("watch", "Watch the farewell without joining its arrangements.", []),
-    ]),
-  scene("transformation-gemini-book-sale", 8, "Gemini",
-    "Your shoulders ache beneath the dead scholar's metal-bound books. His student keeps withdrawing the smallest volumes from the sale pile. The dealer offers a full carrying wage or a paid hour of study at the quiet table. You see the student hesitate over another book too light to explain its weight.", [
-      trade("read", "Buy the quiet hour and study a volume at the table.", [G("chosen", "luck", 24)], { cost: 48 }),
-      trade("carry", "Carry the remaining heavy lot through the closing turn.", [A("chosen", 36), L(156)]),
-      trade("leave", "Put down the books with the ache of the earlier loads.", [A("chosen", 12)]),
-    ]),
-  scene("transformation-gemini-answering-voice", 8, "Gemini",
-    "At the return ceremony, two mourners disagree about the missing person's laugh. You hear one make it bright and high, the other low and nearly silent. The keeper asks only for a name. A quiet room is available for a separate fee, beyond the sounds they both want back.", [
-      revival("Pay the keeper and use the missing person’s name to call them back."),
-      trade("room", "Buy the quiet room and rest beyond the competing memories.", [A("chosen", -36)], { cost: 48 }),
-      trade("listen", "Listen without selecting one remembered voice over the other.", []),
-    ]),
-  scene("transformation-cancer-receipt", 8, "Cancer",
-    "The widow brings a receipt for a passage you once took. On the back, her husband listed ports he hoped to show her. You find two crossed out and several crowded into the margin. She has brought a chart large enough for all of them, including the places he ran out of paper for.", [
-      trade("chart", "Study the chart with her and trace the ports in his handwriting.", [G("chosen", "luck", 12)]),
-      trade("receipt", "Return the receipt without opening the chart today.", []),
-    ]),
-  scene("transformation-cancer-bedroom", 8, "Cancer",
-    "The drowned sailor's bed presses into your shoulder on the narrow stair. His mother keeps placing his wet boots beneath it, wherever it goes. The keeper offers the clearing wage or a porter's fee to take over. She asks about calling him back, one hand following the moving bedrail.", [
-      revival("Pay for his return and leave the boots ready by the bed."),
-      trade("clear", "Complete the paid clearing, carrying the heavy furnishings down.", [A("chosen", 36), L(168)]),
-      trade("sit", "Lower the bed onto the landing through a deep strained crouch.", [A("chosen", 24)]),
-      trade("porter", "Hire the porter to take the weight and finish the clearing.", [], { cost: 48 }),
-    ]),
-  scene("transformation-cancer-tureen", 8, "Cancer",
-    "Three relatives want the dented soup pot, and none has claimed the silver. You watch them take turns holding its wired handle. The executor offers the silver's sale value as your share. The cook proposes one last paid meal from the pot, before someone has to say whose cupboard will hold it.", [
-      trade("silver", "Take the silver's sale value as your portion.", [L(48)]),
-      trade("soup", "Buy a nourishing last meal from the old soup pot.", [A("chosen", -36)], { cost: 48 }),
-      trade("division", "Leave your claim out of the household’s division.", []),
-    ]),
-  scene("transformation-cancer-shoreline", 8, "Cancer",
-    "The tide reaches your knees before the warehouse settlement is counted. The merchant holds your smaller purse above the water and offers much more for hauling the stock upstairs. You can wade out with the money, or pay for the waiting boat. The stairs disappear one ordinary step at a time.", [
-      trade("cash", "Take the smaller settlement and wade through the cold water.", [A("chosen", 24), L(60)]),
-      trade("stock", "Haul all the remaining stock upstairs for the larger closing fee.", [A("chosen", 48), L(192)]),
-      trade("refuse", "Buy boat passage and leave the settlement with the merchant.", [], { cost: 48 }),
-    ]),
-  scene("transformation-cancer-lullaby", 8, "Cancer",
-    "The mortuary attendant folds linen to a tune your nurse once sang. You know where your version stopped; she knows another verse. She asks before beginning it. A comfortable chair stands by her work, while the waiting families sit on bare benches that can be furnished for a fee.", [
-      trade("chair", "Rest in the chair and listen to the verse she remembers.", [A("chosen", -24)]),
-      trade("common", "Pay for cushions and warmth for the waiting families.", [A("allUnlocked", -24)], { cost: 72 }),
-      trade("go", "Leave her quietly humming beside the linen.", []),
-    ]),
-  scene("transformation-leo-crown", 8, "Leo",
-    "The festival king left you a wooden crown too large for his coffin. The undertaker has tried every angle. His sister begins to laugh, then asks you for a cloth. A dealer wants its gold leaf; the procession keeper offers a carrying fee for letting it make one more oversized entrance.", [
-      trade("leaf", "Sell the crown's gold leaf as your bequest.", [L(36)]),
-      trade("carry", "Bear the oversized crown through the procession for its fee.", [A("chosen", 24), L(60)]),
-      trade("grave", "Set the crown beside the grave without taking payment.", []),
-    ]),
-  scene("transformation-leo-lioncloth", 8, "Leo",
-    "The hunter's pelt covers the bed where he died, arranged to make the room look triumphant. You see his sister pull it back. “He wanted the plain blanket.” The executor offers your share of the pelt's sale; the undertaker names the price of the unadorned burial she is asking for.", [
-      trade("plain", "Pay for the plain burial his sister requests.", [], { cost: 48 }),
-      trade("pelt", "Take your share of the valuable pelt's sale.", [L(48)]),
-      trade("sister", "Leave both the decision and the share with her.", []),
-    ]),
-  scene("transformation-leo-last-bow", 8, "Leo",
-    "The retiring actor leans his whole weight onto your arm after the final bow. His painted antlers tilt as the audience asks for more. He wants the front door. The manager offers an escort fee or a hired carrying chair; behind you, a bench waits across the crowded floor.", [
-      trade("escort", "Support him through the long front exit for the escort fee.", [A("chosen", 24), L(108)]),
-      trade("room", "Hire the chair and let its bearers take his weight.", [], { cost: 48 }),
-      trade("path", "Bear him back across the crowd to the nearest bench.", [A("chosen", 12)]),
-    ]),
-  scene("transformation-leo-summer-watch", 8, "Leo",
-    "You reach the glass garden with the slow procession, clothes clinging in the trapped heat. The ceremonial chair stands where the deceased liked the sun. The keeper offers a full vigil fee, shared tending, or paid shaded support. The flowers have begun to lower their heads without waiting for permission.", [
-      trade("watch", "Stay through the entire hot vigil for its fee.", [A("chosen", 36), L(168)]),
-      trade("shade", "Buy shaded rest and a supported breathing session.", [G("chosen", "resolve", 24)], { cost: 48 }),
-      trade("chair", "Share the outdoor carrying and tending among available hands.", [A("allUnlocked", 12), L(120)]),
-      trade("leave", "Leave after the procession with its heat still in your body.", [A("chosen", 12)]),
-    ]),
-  scene("transformation-leo-nameplate", 8, "Leo",
-    "The kitchen's silver nameplate bears the benefactor who paid for its first meals. You can take a larger settlement if it goes into the melting pot. Keeping it leaves a smaller share and supper with the remaining staff. The executor reads both figures; behind him, someone begins ladling soup.", [
-      trade("melt", "Send the plate to the melting pot and take the full settlement.", [L(72)]),
-      trade("keep", "Keep the plate, accept the smaller share, and stay for supper.", [L(24), A("chosen", -24)]),
-      trade("claim", "Withdraw your claim to the settlement.", []),
-    ]),
-  scene("transformation-virgo-inventory", 8, "Virgo",
-    "Your legs have stiffened beside the estate's counting table when the wall unfolds another cupboard. The executor opens her ledger to a fresh page. She offers the full sorting wage or a hired clerk to finish your place. You have counted every empty jar; the cupboards keep contributing more emptiness.", [
-      trade("fee", "Hire the clerk to complete the inventory in your place.", [], { cost: 48 }),
-      trade("count", "Stay through the full count and sort the last heavy stores.", [A("chosen", 36), L(156)]),
-      trade("list", "End your counting with the stiffness already in your legs.", [A("chosen", 12)]),
-    ]),
-  scene("transformation-virgo-remedies", 8, "Virgo",
-    "The herbalist's assistant lays out the last treatments prepared before her death. Each label carries a date and the same instruction to use it soon. You can take a complete treatment or divide the smaller portions. The assistant smooths one label, then opens the jar instead of saving it again.", [
-      trade("whole", "Accept a complete restorative treatment while it is still useful.", [A("chosen", -36)]),
-      trade("share", "Share the smaller preparations among the waiting people.", [A("allUnlocked", -12)]),
-      trade("decline", "Leave the treatments for whoever comes next.", []),
-    ]),
-  scene("transformation-virgo-corrected-name", 8, "Virgo",
-    "Your fingers ache around the chisel correcting the memorial. Every employment record called her Mera; the letters her son holds say Mira. The cutter offers to finish and teach from the bench for a fee. You have removed the wrong vowel, leaving a small clean space in the stone.", [
-      trade("pay", "Pay the cutter to finish while you study his precise strokes.", [G("chosen", "luck", 24)], { cost: 48 }),
-      trade("carve", "Carve the remaining letters yourself through the hard handwork.", [A("chosen", 24), G("chosen", "affliction", 24)]),
-      trade("leave", "Set the chisel down with the ache of the first cuts.", [A("chosen", 12)]),
-    ]),
-  scene("transformation-virgo-last-account", 8, "Virgo",
-    "The steward's last account excludes her own final wage. “I didn't finish everything.” You can see every other expense in its proper place. She offers the full purse, then uncovers supper for two. The ledger has room for the missing line; her hand stays on the edge of the page.", [
-      trade("settled", "Accept the full purse she has counted out.", [L(48)]),
-      trade("wage", "Set aside her wage and share supper with the smaller balance.", [L(12), A("chosen", -24)]),
-      trade("release", "Leave her the whole purse and close the account.", []),
-    ]),
-  scene("transformation-virgo-washed-linen", 8, "Virgo",
-    "The return attendant asks which linen the missing person would sleep in. You look past ceremonial robes to the soft pile she has warmed. “Some people kick everything off,” she adds, without disapproval. The return rite and a quiet resting treatment have separate prices; folding the cloth costs nothing.", [
-      revival("Pay for the return and choose something comfortable for their sleep."),
-      trade("rest", "Buy the quiet treatment beside the warmed linen.", [A("chosen", -36)], { cost: 48 }),
-      trade("fold", "Fold the cloth with her without requesting a return.", []),
-    ]),
-  scene("transformation-libra-scales", 8, "Libra",
-    "The heirs have agreed equal shares of every possession except the little dog, which keeps changing laps. You have a cash portion ready. Both ask you to settle the dog. The cook offers a shared meal for a fee, while the creature settles briefly with whoever has stopped pointing.", [
-      trade("cash", "Take your counted share in coins.", [L(36)]),
-      trade("meal", "Buy supper for everyone and let the discussion rest.", [A("allUnlocked", -24)], { cost: 72 }),
-      trade("dog", "Decline to allot the dog's affection between them.", []),
-    ]),
-  scene("transformation-libra-farewell-price", 8, "Libra",
-    "The separating couple has priced every object in the room, but neither knows how to price the hour you spent helping. They offer coins or supper from the last unpacked cupboard. You see your name on the list between a lamp and a mirror, with a generous space for the answer.", [
-      trade("payment", "Accept their small payment for your help.", [L(24)]),
-      trade("supper", "Take a comfortable supper in place of the coins.", [A("chosen", -24)]),
-      trade("gift", "Leave your help as a gift and the space unnumbered.", []),
-    ]),
-  scene("transformation-libra-two-processions", 8, "Libra",
-    "Your shoulder is beneath the bier when another funeral reaches the narrow gate. Each family asks the other to go first. The bearers begin to shake beneath this courtesy. The keeper offers wages for the longer route or hired stands; setting the weight down unaided means a deep crouch.", [
-      trade("carry", "Carry your share around the full long route for its wage.", [A("chosen", 36), L(168)]),
-      trade("pause", "Hire the stands and release the weight with the other bearers.", [], { cost: 48 }),
-      trade("wait", "Lower the bier carefully through the strained crouch.", [A("chosen", 24)]),
-    ]),
-  scene("transformation-libra-portrait-share", 8, "Libra",
-    "The double portrait follows you with two painted pairs of eyes. Its surviving owners each want the other person's half. You hold a small claim on the whole; a dealer offers to buy it intact. The cutter waits with his knife lowered, while both painted faces continue looking across the proposed division.", [
-      trade("sale", "Sell the intact portrait through the dealer and take your share.", [L(60)]),
-      trade("separate", "Pay to separate it carefully as the two owners request.", [], { cost: 36 }),
-      trade("claim", "Surrender your claim and leave them the whole painting.", []),
-    ]),
-  scene("transformation-libra-equal-lamps", 8, "Libra",
-    "The lamps for the waiting families are identical and give no warmth. You have stood beside yours until the cold reaches your bones. One family paid for the heated window seat. The keeper offers a return rite or rented blankets and firm supports for the common benches, naming each price separately.", [
-      revival("Pay for the return and speak the name beside the lamp."),
-      trade("common", "Hire blankets and a firm backrest for supported warmth.", [G("chosen", "resolve", 24)], { cost: 48 }),
-      trade("vigil", "End the wait and leave with the cold already borne.", [A("chosen", 24)]),
-    ]),
-  scene("transformation-scorpio-sealed-room", 8, "Scorpio",
-    "The executor follows you into the sealed room, then steps back from the spoiled preserves. You have already lifted the first heavy jar. Labels promise winters their owner did not live to see. Clearing the doorway earns a smaller settlement; clearing everything earns more, and hired cleaners can take over.", [
-      trade("clean", "Clear the doorway with its heavy jars for the smaller share.", [A("chosen", 24), L(84)]),
-      trade("jars", "Carry every spoiled jar out for the full closing payment.", [A("chosen", 36), L(168)]),
-      trade("leave", "Pay the cleaners to take the room and its weight from you.", [], { cost: 48 }),
-    ]),
-  scene("transformation-scorpio-last-question", 8, "Scorpio",
-    "The man who accused you died before your meeting. His companion brings the fee he set aside and the folded question he meant to ask. You may take the money or use it for rest beside the vigil. She has been told how to settle the appointment, but not where to put its answer.", [
-      trade("fee", "Accept the money and give her the answer he requested.", [L(36)]),
-      trade("rest", "Use the fee for a long quiet rest beside the vigil.", [A("chosen", -24)]),
-      trade("together", "Leave the folded question and the money together.", []),
-    ]),
-  scene("transformation-scorpio-root", 8, "Scorpio",
-    "You have dug beside the dead grower's daughter until the root lies white above the soil. It still holds the old tree. She offers the finishing wage, then notices your shaking arms. Hired workers wait beyond the pit with resting supports; her hands remain around the spade she meant to share.", [
-      trade("dig", "Finish the stubborn deep digging beside her for its wage.", [A("chosen", 36), L(168)]),
-      trade("hands", "Hire the waiting workers and take their supported resting place.", [G("chosen", "resolve", 24)], { cost: 48 }),
-      trade("hers", "Put the spade down with the exertion already in your arms.", [A("chosen", 12)]),
-    ]),
-  scene("transformation-scorpio-black-bowl", 8, "Scorpio",
-    "The keeper rinses the black return bowl beneath a little pump. A grain of rice comes free; someone has brought a whole dinner for a person not yet here. You are offered the return rite or the paid cold watch. She dries the bowl without asking which absence brought you.", [
-      revival("Pay for the return and speak a name over the clean water."),
-      trade("watch", "Keep the long cold watch for its wage.", [A("chosen", 24), L(60)]),
-      trade("bowl", "Leave the empty bowl ready for the next visitor.", []),
-    ]),
-  scene("transformation-scorpio-hidden-purse", 8, "Scorpio",
-    "Your departed partner has left two purses, one marked settlement and one apology. You open them to find equal sums. The messenger says you may take one; the inn will exchange either for a quiet room. Nothing in the instructions explains why the same money needed two different names.", [
-      trade("money", "Take the purse offered as settlement.", [L(36)]),
-      trade("apology", "Take the purse offered as apology.", [L(36)]),
-      trade("room", "Exchange either purse for a quiet restorative room.", [A("chosen", -24)]),
-      trade("terms", "Leave both labeled purses with the messenger.", []),
-    ]),
-  scene("transformation-sagittarius-ashes", 8, "Sagittarius",
-    "The urn has stiffened your shoulders by the time you reach the named hill. The traveler's friend points to the next ridge and suggests he meant that view instead. You can earn more by carrying farther, buy warm supported rest at this shrine, or set the urn down here.", [
-      trade("farther", "Shoulder the urn again and cross the farther ridge for her larger fee.", [A("chosen", 48), L(192)]),
-      trade("shrine", "Buy warmth and supported stretching at this shrine.", [G("chosen", "resolve", 24)], { cost: 48 }),
-      trade("friend", "Lower the urn here and leave with the climb's strain.", [A("chosen", 12)]),
-    ]),
-  scene("transformation-sagittarius-saddle-sale", 8, "Sagittarius",
-    "The horsewoman left you the value of her saddle or a lesson with the pupil she trained. You find him waiting with a patient mount and the counted money. His hands rest where hers wore the leather smooth. “She said to let you choose before I started recommending things.”", [
-      trade("money", "Take the saddle's sale value from his hand.", [L(48)]),
-      trade("lesson", "Work through the demanding riding lesson she arranged.", [A("chosen", 12), G("chosen", "affliction", 12)]),
-      trade("keep", "Leave the saddle and the money with her pupil.", []),
-    ]),
-  scene("transformation-sagittarius-wager-settled", 8, "Sagittarius",
-    "The valley is longer than you claimed, and the survey has returned after your rival's funeral. His companions show you both sides of the wager. They accept coins or a carrying turn to settle yours. A full survey with the heavy equipment would earn wages beyond that old argument.", [
-      trade("share", "Pay the lost wager and close it here.", [], { cost: 48 }),
-      trade("measure", "Carry the equipment through the full survey for the remaining wage.", [A("chosen", 48), L(192)]),
-      trade("release", "Take the shorter heavy turn to settle the wager through work.", [A("chosen", 24)]),
-    ]),
-  scene("transformation-sagittarius-empty-map", 8, "Sagittarius",
-    "The caravan master sells his familiar route between moons and keeps the blank chart. You can buy a practical lesson from the marked one or earn wages carrying his last packed loads. He folds the empty sheet into his coat. “I've spent enough years knowing where I'll sleep.”", [
-      trade("route", "Buy his practical lesson in the familiar route.", [G("chosen", "luck", 12)], { cost: 48 }),
-      trade("loads", "Carry the final heavy loads for his closing wage.", [A("chosen", 24), L(60)]),
-      trade("farewell", "Wish him well and leave the empty chart with him.", []),
-    ]),
-  scene("transformation-sagittarius-feast-road", 8, "Sagittarius",
-    "The roadside funeral welcomes strangers by asking for a memory of the dead traveler. You arrive as another guest admits having none. His son unfolds a map. “Then tell us where you've been.” His sister shifts the plates to make a place; the welcome has survived the missing acquaintance.", [
-      trade("table", "Say you never met him and accept the warm meal.", [A("chosen", -24)]),
-      trade("roads", "Compare the roads you know with his son over the map.", [G("chosen", "luck", 12)]),
-      trade("greeting", "Offer an honest greeting and continue along the road.", []),
-    ]),
-  scene("transformation-capricorn-tools", 8, "Capricorn",
-    "The miner's daughter has polished the broken tools as carefully as the sound ones. She asks you to choose before she puts them away again. A buyer offers money; the unfinished stone bench offers a use for the chisel. You can still see where her father's last stroke ended.", [
-      trade("sale", "Take the buyer's price for the usable tools.", [L(48)]),
-      trade("bench", "Practice the hard strokes needed to complete the bench.", [A("chosen", 12), G("chosen", "affliction", 12)]),
-      trade("together", "Leave the whole set together with his daughter.", []),
-    ]),
-  scene("transformation-capricorn-winter-grave", 8, "Capricorn",
-    "The funeral cart has left you beside ground frozen harder than the keeper expected. He offers the digging wage. Behind him, a warm room rents by the hour; below, the road home runs white and steep. The family holds its gloves between the unfinished grave and the unopened door.", [
-      trade("dig", "Break the frozen ground through the long paid digging turn.", [A("chosen", 36), L(168)]),
-      trade("room", "Buy the warm room and a firm supported resting place.", [G("chosen", "resolve", 24)], { cost: 48 }),
-      trade("privacy", "Give the family privacy and walk down the long cold slope.", [A("chosen", 24)]),
-    ]),
-  scene("transformation-capricorn-pension", 8, "Capricorn",
-    "The retired steward counts his last payment while his colleagues wait with supper. A congratulation makes him begin again. You watch him shift one stack to make room when a dish is finally placed beside the coins. He wants to know what he has before enjoying what they brought.", [
-      trade("count", "Help complete the careful count before eating.", [G("chosen", "resolve", 12)]),
-      trade("table", "Bring the dishes close and share supper around the coins.", [A("allUnlocked", -12)]),
-      trade("finish", "Let him finish counting in his own time.", []),
-    ]),
-  scene("transformation-capricorn-boundary-stone", 8, "Capricorn",
-    "Your back tightens above the half-buried boundary stone. Enough of the old mark shows for a small settlement; exposing all of it would bring more. Your aunt lays down the lever. A surveyor offers to finish and explain the inscription while you sit, naming the price before touching your tools.", [
-      trade("settle", "Clear the short remaining strip and take the smaller settlement.", [A("chosen", 24), L(84)]),
-      trade("stone", "Dig and lever the whole stone free for the larger payment.", [A("chosen", 48), L(192)]),
-      trade("clear", "Pay the surveyor to finish and teach you the boundary marks.", [G("chosen", "luck", 24)], { cost: 48 }),
-    ]),
-  scene("transformation-capricorn-night-fire", 8, "Capricorn",
-    "The widow keeps the return fire on the longest night, carrying wood across the frozen yard between names. You may pay to call someone back or take the night's paid watch. She asks only that you bring no name belonging to someone who asked to remain gone. Frost whitens the outer latch.", [
-      revival("Pay the keeper and speak a name into the return fire."),
-      trade("watch", "Keep the long cold watch and carry its wood for the wage.", [A("chosen", 24), L(60)]),
-      trade("leave", "Leave the fire and its names in her care.", []),
-    ]),
-  scene("transformation-aquarius-water-share", 8, "Aquarius",
-    "The engineer left equal rights to the warm spring to his apprentices. You find them agreeing about the water and arguing about the single bucket. Your share can be sold or used for a common bath. Steam rises past their measurements, freely occupying a space nobody thought to divide.", [
-      trade("sell", "Sell your water share to the waiting bathkeeper.", [L(36)]),
-      trade("bath", "Use your share for a warm bath everyone can join.", [A("allUnlocked", -12)]),
-      trade("claim", "Give up your claim and leave the bucket with them.", []),
-    ]),
-  scene("transformation-aquarius-model", 8, "Aquarius",
-    "Your arm shakes at the dead scholar's heavy model of the heavens. Her student has asked for one last orbit before the family dismantles it. You can take the moving wage or buy a lesson using its fixed support. The little planets continue slowly, without noticing which hand is tired.", [
-      trade("hour", "Buy the supported lesson and practice the model's steady movements.", [G("chosen", "resolve", 24)], { cost: 60 }),
-      trade("dismantle", "Dismantle and carry the heavy rings down for the closing wage.", [A("chosen", 36), L(168)]),
-      trade("leave", "Release the crank with the strain of its last orbit.", [A("chosen", 12)]),
-    ]),
-  scene("transformation-aquarius-no-speech", 8, "Aquarius",
-    "The funeral instructions ask for silence. You notice a folded speech beneath nearly every coat. The keeper offers a private room where the pages can be read, or blankets for the common courtyard, each at a price. One mourner smooths her paper without unfolding it, keeping something prepared for someone absent.", [
-      trade("room", "Buy the quiet room, read the waiting pages, and take your rest.", [A("chosen", -24)], { cost: 36 }),
-      trade("blankets", "Pay for blankets and share the courtyard's silent warmth.", [A("allUnlocked", -12)], { cost: 48 }),
-      trade("silence", "Remain in the courtyard without breaking its silence.", []),
-    ]),
-  scene("transformation-aquarius-rooftop", 8, "Aquarius",
-    "The observatory's last lens rests across your forearms on the roof landing. Its partners have divided the instruments and now need them moved. They offer the full carrying fee; hired porters wait below. Without the lens, your way down is still the steep outside ladder, shining with old rain.", [
-      trade("carry", "Complete the paid move, bearing the lens through the long descent.", [A("chosen", 48), L(192)]),
-      trade("porters", "Hire the porters to take the lens and guide your descent.", [], { cost: 48 }),
-      trade("division", "Brace the lens on the landing and climb down the steep ladder.", [A("chosen", 24)]),
-    ]),
-  scene("transformation-aquarius-thaw-basin", 8, "Aquarius",
-    "The basin for returns has thawed, and the waiting families warm their hands before the rite. You watch the keeper turn it to admit a child's shorter reach. A heated room offers deeper rest for a fee. For now, no one has to name the missing person to receive a little warmth.", [
-      revival("Pay for the return and speak a name above the thawed water."),
-      trade("room", "Buy a long undisturbed rest in the heated room.", [A("chosen", -36)], { cost: 48 }),
-      trade("warmth", "Warm your hands beside the waiting families before leaving.", [A("chosen", -12)]),
-    ]),
-  scene("transformation-pisces-unclaimed-boat", 8, "Pisces",
-    "You climb into a dead fisher’s boat as the tide tears its rope free. His sister calls from the landing: one last circuit before she sells it, for his old fee. A towboat waits upstream. Below the clear water, the drowned town’s windows begin to glow.", [
-      trade("row", "Row his full circuit against the tide and take her fee.", [A("chosen", 48), L(192)]),
-      trade("bench", "Hire the towboat to bring you and the boat back.", [], { cost: 48 }),
-      trade("tied", "Row straight against the tide and fasten the boat at the landing.", [A("chosen", 24)]),
-    ]),
-  scene("transformation-pisces-charity-box", 8, "Pisces",
-    "You help empty a sanctuary before it is sold. The last benefactor’s chest contains buttons, each wrapped like a jewel. “For the needy,” reads the lid. The cook snorts and offers soup; a tailor begins counting how many coats she can close.", [
-      trade("buttons", "Sort her a handful of useful buttons and accept her coins.", [L(12)]),
-      trade("soup", "Sit among the packed bowls and eat the cook’s soup.", [A("chosen", -24)]),
-      trade("box", "Close the chest and leave it for the tailor.", []),
-    ]),
-  scene("transformation-pisces-last-cup", 8, "Pisces",
-    "You come to collect your share of a closing inn. Its owner is giving away the drinks his partner counted as stock. Outside, the last shuttle waits. “One more,” he calls. His partner offers you coins or supper, then looks at her untouched glass.", [
-      trade("cash", "Take your share in coins from the till.", [L(24)]),
-      trade("supper", "Take your share as supper at the last occupied table.", [A("chosen", -24)]),
-      trade("round", "Buy this round and ask her to sit with him.", [], { cost: 36 }),
-      trade("forgive", "Leave your share with them and go.", []),
-    ]),
-  scene("transformation-pisces-flood-mark", 8, "Pisces",
-    "You haul a chair upstairs from an inherited house’s flooded rooms. Water streams into your boots. The buyer wants its sound timber and the rest of the furniture stripped. A caretaker offers a heated back brace. Below you, fish nose the family portraits, finding nothing to eat.", [
-      trade("share", "Take the chair’s payment and walk away in your wet clothes.", [A("chosen", 24), L(60)]),
-      trade("salvage", "Saw through the swollen joints and carry out the sound timber.", [A("chosen", 36), L(168)]),
-      trade("decline", "Buy the heated brace and rest your back in its support.", [G("chosen", "resolve", 24)], { cost: 48 }),
-    ]),
-  scene("transformation-pisces-returning-song", 8, "Pisces",
-    "You enter a hall where singing draws the lost home across the sea. The choir leaves one line empty for the returning voice. A child keeps filling it. “I don’t want them to get lost again,” she says. The conductor takes her hand.", [
-      revival("Pay the choir to call someone back across the water."),
-      trade("listen", "Sit with the waiting families and rest through the song.", [A("chosen", -12)]),
-      trade("gap", "Let the next verse pass with its line unfilled.", []),
-    ]),
-];
+export const HOUSE_08_SCENES: HouseScenes = {
+  Aries: {
+    text: "The smith died at his anvil as spring began, and before the burial his son thrusts the hammer at you, handle first. \"Father never struck a bad blow with it,\" he says. \"I never want to hear it again.\"",
+    lines: {
+      take: "Carry the hammer out of the house for him.",
+      spare: "Tell him you won't have it, and leave him holding it.",
+    },
+  },
+  Taurus: {
+    text: "When a beekeeper dies, someone must tell her bees, or they leave the orchard. The keeper here was buried at dawn, and in all her years not one swarm left her. Her husband stands well back from the hives and offers you her veil.",
+    lines: {
+      take: "Put on her veil and tell the bees they're yours.",
+      spare: "Say the bees are his to tell.",
+    },
+  },
+  Gemini: {
+    text: "In May a letter-carrier's heart gave out on the road, and her satchel came home full. Her brother stops you at his gate with it over his shoulder. \"Her letters always got there,\" he says, \"and somebody ought to finish her round.\"",
+    lines: {
+      take: "Shoulder the satchel and set off on her round.",
+      spare: "Tell him the round ended with her.",
+    },
+  },
+  Cancer: {
+    text: "\"None of us can sit in it,\" the eldest granddaughter says, \"so it has to be a guest.\" The grandfather's chair has stood empty by the hearth since the burial. Whoever sits there next, they say, takes up his long luck.",
+    lines: {
+      take: "Sit down in the grandfather's chair.",
+      spare: "Stay on your feet and say it isn't your place.",
+    },
+  },
+  Leo: {
+    text: "All summer a lion-skin cloak has hung on the hunter's doorpost, and now the hunter is dead. He wore it into every thicket and came out of every one. His widow lifts it down for you, staggering under the weight.",
+    lines: {
+      take: "Swing the cloak onto your shoulders, weight and all.",
+      spare: "Step back and say it should stay on the door.",
+    },
+  },
+  Virgo: {
+    text: "In the housekeeper's time nothing in the great house went missing, not so much as a spoon. She is buried now, and her niece holds out the iron ring of keys at arm's length.",
+    lines: {
+      take: "Hang the ring of keys from your belt.",
+      spare: "Close her fingers back over the keys.",
+    },
+  },
+  Libra: {
+    text: "On quarter day the dead mason's sister must give up the yard, and the tools are too heavy to take along. She has weighed it up and chosen you. \"Every arch my sister built is still standing,\" she says.",
+    lines: {
+      take: "Lift the mason's tools from the bench.",
+      spare: "Tell her she has weighed it wrong.",
+    },
+  },
+  Scorpio: {
+    text: "The old soldier came home from all his wars and died at last in his own orchard as the leaves fell. His daughter brings out the battered helmet, mud still in its rim. \"I won't have it watching me from a shelf,\" she says.",
+    lines: {
+      take: "Settle the helmet on your head.",
+      spare: "Tell her to bury it with her father.",
+    },
+  },
+  Sagittarius: {
+    text: "The horse-breaker died in her sleep as the winter winds began. Her dun mare carried her safe through blizzards and floods, and has let no one near since. Her nephew leads the mare to you on a short rope, and the mare does not pull away.",
+    lines: {
+      take: "Get up on the dun mare and ride her out.",
+      spare: "Hand the rope back to her nephew.",
+    },
+  },
+  Capricorn: {
+    text: "A mine took a man, and his lamp came up without him, still burning. Miners say a lamp like that keeps whoever carries it out of harm. His mother has hung it on the gatepost for a passer-by, and will not look at it.",
+    lines: {
+      take: "Take the lamp down from the gatepost.",
+      spare: "Refuse it to his mother's face.",
+    },
+  },
+  Aquarius: {
+    text: "The water-finder's hazel rod lies on the kitchen table, worn pale by his grip. In his hands it found water even on the hilltops, until the frost took him. \"There's no sense burying a thing that works,\" his grandson says, sliding it toward you.",
+    lines: {
+      take: "Close your hand around the hazel rod.",
+      spare: "Slide the rod back to him across the table.",
+    },
+  },
+  Pisces: {
+    text: "A net lies half mended by the fire, where the fisherman left it the night he died. His nets came up full in years when no one else's did. The man who rowed beside him all his life cannot touch it, and asks if you will.",
+    lines: {
+      take: "Gather the half-mended net into your arms.",
+      spare: "Shake your head and leave the net by the fire.",
+    },
+  },
+};

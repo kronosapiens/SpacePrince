@@ -5,10 +5,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EncounterNarrativeScreen } from "@/screens/EncounterNarrative";
 import { beginNarrativeEncounter } from "@/game/encounter";
 import { beginRun } from "@/game/run";
-import { PLANETS } from "@/game/data";
+import { PLANETS, SIGNS } from "@/game/data";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
-import { getScenario } from "@/data/narrative-scenarios";
-import { INTERACTION_SCENE } from "./narrative-fixture";
+import { NARRATIVE_SCENARIOS } from "@/data/narrative-scenarios";
+import type { Prince, Run, SignName } from "@/game/types";
 import { createStubPrince } from "./fixtures";
 import { playUISound } from "@/audio/engine";
 
@@ -17,12 +17,6 @@ vi.hoisted(() => {
   HTMLCanvasElement.prototype.getContext = () => null;
 });
 vi.mock("@/audio/engine", () => ({ playNecessityNote: vi.fn(), setTheme: vi.fn(), playCombust: vi.fn(), playStrike: vi.fn(), playUISound: vi.fn() }));
-
-vi.mock("@/data/narrative-scenarios", async (importOriginal) => {
-  const original = await importOriginal<typeof import("@/data/narrative-scenarios")>();
-  const { INTERACTION_SCENE } = await import("./narrative-fixture");
-  return { ...original, getScenario: (id: string) => id === INTERACTION_SCENE.scenarioId ? INTERACTION_SCENE : original.getScenario(id) };
-});
 
 let root: Root;
 let container: HTMLDivElement;
@@ -45,14 +39,29 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function mount(id: string, prince = createStubPrince(), light = 120) {
-  const scenario = getScenario(id);
-  const run = { ...beginRun(prince.chart, 42, prince.numRelationalEncounters), light };
+/** A Prince whose `house` holds `sign` and whose planets all sit outside it. */
+function princeFor(house: number, sign: SignName = "Libra") {
+  const prince = createStubPrince();
+  prince.chart.ascendantSign = SIGNS[(SIGNS.indexOf(sign) - house + 13) % 12]!;
+  for (const planet of PLANETS) prince.chart.planets[planet].sign = sign === "Aries" ? "Taurus" : "Aries";
+  return prince;
+}
+
+/** Moon and Sun lightly pressed, Mars more, Venus combusted. */
+function injure(run: Run, prince: Prince) {
   run.state.Moon.tension = 10;
   run.state.Sun.tension = 10;
   run.state.Mars.tension = 24;
   run.state.Venus.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Venus).resolve;
-  const encounter = beginNarrativeEncounter({ run, house: scenario.house, scenarioId: id });
+}
+
+function mount(house: number, prince: Prince = princeFor(house), state = injure) {
+  const sign = SIGNS[(SIGNS.indexOf(prince.chart.ascendantSign) + house - 1) % 12]!;
+  const scenario = NARRATIVE_SCENARIOS.find((s) => s.house === house && s.sign === sign)!;
+  const run = { ...beginRun(prince.chart, 42, prince.numRelationalEncounters), light: 120 };
+  for (const planet of PLANETS) run.state[planet].tension = 0;
+  state(run, prince);
+  const encounter = beginNarrativeEncounter({ run, house, scenarioId: scenario.scenarioId });
   run.encounter = encounter;
   const onCommit = vi.fn();
   const render = (nextRun = run) => {
@@ -64,7 +73,7 @@ function mount(id: string, prince = createStubPrince(), light = 120) {
     </PlayerChartLayout>));
   };
   render();
-  return { prince, run, onCommit, render };
+  return { prince, run, scenario, onCommit, render };
 }
 const element = (selector: string) => {
   const found = document.querySelector(selector);
@@ -89,34 +98,37 @@ const hoverOption = (index: number) => act(() => {
 const leaveOption = (index: number) => act(() => {
   element(`[data-guide="option-${index}"]`).dispatchEvent(new MouseEvent("pointerout", { bubbles: true }));
 });
+const texts = (selector: string) => [...document.querySelectorAll(selector)].map((el) => el.textContent);
 
+// House IV (an angle) brings a planet back for Ease; House XI (favorable)
+// restores for Light; House VI (averse) grows Press for tension.
 describe("narrative chart interaction", () => {
   it("offers eligible mobile targets and commits revival through the shared handler", () => {
     vi.stubGlobal("matchMedia", () => ({ matches: true }));
     const scroll = vi.fn();
     HTMLElement.prototype.scrollIntoView = scroll;
-    const { onCommit } = mount(INTERACTION_SCENE.scenarioId, createStubPrince(), 216);
-    click('[data-guide="option-4"]');
+    const { onCommit } = mount(4);
+    click('[data-guide="option-1"]');
     expect(scroll).toHaveBeenCalledTimes(1);
     expect(element('[data-guide="planet-self-moon"]').closest('[role="button"]')).toBeNull();
     expect(element('[data-guide="planet-self-venus"]').closest('[role="button"]')).not.toBeNull();
     click('g[aria-label="Venus"] .planet-hit-area');
     expect(onCommit).toHaveBeenCalledTimes(1);
-    expect(onCommit.mock.calls[0]![0].light).toBe(36);
+    expect(onCommit.mock.calls[0]![0].gains.Venus.testimony).toBe(-12);
     delete (HTMLElement.prototype as Partial<HTMLElement>).scrollIntoView;
   });
 
   it("previews revival by focus and commits once on target activation", () => {
-    const { run, onCommit, render } = mount(INTERACTION_SCENE.scenarioId, createStubPrince(), 216);
-    const options = [...document.querySelectorAll(".option")].map((option) => option.textContent);
-    hoverOption(4);
+    const { run, onCommit, render } = mount(4);
+    const options = texts(".option-aside");
+    hoverOption(1);
     expect(document.querySelector(".option.is-selected")).toBeNull();
     expect(element('[data-guide="planet-self-moon"]').closest('[role="button"]')).not.toBeNull();
-    click('[data-guide="option-4"]');
+    click('[data-guide="option-1"]');
     expect(document.querySelector("select")).toBeNull();
     expect(document.querySelector('[data-guide="incoming"]')).not.toBeNull();
     expect(element('[data-guide="planet-self-moon"]').closest('[role="button"]')).toBeNull();
-    click('[data-guide="option-4"]');
+    click('[data-guide="option-1"]');
     expect(onCommit).not.toHaveBeenCalled();
     focus('[data-guide="planet-self-venus"]');
     expect(document.querySelector('[data-guide="arc-self-venus"] .arc-diff')).not.toBeNull();
@@ -131,95 +143,99 @@ describe("narrative chart interaction", () => {
     expect(onCommit).toHaveBeenCalledTimes(1);
     expect(vi.mocked(playUISound).mock.calls.filter(([cue]) => cue === "commit")).toHaveLength(1);
     const next = onCommit.mock.calls[0]![0];
-    expect(next.light).toBe(36);
+    expect(next.light).toBe(run.light);
     expect(next.state.Venus.tension).toBe(run.state.Venus.tension / 2);
     render(next);
-    expect([...document.querySelectorAll(".option")].map((option) => option.textContent)).toEqual(options);
-    expect(element(".option.is-selected").getAttribute("data-guide")).toBe("option-4");
+    expect(texts(".option-aside")).toEqual(options);
+    expect(element(".option.is-selected").getAttribute("data-guide")).toBe("option-1");
   });
 
   it("previews multiple targets and applies the activated planet without a preceding hover", () => {
-    const { onCommit } = mount(INTERACTION_SCENE.scenarioId);
-    const aside = element('[data-guide="option-aside-2"]').textContent;
-    expect(aside).toBe("Ease 36 on a chosen planet");
-    click('[data-guide="option-2"]');
+    const { onCommit } = mount(11);
+    const aside = element('[data-guide="option-aside-1"]').textContent;
+    expect(aside).toBe("Expend 48 Light · Ease 24 on a chosen planet");
+    click('[data-guide="option-1"]');
     hoverPlanet("moon");
-    expect(element('[data-guide="option-aside-2"]').textContent).toBe(aside);
+    expect(element('[data-guide="option-aside-1"]').textContent).toBe(aside);
     expect(element(".ps-effect").textContent).toBe("Ease 10");
     hoverPlanet("mars");
     expect(element(".ps-name").textContent).toContain("MARS");
     expect(element(".ps-effect").textContent).toBe("Ease 24");
-    expect(element('[data-guide="option-aside-2"]').textContent).toBe(aside);
+    expect(element('[data-guide="option-aside-1"]').textContent).toBe(aside);
     expect(onCommit).not.toHaveBeenCalled();
     click('[data-guide="planet-self-moon"]');
     const next = onCommit.mock.calls[0]![0];
     expect(next.state.Mars.tension).toBe(24);
     expect(next.state.Moon.tension).toBe(0);
+    expect(next.light).toBe(72);
   });
 
-  it("keeps group healing at its authored amount while previewing and applying individual recovery", () => {
-    const { run, onCommit } = mount(INTERACTION_SCENE.scenarioId);
-    const aside = "Ease 24 on each lit planet · Lose 24 Light";
-    expect(element('[data-guide="option-aside-5"]').textContent).toBe(aside);
+  it("keeps the joy's restoring at its own amount while previewing and applying it per planet", () => {
+    const { run, onCommit } = mount(11);
+    const aside = "Expend 96 Light · Ease 24 on each lit planet";
+    expect(element('[data-guide="option-aside-2"]').textContent).toBe(aside);
     choose("sun");
-    hoverOption(5);
+    hoverOption(2);
     expect(element(".ps-name").textContent).toContain("SUN");
     expect(element(".ps-effect").textContent).toBe("Ease 10");
     expect(document.querySelector('[data-guide="arc-self-sun"] .arc-diff')).not.toBeNull();
-    expect(element('[data-guide="option-aside-5"]').textContent).toBe(aside);
+    expect(element('[data-guide="option-aside-2"]').textContent).toBe(aside);
     expect(onCommit).not.toHaveBeenCalled();
-    click('[data-guide="option-5"]');
+    click('[data-guide="option-2"]');
     const next = onCommit.mock.calls[0]![0];
     expect(next.state.Sun.tension).toBe(0);
     expect(next.state.Moon.tension).toBe(0);
     expect(next.state.Mars.tension).toBe(0);
     expect(next.state.Venus.tension).toBe(run.state.Venus.tension);
-    expect(next.light).toBe(96);
+    expect(next.light).toBe(24);
   });
 
   it("keeps the selected target action separate from option previews", () => {
-    const { onCommit } = mount(INTERACTION_SCENE.scenarioId);
-    click('[data-guide="option-2"]');
+    const { onCommit } = mount(6);
+    click('[data-guide="option-1"]');
     hoverPlanet("sun");
-    hoverOption(1);
-    expect(element('.option.is-selected').getAttribute("data-guide")).toBe("option-2");
-    expect(element(".ps-effect").textContent).toBe("Press 48");
-    leaveOption(1);
+    expect(element(".ps-effect").textContent).toBe("Press 24");
+    hoverOption(3);
+    expect(element('.option.is-selected').getAttribute("data-guide")).toBe("option-1");
+    expect(document.querySelector(".ps-effect")).toBeNull();
+    leaveOption(3);
     hoverPlanet("moon");
-    expect(element(".ps-effect").textContent).toBe("Ease 10");
-    hoverOption(1);
+    expect(element(".ps-effect").textContent).toBe("Press 24");
+    hoverOption(3);
     choose("mars");
-    expect(onCommit.mock.calls[0]![0].state.Mars.tension).toBe(0);
-    expect(onCommit.mock.calls[0]![0].light).toBe(120);
+    const next = onCommit.mock.calls[0]![0];
+    expect(next.state.Mars.tension).toBe(48);
+    expect(next.gains.Mars.affliction).toBe(12);
+    expect(next.light).toBe(120);
   });
 
   it("keeps focus previews after pointer exit and restores the selected action over the chart", () => {
-    const { onCommit } = mount(INTERACTION_SCENE.scenarioId);
-    click('[data-guide="option-2"]');
-    focus('[data-guide="option-1"]');
-    hoverOption(2);
-    expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-2");
-    leaveOption(2);
+    const { onCommit } = mount(11);
+    click('[data-guide="option-1"]');
+    focus('[data-guide="option-2"]');
+    hoverOption(1);
     expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-1");
-    hoverPlanet("moon");
+    leaveOption(1);
     expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-2");
+    hoverPlanet("moon");
+    expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-1");
     expect(element(".ps-effect").textContent).toBe("Ease 10");
     act(() => element('[data-guide="planet-self-moon"]').dispatchEvent(new MouseEvent("mouseout", {
-      bubbles: true, relatedTarget: element('[data-guide="option-1"]'),
+      bubbles: true, relatedTarget: element('[data-guide="option-2"]'),
     })));
-    expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-1");
-    hoverOption(2);
-    focus('[data-guide="option-1"]');
-    expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-1");
-    hoverOption(1);
-    focus('[data-guide="planet-self-mars"]');
     expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-2");
+    hoverOption(1);
+    focus('[data-guide="option-2"]');
+    expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-2");
+    hoverOption(2);
+    focus('[data-guide="planet-self-mars"]');
+    expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-1");
     expect(element(".ps-effect").textContent).toBe("Ease 24");
     expect(onCommit).not.toHaveBeenCalled();
   });
 
   it("clears target previews when changing options and cancels through Escape or background", () => {
-    const { onCommit } = mount(INTERACTION_SCENE.scenarioId);
+    const { onCommit } = mount(4);
     click('[data-guide="option-2"]');
     hoverPlanet("moon");
     click('[data-guide="option-1"]');
@@ -237,65 +253,76 @@ describe("narrative chart interaction", () => {
   });
 
   it("keeps targeting when Escape closes the guide, and commits a target through the open guide", () => {
-    const { onCommit } = mount(INTERACTION_SCENE.scenarioId, createStubPrince(), 216);
-    click('[data-guide="option-4"]');
+    const { onCommit } = mount(4);
+    click('[data-guide="option-1"]');
     click('[aria-label="Study this scene"]');
     act(() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
     expect(document.querySelector(".guide-overlay")).toBeNull();
-    expect(element('[data-guide="option-4"]').getAttribute("aria-pressed")).toBe("true");
+    expect(element('[data-guide="option-1"]').getAttribute("aria-pressed")).toBe("true");
     click('[aria-label="Study this scene"]');
     choose("venus");
     expect(onCommit).toHaveBeenCalledTimes(1);
     expect(playUISound).toHaveBeenLastCalledWith("commit");
   });
 
-  it("names the planets in the house and shows its terms", () => {
-    const prince = createStubPrince();
-    prince.chart.ascendantSign = "Libra";
-    for (const planet of PLANETS) prince.chart.planets[planet].sign = "Aries";
-    Object.assign(prince.chart.planets.Saturn, { sign: "Capricorn", dignity: "Domicile" });
-    mount("home-capricorn-salting", prince);
+  it("names the planets in the house and their terms, except at an angle", () => {
+    const withSaturn = (house: number) => {
+      const prince = princeFor(house, "Capricorn");
+      Object.assign(prince.chart.planets.Saturn, { sign: "Capricorn", dignity: "Domicile" });
+      return prince;
+    };
+    mount(2, withSaturn(2));
     expect(element(".narrative-occupants").textContent).toBe("Saturn is in this house: the terms are better.");
-    expect(element('[data-guide="option-aside-1"]').textContent).toBe("Ease 24 on a chosen planet");
+    expect(texts(".option-aside")).toEqual(["Press 12 on a chosen planet · +12 Ease", "Expend 24 Light"]);
+    mount(4, withSaturn(4));
+    expect(document.querySelector(".narrative-occupants")).toBeNull();
   });
 
   it("commits an untargeted option on first activation and keeps its result highlighted", () => {
-    const { onCommit, render } = mount(INTERACTION_SCENE.scenarioId);
-    const aside = element('[data-guide="option-aside-3"]').textContent;
-    click('[data-guide="option-3"]');
+    const { onCommit, render } = mount(2);
+    const aside = element('[data-guide="option-aside-2"]').textContent;
+    click('[data-guide="option-2"]');
     expect(vi.mocked(playUISound).mock.calls).toEqual([["commit"]]);
     expect(document.querySelector(".ps-action")).toBeNull();
     expect(onCommit).toHaveBeenCalledTimes(1);
     const next = onCommit.mock.calls[0]![0];
-    expect(next.light).toBe(132);
+    expect(next.light).toBe(72);
     render(next);
-    expect(element(".option.is-selected").getAttribute("data-guide")).toBe("option-3");
-    expect(element('[data-guide="option-aside-3"]').textContent).toBe(aside);
+    expect(element(".option.is-selected").getAttribute("data-guide")).toBe("option-2");
+    expect(element('[data-guide="option-aside-2"]').textContent).toBe(aside);
   });
 });
 
+describe("options the house cannot give", () => {
+  it("adds a leave at an angle when nothing can be brought back, keeping the others disabled", () => {
+    const { onCommit } = mount(4, princeFor(4), () => {});
+    expect(element('[data-guide="option-1"]').hasAttribute("disabled")).toBe(true);
+    expect(element('[data-guide="option-3"]').textContent).toBe("iii.Go on your way.Leave");
+    click('[data-guide="option-3"]');
+    expect(onCommit.mock.calls[0]![0].encounter.resolved).toBe(true);
+  });
+});
 
 describe("narrative Resolve previews", () => {
-  it.each([false, true])("shows final capacity and Resolve before a gain commits (free: %s)", (free) => {
-    const prince = createStubPrince();
-    prince.chart.ascendantSign = "Libra";
-    for (const planet of PLANETS) prince.chart.planets[planet].sign = "Aries";
-    if (free) Object.assign(prince.chart.planets.Saturn, { sign: "Capricorn", dignity: "Domicile" });
-    const { run, onCommit, render } = mount("home-capricorn-salting", prince);
+  it.each([false, true])("shows final capacity and Resolve before a Composure gain commits (Saturn in the house: %s)", (eased) => {
+    const prince = princeFor(12, "Capricorn");
+    if (eased) Object.assign(prince.chart.planets.Saturn, { sign: "Capricorn", dignity: "Domicile" });
+    const { run, onCommit, render } = mount(12, prince);
+    const taken = eased ? 12 : 24;
     const resolve = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve;
     const remaining = resolve - run.state.Moon.tension;
     const arc = () => element('[data-guide="arc-self-moon"]');
     const trackBefore = arc().firstElementChild!.getAttribute("d");
-    click('[data-guide="option-2"]');
+    click('[data-guide="option-1"]');
     focus('[data-guide="planet-self-moon"]');
-    expect(element(".ps-ratio").textContent).toBe(`Composure${remaining}/${resolve}→ ${remaining + (free ? 12 : 0)}/${resolve + 12}`);
+    expect(element(".ps-ratio").textContent).toBe(`Composure${remaining}/${resolve}→ ${remaining + 12 - taken}/${resolve + 12}`);
     expect(arc().firstElementChild!.getAttribute("d")).not.toBe(trackBefore);
-    expect(arc().querySelector(".arc-diff") !== null).toBe(free);
-    expect(run.gains.Moon.resolve).toBe(0);
+    // The arc marks a change in what the planet has left.
+    expect(arc().querySelector(".arc-diff") !== null).toBe(!eased);
     choose("moon");
     const next = onCommit.mock.calls[0]![0];
     expect(next.gains.Moon.resolve).toBe(12);
-    expect(next.state.Moon.tension).toBe(run.state.Moon.tension + (free ? 0 : 12));
+    expect(next.state.Moon.tension).toBe(run.state.Moon.tension + taken);
     render(next);
     expect(arc().querySelector(".arc-diff")).toBeNull();
   });
