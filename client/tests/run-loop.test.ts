@@ -233,8 +233,6 @@ describe("Shared run transitions", () => {
         const narrative = enter(r, nodeId);
         expect(narrative.encounter).toMatchObject({ kind: "narrative", house, scenarioId });
         expect(narrative.seenScenarioIds).toEqual([scenarioId]);
-        // Once seen, another matching scene is available.
-        expect(enter({ ...r, seenScenarioIds: [scenarioId] }, nodeId).encounter).not.toMatchObject({ scenarioId });
       }
     }
   });
@@ -267,24 +265,21 @@ describe("Shared run transitions", () => {
     });
     expect(laterDraws.every((values) => JSON.stringify(values) === JSON.stringify(laterDraws[0]))).toBe(true);
 
+    // A house meets the one scene for its sign, whatever the entry seed or history.
     const narrativeId = nodeOf("narrative");
-    const scenarios = (r: Run) => [0, 1, 2, 3, 4, 5, 6, 7].map(
+    const scenarios = (r: Run) => [0, 1, 2, 3].map(
       (seed) => (enter(r, narrativeId, seed).encounter as NarrativeEncounter).scenarioId,
     );
-    expect(new Set(scenarios(run)).size).toBeGreaterThan(1);
-    expect(scenarios(other)).toEqual(scenarios(run));
-    const seenScenarioIds: string[] = [];
-    for (let seed = 0; seed < 5; seed++) {
-      const next = enter({ ...run, seenScenarioIds }, narrativeId, seed);
-      const encounter = next.encounter as NarrativeEncounter;
-      expect(getScenario(encounter.scenarioId)).toMatchObject({
-        house: encounter.house, sign: houseSign(prince.chart, encounter.house),
-      });
-      expect(seenScenarioIds).not.toContain(encounter.scenarioId);
-      expect(next.state).toEqual(run.state); // Narrative entry applies no Necessity.
-      expect(next.map.rolledNodes).toEqual(run.map.rolledNodes);
-      seenScenarioIds.push(encounter.scenarioId);
-    }
+    const [scenarioId] = scenarios(run);
+    expect(scenarios(run)).toEqual(Array(4).fill(scenarioId));
+    expect(scenarios({ ...other, seenScenarioIds: [scenarioId!] })).toEqual(scenarios(run));
+    const next = enter(run, narrativeId, 0);
+    const encounter = next.encounter as NarrativeEncounter;
+    expect(getScenario(encounter.scenarioId)).toMatchObject({
+      house: encounter.house, sign: houseSign(prince.chart, encounter.house),
+    });
+    expect(next.state).toEqual(run.state); // Narrative entry applies no Necessity.
+    expect(next.map.rolledNodes).toEqual(run.map.rolledNodes);
     expect(run).toEqual(before);
   });
 

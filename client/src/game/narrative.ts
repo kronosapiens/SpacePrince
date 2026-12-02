@@ -1,64 +1,68 @@
-import { HOUSES } from "@/data/houses";
+import { HOUSE_OPTIONS, HOUSES, LEAVE } from "@/data/houses";
+import type { SceneText } from "@/data/narrative/shared";
 import { cloneSideState, houseSign, runChart } from "./chart";
-import { isCombusted, newlyCombusted, remainingResolve, uncombust } from "./combust";
+import { isCombusted, newlyCombusted, uncombust } from "./combust";
 import { getEffectiveStatsFromPlacement } from "./relational";
 import { unlockedPlanets } from "./unlocks";
 import type { Dignity, PlanetName, PlanetPlacement, PlanetStats, Prince, Run, SignName } from "./types";
 
 export type Selection = { chosen?: PlanetName };
-export type Target = "chosen" | "allUnlocked" | "mostTension" | "mostRemainingResolve" | "joy" | "ruler";
+/** One change to a planet. A planet's effects apply in order, each against the
+ *  Composure the earlier ones left. */
 export type Outcome =
-  | { kind: "tension"; target: Target; delta: number }
-  /** A stat raised for the rest of the run (`Run.gains`), in raw stat units. */
-  | { kind: "gain"; target: Target; stat: keyof PlanetStats; amount: number }
-  | { kind: "uncombust"; target: Target }
-  | { kind: "light"; delta: number };
-
-export interface Consequence {
-  /** What follows the choice; the option's own text stands in when absent. */
-  text?: string;
-  effects: Outcome[];
-}
+  | { kind: "tension"; delta: number }
+  /** A stat changed for the rest of the run (`Run.gains`), in raw stat units.
+   *  A negative amount is a stat given up, which stops at `STAT_STOP`. */
+  | { kind: "gain"; stat: keyof PlanetStats; amount: number }
+  /** A combusted planet returns at half its Composure. */
+  | { kind: "uncombust" }
+  /** A lit planet carrying tension is restored in full. */
+  | { kind: "restore" }
+  /** Whichever of the two the planet needs. */
+  | { kind: "return" };
 
 export interface Option {
   id: string;
-  text: string;
-  visibleIf?: (ctx: NarrativeContext) => boolean;
-  /** A purchase is paid in full; ordinary losses use light effects. */
+  /** Who takes the effects: one planet the player chooses, or each planet that
+   *  can. Without a target the option touches no planet. */
+  target?: "chosen" | "each";
+  /** Light expended. */
   cost?: number;
-  result: Consequence;
+  effects: Outcome[];
+  /** Offered only while the house's joy planet is present. */
+  joy?: boolean;
 }
 
-export interface NarrativeScenario {
+export interface NarrativeScenario extends SceneText {
   scenarioId: string;
   house: number;
   /** The house's sign the scene is written for. */
   sign: SignName;
-  text: string;
-  options: Option[];
 }
+
+/** A stat given up stops here, in raw units (Fortune's 12 shows as 6). */
+export const STAT_STOP = 12;
 
 export type Occupant = Pick<PlanetPlacement, "planet" | "dignity">;
 
 export interface NarrativeContext {
   joyPlanet: PlanetName | null;
-  rulerPlanet: PlanetName;
   unlocked: PlanetName[];
   perPlanetState: Run["state"];
-  /** The run's chart (`runChart`), so Resolve includes the run's gains. */
+  /** The run's chart (`runChart`), so every stat includes the run's gains. */
   placements: Prince["chart"]["planets"];
   /** Unlocked planets whose natal sign is the house's sign, lit or not. */
   occupants: Occupant[];
 }
 
-/** The house and the run chart determine available joys, occupants, and targets. */
+/** The house and the run chart determine the joy, the occupants, and who can take an option. */
 export function narrativeContext(prince: Prince, run: Run, house: number, devUnlockAll = false): NarrativeContext {
-  const { joy, ruler } = HOUSES[house - 1]!;
+  const { joy } = HOUSES[house - 1]!;
   const unlocked = unlockedPlanets(prince.numRelationalEncounters, devUnlockAll);
   const placements = runChart(prince.chart, run).planets;
   const sign = houseSign(prince.chart, house);
   return {
-    joyPlanet: joy, rulerPlanet: ruler, unlocked, placements, perPlanetState: run.state,
+    joyPlanet: joy, unlocked, placements, perPlanetState: run.state,
     occupants: unlocked.map((p) => placements[p]).filter((p) => p.sign === sign),
   };
 }
@@ -69,83 +73,80 @@ const combusted = (ctx: NarrativeContext, p: PlanetName) =>
 export const joyPresent = (ctx: NarrativeContext): boolean =>
   !!ctx.joyPlanet && ctx.unlocked.includes(ctx.joyPlanet) &&
   !combusted(ctx, ctx.joyPlanet) && ctx.perPlanetState[ctx.joyPlanet].tension < 96;
-export const anyCombusted = (ctx: NarrativeContext): boolean =>
-  ctx.unlocked.some((p) => combusted(ctx, p));
 
-/** All roles bind against the state before the choice, never a partially applied result. */
-export function resolveTargets(target: Target, ctx: NarrativeContext, selection: Selection = {}): PlanetName[] {
-  const lit = ctx.unlocked.filter((p) => !combusted(ctx, p));
-  const tension = (p: PlanetName) => ctx.perPlanetState[p].tension;
-  const remaining = (p: PlanetName) => remainingResolve(ctx.placements[p], ctx.perPlanetState[p]);
-  switch (target) {
-    case "chosen": {
-      const p = selection[target];
-      return p && ctx.unlocked.includes(p) ? [p] : [];
-    }
-    case "allUnlocked": return lit;
-    case "mostTension": return lit.length ? [lit.reduce((a, b) => tension(b) > tension(a) ? b : a)] : [];
-    case "mostRemainingResolve": return lit.length ? [lit.reduce((a, b) => remaining(b) > remaining(a) ? b : a)] : [];
-    case "joy": return ctx.joyPlanet && lit.includes(ctx.joyPlanet) ? [ctx.joyPlanet] : [];
-    case "ruler": return lit.includes(ctx.rulerPlanet) ? [ctx.rulerPlanet] : [];
-  }
+/** Why an option or a planet is refused. The screen words it (`copy/narrative.ts`). */
+export type Refusal =
+  | { kind: "light"; cost: number; light: number }
+  | { kind: "stop"; planet: PlanetName; stat: keyof PlanetStats }
+  | { kind: "planet" };
+export type StopRefusal = Extract<Refusal, { kind: "stop" }>;
+
+/** Whether a planet can take these effects, judged on the state before the
+ *  choice. A combusted planet can only come back; restoring needs tension to
+ *  remove; a stat given up must stay at or above the stop. */
+function planetRefusal(ctx: NarrativeContext, effects: Outcome[], p: PlanetName): Refusal | null {
+  if (!ctx.unlocked.includes(p)) return { kind: "planet" };
+  const dark = combusted(ctx, p);
+  const tension = ctx.perPlanetState[p].tension;
+  const fits = effects.every((e) =>
+    e.kind === "uncombust" ? dark
+    : e.kind === "restore" ? !dark && tension > 0
+    : e.kind === "return" ? dark || tension > 0
+    : e.kind === "tension" ? !dark && (e.delta > 0 || tension > 0)
+    : !dark || e.amount < 0);
+  if (!fits) return { kind: "planet" };
+  const stats = getEffectiveStatsFromPlacement(ctx.placements[p]);
+  const stop = effects.find((e) => e.kind === "gain" && stats[e.stat] + e.amount < STAT_STOP);
+  return stop?.kind === "gain" ? { kind: "stop", planet: p, stat: stop.stat } : null;
 }
 
-export function requiresPlanet(option: Option): boolean {
-  return option.result.effects.some((effect) => "target" in effect && effect.target === "chosen");
-}
-
-export type AppliedOutcome = { ok: true; run: Run } | { ok: false; reason: string };
-const invalid = (reason: string): AppliedOutcome => ({ ok: false, reason });
-
-/** Atomic application: a missing target or unpaid cost discards every effect.
- *  Effects apply in order, each against the Resolve the earlier ones left.
- *  Planets lit before the choice remain eligible for its remaining effects. */
-export function applyOutcomes(
-  run: Run, ctx: NarrativeContext, outcomes: Outcome[], selection: Selection = {}, cost = 0,
-): AppliedOutcome {
-  if (run.light < cost) return invalid(`Requires ${cost} Light; you have ${run.light}.`);
-  const state = cloneSideState(run.state);
-  const gains = { ...run.gains };
-  const boundCtx = { ...ctx, perPlanetState: run.state };
-  let light = run.light - cost;
-  for (const effect of outcomes) {
-    if (effect.kind === "light") { light = Math.max(0, light + effect.delta); continue; }
-    const planets = resolveTargets(effect.target, boundCtx, selection);
-    if (!planets.length) return invalid("Choose an eligible planet.");
-    for (const p of planets) {
-      const placement = { ...ctx.placements[p], gains: gains[p] };
-      const ps = state[p];
-      const dark = isCombusted(placement, ps);
-      if (effect.kind === "uncombust") {
-        if (!dark) return invalid(`${p} is already lit.`);
-        uncombust(placement, ps);
-      } else if (dark && combusted(boundCtx, p)) {
-        return invalid(`${p} is combusted.`);
-      } else if (effect.kind === "gain") {
-        gains[p] = { ...gains[p], [effect.stat]: gains[p][effect.stat] + effect.amount };
-      } else {
-        ps.tension = Math.max(0, Math.min(getEffectiveStatsFromPlacement(placement).resolve, ps.tension + effect.delta));
-      }
-    }
-  }
-  if (cost > 0 && outcomes.some((e) => e.kind === "tension" && e.delta < 0) && light <= run.light - cost && ctx.unlocked.every((p) => state[p].tension === run.state[p].tension)) {
-    return invalid("There is nothing to restore.");
-  }
-  return { ok: true, run: { ...run, state, gains, light } };
+/** The planets an option would otherwise reach that the stop holds out. */
+export function stoppedPlanets(ctx: NarrativeContext, option: Option): StopRefusal[] {
+  if (!option.target) return [];
+  return ctx.unlocked.flatMap((p) => {
+    const refusal = planetRefusal(ctx, option.effects, p);
+    return refusal?.kind === "stop" ? [refusal] : [];
+  });
 }
 
 export type OptionPreview =
-  | { ok: false; reason: string }
+  | { ok: false; refusal: Refusal }
   | { ok: true; success: Run };
 
+/** Atomic: an unpaid cost or an ineligible chosen planet discards every
+ *  effect. An option for each planet leaves out those that cannot take it,
+ *  and is refused when none can. */
 export function previewOption(run: Run, ctx: NarrativeContext, option: Option, selection: Selection = {}): OptionPreview {
-  const success = applyOutcomes(run, ctx, option.result.effects, selection, option.cost);
-  return success.ok ? { ok: true, success: success.run } : success;
+  const cost = option.cost ?? 0;
+  if (run.light < cost) return { ok: false, refusal: { kind: "light", cost, light: run.light } };
+  let planets: PlanetName[] = [];
+  if (option.target === "chosen") {
+    const refusal = selection.chosen ? planetRefusal(ctx, option.effects, selection.chosen) : { kind: "planet" as const };
+    if (refusal) return { ok: false, refusal };
+    planets = [selection.chosen!];
+  } else if (option.target === "each") {
+    planets = ctx.unlocked.filter((p) => !planetRefusal(ctx, option.effects, p));
+    if (!planets.length) return { ok: false, refusal: { kind: "planet" } };
+  }
+  const state = cloneSideState(run.state);
+  const gains = { ...run.gains };
+  for (const p of planets) {
+    const dark = combusted(ctx, p);
+    for (const effect of option.effects) {
+      const placement = { ...ctx.placements[p], gains: gains[p] };
+      const ps = state[p];
+      if (effect.kind === "gain") gains[p] = { ...gains[p], [effect.stat]: gains[p][effect.stat] + effect.amount };
+      else if (effect.kind === "tension") ps.tension = Math.max(0, Math.min(getEffectiveStatsFromPlacement(placement).resolve, ps.tension + effect.delta));
+      else if (effect.kind === "uncombust" || (effect.kind === "return" && dark)) uncombust(placement, ps);
+      else ps.tension = 0;
+    }
+  }
+  return { ok: true, success: { ...run, state, gains, light: run.light - cost } };
 }
 
 /** Eligibility uses the same resolver as commit. */
 export function availableSelections(run: Run, ctx: NarrativeContext, option: Option): Selection[] {
-  const selections: Selection[] = requiresPlanet(option) ? ctx.unlocked.map((chosen) => ({ chosen })) : [{}];
+  const selections: Selection[] = option.target === "chosen" ? ctx.unlocked.map((chosen) => ({ chosen })) : [{}];
   return selections.filter((s) => previewOption(run, ctx, option, s).ok);
 }
 
@@ -156,42 +157,31 @@ export function occupantLean(occupants: readonly Occupant[]): number {
   return Math.sign(occupants.reduce((sum, o) => sum + DIGNITY_STEP[o.dignity], 0));
 }
 
-/** The occupants' net dignity moves an existing cost by one step: a Light
- *  price (24), else tension taken (12), else an ordinary Light loss (24).
- *  Costs stop at zero; gifts and neutral occupants leave terms unchanged. */
+/** The occupants' net dignity moves an option's cost by one step: a Light
+ *  cost by 24, else tension taken by 12, stopping at zero. A stat given up
+ *  never moves, and neutral occupants leave terms unchanged. */
 export function withOccupants(option: Option, occupants: readonly Occupant[]): Option {
   const lean = occupantLean(occupants);
   if (!lean) return option;
-  let cost = option.cost;
-  let effects = option.result.effects;
-  if (cost) {
-    cost = Math.max(0, cost - lean * 24);
-  } else {
-    const taken = effects.findIndex((e) => e.kind === "tension" && e.delta > 0);
-    const side = taken >= 0 ? taken : effects.findIndex((e) => e.kind === "light" && e.delta < 0);
-    effects = effects.map((e, i) =>
-      i !== side ? e
-      : e.kind === "tension" ? { ...e, delta: Math.max(0, e.delta - lean * 12) }
-      : e.kind === "light" ? { ...e, delta: Math.min(0, e.delta + lean * 24) }
-      : e);
-  }
-  return { ...option, cost, result: { ...option.result, effects } };
+  if (option.cost) return { ...option, cost: Math.max(0, option.cost - lean * 24) };
+  return { ...option, effects: option.effects.map((e) =>
+    e.kind === "tension" && e.delta > 0 ? { ...e, delta: Math.max(0, e.delta - lean * 12) } : e) };
 }
 
-/** The choices a scene offers this chart, on the house's terms. The screen and
- *  the resolver both read options through here. */
-export function offeredOptions(scenario: NarrativeScenario, ctx: NarrativeContext): Option[] {
-  return scenario.options
-    .filter((o) => !o.visibleIf || o.visibleIf(ctx))
-    .map((o) => withOccupants(o, ctx.occupants));
-}
-
-/** Offered choices and the selections that can carry them, shared by UI and evaluation. */
+/** The choices a scene offers this chart on the house's terms, with the
+ *  selections that can carry each. The screen, the resolver and the evaluator
+ *  all read options here. A house where nothing can be taken adds a leave, so
+ *  no house is ever left without a choice. */
 export function visibleOptions(run: Run, ctx: NarrativeContext, scenario: NarrativeScenario): { option: Option; selections: Selection[] }[] {
-  return offeredOptions(scenario, ctx).map((option) => ({ option, selections: availableSelections(run, ctx, option) }));
+  const offered = HOUSE_OPTIONS[scenario.house - 1]!
+    .filter((o) => !o.joy || joyPresent(ctx))
+    .map((o) => withOccupants(o, ctx.occupants))
+    .map((option) => ({ option, selections: availableSelections(run, ctx, option) }));
+  if (!offered.some(({ selections }) => selections.length)) offered.push({ option: LEAVE, selections: [{}] });
+  return offered;
 }
 
-/** Validate the live encounter and authored choice before applying its result. */
+/** Validate the live encounter and the offered choice before applying it. */
 export function resolveNarrative(
   run: Run, prince: Prince, scenario: NarrativeScenario, optionId: string,
   selection: Selection, devUnlockAll = false,
@@ -199,22 +189,21 @@ export function resolveNarrative(
   const encounter = run.encounter;
   if (encounter?.kind !== "narrative" || encounter.resolved || encounter.scenarioId !== scenario.scenarioId || encounter.house !== scenario.house) return null;
   const ctx = narrativeContext(prince, run, encounter.house, devUnlockAll);
-  const option = offeredOptions(scenario, ctx).find((o) => o.id === optionId);
+  const option = visibleOptions(run, ctx, scenario).find(({ option }) => option.id === optionId)?.option;
   if (!option) return null;
   const preview = previewOption(run, ctx, option, selection);
   if (!preview.ok) return null;
-  const text = option.result.text ?? option.text;
   const next = preview.success;
   const nodeId = run.map.currentNodeId;
   const house = HOUSES[encounter.house - 1]!;
   return {
     ...next,
-    encounter: { ...encounter, resolved: true, resolutionText: text },
+    encounter: { ...encounter, resolved: true },
     map: {
       ...run.map,
       outcomes: {
         ...run.map.outcomes,
-        [nodeId]: { nodeId, kind: "narrative", summary: `${house.name} · ${text}`, lightDelta: next.light - run.light, combusts: newlyCombusted(runChart(prince.chart, next), run.state, next.state) },
+        [nodeId]: { nodeId, kind: "narrative", summary: `${house.name} · ${optionId}`, lightDelta: next.light - run.light, combusts: newlyCombusted(runChart(prince.chart, next), run.state, next.state) },
       },
     },
   };

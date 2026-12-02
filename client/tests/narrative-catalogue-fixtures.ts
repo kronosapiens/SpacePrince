@@ -3,9 +3,9 @@ import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS, SIGNS } from "@/game/data";
 import { beginNarrativeEncounter } from "@/game/encounter";
-import { narrativeContext, previewOption, resolveNarrative, visibleOptions, type NarrativeScenario } from "@/game/narrative";
+import { narrativeContext, resolveNarrative, STAT_STOP, visibleOptions, type NarrativeScenario } from "@/game/narrative";
 import { beginRun } from "@/game/run";
-import type { PlanetName, Prince, Run } from "@/game/types";
+import type { PlanetName, PlanetStats, Prince, Run } from "@/game/types";
 import { unlockedPlanets } from "@/game/unlocks";
 import { createStubPrince } from "./fixtures";
 
@@ -44,9 +44,13 @@ export function chartFor(scene: NarrativeScenario, occupancy: Occupancy) {
   };
 }
 
-export function stateFor(scene: NarrativeScenario, prince: Prince, condition: Condition, light: number, gains = false) {
+/** `stopped` puts every stat of every planet at the stop, so no angle can take one. */
+export function stateFor(scene: NarrativeScenario, prince: Prince, condition: Condition, light: number, stopped = false) {
   const run: Run = { ...BASE_RUN, light, state: blankSideState(), gains: blankGains() };
-  if (gains) for (const p of PLANETS) run.gains[p].resolve = 24;
+  if (stopped) for (const p of PLANETS) {
+    const stats = getEffectiveStatsFromPlacement(prince.chart.planets[p]);
+    for (const stat of Object.keys(stats) as (keyof PlanetStats)[]) run.gains[p][stat] = STAT_STOP - stats[stat];
+  }
   const chart = runChart(prince.chart, run);
   const roster = unlockedPlanets(prince.numRelationalEncounters);
   for (const [i, p] of roster.entries()) {
@@ -81,16 +85,9 @@ export function narrativeMeasures(prince: Prince, run: Run) {
 
 export function narrativeOutcomes(prince: Prince, run: Run, scene: NarrativeScenario) {
   const ctx = narrativeContext(prince, run, scene.house);
-  const before = narrativeMeasures(prince, run);
   return visibleOptions(run, ctx, scene).flatMap(({ option, selections }) => selections.map((selection) => {
-    const preview = previewOption(run, ctx, option, selection);
     const next = resolveNarrative(run, prince, scene, option.id, selection);
-    if (!preview.ok || !next) throw new Error(`Invalid narrative choice: ${scene.scenarioId}/${option.id}`);
-    const after = narrativeMeasures(prince, next);
-    return {
-      option, selection, preview: preview.success, next, after,
-      harmless: after.light >= before.light && before.lit.every((p) => after.lit.includes(p)) &&
-        Object.entries(before.remaining).every(([p, amount]) => after.remaining[p as PlanetName]! >= amount),
-    };
+    if (!next) throw new Error(`Invalid narrative choice: ${scene.scenarioId}/${option.id}`);
+    return { option, selection, after: narrativeMeasures(prince, next) };
   }));
 }

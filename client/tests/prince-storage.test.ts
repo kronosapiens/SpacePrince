@@ -35,22 +35,29 @@ describe("Prince storage", () => {
     expect(localStorage.getItem("sp:prince:v5")).toBeNull();
   });
 
-  it("restores an unresolved scene and keeps a resolved result from paying twice", () => {
+  it("discards v7 saves, whose house encounters name the retired scenes", () => {
+    localStorage.setItem("sp:prince:v7", JSON.stringify({ runs: [{ encounter: { scenarioId: "home-libra-mara" } }] }));
+    expect(loadPrince()).toBeNull();
+    expect(localStorage.getItem("sp:prince:v7")).toBeNull();
+  });
+
+  it("restores an unresolved scene and keeps a resolved result from applying twice", () => {
     const prince = createStubPrince();
     const run = beginRun(prince.chart, 7, prince.numRelationalEncounters);
-    const scenario = getScenario("home-libra-mara");
+    const scenario = getScenario("house-02-leo");
     run.state.Moon.tension = 0;
-    run.encounter = beginNarrativeEncounter({ run, house: 4, scenarioId: scenario.scenarioId });
+    run.encounter = beginNarrativeEncounter({ run, house: 2, scenarioId: scenario.scenarioId });
     prince.runs = [run];
     savePrince(prince);
     const restored = loadPrince()!;
     expect(restored.runs[0]!.encounter).toEqual(run.encounter);
-    const resolved = resolveNarrative(restored.runs[0]!, restored, scenario, "name", { chosen: "Moon" })!;
+    const resolved = resolveNarrative(restored.runs[0]!, restored, scenario, "take", { chosen: "Moon" })!;
     savePrince({ ...restored, runs: [resolved] });
     const reloaded = loadPrince()!;
     expect(reloaded.runs[0]!.encounter).toEqual(resolved.encounter);
-    expect(reloaded.runs[0]!.light).toBe(96);
-    expect(resolveNarrative(reloaded.runs[0]!, reloaded, scenario, "name", { chosen: "Moon" })).toBeNull();
+    expect(reloaded.runs[0]!.state.Moon.tension).toBe(24);
+    expect(reloaded.runs[0]!.gains.Moon.testimony).toBe(12);
+    expect(resolveNarrative(reloaded.runs[0]!, reloaded, scenario, "take", { chosen: "Moon" })).toBeNull();
   });
 
   it("rebuilds saved player and opponent stats without changing run progress", () => {
@@ -68,7 +75,7 @@ describe("Prince storage", () => {
     const raw = JSON.stringify(prince, (key, value) =>
       key === "base" || key === "buffs" ? { luck: value.luck } : value,
     );
-    localStorage.setItem("sp:prince:v7", raw);
+    localStorage.setItem("sp:prince:v8", raw);
 
     const restored = loadPrince()!;
     expect(restored).toEqual(prince);
@@ -107,7 +114,7 @@ describe("Prince storage", () => {
 
     savePrince(prince);
 
-    const raw = localStorage.getItem("sp:prince:v7");
+    const raw = localStorage.getItem("sp:prince:v8");
     expect(raw).toContain('"light":36');
     expect(raw).toContain('"light":72');
     expect(raw).not.toContain('"distance"');

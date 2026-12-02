@@ -127,7 +127,6 @@ export interface NarrativeEncounter {
   house: number; // 1..12
   scenarioId: string;
   resolved: boolean;
-  resolutionText?: string;
 }
 
 export type EncounterState = RelationalEncounter | NarrativeEncounter;
@@ -213,8 +212,9 @@ export interface Run {
   state: SideState;
   /** Cumulative Light — this run's score, its permanent record. */
   light: number;
-  /** Per-planet stat gains from narrative choices; they last the rest of the
-   *  run and reset at run start. Read through `runChart` (chart.ts). */
+  /** Per-planet stat changes from narrative choices; they last the rest of the
+   *  run and reset at run start. Read through `runChart` (chart.ts). A negative
+   *  value is a stat given up, which never takes the stat below 12. */
   gains: Record<PlanetName, PlanetStats>;
   /** The current map only; finished maps are pushed to `events`. */
   map: MapState;

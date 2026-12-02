@@ -5,7 +5,7 @@ import { GameTest } from "./game-layout";
 import { createStubPrince } from "./fixtures";
 import { beginRun, enterNode, isOver } from "@/game/run";
 import { getScenario } from "@/data/narrative-scenarios";
-import { PILOT_SCENES, pilotState } from "./narrative-pilot-fixtures";
+import { catalogueState } from "./narrative-catalogue-fixtures";
 import { eligibleNext } from "@/game/map-gen";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { randomSeed } from "@/game/rng";
@@ -223,40 +223,40 @@ describe("chorus entry", () => {
     expect(randomSeed).not.toHaveBeenCalled();
   });
 
-  it("keeps a fatal pilot choice's full reward through the chorus and normal run-ended map flow", () => {
-    const scene = getScenario("hidden-cancer-seawall");
-    const { prince, run } = pilotState(scene, {
-      name: "first-near-combustion-penniless", tier: 0, condition: "near combustion", light: 0,
+  it("keeps a fatal house choice's gain through the chorus and normal run-ended map flow", () => {
+    const scene = getScenario("house-12-cancer");
+    const { prince, run } = catalogueState(scene, {
+      name: "first-near-combustion-penniless", tier: 0, condition: "near combustion", light: 0, occupancy: "empty",
     });
     const nodeId = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
     run.encounter = null;
     run.mapsCompleted = 1;
     run.map.boundary = undefined;
     run.map.rolledNodes[nodeId] = { kind: "narrative", house: 12 };
-    run.seenScenarioIds = PILOT_SCENES.filter((s) => s.house === 12 && s !== scene).map((s) => s.scenarioId);
     prince.runs = [run];
     mount(prince);
     enter(nodeId);
     expect(current().encounter).toMatchObject({ scenarioId: scene.scenarioId, resolved: false });
     expect(current().state).toEqual(run.state);
     click(".chorus-continue");
-    const evening = scene.options.find((option) => option.id === "evening")!;
-    const row = [...document.querySelectorAll(".option")].find((el) => el.textContent?.includes(evening.text))!;
+    const row = [...document.querySelectorAll(".option")].find((el) => el.textContent?.includes(scene.lines.take!))!;
     act(() => row.dispatchEvent(new MouseEvent("click", { bubbles: true })));
     act(() => document.querySelector('[data-guide="planet-self-moon"]')!
       .dispatchEvent(new MouseEvent("mouseover", { bubbles: true })));
-    expect(document.querySelector(".ps-effect")!.textContent).toBe("Press 1");
+    // Composure grows by 12 before the tension lands, so the Moon takes 13.
+    expect(document.querySelector(".ps-effect")!.textContent).toBe("Press 13");
     expect(current().light).toBe(0);
     click('[data-guide="planet-self-moon"]');
-    expect(current()).toMatchObject({ light: 144, encounter: { resolved: true } });
-    expect(current().map.outcomes[nodeId]).toMatchObject({ lightDelta: 144, combusts: ["Moon"] });
+    expect(current()).toMatchObject({ light: 0, encounter: { resolved: true } });
+    expect(current().gains.Moon.resolve).toBe(12);
+    expect(current().map.outcomes[nodeId]).toMatchObject({ lightDelta: 0, combusts: ["Moon"] });
     expect(isOver(current(), prince.chart, 0)).toBe(true);
     act(() => vi.advanceTimersByTime(TIMINGS.house.combust - 1));
     expect(document.querySelector(".narrative-continue")).toBeNull();
     act(() => vi.advanceTimersByTime(1));
     click(".narrative-continue");
     expect(current().encounter).toBeNull();
-    expect(current().light).toBe(144);
+    expect(current().gains.Moon.resolve).toBe(12);
     expect(loadPrince()!.numRelationalEncounters).toBe(0);
     expect(document.querySelector(".begin-btn")).toBeNull();
     act(() => vi.advanceTimersByTime(TIMINGS.arrival.card));
@@ -264,7 +264,7 @@ describe("chorus entry", () => {
     expect(document.querySelector(".begin-btn")!.textContent).toBe("New Run");
     reload();
     expect(current().encounter).toBeNull();
-    expect(current().light).toBe(144);
+    expect(current().gains.Moon.resolve).toBe(12);
     expect(document.querySelector(".chorus-modal")).toBeNull();
   });
 });

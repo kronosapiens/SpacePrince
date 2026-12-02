@@ -1,7 +1,7 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { getScenario, NARRATIVE_SCENARIOS } from "@/data/narrative-scenarios";
+import { getScenario } from "@/data/narrative-scenarios";
 import { Chart } from "@/components/Chart";
 import { PLANETS } from "@/game/data";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
@@ -73,8 +73,7 @@ describe("shared player chart", () => {
     const relationalNode = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
     const narrativeNode = eligibleNext(run.map.graph, relationalNode, [...run.map.visitedNodeIds, relationalNode])[0]!;
     run.map.rolledNodes[relationalNode] = { kind: "relational", opponentSeed: 99 };
-    run.map.rolledNodes[narrativeNode] = { kind: "narrative", house: 4 };
-    run.seenScenarioIds = NARRATIVE_SCENARIOS.filter((s) => s.house === 4 && s.sign === "Libra" && s.scenarioId !== "home-libra-mara").map((s) => s.scenarioId);
+    run.map.rolledNodes[narrativeNode] = { kind: "narrative", house: 2 };
     prince.runs = [run];
     savePrince(prince);
     act(() => root.render(<GameTest path="/play" />));
@@ -128,10 +127,10 @@ describe("shared player chart", () => {
     act(() => document.querySelector(".chorus-continue")!.dispatchEvent(new MouseEvent("click", { bubbles: true })));
     expectStableChart();
     closeFirstGuide("Choose an action");
-    expect(element('[data-guide="option-2"]').textContent).toContain(
-      getScenario("home-libra-mara").options.find((option) => option.id === "name")!.text,
-    );
-    click('[data-guide="option-2"]');
+    const scene = loadPrince()!.runs[0]!.encounter;
+    if (scene?.kind !== "narrative") throw new Error("Expected narrative encounter");
+    expect(element('[data-guide="option-1"]').textContent).toContain(getScenario(scene.scenarioId).lines.take);
+    click('[data-guide="option-1"]');
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(false);
     const target = PLANETS.find((planet) =>
       getEffectiveStatsFromPlacement(prince.chart.planets[planet]).resolve - afterRelational.runs[0]!.state[planet].tension >= 24)!;
@@ -141,7 +140,8 @@ describe("shared player chart", () => {
     const afterNarrative = loadPrince()!.runs[0]!;
     expect(afterNarrative.encounter?.resolved).toBe(true);
     expect(afterNarrative.state[target].tension).toBe(startingTension + 24);
-    expect(afterNarrative.light).toBe(afterRelational.runs[0]!.light + 96);
+    expect(afterNarrative.gains[target].testimony).toBe(12);
+    expect(afterNarrative.light).toBe(afterRelational.runs[0]!.light);
     act(() => vi.advanceTimersByTime(TIMINGS.house.choice));
     expectStableChart();
 

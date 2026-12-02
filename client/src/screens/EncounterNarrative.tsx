@@ -8,11 +8,11 @@ import { timings } from "@/svg/timings";
 import { PLANETS } from "@/game/data";
 import { HouseCoin } from "@/components/HouseCoin";
 import { HOUSE_COIN_GLOW } from "@/svg/map-style";
-import { joyPresent, narrativeContext, previewOption, resolveNarrative, requiresPlanet, visibleOptions, type Selection } from "@/game/narrative";
+import { joyPresent, narrativeContext, previewOption, resolveNarrative, stoppedPlanets, visibleOptions, type Selection } from "@/game/narrative";
 import { INSTRUCTION } from "@/copy/instruction";
 import { Instruction } from "@/components/Instruction";
 import { useFirstGuide } from "@/components/useFirstGuide";
-import { describeOptionParts, HOUSE_NAMES, occupantLine } from "@/copy/narrative";
+import { describeOptionParts, HOUSE_NAMES, occupantLine, optionLine, refusalReason } from "@/copy/narrative";
 import { newlyCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { runChart } from "@/game/chart";
@@ -90,20 +90,26 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
     light: number;
   } | null>(null);
   const committedRef = useRef(false);
-  const occupants = occupantLine(ctx.occupants);
+  // At an angle the planets in the house change nothing, so they go unnamed.
+  const occupants = house.place === "angle" ? null : occupantLine(ctx.occupants);
   const rows = useMemo(() => visibleOptions(run, ctx, scenario).map(({ option, selections: assignments }) => {
-    const preview = previewOption(run, ctx, option);
+    // Each planet the stop holds out is named, whether or not others can take
+    // the option; an option no planet can take says why when the stop does not.
+    const stops = stoppedPlanets(ctx, option);
+    const preview = assignments.length || stops.length ? null : previewOption(run, ctx, option);
+    const reasons = [...stops, ...(preview && !preview.ok ? [preview.refusal] : [])].map(refusalReason);
     return {
       option, assignments,
-      aside: describeOptionParts(ctx, option),
-      reason: !assignments.length ? (preview.ok || run.light >= (option.cost ?? 0) ? "No eligible planets can carry this choice." : preview.reason) : null,
+      line: optionLine(scenario, option),
+      aside: describeOptionParts(option),
+      reason: reasons.length ? reasons.join(" ") : null,
     };
   }), [scenario, run, ctx]);
   const [frozenRows, setFrozenRows] = useState<typeof rows | null>(null);
   const shownRows = resolved ? frozenRows ?? rows : rows;
   const selectedRow = rows.find((row) => row.option.id === selectedOptionId);
   const selectedOption = selectedRow?.option;
-  const targeting = !!selectedOption && requiresPlanet(selectedOption);
+  const targeting = selectedOption?.target === "chosen";
   const previewOptionId = hoveredOptionId ?? (chartHovered ? null : focusedOptionId) ?? selectedOptionId;
   const indicatedOption = rows.find((row) => row.option.id === previewOptionId)?.option;
   const inspectedPlanet = targeting ? hoveredPlanet : selectedPlanet ?? hoveredPlanet;
@@ -111,9 +117,9 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
   const eligiblePlanets = new Set(targeting
     ? selectedRow!.assignments.flatMap((s) => s.chosen ? [s.chosen] : [])
     : ctx.unlocked);
-  const targetEffect = indicatedOption?.result.effects.find((e) =>
-    "target" in e && e.target === "chosen" && !(e.kind === "tension" && e.delta === 0));
-  const verb: Polarity = targetEffect?.kind === "tension" && targetEffect.delta > 0 ? "Affliction" : "Testimony";
+  const indicatesPlanet = indicatedOption?.target === "chosen";
+  const targetTension = indicatesPlanet ? indicatedOption?.effects.find((e) => e.kind === "tension") : undefined;
+  const verb: Polarity = targetTension?.kind === "tension" && targetTension.delta > 0 ? "Affliction" : "Testimony";
   const choosePlanet = (planet: PlanetName) => {
     if (resolved || committedRef.current || !eligiblePlanets.has(planet)) return;
     if (targeting) {
@@ -192,7 +198,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
 
   const planetDelta = inspectedPlanet && preview?.ok
     ? preview.success.state[inspectedPlanet].tension - run.state[inspectedPlanet].tension : 0;
-  const planetEffect = !resolved && preview?.ok && inspectedPlanet && (targetEffect?.kind === "tension" || planetDelta)
+  const planetEffect = !resolved && preview?.ok && inspectedPlanet && (targetTension || planetDelta)
     ? { verb: planetDelta > 0 ? "Affliction" as const : "Testimony" as const, value: Math.abs(planetDelta) }
     : undefined;
 
@@ -206,9 +212,6 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
     const timer = window.setTimeout(() => setContinueShown(true), combusted ? wait.combust : wait.choice);
     return () => window.clearTimeout(timer);
   }, [resolved, combusted]);
-  // An authored consequence, when the chosen option has one; the scene stays.
-  const resultText = resolved ? scenario.options.find((o) => o.id === selectedOptionId)?.result.text : undefined;
-
   const chartRef = usePlayerChart({
     props: {
       chart,
@@ -228,9 +231,9 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
       onPlanetClick: resolved ? undefined : choosePlanet,
       interactionPlanets: eligiblePlanets,
       inviteInteraction: !resolved && targeting,
-      incoming: !resolved && targetEffect ? {
+      incoming: !resolved && indicatesPlanet ? {
         verb,
-        amount: targetEffect.kind === "tension" ? Math.abs(targetEffect.delta) : undefined,
+        amount: targetTension?.kind === "tension" ? Math.abs(targetTension.delta) : undefined,
       } : null,
       projection,
       statsPanelPlanet: resolved ? null : inspectedPlanet,
@@ -283,16 +286,15 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
             </div>
           </div>
           <p data-guide="narrative-text">{scenario.text}</p>
-          {resultText && <p>{resultText}</p>}
           {occupants && <p className="narrative-occupants">{occupants}</p>}
         </div>
 
         <div className={`narrative-options ${resolved ? "is-resolved" : ""} ${targeting ? "is-targeting" : ""}`} data-guide="narrative-options" style={{ "--vc": PLANET_PRIMARY[rulerPlanet] } as CSSProperties}>
-          {shownRows.map(({ option: o, aside, reason, assignments }, i) => {
+          {shownRows.map(({ option: o, line, aside, reason, assignments }, i) => {
             const isSelected = selectedOptionId === o.id;
             const commit = () => {
               if (!assignments.length || committedRef.current) return;
-              if (!requiresPlanet(o)) {
+              if (o.target !== "chosen") {
                 handleOption(o.id, {});
                 return;
               }
@@ -324,13 +326,13 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
                   onKeyDown={(event) => {
                     if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
                   }}
-                  aria-pressed={requiresPlanet(o) ? isSelected : undefined}
+                  aria-pressed={o.target === "chosen" ? isSelected : undefined}
                   disabled={!resolved && !assignments.length}
                   type="button"
                 >
                   <span className="option-index">{ROMAN[i] ?? `${i + 1}`}.</span>
                   <span className="option-text">
-                    {o.text}
+                    {line}
                     <span className="option-aside" data-guide={`option-aside-${i + 1}`}>
                       {aside.map((part, index) => part.kind
                         ? <span key={index} style={{ color: EFFECT_COLORS[part.kind] }}>{part.text}</span>
@@ -349,11 +351,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
           <span
             key={flash?.light ? flash.epoch : "l"}
             className={`narrative-light-v ${flash?.light ? "anim-light-pop" : ""}`}
-            style={
-              flash?.light
-                ? ({ "--flash-color": flash.light > 0 ? "var(--testimony)" : "var(--affliction)" } as CSSProperties)
-                : undefined
-            }
+            style={flash?.light ? ({ "--flash-color": "var(--affliction)" } as CSSProperties) : undefined}
           >
             {Math.round(run.light)}
           </span>

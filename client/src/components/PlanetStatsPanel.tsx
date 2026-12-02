@@ -219,7 +219,7 @@ export function PlanetStatsPanel({
                       </td>
                       <td>{row.core}</td>
                       <td>{row.placement || ""}</td>
-                      {hasGains && <td>{row.gains || ""}</td>}
+                      {hasGains && <td>{row.gains < 0 ? `−${-row.gains}` : row.gains || ""}</td>}
                       <td>{row.total}</td>
                     </tr>
                   ))}

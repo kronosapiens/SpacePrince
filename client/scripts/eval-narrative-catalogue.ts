@@ -5,7 +5,8 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { HOUSES } from "@/data/houses";
+import { describeOptionParts } from "@/copy/narrative";
+import { HOUSE_OPTIONS, HOUSES } from "@/data/houses";
 import { NARRATIVE_SCENARIOS } from "@/data/narrative-scenarios";
 import { aggregate, BOOTSTRAP_RESAMPLES, quantile } from "@/eval/aggregate";
 import { batchTrials, chartSeed, SEED_DERIVATIONS } from "@/eval/batch";
@@ -14,8 +15,7 @@ import { POLICIES, type Strategy } from "@/eval/policies";
 import { runTrial, type RunRecord } from "@/eval/runner";
 import { seededChart } from "@/game/chart";
 import { SIGNS } from "@/game/data";
-import { anyCombusted, joyPresent, narrativeContext } from "@/game/narrative";
-import { displayStat, STAT_LABEL } from "@/game/relational";
+import { joyPresent, narrativeContext } from "@/game/narrative";
 import { hashString, mulberry32 } from "@/game/rng";
 import { CATALOGUE_STATES, catalogueState, narrativeMeasures, narrativeOutcomes } from "../tests/narrative-catalogue-fixtures";
 
@@ -43,65 +43,31 @@ write("config.json", {
   options, startingEncounters: [0, 32], revision: git("rev-parse", "HEAD"),
   selection: "First two charts of each rising sign in the seededChart batch sequence, preserving original chart and game seeds.",
   cohort, seedDerivations: SEED_DERIVATIONS, states: CATALOGUE_STATES, nodeVersion: process.version,
-  harmless: "Retains carried Light, every previously lit planet and each planet's remaining capacity, including Resolve gains. Other stat gains have no assumed exchange value.",
-  ordinary: "Complete resolved choices excluding conditional joy. Full-menu counts also include joy and revival when available. Pool counts are not player frequencies.",
 });
 const untracked = git("ls-files", "--others", "--exclude-standard", "--", "tests", "scripts").split("\n").filter(Boolean);
 writeFileSync(join(out, "source.diff"), git("diff", "HEAD", "--", "src", "tests", "scripts") + "\n" +
   untracked.map((file) => git("diff", "--no-index", "--", "/dev/null", file)).join("\n") + "\n");
-write("scenes.json", NARRATIVE_SCENARIOS.map((scene) => ({ ...scene, options: scene.options.map((option) =>
-  ({ ...option, visibleIf: option.visibleIf === joyPresent ? "joyPresent" : option.visibleIf === anyCombusted ? "anyCombusted" : null })) })));
+write("scenes.json", NARRATIVE_SCENARIOS);
+write("rows.json", HOUSE_OPTIONS);
 
 const menus = CATALOGUE_STATES.flatMap((sample) => NARRATIVE_SCENARIOS.map((scene) => {
   const { prince, run } = catalogueState(scene, sample), ctx = narrativeContext(prince, run, scene.house);
   const before = narrativeMeasures(prince, run), outcomes = narrativeOutcomes(prince, run, scene);
   if (!outcomes.length) throw new Error(`Unplayable scene: ${scene.scenarioId}/${sample.name}`);
-  const ordinary = outcomes.filter(({ option }) => option.visibleIf !== joyPresent);
-  if (!ordinary.length) throw new Error(`No ordinary choice: ${scene.scenarioId}/${sample.name}`);
   return {
     state: sample.name, scenarioId: scene.scenarioId, house: scene.house, sign: scene.sign, before,
     occupants: ctx.occupants, joy: joyPresent(ctx),
-    compulsory: !outcomes.some((row) => row.harmless), ordinaryCompulsory: !ordinary.some((row) => row.harmless),
-    choices: outcomes.map(({ option, selection, after, harmless }) => ({
-      optionId: option.id, selection, joy: option.visibleIf === joyPresent, cost: option.cost ?? 0, effects: option.result.effects,
-      after, lightDelta: after.light - before.light, capacityDelta: after.capacity - before.capacity, harmless,
+    choices: outcomes.map(({ option, selection, after }) => ({
+      optionId: option.id, selection, joy: !!option.joy, cost: option.cost ?? 0, effects: option.effects,
+      after, lightDelta: after.light - before.light, capacityDelta: after.capacity - before.capacity,
     })),
   };
 }));
 writeFileSync(join(out, "menus.jsonl"), menus.map((row) => JSON.stringify(row)).join("\n") + "\n");
-const pools = HOUSES.flatMap((house) => SIGNS.map((sign) => ({
-  house: house.num, name: house.name, sign,
-  states: CATALOGUE_STATES.map(({ name }) => {
-    const rows = menus.filter((row) => row.house === house.num && row.sign === sign && row.state === name);
-    return { state: name, ordinaryCompulsory: rows.filter((row) => row.ordinaryCompulsory).map((row) => row.scenarioId),
-      compulsory: rows.filter((row) => row.compulsory).map((row) => row.scenarioId),
-      bestOrdinaryLight: Math.max(...rows.flatMap((row) => row.choices.filter((choice) => !choice.joy).map((choice) => choice.lightDelta))),
-      bestOrdinaryCapacity: Math.max(...rows.flatMap((row) => row.choices.filter((choice) => !choice.joy).map((choice) => choice.capacityDelta))),
-      bestLight: Math.max(...rows.flatMap((row) => row.choices.map((choice) => choice.lightDelta))),
-      bestCapacity: Math.max(...rows.flatMap((row) => row.choices.map((choice) => choice.capacityDelta))) };
-  }),
-})));
-write("pools.json", pools);
-const report = ["# Narrative catalogue review", "", "Counts describe the five authored scenes, not observed encounter frequencies.",
-  "Ordinary counts exclude conditional joy choices; full-menu counts include all available choices.",
-  "The named states and legal recipients can be reconstructed with `catalogueState` in `tests/narrative-catalogue-fixtures.ts`.", "",
-  "| House | Sign | Ordinary costs / 5 | With available joy / 5 | Favorable occupants / 5 | Adverse occupants / 5 | Best ordinary Light | Best ordinary capacity |",
-  "| --- | --- | --- | --- | --- | --- | --- | --- |"];
-for (const pool of pools) {
-  const base = pool.states.find((state) => state.state === "full-wounded-funded")!;
-  const favorable = pool.states.find((state) => state.state === "favorable-wounded-funded")!;
-  const adverse = pool.states.find((state) => state.state === "adverse-wounded-funded")!;
-  report.push(`| ${pool.house} ${pool.name} | ${pool.sign} | ${base.ordinaryCompulsory.length} | ${base.compulsory.length} | ${favorable.compulsory.length} | ${adverse.compulsory.length} | ${base.bestOrdinaryLight} | ${base.bestOrdinaryCapacity} |`);
-}
-writeFileSync(join(out, "pools.md"), report.join("\n") + "\n");
-const menuLines = ["# Complete narrative menus", "", "These are authored base terms; `menus.jsonl` contains occupant-adjusted outcomes for every legal recipient in the named states.", ""];
+const menuLines = ["# Complete narrative menus", "", "These are the house rows' base terms; `menus.jsonl` contains occupant-adjusted outcomes for every legal recipient in the named states.", ""];
 for (const scene of NARRATIVE_SCENARIOS) {
   menuLines.push(`## ${scene.scenarioId}`, "", scene.text.replace(/([.!?][”"]?)\s+/g, "$1\n"), "", "| Choice | Base effects |", "| --- | --- |");
-  for (const option of scene.options) menuLines.push(`| ${option.visibleIf === joyPresent ? "Joy: " : ""}${option.text} | ${option.cost ? `Pay ${option.cost} Light; ` : ""}${option.result.effects.map((effect) =>
-    effect.kind === "light" ? `${effect.delta > 0 ? "+" : ""}${effect.delta} Light`
-      : effect.kind === "gain" ? `+${displayStat(effect.stat, effect.amount)} ${STAT_LABEL[effect.stat]} on ${effect.target}`
-      : effect.kind === "tension" ? `${effect.delta > 0 ? "+" : ""}${effect.delta} tension on ${effect.target}`
-      : `revive ${effect.target}`).join("; ") || "No effect"} |`);
+  for (const option of HOUSE_OPTIONS[scene.house - 1]!) menuLines.push(`| ${option.joy ? "Joy: " : ""}${scene.lines[option.id]} | ${describeOptionParts(option).map((part) => part.text).join("")} |`);
   menuLines.push("");
 }
 writeFileSync(join(out, "menus.md"), menuLines.join("\n"));

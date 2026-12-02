@@ -26,7 +26,6 @@ import { hashString, mulberry32, pickWeighted } from "@/game/rng";
 import { beginRun, isOver, MAPS_PER_RUN, rolloverMap } from "@/game/run";
 import { resolveTurn } from "@/game/turn";
 import { unlockedPlanets } from "@/game/unlocks";
-import { NARRATIVE_ECONOMY } from "@/data/economy";
 import type { Chart, PlanetName, PlanetStats, Polarity, Run } from "@/game/types";
 
 // ── Options ─────────────────────────────────────────────────────────────────
@@ -147,17 +146,6 @@ const TREATMENTS = [
   "recover24", "afflict24", "resolve12", "testify12", "afflict12", "luck12", "revive",
 ] as const;
 type Treatment = (typeof TREATMENTS)[number];
-
-/** Current narrative prices (`economy.ts`); afflict24 is a wound, and Testify is not sold. */
-const PRICE: Record<Treatment, number | null> = {
-  recover24: NARRATIVE_ECONOMY.recovery.cost,
-  afflict24: null,
-  resolve12: NARRATIVE_ECONOMY.resolve.cost,
-  testify12: null,
-  afflict12: NARRATIVE_ECONOMY.afflict.cost,
-  luck12: NARRATIVE_ECONOMY.fortune.cost,
-  revive: NARRATIVE_ECONOMY.revive.cost,
-};
 
 /** +12 to a stat for the rest of the run: placement buffs feed both the
  *  effective stats and the planet's Resolve. */
@@ -346,7 +334,7 @@ const treatmentRows = TREATMENTS.flatMap((treatment) =>
     const mean = meanOf(obs);
     const point = treatment === "recover24" || treatment === "afflict24" ? perPoint(obs) : null;
     return {
-      treatment, map, price: PRICE[treatment], eligible: obs.length / slots,
+      treatment, map, eligible: obs.length / slots,
       n: obs.length, dLight: mean.value, se: mean.se,
       lightPerPoint: point?.value ?? null, lightPerPointSe: point?.se ?? null,
       meanMoved: point ? obs.reduce((s, o) => s + o.moved, 0) / obs.length : null,
@@ -394,9 +382,9 @@ out.push(
   "Treatments: change in final Light per application (SE clustered by chart).",
   "Eligible = share of chart × planet slots where it applied; Light/pt = per tension point moved.",
   table(
-    ["treatment", "price", "map", "eligible", "n", "ΔLight", "SE", "Light/pt", "SE", "pts moved"],
+    ["treatment", "map", "eligible", "n", "ΔLight", "SE", "Light/pt", "SE", "pts moved"],
     treatmentRows.map((r) => [
-      r.treatment, r.price === null ? "–" : String(r.price), String(r.map), pct(r.eligible),
+      r.treatment, String(r.map), pct(r.eligible),
       String(r.n), signed(r.dLight), fmt(r.se),
       r.lightPerPoint === null ? "" : signed(r.lightPerPoint, 2),
       r.lightPerPointSe === null ? "" : fmt(r.lightPerPointSe, 2),

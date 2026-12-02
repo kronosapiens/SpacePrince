@@ -1,16 +1,6 @@
-import { anyCombusted, joyPresent, type NarrativeScenario, type Option, type Outcome, type Target } from "@/game/narrative";
-import type { PlanetStats, SignName } from "@/game/types";
-import { NARRATIVE_ECONOMY } from "../economy";
+import type { SignName } from "@/game/types";
 
-export const L = (delta: number): Outcome => ({ kind: "light", delta });
-export const A = (target: Target, delta: number): Outcome => ({ kind: "tension", target, delta });
-export const G = (target: Target, stat: keyof PlanetStats, amount: number): Outcome => ({ kind: "gain", target, stat, amount });
-
-export const trade = (id: string, text: string, effects: Outcome[], extra: Pick<Option, "cost"> = {}): Option =>
-  ({ id, text, result: { effects }, ...extra });
-export const joyChoice = (id: string, text: string, effects: Outcome[], extra: Pick<Option, "cost"> = {}): Option =>
-  ({ ...trade(id, text, effects, extra), visibleIf: joyPresent });
-export const revival = (text: string): Option =>
-  ({ ...trade("revive", text, [{ kind: "uncombust", target: "chosen" }], { cost: NARRATIVE_ECONOMY.revive.cost }), visibleIf: anyCombusted });
-export const scene = (scenarioId: string, house: number, sign: SignName, text: string, options: Option[]): NarrativeScenario =>
-  ({ scenarioId, house, sign, text, options });
+/** One house–sign scene: its setting and one line for each option in the
+ *  house's row (`HOUSE_OPTIONS`), keyed by option id. Text only. */
+export interface SceneText { text: string; lines: Record<string, string> }
+export type HouseScenes = Record<SignName, SceneText>;

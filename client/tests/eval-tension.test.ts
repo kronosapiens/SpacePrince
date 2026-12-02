@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import * as catalogue from "@/data/narrative-scenarios";
-import { A, G, scene, trade } from "@/data/narrative/shared";
+import { getScenario } from "@/data/narrative-scenarios";
 import { playEncounter, snapshot, type PlayContext, type Policy, type Step } from "@/eval/play";
 import { runChart } from "@/game/chart";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
@@ -64,7 +63,7 @@ describe("evaluation tension ledger", () => {
     if (verb === "Testimony") expect(step.combusts).toEqual(["Venus"]);
   });
 
-  it.each([{ revived: false, recovery: "ordinary easing" }, { revived: true, recovery: "revival recovery" }])("separates Resolve gains from $recovery", ({ revived }) => {
+  it.each([{ revived: false, recovery: "ordinary easing" }, { revived: true, recovery: "revival recovery" }])("separates Composure given up from $recovery", ({ revived }) => {
     const prince = createStubPrince();
     prince.chart.ascendantSign = "Aries";
     for (const p of PLANETS) prince.chart.planets[p].sign = "Taurus";
@@ -72,17 +71,15 @@ describe("evaluation tension ledger", () => {
     run.gains.Venus.resolve = 24;
     const resolve = getEffectiveStatsFromPlacement(runChart(prince.chart, run).planets.Venus).resolve;
     run.state.Venus.tension = revived ? resolve : 12;
-    const scenario = scene("fixture-tension", 1, "Aries", "Recover.", [trade("restore", "Recover.", [
-      ...(revived ? [{ kind: "uncombust" as const, target: "chosen" as const }] : [A("chosen", -12)]),
-      G("chosen", "resolve", 12),
-    ])]);
-    vi.spyOn(catalogue, "getScenario").mockReturnValue(scenario);
+    // House I, in Aries here: Venus gives up 12 Composure and comes back.
+    const scenario = getScenario("house-01-aries");
     run.encounter = beginNarrativeEncounter({ run, house: 1, scenarioId: scenario.scenarioId });
+    const play = { ...context(prince), policy: { ...policy, narrative: () => ({ optionId: revived ? "revive" : "restore", selection: { chosen: "Venus" as const } }) } };
     const before = snapshot(run), steps: Step[] = [];
-    const next = playEncounter(context(prince), run, (step) => steps.push(step));
+    const next = playEncounter(play, run, (step) => steps.push(step));
     const step = steps[0]!;
     if (step.kind !== "narrative") throw new Error("Expected a narrative choice");
-    expect(step.tensionChange).toEqual({ created: 0, eased: revived ? 0 : 12, revivalRecovery: revived ? resolve / 2 : 0, resolveGain: 12 });
+    expect(step.tensionChange).toEqual({ created: 0, eased: revived ? 0 : 12, revivalRecovery: revived ? resolve - (resolve - 12) / 2 : 0, resolveGain: -12 });
     expect(step.revivals).toEqual(revived ? ["Venus"] : []);
     expect(capacity(prince, next) - capacity(prince, run)).toBe(step.tensionChange.eased + step.tensionChange.revivalRecovery + step.tensionChange.resolveGain);
     expect(snapshot(run)).toEqual(before);

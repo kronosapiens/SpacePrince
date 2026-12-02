@@ -1,6 +1,6 @@
 import { ACTION_NAME } from "@/copy/encounter";
 import { displayStat, STAT_LABEL } from "@/game/relational";
-import { occupantLean, type NarrativeContext, type Occupant, type Option, type Outcome, type Selection, type Target } from "@/game/narrative";
+import { occupantLean, STAT_STOP, type NarrativeScenario, type Occupant, type Option, type Outcome, type Refusal } from "@/game/narrative";
 import type { Polarity } from "@/game/types";
 
 /** A house's name, by house number less one: the scene's heading and the map's
@@ -11,66 +11,62 @@ export const HOUSE_NAMES = [
   "Ninth House", "Tenth House", "Eleventh House", "Twelfth House",
 ];
 
+/** The line of the leave a house adds when nothing else can be taken; every
+ *  house shares it. */
+const FALLBACK_LEAVE_LINE = "Go on your way.";
+/** The aside of an option that changes nothing. */
+const LEAVE_ASIDE = "Leave";
+const MINUS = "−";
+
+/** An option's line: the scene's, or the shared one for the fallback leave. */
+export function optionLine(scenario: NarrativeScenario, option: Option): string {
+  return scenario.lines[option.id] ?? FALLBACK_LEAVE_LINE;
+}
+
 export interface EffectTextPart {
   text: string;
   kind?: Polarity | "Light";
 }
 
-const valence = (delta: number): Polarity => delta < 0 ? "Testimony" : "Affliction";
-const lightParts = (delta: number): EffectTextPart[] => [
-  { text: `${delta < 0 ? "Lose" : "Gain"} ` },
-  { text: `${Math.abs(delta)} Light`, kind: "Light" },
-];
-const plainText = (parts: EffectTextPart[]) => parts.map((part) => part.text).join("");
-
-function tensionParts(delta: number, target: string): EffectTextPart[] {
-  return [
-    { text: `${ACTION_NAME[valence(delta)]} ${Math.abs(delta)}`, kind: valence(delta) },
-    { text: ` on ${target}` },
-  ];
-}
-
-function joinEffects(effects: EffectTextPart[][]): EffectTextPart[] {
-  return effects.length
-    ? effects.flatMap((parts, i) => i ? [{ text: " · " }, ...parts] : parts)
-    : [{ text: "No change." }];
-}
-
-function targetName(target: Target, ctx: NarrativeContext, selection: Selection): string {
-  switch (target) {
-    case "chosen": return selection.chosen ?? "a chosen planet";
-    case "joy": return ctx.joyPlanet ?? "the house's joy";
-    case "ruler": return ctx.rulerPlanet;
-    case "allUnlocked": return "each lit planet";
-    case "mostTension": return "the lit planet that has lost the most Composure";
-    case "mostRemainingResolve": return "the lit planet with the most Composure";
+/** One effect's words. The first names who takes it; the rest refer back. */
+function effectParts(effect: Outcome, who: string, named: boolean, each: boolean): EffectTextPart[] {
+  switch (effect.kind) {
+    case "tension": {
+      const polarity: Polarity = effect.delta < 0 ? "Testimony" : "Affliction";
+      return [{ text: `${ACTION_NAME[polarity]} ${Math.abs(effect.delta)}`, kind: polarity }, { text: ` on ${who}` }];
+    }
+    case "gain": {
+      const amount = `${effect.amount < 0 ? MINUS : "+"}${displayStat(effect.stat, Math.abs(effect.amount))} ${STAT_LABEL[effect.stat]}`;
+      return [{ text: `${amount}${named ? (each ? " each" : "") : ` on ${who}`}` }];
+    }
+    case "uncombust": return [{ text: "call it back at half Composure" }];
+    case "restore": return [{ text: "restore all of its Composure" }];
+    case "return": return [{ text: "call it back or restore it in full" }];
   }
 }
 
-type PlanetOutcome = Exclude<Outcome, { kind: "light" }>;
-
-function planetParts(effect: PlanetOutcome, name: string, named: boolean): EffectTextPart[] {
-  if (effect.kind === "uncombust") return [{ text: `call back ${name} at half Composure` }];
-  if (effect.kind === "tension") return tensionParts(effect.delta, name);
-  // A gain on the planet the previous effect named reads as the same planet.
-  return [{ text: `+${displayStat(effect.stat, effect.amount)} ${STAT_LABEL[effect.stat]}${named ? "" : ` on ${name}`}` }];
+/** The option's aside: the Light expended, then the tension, then the rest in
+ *  the order they apply. The amounts are the house's terms; the chart preview
+ *  shows actual changes. */
+export function describeOptionParts(option: Option): EffectTextPart[] {
+  const each = option.target === "each";
+  const who = !each ? "a chosen planet"
+    : option.effects.some((e) => e.kind === "return") ? "each planet that needs it" : "each lit planet";
+  const effects = [...option.effects.filter((e) => e.kind === "tension"), ...option.effects.filter((e) => e.kind !== "tension")];
+  const parts: EffectTextPart[][] = [
+    ...(option.cost ? [[{ text: "Expend " }, { text: `${option.cost} Light`, kind: "Light" as const }]] : []),
+    ...effects.map((e, i) => effectParts(e, who, i > 0, each)),
+  ];
+  return parts.length ? parts.flatMap((p, i) => i ? [{ text: " · " }, ...p] : p) : [{ text: LEAVE_ASIDE }];
 }
 
-/** Authored amounts stay fixed; the chart preview shows actual changes. A
- *  zero tension effect (an occupant's dignity can bring it there) goes unmentioned. */
-export function describeOptionParts(ctx: NarrativeContext, option: Option, selection: Selection = {}): EffectTextPart[] {
-  const planetEffects = option.result.effects.filter((e): e is PlanetOutcome =>
-    e.kind !== "light" && !(e.kind === "tension" && e.delta === 0));
-  return joinEffects([
-    ...planetEffects.map((e, i) =>
-      planetParts(e, targetName(e.target, ctx, selection), planetEffects[i - 1]?.target === e.target)),
-    ...(option.cost ? [lightParts(-option.cost)] : []),
-    ...option.result.effects.flatMap((e) => e.kind === "light" ? [lightParts(e.delta)] : []),
-  ]);
-}
-
-export function describeOption(ctx: NarrativeContext, option: Option, selection: Selection = {}): string {
-  return plainText(describeOptionParts(ctx, option, selection));
+/** Why an option, or one planet, cannot take it. */
+export function refusalReason(refusal: Refusal): string {
+  switch (refusal.kind) {
+    case "light": return `Requires ${refusal.cost} Light; you have ${refusal.light}.`;
+    case "stop": return `${refusal.planet}'s ${STAT_LABEL[refusal.stat]} is already at ${displayStat(refusal.stat, STAT_STOP)}.`;
+    case "planet": return "No eligible planets can carry this choice.";
+  }
 }
 
 const TERMS: Record<number, string> = { 1: "better", 0: "unchanged", [-1]: "worse" };
