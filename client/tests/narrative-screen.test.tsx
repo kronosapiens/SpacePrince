@@ -294,20 +294,8 @@ describe("narrative chart interaction", () => {
 });
 
 describe("options the house cannot give", () => {
-  it("names each planet the stop holds out, beside an option others can still take", () => {
-    // Mars's Fortune is 6 by nature; the Moon's is brought down to it.
-    const prince = princeFor(10);
-    const moon = prince.chart.planets.Moon;
-    moon.buffs.luck = 12 - moon.base.luck;
-    mount(10, prince);
-    expect(element('[data-guide="option-2"] .option-reason').textContent)
-      .toBe("Moon's Fortune is already at 6. Mars's Fortune is already at 6.");
-    expect(element('[data-guide="option-2"]').hasAttribute("disabled")).toBe(false);
-  });
-
-  it("adds a leave at an angle when nothing can be brought back, keeping the others with their reasons", () => {
+  it("adds a leave at an angle when nothing can be brought back, keeping the others disabled", () => {
     const { onCommit } = mount(4, princeFor(4), () => {});
-    expect(texts(".option-reason")).toEqual(["No eligible planets can carry this choice.", "No eligible planets can carry this choice."]);
     expect(element('[data-guide="option-1"]').hasAttribute("disabled")).toBe(true);
     expect(element('[data-guide="option-3"]').textContent).toBe("iii.Go on your way.Leave");
     click('[data-guide="option-3"]');

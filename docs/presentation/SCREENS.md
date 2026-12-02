@@ -154,11 +154,11 @@ The border, the overlap, and the height budget the wheel is sized from are decid
   - **Heading:** the house's coin in its fixed game ruler's colour, the house name, and its one-line gloss — the steady presence of the encounter.
   - **Prompt:** the scene's setting, which stays after commitment; the result shows on the chart, with no text of its own.
   - **Occupants:** one line naming the planets in the house and how their dignity changes the terms, when any planet occupies it; not shown at an angle, where they change nothing.
-  - **Options:** the single decision's options, each with its aside of Light expended and effects after occupant terms; an option that cannot be taken is shown disabled with its reason, and any planet the stop at 12 holds out is named.
+  - **Options:** the single decision's options, each with its aside of Light expended and effects after occupant terms; an option that cannot be taken is shown disabled.
   - **Light:** the run's total, with **Continue** beside it once the choice has landed; the scene leaves for the map when the player activates it.
 
 The heading stays put while the player selects targets and the decision resolves.
-The scene's setting and lines follow [SCENES.md](../writing/SCENES.md); the asides and reasons are worded in `client/src/copy/narrative.ts`.
+The scene's setting and lines follow [SCENES.md](../writing/SCENES.md); the asides are worded in `client/src/copy/narrative.ts`.
 
 ### 3.3 Mobile portrait (deferred)
 
@@ -279,7 +279,7 @@ Choosing another option replaces the selection; background click or Escape cance
 Outside targeting, planet activation remains safe inspection.
 Only eligible targets invite selection; revival can select combusted planets without enabling them in relational encounters.
 Determined effects project on the chart through the same resolver used at commit.
-An option that cannot be taken remains visible with its reason.
+An option that cannot be taken remains visible, disabled.
 An open guide disables nothing: selections, previews, and commitments all go through it, and its page follows the step the screen is on.
 
 ### 3.6.1 Study annotations (the inspect "i")

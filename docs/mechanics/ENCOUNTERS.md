@@ -46,7 +46,7 @@ A planet's effects apply in order, each against the Composure the earlier ones l
 Tension stops at the Composure stat, and a planet that reaches it combusts ([MECHANICS.md §10](MECHANICS.md#10-combustion)).
 
 - **At an angle** the player chooses one planet, and it gives up one step of the house's stat before anything else.
-  A stat given up stops at 12, which Fortune shows as 6: a planet whose stat is already there cannot be chosen, and the option names it with the reason.
+  A stat given up stops at 12, which Fortune shows as 6: a planet whose stat is already there cannot be chosen.
   A combusted planet returns at half its Composure, as revival at a map's opening does ([MECHANICS.md §11.3](MECHANICS.md#113-necessity-at-relational-openings-and-revival-at-map-openings)).
   A lit planet has all its tension removed; one carrying no tension cannot be chosen.
   Because the stat is given up first, in House I the planet comes back against its lowered Composure stat.
@@ -87,7 +87,7 @@ That is drafted, open to change after playing: the favorable places are the kind
 An angle or an averse place has no leave of its own, so its choice is forced, and some of its options are bad.
 In any house where no offered option can be taken, a leave is added so the game cannot lock; every house shares its line.
 Since a favorable place always has its own, this leave shows only at an angle where no planet can come back or be restored, or, in principle, in an averse place.
-An option that cannot be taken stays on screen, disabled, with its reason: not enough Light, a planet held at the stop, or no planet that can take it.
+An option that cannot be taken stays on screen, disabled: not enough Light, or no planet that can take it.
 
 ## 7. One decision
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { HOUSE_OPTIONS } from "@/data/houses";
 import { NARRATIVE_SCENARIOS } from "@/data/narrative-scenarios";
 import {
-  availableSelections, joyPresent, narrativeContext, previewOption, resolveNarrative, stoppedPlanets,
+  availableSelections, joyPresent, narrativeContext, previewOption, resolveNarrative,
   visibleOptions, withOccupants, type Occupant,
 } from "@/game/narrative";
 import { runChart } from "@/game/chart";
@@ -11,7 +11,7 @@ import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS, SIGNS } from "@/game/data";
 import { beginRun, isOver } from "@/game/run";
-import { describeOptionParts, occupantLine, refusalReason } from "@/copy/narrative";
+import { describeOptionParts, occupantLine } from "@/copy/narrative";
 import type { PlanetName, PlanetStats } from "@/game/types";
 import { createStubPrince } from "./fixtures";
 
@@ -76,23 +76,20 @@ describe("house options", () => {
     expect(next.state.Moon.tension).toBe(0);
     expect(next.gains.Moon.resolve).toBe(run.gains.Moon.resolve - 12);
     run.state.Moon.tension = 0;
-    expect(previewOption(run, context(), option("restore"), { chosen: "Moon" })).toEqual({ ok: false, refusal: { kind: "planet" } });
+    expect(previewOption(run, context(), option("restore"), { chosen: "Moon" }).ok).toBe(false);
   });
 
-  it("stops a stat given up at 12 and names each planet that would otherwise take the option", () => {
+  it("stops a stat given up at 12", () => {
     const { run, context, option, setStat } = setup(10);
     run.state.Moon.tension = 24;
     run.state.Sun.tension = 24;
     setStat("Moon", "luck", 12);
-    setStat("Mars", "luck", 12); // no tension to remove, so never named
-    expect(previewOption(run, context(), option("restore"), { chosen: "Moon" }))
-      .toEqual({ ok: false, refusal: { kind: "stop", planet: "Moon", stat: "luck" } });
+    expect(previewOption(run, context(), option("restore"), { chosen: "Moon" }).ok).toBe(false);
     expect(availableSelections(run, context(), option("restore"))).toEqual([{ chosen: "Sun" }]);
-    expect(stoppedPlanets(context(), option("restore")).map(refusalReason)).toEqual(["Moon's Fortune is already at 6."]);
   });
 
   it("with Mercury present, House I brings back every planet that needs it, leaving out one at the stop", () => {
-    const { run, prince, scenario, context, offered, setStat, darken, stat } = setup(1);
+    const { run, prince, scenario, offered, setStat, darken, stat } = setup(1);
     const venus = stat("Venus", "resolve");
     darken("Venus");
     run.state.Moon.tension = 12;
@@ -104,7 +101,6 @@ describe("house options", () => {
     expect(next.state.Moon.tension).toBe(0);
     expect({ Saturn: next.state.Saturn, Mercury: next.state.Mercury }).toEqual({ Saturn: run.state.Saturn, Mercury: run.state.Mercury });
     expect(PLANETS.filter((p) => next.gains[p].resolve !== run.gains[p].resolve)).toEqual(["Moon", "Venus"]);
-    expect(stoppedPlanets(context(), HOUSE_OPTIONS[0]![2]!).map(refusalReason)).toEqual(["Saturn's Composure is already at 12."]);
   });
 
   it("grows the stat before the tension lands, so a planet near its end combusts and keeps the gain", () => {
@@ -121,8 +117,7 @@ describe("house options", () => {
   it("spares the tension for the full price and nothing else", () => {
     const { run, prince, scenario, context, option } = setup(2);
     run.light = 36;
-    const short = previewOption(run, context(), option("spare"));
-    expect(!short.ok && refusalReason(short.refusal)).toBe("Requires 48 Light; you have 36.");
+    expect(previewOption(run, context(), option("spare")).ok).toBe(false);
     run.light = 48;
     const next = resolveNarrative(run, prince, scenario, "spare", {})!;
     expect({ light: next.light, state: next.state, gains: next.gains }).toEqual({ light: 0, state: run.state, gains: run.gains });

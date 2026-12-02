@@ -8,11 +8,11 @@ import { timings } from "@/svg/timings";
 import { PLANETS } from "@/game/data";
 import { HouseCoin } from "@/components/HouseCoin";
 import { HOUSE_COIN_GLOW } from "@/svg/map-style";
-import { joyPresent, narrativeContext, previewOption, resolveNarrative, stoppedPlanets, visibleOptions, type Selection } from "@/game/narrative";
+import { joyPresent, narrativeContext, previewOption, resolveNarrative, visibleOptions, type Selection } from "@/game/narrative";
 import { INSTRUCTION } from "@/copy/instruction";
 import { Instruction } from "@/components/Instruction";
 import { useFirstGuide } from "@/components/useFirstGuide";
-import { describeOptionParts, HOUSE_NAMES, occupantLine, optionLine, refusalReason } from "@/copy/narrative";
+import { describeOptionParts, HOUSE_NAMES, occupantLine, optionLine } from "@/copy/narrative";
 import { newlyCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { runChart } from "@/game/chart";
@@ -92,19 +92,11 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
   const committedRef = useRef(false);
   // At an angle the planets in the house change nothing, so they go unnamed.
   const occupants = house.place === "angle" ? null : occupantLine(ctx.occupants);
-  const rows = useMemo(() => visibleOptions(run, ctx, scenario).map(({ option, selections: assignments }) => {
-    // Each planet the stop holds out is named, whether or not others can take
-    // the option; an option no planet can take says why when the stop does not.
-    const stops = stoppedPlanets(ctx, option);
-    const preview = assignments.length || stops.length ? null : previewOption(run, ctx, option);
-    const reasons = [...stops, ...(preview && !preview.ok ? [preview.refusal] : [])].map(refusalReason);
-    return {
-      option, assignments,
-      line: optionLine(scenario, option),
-      aside: describeOptionParts(option),
-      reason: reasons.length ? reasons.join(" ") : null,
-    };
-  }), [scenario, run, ctx]);
+  const rows = useMemo(() => visibleOptions(run, ctx, scenario).map(({ option, selections: assignments }) => ({
+    option, assignments,
+    line: optionLine(scenario, option),
+    aside: describeOptionParts(option),
+  })), [scenario, run, ctx]);
   const [frozenRows, setFrozenRows] = useState<typeof rows | null>(null);
   const shownRows = resolved ? frozenRows ?? rows : rows;
   const selectedRow = rows.find((row) => row.option.id === selectedOptionId);
@@ -290,7 +282,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
         </div>
 
         <div className={`narrative-options ${resolved ? "is-resolved" : ""} ${targeting ? "is-targeting" : ""}`} data-guide="narrative-options" style={{ "--vc": PLANET_PRIMARY[rulerPlanet] } as CSSProperties}>
-          {shownRows.map(({ option: o, line, aside, reason, assignments }, i) => {
+          {shownRows.map(({ option: o, line, aside, assignments }, i) => {
             const isSelected = selectedOptionId === o.id;
             const commit = () => {
               if (!assignments.length || committedRef.current) return;
@@ -338,7 +330,6 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
                         ? <span key={index} style={{ color: EFFECT_COLORS[part.kind] }}>{part.text}</span>
                         : part.text)}
                     </span>
-                    {!resolved && reason && <span className="option-reason">{reason}</span>}
                   </span>
                 </button>
               </div>

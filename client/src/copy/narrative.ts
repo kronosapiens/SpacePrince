@@ -1,6 +1,6 @@
 import { ACTION_NAME } from "@/copy/encounter";
 import { displayStat, STAT_LABEL } from "@/game/relational";
-import { occupantLean, STAT_STOP, type NarrativeScenario, type Occupant, type Option, type Outcome, type Refusal } from "@/game/narrative";
+import { occupantLean, type NarrativeScenario, type Occupant, type Option, type Outcome } from "@/game/narrative";
 import type { Polarity } from "@/game/types";
 
 /** A house's name, by house number less one: the scene's heading and the map's
@@ -58,15 +58,6 @@ export function describeOptionParts(option: Option): EffectTextPart[] {
     ...effects.map((e, i) => effectParts(e, who, i > 0, each)),
   ];
   return parts.length ? parts.flatMap((p, i) => i ? [{ text: " · " }, ...p] : p) : [{ text: LEAVE_ASIDE }];
-}
-
-/** Why an option, or one planet, cannot take it. */
-export function refusalReason(refusal: Refusal): string {
-  switch (refusal.kind) {
-    case "light": return `Requires ${refusal.cost} Light; you have ${refusal.light}.`;
-    case "stop": return `${refusal.planet}'s ${STAT_LABEL[refusal.stat]} is already at ${displayStat(refusal.stat, STAT_STOP)}.`;
-    case "planet": return "No eligible planets can carry this choice.";
-  }
 }
 
 const TERMS: Record<number, string> = { 1: "better", 0: "unchanged", [-1]: "worse" };

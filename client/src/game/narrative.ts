@@ -74,43 +74,24 @@ export const joyPresent = (ctx: NarrativeContext): boolean =>
   !!ctx.joyPlanet && ctx.unlocked.includes(ctx.joyPlanet) &&
   !combusted(ctx, ctx.joyPlanet) && ctx.perPlanetState[ctx.joyPlanet].tension < 96;
 
-/** Why an option or a planet is refused. The screen words it (`copy/narrative.ts`). */
-export type Refusal =
-  | { kind: "light"; cost: number; light: number }
-  | { kind: "stop"; planet: PlanetName; stat: keyof PlanetStats }
-  | { kind: "planet" };
-export type StopRefusal = Extract<Refusal, { kind: "stop" }>;
-
 /** Whether a planet can take these effects, judged on the state before the
  *  choice. A combusted planet can only come back; restoring needs tension to
  *  remove; a stat given up must stay at or above the stop. */
-function planetRefusal(ctx: NarrativeContext, effects: Outcome[], p: PlanetName): Refusal | null {
-  if (!ctx.unlocked.includes(p)) return { kind: "planet" };
+function canTake(ctx: NarrativeContext, effects: Outcome[], p: PlanetName): boolean {
+  if (!ctx.unlocked.includes(p)) return false;
   const dark = combusted(ctx, p);
   const tension = ctx.perPlanetState[p].tension;
-  const fits = effects.every((e) =>
+  const stats = getEffectiveStatsFromPlacement(ctx.placements[p]);
+  return effects.every((e) =>
     e.kind === "uncombust" ? dark
     : e.kind === "restore" ? !dark && tension > 0
     : e.kind === "return" ? dark || tension > 0
     : e.kind === "tension" ? !dark && (e.delta > 0 || tension > 0)
-    : !dark || e.amount < 0);
-  if (!fits) return { kind: "planet" };
-  const stats = getEffectiveStatsFromPlacement(ctx.placements[p]);
-  const stop = effects.find((e) => e.kind === "gain" && stats[e.stat] + e.amount < STAT_STOP);
-  return stop?.kind === "gain" ? { kind: "stop", planet: p, stat: stop.stat } : null;
-}
-
-/** The planets an option would otherwise reach that the stop holds out. */
-export function stoppedPlanets(ctx: NarrativeContext, option: Option): StopRefusal[] {
-  if (!option.target) return [];
-  return ctx.unlocked.flatMap((p) => {
-    const refusal = planetRefusal(ctx, option.effects, p);
-    return refusal?.kind === "stop" ? [refusal] : [];
-  });
+    : (!dark || e.amount < 0) && stats[e.stat] + e.amount >= STAT_STOP);
 }
 
 export type OptionPreview =
-  | { ok: false; refusal: Refusal }
+  | { ok: false }
   | { ok: true; success: Run };
 
 /** Atomic: an unpaid cost or an ineligible chosen planet discards every
@@ -118,15 +99,14 @@ export type OptionPreview =
  *  and is refused when none can. */
 export function previewOption(run: Run, ctx: NarrativeContext, option: Option, selection: Selection = {}): OptionPreview {
   const cost = option.cost ?? 0;
-  if (run.light < cost) return { ok: false, refusal: { kind: "light", cost, light: run.light } };
+  if (run.light < cost) return { ok: false };
   let planets: PlanetName[] = [];
   if (option.target === "chosen") {
-    const refusal = selection.chosen ? planetRefusal(ctx, option.effects, selection.chosen) : { kind: "planet" as const };
-    if (refusal) return { ok: false, refusal };
-    planets = [selection.chosen!];
+    if (!selection.chosen || !canTake(ctx, option.effects, selection.chosen)) return { ok: false };
+    planets = [selection.chosen];
   } else if (option.target === "each") {
-    planets = ctx.unlocked.filter((p) => !planetRefusal(ctx, option.effects, p));
-    if (!planets.length) return { ok: false, refusal: { kind: "planet" } };
+    planets = ctx.unlocked.filter((p) => canTake(ctx, option.effects, p));
+    if (!planets.length) return { ok: false };
   }
   const state = cloneSideState(run.state);
   const gains = { ...run.gains };

@@ -97,7 +97,7 @@ describe("narrative catalogue", () => {
             const label = `${scene.scenarioId}/${option.id}/${occupancy}/${selection.chosen ?? "all"}`;
             expect(Object.keys(selection), label).toHaveLength(option.target === "chosen" ? 1 : 0);
             const preview = previewOption(run, ctx, option, selection);
-            if (!preview.ok) throw new Error(`${label}: ${preview.refusal.kind}`);
+            if (!preview.ok) throw new Error(`${label}: refused`);
             const next = resolveNarrative(run, prince, scene, option.id, selection)!;
             expect(next, label).not.toBeNull();
             expect({ state: next.state, gains: next.gains, light: next.light }, label)
