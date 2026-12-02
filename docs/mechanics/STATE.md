@@ -38,7 +38,7 @@ Run {
   seed:          felt252,        -- one VRF request at run start; seeds all previewable map structure + gives between-run variety
   light:         u64,            -- cumulative Light; the run's permanent record (one star). Stays in storage — the onchain SVG reads it
   state:         u64,            -- per-planet run state: 7 × u9 tension = 63 bits; combustion is derived, not stored (MECHANICS §10)
-  gains:         u128,           -- per-planet stat gains from narrative choices, lasting the run: 7 planets × 4 stats × u4 count of +12 steps = 112 bits; zero at run start (ENCOUNTERS §2)
+  gains:         u128,           -- per-planet stat changes from house choices, lasting the run, each a signed count of 12-point steps, negative where a stat was given up: 7 planets × 4 stats × 4 bits = 112 bits; zero at run start (ENCOUNTERS §3)
   map:           Map,            -- the current map only; past maps are emitted as events, not stored
   mapsCompleted: u3,             -- maps finished this run, 0..7; the run ends at 7 (completion, MECHANICS §11)
   encounter:     Option<Encounter>,  -- the active encounter; None while routing on the map
@@ -60,7 +60,7 @@ Relational {
 
 Narrative {
   house:    u4,                  -- 1 of 12 houses
-  storyIdx: u3,                  -- which of the five scenes written for this house and the Prince's sign on it (the sign is derived from the chart, ENCOUNTERS §8); one authored decision; the contract validates the option and targets
+  storyIdx: u3,                  -- which of the scenes written for this house and the Prince's sign on it, one today (the sign is derived from the chart, ENCOUNTERS §8); one decision among the house's options; the contract validates the option and targets
 }
 ```
 
@@ -128,10 +128,10 @@ The prototype uses the same `numRelationalEncounters` counter and excludes narra
 Only the tail run carries live state; earlier runs are inert apart from `light`.
 Whether to physically prune a finished run's other fields or keep the full struct is an implementation choice — conceptually the array's payload is the Light values.
 
-Narrative gating, target eligibility, and full payment must live in the contract so it can validate a submitted option and selected planet ids.
-The conditioning planet and valid targets derive from the chart and current run state.
+Narrative gating, target eligibility, and the Light an option expends must live in the contract so it can validate a submitted option and selected planet ids.
+The joy planet's presence, the planets in the house, and valid targets derive from the chart and current run state.
 There is no narrative traversal state or continuing effect to store.
-The prototype encounter stores `scenarioId`, `resolved`, and optional `resolutionText`, alongside its id and house.
+The prototype encounter stores `scenarioId` and `resolved`, alongside its id and house.
 Target selection is transient UI state; a committed consequence persists through reloads and cannot be applied twice.
 
 The TypeScript prototype uses `Prince` and `Run`; its presentation and history fields are wider than the planned contract storage.

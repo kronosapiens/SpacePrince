@@ -209,7 +209,7 @@ Valens also makes an exception for the waxing Moon in VIII within an otherwise u
 These qualifications caution against turning the historical categories into an unconditional ranking of difficulty.
 
 For Space Prince, this establishes historical background before further gameplay use.
-The [house encounter model](../mechanics/HOUSES.md#3-chart-conditioning-model) describes how we adapt these distinctions and the joys into narrative conditions and economic opportunities.
+The [house encounter model](../mechanics/HOUSES.md#1-what-a-house-fixes) describes how we adapt these distinctions and the joys into narrative conditions and economic opportunities.
 The current model uses fixed house categories, without additional calculations for planets aspecting the encounter house from elsewhere or for proximity to the exact angles.
 
 ### A note on the elemental framework

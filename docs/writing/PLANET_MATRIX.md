@@ -20,7 +20,7 @@ Read the planet's framework, the sign's matrix row, and its placement entry toge
 | Planet + Sign | [Traditional dignities](#traditional-dignities) and the placement entries | Dignity and the planet's particular expression in that sign |
 
 Element and modality are attributes of Sign; dignity belongs to the Planet–Sign pairing.
-The [encounter lookup model](../mechanics/HOUSES.md#3-chart-conditioning-model) explains how the natal chart selects these references alongside House and current run state.
+The [houses reference](../mechanics/HOUSES.md#2-what-the-chart-supplies) explains how the chart puts planets in a house; in a scene, this matrix shapes the voice of a joy line.
 
 **Correspondences** record the symbolic vocabulary; **source notes** paraphrase particular authors; **synthesis and copy seeds** are our original editorial interpretations.
 The seeds demonstrate possible writing directions and are not approved replacement copy.

@@ -2,16 +2,16 @@
 
 A reference for writing Space Prince's narrative encounters across all twelve houses.
 Topical sources consulted on 2026-09-07; house geometry added on 2026-10-07.
-Use alongside the [planet and sign matrix](PLANET_MATRIX.md) and [encounter authoring spec](../mechanics/ENCOUNTERS.md).
+Use alongside the [planet and sign matrix](PLANET_MATRIX.md), the [scene guide](SCENES.md), and the [house rules](../mechanics/ENCOUNTERS.md).
 The [house and planet matrix](HOUSE_PLANET_MATRIX.md) develops all 84 placements into wants and possible expressions.
 
 ## Using this reference
 
 **Source notes** summarize the linked readings; **editorial direction, stakes, and game fit** are original writing material.
-Current encounter copy lives in the [scenario data](../../client/src/data/narrative-scenarios.ts).
-Choose a house's human situation first, then use the planetary reference to shape the voice or a chart-conditioned approach.
+The current scenes live in the [house modules](../../client/src/data/narrative).
+Choose a house's human situation first, then use the planetary reference to shape the voice of a joy line.
 The house should remain recognizable when its heading is removed.
-The [encounter lookup model](../mechanics/HOUSES.md#3-chart-conditioning-model) groups the references by House, Sign, Planet, their placements, and current run state.
+The [houses reference](../mechanics/HOUSES.md) groups what each house fixes, what the chart supplies, and what the run supplies.
 
 Houses, signs, and planets have distinct jobs in this reference: situation, manner, and agency.
 This is our authoring convention, informed by the distinction discussed in [The Astrology Podcast, episode 231, opening discussion of houses and signs](https://theastrologypodcast.com/transcripts/ep-231-transcript-significations-of-the-twelve-houses-part-1-houses-1-6/).
@@ -54,12 +54,12 @@ The table below records the fixed whole-sign relationships, not aspects from pla
 
 - **Angularity:** where authority lies, what the Prince can directly affect, and what conditions the Prince's agency.
   It supplies narrative emphasis, with no automatic economic multiplier.
-- **Favorability:** what support is available and what burdens ordinary options ask the Prince to bear.
-  It informs economic composition within the [shared balance requirements](../mechanics/ENCOUNTERS.md#45-housesign-economic-balance), without guaranteeing outcomes or assigning an emotional mood.
+- **Favorability:** the house's place among the angles, the favorable places, and the averse places, which decides its exchange ([house rules](../mechanics/ENCOUNTERS.md#1-places-and-exchanges)).
+  It does not assign an emotional mood.
 
-The applications below are revisable writing directions, not further historical claims or requirements that every scene follow one formula.
-An angular Fourth-house scene can be private, a cadent Ninth-house scene generous, and an averse Second-house scene abundant.
-Dignity comes from the Planet–Sign pairing; joy availability combines the House's joy assignment with that Planet's current condition, as described in [chart conditioning](../mechanics/ENCOUNTERS.md#4-chart-conditioning).
+The applications below are revisable writing directions, not further historical claims.
+Every scene in a house is a version of one situation, set by its exchange ([scene guide](SCENES.md#the-house-fixes-the-situation)); the entries below inform how it is written.
+Dignity comes from the Planet–Sign pairing; joy availability combines the House's joy assignment with that Planet's current condition, as the [house rules](../mechanics/ENCOUNTERS.md#4-the-joy-option) describe.
 Additional aspects from planets elsewhere and precise distance from an angle are deferred.
 
 ## Game correspondences
@@ -85,8 +85,8 @@ The First contains the Ascendant and is the origin of these relationships, rathe
 | [XI](#xi--friendship) | Friendship | Succedent | Sextile | Jupiter | Saturn | What becomes possible because others want it too? |
 | [XII](#xii--the-hidden) | The Hidden | Cadent | Aversion | Saturn | Jupiter | What remains of a life that others cannot see? |
 
-Mars and Saturn containing a smaller burden in their joy houses is the game's adaptation, not a claim that all traditions interpret joy this way.
-Use the existing [conditioning rules](../mechanics/ENCOUNTERS.md#4-chart-conditioning), including their unlock, tension, and dignity requirements.
+A joy planet's option applying its house's exchange to every planet is the game's adaptation, not a claim that all traditions interpret joy this way.
+Its conditions are in the [house rules](../mechanics/ENCOUNTERS.md#4-the-joy-option).
 
 ## I — Self
 
@@ -100,8 +100,8 @@ Use the existing [conditioning rules](../mechanics/ENCOUNTERS.md#4-chart-conditi
 Let the Prince's own gesture establish the terms on which the Prince is met.
 **Stakes:** being recognized; choosing how to appear; admitting that a once-familiar image no longer fits.
 
-**Game fit:** Keep the attention on embodied identity; the Tenth concerns what an audience makes of it.
-Options can distinguish exertion from attending to the body without rewarding angularity itself.
+**Game fit:** An angle: a planet comes back, or is restored in full, by giving up Composure; with Mercury present, every planet that needs it can.
+Keep the attention on embodied identity; the Tenth concerns what an audience makes of it.
 
 ## II — Livelihood
 
@@ -115,8 +115,8 @@ Options can distinguish exertion from attending to the body without rewarding an
 A seller's terms can constrain acquisition while leaving a meaningful choice about what to keep available.
 **Stakes:** enough for today; reserves for scarcity; accepting a smaller return that leaves strength intact.
 
-**Game fit:** The central question is sufficiency, not whether wanting money reveals a moral flaw.
-Price the particular means of acquisition; shared aversion does not require the same offers as the Eighth.
+**Game fit:** An averse place: a planet takes tension and gains Ease, or Light is expended to be spared.
+The central question is sufficiency, not whether wanting money reveals a moral flaw.
 
 ## III — Communication
 
@@ -130,8 +130,8 @@ Price the particular means of acquisition; shared aversion does not require the 
 Help can arrive through an exchange whose completion depends on another person.
 **Stakes:** being understood by someone close; preserving an ordinary exchange; discovering how much was carried by a daily habit.
 
-**Game fit:** Keep journeys close and relationships specific; the Ninth asks what distance changes.
-Ordinary assistance can be useful before the joy condition improves its terms.
+**Game fit:** A favorable place: Light is expended to restore a planet, or the Prince leaves; with the Moon present, every lit planet can be restored.
+Keep journeys close and relationships specific; the Ninth asks what distance changes.
 
 ## IV — Home
 
@@ -148,8 +148,8 @@ Write the actual household relationship without treating either assignment as un
 Establish who can set the household terms; the authority can be intimate and private.
 **Stakes:** belonging without explanation; accepting inherited care; deciding what remains when a household ends.
 
-**Game fit:** Revival here is the game's fantasy of being welcomed back, not a sourced promise about this house.
-Shelter can offer recovery on different immediate terms without making private authority a bonus.
+**Game fit:** An angle: a planet comes back, or is restored in full, by giving up Ease.
+Coming back here is the game's fantasy of being welcomed home, not a sourced promise about this house.
 
 ## V — Creativity
 
@@ -167,8 +167,8 @@ Our scenes should leave room for play, affection, and participation alongside cr
 Give the Prince room to sustain an occasion, join in, or enjoy what others have made.
 **Stakes:** showing an imperfect creation; making someone delighted; joining in without needing to excel.
 
-**Game fit:** Keep public rank for the Tenth and shared civic aims for the Eleventh.
-Ordinary participation can bring pleasure or relief without concealing a compulsory burden.
+**Game fit:** A favorable place: Light is expended to restore a planet, or the Prince leaves; with Venus present, every lit planet can be restored.
+Keep public rank for the Tenth and shared civic aims for the Eleventh.
 
 ## VI — Labor
 
@@ -185,8 +185,7 @@ Service need not be humiliating, and illness need not become a lesson about char
 A limited say over the task can still leave meaningful choices about method, effort, or care.
 **Stakes:** finishing without exhaustion; receiving care while work remains; refusing an unreasonable demand.
 
-**Game fit:** Mars's conditioned approach should change a tool, method, or boundary that reduces the burden.
-Charge for the work or care at hand; cadency supplies no additional penalty.
+**Game fit:** An averse place: a planet takes tension and gains Press, or Light is expended to be spared; with Mars present, every lit planet can take on the work.
 
 ## VII — Relationships
 
@@ -200,8 +199,8 @@ Charge for the work or care at hand; cadency supplies no additional penalty.
 Make each party capable of changing the immediate agreement.
 **Stakes:** accepting help without surrendering agency; negotiating a fair share; remaining in relation through disagreement.
 
-**Game fit:** The other person's position should be intelligible even when it inconveniences the player.
-Let the options redistribute immediate effort or payment between the parties.
+**Game fit:** An angle: a planet comes back, or is restored in full, by giving up Press.
+The other person's position should be intelligible even when it inconveniences the player.
 
 ## VIII — Transformation
 
@@ -218,8 +217,8 @@ Our title “Transformation” should leave space for a loss that remains a loss
 An ending can leave the Prince a choice about what to accept or relinquish even when the Prince cannot reverse it.
 **Stakes:** accepting what a death leaves behind; separating an inheritance from its burden; wanting a particular presence returned.
 
-**Game fit:** Keep debts inside an immediate settlement; later obligations require mechanics the game does not have.
-A return may accompany the ending without compensating emotionally for the loss.
+**Game fit:** An averse place: a planet takes tension and gains Fortune, or Light is expended to be spared.
+Keep debts inside an immediate settlement; later obligations require mechanics the game does not have.
 
 ## IX — Pilgrimage
 
@@ -233,8 +232,8 @@ A return may accompany the ending without compensating emotionally for the loss.
 Guidance can be readily available while authority over the unfamiliar setting belongs to others.
 **Stakes:** being willing to learn; testing a conviction; taking part before fully understanding.
 
-**Game fit:** Give a teacher a subject and an observance an action; avoid interchangeable pronouncements of wisdom.
-Receiving ordinary help need not depend on mastering the practice or accepting its beliefs.
+**Game fit:** A favorable place: Light is expended to restore a planet, or the Prince leaves; with the Sun present, every lit planet can be restored.
+Give a teacher a subject and an observance an action; avoid interchangeable pronouncements of wisdom.
 
 ## X — Achievement
 
@@ -251,8 +250,8 @@ Neither assignment is needed to write public responsibility.
 Establish whose decision has public force and how the Prince can exercise or answer it.
 **Stakes:** receiving deserved recognition; accepting scrutiny; choosing the scale of an undertaking.
 
-**Game fit:** Honor can be welcome and deserved without requiring a warning about vanity.
-Public weight changes what the choice means, with prices still governed by the shared economy.
+**Game fit:** An angle: a planet comes back, or is restored in full, by giving up Fortune.
+Honor can be welcome and deserved without requiring a warning about vanity.
 
 ## XI — Friendship
 
@@ -266,9 +265,8 @@ Public weight changes what the choice means, with prices still governed by the s
 Give that backing a concrete use in the present undertaking.
 **Stakes:** accepting generosity; having a place in an undertaking; discovering that help need not be purchased.
 
-**Game fit:** Do not conceal a future debt inside generosity when the game records none.
-Individual and shared assistance can be ordinary alternatives before Jupiter adds an option.
-Occasional shared difficulties can impose a cost without turning the circle's ordinary generosity into a trap.
+**Game fit:** A favorable place: Light is expended to restore a planet, or the Prince leaves; with Jupiter present, every lit planet can be restored.
+Do not conceal a future debt inside generosity when the game records none.
 
 ## XII — The Hidden
 
@@ -287,29 +285,18 @@ These are attributed differences, not a combined universal definition.
 The Prince can change a bounded part of the situation without acquiring power over the whole confinement.
 **Stakes:** being remembered after exclusion; keeping company with an absence; limiting how much sorrow one takes on.
 
-**Game fit:** Saturn's alternative should establish a workable limit within the situation.
+**Game fit:** An averse place: a planet takes tension and gains Composure, or Light is expended to be spared; with Saturn present, every lit planet can do the same.
 Tie burdens to the specific action or obstacle, leaving room for wanted solitude and relief.
-Confinement can require a choice about how to bear a cost, while strenuous opportunities can offer larger rewards.
 
-## Applying the matrix to scenario copy
+## Applying the matrix to a scene
 
-For new encounter designs, use the [composition guidance](../mechanics/ENCOUNTERS.md#46-composing-and-revising-a-scenario) to identify what each influence contributes.
-For copy revisions that preserve current mechanics:
+The [scene guide](SCENES.md) gives the format and the situation every scene in a house shares.
+A scene supplies only words; its options and amounts come from its house's row in the [house rules](../mechanics/ENCOUNTERS.md#2-the-twelve-houses).
 
-1. Read the house's source notes and choose one specific human stake.
-   Use its structural character to establish agency, support, and burdens.
+1. Read the house's source notes and choose one specific human stake that fits its situation.
 2. Establish it through a person, place, or object the player can picture.
-3. Map actions and immediate consequences onto the existing scenario's effects and predicates.
-4. Use [PLANET_MATRIX.md](PLANET_MATRIX.md) for the planetary voice behind a current joy or ruler option.
-   New joy choices draw on [HOUSE_PLANET_MATRIX.md](HOUSE_PLANET_MATRIX.md) under the encounter spec.
-5. Read the prompt without its house heading and check that its situation still carries the intended meaning.
-
-When revising copy, preserve scenario IDs, amounts, costs, targets, predicates, and the existing menu unless a separate mechanics change is agreed.
-The encounter limit is five visible choices, including joy and revival.
-Keep a valid choice at zero Light and every unlock tier, including with only the Moon lit.
-When revising mechanics, that choice can be harmful or fatal if the revealed situation supports it; an empty exit is not required.
-The [scenario data](../../client/src/data/narrative-scenarios.ts) and [resolver](../../client/src/game/narrative.ts) remain authoritative for those details.
+3. For a joy line, use [HOUSE_PLANET_MATRIX.md](HOUSE_PLANET_MATRIX.md) for the joy planet's want in the house and [PLANET_MATRIX.md](PLANET_MATRIX.md) for its voice.
+4. Read the setting without its house heading and check that its situation still carries the intended meaning.
 
 Avoid promises of future rewards, tracked relationships, persistent possessions, or random wagers.
-Keep the numerical explanation in the generated aside and make the consequence describe what just happened.
 An encounter can end in delight, irritation, relief, or an unresolved feeling; it does not need to announce a lesson.

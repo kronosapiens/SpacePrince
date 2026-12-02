@@ -13,7 +13,7 @@ New design decisions are recorded only with the user's agreement.
 | Premise, audience, desired experience, influences | [intent.md](intent.md) |
 | Current rules and the rationale that matters | [mechanics/](mechanics/) |
 | Visual, musical, interaction, and artifact guidance | [presentation/](presentation/) |
-| Authoring guidance, matrices, scene briefs | [writing/](writing/) |
+| Authoring guidance and matrices | [writing/](writing/) |
 | Sources, comparisons, reusable evaluation methods | [research/](research/README.md) |
 | Feature ideas, unresolved questions, experiments, implementation plans | GitHub issues |
 | What an implementation changed and why | PR description and discussion |
@@ -25,7 +25,7 @@ New design decisions are recorded only with the user's agreement.
 
 **Mechanics.**
 Start with [MECHANICS.md](mechanics/MECHANICS.md) for relational encounters (the number model, stats, resolution, aspects, combustion, Necessity, the run, and Light), then [STATE.md](mechanics/STATE.md) for the data shapes and what is stored, derived, or evented.
-[ENCOUNTERS.md](mechanics/ENCOUNTERS.md) specifies house scenes (outcomes, targets, chart conditioning, economy, resolution) and [HOUSES.md](mechanics/HOUSES.md) the references they draw on.
+[ENCOUNTERS.md](mechanics/ENCOUNTERS.md) gives the rules of a house encounter (the places and their exchanges, each house's options, resolution) and [HOUSES.md](mechanics/HOUSES.md) what each house fixes and what the chart and run supply.
 [MAP.md](mechanics/MAP.md) is the map grammar and [CHART.md](mechanics/CHART.md) chart construction.
 
 **Presentation.**
@@ -36,7 +36,7 @@ Composition (where things go, how large, how fast) is decided in the running cli
 [VOICE.md](writing/VOICE.md) keeps the narrator plain and gives convictions to speakers, with *The Little Prince* and *The Prophet* as references.
 [SETTING.md](writing/SETTING.md) guides the cosmic fable setting, its references, and encounters that remain meaningful in any order.
 [SCENES.md](writing/SCENES.md) for how house scenes are written and reviewed, then the matrices: [HOUSE_MATRIX.md](writing/HOUSE_MATRIX.md), [HOUSE_PLANET_MATRIX.md](writing/HOUSE_PLANET_MATRIX.md), and [PLANET_MATRIX.md](writing/PLANET_MATRIX.md).
-[DRIVES.md](writing/DRIVES.md) covers motive and emotional range, [PLANETS.md](writing/PLANETS.md) each planet's archetype and voice, [PRIMER.md](writing/PRIMER.md) the game explaining itself, and the [briefs](writing/briefs/) hold all 720 scene briefs.
+[DRIVES.md](writing/DRIVES.md) covers motive and emotional range, [PLANETS.md](writing/PLANETS.md) each planet's archetype and voice, and [PRIMER.md](writing/PRIMER.md) the game explaining itself.
 Player copy itself lives in `client/src/copy/`.
 
 **Onchain.**

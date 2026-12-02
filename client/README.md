@@ -26,7 +26,7 @@ Layers are listed lowest-first; each layer imports only from layers above it.
 client/src/
   svg/                  Constants: palette, glyphs, viewBox geometry, stroke scale, chart/map/prince style tokens, the dev tuner
   game/                 Pure game logic: no React, no storage, no DOM
-  data/                 Static reference data: houses, the economy table, the 720 narrative scenes, achievement candidates
+  data/                 Static reference data: houses and their options, the 144 house scenes, achievement candidates
   copy/                 Player-facing text, one file per surface (guides, help, primer, codex, openings, introductions)
   astronomy/            astronomy-engine wrapper for casting
   audio/                Tone.js engine, themes, strike pitches, UI cues
@@ -198,7 +198,7 @@ The [research summary on PR #18](https://github.com/kronosapiens/SpacePrince/pul
 
 ### Narrative catalogue review
 
-The catalogue study resolves all 720 scenes in nine named chart/resource states and reports ordinary costs separately from joy and occupant exceptions.
+The catalogue study resolves all 144 scenes in nine named chart and resource states, recording every legal choice and its outcome.
 Its whole-run cohort takes the first two real charts of each rising sign from master seed `20261022`, preserving their original chart and game seeds.
 Five game seeds and three policies run at starting encounter counts 0 and 32: 720 runs per revision.
 
@@ -215,9 +215,10 @@ pnpm exec vite-node scripts/eval-narrative-catalogue.ts --menus-only --out eval-
 ```
 
 `config.json` records exact cohorts and named states; `source.diff` captures uncommitted source changes.
-`scenes.json`, `menus.md`, `menus.jsonl`, and `pools.json` retain full authored menus and actual outcomes for every eligible recipient.
-`runs-0.jsonl` and `runs-32.jsonl` retain whole runs and route alternatives; reports and `paired.json` summarize their results.
-Pool counts are not encounter probabilities, and the small fixed-policy cohort does not establish human win rates or equal balance across rising signs.
+`scenes.json` and `rows.json` hold the scenes and the twelve rows of options.
+`menus.md` lists each scene's lines with its row's base effects, and `menus.jsonl` the outcomes after occupant terms for every legal recipient in each named state.
+`runs-0.jsonl` and `runs-32.jsonl` retain whole runs and route alternatives; the reports, `visits-0.json` and `visits-32.json` (house visits by strategy), and `paired.json` summarize them.
+The small fixed-policy cohort does not establish human win rates or equal balance across rising signs.
 
 ## Verification
 

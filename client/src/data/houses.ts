@@ -22,7 +22,7 @@ export interface HouseDef {
 }
 
 /**
- * 12 houses per HOUSES.md §5. Joy column matches §3.3.
+ * 12 houses per HOUSES.md §1 and §4.
  * Ruler column = natural-zodiac sign rulership per SCREENS.md §4.5.
  */
 export const HOUSES: HouseDef[] = [
