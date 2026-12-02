@@ -149,9 +149,9 @@
   100% { opacity: 0;    transform: translate(-50%, -50%) scale(1.7); }
 }
 @keyframes light-pop {
-  0%   { transform: scale(1);    color: var(--bone); }
+  0%   { transform: scale(1);    color: var(--gold); }
   35%  { transform: scale(1.22); color: var(--flash-color, var(--testimony)); }
-  100% { transform: scale(1);    color: var(--bone); }
+  100% { transform: scale(1);    color: var(--gold); }
 }
 
 .anim-combust {

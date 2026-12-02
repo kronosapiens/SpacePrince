@@ -14,8 +14,7 @@ export const ENCOUNTER_OPENINGS: Record<PlanetName, string> = {
 };
 
 /** The line over the ruler's name: how Light is generated under that ruler
- *  (`RULER_RULES` in `game/score.ts`). `lead` reads in the neutral colour,
- *  with Light in the gold of a named term, and `rule` in the ruler's. */
+ *  (`RULER_RULES` in `game/score.ts`). */
 export const ENCOUNTER_RULES: Record<PlanetName, { lead: string; rule: string }> = {
   Moon:    { lead: "Gain Light through", rule: "your least Composed planet" },
   Mercury: { lead: "Gain Light from",    rule: "contrary effects" },

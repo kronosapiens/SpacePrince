@@ -31,10 +31,16 @@
   --saturn-2: #C5A8D8;
 
   /* Type stack — ported aliases for design parity */
-  --display: "Cormorant Garamond", Garamond, "Times New Roman", serif;
-  --chrome: "Inter", system-ui, sans-serif;
+  --display: "Maname", Georgia, serif;
+  --chrome: "Almendra SC", Georgia, serif;
+  --button-font: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --dev-font: "Inter", system-ui, sans-serif;
   --serif: var(--display);
   --sans: var(--chrome);
+  --eyebrow-size: 22px;
+  --eyebrow-tracking: 0.04em;
+  --instruction-size: 22px;
+  --readout-size: 24px;
   --title-wordmark-size: clamp(22px, 9cqi, 64px);
   --wordmark-glow-width: 120%;
   --wordmark-glow-radius: 100px;
@@ -44,6 +50,13 @@
   --begin-btn-padding: 8px 20px;
   --settings-label-size: 18px;
   --settings-option-gap: 24px;
+  --ps-table-label-size: 24px;
+  --ps-table-heading-size: 22px;
+  --ps-table-heading-tracking: 0.02em;
+  --ps-table-label-width: 154px;
+  --ps-caret-size: 0.45em;
+  --ps-caret-gap: 0.3em;
+  --ps-caret-align: 0.12em;
   --prince-aspect-ratio: 0.8;
   --prince-artwork-inset: 35px;
   --prince-close-inset: 8px;
@@ -64,6 +77,8 @@
   --mobile-panel-title-size: 22px;
   --mobile-panel-text-size: 18px;
   --mobile-panel-small-size: 14px;
+  --mobile-instruction-size: 18px;
+  --mobile-readout-size: clamp(18px, 5vw, 22px);
   --mobile-header-height: 76px;
 
   --chart-pad-block: 80px;
@@ -80,6 +95,7 @@
      (negative reaches down between them), and the gap between its lines. */
   --relational-rulerbar-clearance: -34px;
   --relational-rulerbar-gap: 6px;
+  --relational-prose-size: 26px;
   /* The sentence that says what the ruling planet is; not shown at present. */
   --relational-opening-size: 24px;
   --relational-opening-leading: 1.3;
@@ -162,6 +178,7 @@ html, body, #root {
   color: var(--bone);
   font-family: var(--serif);
   font-feature-settings: "kern", "liga";
+  font-synthesis: none;
   font-size: 16px;
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
@@ -182,28 +199,23 @@ button {
 
 ::selection { background: var(--bone); color: var(--void); }
 
-/* Force monochrome symbol rendering for astrology glyphs (no emoji).
-   No `!important`: class-based rules can override per-element. The four
-   glyph-bearing svg text elements (Chart planet/sign glyphs, Kandinsky
-   composition glyph) all set their fontFamily inline; if a future
-   class-based rule swaps the family on a glyph site, the symbol falls
-   back to a non-symbol font and renders as emoji on some platforms —
-   visible immediately, easy to fix. */
+/* Diagram lettering retains its original font metrics and monochrome glyphs. */
 svg text,
 .relational-opp-glyph,
 .option-gate {
   font-family: 'Cormorant Garamond', 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', serif;
   font-variant-emoji: text;
+  font-synthesis: initial;
 }
 
-/* Eyebrow — small caps tracked label, Inter */
+/* Eyebrow — Almendra’s drawn small capitals. */
 .eyebrow {
   font-family: var(--sans);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: var(--eyebrow-size);
+  letter-spacing: var(--eyebrow-tracking);
   color: var(--mist);
-  text-transform: uppercase;
-  font-weight: 500;
+  text-transform: none;
+  font-weight: 400;
 }
 
 .muted { color: var(--mist); }

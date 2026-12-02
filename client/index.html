@@ -5,14 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Space Prince</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Self-hosted fonts (woff2 in /public/fonts, latin subset). Declared
-         inline so there's no render-blocking external stylesheet and the files
-         sit on the warm first-party connection. Cormorant + Inter are variable,
-         so one file covers each weight range. Above-the-fold cuts are
-         preloaded; italic is declared for future use but not preloaded. -->
+    <!-- Self-hosted Latin fonts; the chart retains its original Cormorant face. -->
+    <link rel="preload" href="/fonts/maname-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/almendra-sc-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <style>
+      @font-face {
+        font-family: "Maname";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("/fonts/maname-latin.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Almendra SC";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("/fonts/almendra-sc-latin.woff2") format("woff2");
+      }
       @font-face {
         font-family: "Cormorant Garamond";
         font-style: normal;

@@ -595,7 +595,10 @@ export function GuideOverlay({
           onOpen();
         }}
       >
-        ?
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true" focusable="false">
+          <path d="M8 8a4 4 0 0 1 8 0c0 3-4 3-4 6" />
+          <circle cx="12" cy="18" r="0.85" fill="currentColor" stroke="none" />
+        </svg>
       </button>
     );
   }
