@@ -29,10 +29,13 @@
   --saturn-2: #C5A8D8;
 
   /* Type stack — ported aliases for design parity */
-  --display: "Cormorant Garamond", Garamond, "Times New Roman", serif;
-  --chrome: "Inter", system-ui, sans-serif;
+  --display: "Maname", Georgia, serif;
+  --chrome: "Almendra SC", Georgia, serif;
+  --button-font: "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --serif: var(--display);
   --sans: var(--chrome);
+  --eyebrow-size: 22px;
+  --eyebrow-tracking: 0.04em;
   --wordmark-glow-width: 120%;
   --wordmark-glow-radius: 100px;
   --wordmark-glow-core: 0.5;
@@ -77,6 +80,7 @@ html, body, #root {
   color: var(--bone);
   font-family: var(--serif);
   font-feature-settings: "kern", "liga";
+  font-synthesis: none;
   font-size: 16px;
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
@@ -97,22 +101,23 @@ button {
 
 ::selection { background: var(--bone); color: var(--void); }
 
-/* Force monochrome symbol rendering for astrology glyphs (no emoji) */
+/* Diagram lettering retains its original font metrics and monochrome glyphs. */
 svg text,
 .relational-opp-glyph,
 .option-gate {
   font-family: 'Cormorant Garamond', 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', serif !important;
   font-variant-emoji: text;
+  font-synthesis: initial;
 }
 
-/* Eyebrow — small caps tracked label, Inter */
+/* Eyebrow — Almendra’s drawn small capitals. */
 .eyebrow {
   font-family: var(--sans);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: var(--eyebrow-size);
+  letter-spacing: var(--eyebrow-tracking);
   color: var(--mist);
-  text-transform: uppercase;
-  font-weight: 500;
+  text-transform: none;
+  font-weight: 400;
 }
 
 .muted { color: var(--mist); }

@@ -3,7 +3,7 @@
 *The vocabulary the client draws with.*
 
 [intent.md](../intent.md) describes how the game should feel.
-This document defines what it is drawn with — the primitives, the stroke scale, the palette, the two faces, the motion grammar — so that two engineers and one illustrator working in different rooms produce a coherent object, and so the client and the onchain renderer draw the same one.
+This document defines what it is drawn with — the primitives, the stroke scale, the palette, the four faces, the motion grammar — so that two engineers and one illustrator working in different rooms produce a coherent object, and so the client and the onchain renderer draw the same one.
 It holds the vocabulary and its rules, not the tuned values.
 Sizes, radii, opacities and durations are decided by looking, and each lives beside the code that uses it: `client/src/svg/chart-style.ts`, `prince-style.ts`, `palette.ts`, `viewbox.ts`, `timings.ts`, and `client/src/style/tokens.css` and `motion.css`.
 
@@ -280,33 +280,48 @@ Rejected for the combust warning: amber (tried — it reads as the valence chann
 
 ## 6. Typography
 
-Two faces.
+Four faces, each with one job.
 No more.
+All four are self-hosted; the family tokens live in `client/src/style/tokens.css`, mirrored in `landing/src/style/tokens.css`.
 
-### Display: Cormorant Garamond
+### Prose: Maname
 
 For the moments where the world is speaking: the encounter openings, the narrative scenes, the primer and the codex, the planet introductions.
-A high-contrast Garamond revival with Italian Renaissance bones.
+Also the instruction line and the figures in the readouts.
 
-- **Weight:** 400 (Regular) for body; 500 (Medium) for emphasis; 600 (SemiBold) for titles when needed.
-  Italics are permitted and earn their place in this face.
+- **Weight:** 400 (Regular) only.
+  The client loads no italic and no heavier weight, and does not synthesize them.
 - **Color:** `Bone` on dark; `Smoke` on light.
   Never on a planetary color directly — prose rests in a tinted but neutral field.
   A planet's name may take the planet's colour where it stands for the planet (the sentence, the ruler readout).
 - Sizes and tracking are set per surface in the client's stylesheets.
 
-### Functional: Inter
+### Titles and labels: Almendra SC
 
-For chrome that must read as legible at small sizes — turn indicators, subtle annotations, accessibility text.
-Used minimally.
-If Inter is showing up on a screen, ask whether it needs to.
+For the wordmark, the titles of panels and cards, and the eyebrows (Self, Other, Turn, Light, Ruler).
 
-- **Weight:** 400 (Regular) for body; 500 (Medium) for state indicators.
-- Tracked small caps for the eyebrows (SELF, OTHER, TURN, LIGHT, RULER); sizes in the stylesheets.
+- **Weight:** 400 (Regular) only.
+- The eyebrows are written in mixed case and take the face's own small capitals, with no `text-transform`; sizes in the stylesheets.
+
+### Buttons and diagram lettering: Cormorant Garamond
+
+For buttons, and for every letter and glyph drawn inside the chart and the other diagrams.
+A high-contrast Garamond revival with Italian Renaissance bones.
+The diagrams keep this face so their glyphs and letters hold the alignment they were drawn to.
+
+- **Weight:** 400 (Regular) to 600 (SemiBold).
+  Italics are permitted and earn their place in this face.
+
+### Developer controls: Inter
+
+For the developer controls only.
+No text the player reads is set in Inter, and the landing page does not load it.
+
+- **Weight:** 400 (Regular) and 500 (Medium).
 
 ### Forbidden moves
 
-- No typeface other than these two.
+- No typeface other than these four.
   No "ornamental" fonts for sign names.
   The signs are glyphs, not letters.
 - No all-caps display type.
@@ -525,7 +540,7 @@ The visual rules that pair with the felt ones in [intent.md](../intent.md).
   Stillness is a state, not an absence of state.
 - **Never introduce a color outside the palette plus neutrals.**
   Including for "just this one error state."
-- **Never use a typeface outside the two specified faces.**
+- **Never use a typeface outside the four specified faces.**
   Including for "just this one tooltip."
 
 ---

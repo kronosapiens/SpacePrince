@@ -477,7 +477,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
     },
     onBackgroundClick: handleClearSelection,
     dim: choosing ? "beside" : undefined,
-    label: "SELF",
+    label: "Self",
     guideId: "chart-self",
   });
 
@@ -514,12 +514,10 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
             reads below the wheels. */}
         <div className="relational-rulerbar">
           <p className="relational-rule" data-guide="rule">
-            {/* The rule in the ruler's colour, over the name in the same colour.
-                Light takes the gold the named terms share. */}
-            <TermText text={ENCOUNTER_RULES[ruler].lead} /> <span style={{ color: PLANET_PRIMARY[ruler] }}>{ENCOUNTER_RULES[ruler].rule}</span>
+            <TermText text={ENCOUNTER_RULES[ruler].lead} /> {ENCOUNTER_RULES[ruler].rule}
           </p>
           <div className="relational-ruler" data-guide="ruler">
-            <span className="eyebrow">RULER</span>
+            <span className="eyebrow">Ruler</span>
             <span className="relational-ruler-v" style={{ color: PLANET_PRIMARY[ruler] }}>
               {ruler}
             </span>
@@ -566,7 +564,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
                 baseline of their own, so they could not sit with the type beside
                 them. */}
             <div className="relational-turns">
-              <span className="eyebrow">TURN</span>
+              <span className="eyebrow">Turn</span>
               <span className="relational-turns-v">
                 {encounter.resolved && !animation
                   ? displayTurnIndex
@@ -586,7 +584,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
                 toward a maximum regardless — the exact misread it was built to
                 avoid. */}
             <div className="relational-light">
-              <span className="eyebrow">LIGHT</span>
+              <span className="eyebrow"><TermText text="Light" /></span>
               <span
                 className="relational-light-v"
                 style={
@@ -626,7 +624,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
         </div>
 
         <div className="relational-side" data-guide="chart-other">
-          <div className="relational-side-label">OTHER</div>
+          <div className="relational-side-label">Other</div>
           <Chart
             chart={encounter.opponentChart}
             state={displayOpponentState}

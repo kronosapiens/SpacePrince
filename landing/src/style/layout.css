@@ -37,7 +37,7 @@
 /* ── Buttons ───────────────────────────────────────────────────────────── */
 
 .begin-btn {
-  font-family: var(--serif);
+  font-family: var(--button-font);
   font-size: 26px;
   font-style: italic;
   letter-spacing: 0.02em;
@@ -67,7 +67,7 @@
   min-height: 44px;
   padding: 0 12px;
   color: var(--mist);
-  font-family: var(--serif);
+  font-family: var(--button-font);
   font-style: italic;
   font-size: clamp(15px, 0.5vw + 13px, 18px);
   letter-spacing: 0.02em;
@@ -89,6 +89,7 @@
   font: italic 16px / 1.4 var(--serif);
 }
 .music-error button {
+  font-family: var(--button-font);
   display: block;
   min-height: 44px;
   margin: 0 auto;
@@ -117,13 +118,13 @@
   position: relative;
   isolation: isolate;
   text-align: center;
-  font-family: var(--serif);
+  font-family: var(--chrome);
   /* 24px @ 360w → 42px @ 1080w */
   font-size: clamp(24px, 2.5vw + 16px, 42px);
   /* Letter-spacing tightens on small screens so "SPACE  PRINCE" fits. */
   letter-spacing: clamp(0.16em, 0.5vw + 0.1em, 0.34em);
   color: var(--bone);
-  font-weight: 500;
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 1;
 }
@@ -201,7 +202,7 @@
   border-radius: 999px;
   padding: clamp(10px, 1.2vh, 14px) clamp(14px, 3vw, 22px);
   color: var(--bone);
-  font-family: var(--sans);
+  font-family: var(--serif);
   font-size: clamp(13px, 0.4vw + 12px, 15px);
   letter-spacing: 0.02em;
   outline: none;
@@ -221,7 +222,7 @@
 }
 .email-signup-submit {
   /* Smaller variant of .begin-btn. */
-  font-family: var(--serif);
+  font-family: var(--button-font);
   font-size: clamp(15px, 0.5vw + 13px, 18px);
   font-style: italic;
   letter-spacing: 0.02em;

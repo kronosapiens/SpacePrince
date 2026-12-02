@@ -46,21 +46,9 @@ interface PlanetStatsPanelProps {
   onToggleStudy?: () => void;
 }
 
-// Exported so Chart.tsx's anti-centroid placement can size its rect-vs-planet
-// collision search and reserve the box's top.
-// The panel is in chart viewBox units, so it scaled up with the wheels when the
-// centre seam was deleted — it rendered ~231px wide before, ~282px after,
-// without ever needing the growth, so this brings it back toward its old
-// rendered size without chasing the smallest number that fits.
-//
-// The hard floor is 361: the study table's max-content width is 307u at the type
-// in layout.css, plus 54u of card border and padding. Sitting on that floor left
-// the table exactly filling its content box, where a fallback font on first
-// paint or one word of new copy tips a column into the card's `overflow:
-// hidden`. 384 keeps ~23u of slack instead, and is still 8.6% narrower than the
-// 420 it started at. Less 54u of border and padding it leaves a 330u table,
-// which is the budget the column widths in layout.css divide.
-export const PLANET_STATS_PANEL_W = 384;
+// Shared with Chart.tsx's placement and collision search.
+// Border and horizontal padding leave 378 viewBox units for the study table.
+export const PLANET_STATS_PANEL_W = 432;
 export const PLANET_STATS_PANEL_H = 76;
 export const PLANET_STATS_PANEL_ACTION_H = 180;
 const W = PLANET_STATS_PANEL_W;
@@ -161,7 +149,9 @@ export function PlanetStatsPanel({
                     onFocus={playFocusSound}
                     onClick={(e) => { e.stopPropagation(); onToggleStudy(); }}
                   >
-                    <span className="ps-tri" aria-hidden="true">▶</span>
+                    <svg className="ps-tri" viewBox="0 0 10 10" aria-hidden="true">
+                      <polygon points="0.67,0 9.33,5 0.67,10" fill="currentColor" />
+                    </svg>
                     {planet.toUpperCase()}
                   </button>
                 ) : planet.toUpperCase()}
@@ -179,8 +169,7 @@ export function PlanetStatsPanel({
             <div className="ps-study">
               <div className="ps-gloss">{PLANET_GLOSS[planet]}</div>
               <table className={`ps-table ${hasGains ? "has-gains" : ""}`}>
-                {/* Named columns so the widths in layout.css can follow each
-                    column's own content rather than splitting evenly. */}
+                {/* Reserve the stat-name column; numeric columns share the rest. */}
                 <colgroup>
                   <col className="c-label" />
                   <col className="c-base" />
@@ -213,7 +202,9 @@ export function PlanetStatsPanel({
                             toggleKey(row.key);
                           }}
                         >
-                          <span className="ps-tri" aria-hidden="true">▶</span>
+                          <svg className="ps-tri" viewBox="0 0 10 10" aria-hidden="true">
+                            <polygon points="0.67,0 9.33,5 0.67,10" fill="currentColor" />
+                          </svg>
                           {row.label}
                         </button>
                       </td>

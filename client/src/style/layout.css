@@ -120,7 +120,7 @@
   max-width: 100%;
   flex-shrink: 0;
   align-self: center;
-  font-family: var(--serif);
+  font-family: var(--button-font);
   font-size: var(--begin-btn-font-size);
   font-style: italic;
   line-height: 1.2;
@@ -166,11 +166,11 @@
   isolation: isolate;
   margin: 0;
   text-align: center;
-  font-family: var(--serif);
+  font-family: var(--chrome);
   font-size: var(--title-wordmark-size);
   letter-spacing: 0.22em;
   color: var(--bone);
-  font-weight: 500;
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
@@ -196,7 +196,7 @@
 }
 
 .title-second {
-  font-family: var(--sans);
+  font-family: var(--button-font);
   font-size: 12px;
   letter-spacing: 0.18em;
   color: var(--mist);
@@ -467,13 +467,13 @@
 .city-name { color: var(--bone); }
 .city-admin {
   color: var(--mist);
-  font-family: var(--sans);
+  font-family: var(--serif);
   font-size: 13px;
   letter-spacing: 0.04em;
 }
 .city-country {
   color: var(--mist);
-  font-family: var(--sans);
+  font-family: var(--serif);
   font-size: 13px;
   letter-spacing: 0.02em;
 }
@@ -598,7 +598,7 @@
 .relational-announce {
   display: flex;
   justify-content: center;
-  font-size: 28px;
+  font-size: var(--relational-prose-size);
   min-height: 34px;
 }
 .relational-announce-line {
@@ -651,10 +651,10 @@
 .relational-rule {
   margin: 0;
   font-family: var(--serif);
-  font-size: 26px;
+  font-size: var(--relational-prose-size);
   font-style: italic;
   letter-spacing: 0.01em;
-  color: var(--mist);
+  color: var(--bone);
   text-align: center;
 }
 .relational-opening {
@@ -694,15 +694,15 @@
 }
 .relational-side-label {
   font-family: var(--sans);
-  font-size: 17px;
-  letter-spacing: 0.32em;
+  font-size: var(--eyebrow-size);
+  letter-spacing: var(--eyebrow-tracking);
   /* Tracking is added after every glyph, the last included, so a tracked
      word's box carries one dead space on its right and centring the box puts
      the letters left of centre. The indent adds the same space on the left,
      so the box, and anything drawn around it, is even about the ink. */
-  text-indent: 0.32em;
+  text-indent: var(--eyebrow-tracking);
   color: var(--mist);
-  font-weight: 500;
+  font-weight: 400;
 }
 .relational-light {
   display: flex;
@@ -710,22 +710,24 @@
   gap: 10px;
   z-index: 3;
 }
-/* Both readouts are the same type on the same baseline — the turn pips were the
-   odd one out, and shape beside numerals in a two-item strip read as two
-   languages. Tabular figures so the digits don't jitter as Light ticks up
-   through a resolution wave. */
+/* Readouts share a type scale and tabular figures as their values change. */
 .relational-turns-v,
 .relational-light-v,
 .relational-ruler-v,
+.narrative-light-v,
 .prince-light-v {
   font-family: var(--serif);
-  font-size: 30px;
+  font-size: var(--readout-size);
   font-weight: 500;
   line-height: 1;
   color: var(--bone);
   letter-spacing: 0.02em;
   font-feature-settings: "tnum";
 }
+.relational-light-v,
+.narrative-light-v,
+.prince-light-v,
+.prince-light .eyebrow { color: var(--gold); }
 /* Anchors the gain pulse, which is absolutely positioned behind the digits. */
 .relational-light-v { position: relative; }
 /* The denominator is context, not the reading — the turn you are on is. */
@@ -802,10 +804,10 @@
    provenance prose), replacing the old corner "i". */
 .ps-tri {
   display: inline-block;
-  font-size: 0.5em;
-  vertical-align: middle;
-  --tri-gap: 0.4em;
-  margin-right: var(--tri-gap);
+  width: var(--ps-caret-size);
+  height: var(--ps-caret-size);
+  vertical-align: var(--ps-caret-align);
+  margin-right: var(--ps-caret-gap);
   opacity: 0.7;
   transform: rotate(0deg);
   transition: transform 200ms ease, opacity 200ms ease;
@@ -813,11 +815,6 @@
 /* Descendant (not child): the row-label triangle is nested inside its td, so
    the open class sits on an ancestor row rather than the triangle's parent. */
 .is-open .ps-tri { transform: rotate(90deg); opacity: 1; }
-
-/* Row-label triangles need a floor: 0.5em of a ~20px cell is
-   ~10px, which reads as a dot and hides the open/closed rotation. Pin them
-   legible. */
-.ps-rowlabel .ps-tri { font-size: 11px; --tri-gap: 0.3em; }
 
 .ps-study-toggle { letter-spacing: inherit; }
 .ps-study-toggle:is(:hover, :focus-visible) { color: var(--gold-hi); }
@@ -860,14 +857,7 @@
 .ps-name,
 .ps-epithet { white-space: nowrap; }
 .ps-ratio { font-size: 24px; font-style: italic; white-space: nowrap; }
-/* Names the number, so the ratio isn't a bare pair of figures. Sentence case,
-   reading as one of the card's verbs alongside Testify and Afflict — the study
-   table's sans column heads do the same job, but nothing else inside this card
-   is sans, so borrowing that treatment left the one upright sans word in a serif
-   panel. Nothing but `display: block` here: the label and the figures below it
-   are one readout and take one style, which the italic on `.ps-ratio` sets for
-   both. Dimming the label or tracking it apart made it read as the lighter of
-   the two rather than the same thing on a second line. */
+/* The label and figures share the ratio's style so they read as one quantity. */
 .ps-ratio-label,
 .ps-ratio-preview { display: block; }
 /* Epithet on its own line — the name + role together overrun the panel for the
@@ -891,7 +881,7 @@
   border: 2.5px solid var(--vc);
   background: rgba(11, 10, 15, 0.55);
   color: var(--vc);
-  font-family: var(--serif);
+  font-family: var(--button-font);
   font-style: italic;
   font-size: 25px;
   letter-spacing: 0.02em;
@@ -943,6 +933,7 @@
   margin-top: 18px;
 }
 .ps-table {
+  font-family: var(--serif);
   width: 100%;
   margin-top: 22px;
   border-collapse: collapse;
@@ -953,17 +944,8 @@
   text-align: center;
   padding: 6px 6px;
 }
-/* Reserve room for each label and keep columns fixed as planets change.
-   Widths total the panel's 330-unit content box; nowrap exposes overflow. */
-.ps-table col.c-label { width: 112px; }
-.ps-table col.c-base { width: 72px; }
-.ps-table col.c-place { width: 80px; }
-.ps-table col.c-total { width: 66px; }
-/* The run's gains take a fifth column from the same 330 units. */
-.ps-table.has-gains col.c-base { width: 57px; }
-.ps-table.has-gains col.c-place { width: 61px; }
-.ps-table.has-gains col.c-gains { width: 45px; }
-.ps-table.has-gains col.c-total { width: 55px; }
+/* Reserve the stat names' width; numeric columns share the remaining room. */
+.ps-table col.c-label { width: var(--ps-table-label-width); }
 .ps-table.has-gains :is(th, td) { padding-inline: 3px; }
 .ps-table thead th,
 .ps-table td.ps-rowlabel {
@@ -978,33 +960,27 @@
   border-bottom: 1px solid rgba(201, 169, 106, 0.13);
 }
 .ps-table thead th {
-  font-family: var(--sans);
-  font-size: 15px;
+  font-size: var(--ps-table-heading-size);
   color: var(--gold);
   opacity: 0.8;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: var(--ps-table-heading-tracking);
   border-bottom: 1px solid rgba(201, 169, 106, 0.28);
 }
 .ps-table tbody td {
-  font-family: var(--sans);
   font-size: 20px;
   color: var(--bone);
   font-variant-numeric: tabular-nums;
 }
 .ps-table tbody td.ps-rowlabel {
+  font-size: var(--ps-table-label-size);
   color: var(--gold);
   opacity: 0.78;
 }
-/* Labels sit a step below the values they label — correct typography for a
-   stats table, and the reason the panel could shrink at all: the headers and
-   row labels are what set its minimum width, not the numbers. */
-.ps-table tbody td.ps-rowlabel { font-size: 16px; }
 .ps-statrow.is-open .ps-rowlabel,
 .ps-rowlabel:has(.ps-study-toggle:is(:hover, :focus-visible)) { opacity: 1; }
 
 .ps-blurb {
-  font-family: var(--sans);
+  font-family: var(--serif);
   font-size: 20px;
   line-height: 1.4;
   color: var(--bone);
@@ -1028,7 +1004,8 @@
   .relational-turns-v,
   .relational-light-v,
   .relational-ruler-v,
-  .prince-light-v { font-size: clamp(18px, 5vw, 22px); }
+  .narrative-light-v,
+  .prince-light-v { font-size: var(--mobile-readout-size); }
   .relational-rule { font-size: 19px; }
   .relational-opening { font-size: 19px; }
 }
@@ -1042,14 +1019,6 @@
   justify-content: flex-start;
   gap: 12px;
   margin-top: 18px;
-}
-.narrative-light-v {
-  font-family: var(--serif);
-  font-size: 26px;
-  font-weight: 500;
-  color: var(--bone);
-  letter-spacing: 0.02em;
-  font-feature-settings: "tnum";
 }
 .narrative-continue { margin-left: auto; }
 /* On desktop the column scrolls, and the touch padding would hang below its
@@ -1326,9 +1295,6 @@
   background: rgba(11, 10, 15, 0.75);
   border: 1px solid var(--smoke);
   color: var(--mist);
-  font-family: var(--sans);
-  font-size: 14px;
-  line-height: 1;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -1352,6 +1318,7 @@
   outline-offset: 2px;
 }
 .screen-settings-button { left: auto; right: 24px; }
+.info-card-help { font-family: var(--button-font); }
 
 /* The player's next step, in one slot on every gameplay screen: top centre,
    on the corner buttons' row. */
@@ -1362,7 +1329,7 @@
   right: 0;
   z-index: 2;
   margin: 0;
-  font-size: 13px;
+  font-size: var(--instruction-size);
   line-height: 34px;
   color: var(--bone);
   text-align: center;
@@ -1388,7 +1355,7 @@
 .settings-content h2 {
   margin: 0;
   color: var(--bone);
-  font: 400 28px / 1.1 var(--serif);
+  font: 400 28px / 1.1 var(--chrome);
 }
 .audio-controls { display: grid; gap: var(--settings-option-gap); }
 .audio-control { display: grid; gap: 8px; }
@@ -1396,12 +1363,12 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  font-family: var(--sans);
+  font-family: var(--serif);
   font-size: var(--settings-label-size);
 }
 .audio-control-value {
   color: var(--mist);
-  font: 12px var(--sans);
+  font: 12px var(--serif);
   font-variant-numeric: tabular-nums;
 }
 .audio-control input {
@@ -1455,12 +1422,12 @@
   width: 100%;
   padding: 0;
   color: var(--gold);
-  font-family: var(--sans);
+  font-family: var(--serif);
   font-size: var(--settings-label-size);
 }
 .settings-menu-button:hover:not(:disabled) { color: var(--bone); }
 .settings-menu-button:disabled { color: var(--mist); opacity: 0.5; cursor: default; }
-.settings-menu p { margin: 0; color: var(--mist); font: 12px / 1.6 var(--sans); }
+.settings-menu p { margin: 0; color: var(--mist); font: 12px / 1.6 var(--serif); }
 .prince-modal .info-card-stage {
   width: min(1100px, calc(100vw - 48px), calc((100svh - 48px) * var(--prince-aspect-ratio)));
   aspect-ratio: var(--prince-aspect-ratio);
@@ -1493,7 +1460,7 @@
   flex-direction: column;
   gap: 22px;
   padding: 0 36px;
-  font-family: var(--sans);
+  font-family: var(--serif);
   color: var(--mist);
   /* The stage is the fixed chart-shaped square; type at this scale is what
      fills it — sized so three short paragraphs sit comfortably. */
@@ -1501,6 +1468,7 @@
   line-height: 1.65;
 }
 .screen-help-title {
+  font-family: var(--sans);
   color: var(--gold);
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -1744,7 +1712,7 @@
   display: block;
   padding: 3px 0;
   color: var(--mist);
-  font: 15px / 1.4 var(--sans);
+  font: 15px / 1.4 var(--button-font);
   text-align: left;
 }
 .codex-index-term[aria-current="true"] { color: var(--bone); }
@@ -1764,7 +1732,7 @@
   overflow-y: auto;
   padding: 44px clamp(24px, 5vw, 56px) 40px;
   color: var(--bone);
-  font: 17px / 1.65 var(--sans);
+  font: 17px / 1.65 var(--serif);
 }
 .codex-entry h2,
 .about h2 {
@@ -1792,6 +1760,8 @@
   text-decoration: underline 1px var(--smoke);
   text-underline-offset: 4px;
 }
+.codex-see-term,
+.about-credits { font-family: var(--button-font); }
 @media (max-width: 640px) {
   .codex-modal { padding: 16px; }
   .codex-modal .info-card-stage { height: calc(100svh - 32px); }
@@ -1967,7 +1937,7 @@
   align-items: center;
   gap: 8px;
   color: var(--mist);
-  font-family: var(--sans);
+  font-family: var(--dev-font);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -2007,7 +1977,7 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   border-radius: 999px;
   color: var(--mist);
   cursor: pointer;
-  font-family: var(--sans);
+  font-family: var(--dev-font);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -2048,7 +2018,7 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-  font-family: var(--sans);
+  font-family: var(--dev-font);
 }
 .dev-pages {
   min-width: 180px;
@@ -2060,7 +2030,7 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   width: 100%;
   text-align: left;
   padding: 10px 18px;
-  font-family: var(--sans);
+  font-family: var(--dev-font);
   font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -2363,9 +2333,9 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   .ps-mobile .ps-table { table-layout: auto; }
   .ps-mobile .ps-table col { width: auto; }
   .ps-mobile .ps-table :is(th, td) { padding-inline: 3px; }
-  .ps-mobile .ps-table thead th { font-size: 10px; letter-spacing: 0; }
-  .ps-mobile .ps-table tbody td { font-size: var(--mobile-panel-small-size); }
-  .ps-mobile .ps-table tbody td.ps-rowlabel { font-size: var(--mobile-panel-small-size); }
+  .ps-mobile .ps-table thead th { font-size: var(--mobile-panel-small-size); letter-spacing: 0; }
+  .ps-mobile .ps-table tbody td,
+  .ps-mobile .ps-table tbody td.ps-rowlabel { font-size: var(--mobile-panel-text-size); }
 
   .chart-layout.relational { grid-template-rows: repeat(4, auto); }
   .relational .chart-layout-chart { grid-row: 3; }
@@ -2404,7 +2374,7 @@ body:has(.guide-overlay) .dev-keys { display: none; }
     align-items: center;
     justify-content: center;
     line-height: 1.4;
-    font-size: 11px;
+    font-size: var(--mobile-instruction-size);
   }
   .settings-dropdown {
     top: calc(64px + env(safe-area-inset-top));

@@ -11,6 +11,7 @@ import { HOUSE_COIN_GLOW } from "@/svg/map-style";
 import { joyPresent, narrativeContext, previewOption, resolveNarrative, visibleOptions, type Selection } from "@/game/narrative";
 import { INSTRUCTION } from "@/copy/instruction";
 import { Instruction } from "@/components/Instruction";
+import { TermText } from "@/components/TermText";
 import { useFirstGuide } from "@/components/useFirstGuide";
 import { describeOptionParts, HOUSE_NAMES, occupantLine, optionLine } from "@/copy/narrative";
 import { newlyCombusted } from "@/game/combust";
@@ -32,7 +33,7 @@ import type {
 const ROMAN = ["i", "ii", "iii", "iv", "v"];
 const EFFECT_COLORS = {
   ...VALENCE_COLOR,
-  Light: "color-mix(in srgb, var(--gold) 55%, var(--bone))",
+  Light: "var(--gold)",
 };
 
 interface NarrativeScreenProps {
@@ -338,7 +339,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
         </div>
 
         <div className="narrative-light" data-guide="narrative-light">
-          <span className="eyebrow">LIGHT</span>
+          <span className="eyebrow"><TermText text="Light" /></span>
           <span
             key={flash?.light ? flash.epoch : "l"}
             className={`narrative-light-v ${flash?.light ? "anim-light-pop" : ""}`}
