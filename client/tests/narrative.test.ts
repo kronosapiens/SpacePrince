@@ -103,6 +103,12 @@ describe("house options", () => {
     expect(PLANETS.filter((p) => next.gains[p].resolve !== run.gains[p].resolve)).toEqual(["Moon", "Venus"]);
   });
 
+  it("leaves the joy option out when nothing can be taken and a leave is added", () => {
+    const { offered, context } = setup(1);
+    expect(joyPresent(context())).toBe(true);
+    expect(offered()).toEqual(["revive", "restore", "leave"]);
+  });
+
   it("grows the stat before the tension lands, so a planet near its end combusts and keeps the gain", () => {
     const { run, prince, scenario, stat } = setup(12, 0);
     const composure = stat("Moon", "resolve");

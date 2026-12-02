@@ -150,15 +150,18 @@ export function withOccupants(option: Option, occupants: readonly Occupant[]): O
 
 /** The choices a scene offers this chart on the house's terms, with the
  *  selections that can carry each. The screen, the resolver and the evaluator
- *  all read options here. A house where nothing can be taken adds a leave, so
- *  no house is ever left without a choice. */
+ *  all read options here. A house where nothing can be taken adds a leave in
+ *  place of its joy option, so no house is ever left without a choice. */
 export function visibleOptions(run: Run, ctx: NarrativeContext, scenario: NarrativeScenario): { option: Option; selections: Selection[] }[] {
   const offered = HOUSE_OPTIONS[scenario.house - 1]!
     .filter((o) => !o.joy || joyPresent(ctx))
     .map((o) => withOccupants(o, ctx.occupants))
     .map((option) => ({ option, selections: availableSelections(run, ctx, option) }));
-  if (!offered.some(({ selections }) => selections.length)) offered.push({ option: LEAVE, selections: [{}] });
-  return offered;
+  if (offered.some(({ selections }) => selections.length)) return offered;
+  // A specific override, not a rule about joy options: only here, where the
+  // added leave would make a fourth row in House I, is the joy option left out.
+  // Everywhere else a joy option that cannot be taken stays on screen, disabled.
+  return [...offered.filter(({ option }) => !option.joy), { option: LEAVE, selections: [{}] }];
 }
 
 /** Validate the live encounter and the offered choice before applying it. */

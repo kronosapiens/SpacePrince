@@ -86,6 +86,7 @@ A favorable place offers a leave of its own.
 That is drafted, open to change after playing: the favorable places are the kind ones, and nothing else there can be taken at zero Light.
 An angle or an averse place has no leave of its own, so its choice is forced, and some of its options are bad.
 In any house where no offered option can be taken, a leave is added so the game cannot lock; every house shares its line.
+It takes the place of the joy option, which is left out.
 Since a favorable place always has its own, this leave shows only at an angle where no planet can come back or be restored, or, in principle, in an averse place.
 An option that cannot be taken stays on screen, disabled: not enough Light, or no planet that can take it.
 
