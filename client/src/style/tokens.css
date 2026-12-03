@@ -31,9 +31,8 @@
   --saturn-2: #C5A8D8;
 
   /* Type stack — ported aliases for design parity */
-  --display: "Maname", Georgia, serif;
+  --display: "Alegreya", Georgia, serif;
   --chrome: "Almendra SC", Georgia, serif;
-  --button-font: "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --dev-font: "Inter", system-ui, sans-serif;
   --serif: var(--display);
   --sans: var(--chrome);

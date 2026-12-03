@@ -37,9 +37,8 @@
 /* ── Buttons ───────────────────────────────────────────────────────────── */
 
 .begin-btn {
-  font-family: var(--button-font);
+  font-family: var(--serif);
   font-size: 26px;
-  font-style: italic;
   letter-spacing: 0.02em;
   color: var(--bone);
   padding: 14px 48px;
@@ -67,8 +66,7 @@
   min-height: 44px;
   padding: 0 12px;
   color: var(--mist);
-  font-family: var(--button-font);
-  font-style: italic;
+  font-family: var(--serif);
   font-size: clamp(15px, 0.5vw + 13px, 18px);
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -86,10 +84,9 @@
   margin: 0;
   color: var(--mist);
   text-align: center;
-  font: italic 16px / 1.4 var(--serif);
+  font: 16px / 1.4 var(--serif);
 }
 .music-error button {
-  font-family: var(--button-font);
   display: block;
   min-height: 44px;
   margin: 0 auto;
@@ -144,7 +141,6 @@
 
 .title-tagline {
   font-family: var(--serif);
-  font-style: italic;
   font-size: clamp(15px, 0.8vw + 13px, 20px);
   color: var(--mist);
   text-align: center;
@@ -214,7 +210,6 @@
 .email-signup-input::placeholder {
   color: var(--mist);
   opacity: 0.7;
-  font-style: italic;
 }
 .email-signup-input:focus {
   border-color: var(--bone);
@@ -222,9 +217,8 @@
 }
 .email-signup-submit {
   /* Smaller variant of .begin-btn. */
-  font-family: var(--button-font);
+  font-family: var(--serif);
   font-size: clamp(15px, 0.5vw + 13px, 18px);
-  font-style: italic;
   letter-spacing: 0.02em;
   color: var(--bone);
   padding: clamp(8px, 1vh, 12px) clamp(18px, 4vw, 28px);
@@ -243,7 +237,6 @@
 
 .email-signup-message {
   font-family: var(--serif);
-  font-style: italic;
   font-size: clamp(15px, 0.8vw + 13px, 20px);
   color: var(--bone);
   text-align: center;

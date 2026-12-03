@@ -1074,8 +1074,9 @@ function SignLabels({ chart, activeHouse, showGlow }: Pick<ChartProps, "chart" |
         <text textAnchor="middle" dominantBaseline="central" y={-12}
           fontSize={20}
           letterSpacing="2"
-          fontFamily="'Cormorant Garamond', serif" fontWeight={500}
-          style={{ pointerEvents: "none", userSelect: "none" }}>
+          fontWeight={500}
+          // Set inline: the stylesheet's `svg text` rule outranks a font attribute.
+          style={{ fontFamily: "var(--serif)", pointerEvents: "none", userSelect: "none" }}>
           {SIGN_LABELS[sign]}
         </text>
         <text textAnchor="middle" dominantBaseline="central" y={14}

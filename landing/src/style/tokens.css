@@ -29,9 +29,8 @@
   --saturn-2: #C5A8D8;
 
   /* Type stack — ported aliases for design parity */
-  --display: "Maname", Georgia, serif;
+  --display: "Alegreya", Georgia, serif;
   --chrome: "Almendra SC", Georgia, serif;
-  --button-font: "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --serif: var(--display);
   --sans: var(--chrome);
   --eyebrow-size: 22px;
@@ -105,7 +104,7 @@ button {
 svg text,
 .relational-opp-glyph,
 .option-gate {
-  font-family: 'Cormorant Garamond', 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', serif !important;
+  font-family: 'Cormorant Garamond', 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', serif;
   font-variant-emoji: text;
   font-synthesis: initial;
 }

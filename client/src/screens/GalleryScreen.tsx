@@ -187,7 +187,7 @@ export default function GalleryScreen() {
           ))}
         </div>
         <div className="gallery-type">
-          <div><p className="eyebrow">Maname · Voice</p><p className="gallery-type-display">A planet comes into view</p></div>
+          <div><p className="eyebrow">Alegreya · Voice</p><p className="gallery-type-display">A planet comes into view</p></div>
           <div><p className="eyebrow">Almendra SC · Labels</p><p className="gallery-type-chrome">Identity, attention, and irreversible choice.</p></div>
         </div>
       </section>
