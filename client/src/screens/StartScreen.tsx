@@ -36,7 +36,7 @@ export function StartScreen() {
 
       {stage === "input" && (
         <>
-          <div className="mint-caption-italic anim-surface-in"><TermText text={PRIMER_CAST} /></div>
+          <div className="mint-caption anim-surface-in"><TermText text={PRIMER_CAST} /></div>
           <div className="mint-form anim-surface-in">
             <Field label="Date">
               <input
@@ -74,7 +74,7 @@ export function StartScreen() {
       )}
 
       {stage === "revealing" && (
-        <div className="mint-caption-italic">
+        <div className="mint-caption">
           {currentRevealing && currentSign ? (
             <>{currentRevealing} in {currentSign}.</>
           ) : (

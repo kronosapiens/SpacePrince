@@ -283,14 +283,15 @@ Rejected for the combust warning: amber (tried — it reads as the valence chann
 Four faces, each with one job.
 No more.
 All four are self-hosted; the family tokens live in `client/src/style/tokens.css`, mirrored in `landing/src/style/tokens.css`.
+No face is loaded in italic, and the client does not synthesize a slant.
 
-### Prose: Maname
+### Prose and buttons: Alegreya
 
 For the moments where the world is speaking: the encounter openings, the narrative scenes, the primer and the codex, the planet introductions.
-Also the instruction line and the figures in the readouts.
+Also the instruction line, the figures in the readouts, the buttons (Begin, Continue, New Run, Ease, Press, Enter), the headings on the guide's notes, and the sign names around the chart.
 
-- **Weight:** 400 (Regular) only.
-  The client loads no italic and no heavier weight, and does not synthesize them.
+- **Weight:** 400 (Regular) for body; 500 (Medium) and 600 (SemiBold) for headings and readouts.
+  The file carries every weight from 400 to 900.
 - **Color:** `Bone` on dark; `Smoke` on light.
   Never on a planetary color directly — prose rests in a tinted but neutral field.
   A planet's name may take the planet's colour where it stands for the planet (the sentence, the ruler readout).
@@ -303,14 +304,13 @@ For the wordmark, the titles of panels and cards, and the eyebrows (Self, Other,
 - **Weight:** 400 (Regular) only.
 - The eyebrows are written in mixed case and take the face's own small capitals, with no `text-transform`; sizes in the stylesheets.
 
-### Buttons and diagram lettering: Cormorant Garamond
+### Diagram lettering: Cormorant Garamond
 
-For buttons, and for every letter and glyph drawn inside the chart and the other diagrams.
+For the numerals and glyphs drawn inside the chart and the other diagrams; the sign names are the exception, in Alegreya.
 A high-contrast Garamond revival with Italian Renaissance bones.
-The diagrams keep this face so their glyphs and letters hold the alignment they were drawn to.
+The diagrams keep this face so their glyphs hold the positions they were drawn to.
 
 - **Weight:** 400 (Regular) to 600 (SemiBold).
-  Italics are permitted and earn their place in this face.
 
 ### Developer controls: Inter
 
