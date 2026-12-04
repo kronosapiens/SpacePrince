@@ -1,4 +1,4 @@
-import { HOUSE_BORDER, NODE_R } from "@/svg/map-style";
+import { HOUSE_BORDER, HOUSE_NUMERAL, NODE_R } from "@/svg/map-style";
 import { NEUTRAL } from "@/svg/palette";
 
 interface HouseCoinProps {
@@ -21,7 +21,7 @@ export function HouseCoin({ house, color, opacity = 1, fillOpacity = opacity, st
         stroke={NEUTRAL.void} strokeOpacity={opacity}
         strokeWidth={HOUSE_BORDER.stroke} style={{ pointerEvents: "none" }} />
       <text textAnchor="middle" dominantBaseline="central"
-        fontSize={14} fill={NEUTRAL.void} fillOpacity={opacity}
+        fontSize={HOUSE_NUMERAL.size} fill={NEUTRAL.void} fillOpacity={opacity}
         fontFamily="'Cormorant Garamond', Garamond, serif" fontWeight={700}
         style={{ pointerEvents: "none", userSelect: "none" }}>
         {romanHouse(house)}

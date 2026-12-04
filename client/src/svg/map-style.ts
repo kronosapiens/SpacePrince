@@ -24,6 +24,11 @@ export const HOUSE_BORDER = {
   stroke: 1,
 } as const;
 
+// The house's Roman numeral on the coin.
+export const HOUSE_NUMERAL = {
+  size: 16,
+} as const;
+
 export const HOUSE_COIN_GLOW = {
   radius: 32,
   core: 0.65,
