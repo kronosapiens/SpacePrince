@@ -514,7 +514,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
             reads below the wheels. */}
         <div className="relational-rulerbar">
           <p className="relational-rule" data-guide="rule">
-            <TermText text={ENCOUNTER_RULES[ruler].lead} /> {ENCOUNTER_RULES[ruler].rule}
+            <TermText text={ENCOUNTER_RULES[ruler].lead} /> <span style={{ color: PLANET_PRIMARY[ruler] }}>{ENCOUNTER_RULES[ruler].rule}</span>
           </p>
           <div className="relational-ruler" data-guide="ruler">
             <span className="eyebrow">Ruler</span>
