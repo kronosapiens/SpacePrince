@@ -1,7 +1,7 @@
 // In map viewBox units; room round the outermost nodes for a ring and its glow.
 export const MAP_PADDING = 60;
 
-export const NODE_R = 22;
+export const NODE_R = 26;
 
 // The ring round a node in play: steady bone on the current node, breathing
 // mist on each one that can be chosen. The stroke is the chart's heavy
@@ -14,23 +14,23 @@ export const NODE_RING = {
 // The glow behind a node that can be chosen, in the ruler's colour: how far it
 // reaches from the node's centre, and its opacity there before the breath.
 export const NODE_GLOW = {
-  radius: 55,
+  radius: 66,
   core: 1,
 } as const;
 
-// Inner ring inside the house node's 22-unit disc.
+// Inner ring inside the house node's 26-unit disc.
 export const HOUSE_BORDER = {
-  rimR: 20,
+  rimR: 24,
   stroke: 1,
 } as const;
 
 // The house's Roman numeral on the coin.
 export const HOUSE_NUMERAL = {
-  size: 16,
+  size: 19,
 } as const;
 
 export const HOUSE_COIN_GLOW = {
-  radius: 32,
+  radius: 38,
   core: 0.65,
   mid: 0.32,
 } as const;

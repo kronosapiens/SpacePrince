@@ -272,7 +272,7 @@ describe("narrative chart interaction", () => {
       return prince;
     };
     mount(2, withSaturn(2));
-    expect(element(".narrative-occupants").textContent).toBe("Saturn is in this house: the terms are better.");
+    expect(element(".narrative-occupants").textContent).toBe("Saturn is in domicile: the terms are better.");
     expect(texts(".option-aside")).toEqual(["Press 12 on a chosen planet · +12 Ease", "Expend 24 Light"]);
     mount(4, withSaturn(4));
     expect(document.querySelector(".narrative-occupants")).toBeNull();

@@ -1039,8 +1039,8 @@
   grid-template-columns: minmax(0, calc(var(--narrative-heading-split) - var(--narrative-heading-gap) / 2)) minmax(0, 1fr);
   gap: var(--narrative-heading-gap);
   align-items: center;
-  /* The 32-unit halo extends 8 units past the coin's 48-unit viewBox. */
-  padding-top: calc(var(--narrative-coin-size) / 6);
+  /* The 38-unit halo extends 10 units past the coin's 56-unit viewBox. */
+  padding-top: calc(var(--narrative-coin-size) * 10 / 56);
 }
 .narrative-coin {
   display: block;
