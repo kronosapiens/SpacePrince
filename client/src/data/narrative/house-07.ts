@@ -39,7 +39,7 @@ export const HOUSE_07_SCENES: HouseScenes = {
   Virgo: {
     text: "The clerk at the guesthouse has written your name in his book with one letter wrong, in ink, on a clean page. He crosses nothing out, and the beds are only for names in the book. \"It's a better name this way,\" he says.",
     lines: {
-      revive: "Answer to it, and have him add the one who never arrived.",
+      revive: "Answer to it, and have him add the one who never came.",
       restore: "Answer to his spelling, and go up to bed.",
     },
   },

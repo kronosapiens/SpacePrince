@@ -1006,15 +1006,19 @@
   display: flex;
   flex-direction: row;
   align-items: baseline;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 12px;
   margin-top: 18px;
 }
-.narrative-continue { margin-left: auto; }
-/* On desktop the column scrolls, and the touch padding would hang below its
-   last row and lengthen the scroll; a pointer needs none. */
-@media (min-width: 900px) {
-  .narrative-continue { padding-block: 0; margin-block: 0; min-height: 0; }
+/* Continue sits at the centre of the screen's foot. With no lift it is level
+   with the encounter's: 17px above the wheel's bottom edge. */
+.narrative-continue {
+  --wheel: min((100vw - 2 * var(--chart-pad-inline) - var(--chart-gap)) / 2, 100svh - 2 * var(--chart-pad-block));
+  position: fixed;
+  inset: auto 0 calc((100svh - var(--wheel)) / 2 - 8px + var(--narrative-continue-lift));
+  z-index: 2;
+  width: fit-content;
+  margin: 0 auto;
 }
 .narrative-column {
   display: grid;
@@ -1026,6 +1030,7 @@
   min-width: 0;
   max-width: 720px;
   max-height: calc(100svh - 2 * var(--chart-pad-block));
+  padding-inline: var(--narrative-inset);
   overflow-y: auto;
   scrollbar-width: thin;
 }
@@ -1148,8 +1153,11 @@
 @media (max-width: 899px) {
   .narrative-column {
     max-height: none;
+    padding-inline: 0;
     overflow: visible;
   }
+  /* The page scrolls here, so Continue follows the column in the flow. */
+  .narrative-continue { position: static; grid-column: 1; }
 }
 
 @media (min-width: 900px) and (max-width: 1399px), (min-width: 900px) and (max-height: 850px) {
@@ -2069,6 +2077,13 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   cursor: pointer;
 }
 .dev-console-divider { border-top: 1px solid var(--smoke); }
+.dev-console select {
+  color: var(--bone);
+  background: var(--void);
+  border: 1px solid var(--smoke);
+  padding: 4px 6px;
+  font: inherit;
+}
 
 /* Chart tuner — a stack of compact slider rows. The panel scrolls rather than
    growing, so the chart it's tuning stays visible behind it. */

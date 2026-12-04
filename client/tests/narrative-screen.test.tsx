@@ -172,7 +172,7 @@ describe("narrative chart interaction", () => {
 
   it("keeps the joy's restoring at its own amount while previewing and applying it per planet", () => {
     const { run, onCommit } = mount(11);
-    const aside = "Expend 96 Light · Ease 24 on each lit planet";
+    const aside = "Jupiter's Joy · Expend 96 Light · Ease 24 on each lit planet";
     expect(element('[data-guide="option-aside-2"]').textContent).toBe(aside);
     choose("sun");
     hoverOption(2);
@@ -300,6 +300,18 @@ describe("options the house cannot give", () => {
     expect(element('[data-guide="option-3"]').textContent).toBe("iii.Go on your way.Leave");
     click('[data-guide="option-3"]');
     expect(onCommit.mock.calls[0]![0].encounter.resolved).toBe(true);
+  });
+
+  it("keeps the joy option disabled, its planet's name uncoloured, until that planet is at full Composure", () => {
+    const colouredName = () => [...element('[data-guide="option-aside-2"]').querySelectorAll("span")]
+      .find((span) => span.textContent === "Jupiter");
+    mount(11);
+    expect(element('[data-guide="option-2"]').hasAttribute("disabled")).toBe(false);
+    expect(colouredName()!.style.color).not.toBe("");
+    mount(11, princeFor(11), (run, prince) => { injure(run, prince); run.state.Jupiter.tension = 12; });
+    expect(element('[data-guide="option-2"]').hasAttribute("disabled")).toBe(true);
+    expect(element('[data-guide="option-aside-2"]').textContent).toBe("Jupiter's Joy · Expend 96 Light · Ease 24 on each lit planet");
+    expect(colouredName()).toBeUndefined();
   });
 });
 

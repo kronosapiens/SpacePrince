@@ -36,7 +36,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
   Leo: {
     text: "Behind the stage of the great theatre the players lie face down on the boards after every show, and an old dresser walks barefoot along their backs. She stops beside you and waits. \"Face down, like everyone else,\" she says.",
     lines: {
-      revive: "Find the one who left before the bows, and lay them down.",
+      revive: "Bring back the one who left before the bows.",
       restore: "Lie face down on the boards.",
       joy: "Lay everyone down side by side for her.",
     },
@@ -62,13 +62,13 @@ export const HOUSE_01_SCENES: HouseScenes = {
     lines: {
       revive: "Send for the one who hid theirs too long.",
       restore: "Show her the one you've been keeping back.",
-      joy: "Take the whole company to her, and let nobody keep one back.",
+      joy: "Bring her everyone, and let nobody keep one back.",
     },
   },
   Sagittarius: {
     text: "The farrier who keeps the hunt's horses shoes them until dark, then sees to the riders with the same liniment and the same opinions. He watches you cross the yard and laughs. \"You walk like someone waiting to be thrown,\" he says.",
     lines: {
-      revive: "Ride out after the one who was thrown, and bring them in.",
+      revive: "Ride out and bring in the one who was thrown.",
       restore: "Stretch out on the straw and take the liniment.",
       joy: "Call everyone in from the yard for liniment.",
     },

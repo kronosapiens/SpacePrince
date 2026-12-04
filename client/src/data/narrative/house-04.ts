@@ -74,7 +74,7 @@ export const HOUSE_04_SCENES: HouseScenes = {
   Aquarius: {
     text: "When the river floods in the cold month, the sluice-keeper moves his family and their hens into the attic. He puts you in the dry corner under the eaves and goes down to the gates alone, taking the ladder with him.",
     lines: {
-      revive: "Wait while he goes back down for the one the flood caught.",
+      revive: "Wait while he goes down for the one the flood caught.",
       restore: "Keep to the dry corner until the water goes down.",
     },
   },

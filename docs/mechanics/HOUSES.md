@@ -18,7 +18,7 @@ The client reads them from [houses.ts](../../client/src/data/houses.ts).
   The place decides the house's exchange ([ENCOUNTERS.md §1](ENCOUNTERS.md#1-places-and-exchanges)).
 - **Stat.** Each angle and each averse place has one of the four stats, which an angle gives up and an averse place grows.
 - **Joy.** Seven houses have a joy planet, from the traditional joys: Mercury in I, the Moon in III, Venus in V, Mars in VI, the Sun in IX, Jupiter in XI, and Saturn in XII.
-  While that planet is present, wherever it sits in the chart, the house adds an option that reaches every planet ([ENCOUNTERS.md §4](ENCOUNTERS.md#4-the-joy-option)).
+  Once that planet is unlocked, wherever it sits in the chart, the house adds an option that reaches every planet, taken only while the planet is at full Composure ([ENCOUNTERS.md §4](ENCOUNTERS.md#4-the-joy-option)).
 - **Game ruler.** The traditional ruler of the sign whose number matches the house's: Aries for I, Taurus for II, and so on.
   It supplies presentation only: the node's color on the map, and the narrative screen's coin, tint, and music.
   It is distinct from the joy, the planets in the house, and the ruler of the sign the chart puts there, even when they name the same planet.
@@ -42,7 +42,7 @@ The run's state decides which options can be taken, and by which planets.
 - **Combustion**, derived from tension, decides who can come back at an angle.
 - **Light** decides whether an option that expends it can be taken.
 - **Gains**, the stat changes from earlier houses in the run, add to each stat; a stat given up stops at 12 (Fortune at 6), measured on the total.
-- The joy planet's tension and combustion decide whether the joy option is shown.
+- The joy planet's tension decides whether the joy option can be taken: only while it carries none.
 
 Only unlocked planets take part ([MECHANICS.md §11.1](MECHANICS.md#111-planet-unlock-schedule)).
 

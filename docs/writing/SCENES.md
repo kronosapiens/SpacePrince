@@ -56,9 +56,9 @@ When neither can be taken the screen adds a shared leave, "Go on your way.", whi
 
 ## The joy line
 
-In the seven houses with a joy, the third line is shown only while the joy planet is present, and it applies the house's exchange to every planet.
+In the seven houses with a joy, the third line is shown once the joy planet is unlocked and can be taken only while that planet is at full Composure, and it applies the house's exchange to every planet.
 Write it as the same act reaching everyone: the whole hall taught the round, all six ovens stoked at once.
-The setting must stand without it, since the joy planet is often not present.
+The setting must stand without it, since the joy option often cannot be taken.
 The [house and planet matrix](HOUSE_PLANET_MATRIX.md) gives the joy planet's want in its house.
 
 ## Words
@@ -133,8 +133,8 @@ Three scenes of the accepted shape, with each line's aside as the screen shows i
 > "They burn well," she says.
 > "Yours looks dry."
 
-- Hand it over for the one still out in the dark. *−12 Press on a chosen planet · call it back at half Composure*
-- Hand yours over and come in to the fire. *−12 Press on a chosen planet · restore all of its Composure*
+- Hand it over for the one still out in the dark. *−12 Press on a chosen planet · call it back half restored*
+- Hand yours over and come in to the fire. *−12 Press on a chosen planet · restore it in full*
 
 **VI · Labor in Leo**
 

@@ -40,7 +40,7 @@ export const HOUSE_02_SCENES: HouseScenes = {
     text: "The granary's steward has written every name in the village beside a measure of flour, because the threshing came up short. Yours is on the list. A shepherd's family came down from the hills after she closed the book, and she will not add a line to it.",
     lines: {
       take: "Ask her to give your measure to the shepherd's family.",
-      spare: "Collect your measure with the shepherd's family at the door.",
+      spare: "Take your measure with the shepherds at the door.",
     },
   },
   Libra: {
@@ -61,7 +61,7 @@ export const HOUSE_02_SCENES: HouseScenes = {
     text: "The drovers burned their firewood freely at dusk, and by midnight on the windy ridge the embers warm only a tight ring of sleepers. The head drover has kept you a place in it. \"We burned it like it was summer,\" he says, laughing, \"and the youngest gets the wind.\"",
     lines: {
       take: "Swap places with the youngest and sleep in the wind.",
-      spare: "Sleep in the warm ring and leave the youngest to the wind.",
+      spare: "Sleep in the ring and leave the youngest to the wind.",
     },
   },
   Capricorn: {

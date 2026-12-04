@@ -2,13 +2,19 @@ import { usePrince, usePrinceDispatch, useActiveRun } from "@/state/PrinceStore"
 import { remirrorRelational } from "@/state/dev-spawn";
 import { unlockedPlanets } from "@/game/unlocks";
 import { UNLOCK_THRESHOLDS } from "@/game/data";
+import { HOUSES } from "@/data/houses";
 import { playUISound } from "@/audio/engine";
 import { ChartTuner } from "@/components/ChartTuner";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
 
-/** Dev-only Prince reset, unlock tier, and tuning. Opened with `d`;
- *  screen-spawning and re-rolling live in DevChrome. */
-export function DevConsole({ open }: { open: boolean }) {
+/** Dev-only Prince reset, unlock tier, house picker, and tuning. Opened with
+ *  `d`; screen-spawning and re-rolling live in DevChrome. */
+export function DevConsole({ open, house, onHouse }: {
+  open: boolean;
+  /** The house every narrative spawn opens in; null rolls one. */
+  house: number | null;
+  onHouse: (house: number | null) => void;
+}) {
   const prince = usePrince();
   const run = useActiveRun();
   const dispatch = usePrinceDispatch();
@@ -66,6 +72,19 @@ export function DevConsole({ open }: { open: boolean }) {
       ) : (
         <div>No Prince — mint one from the Title.</div>
       )}
+      <div className="dev-console-divider" />
+      <label className="dev-console-block">
+        House
+        <select
+          value={house ?? ""}
+          onPointerEnter={playHoverSound}
+          onFocus={playFocusSound}
+          onChange={(e) => onHouse(e.target.value === "" ? null : Number(e.target.value))}
+        >
+          <option value="">Any</option>
+          {HOUSES.map((h) => <option key={h.num} value={h.num}>{h.num} · {h.name}</option>)}
+        </select>
+      </label>
       <div className="dev-console-divider" />
       <ChartTuner />
     </div>

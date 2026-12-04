@@ -64,7 +64,7 @@ export const CODEX: CodexGroup[] = [
           "Houses divide a chart into twelve domains of life: self, resources, siblings, home, pleasure, labor, partners, death, far journeys, public standing, friends, and what is hidden. Where a planet falls is where it has its say.",
           "The first astrologers to use them, in the Hellenistic world, counted whole signs: the rising sign is the first house, the next sign the second, and so on around the wheel. Each of seven houses is also the joy of one planet — the place it rejoices in.",
         ],
-        inPlay: "Some stops on the map are houses. A house's place in the chart sets the choices it offers, and its joy planet, when present, adds one that reaches every planet.",
+        inPlay: "Some stops on the map are houses. A house's place in the chart sets the choices it offers, and its joy planet adds one that reaches every planet, open only while that planet is at full Composure.",
         see: ["ascendant", "rulership", "dignity"],
       },
       {

@@ -13,7 +13,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     text: "In the valley of the bull, pilgrims walk the last stretch to the shrine backwards, uphill through the freshly sown fields. The cowherds do it at a run. Their grandmothers do it carrying baskets.",
     lines: {
       restore: "Turn round and start up the hill backwards.",
-      joy: "Walk backwards to the very top, and guide your company up.",
+      joy: "Walk backwards to the top, and guide your company up.",
       leave: "Thank the grandmothers and go round by the road.",
     },
   },
@@ -37,7 +37,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     text: "Pilgrims to the shrine in the red desert set out at noon, when the sun is highest, though it lies half a day past the last shade. \"Anyone can go at dawn,\" says a woman with a burnt nose, tying on her sandals.",
     lines: {
       restore: "Tie on your sandals and walk with her at noon.",
-      joy: "Walk the whole way at noon, at the head of your company.",
+      joy: "Walk the whole way at noon, leading your company.",
       leave: "Turn back toward the town.",
     },
   },
@@ -45,7 +45,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     text: "The herb-gatherers on the green moon eat nothing on gathering day but what they can name, and a guest eats by the same rule. Every leaf here has three names, and they want all three. By midday the gatherers are chewing happily and the guests are not.",
     lines: {
       restore: "Go out gathering with them, by their rule.",
-      joy: "Keep the rule until dark, and name enough for everyone with you.",
+      joy: "Keep the rule until dark, and name enough for everyone.",
       leave: "Go back down the hill before midday.",
     },
   },
@@ -53,7 +53,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     text: "In a town of windmills a long crossing away, everyone you pass gets the full greeting, with a bow in the middle and a question at the end. The vintage is in, and the street is shoulder to shoulder. Each person you meet waits for you to finish.",
     lines: {
       restore: "Make your way up the street, greeting as you go.",
-      joy: "Greet the whole street in full, on behalf of all your company.",
+      joy: "Greet the whole street in full, for all your company.",
       leave: "Take the back lanes out of town.",
     },
   },
@@ -77,7 +77,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     text: "The monastery on the far peak can be reached in midwinter only by the goat path, while the snow holds it together. \"The goats do it before breakfast,\" says the girl who leads visitors up. \"Most people take the day.\"",
     lines: {
       restore: "Follow her up the goat path.",
-      joy: "Climb all the way, and break the trail for those behind you.",
+      joy: "Climb all the way, and break the trail for the rest.",
       leave: "Wave her off up the path and go.",
     },
   },

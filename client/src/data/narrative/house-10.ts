@@ -18,7 +18,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
   Gemini: {
     text: "Two towns share a bridge and a market, and neither speaks the other's language. Their interpreter has retired to keep bees, and both mayors are holding out the ribbon of the post. Its wearer carries every word across and may never again take a side.",
     lines: {
-      revive: "Pin it on, and speak for the one nobody here understands.",
+      revive: "Pin it on, and speak for the one nobody understands.",
       restore: "Pin on the ribbon of the post.",
     },
   },
@@ -60,7 +60,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
   Sagittarius: {
     text: "The wind took the roof off the village school in autumn, and the parents have mended it and hung a bell by the door. Whoever rings it on the first morning is the teacher, and the teacher stays until a child of the village can take over.",
     lines: {
-      revive: "Ring it, and send the children out for the one still missing.",
+      revive: "Ring it, and send the children for the one still missing.",
       restore: "Ring the bell and call the children in.",
     },
   },
