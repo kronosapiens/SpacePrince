@@ -79,7 +79,7 @@ The planets in the house are the unlocked planets whose natal sign is the house'
 Each counts +1 in domicile or exaltation and −1 in detriment or fall, and only the sign of the total applies.
 A favorable total makes the terms better and an unfavorable one worse: by 24 Light where the option expends Light, otherwise by 12 tension taken, never below zero.
 A stat given up never moves, so at an angle the planets in the house change nothing, and the screen does not name them there.
-Elsewhere, when they change the terms, the screen names them and says whether the terms are better or worse.
+Elsewhere, when they change the terms, the screen names each one in domicile, exaltation, detriment or fall, with its dignity, and says whether the terms are better or worse.
 Scenes do not mention them.
 
 ## 6. Leaving

@@ -196,9 +196,10 @@ describe("planets in the house", () => {
     expect(terms(4, occupants)).toEqual(HOUSE_OPTIONS[3]);
   });
 
-  it("are named only when they change the terms", () => {
-    expect(occupantLine([saturn])).toBe("Saturn is in this house: the terms are better.");
-    expect(occupantLine([mercury, moon])).toBe("Mercury and Moon are in this house: the terms are worse.");
+  it("are named only when they change the terms, and only those whose dignity counts", () => {
+    expect(occupantLine([saturn])).toBe("Saturn is in domicile: the terms are better.");
+    expect(occupantLine([mercury, moon])).toBe("Moon is in detriment: the terms are worse.");
+    expect(occupantLine([saturn, { planet: "Sun", dignity: "Exaltation" }])).toBe("Saturn is in domicile and Sun is in exaltation: the terms are better.");
     expect(occupantLine([moon, saturn])).toBeNull();
     expect(occupantLine([])).toBeNull();
   });

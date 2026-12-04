@@ -1,6 +1,6 @@
 import { ACTION_NAME } from "@/copy/encounter";
 import { displayStat, STAT_LABEL } from "@/game/relational";
-import { joyPresent, occupantLean, type NarrativeContext, type NarrativeScenario, type Occupant, type Option, type Outcome } from "@/game/narrative";
+import { DIGNITY_STEP, joyPresent, occupantLean, type NarrativeContext, type NarrativeScenario, type Occupant, type Option, type Outcome } from "@/game/narrative";
 import type { PlanetName, Polarity } from "@/game/types";
 
 /** A house's name, by house number less one: the scene's heading and the map's
@@ -67,12 +67,12 @@ export function describeOptionParts(option: Option, ctx?: NarrativeContext): Eff
 
 const TERMS: Record<number, string> = { 1: "better", [-1]: "worse" };
 
-/** The planets in the house and how they change its terms (`withOccupants`);
- *  no line when they leave the terms as they are. */
+/** The planets in the house whose dignity counts, and how they change its
+ *  terms (`withOccupants`); no line when they leave the terms as they are. */
 export function occupantLine(occupants: readonly Occupant[]): string | null {
   const terms = TERMS[occupantLean(occupants)];
   if (!terms) return null;
-  const names = occupants.map((o) => o.planet);
-  const who = names.length === 1 ? `${names[0]} is` : `${names.slice(0, -1).join(", ")} and ${names.at(-1)} are`;
-  return `${who} in this house: the terms are ${terms}.`;
+  const clauses = occupants.filter((o) => DIGNITY_STEP[o.dignity]).map((o) => `${o.planet} is in ${o.dignity.toLowerCase()}`);
+  const who = clauses.length === 1 ? clauses[0] : `${clauses.slice(0, -1).join(", ")} and ${clauses.at(-1)}`;
+  return `${who}: the terms are ${terms}.`;
 }

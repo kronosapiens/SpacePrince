@@ -132,7 +132,7 @@ export function availableSelections(run: Run, ctx: NarrativeContext, option: Opt
   return selections.filter((s) => previewOption(run, ctx, option, s).ok);
 }
 
-const DIGNITY_STEP: Record<Dignity, number> = { Domicile: 1, Exaltation: 1, Neutral: 0, Detriment: -1, Fall: -1 };
+export const DIGNITY_STEP: Record<Dignity, number> = { Domicile: 1, Exaltation: 1, Neutral: 0, Detriment: -1, Fall: -1 };
 
 /** The occupants' net dignity, as one step: 1 favourable, -1 unfavourable, 0 neither. */
 export function occupantLean(occupants: readonly Occupant[]): number {
