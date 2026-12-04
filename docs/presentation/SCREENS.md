@@ -153,9 +153,11 @@ The border, the overlap, and the height budget the wheel is sized from are decid
 - **Right half:** a column carrying the narrative encounter, top to bottom:
   - **Heading:** the house's coin in its fixed game ruler's colour, the house name, and its one-line gloss — the steady presence of the encounter.
   - **Prompt:** the scene's setting, which stays after commitment; the result shows on the chart, with no text of its own.
-  - **Occupants:** one line naming the planets in the house and how their dignity changes the terms, when any planet occupies it; not shown at an angle, where they change nothing.
+  - **Occupants:** one line naming the planets in the house and whether their dignity makes the terms better or worse; not shown when they leave the terms as they are, nor at an angle, where they change nothing.
   - **Options:** the single decision's options, each with its aside of Light expended and effects after occupant terms; an option that cannot be taken is shown disabled.
-  - **Light:** the run's total, with **Continue** beside it once the choice has landed; the scene leaves for the map when the player activates it.
+    A joy option's aside opens with the joy planet's name and "Joy", the name in the planet's colour while that planet is at full Composure.
+  - **Light:** the run's total, centred under the options.
+- **Continue** appears at the bottom centre of the screen once the choice has landed; the scene leaves for the map when the player activates it.
 
 The heading stays put while the player selects targets and the decision resolves.
 The scene's setting and lines follow [SCENES.md](../writing/SCENES.md); the asides are worded in `client/src/copy/narrative.ts`.
@@ -203,7 +205,7 @@ A turn's playback runs a little over two seconds with no propagation and half a 
 The per-motion durations live in `client/src/svg/timings.ts`.
 
 **Narrative.**
-During the **decision phase**, the player's chart is *gently active* — the house's joy planet, while present ([ENCOUNTERS.md §4](../mechanics/ENCOUNTERS.md#4-the-joy-option)), carries a soft Field-layer halo so the player can see *why* the joy option exists.
+During the **decision phase**, the player's chart is *gently active* — the house's joy planet, while at full Composure ([ENCOUNTERS.md §4](../mechanics/ENCOUNTERS.md#4-the-joy-option)), carries a soft Field-layer halo so the player can see *why* the joy option is open.
 On **resolution**, affected planets receive plain state-change flashes (Composure restored or worn down, combust applied).
 No propagation through aspect lines — propagation is specific to relational encounters.
 The heading does not animate during resolution; it remains the steady framing presence.

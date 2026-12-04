@@ -40,10 +40,10 @@ const aside = (id: string, house: number) =>
 describe("house options", () => {
   it("words each option's aside from the house's row", () => {
     expect([aside("revive", 7), aside("restore", 7)]).toEqual([
-      "−12 Press on a chosen planet · call it back at half Composure",
-      "−12 Press on a chosen planet · restore all of its Composure",
+      "−12 Press on a chosen planet · call it back half restored",
+      "−12 Press on a chosen planet · restore it in full",
     ]);
-    expect(aside("joy", 1)).toBe("−12 Composure on each planet that needs it · call it back or restore it in full");
+    expect(aside("joy", 1)).toBe("−12 Composure each · call back or restore all");
     expect([aside("restore", 5), aside("joy", 5), aside("leave", 5)]).toEqual([
       "Expend 48 Light · Ease 24 on a chosen planet",
       "Expend 96 Light · Ease 24 on each lit planet",
@@ -55,6 +55,9 @@ describe("house options", () => {
       "Expend 48 Light",
       "Press 24 on a chosen planet · +6 Fortune",
     ]);
+    const { context, option } = setup(5);
+    expect(describeOptionParts(option("joy"), context()).map((part) => part.text).join(""))
+      .toBe("Venus's Joy · Expend 96 Light · Ease 24 on each lit planet");
   });
 
   it("gives up the stat before bringing a combusted planet back at an angle", () => {
@@ -88,7 +91,7 @@ describe("house options", () => {
     expect(availableSelections(run, context(), option("restore"))).toEqual([{ chosen: "Sun" }]);
   });
 
-  it("with Mercury present, House I brings back every planet that needs it, leaving out one at the stop", () => {
+  it("with Mercury at full Composure, House I brings back every planet that needs it, leaving out one at the stop", () => {
     const { run, prince, scenario, offered, setStat, darken, stat } = setup(1);
     const venus = stat("Venus", "resolve");
     darken("Venus");
@@ -143,21 +146,21 @@ describe("house options", () => {
     expect(previewOption(run, context(), option("joy")).ok).toBe(false);
   });
 
-  it("adds the joy option only while its planet is unlocked, lit, and below 96 tension", () => {
-    const { run, prince, offered, darken, context } = setup(6, 0);
+  it("shows the joy option once its planet is unlocked, and lets it be taken only at full Composure", () => {
+    const { run, prince, scenario, offered, darken, context, option } = setup(6, 0);
+    const canTake = () => availableSelections(run, context(), option("joy")).length > 0;
     expect(offered()).toEqual(["take", "spare"]);
     prince.numRelationalEncounters = 8;
-    expect(offered()).toEqual(["take", "joy", "spare"]);
     prince.chart.planets.Mars.dignity = "Fall";
-    expect(joyPresent(context())).toBe(true);
-    run.gains.Mars.resolve = 120;
-    run.state.Mars.tension = 95;
     expect(offered()).toEqual(["take", "joy", "spare"]);
-    run.state.Mars.tension = 96;
-    expect(offered()).toEqual(["take", "spare"]);
-    run.gains.Mars.resolve = 0;
+    expect(canTake()).toBe(true);
+    run.state.Mars.tension = 12;
+    expect(offered()).toEqual(["take", "joy", "spare"]);
+    expect(canTake()).toBe(false);
+    expect(resolveNarrative(run, prince, scenario, "joy", {})).toBeNull();
     darken("Mars");
-    expect(offered()).toEqual(["take", "spare"]);
+    expect(offered()).toEqual(["take", "joy", "spare"]);
+    expect(canTake()).toBe(false);
   });
 
   it("records the choice once and rejects resolved, missing, mismatched, or unoffered choices", () => {
@@ -193,9 +196,10 @@ describe("planets in the house", () => {
     expect(terms(4, occupants)).toEqual(HOUSE_OPTIONS[3]);
   });
 
-  it("are named with their terms", () => {
+  it("are named only when they change the terms", () => {
     expect(occupantLine([saturn])).toBe("Saturn is in this house: the terms are better.");
-    expect(occupantLine([moon, saturn])).toBe("Moon and Saturn are in this house: the terms are unchanged.");
+    expect(occupantLine([mercury, moon])).toBe("Mercury and Moon are in this house: the terms are worse.");
+    expect(occupantLine([moon, saturn])).toBeNull();
     expect(occupantLine([])).toBeNull();
   });
 });

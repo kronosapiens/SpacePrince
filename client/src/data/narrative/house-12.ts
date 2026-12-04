@@ -37,7 +37,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     text: "Deep in the old king's park a keeper's daughter has built a hide of branches by the pool where the lion comes to drink. She has sat there every night this week and never seen him. \"You can stay if you keep still,\" she whispers, \"and stop breathing like that.\"",
     lines: {
       take: "Keep still in the hide with her until dawn.",
-      joy: "Crowd into the hide together and wait the whole night through.",
+      joy: "Crowd into the hide together and wait out the night.",
       spare: "Back out of the hide while she watches the water.",
     },
   },
@@ -53,7 +53,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     text: "By custom the judge spends the night before a ruling locked in the weigh-house garret, and anyone who sits with her must not mention the case. She has a pot of tea and the window open on the vineyards. \"Talk about the weather,\" she says, \"or nothing at all.\"",
     lines: {
       take: "Sit up in the garret with her until morning.",
-      joy: "Bring your whole company up and keep the night with her.",
+      joy: "Bring your company up and keep the night with her.",
       spare: "Mention the case, so she has to send you down.",
     },
   },

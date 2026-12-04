@@ -53,6 +53,8 @@ export function DevChrome() {
   const [pagesOpen, setPagesOpen] = useState(false);
   const [consoleOpen, setConsoleOpen] = useState(false);
   const [gridOn, setGridOn] = useState(false);
+  // The console's house picker: every narrative spawn opens in this house.
+  const [house, setHouse] = useState<number | null>(null);
 
   useEffect(() => {
     setPagesOpen(false);
@@ -74,15 +76,22 @@ export function DevChrome() {
       : surface === "title" && prince ? "map" : null;
 
   // A finished run's spawn queues the card its star arrives on, so the run's end replays.
-  const mintSpawn = (kind: SpawnKind) => {
-    const spawned = spawn(kind, { tier });
+  const mintSpawn = (kind: SpawnKind, pinned = house) => {
+    const spawned = spawn(kind, { tier, house: pinned });
     dispatch({ kind: "mint", prince: spawned });
     if (kind === "end") enqueueCard({ kind: "run-star", runId: spawned.runs.at(-1)!.id });
   };
 
-  const launch = (kind: SpawnKind) => {
-    mintSpawn(kind);
+  const launch = (kind: SpawnKind, pinned = house) => {
+    mintSpawn(kind, pinned);
     navigate(ROUTES.play);
+  };
+
+  const pickHouse = (next: number | null) => {
+    setHouse(next);
+    if (!next) return;
+    playUISound("commit");
+    launch("narrative", next);
   };
 
   const go = (page: Page) => {
@@ -200,7 +209,7 @@ export function DevChrome() {
           ))}
         </ul>
       )}
-      <DevConsole open={consoleOpen} />
+      <DevConsole open={consoleOpen} house={house} onHouse={pickHouse} />
     </>
   );
 }

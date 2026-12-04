@@ -60,7 +60,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
   Scorpio: {
     text: "A woman stands over an open grate, holding a hooked pole she has no intention of using herself. Autumn rain has choked the drain below, and every cellar along the lane is filling with black water. \"Somebody has to go in,\" she says, \"and you're the only one who hasn't said no.\"",
     lines: {
-      take: "Climb down through the grate and clear the drain by hand.",
+      take: "Climb down the grate and clear the drain by hand.",
       joy: "Take everyone down and clear the drain to the river.",
       spare: "Say no like the rest, and leave her at the grate.",
     },
@@ -69,7 +69,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     text: "The winter's firewood lies where the oaks came down, a long climb above the village, and snow is due by the week's end. The forester's mule went lame this morning. \"You look like you've carried things before,\" he says, \"and I mean that kindly.\"",
     lines: {
       take: "Carry wood down the hill until his shed is full.",
-      joy: "Bring the whole winter down the hill with every hand you have.",
+      joy: "Bring the whole winter down with every hand you have.",
       spare: "Promise to send someone up from the village, and go.",
     },
   },
@@ -93,7 +93,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     text: "In the house at the bottom of the lane the thaw water is over the doorstep and still rising. The family are carrying what they can upstairs, but the grandmother's oak chest is too heavy for them and stands in the wet.",
     lines: {
       take: "Wade in and carry the oak chest up the stairs.",
-      joy: "Bring all hands and clear the ground floor before the water does.",
+      joy: "Bring all hands and clear the floor before the water does.",
       spare: "Carry up a single stool, then excuse yourself.",
     },
   },

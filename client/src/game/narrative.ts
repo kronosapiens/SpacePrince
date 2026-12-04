@@ -29,7 +29,8 @@ export interface Option {
   /** Light expended. */
   cost?: number;
   effects: Outcome[];
-  /** Offered only while the house's joy planet is present. */
+  /** The house's joy option: offered once its joy planet is unlocked, and
+   *  taken only while that planet is at full Composure. */
   joy?: boolean;
 }
 
@@ -70,9 +71,9 @@ export function narrativeContext(prince: Prince, run: Run, house: number, devUnl
 const combusted = (ctx: NarrativeContext, p: PlanetName) =>
   isCombusted(ctx.placements[p], ctx.perPlanetState[p]);
 
+/** The joy planet is at full Composure: unlocked and carrying no tension, so lit. */
 export const joyPresent = (ctx: NarrativeContext): boolean =>
-  !!ctx.joyPlanet && ctx.unlocked.includes(ctx.joyPlanet) &&
-  !combusted(ctx, ctx.joyPlanet) && ctx.perPlanetState[ctx.joyPlanet].tension < 96;
+  !!ctx.joyPlanet && ctx.unlocked.includes(ctx.joyPlanet) && ctx.perPlanetState[ctx.joyPlanet].tension === 0;
 
 /** Whether a planet can take these effects, judged on the state before the
  *  choice. A combusted planet can only come back; restoring needs tension to
@@ -96,10 +97,11 @@ export type OptionPreview =
 
 /** Atomic: an unpaid cost or an ineligible chosen planet discards every
  *  effect. An option for each planet leaves out those that cannot take it,
- *  and is refused when none can. */
+ *  and is refused when none can. A joy option is refused unless its planet
+ *  is at full Composure. */
 export function previewOption(run: Run, ctx: NarrativeContext, option: Option, selection: Selection = {}): OptionPreview {
   const cost = option.cost ?? 0;
-  if (run.light < cost) return { ok: false };
+  if (run.light < cost || (option.joy && !joyPresent(ctx))) return { ok: false };
   let planets: PlanetName[] = [];
   if (option.target === "chosen") {
     if (!selection.chosen || !canTake(ctx, option.effects, selection.chosen)) return { ok: false };
@@ -150,11 +152,13 @@ export function withOccupants(option: Option, occupants: readonly Occupant[]): O
 
 /** The choices a scene offers this chart on the house's terms, with the
  *  selections that can carry each. The screen, the resolver and the evaluator
- *  all read options here. A house where nothing can be taken adds a leave in
- *  place of its joy option, so no house is ever left without a choice. */
+ *  all read options here. A joy option is offered once its planet is
+ *  unlocked. A house where nothing can be taken adds a leave in place of its
+ *  joy option, so no house is ever left without a choice. */
 export function visibleOptions(run: Run, ctx: NarrativeContext, scenario: NarrativeScenario): { option: Option; selections: Selection[] }[] {
+  const joyUnlocked = !!ctx.joyPlanet && ctx.unlocked.includes(ctx.joyPlanet);
   const offered = HOUSE_OPTIONS[scenario.house - 1]!
-    .filter((o) => !o.joy || joyPresent(ctx))
+    .filter((o) => !o.joy || joyUnlocked)
     .map((o) => withOccupants(o, ctx.occupants))
     .map((option) => ({ option, selections: availableSelections(run, ctx, option) }));
   if (offered.some(({ selections }) => selections.length)) return offered;

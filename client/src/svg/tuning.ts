@@ -19,8 +19,9 @@ import { useSyncExternalStore } from "react";
  * moment it is in question again; that costs a field, a default and a row.
  *
  * What is left is the breath period, which may still speed up, the brightness
- * of the dimmed half of the screen, and five multipliers on the pacing
- * durations in `timings.ts`.
+ * of the dimmed half of the screen, the house screen's block inset and how far
+ * its Continue is lifted, and five multipliers on the pacing durations in
+ * `timings.ts`.
  *
  * CSS knobs use the stylesheet values as defaults and the console overrides
  * them as inline custom properties on :root (see `CSS_KNOBS`).
@@ -93,6 +94,8 @@ export const CSS_KNOBS: ReadonlyArray<{
 }> = [
   { prop: "--breath-period", label: "Breath period", min: 0.5, max: 4, step: 0.1, suffix: "s" },
   { prop: "--dim-brightness", label: "Dimmed half brightness", min: 0.2, max: 1, step: 0.05, suffix: "" },
+  { prop: "--narrative-inset", label: "House block inset", min: 0, max: 72, step: 4, suffix: "px" },
+  { prop: "--narrative-continue-lift", label: "House Continue lift", min: -80, max: 80, step: 4, suffix: "px" },
 ];
 
 /** The current CSS value, including any console override. */

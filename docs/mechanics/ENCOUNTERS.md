@@ -20,7 +20,7 @@ The sign changes only the words: all twelve signs of a house share its options a
 
 ## 2. The twelve houses
 
-| House | Place | Option 1 | Option 2 | With the joy planet present |
+| House | Place | Option 1 | Option 2 | Joy option |
 |---|---|---|---|---|
 | I Self | angle | A combusted planet returns and gives up 12 Composure | A lit planet is restored in full and gives up 12 Composure | Mercury: every planet that needs it, 12 Composure each |
 | II Livelihood | averse | A planet takes 24 tension and gains 12 Ease | Expend 48 Light and take nothing | |
@@ -67,8 +67,10 @@ The stop at 12 (Fortune at 6) applies to the stat the planet panel shows: the pl
 ## 4. The joy option
 
 Seven houses have a joy planet ([HOUSES.md §1](HOUSES.md#1-what-a-house-fixes)).
-Its option is shown while that planet is present: unlocked, lit, and below 96 tension, wherever it sits in the chart.
-Otherwise the house offers its two options alone.
+Its option is shown once that planet is unlocked, wherever it sits in the chart.
+It can be taken only while the planet is at full Composure: lit and carrying no tension.
+Otherwise it stays on screen, disabled.
+A house whose joy planet is not yet unlocked offers its two options alone.
 The House I joy option is drafted, open to change after playing.
 
 ## 5. Planets in the house
@@ -77,7 +79,7 @@ The planets in the house are the unlocked planets whose natal sign is the house'
 Each counts +1 in domicile or exaltation and −1 in detriment or fall, and only the sign of the total applies.
 A favorable total makes the terms better and an unfavorable one worse: by 24 Light where the option expends Light, otherwise by 12 tension taken, never below zero.
 A stat given up never moves, so at an angle the planets in the house change nothing, and the screen does not name them there.
-Elsewhere the screen names them and says whether the terms are better, worse, or unchanged.
+Elsewhere, when they change the terms, the screen names them and says whether the terms are better or worse.
 Scenes do not mention them.
 
 ## 6. Leaving
@@ -88,7 +90,7 @@ An angle or an averse place has no leave of its own, so its choice is forced, an
 In any house where no offered option can be taken, a leave is added so the game cannot lock; every house shares its line.
 It takes the place of the joy option, which is left out.
 Since a favorable place always has its own, this leave shows only at an angle where no planet can come back or be restored, or, in principle, in an averse place.
-An option that cannot be taken stays on screen, disabled: not enough Light, or no planet that can take it.
+An option that cannot be taken stays on screen, disabled: not enough Light, no planet that can take it, or a joy planet that is not at full Composure.
 
 ## 7. One decision
 

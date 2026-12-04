@@ -129,7 +129,7 @@ Only the tail run carries live state; earlier runs are inert apart from `light`.
 Whether to physically prune a finished run's other fields or keep the full struct is an implementation choice — conceptually the array's payload is the Light values.
 
 Narrative gating, target eligibility, and the Light an option expends must live in the contract so it can validate a submitted option and selected planet ids.
-The joy planet's presence, the planets in the house, and valid targets derive from the chart and current run state.
+Whether the joy option can be taken, the planets in the house, and valid targets derive from the chart and current run state.
 There is no narrative traversal state or continuing effect to store.
 The prototype encounter stores `scenarioId` and `resolved`, alongside its id and house.
 Target selection is transient UI state; a committed consequence persists through reloads and cannot be applied twice.

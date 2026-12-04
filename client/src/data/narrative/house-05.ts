@@ -45,7 +45,7 @@ export const HOUSE_05_SCENES: HouseScenes = {
     text: "In the granary the threshers are plaiting the last sheaf into a figure for the rafters, each adding a braid in turn while the rest look on. The old woman keeping the tally says the crooked ones go in too.",
     lines: {
       restore: "Plait your braid into the figure.",
-      joy: "Draw everyone in the granary into the plaiting, children too.",
+      joy: "Draw everyone into the plaiting, children too.",
       leave: "Step out of the granary and go on.",
     },
   },

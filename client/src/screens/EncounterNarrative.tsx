@@ -33,6 +33,7 @@ import type {
 const ROMAN = ["i", "ii", "iii", "iv", "v"];
 const EFFECT_COLORS = {
   ...VALENCE_COLOR,
+  ...PLANET_PRIMARY,
   Light: "var(--gold)",
 };
 
@@ -96,7 +97,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
   const rows = useMemo(() => visibleOptions(run, ctx, scenario).map(({ option, selections: assignments }) => ({
     option, assignments,
     line: optionLine(scenario, option),
-    aside: describeOptionParts(option),
+    aside: describeOptionParts(option, ctx),
   })), [scenario, run, ctx]);
   const [frozenRows, setFrozenRows] = useState<typeof rows | null>(null);
   const shownRows = resolved ? frozenRows ?? rows : rows;
@@ -347,9 +348,9 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
           >
             {Math.round(run.light)}
           </span>
-          {continueShown && <EncounterContinue className="narrative-continue" onContinue={onClearEncounter} />}
         </div>
       </div>
+      {continueShown && <EncounterContinue className="narrative-continue" onContinue={onClearEncounter} />}
     </>
   );
 }

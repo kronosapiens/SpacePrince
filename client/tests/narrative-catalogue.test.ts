@@ -77,19 +77,22 @@ describe("narrative catalogue", () => {
   });
 
   it.each(HOUSES)("$name commits every offered selection as previewed", (house) => {
-    const cases: { occupancy: Occupancy; condition: Condition; light: number; stopped?: boolean }[] = [
+    const cases: { occupancy: Occupancy; condition: Condition; light: number; stopped?: boolean; joyAtFullComposure?: boolean }[] = [
       { occupancy: "empty", condition: "clean", light: 360 },
       { occupancy: "neutral", condition: "injured", light: 24 },
       { occupancy: "favorable", condition: "injured", light: 48 },
       { occupancy: "adverse", condition: "injured", light: 360 },
       { occupancy: "balanced", condition: "one lit", light: 360 },
       { occupancy: "empty", condition: "one lit", light: 360, stopped: true },
+      // The joy planet at full Composure among planets carrying tension, so every joy option can be taken.
+      { occupancy: "empty", condition: "injured", light: 360, joyAtFullComposure: true },
     ];
     for (const scene of SCENARIOS_BY_HOUSE[house.num]!) {
       const executable = new Set<string>();
-      for (const { occupancy, condition, light, stopped } of cases) {
+      for (const { occupancy, condition, light, stopped, joyAtFullComposure } of cases) {
         const prince = { ...BASE_PRINCE, chart: chartFor(scene, occupancy) };
         const run = stateFor(scene, prince, condition, light, stopped);
+        if (joyAtFullComposure && house.joy) run.state[house.joy].tension = 0;
         const ctx = narrativeContext(prince, run, scene.house);
         const before = JSON.stringify(run);
         for (const { option, selections } of visibleOptions(run, ctx, scene)) {

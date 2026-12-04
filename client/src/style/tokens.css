@@ -107,6 +107,10 @@
   --narrative-heading-split: 40%;
   --narrative-heading-gap: 28px;
   --narrative-gap: 20px;
+  /* Each side of the narrative column's content. */
+  --narrative-inset: 36px;
+  /* How far the house screen's Continue sits above the encounter's line. */
+  --narrative-continue-lift: 12px;
 
   /* Chart casting */
   --mint-framing-width: 600px;

@@ -1,7 +1,7 @@
 import { ACTION_NAME } from "@/copy/encounter";
 import { displayStat, STAT_LABEL } from "@/game/relational";
-import { occupantLean, type NarrativeScenario, type Occupant, type Option, type Outcome } from "@/game/narrative";
-import type { Polarity } from "@/game/types";
+import { joyPresent, occupantLean, type NarrativeContext, type NarrativeScenario, type Occupant, type Option, type Outcome } from "@/game/narrative";
+import type { PlanetName, Polarity } from "@/game/types";
 
 /** A house's name, by house number less one: the scene's heading and the map's
  *  card for a reachable narrative encounter. */
@@ -16,6 +16,8 @@ export const HOUSE_NAMES = [
 const FALLBACK_LEAVE_LINE = "Go on your way.";
 /** The aside of an option that changes nothing. */
 const LEAVE_ASIDE = "Leave";
+/** What follows the joy planet's name at the head of a joy option's aside. */
+const JOY_LABEL = "'s Joy";
 const MINUS = "−";
 
 /** An option's line: the scene's, or the shared one for the fallback leave. */
@@ -25,10 +27,11 @@ export function optionLine(scenario: NarrativeScenario, option: Option): string 
 
 export interface EffectTextPart {
   text: string;
-  kind?: Polarity | "Light";
+  kind?: Polarity | "Light" | PlanetName;
 }
 
-/** One effect's words. The first names who takes it; the rest refer back. */
+/** One effect's words. The first names who takes it; the rest refer back.
+ *  A stat change on each planet says only "each". */
 function effectParts(effect: Outcome, who: string, named: boolean, each: boolean): EffectTextPart[] {
   switch (effect.kind) {
     case "tension": {
@@ -37,35 +40,39 @@ function effectParts(effect: Outcome, who: string, named: boolean, each: boolean
     }
     case "gain": {
       const amount = `${effect.amount < 0 ? MINUS : "+"}${displayStat(effect.stat, Math.abs(effect.amount))} ${STAT_LABEL[effect.stat]}`;
-      return [{ text: `${amount}${named ? (each ? " each" : "") : ` on ${who}`}` }];
+      return [{ text: `${amount}${each ? " each" : named ? "" : ` on ${who}`}` }];
     }
-    case "uncombust": return [{ text: "call it back at half Composure" }];
-    case "restore": return [{ text: "restore all of its Composure" }];
-    case "return": return [{ text: "call it back or restore it in full" }];
+    case "uncombust": return [{ text: "call it back half restored" }];
+    case "restore": return [{ text: "restore it in full" }];
+    case "return": return [{ text: "call back or restore all" }];
   }
 }
 
 /** The option's aside: the Light expended, then the tension, then the rest in
  *  the order they apply. The amounts are the house's terms; the chart preview
- *  shows actual changes. */
-export function describeOptionParts(option: Option): EffectTextPart[] {
+ *  shows actual changes. With the scene's context, a joy option's aside opens
+ *  with its planet's name, marked as the planet while it is at full Composure. */
+export function describeOptionParts(option: Option, ctx?: NarrativeContext): EffectTextPart[] {
   const each = option.target === "each";
-  const who = !each ? "a chosen planet"
-    : option.effects.some((e) => e.kind === "return") ? "each planet that needs it" : "each lit planet";
+  const who = each ? "each lit planet" : "a chosen planet";
   const effects = [...option.effects.filter((e) => e.kind === "tension"), ...option.effects.filter((e) => e.kind !== "tension")];
+  const joy = option.joy && ctx?.joyPlanet;
   const parts: EffectTextPart[][] = [
+    ...(joy ? [[joyPresent(ctx!) ? { text: joy, kind: joy } : { text: joy }, { text: JOY_LABEL }]] : []),
     ...(option.cost ? [[{ text: "Expend " }, { text: `${option.cost} Light`, kind: "Light" as const }]] : []),
     ...effects.map((e, i) => effectParts(e, who, i > 0, each)),
   ];
   return parts.length ? parts.flatMap((p, i) => i ? [{ text: " · " }, ...p] : p) : [{ text: LEAVE_ASIDE }];
 }
 
-const TERMS: Record<number, string> = { 1: "better", 0: "unchanged", [-1]: "worse" };
+const TERMS: Record<number, string> = { 1: "better", [-1]: "worse" };
 
-/** The planets in the house and how they change its terms (`withOccupants`). */
+/** The planets in the house and how they change its terms (`withOccupants`);
+ *  no line when they leave the terms as they are. */
 export function occupantLine(occupants: readonly Occupant[]): string | null {
+  const terms = TERMS[occupantLean(occupants)];
+  if (!terms) return null;
   const names = occupants.map((o) => o.planet);
-  if (!names.length) return null;
   const who = names.length === 1 ? `${names[0]} is` : `${names.slice(0, -1).join(", ")} and ${names.at(-1)} are`;
-  return `${who} in this house: the terms are ${TERMS[occupantLean(occupants)]}.`;
+  return `${who} in this house: the terms are ${terms}.`;
 }

@@ -13,7 +13,7 @@ export interface HouseDef {
   gloss: string;
   classicalName: string;
   place: HousePlace;
-  /** Joy planet: while present it adds the option that reaches every planet. Null for the 5 houses without joys. */
+  /** Joy planet: once unlocked it adds the option that reaches every planet, taken only while it is at full Composure. Null for the 5 houses without joys. */
   joy: PlanetName | null;
   /** Natural-zodiac ruler — visual color anchor (matches map node color). */
   ruler: PlanetName;
