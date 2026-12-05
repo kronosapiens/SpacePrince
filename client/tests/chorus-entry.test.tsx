@@ -173,13 +173,13 @@ describe("chorus entry", () => {
 
   it("preserves both development force controls through real map entry", () => {
     const { prince, nodeId } = setup("relational");
-    saveDevSettings({ unlockAll: true, forceRelational: false, forceNarrativeHouse: 8 });
+    saveDevSettings({ devMode: false, unlockAll: true, forceRelational: false, forceNarrativeHouse: 8 });
     mount(prince);
     enter(nodeId);
     expect(current().encounter).toMatchObject({ kind: "narrative", house: 8 });
     act(() => root.unmount());
     root = createRoot(container);
-    saveDevSettings({ unlockAll: true, forceRelational: true, forceNarrativeHouse: null });
+    saveDevSettings({ devMode: false, unlockAll: true, forceRelational: true, forceNarrativeHouse: null });
     mount(prince);
     enter(nodeId);
     expect(current().encounter).toMatchObject({ kind: "relational" });

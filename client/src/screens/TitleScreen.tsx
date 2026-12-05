@@ -9,6 +9,7 @@ import { useActivePlanet } from "@/state/ActivePlanetContext";
 import { BeginButton } from "@/components/BeginButton";
 import { WordmarkGlow } from "@/components/WordmarkGlow";
 import { timings } from "@/svg/timings";
+import { TITLE } from "@/copy/title";
 
 export function TitleScreen() {
   const navigate = useNavigate();
@@ -48,13 +49,17 @@ export function TitleScreen() {
 
   return (
     <div className={`chart-layout-content title-content anim-surface-in ${leaving ? "is-leaving" : ""}`}>
-      <h1 className="title-wordmark">
-        <WordmarkGlow />
-        SPACE&nbsp;&nbsp;PRINCE
-      </h1>
+      <div className="title-head">
+        <h1 className="title-wordmark">
+          <WordmarkGlow />
+          SPACE&nbsp;&nbsp;PRINCE
+        </h1>
+        <p className="title-tagline">{TITLE.tagline}</p>
+      </div>
       <BeginButton onClick={handleBegin} disabled={leaving}>
         {label}
       </BeginButton>
+      <p className="title-desktop-note">{TITLE.desktopNote}</p>
     </div>
   );
 }

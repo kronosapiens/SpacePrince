@@ -41,6 +41,7 @@
   --instruction-size: 22px;
   --readout-size: 24px;
   --title-wordmark-size: clamp(22px, 9cqi, 64px);
+  --title-tagline-size: 20px;
   --wordmark-glow-width: 120%;
   --wordmark-glow-radius: 100px;
   --wordmark-glow-core: 0.5;

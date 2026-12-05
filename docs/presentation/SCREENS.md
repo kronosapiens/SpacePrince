@@ -687,7 +687,7 @@ Future annotations would be in-app overlays, not modifications to the canonical 
 ## 8. Dev-Only Surfaces
 
 The prototype carries tooling not intended for the shipped game's navigation: a dev console (`d` in the running client) with its tuner and page spawner, an `/__index` screen for navigation and reset, the `/gallery` of components and themes, and the `/token` artifact preview.
-They ship in every build so that playtest builds can be driven, but nothing in the game's own surfaces leads to them.
+They ship in every build so that playtest builds can be driven; the console and its keys appear only once **Dev mode** is turned on in the settings menu, and nothing else in the game's own surfaces leads to them.
 
 Dev surfaces are not the subject of this document beyond:
 
@@ -706,10 +706,11 @@ A combined lobby surface — the player's entry point, and in the intended game 
 - **The player's chart fills the left of the canvas** at full size, in its current unlock state (Moon visible early, ghosts for the rest), inspectable in place (§7).
   The chart is who they are; standing on the title is standing in front of yourself.
   A player with no Prince yet sees a sample chart instead, rerolled every few seconds or on a tap.
-- **Wordmark "SPACE PRINCE"** beside it.
+- **Wordmark "SPACE PRINCE"** beside it, with a one-line description of the game beneath.
   This is the only screen where the wordmark exists.
+  On a phone, a note under Begin says the game is best played on a desktop.
 - **One primary affordance:** **Begin** or **Continue** (see §9.2).
-- **The settings menu** (the corner gear, present on every surface) holds audio controls, the **Astral Codex** glossary (§9.6), **Inspect Prince** (§7), and **About**, a short account of the game (`client/src/copy/about.ts`).
+- **The settings menu** (the corner gear, present on every surface) holds audio controls, the **Astral Codex** glossary (§9.6), **Inspect Prince** (§7), **About**, a short account of the game (`client/src/copy/about.ts`), the **Dev mode** switch (§8), and the alpha's build commit.
   About ends with a link to the **Credits**, which list the work and translator of every chorus passage by author (`client/src/copy/credits.ts`).
   Always available, never demanded.
 
@@ -742,7 +743,7 @@ The archived [v1 onboarding](../archive/v1/ONBOARD.md) opened instead on a bare 
 ### 9.5 Settings, account, wallet
 
 Account, wallet, and configuration management are **not** intended as in-game surfaces: they would live in the **Cartridge Controller** web wallet's config modal once the game is onchain.
-The prototype's settings menu holds only what the local game needs — audio, the codex, inspection, and the About text.
+The prototype's settings menu holds only what the local game needs — audio, the codex, inspection, the About text, and the Dev mode switch.
 
 ### 9.6 Primer — the framing and the codex
 

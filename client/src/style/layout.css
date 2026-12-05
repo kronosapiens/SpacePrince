@@ -189,6 +189,26 @@
 
 .wordmark-glow circle { r: var(--wordmark-glow-radius); }
 
+.title-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.title-tagline,
+.title-desktop-note {
+  margin: 0;
+  font-family: var(--serif);
+  color: var(--mist);
+  text-align: center;
+}
+.title-tagline { font-size: var(--title-tagline-size); }
+/* Phones get the stacked layout, but the game is laid out for a desktop window. */
+.title-desktop-note { display: none; font-size: 15px; }
+@media (max-width: 899px) {
+  .title-desktop-note { display: block; }
+}
+
 .title-content {
   container-type: inline-size;
   gap: 40px;
@@ -1404,7 +1424,8 @@
   background: var(--void);
 }
 .audio-control input:focus-visible,
-.settings-menu-button:focus-visible {
+.settings-menu-button:focus-visible,
+.settings-toggle input:focus-visible {
   outline: 1px solid var(--gold);
   outline-offset: 4px;
 }
@@ -1424,7 +1445,26 @@
 }
 .settings-menu-button:hover:not(:disabled) { color: var(--bone); }
 .settings-menu-button:disabled { color: var(--mist); opacity: 0.5; cursor: default; }
-.settings-menu p { margin: 0; color: var(--mist); font: 12px / 1.6 var(--serif); }
+.settings-menu p,
+.settings-version { margin: 0; color: var(--mist); font: 12px / 1.6 var(--serif); }
+.settings-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: var(--settings-label-size);
+  cursor: pointer;
+}
+.settings-toggle:hover { color: var(--bone); }
+.settings-toggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--gold);
+  color-scheme: dark;
+  cursor: pointer;
+}
 .prince-modal .info-card-stage {
   width: min(1100px, calc(100vw - 48px), calc((100svh - 48px) * var(--prince-aspect-ratio)));
   aspect-ratio: var(--prince-aspect-ratio);

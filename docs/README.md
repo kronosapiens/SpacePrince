@@ -18,7 +18,7 @@ New design decisions are recorded only with the user's agreement.
 | Feature ideas, unresolved questions, experiments, implementation plans | GitHub issues |
 | What an implementation changed and why | PR description and discussion |
 | Exact constants, types, player copy, tuned presentation values | Code: `client/src/game`, `client/src/copy`, `client/src/svg`, `client/src/style` |
-| How the prototype is wired, evaluation methods, DNS | [client/README.md](../client/README.md), [client/src/eval/README.md](../client/src/eval/README.md), [landing/DNS.md](../landing/DNS.md) |
+| How the prototype is wired, evaluation methods, DNS | [client/README.md](../client/README.md), [client/src/eval/README.md](../client/src/eval/README.md), [DNS.md](DNS.md) |
 | Deliberately retained design history | [archive/](archive/README.md) |
 
 ## Reading paths

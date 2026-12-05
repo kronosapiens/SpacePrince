@@ -27,7 +27,7 @@ Two things live in this repository, at different stages.
 - **The onchain game** (`cairo/`) is the ambition: chart derivation, game state, resolution, and the Prince NFT computed on Starknet, with astronomy supplied by the `engine_v6` crate from the separate [`astronomy-cairo`](https://github.com/kronosapiens/astronomy-cairo) repository.
   The chart-derivation crate exists; the game contracts do not yet.
 
-The public landing page lives in `landing/` ([spaceprince.xyz](https://spaceprince.xyz)).
+The client is live as an alpha at [spaceprince.xyz](https://spaceprince.xyz).
 
 ## Reading
 
