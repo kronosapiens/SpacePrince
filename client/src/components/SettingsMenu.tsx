@@ -7,11 +7,14 @@ import { PrinceArtwork } from "./PrinceArtwork";
 import { usePrince } from "@/state/PrinceStore";
 import { ABOUT } from "@/copy/about";
 import { CREDITS } from "@/copy/credits";
+import { SETTINGS } from "@/copy/settings";
+import { setDevMode, useDevMode } from "@/state/settings";
 import { playUISound } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
 
 export function SettingsMenu() {
   const prince = usePrince();
+  const devMode = useDevMode();
   const panelId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -87,7 +90,7 @@ export function SettingsMenu() {
         </InfoCard>
       )}
       {view === "codex" && (
-        <InfoCard ariaLabel="Astral Codex" className="codex-modal" onClose={close}>
+        <InfoCard ariaLabel={SETTINGS.codex} className="codex-modal" onClose={close}>
           <Codex />
         </InfoCard>
       )}
@@ -119,7 +122,7 @@ export function SettingsMenu() {
           id={panelId}
           className="settings-dropdown settings-content anim-info-card-fade"
           role="dialog"
-          aria-label="Settings"
+          aria-label={SETTINGS.title}
           tabIndex={-1}
           onKeyDown={(event) => event.stopPropagation()}
           onBlur={(event) => {
@@ -127,7 +130,7 @@ export function SettingsMenu() {
             if (target && !event.currentTarget.contains(target) && !triggerRef.current?.contains(target)) setView(null);
           }}
         >
-          <h2>Settings</h2>
+          <h2>{SETTINGS.title}</h2>
           <AudioControls />
           <div className="settings-menu">
             <button
@@ -137,7 +140,7 @@ export function SettingsMenu() {
               onFocus={playFocusSound}
               onClick={() => openView("codex")}
             >
-              <span>Astral Codex</span>
+              <span>{SETTINGS.codex}</span>
               {arrow}
             </button>
             <button
@@ -148,10 +151,10 @@ export function SettingsMenu() {
               onFocus={playFocusSound}
               onClick={() => openView("prince")}
             >
-              <span>Inspect Prince</span>
+              <span>{SETTINGS.inspectPrince}</span>
               {arrow}
             </button>
-            {!prince && <p>Create a Prince to inspect it here.</p>}
+            {!prince && <p>{SETTINGS.inspectPrinceHint}</p>}
             <button
               type="button"
               className="settings-menu-button"
@@ -162,7 +165,21 @@ export function SettingsMenu() {
               <span>{ABOUT.title}</span>
               {arrow}
             </button>
+            <label className="settings-toggle">
+              <span>{SETTINGS.devMode}</span>
+              <input
+                type="checkbox"
+                checked={devMode}
+                onPointerEnter={playHoverSound}
+                onFocus={playFocusSound}
+                onChange={(event) => {
+                  playUISound("select");
+                  setDevMode(event.target.checked);
+                }}
+              />
+            </label>
           </div>
+          <p className="settings-version">{SETTINGS.version(__COMMIT__)}</p>
         </div>
       )}
     </>

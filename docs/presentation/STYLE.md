@@ -139,7 +139,6 @@ Like the stroke scale, this exists so that two renderers drawing the same artifa
 
 The ratios live in `client/src/svg/viewbox.ts`, in units of the chart's `20 20 960 960` viewBox, and the onchain renderer mirrors them.
 The outer ring stays centred at `(500, 500)` with radius 480 and fills the viewport; spacing around a chart belongs to its container.
-The client and landing page share this construction.
 The Prince artwork uses a separate 800×1000 coordinate space; its spandrels and star geometry are described in [NFT.md](NFT.md), "Star-field geometry".
 Aspect lines begin and end at the planet's edge, not its center.
 
@@ -282,7 +281,7 @@ Rejected for the combust warning: amber (tried — it reads as the valence chann
 
 Four faces, each with one job.
 No more.
-All four are self-hosted; the family tokens live in `client/src/style/tokens.css`, mirrored in `landing/src/style/tokens.css`.
+All four are self-hosted; the family tokens live in `client/src/style/tokens.css`.
 No face is loaded in italic, and the client does not synthesize a slant.
 
 ### Prose and buttons: Alegreya
@@ -315,7 +314,7 @@ The diagrams keep this face so their glyphs hold the positions they were drawn t
 ### Developer controls: Inter
 
 For the developer controls only.
-No text the player reads is set in Inter, and the landing page does not load it.
+No text the player reads is set in Inter.
 
 - **Weight:** 400 (Regular) and 500 (Medium).
 

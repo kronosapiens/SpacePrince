@@ -10,6 +10,7 @@ import { IndexScreen } from "@/screens/IndexScreen";
 import { TokenScreen } from "@/screens/TokenScreen";
 import { GameLayout } from "@/screens/GameLayout";
 import { installAudioUnlock } from "@/audio/engine";
+import { useDevMode } from "@/state/settings";
 
 const GalleryScreen = lazy(() => import("@/screens/GalleryScreen"));
 
@@ -17,6 +18,7 @@ export function App() {
   // Audio boots on the first gesture (browser autoplay policy); every sound
   // call before then no-ops.
   useEffect(() => installAudioUnlock(), []);
+  const devMode = useDevMode();
   return (
     <>
       <Starfield />
@@ -35,7 +37,7 @@ export function App() {
         } />
         <Route path="*" element={<Navigate to={ROUTES.title} replace />} />
       </Routes>
-      <DevChrome />
+      {devMode && <DevChrome />}
     </>
   );
 }

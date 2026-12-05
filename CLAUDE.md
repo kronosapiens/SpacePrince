@@ -41,8 +41,7 @@ Space Prince is intended as a **fully onchain game** with a thin presentation cl
 
 ```
 cairo/        Cairo crates — onchain backend
-client/       React/Vite/TS — browser client (current prototype)
-landing/      React/Vite/TS — the public landing page (spaceprince.xyz)
+client/       React/Vite/TS — browser client (current prototype, live at spaceprince.xyz)
 docs/         Design references, writing material, research, and a small archive
 img/          Banner and prototype screenshots
 README.md     Design pitch
@@ -68,7 +67,6 @@ README.md     Design pitch
 - **Player-facing text lives under `client/src/copy/`**, one file per surface, never inline JSX.
 - **Tune via tokens.** Colors live in `client/src/svg/palette.ts`, chart stroke/opacity knobs in `client/src/svg/chart-style.ts`, the stroke schedule in `client/src/svg/viewbox.ts` (chart viewBox units only; the map and seam render at their own scales), pacing (how long each beat holds) in `client/src/svg/timings.ts`, other motion in `client/src/style/motion.css`. A hard-coded value moves to its token file the first time it gets tuned; new visual work starts there.
 - **One breath clock.** Every ambient pulse rides the shared `--breath` property (`client/src/style/motion.css`); never add a second rhythm.
-- **The landing chart follows the client's.** `landing/` carries a trimmed copy of the chart (resting + hover only), and `landing/src/svg/chart-style.ts` mirrors the client's token values; when the client's chart styling moves, re-sync the landing.
 - **Previews share the resolver's code.** Derived displays (projections, warnings) call the resolution functions (`turn.ts`, `combust.ts`, `narrative.ts`), never a parallel implementation of the math.
 - **The sexagesimal lattice.** Stats are multiples of 12, probabilities in sixtieths; aspect multipliers are circle fractions (`docs/mechanics/MECHANICS.md`, "Number model" and §9). Never introduce a value that steps off the lattice.
 - **Judge layout at 1440×900.** Placement and balance are decided at that window size; 1280×720 is only a floor check that nothing the player needs is covered (`docs/presentation/STYLE.md` §13).

@@ -134,7 +134,7 @@ Other routes: `/__index` (the dev index), `/gallery` (the design gallery), and `
 There is no separate dev state.
 `state/dev-spawn.ts` builds a real `Prince`, with a tail run and an encounter where relevant, positioned at a chosen screen (map, relational, narrative, end) and mints it into the store; "Regenerate" re-rolls a fresh real game at the same screen.
 The dev console (`d` in the running client; `components/DevConsole.tsx`) hosts the tuner (`svg/tuning.ts`), whose defaults are the committed tokens, so it is an override layer and never a second source of truth.
-Dev chrome ships in production builds too (PR #19) and is driven by the dev settings above.
+Dev chrome ships in production builds too, hidden until **Dev mode** is turned on in the settings menu, and is driven by the dev settings above.
 
 ### Animation is an overlay, not a state machine
 
