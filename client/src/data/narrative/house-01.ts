@@ -2,7 +2,7 @@ import type { HouseScenes } from "./shared";
 
 export const HOUSE_01_SCENES: HouseScenes = {
   Aries: {
-    text: "The shearers finish the flock on the first warm day of spring and start on the travellers, one stool at a time. The youngest pushes back your hood with her wrist. \"It all grows back,\" she says, \"just not today.\"",
+    text: "The shearers finish the flock on the first warm day of spring and start on the travellers, one stool at a time. \"It all grows back,\" the youngest says, \"just not today.\"",
     lines: {
       revive: "Bring the one still up on the hill down to the stool.",
       restore: "Sit on the stool and bow your head.",
@@ -10,7 +10,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     },
   },
   Taurus: {
-    text: "Before the flower feast the old choir-mistress warms oil in her palms for the singers' throats, and for anyone else who stands still long enough. With one thumb she tips up your chin and waits for your jaw to unclench.",
+    text: "The old choir-mistress warms oil in her palms for the singers' throats before the flower feast. With one thumb she tips up your chin and waits for your jaw to unclench.",
     lines: {
       revive: "Fetch the one who stopped singing, and tip up their chin.",
       restore: "Tip back your head and let her work.",
@@ -18,7 +18,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     },
   },
   Gemini: {
-    text: "In the hall where the jugglers practise, their bonesetter sees to anyone who drops a club or a plate. She takes your arm and talks about her cousins, the plums, a quarrel at the well, and does not stop until your arm hangs loose.",
+    text: "In the hall where the jugglers and wire-walkers practise, the bonesetter takes your arm. She talks about her cousins and a quarrel at the well until your arm hangs loose.",
     lines: {
       revive: "Carry in the one who fell from the wire.",
       restore: "Give her your arm and hear about the cousins.",
@@ -26,7 +26,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     },
   },
   Cancer: {
-    text: "At the end of each haymaking day an old nurse sits by the field gate and rubs salve into blistered hands, the mowers' first and then anyone's. She turns yours palm up. \"Nobody at this gate needs a fist,\" she says.",
+    text: "After each day's haymaking an old nurse sits by the field gate with salve for blistered hands. \"Nobody at this gate needs a fist,\" she says, turning yours palm up.",
     lines: {
       revive: "Fetch the one left behind in the far field.",
       restore: "Open your hands and let her work the salve in.",
@@ -34,7 +34,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     },
   },
   Leo: {
-    text: "Behind the stage of the great theatre the players lie face down on the boards after every show, and an old dresser walks barefoot along their backs. She stops beside you and waits. \"Face down, like everyone else,\" she says.",
+    text: "At the great theatre the players lie face down on the boards after every show, and an old dresser walks barefoot along their backs. She stops beside you and waits.",
     lines: {
       revive: "Bring back the one who left before the bows.",
       restore: "Lie face down on the boards.",
@@ -42,7 +42,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     },
   },
   Virgo: {
-    text: "The threshers eat at a long table in the granary, and the cook serves nobody who still has a pack on their back. He has already set a bowl at your place and is looking at the straps.",
+    text: "The threshers eat at a long table in the granary, and the cook serves nobody still wearing a pack. He has already set a bowl at your place and is looking at the straps.",
     lines: {
       revive: "Set out a bowl for the one who left without eating.",
       restore: "Unbuckle the straps and take your seat.",
@@ -50,7 +50,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     },
   },
   Libra: {
-    text: "All week before the autumn fair, the tailor measures anyone who climbs to his upper room. He taps your shoulders down and unfolds your arms. \"Stand as you are,\" he says, \"not as you'd like to be measured.\"",
+    text: "Before the autumn fair the tailor measures anyone who climbs his stairs. He taps your shoulders down and says, \"Stand as you are, not as you'd like to be measured.\"",
     lines: {
       revive: "Call back the one who walked out half-measured.",
       restore: "Let your shoulders drop and stand for the tape.",
@@ -58,7 +58,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     },
   },
   Scorpio: {
-    text: "On the north side of the hill, where the sun never reaches, an old surgeon sees anyone who knocks and watches how they sit down. \"Everyone keeps one back,\" she tells you. \"Show me yours.\"",
+    text: "On the sunless side of the hill an old surgeon sees anyone who knocks and watches how they sit down. Everyone keeps one back, she says, and she wants to see yours.",
     lines: {
       revive: "Send for the one who hid theirs too long.",
       restore: "Show her the one you've been keeping back.",
@@ -66,7 +66,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     },
   },
   Sagittarius: {
-    text: "The farrier who keeps the hunt's horses shoes them until dark, then sees to the riders with the same liniment and the same opinions. He watches you cross the yard and laughs. \"You walk like someone waiting to be thrown,\" he says.",
+    text: "The hunt's farrier sees to riders and horses alike, with the same liniment and the same opinions. \"You walk like someone waiting to be thrown,\" he tells you.",
     lines: {
       revive: "Ride out and bring in the one who was thrown.",
       restore: "Stretch out on the straw and take the liniment.",
@@ -74,7 +74,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     },
   },
   Capricorn: {
-    text: "Young as she is, the physician in the mining town talks like a grandmother and sees each newcomer by the clock on her wall. She wants you flat on her table, arms at your sides, eyes shut until she says.",
+    text: "Young as she is, the physician in the mining town talks like a grandmother and sees each newcomer by the clock. She wants you flat on her table, eyes shut until she says.",
     lines: {
       revive: "Bring up the one still down the mine.",
       restore: "Lie flat, shut your eyes, and wait for her word.",
@@ -82,7 +82,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     },
   },
   Aquarius: {
-    text: "In the coldest week the bath-house opens before dawn, and one attendant with one jug pours river water over everyone in the line. Rings, buckles and names go in one heap by the door, and he does not look up to see who is next.",
+    text: "In the coldest week one bath-house attendant with one jug pours river water over everyone in the line. Rings, buckles and names go in one heap by the door.",
     lines: {
       revive: "Pull the one who left the line back into it.",
       restore: "Add your things to the heap and step under the jug.",
@@ -90,7 +90,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     },
   },
   Pisces: {
-    text: "Snow has closed the road for a week, and the brothers at the hermitage wash the feet of everyone who reaches their fire. The oldest kneels in front of you with a basin and does not get up until your boots are off.",
+    text: "Snow has closed the road, and the brothers at the hermitage wash the feet of everyone who reaches their fire. The oldest kneels with his basin and reaches for your boots.",
     lines: {
       revive: "Go back into the snow for the one who stopped walking.",
       restore: "Unlace your boots and give him your feet.",
