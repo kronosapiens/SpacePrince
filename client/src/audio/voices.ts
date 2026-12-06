@@ -18,5 +18,5 @@ export const PLUCK_VOICE = {
   modulationEnvelope: { attack: 0.002, decay: 0.22, sustain: 0.03, release: 0.2 },
 };
 
-/** Shared timbre for every planet strike and necessity note. */
+/** Shared timbre for every planet strike. */
 export const PLANET_VOICE = PLUCK_VOICE;

@@ -15,7 +15,7 @@ import { createStubPrince } from "./fixtures";
 import { GUIDE_COPY } from "@/copy/guide";
 
 vi.hoisted(() => { HTMLCanvasElement.prototype.getContext = () => null; });
-vi.mock("@/audio/engine", () => ({ playNecessityNote: vi.fn(), setTheme: vi.fn(), playCombust: vi.fn(), playStrike: vi.fn(), playUISound: vi.fn() }));
+vi.mock("@/audio/engine", () => ({ setTheme: vi.fn(), playCombust: vi.fn(), playStrike: vi.fn(), playUISound: vi.fn() }));
 vi.mock("@/screens/MapScreen", () => ({ MapScreen: () => <div data-screen="map" /> }));
 vi.mock("@/components/InfoCardHost", () => ({
   InfoCardHost: () => {
@@ -25,7 +25,6 @@ vi.mock("@/components/InfoCardHost", () => ({
 }));
 
 const openingTiming = TIMINGS.necessity;
-const perPlanet = openingTiming.reveal + openingTiming.settle;
 let root: Root | null;
 let container: HTMLDivElement;
 beforeEach(() => {
@@ -131,14 +130,14 @@ describe("encounter advancement", () => {
     expect(loadPrince()!.numRelationalEncounters).toBe(31);
 
     // The Moon combusts as its amount lands, and its opening lasts until the rings clear.
-    const selfOpening = openingTiming.reveal + TIMINGS.turn.combustRippleDuration;
-    advanceTime(selfOpening);
-    expect(container.querySelector('[data-guide="chart-self"] .necessity-opening')).toBeNull();
-    expect(container.querySelector('[data-guide="chart-other"] .necessity-opening')).not.toBeNull();
+    const otherOpening = openingTiming.reveal + openingTiming.settle;
+    advanceTime(otherOpening);
+    expect(container.querySelector('[data-guide="chart-other"] .necessity-opening')).toBeNull();
+    expect(container.querySelector('[data-guide="chart-self"] .necessity-opening')).not.toBeNull();
     act(() => root!.render(<GameTest path="/play" />));
-    expect(container.querySelector('[data-guide="chart-self"] .necessity-opening')).toBeNull();
+    expect(container.querySelector('[data-guide="chart-other"] .necessity-opening')).toBeNull();
     click(get(".relational"));
-    advanceTime(encounter.necessity!.length * perPlanet - selfOpening - 1);
+    advanceTime(openingTiming.reveal + TIMINGS.turn.combustRippleDuration - otherOpening - 1);
     expect(container.querySelector(".relational-continue")).toBeNull();
     expect(loadPrince()!.runs[0]).toEqual(committed);
     advanceTime(1);
@@ -189,11 +188,11 @@ describe("encounter advancement", () => {
   });
 
   it("opens a first encounter's guide a moment after its opening finishes, never during it", () => {
-    const { prince, run, encounter } = relational(2);
+    const { prince, run } = relational(2);
     run.mapsCompleted = 0;
     mount(prince, false);
     const guide = () => document.querySelector(".guide-overlay");
-    const opening = Math.max(encounter.necessity?.length ?? 0, encounter.selfNecessity?.length ?? 0) * perPlanet;
+    const opening = openingTiming.reveal + openingTiming.settle;
     expect(opening).toBeGreaterThan(TIMINGS.arrival.guide);
     advanceTime(opening - 1);
     expect(container.querySelector(".necessity-opening")).not.toBeNull();

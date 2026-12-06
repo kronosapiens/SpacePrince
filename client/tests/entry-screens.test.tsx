@@ -16,7 +16,7 @@ import { playStar, playUISound, setTheme } from "@/audio/engine";
 import { TIMINGS } from "@/svg/timings";
 
 vi.hoisted(() => { HTMLCanvasElement.prototype.getContext = () => null; });
-vi.mock("@/audio/engine", () => ({ playNecessityNote: vi.fn(), setTheme: vi.fn(), playUISound: vi.fn(), playStar: vi.fn() }));
+vi.mock("@/audio/engine", () => ({ setTheme: vi.fn(), playUISound: vi.fn(), playStar: vi.fn() }));
 vi.mock("@/components/AudioControls", () => ({ AudioControls: () => null }));
 
 let root: Root;

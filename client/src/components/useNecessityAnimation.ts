@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { playCombust, playNecessityNote } from "@/audio/engine";
+import { playCombust } from "@/audio/engine";
 import { chartRuler, cloneSideState } from "@/game/chart";
 import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
@@ -45,12 +45,9 @@ export function useNecessityAnimation(input: NecessityAnimationInput): {
   latest.current = input;
   const [playback, setPlayback] = useState<Playback | null>(null);
   const timers = useRef<number[]>([]);
-  const cancelNote = useRef<(() => void) | null>(null);
   const clearTimers = useCallback(() => {
     timers.current.forEach((timer) => window.clearTimeout(timer));
     timers.current = [];
-    cancelNote.current?.();
-    cancelNote.current = null;
   }, []);
   const [reducedMotion, setReducedMotion] = useState(() =>
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
@@ -67,7 +64,6 @@ export function useNecessityAnimation(input: NecessityAnimationInput): {
   useLayoutEffect(() => {
     const { id, chart, state, necessity = [], uncombusts = [], delay = 0 } = latest.current;
     const revived = PLANETS.filter((planet) => uncombusts.some((entry) => entry.planet === planet && entry.success));
-    const ordered = PLANETS.flatMap((planet) => necessity.filter((entry) => entry.planet === planet));
     if (!input.enabled || reducedMotion || (!necessity.length && !revived.length)) {
       setPlayback(null);
       return;
@@ -79,61 +75,34 @@ export function useNecessityAnimation(input: NecessityAnimationInput): {
     let elapsed = delay;
     if (delay) setPlayback({ id, state: cloneSideState(progress), combusting: NONE });
     const timing = timings().necessity;
-    const ripple = timings().turn.combustRippleDuration;
-    const noteDuration = (timing.reveal + timing.settle) / 1000;
-    const ruler = chartRuler(chart);
     const at = (run: () => void, ms: number) => {
       if (ms === 0) run();
       else timers.current.push(window.setTimeout(run, ms));
     };
-    const setCombusting = (planet: PlanetName, on: boolean) => setPlayback((current) => {
-      if (current?.id !== id) return current;
-      const combusting = new Set(current.combusting);
-      if (on) combusting.add(planet);
-      else combusting.delete(planet);
-      return { ...current, combusting };
-    });
-    const show = (opening: NecessityAnimationPresentation) => {
+    const show = (opening: NecessityAnimationPresentation, combusting = NONE) => {
       const shown = cloneSideState(progress);
-      at(() => {
-        if (opening.phase === "reveal") {
-          cancelNote.current?.();
-          cancelNote.current = playNecessityNote(ruler, opening.entries[0]!.planet, noteDuration);
-        }
-        setPlayback((current) => ({
-          id, state: shown, opening, combusting: current?.id === id ? current.combusting : NONE,
-        }));
-      }, elapsed);
+      at(() => setPlayback({ id, state: shown, opening, combusting }), elapsed);
     };
-    let end = 0;
     for (const planet of revived) {
       show({ phase: "revival", entries: [], revived: [planet] });
       elapsed += timing.revival;
       progress[planet].tension = beforeNecessity[planet].tension;
     }
-    for (const entry of ordered) {
-      const opening = { entries: [entry] };
-      show({ ...opening, phase: "reveal" });
+    if (necessity.length) {
+      show({ phase: "reveal", entries: necessity });
       elapsed += timing.reveal;
-      progress[entry.planet].tension = state[entry.planet].tension;
-      show({ ...opening, phase: "settle" });
-      // The amount that lands may be the one that combusts the planet.
-      if (isCombusted(chart.planets[entry.planet], state[entry.planet])) {
-        const { planet } = entry;
-        at(() => {
-          playCombust(ruler, planet);
-          setCombusting(planet, true);
-        }, elapsed);
-        at(() => setCombusting(planet, false), elapsed + ripple);
-        end = elapsed + ripple;
-        elapsed += timing.combust;
-      }
-      elapsed += timing.settle;
+      for (const entry of necessity) progress[entry.planet].tension = state[entry.planet].tension;
+      // The amounts that land may combust planets; one combust sound covers them all.
+      const combusted = necessity.map((entry) => entry.planet)
+        .filter((planet) => isCombusted(chart.planets[planet], state[planet]));
+      show({ phase: "settle", entries: necessity }, new Set(combusted));
+      if (combusted.length) at(() => playCombust(chartRuler(chart), combusted[0]!), elapsed);
+      elapsed += Math.max(timing.settle, combusted.length ? timings().turn.combustRippleDuration : 0);
     }
     timers.current.push(window.setTimeout(() => {
       clearTimers();
       setPlayback(null);
-    }, Math.max(elapsed, end)));
+    }, elapsed));
     return clearTimers;
   }, [input.id, input.enabled, reducedMotion, clearTimers]);
 
