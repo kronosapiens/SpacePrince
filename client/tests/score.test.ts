@@ -187,13 +187,13 @@ describe("logToBeats — the order the UI replays", () => {
 
   it("runs phase 1 then phase 2, each direct hit → hops → the actor's own ripple", () => {
     expect(logToBeats(entry)).toEqual([
+      { kind: "hit", side: "self", target: "Sun", polarity: "Testimony", magnitude: 3 },
+      { kind: "hit", side: "self", target: "Mars", polarity: "Testimony", magnitude: 1 },
+      { kind: "combust", side: "self", target: "Sun" },
       { kind: "hit", side: "other", target: "Moon", polarity: "Affliction", magnitude: 5 },
       { kind: "hit", side: "other", target: "Venus", polarity: "Affliction", magnitude: 2 },
       { kind: "combust", side: "other", target: "Venus" },
       { kind: "combust", side: "other", target: "Moon" },
-      { kind: "hit", side: "self", target: "Sun", polarity: "Testimony", magnitude: 3 },
-      { kind: "hit", side: "self", target: "Mars", polarity: "Testimony", magnitude: 1 },
-      { kind: "combust", side: "self", target: "Sun" },
     ]);
   });
 

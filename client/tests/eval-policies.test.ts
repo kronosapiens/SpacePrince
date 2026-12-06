@@ -165,9 +165,9 @@ describe("strategic policies", () => {
     expect(route(lightPolicy, spent)).toBe("3C");
     // With no tension every candidate is survived. The house changes nothing,
     // which survival prefers; it generates no Light, so Light takes the
-    // Venus-ruled encounter at 2L.
+    // Mars-ruled encounter at 2R.
     expect(route(survivalPolicy, clean)).toBe("3C");
-    expect(route(lightPolicy, clean)).toBe("2L");
+    expect(route(lightPolicy, clean)).toBe("2R");
 
     // Two scenes forecast alike; survival takes the one nearer the map's exit.
     const tied = useHome(beginRun(prince.chart, 61, prince.numRelationalEncounters));

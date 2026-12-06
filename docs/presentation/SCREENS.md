@@ -197,7 +197,7 @@ Earlier drafts used asymmetric matchups, a single-planet player against a full c
 ### 3.5 Visual climax
 
 **Relational.**
-The two charts resolve in sequence, the order the rules resolve them ([MECHANICS.md §6](../mechanics/MECHANICS.md#6-direct-resolution), [STYLE.md §7](STYLE.md#7-motion-language)): the other's chart lights up first — the player's action landing and propagating through its web — then, after a short pause, the player's chart resolves the other's reply.
+The two charts resolve in sequence, the order the rules resolve them ([MECHANICS.md §6](../mechanics/MECHANICS.md#6-direct-resolution), [STYLE.md §7](STYLE.md#7-motion-language)): the player's chart lights up first — the other's announced action landing and propagating through its web — then, after a short pause, the other's chart resolves the player's action.
 Activation propagates within each chart along that chart's own aspect lines; there is no line drawn between the two charts.
 The connection between them is conceptual (your planet faces theirs this turn), not visual.
 

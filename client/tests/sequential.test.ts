@@ -20,27 +20,24 @@ function setup(opponentSeed = 99) {
 }
 
 describe("sequential resolution — preemption", () => {
-  it("combusting the opponent's acting planet in phase 1 zeroes its phase-2 response", () => {
+  it("the Other's Press that combusts your acting planet in phase 1 zeroes your phase-2 action", () => {
     const { prince, run } = setup();
     const enc = run.encounter as RelationalEncounter;
-    const active = enc.sequence[enc.turnIndex]!;
-    // Park the opponent's acting planet one point under its Resolve — any
-    // afflicting hit combusts it (tension caps at Resolve, §10).
-    enc.opponentState[active].tension =
-      getEffectiveStatsFromPlacement(enc.opponentChart.planets[active]).resolve - 1;
+    // Park your acting planet one point under its Resolve — any Press combusts
+    // it (tension caps at Resolve, §10).
+    run.state.Mars.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Mars).resolve - 1;
     enc.opponentActions[enc.turnIndex] = "Affliction";
 
     // Resolution is deterministic (§7) — rng only feeds the next-turn draw.
     const result = resolveTurn(run, prince.chart, "Mars", "Affliction", () => 0)!;
-    expect(
-      isCombusted(enc.opponentChart.planets[active], result.encounter.opponentState[active]),
-    ).toBe(true);
-    expect(result.log.opponentCombust).toBe(true);
-    // Preempted: the opponent's action lands on a dead planet, so it does nothing.
-    expect(result.log.playerDelta).toBe(0);
+    expect(isCombusted(prince.chart.planets.Mars, result.run.state.Mars)).toBe(true);
+    expect(result.log.playerCombust).toBe(true);
+    // Preempted: your action outputs nothing, so the Other's chart is untouched.
+    expect(result.log.opponentDelta).toBe(0);
+    expect(result.encounter.opponentState).toEqual(enc.opponentState);
   });
 
-  it("without a phase-1 combust, the opponent's action still lands on the player", () => {
+  it("without a phase-1 combust, your action still lands on the Other", () => {
     const { prince, run } = setup();
     const enc = run.encounter as RelationalEncounter;
     const active = "Saturn";
@@ -48,12 +45,10 @@ describe("sequential resolution — preemption", () => {
     enc.opponentState[active].tension = 0;
     enc.opponentActions[enc.turnIndex] = "Affliction";
 
-    // A clean Saturn can withstand this Mars's affliction.
+    // A clean Mars withstands the Other's Press and still acts.
     const result = resolveTurn(run, prince.chart, "Mars", "Affliction", () => 0.99)!;
-    expect(
-      isCombusted(enc.opponentChart.planets[active], result.encounter.opponentState[active]),
-    ).toBe(false);
-    expect(result.log.playerDelta).toBeGreaterThan(0);
+    expect(isCombusted(prince.chart.planets.Mars, result.run.state.Mars)).toBe(false);
+    expect(result.log.opponentDelta).toBeGreaterThan(0);
   });
 
   it("tension caps at Resolve — the finishing blow applies only the remainder", () => {

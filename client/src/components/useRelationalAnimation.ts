@@ -265,7 +265,7 @@ function runScheduler(args: {
   // Schedule one side's full resolution beat (primary hit + propagation +
   // any action-planet combust ripple) at the given base time. Returns the
   // moment the side's last visual finishes — caller uses that to chain
-  // the opponent phase after the player phase.
+  // the opponent's chart after the player's.
   const schedulePhase = (args: {
     base: number;
     side: "self" | "other";
@@ -462,27 +462,15 @@ function runScheduler(args: {
     return Math.max(propagationEnd, lastCombustClearLocal);
   };
 
-  // Sequential phases (MECHANICS §6): the opponent's chart resolves first — your
-  // action landing on it — then your chart, the opponent's reply. Watching the
-  // opponent before yourself keeps the two readable and lets a phase-1 combust
-  // visibly preempt the phase-2 response.
+  // Sequential phases (MECHANICS §6): your chart resolves first — the
+  // opponent's announced action landing on it — then the opponent's chart, your
+  // action. Watching one chart at a time keeps the two readable and lets a
+  // phase-1 combust visibly preempt your phase-2 action.
 
-  // Phase 1: your action lands on the opponent's chart; the attacker is your
-  // planet, which lives on the self chart.
-  const opponentPhaseEnd = schedulePhase({
-    base: 0,
-    side: "other",
-    actionPlanet: entry.opponentPlanet,
-    actionDelta: entry.opponentDelta,
-    actionCombust: entry.opponentCombust ?? false,
-    sign: otherSign,
-    steps: opponentSteps,
-  });
-  const selfBase = opponentPhaseEnd + timing.interPhasePause;
-  // Phase 2: the opponent's reply lands on your chart; the attacker is the
+  // Phase 1: the opponent's action lands on your chart; the attacker is the
   // opponent's planet, on the other chart.
   const playerPhaseEnd = schedulePhase({
-    base: selfBase,
+    base: 0,
     side: "self",
     actionPlanet: entry.playerPlanet,
     actionDelta: entry.playerDelta,
@@ -490,6 +478,18 @@ function runScheduler(args: {
     sign: selfSign,
     steps: playerSteps,
   });
+  const otherBase = playerPhaseEnd + timing.interPhasePause;
+  // Phase 2: your action lands on the opponent's chart; the attacker is your
+  // planet, which lives on the self chart.
+  const opponentPhaseEnd = schedulePhase({
+    base: otherBase,
+    side: "other",
+    actionPlanet: entry.opponentPlanet,
+    actionDelta: entry.opponentDelta,
+    actionCombust: entry.opponentCombust ?? false,
+    sign: otherSign,
+    steps: opponentSteps,
+  });
 
-  schedule(() => setAnimation(null), playerPhaseEnd + timing.endOffset);
+  schedule(() => setAnimation(null), opponentPhaseEnd + timing.endOffset);
 }

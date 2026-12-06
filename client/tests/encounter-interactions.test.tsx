@@ -308,6 +308,17 @@ describe("encounter interactions", () => {
     expect(onCommitTurn).not.toHaveBeenCalled();
   });
 
+  it("shows no amount on their chart from a planet their Press combusts first", () => {
+    const { prince, run, render } = setup();
+    // Their Moon presses first, and your Moon is one point from combusting.
+    run.state.Moon.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve - 1;
+    render();
+    click(moon);
+    focus(testimony);
+    expect(get(testimony).classList.contains("is-previewed")).toBe(true);
+    expect(container.querySelector(otherIncoming)).toBeNull();
+  });
+
   it("shows one neutral ring while inspecting the other chart and restores its announced actor on dismissal", () => {
     const { onCommitTurn } = setup();
     const other = '[data-guide="chart-other"]';

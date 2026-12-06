@@ -13,7 +13,7 @@ const trial = (chartSeed: number, gameSeed: number, strategySeed = 0, strategy: 
 // Run before any other trial, so replaying them later shows nothing else leaks in.
 const strategic = (["survival", "light"] as const).map((s) => runTrial(trial(3, 7, 0, s)));
 const batch = [1, 2, 3, 4, 5].flatMap((c) => [1, 2, 3, 4, 5].map((g) => runTrial(trial(c, g))));
-const completion = runTrial(trial(1524643982, 1569170341, 0, "survival"));
+const completion = runTrial(trial(1483857519, 2048098407, 0, "survival"));
 const progression = runTrial(trial(1, 1), undefined, { startingLifetimeRelationalEncounterCount: 0 });
 
 describe("seeded runner", () => {

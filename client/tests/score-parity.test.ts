@@ -70,12 +70,14 @@ function compare(
   // same order, so no rule can key on something only one side produces.
   expect(projection.beats).toEqual(logToBeats(result.log));
 
-  // Non-vacuity: every turn lands a direct hit on their chart, and Venus and
-  // Mars between them admit every hit there — so the parity above is never
-  // 0 === 0 throughout.
-  expect(
-    scoreBeats("Venus", projection.beats, turn) + scoreBeats("Mars", projection.beats, turn),
-  ).toBeGreaterThan(0);
+  // Non-vacuity: every turn the Other's action doesn't preempt lands a direct
+  // hit on their chart, and Venus and Mars between them admit every hit there —
+  // so the parity above is never 0 === 0 throughout.
+  if (!result.log.playerCombust) {
+    expect(
+      scoreBeats("Venus", projection.beats, turn) + scoreBeats("Mars", projection.beats, turn),
+    ).toBeGreaterThan(0);
+  }
 
   const ruler = encounterRuler(enc);
   expect(result.log.lightGain).toBe(turnLight(result.log, ruler, before));
@@ -97,8 +99,8 @@ describe("preview and outcome score the same beats", () => {
 
   it("a fatal blow pays only the remainder, in preview as in outcome", () => {
     // Park the opponent's actor one point under its Resolve: the blow combusts
-    // it, preempting the reply, and the projected magnitude must be that one
-    // point — not the planet's full swing.
+    // it, and the projected magnitude must be that one point — not the
+    // planet's full swing.
     const { projection, result, turn } = compare(99, "Affliction", ({ enc }) => {
       const active = enc.sequence[enc.turnIndex]!;
       enc.opponentState[active].tension =
@@ -118,8 +120,8 @@ describe("preview and outcome score the same beats", () => {
 
   it("your own planet going dark generates nothing under Saturn", () => {
     const { projection, result, turn, playerPlanet } = compare(11, "Testimony", ({ run, enc, playerPlanet }) => {
-      // Your planet catches the reply one point under its Resolve and goes out.
-      // Testify, so nothing on their side dies to preempt it.
+      // Your planet catches the Other's Press one point under its Resolve and
+      // goes out before it acts, so nothing lands on their side either.
       run.state[playerPlanet].tension =
         getEffectiveStatsFromPlacement(createStubPrince({ seed: 7 }).chart.planets[playerPlanet]).resolve - 1;
       enc.opponentActions[enc.turnIndex] = "Affliction";
@@ -131,16 +133,17 @@ describe("preview and outcome score the same beats", () => {
   });
 
   it("the Sun reads the remaining Resolve before the turn, in outcome as in preview", () => {
-    // Your acting planet starts one point ahead of every other lit planet, and
-    // the Other's Affliction drops it behind them. It had the most when it
-    // acted, so its hits on the Other still count.
+    // Your acting planet starts one point ahead of every other lit planet, with
+    // enough left to survive the Other's Affliction, which drops it behind them
+    // before it acts. It had the most before the turn, so its hits on the Other
+    // still count.
     const { projection, result, turn, ruler } = compare(42, "Affliction", ({ run, enc, playerPlanet }) => {
       enc.opponentChart.ascendantSign = "Leo";
       enc.opponentActions[enc.turnIndex] = "Affliction";
       const chart = createStubPrince({ seed: 7 }).chart;
       for (const p of enc.roster) {
         run.state[p].tension =
-          getEffectiveStatsFromPlacement(chart.planets[p]).resolve - (p === playerPlanet ? 25 : 24);
+          getEffectiveStatsFromPlacement(chart.planets[p]).resolve - (p === playerPlanet ? 48 : 47);
       }
     });
     expect(ruler).toBe("Sun");
