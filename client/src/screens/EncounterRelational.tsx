@@ -219,7 +219,6 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
       playerAspects,
       opponentAspects,
       roster: encounter.roster,
-      modelPreemption: !!previewAction,
     });
   }, [animation, openingActive, previewPlanet, previewAction, opponentTurn, opponentAction, run.state, encounter.opponentState, encounter.opponentChart, encounter.roster, playerChart]);
 
@@ -294,8 +293,13 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
       : null;
   const outgoingPlanet = animation?.playerPlanet ?? previewPlanet;
   const outgoingVerb = animation?.playerValence ?? previewAction;
+  // A planet their action combusts first never acts (MECHANICS §6), so
+  // nothing lands on their chart.
+  const outgoingPreempted = animation
+    ? encounter.log.find((entry) => entry.turnIndex === animation.turnIndex)?.playerCombust
+    : projection?.beats.some((b) => b.kind === "combust" && b.side === "self" && b.target === outgoingPlanet);
   const incomingOther =
-    !openingActive && !settled && outgoingPlanet && outgoingVerb
+    !openingActive && !settled && outgoingPlanet && outgoingVerb && !outgoingPreempted
       ? {
           verb: outgoingVerb,
           amount: directAmount(getEffectiveStats(playerChart, outgoingPlanet), outgoingVerb),
@@ -397,7 +401,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
       const entry: TurnLogEntry = { ...result.log };
       playUISound("select");
       // opponentCombust = the player's action landing on the target planet
-      // (phase 1) — that's the gesture you're evaluating.
+      // (phase 2) — that's the gesture you're evaluating.
       if (cfg.combust) entry.opponentCombust = true;
       startAnimation({
         entry,

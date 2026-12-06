@@ -28,12 +28,6 @@ export interface ComputeProjectedEffectsInput {
    *  mirrors the player's unlock tier (MECHANICS §11.1). Only these conduct
    *  propagation, as in the resolver (`turn.ts`). */
   roster: PlanetName[];
-  /** Model the phase-order preemption (MECHANICS §6): an afflict that combusts
-   *  the opponent's actor zeroes its reply. Default true — the exact resolved
-   *  future, for the panel and the commit snapshot. Bare hover passes false:
-   *  with no verb chosen, the defensive read stays conservative and shows the
-   *  blow landing. */
-  modelPreemption?: boolean;
 }
 
 /** Per-planet projection: the polarity (so the arc can be colored even
@@ -120,7 +114,6 @@ export function computeProjectedEffects(
     playerChart, opponentChart, playerPlanet, opponentPlanet,
     playerValence, opponentValence,
     playerState, opponentState, playerAspects, opponentAspects, roster,
-    modelPreemption = true,
   } = input;
   if (
     isCombusted(playerChart.planets[playerPlanet], playerState[playerPlanet]) ||
@@ -153,44 +146,10 @@ export function computeProjectedEffects(
     }
   };
 
-  // Phase 1 — the player's action on the opponent's chart. Combustion resolves
-  // before propagation (MECHANICS §9): a blow that combusts the actor it lands
-  // on conducts nothing onward through that actor's web.
-  const preempts =
-    playerValence === "Affliction" &&
-    wouldCombust(
-      opponentChart.planets[opponentPlanet],
-      opponentState[opponentPlanet],
-      projected.playerToOpponent,
-    );
-  const direct = applyMag(
-    opponentState, opponentChart, otherFinal,
-    opponentPlanet, playerValence, projected.playerToOpponent,
-  );
-  beats.push({
-    kind: "hit", side: "other", target: opponentPlanet,
-    polarity: playerValence, magnitude: direct,
-  });
-  if (!preempts && projected.playerToOpponent > 0) {
-    for (const a of opponentAspects) {
-      if (a.from !== opponentPlanet) continue;
-      if (!roster.includes(a.to)) continue;
-      if (isCombusted(opponentChart.planets[a.to], opponentState[a.to])) continue;
-      const mag = propagatedMagnitude(projected.playerToOpponent, a);
-      if (mag <= 0) continue;
-      const polarity = a.num < 0 ? flipPolarity(playerValence) : playerValence;
-      const applied = applyMag(opponentState, opponentChart, otherFinal, a.to, polarity, mag);
-      hopBeats("other", opponentChart, otherFinal, a.to, polarity, applied);
-    }
-  }
-  // The actor's own ripple plays after the hops, as the resolver logs it.
-  if (preempts) beats.push({ kind: "combust", side: "other", target: opponentPlanet });
-
-  // Phase 2 — the opponent's reply on the player's chart, read after phase 1
-  // (MECHANICS §6): combusting the opponent's actor preempts it entirely.
-  // The same §9 short-circuit applies on this side — a catcher combusted by
-  // the blow spares its neighbours the ripple.
-  const incoming = modelPreemption && preempts ? 0 : projected.opponentToPlayer;
+  // Phase 1 — the opponent's announced action on the player's chart.
+  // Combustion resolves before propagation (MECHANICS §9): a blow that combusts
+  // the actor it lands on conducts nothing onward through that actor's web.
+  const incoming = projected.opponentToPlayer;
   const caught = applyMag(
     playerState, playerChart, selfFinal, playerPlanet, opponentValence, incoming,
   );
@@ -198,10 +157,10 @@ export function computeProjectedEffects(
     kind: "hit", side: "self", target: playerPlanet,
     polarity: opponentValence, magnitude: caught,
   });
-  const catcherCombusts =
+  const preempted =
     opponentValence === "Affliction" &&
     wouldCombust(playerChart.planets[playerPlanet], playerState[playerPlanet], incoming);
-  if (incoming > 0 && !catcherCombusts) {
+  if (incoming > 0 && !preempted) {
     for (const a of playerAspects) {
       if (a.from !== playerPlanet) continue;
       if (!roster.includes(a.to)) continue;
@@ -213,7 +172,37 @@ export function computeProjectedEffects(
       hopBeats("self", playerChart, selfFinal, a.to, polarity, applied);
     }
   }
-  if (catcherCombusts) beats.push({ kind: "combust", side: "self", target: playerPlanet });
+  // The actor's own ripple plays after the hops, as the resolver logs it.
+  if (preempted) beats.push({ kind: "combust", side: "self", target: playerPlanet });
+
+  // Phase 2 — the player's action on the opponent's chart, read after phase 1
+  // (MECHANICS §6): a player actor combusted in phase 1 is preempted entirely.
+  // The same §9 short-circuit applies on this side.
+  const outgoing = preempted ? 0 : projected.playerToOpponent;
+  const direct = applyMag(
+    opponentState, opponentChart, otherFinal,
+    opponentPlanet, playerValence, outgoing,
+  );
+  beats.push({
+    kind: "hit", side: "other", target: opponentPlanet,
+    polarity: playerValence, magnitude: direct,
+  });
+  const targetCombusts =
+    playerValence === "Affliction" &&
+    wouldCombust(opponentChart.planets[opponentPlanet], opponentState[opponentPlanet], outgoing);
+  if (outgoing > 0 && !targetCombusts) {
+    for (const a of opponentAspects) {
+      if (a.from !== opponentPlanet) continue;
+      if (!roster.includes(a.to)) continue;
+      if (isCombusted(opponentChart.planets[a.to], opponentState[a.to])) continue;
+      const mag = propagatedMagnitude(outgoing, a);
+      if (mag <= 0) continue;
+      const polarity = a.num < 0 ? flipPolarity(playerValence) : playerValence;
+      const applied = applyMag(opponentState, opponentChart, otherFinal, a.to, polarity, mag);
+      hopBeats("other", opponentChart, otherFinal, a.to, polarity, applied);
+    }
+  }
+  if (targetCombusts) beats.push({ kind: "combust", side: "other", target: opponentPlanet });
 
   return {
     self: toEffects(selfFinal, playerState),

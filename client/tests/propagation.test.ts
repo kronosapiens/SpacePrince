@@ -62,12 +62,9 @@ describe("propagation projections", () => {
     }
   });
 
-  it("models phase order: an afflict that combusts the actor preempts its reply", () => {
+  it("models phase order: the Other's Press that combusts your actor preempts your action", () => {
     const chart = seededChart(42);
     const opp = seededChart(99);
-    const opponentState = blankSideState();
-    // One point of remaining Resolve: any afflict combusts the actor on landing.
-    opponentState.Moon.tension = getEffectiveStatsFromPlacement(opp.planets.Moon).resolve - 1;
     const base: ComputeProjectedEffectsInput = {
       playerChart: chart,
       opponentChart: opp,
@@ -76,18 +73,18 @@ describe("propagation projections", () => {
       playerValence: "Affliction",
       opponentValence: "Affliction",
       playerState: blankSideState(),
-      opponentState,
+      opponentState: blankSideState(),
       playerAspects: getAspects(chart),
       opponentAspects: getAspects(opp),
       roster: PLANETS,
     };
-    const exact = computeProjectedEffects(base);
-    // The reply never lands, and the combusted actor conducts nothing onward.
-    expect(exact.self).toEqual({});
-    expect(Object.keys(exact.other)).toEqual(["Moon"]);
-    // The conservative hover read still shows the blow landing.
-    const hover = computeProjectedEffects({ ...base, modelPreemption: false });
-    expect(Object.keys(hover.self).length).toBeGreaterThan(0);
+    // Untouched, your actor survives the Other's Press and its action lands.
+    expect(Object.keys(computeProjectedEffects(base).other).length).toBeGreaterThan(0);
+    // One point of remaining Resolve: the Other's Press combusts your actor
+    // first, so your action never lands.
+    const playerState = blankSideState();
+    playerState.Sun.tension = getEffectiveStatsFromPlacement(chart.planets.Sun).resolve - 1;
+    expect(computeProjectedEffects({ ...base, playerState }).other).toEqual({});
   });
 
   it("a catcher combusted by the blow spares its neighbours the ripple", () => {

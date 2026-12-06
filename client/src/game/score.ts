@@ -135,9 +135,9 @@ export function scoreBeats(ruler: PlanetName, beats: ScoredBeat[], turn: ScoreTu
 
 /**
  * The turn log as beats, in the order the UI replays them
- * (`useRelationalAnimation.ts`): phase 1 on the opponent's chart, then phase 2 on
- * yours. Within a phase — the direct hit, the propagation hops with each hop's
- * combust marker, then the struck planet's own combust ripple.
+ * (`useRelationalAnimation.ts`): phase 1 on your chart, then phase 2 on the
+ * opponent's. Within a phase — the direct hit, the propagation hops with each
+ * hop's combust marker, then the struck planet's own combust ripple.
  */
 export function logToBeats(entry: TurnLogEntry): ScoredBeat[] {
   const beats: ScoredBeat[] = [];
@@ -165,12 +165,12 @@ export function logToBeats(entry: TurnLogEntry): ScoredBeat[] {
   };
 
   phase(
-    "other", entry.opponentPlanet, entry.playerValence,
-    entry.opponentDelta, entry.opponentCombust ?? false,
-  );
-  phase(
     "self", entry.playerPlanet, entry.opponentValence,
     entry.playerDelta, entry.playerCombust ?? false,
+  );
+  phase(
+    "other", entry.opponentPlanet, entry.playerValence,
+    entry.opponentDelta, entry.opponentCombust ?? false,
   );
   return beats;
 }

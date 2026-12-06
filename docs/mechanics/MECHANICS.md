@@ -120,15 +120,15 @@ Action is set per side:
 
 ## 6. Direct Resolution
 
-Resolution is **sequential**, in two phases — the intent → act → response rhythm of Slay the Spire rather than the simultaneous trade of FTL (see [intent.md](../intent.md), Influences):
+Resolution is **sequential**, in two phases, rather than the simultaneous trade of FTL.
+From Slay the Spire it keeps the announced intent (see [intent.md](../intent.md), Influences): the Other's action is announced, you choose, the Other's action resolves, then yours.
 
-1. **Your action → the opponent's chart.** Your acting planet's effect lands on the opponent's active planet and propagates through their web (§9); combustion is resolved there.
-2. **The opponent's action → your chart.** Read *after* phase 1 — so a planet you combusted in phase 1 outputs nothing; its phase-2 response is **preempted**.
+1. **The Other's action → your chart.** The announced action lands on your acting planet and propagates through your web (§9); combustion is resolved there.
+2. **Your action → the Other's chart.** Read *after* phase 1 — so if the Other's action combusted your acting planet, your action outputs nothing; it is **preempted**.
 
-The opponent's verb is precommitted (§5), so you choose with full information and you always act first.
-This is the core tactical lever: Press a threatening opponent planet hard enough to combust it before it swings.
-Preemption only fires on combustion — a planet hits at full stat until it goes — so it is a finisher, not a guaranteed negate.
-Conversely, letting an *easing* opponent planet resolve is free relief — longevity, not Light (§12) — that combusting it would deny.
+The Other's action is precommitted (§5), so you choose with full information.
+Choosing which planet acts is choosing which planet takes the announced action, and it acts only if it survives.
+Preemption only fires on combustion — a planet the announced action leaves lit acts at full stat.
 
 Base amount is the stat for the action:
 
@@ -232,7 +232,7 @@ Both return the planet at `tension = resolve / 2` — back, but scarred, with ha
 Combustion is intended to be **frequent and recoverable**.
 A strong Mars can combust a clean Moon in one action, while a clean Saturn survives that action.
 Revival choices appear at the four angles, where the planet gives up one step of a stat to return ([ENCOUNTERS.md §1](ENCOUNTERS.md#1-places-and-exchanges)), alongside the boundary rolls.
-Combustion scores only under Saturn's rule (§12); under every other ruler, combusting an opponent planet is a trade: denying its swing against forfeiting the harvest banked on it.
+Combustion scores only under Saturn's rule (§12); under every other ruler, combusting an opponent planet is a trade: stopping its later actions against forfeiting the harvest banked on it.
 
 **Dignity is not an input to relational encounters.** Essential dignity (a planet's strength by sign — domicile, exaltation, detriment, fall) is reserved for the **house-encounter** system ([HOUSES.md](HOUSES.md)), where a planet in the encounter's house makes the terms of its choices better or worse ([ENCOUNTERS.md §5](ENCOUNTERS.md#5-planets-in-the-house)).
 The chart still computes each planet's dignity; relational encounters simply do not read it.
@@ -405,7 +405,6 @@ As a general rule, each condition should offer roughly the same potential to gen
 `Accord` means that a resolved beat has the same polarity as the Other's announced action.
 `Contrary` means that it has the opposite polarity.
 Each beat is checked after any aspect inversion, so one action can produce both Accord and Contrary beats.
-The announced action remains the reference if the Other is preempted.
 
 Under the Moon and the Sun only one of the Prince's planets generates Light: the lit planet with the least Composure under the Moon, and the one with the most under the Sun.
 Composure is read before the turn resolves, and planets tied for least or most all count.

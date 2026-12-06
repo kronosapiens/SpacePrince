@@ -61,31 +61,31 @@ export function resolveTurn(
   const playerPlacement = playerChart.planets[playerPlanet];
   const opponentPlacement = enc.opponentChart.planets[opponentPlanet];
 
-  // Sequential resolution (MECHANICS §6): your action lands on the opponent's
-  // chart first (phase 1), then the opponent's lands on yours (phase 2). Phase 2
-  // reads the post-phase-1 state, so combusting the opponent's acting planet in
-  // phase 1 preempts — zeroes — its phase-2 response.
-  const playerEff = isCombusted(playerPlacement, playerStateMap[playerPlanet])
-    ? ZERO_STATS
-    : getEffectiveStatsFromPlacement(playerPlacement);
-  const phase1 = resolveAction(
-    playerEff, playerValence,
-    opponentStateMap, enc.opponentChart, opponentPlanet, opponentPlacement, "other", enc.roster,
-  );
-
+  // Sequential resolution (MECHANICS §6): the opponent's announced action lands
+  // on your chart first (phase 1), then yours lands on theirs (phase 2). Phase 2
+  // reads the post-phase-1 state, so a phase-1 blow that combusts your acting
+  // planet preempts — zeroes — your action.
   const opponentEff = isCombusted(opponentPlacement, opponentStateMap[opponentPlanet])
     ? ZERO_STATS
     : getEffectiveStatsFromPlacement(opponentPlacement);
-  const phase2 = resolveAction(
+  const phase1 = resolveAction(
     opponentEff, opponentValence,
     playerStateMap, playerChart, playerPlanet, playerPlacement, "self", enc.roster,
   );
 
-  const opponentDelta = phase1.delta;
-  const playerDelta = phase2.delta;
-  const opponentCombust = phase1.combust;
-  const playerCombust = phase2.combust;
-  // Opponent's chart (phase 1) before yours (phase 2) — the order the UI replays.
+  const playerEff = isCombusted(playerPlacement, playerStateMap[playerPlanet])
+    ? ZERO_STATS
+    : getEffectiveStatsFromPlacement(playerPlacement);
+  const phase2 = resolveAction(
+    playerEff, playerValence,
+    opponentStateMap, enc.opponentChart, opponentPlanet, opponentPlacement, "other", enc.roster,
+  );
+
+  const playerDelta = phase1.delta;
+  const opponentDelta = phase2.delta;
+  const playerCombust = phase1.combust;
+  const opponentCombust = phase2.combust;
+  // Your chart (phase 1) before the opponent's (phase 2) — the order the UI replays.
   const propagation = [...phase1.propagation, ...phase2.propagation];
 
   const log: TurnLogEntry = {
@@ -190,7 +190,7 @@ export function resolveTurn(
  * mirrors the player's unlock tier (MECHANICS §11.1).
  * The same per-direction base stat the projection preview uses (relational.ts
  * `computeDirectExchange`), so they don't drift. Sequenced by the caller —
- * phase 1 (your action) before phase 2 (theirs).
+ * phase 1 (the opponent's action) before phase 2 (yours).
  */
 function resolveAction(
   attackerEff: PlanetStats,

@@ -132,7 +132,8 @@ Its soundtrack's explore and battle variants of one theme shape the music ([MUSI
 
 ### Slay the Spire
 
-The combat rhythm: telegraphed intent, then the player acts, then the response, sequential rather than simultaneous, extended with preemption when the acting planet is combusted first.
+The combat rhythm of telegraphed intent: the Other's action is announced, the player chooses, the Other's action resolves, then the player's.
+It is sequential rather than simultaneous, with preemption when the Other's action combusts the player's acting planet.
 Its events shape the house scenes: a deterministic decision among a few offers, and routing that is informed because the map shows what is knowable.
 
 ### Others, briefly

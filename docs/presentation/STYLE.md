@@ -362,8 +362,8 @@ Mobile adaptation is deferred; it does not require extra desktop confirmation.
 
 ### Relational turn composition
 
-In a relational turn the two charts resolve **sequentially** ([MECHANICS.md §6](../mechanics/MECHANICS.md#6-direct-resolution)): when the player commits, the opponent's chart lights up first — the player's action landing on it and propagating through its web — then, after a short pause, the player's chart resolves the opponent's reply.
-Watching the opponent before yourself keeps the two readable and lets a phase-1 combust visibly preempt the response.
+In a relational turn the two charts resolve **sequentially** ([MECHANICS.md §6](../mechanics/MECHANICS.md#6-direct-resolution)): when the player commits, the player's chart lights up first — the opponent's announced action landing on it and propagating through its web — then, after a short pause, the opponent's chart resolves the player's action.
+Watching one chart at a time keeps the two readable and lets a combust on the player's chart visibly preempt the player's action.
 A turn's playback runs a little over two seconds with no propagation and half a second more for each propagation step, intentionally long enough to mask a Starknet transaction confirmation while preserving visual energy.
 
 **Aspect propagation is the visual climax of each turn.**
