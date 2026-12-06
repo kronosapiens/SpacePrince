@@ -14,7 +14,7 @@ export interface DevSettings {
 }
 
 const DEFAULT: DevSettings = {
-  devMode: false,
+  devMode: import.meta.env.DEV,
   unlockAll: false,
   forceNarrativeHouse: null,
   forceRelational: false,
