@@ -13,11 +13,11 @@ import { loadPrince, savePrince } from "@/state/prince";
 import { saveDevSettings } from "@/state/settings";
 import { TIMINGS } from "@/svg/timings";
 import { CHORUS, chorusRuler } from "@/copy/chorus";
-import { playNecessityNote, setTheme } from "@/audio/engine";
+import { setTheme } from "@/audio/engine";
 import type { Prince } from "@/game/types";
 
 vi.hoisted(() => { HTMLCanvasElement.prototype.getContext = () => null; });
-vi.mock("@/audio/engine", () => ({ playNecessityNote: vi.fn(), setTheme: vi.fn(), playUISound: vi.fn(), playCombust: vi.fn(), playStrike: vi.fn(), playStar: vi.fn() }));
+vi.mock("@/audio/engine", () => ({ setTheme: vi.fn(), playUISound: vi.fn(), playCombust: vi.fn(), playStrike: vi.fn(), playStar: vi.fn() }));
 vi.mock("@/game/rng", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/game/rng")>(), randomSeed: vi.fn(),
 }));
@@ -100,7 +100,6 @@ describe("chorus entry", () => {
     act(() => vi.advanceTimersByTime(60_000));
     expect(current()).toEqual(committed);
     expect(document.querySelector(".necessity-opening, .guide-overlay, .relational-rulerbar, .narrative-column")).toBeNull();
-    expect(playNecessityNote).not.toHaveBeenCalled();
     click(".chorus-continue");
     expect(current()).toEqual(expected);
     expect(document.querySelector(".chorus-modal")).toBeNull();

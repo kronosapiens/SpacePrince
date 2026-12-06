@@ -300,7 +300,7 @@ With study **off**, the panel shows only **operational numbers** — what matter
   The Composure stat is the planet's base plus placement bonuses, shown directly.
 - **Fortune %** — the fortune roll, `luck / 120` ([MECHANICS.md §7](../mechanics/MECHANICS.md#7-randomness)): the planet's odds of uncombusting at map openings, and the odds that each of its three necessity rolls adds nothing.
   Necessity applies independently to both charts at each relational encounter opening: each missed roll adds a sixth of the planet's Composure stat, to the player's carried tension and to the Other's fresh state.
-  Each sweep gives every fielded planet one beat: the Composure it loses appears on its arc, then settles into the resulting state.
+  Each sweep shows the Composure every fielded planet loses on its arc at once, holds, then settles them together into the resulting state.
   Wounded planets can combust at entry; fresh planets always survive it.
   Both charts show their opening sweep before the first action becomes available.
   If the player's entire roster combusts during the opening, both sweeps finish before the encounter advances without an action.

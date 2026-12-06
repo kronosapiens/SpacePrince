@@ -15,7 +15,7 @@ import { TIMINGS } from "@/svg/timings";
 import { GUIDE_COPY } from "@/copy/guide";
 
 vi.hoisted(() => { HTMLCanvasElement.prototype.getContext = () => null; });
-vi.mock("@/audio/engine", () => ({ playNecessityNote: vi.fn(),
+vi.mock("@/audio/engine", () => ({
   setTheme: vi.fn(), playUISound: vi.fn(), playStrike: vi.fn(), playCombust: vi.fn(),
 }));
 

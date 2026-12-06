@@ -41,17 +41,15 @@ export const TIMINGS = {
     /** The line naming the Other's move fades in each time it shows a new turn's move. */
     announceFade: 250,
   },
-  /** Each planet's beat comes in two halves: the tension it takes appears on
-   *  its arc (`reveal`), then lands on the chart as the segment fades
-   *  (`settle`). The planet's accent and note span the whole beat. */
+  /** Necessity plays once per chart: every planet's amount appears on its arc
+   *  and holds (`reveal`), then all land together as the segments fade
+   *  (`settle`). The planets' accent spans both. */
   necessity: {
-    reveal: 250,
+    reveal: 1000,
     settle: 250,
     /** The hold for each returning planet. */
     revival: 500,
     revivalReveal: 250,
-    /** The extra hold after a planet that combusts, before the next planet's beat. */
-    combust: 500,
   },
   /** After a house choice, the wait before Continue shows, so the choice lands first. */
   house: {

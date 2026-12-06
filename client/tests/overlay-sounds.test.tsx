@@ -11,7 +11,7 @@ import { playUISound, setMusicVolume, setSoundVolume } from "@/audio/engine";
 
 const volume = vi.hoisted(() => ({ music: 1, sound: 1, listeners: new Set<() => void>() }));
 vi.mock("@/components/ChartTuner", () => ({ ChartTuner: () => null }));
-vi.mock("@/audio/engine", () => ({ playNecessityNote: vi.fn(),
+vi.mock("@/audio/engine", () => ({
   playUISound: vi.fn(),
   currentTheme: () => "Moon",
   subscribeTheme: () => () => {},

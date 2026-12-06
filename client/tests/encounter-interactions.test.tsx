@@ -16,10 +16,9 @@ import type { NecessityEntry, PlanetName, Polarity } from "@/game/types";
 import { createStubPrince } from "./fixtures";
 
 vi.hoisted(() => { HTMLCanvasElement.prototype.getContext = () => null; });
-vi.mock("@/audio/engine", () => ({ playNecessityNote: vi.fn(), setTheme: vi.fn(), playStrike: vi.fn(), playCombust: vi.fn(), playUISound: vi.fn() }));
+vi.mock("@/audio/engine", () => ({ setTheme: vi.fn(), playStrike: vi.fn(), playCombust: vi.fn(), playUISound: vi.fn() }));
 
 const openingTiming = TIMINGS.necessity;
-const perPlanet = openingTiming.reveal + openingTiming.settle;
 let root: Root;
 let container: HTMLDivElement;
 beforeEach(() => {
@@ -63,7 +62,7 @@ function finishOpening() {
   expect(container.querySelector(".necessity-opening")).toBeNull();
 }
 
-function setup(settleOpening = true, openingCounts?: { self: number; other: number; combustSelf?: PlanetName; amount?: number }, devAnimationControls = false) {
+function setup(settleOpening = true, openingCounts?: { self: number; other: number; combust?: { side: "self" | "other"; planet: PlanetName }; amount?: number }, devAnimationControls = false) {
   const prince = createStubPrince();
   const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
   const encounter = beginRelationalEncounter({ run, opponentSeed: 99, lifetimeRelationalEncounterCount: prince.numRelationalEncounters });
@@ -76,9 +75,10 @@ function setup(settleOpening = true, openingCounts?: { self: number; other: numb
     encounter.necessity = entries(openingCounts.other);
     for (const entry of encounter.selfNecessity) run.state[entry.planet].tension = 30;
     for (const entry of encounter.necessity) encounter.opponentState[entry.planet].tension = 30;
-    if (openingCounts.combustSelf) {
-      const planet = openingCounts.combustSelf;
-      run.state[planet].tension = getEffectiveStatsFromPlacement(prince.chart.planets[planet]).resolve;
+    if (openingCounts.combust) {
+      const { side, planet } = openingCounts.combust;
+      const [chart, state] = side === "self" ? [prince.chart, run.state] : [encounter.opponentChart, encounter.opponentState];
+      state[planet].tension = getEffectiveStatsFromPlacement(chart.planets[planet]).resolve;
     }
   }
   run.encounter = encounter;
@@ -143,20 +143,21 @@ describe("encounter interactions", () => {
   });
 
   it.each(["self", "other"] as const)("waits for the longer %s opening before allowing the first action", (longer) => {
-    const counts = { self: longer === "self" ? 2 : 1, other: longer === "other" ? 2 : 1 };
-    const { run, encounter, render, onCommitTurn } = setup(false, counts);
+    // A combust holds its chart's opening until the rings clear.
+    const { run, encounter, render, onCommitTurn } = setup(false, { self: 2, other: 2, combust: { side: longer, planet: "Mercury" } });
     const committed = structuredClone({ self: run.state, other: encounter.opponentState });
+    const opening = openingTiming.reveal + openingTiming.settle;
     expect(container.querySelectorAll(".necessity-opening")).toHaveLength(2);
     click(moon);
     expect(container.querySelector(testimony)).toBeNull();
-    act(() => vi.advanceTimersByTime(perPlanet));
+    act(() => vi.advanceTimersByTime(opening));
     expect(container.querySelectorAll(".necessity-opening")).toHaveLength(1);
     expect(container.querySelector(`[data-guide="chart-${longer}"] .necessity-opening`)).not.toBeNull();
     render();
     click(moon);
     expect(container.querySelector(testimony)).toBeNull();
     expect(onCommitTurn).not.toHaveBeenCalled();
-    act(() => vi.advanceTimersByTime(perPlanet));
+    act(() => vi.advanceTimersByTime(openingTiming.reveal + TIMINGS.turn.combustRippleDuration - opening));
     expect(container.querySelector(".necessity-opening")).toBeNull();
     expect({ self: run.state, other: encounter.opponentState }).toEqual(committed);
     expect(get('[data-guide="opponent-move"]').textContent).toContain("Their Moon");
@@ -180,17 +181,17 @@ describe("encounter interactions", () => {
     const { run, encounter, render, onCommitTurn } = setup(false, { self: 7, other: 7, amount: 0 });
     const committed = structuredClone({ self: run.state, other: encounter.opponentState });
     expect(container.querySelectorAll(".necessity-opening")).toHaveLength(2);
-    expect(container.querySelectorAll(".necessity-accent")).toHaveLength(2);
+    expect(container.querySelectorAll(".necessity-accent")).toHaveLength(14);
     expect(container.querySelector(".necessity-arc")).toBeNull();
     click(moon);
     expect(container.querySelector(testimony)).toBeNull();
     act(() => vi.advanceTimersByTime(openingTiming.reveal));
-    expect(container.querySelectorAll(".necessity-accent")).toHaveLength(2);
+    expect(container.querySelectorAll(".necessity-accent")).toHaveLength(14);
     expect(container.querySelector(".necessity-arc")).toBeNull();
     expect(container.querySelectorAll(".necessity-opening")).toHaveLength(2);
     render();
     expect(container.querySelector(".necessity-arc")).toBeNull();
-    act(() => vi.advanceTimersByTime(7 * perPlanet - openingTiming.reveal - 1));
+    act(() => vi.advanceTimersByTime(openingTiming.settle - 1));
     click(moon);
     expect(container.querySelector(testimony)).toBeNull();
     expect(onCommitTurn).not.toHaveBeenCalled();
@@ -203,7 +204,7 @@ describe("encounter interactions", () => {
   });
 
   it("shows an entry death when its sweep settles and only allows surviving planets to act", () => {
-    const { run, prince, onCommitTurn } = setup(false, { self: 1, other: 2, combustSelf: "Moon" });
+    const { run, prince, onCommitTurn } = setup(false, { self: 1, other: 2, combust: { side: "self", planet: "Moon" } });
     expect(get(moon).closest(".anim-combust")).toBeNull();
     const arc = get('[data-guide="arc-self-moon"]');
     const trackEnd = arc.querySelector("path")!.getAttribute("d")!.split(" ").slice(-2);

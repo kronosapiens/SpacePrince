@@ -20,12 +20,12 @@ export const SCORE_VOLUME = 0.9;
 export const SCORE_LIMITER_DB = -2; // Threshold in dBFS.
 
 // Event instruments and note velocities.
-export const FX_VOLUME_DB = -10; // Planet strikes, necessity notes and the star bell.
+export const FX_VOLUME_DB = -10; // Planet strikes and the star bell.
 export const UI_VOLUME_DB = -18;
 // Combustion: a low thud, a noise burst, and the planet's note cut short.
 export const COMBUST_THUD_DB = -6;
 export const COMBUST_NOISE_DB = -10;
-export const STRIKE_VELOCITY = 0.24; // Shared by strikes and necessity notes.
+export const STRIKE_VELOCITY = 0.24; // Shared by strikes and propagation previews.
 export const COMBUST_NOTE_VELOCITY = 0.6; // The cut note plays at FX_VOLUME_DB.
 export const STAR_VELOCITIES = { upper: 0.28, lower: 0.2 };
 export const UI_VELOCITIES = {

@@ -276,29 +276,6 @@ export function playPropagationPreview(
   return cancel;
 }
 
-/** One planetary note; its release fits inside the visual cadence. */
-export function playNecessityNote(ruler: PlanetName, target: PlanetName, durationSeconds: number): () => void {
-  if (!T || !soundOutput || soundVolume === 0 || T.getContext().state !== "running") return () => {};
-  const release = Math.min(0.15, durationSeconds / 2);
-  // A dedicated, dry voice can be silenced without cutting other effects or leaving a reverb tail.
-  const voice = new T.FMSynth({
-    ...PLANET_VOICE,
-    volume: FX_VOLUME_DB,
-    envelope: { ...PLANET_VOICE.envelope, release },
-  }).connect(soundOutput);
-  // Match the visual accent and disposal timer without the score's scheduling lookahead.
-  voice.triggerAttackRelease(midiToFreq(strikeMidi(ruler, target)), durationSeconds - release, T.immediate(), STRIKE_VELOCITY);
-  let disposed = false;
-  const cancel = () => {
-    window.clearTimeout(timer);
-    if (disposed) return;
-    disposed = true;
-    voice.dispose();
-  };
-  const timer = window.setTimeout(cancel, durationSeconds * 1000);
-  return cancel;
-}
-
 const COMBUST_SWEEP = { from: 5000, to: 150, seconds: 0.7 };
 let combustVoices: {
   thud: import("tone").MembraneSynth;
