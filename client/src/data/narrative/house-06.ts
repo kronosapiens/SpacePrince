@@ -2,7 +2,7 @@ import type { HouseScenes } from "./shared";
 
 export const HOUSE_06_SCENES: HouseScenes = {
   Aries: {
-    text: "The vines on the hill must be dug round and pruned before the buds break, and the old vinedresser's back has gone. She sits on an upturned basket with the mattock across her knees. \"Start at the top and don't look back,\" she says.",
+    text: "The vines on the hill want digging before the buds break, and the vinedresser's back has gone. \"Start at the top and don't look back,\" she says, holding out the mattock.",
     lines: {
       take: "Take the mattock and dig until the last vine is done.",
       joy: "Put all of you on the hill and dig every row.",
@@ -10,7 +10,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     },
   },
   Taurus: {
-    text: "An old farmer is clearing a slope of thornbushes so he can sow it while the ground is soft. Every root is out but one, and it has not moved all morning. He hands you the other end of his rope without a word.",
+    text: "An old farmer has cleared the slope of thornbushes for sowing, all but one root that has not moved all morning. He hands you the other end of his rope without a word.",
     lines: {
       take: "Take the rope and haul until the root gives.",
       joy: "Lay every hand on the rope and clear the whole slope.",
@@ -18,7 +18,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     },
   },
   Gemini: {
-    text: "The brothers who cut planks above the village work as a pair, and one has gone courting in the next valley. The other stands at the long saw with a log on the trestles. \"It only wants someone at the other end,\" he says, \"and you've got arms.\"",
+    text: "One of the brothers who cut planks has gone courting and left a log on the trestles. \"The saw only wants someone at the other end,\" the other says, \"and you've got arms.\"",
     lines: {
       take: "Work the other handle until the log is planks.",
       joy: "Set all of you to sawing and cut the whole woodpile.",
@@ -26,7 +26,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     },
   },
   Cancer: {
-    text: "The village well has given nothing but mud since summer turned, and someone has to be lowered in to dig it out. The rope and bucket wait at the rim while the family who keep the well argue over whose turn it is.",
+    text: "The village well has given only mud since summer turned, and someone must go down in the bucket to dig it out. The family who keep it are arguing over whose turn it is.",
     lines: {
       take: "Go down in the bucket and dig until the water runs clear.",
       joy: "Go down by turns, all of you, and dig to the spring.",
@@ -34,7 +34,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     },
   },
   Leo: {
-    text: "It is noon in high summer, and the baker's ovens cannot go out before the feast. The boy who feeds them has fainted in the yard, and she puts his shovel in your hands. \"It bites,\" she says, \"and then you learn to bite back.\"",
+    text: "The boy who feeds the baker's ovens faints in the heat before the feast, and she puts his shovel in your hands. \"It bites,\" she says, \"and then you learn to bite back.\"",
     lines: {
       take: "Feed the ovens until the bread is out.",
       joy: "Stoke all six at once.",
@@ -42,7 +42,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     },
   },
   Virgo: {
-    text: "The farmer wants the barley threshed and sacked before the thunder reaches the valley. She has a flail ready for you and another in her own hands. \"Steady strokes,\" she says, \"the fast ones only make dust.\"",
+    text: "The farmer wants the barley threshed and sacked before the thunder reaches the valley. She has a flail ready for you and another in her own hands.",
     lines: {
       take: "Thresh beside her until the floor is bare.",
       joy: "Put a flail in every hand and beat out the whole floor.",
@@ -50,7 +50,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     },
   },
   Libra: {
-    text: "The grapes come in tomorrow, and every cask in the cooper's barn must be scrubbed and soaked before then. The cooper is halfway inside the biggest one with a brush, and his voice comes out hollow, asking who is there.",
+    text: "Every cask in the cooper's barn must be scrubbed and soaked before the grapes come in tomorrow. From inside the biggest his voice comes out hollow, asking who is there.",
     lines: {
       take: "Scrub casks with him until the barn is ready.",
       joy: "Scrub together and have every cask soaking by dusk.",
@@ -58,7 +58,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     },
   },
   Scorpio: {
-    text: "A woman stands over an open grate, holding a hooked pole she has no intention of using herself. Autumn rain has choked the drain below, and every cellar along the lane is filling with black water. \"Somebody has to go in,\" she says, \"and you're the only one who hasn't said no.\"",
+    text: "The choked drain is flooding the lane's cellars with black water. \"Somebody has to go in,\" says the woman at the grate, \"and you're the only one who hasn't said no.\"",
     lines: {
       take: "Climb down the grate and clear the drain by hand.",
       joy: "Take everyone down and clear the drain to the river.",
@@ -66,7 +66,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     },
   },
   Sagittarius: {
-    text: "The winter's firewood lies where the oaks came down, a long climb above the village, and snow is due by the week's end. The forester's mule went lame this morning. \"You look like you've carried things before,\" he says, \"and I mean that kindly.\"",
+    text: "\"You look like you've carried things before,\" the forester says, \"and I mean that kindly.\" His mule is lame, and the winter's wood lies a long climb above the village.",
     lines: {
       take: "Carry wood down the hill until his shed is full.",
       joy: "Bring the whole winter down with every hand you have.",
@@ -74,7 +74,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     },
   },
   Capricorn: {
-    text: "A woman has sorted the stones of a fallen field wall by size and started lifting them back, because the sheep will be on the road by morning. The wall is half hers. The farmer who owns the other half has not come out of his house.",
+    text: "A woman is lifting the stones of a fallen wall back before the sheep reach the road. It is half hers, and the farmer who owns the rest has not come out of his house.",
     lines: {
       take: "Lift stones beside her until the wall stands.",
       joy: "Raise the whole wall before dark, all hands at once.",
@@ -82,7 +82,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     },
   },
   Aquarius: {
-    text: "The pipe that feeds the hill town's fountain has frozen solid, and every kitchen above the river is dry. \"I told them to lay it deeper,\" says the woman who keeps the water, handing you a pail. \"Now it goes up by the stair.\"",
+    text: "The hill town's pipe has frozen, and every kitchen above the river is dry. \"Now it goes up by the stair,\" says the woman who keeps the water, handing you a pail.",
     lines: {
       take: "Carry pails up the stair until every kitchen has water.",
       joy: "Line all of you up the stair and pass the river up.",
@@ -90,7 +90,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     },
   },
   Pisces: {
-    text: "In the house at the bottom of the lane the thaw water is over the doorstep and still rising. The family are carrying what they can upstairs, but the grandmother's oak chest is too heavy for them and stands in the wet.",
+    text: "Thaw water is over the doorstep of the last house in the lane, and still rising. The family carry what they can upstairs, but the grandmother's oak chest is too heavy.",
     lines: {
       take: "Wade in and carry the oak chest up the stairs.",
       joy: "Bring all hands and clear the floor before the water does.",

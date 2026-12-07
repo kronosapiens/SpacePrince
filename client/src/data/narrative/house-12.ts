@@ -2,7 +2,7 @@ import type { HouseScenes } from "./shared";
 
 export const HOUSE_12_SCENES: HouseScenes = {
   Aries: {
-    text: "Thunder has rolled round the hills since dusk, the first storm of spring, and an old weaver who has hated it since she was a girl sits alone in her dark kitchen with her apron over her head. Her grandchildren are at the dance in the barn.",
+    text: "An old weaver sits alone in her dark kitchen with her apron over her head, hating the first thunder of spring. Her grandchildren are at the dance in the barn.",
     lines: {
       take: "Sit with her in the dark until the storm passes.",
       joy: "Bring everyone in and sit out the storm with her.",
@@ -10,7 +10,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     },
   },
   Taurus: {
-    text: "A singer is resting her voice until the blossom festival and has not spoken in days. She sits in her low kitchen shelling beans, and across the table she has set a second bowl beside a heap of pods.",
+    text: "A singer resting her voice for the blossom festival has not spoken in days. She shells beans in her low kitchen and has set a second bowl across the table.",
     lines: {
       take: "Shell beans with her in silence until dark.",
       joy: "Fill every seat at her table and keep the silence until dark.",
@@ -18,7 +18,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     },
   },
   Gemini: {
-    text: "The schoolmaster has kept a boy in after lessons to copy out the page he talked through, and gone home to his supper. The boy sits alone on a long bench with the door wide open on the evening. \"You can stay,\" he says, \"if you don't help, because he'll know.\"",
+    text: "Kept in to copy out the page he talked through, a boy sits alone on a bench by the open schoolroom door. \"You can stay,\" he says, \"if you don't help.\"",
     lines: {
       take: "Keep him company on the bench until the page is copied.",
       joy: "Fill the benches, all of you, until his last line is done.",
@@ -26,7 +26,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     },
   },
   Cancer: {
-    text: "The tide has come in over the causeway, and the islet with its little shrine will be cut off until morning. The round-faced man who sweeps the shrine stayed too long at his work, and he stands in the doorway watching the water rise.",
+    text: "The tide is over the causeway until morning, and the round-faced man who sweeps the islet's shrine stayed too long. He stands in the doorway watching the water rise.",
     lines: {
       take: "Stay on the islet with him until the tide goes out.",
       joy: "Keep the whole night in the shrine, all of you together.",
@@ -34,7 +34,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     },
   },
   Leo: {
-    text: "Deep in the old king's park a keeper's daughter has built a hide of branches by the pool where the lion comes to drink. She has sat there every night this week and never seen him. \"You can stay if you keep still,\" she whispers, \"and stop breathing like that.\"",
+    text: "Deep in the old king's park a keeper's daughter waits in a hide by the lion's pool, and has never seen him. \"Keep still,\" she whispers, \"and stop breathing like that.\"",
     lines: {
       take: "Keep still in the hide with her until dawn.",
       joy: "Crowd into the hide together and wait out the night.",
@@ -42,7 +42,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     },
   },
   Virgo: {
-    text: "The family has gone back to town for the winter, and the summer house is shut, its chairs under sheets and its shutters barred. The housekeeper stays behind every year to keep it, and tonight is her first night alone with the dust and the quiet.",
+    text: "The summer house is shut for the winter, its chairs under sheets and its shutters barred. Tonight is the housekeeper's first night alone with the dust and the quiet.",
     lines: {
       take: "Stay the first night with her in the shut house.",
       joy: "Uncover the chairs and sit up with her, all of you.",
@@ -50,7 +50,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     },
   },
   Libra: {
-    text: "By custom the judge spends the night before a ruling locked in the weigh-house garret, and anyone who sits with her must not mention the case. She has a pot of tea and the window open on the vineyards. \"Talk about the weather,\" she says, \"or nothing at all.\"",
+    text: "The judge spends the night before a ruling locked in the weigh-house garret, and whoever sits with her must not mention the case. \"Talk about the weather,\" she says.",
     lines: {
       take: "Sit up in the garret with her until morning.",
       joy: "Bring your company up and keep the night with her.",
@@ -58,7 +58,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     },
   },
   Scorpio: {
-    text: "Tonight the village lock-up, a cellar under the inn, holds a young farmhand who threw a punch at the sowing feast, and the constable will not unlock it before morning. \"I'd do it again,\" he says through the bars, \"but I'd rather not do the night alone.\"",
+    text: "The inn's cellar lock-up holds a farmhand who threw a punch at the sowing feast. \"I'd do it again,\" he says through the bars, \"but I'd rather not do the night alone.\"",
     lines: {
       take: "Sit by the bars with him through the cold night.",
       joy: "Settle on the cobbles, all of you, and see the night out.",
@@ -66,7 +66,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     },
   },
   Sagittarius: {
-    text: "The first winter gale has closed the high pass, and the drovers' hut below it will hold whoever is inside until the wind drops. A pedlar is already pacing its one room and arguing with her pack.",
+    text: "The first winter gale has closed the high pass, and the drovers' hut below it holds whoever was crossing. A pedlar is already pacing its one room, arguing with her pack.",
     lines: {
       take: "Wait out the gale with her in the hut.",
       joy: "Pack into the hut together and sit out the whole gale.",
@@ -74,7 +74,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     },
   },
   Capricorn: {
-    text: "In the bare winter wood an old charcoal burner is watching a smoking mound that must not be left until it is done. His children have gone down to the village for the solstice feast, and he has the hut, the smoke and the long dark to himself.",
+    text: "A smoking mound in the winter wood must not be left until it is done, and the old charcoal burner watches it alone. His children have gone down to the solstice feast.",
     lines: {
       take: "Watch the mound with him until morning.",
       joy: "Ring the mound together and keep the whole watch.",
@@ -82,7 +82,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     },
   },
   Aquarius: {
-    text: "Under the eaves of the tallest house in town, a young glassmaker has opened a hatch to the winter sky and sits beside a lens he ground himself, waiting for a comet nobody else expects. \"They said it wouldn't come last time either,\" he says.",
+    text: "Under the eaves, at a hatch open to the winter sky, a young glassmaker waits for a comet nobody else expects. \"They said it wouldn't come last time either,\" he says.",
     lines: {
       take: "Share the cold watch beside him until dawn.",
       joy: "Wrap up, all of you, and wait with him for the comet.",
@@ -90,7 +90,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     },
   },
   Pisces: {
-    text: "Fog has come down so thick that the shore is gone, and the fisher has dropped anchor to wait it out. Somewhere off to one side a harbor bell is ringing. \"I don't mind the fog,\" she says, \"I mind it quiet.\"",
+    text: "The fisher has dropped anchor to wait out a fog so thick the shore is gone, and somewhere a harbor bell is ringing. \"I don't mind the fog,\" she says, \"I mind it quiet.\"",
     lines: {
       take: "Wait in the boat with her until the fog lifts.",
       joy: "Stay aboard, all of you, and talk the whole fog through.",

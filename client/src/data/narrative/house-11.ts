@@ -2,7 +2,7 @@ import type { HouseScenes } from "./shared";
 
 export const HOUSE_11_SCENES: HouseScenes = {
   Aries: {
-    text: "Old friends who plough the hill together are eating at the field's edge, with a pot of stew on the coals and more than they can finish. \"If you're hungry, say so,\" says the woman with the ladle. \"Nobody here reads minds.\"",
+    text: "Old friends ploughing the hill have more stew on the coals than they can finish. \"If you're hungry, say so,\" says the woman with the ladle, \"nobody here reads minds.\"",
     lines: {
       restore: "Ask for a bowl and sit down with them.",
       joy: "Tell them everything you're short of, out loud.",
@@ -10,7 +10,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     },
   },
   Taurus: {
-    text: "Outside the stable at dusk, old farmers who have been friends all their lives sit arguing slowly over whose turn it is to put up the next traveller. They stop when they see you, and wait for you to ask.",
+    text: "Outside the stable at dusk, the old farmers, friends all their lives, argue slowly over whose turn it is to put up the next traveller. They stop and wait for you to ask.",
     lines: {
       restore: "Ask which of them has a bed tonight.",
       joy: "Ask for a bed, and say yes to all the rest.",
@@ -18,7 +18,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     },
   },
   Gemini: {
-    text: "A pair of friends sit at the crossroads mending things for anyone who passes, and both have their eyes on your bag. \"Strap first,\" says one. \"Lock first,\" says the other, and they hold out their hands for it together.",
+    text: "A pair of friends at the crossroads mend things for passers-by, and both hold out their hands for your bag. They cannot agree whether the strap or the lock comes first.",
     lines: {
       restore: "Let them argue over your bag.",
       joy: "Empty your bag on the bench and let them mend it all.",
@@ -26,7 +26,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     },
   },
   Cancer: {
-    text: "A summer squall blows in off the sea, and a fishing crew who grew up together on this quay crawl under their upturned boat on the shingle. There is room for one more if everybody squeezes, and a hand waves you in from under the hull.",
+    text: "A fishing crew who grew up together shelter from a summer squall under their upturned boat on the shingle. There is room if everybody squeezes, and a hand waves you in.",
     lines: {
       restore: "Crawl in under the hull with them.",
       joy: "Crawl in and let the whole crew fuss over you.",
@@ -34,7 +34,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     },
   },
   Leo: {
-    text: "At noon the reapers pass a jug of cold water down the line, a crew who have cut this field together for years. The forewoman says anyone may drink who will admit, out loud, that the heat has beaten them.",
+    text: "A jug of cold water goes down the line of reapers who have cut this field for years. The forewoman lets anyone drink who admits out loud that the heat has beaten them.",
     lines: {
       restore: "Admit the heat has beaten you, and drink.",
       joy: "Admit it to the whole field and take everything they offer.",
@@ -42,7 +42,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     },
   },
   Virgo: {
-    text: "The servants of the big house, friends of many years, eat supper together in the pantry, and the coachman licks his pencil when he sees you at the door. \"Everything you need for the road,\" he says. \"Small things first.\"",
+    text: "Old friends in service eat supper in the pantry, and the coachman licks his pencil when he sees you. \"Everything you need for the road,\" he says, \"small things first.\"",
     lines: {
       restore: "Tell him what you need, and watch him write it down.",
       joy: "Name everything you need, down to the last button.",
@@ -50,7 +50,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     },
   },
   Libra: {
-    text: "The friends crossing the pass together carry every load in common, and at the foot of the climb they unpack everything onto one blanket to share it out again. \"Yours too,\" says the one doing the sharing, nodding at your pack. \"Nobody climbs heavier than anyone else.\"",
+    text: "Friends crossing the pass unpack every load onto one blanket at the foot of the climb, to share it out again. \"Yours too,\" says the one sharing, nodding at your pack.",
     lines: {
       restore: "Set your pack on the blanket and let them share it out.",
       joy: "Unload everything you carry onto the blanket.",
@@ -58,7 +58,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     },
   },
   Scorpio: {
-    text: "Friends who wash together every week in a roofless house by the river have been eyeing your shirt since you came in. \"Hand it over,\" says the eldest. \"We've seen worse, and we'll tell you how much worse.\"",
+    text: "Friends who wash together every week in a roofless house by the river have been eyeing your shirt since you came in. \"Hand it over,\" the eldest says, \"we've seen worse.\"",
     lines: {
       restore: "Take off your shirt and hand it over.",
       joy: "Tip everything in your pack into their washtub.",
@@ -66,7 +66,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     },
   },
   Sagittarius: {
-    text: "The wind on this ridge can knock a grown walker flat, so the herders up here cross it together in a knot, shoulder to shoulder, with the weakest in the middle. \"That's you today,\" says a sunburnt old man. \"Get in.\"",
+    text: "The wind on this ridge can knock a walker flat, so the herders cross it in a knot with the weakest in the middle. \"That's you today,\" says a sunburnt old man.",
     lines: {
       restore: "Step into the middle of the knot.",
       joy: "Take the middle and let them see you all the way down.",
@@ -74,7 +74,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     },
   },
   Capricorn: {
-    text: "Every winter morning the old friends who mend the village wall meet at its gate, beside a chest of coats left there for anyone going out into the cold. The custom is to ask for one aloud, in front of whoever happens to be passing.",
+    text: "Every winter morning the old friends who mend the wall meet at its gate, beside a chest of coats for anyone going out into the cold. The custom is to ask for one aloud.",
     lines: {
       restore: "Ask aloud for a coat.",
       joy: "Ask aloud for whatever in the chest you need.",
@@ -82,7 +82,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     },
   },
   Aquarius: {
-    text: "A club of friends meets in an attic on the coldest evenings to work through problems read aloud from slips of paper, and tonight they have finished early. The chair holds out a blank slip to the stranger on the stairs.",
+    text: "A club of friends meets in an attic on the coldest evenings to work through problems read aloud from slips. Tonight the chair holds out a blank slip to you on the stairs.",
     lines: {
       restore: "Write your trouble down and hand it in.",
       joy: "Fill the slip on both sides and read it out yourself.",
@@ -90,7 +90,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     },
   },
   Pisces: {
-    text: "Where the river runs wide and shallow over the stones, the eel-fishers in their tall boots carry travellers across on their backs. One of them crouches at the edge and pats her shoulders, and her friends on the far bank are already cheering.",
+    text: "Where the river runs wide and shallow, the eel-fishers in tall boots carry travellers across on their backs. One crouches and pats her shoulders as her friends cheer.",
     lines: {
       restore: "Climb on her back and be carried over.",
       joy: "Let them carry you and everything you have across.",
