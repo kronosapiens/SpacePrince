@@ -150,7 +150,7 @@
 }
 @keyframes light-pop {
   0%   { transform: scale(1);    color: var(--gold); }
-  35%  { transform: scale(1.22); color: var(--flash-color, var(--testimony)); }
+  35%  { transform: scale(1.22); color: var(--flash-color); }
   100% { transform: scale(1);    color: var(--gold); }
 }
 

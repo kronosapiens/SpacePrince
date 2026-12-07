@@ -1,5 +1,6 @@
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EncounterContinue } from "@/components/EncounterContinue";
+import { LightStack } from "@/components/LightStack";
 import type { ProjectionChips } from "@/components/Chart";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
 import { NarrativeGuide } from "@/components/NarrativeGuide";
@@ -11,7 +12,6 @@ import { HOUSE_COIN_GLOW } from "@/svg/map-style";
 import { joyPresent, narrativeContext, previewOption, resolveNarrative, visibleOptions, type Selection } from "@/game/narrative";
 import { INSTRUCTION } from "@/copy/instruction";
 import { Instruction } from "@/components/Instruction";
-import { TermText } from "@/components/TermText";
 import { useFirstGuide } from "@/components/useFirstGuide";
 import { describeOptionParts, HOUSE_NAMES, occupantLine, optionLine } from "@/copy/narrative";
 import { newlyCombusted } from "@/game/combust";
@@ -338,19 +338,14 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
             );
           })}
         </div>
-
-        <div className="narrative-light" data-guide="narrative-light">
-          <span className="eyebrow"><TermText text="Light" /></span>
-          <span
-            key={flash?.light ? flash.epoch : "l"}
-            className={`narrative-light-v ${flash?.light ? "anim-light-pop" : ""}`}
-            style={flash?.light ? ({ "--flash-color": "var(--affliction)" } as CSSProperties) : undefined}
-          >
-            {Math.round(run.light)}
-          </span>
-        </div>
       </div>
-      {continueShown && <EncounterContinue className="narrative-continue" onContinue={onClearEncounter} />}
+      <LightStack
+        className="anim-surface-in"
+        light={run.light}
+        pulse={flash?.light ? { epoch: flash.epoch, color: VALENCE_COLOR.Affliction } : null}
+      >
+        {continueShown && <EncounterContinue className="narrative-continue" onContinue={onClearEncounter} />}
+      </LightStack>
     </>
   );
 }

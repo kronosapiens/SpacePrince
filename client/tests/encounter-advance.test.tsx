@@ -94,6 +94,10 @@ const get = (selector: string) => {
   if (!el) throw new Error(`Missing ${selector}`);
   return el;
 };
+// One state per turn dot: filled for a turn taken, ringed for the turn being
+// answered, faint for one to come.
+const dots = () => [...container.querySelectorAll(".turn-dot")].map((dot) =>
+  dot.classList.contains("is-taken") ? "filled" : dot.classList.contains("is-current") ? "ringed" : "faint");
 const { planet: planetPage, verb: verbPage } = GUIDE_COPY.encounter;
 const optionPage = GUIDE_COPY.narrative.option;
 // The page's notes: the encounter's overview box is not one of them.
@@ -122,7 +126,7 @@ describe("encounter advancement", () => {
     mount(prince, false);
     const committed = structuredClone(run);
     expect(container.querySelectorAll(".necessity-opening")).toHaveLength(2);
-    expect(get(".relational-turns-v").textContent).toBe(`0/${encounter.sequence.length}`);
+    expect(dots()).toEqual(encounter.sequence.map(() => "faint"));
     expect(container.querySelector(".relational-continue")).toBeNull();
     expect(container.querySelector(".ps-action")).toBeNull();
     expect(container.querySelector('[data-guide="incoming"]')).toBeNull();
@@ -142,7 +146,7 @@ describe("encounter advancement", () => {
     expect(loadPrince()!.runs[0]).toEqual(committed);
     advanceTime(1);
     expect(container.querySelector(".necessity-opening")).toBeNull();
-    expect(get(".relational-turns-v").textContent).toBe(`0/${encounter.sequence.length}`);
+    expect(dots()).toEqual(encounter.sequence.map(() => "faint"));
     expect(loadPrince()!.numRelationalEncounters).toBe(31);
     expect(container.querySelector("[data-card]")).toBeNull();
     advanceTime(TIMINGS.arrival.guide);
@@ -167,7 +171,7 @@ describe("encounter advancement", () => {
     const { prince, encounter } = entryWipe(64);
     mount(prince, false);
     expect(container.querySelector(".necessity-opening")).toBeNull();
-    expect(get(".relational-turns-v").textContent).toBe(`0/${encounter.sequence.length}`);
+    expect(dots()).toEqual(encounter.sequence.map(() => "faint"));
     expect(container.querySelector(".ps-action")).toBeNull();
     const leave = get(".relational-continue");
     act(() => {
@@ -233,6 +237,7 @@ describe("encounter advancement", () => {
     expect(container.querySelector(".relational-continue")).toBeNull();
     settle();
     expect(document.activeElement).toBe(get(".relational-continue"));
+    expect(dots()).toEqual(["filled"]);
     advanceTime(60_000);
     click(get(".relational"));
     click(get('[data-guide="planet-self-moon"]'));
@@ -295,6 +300,7 @@ describe("encounter advancement", () => {
     expect(container.querySelector(".necessity-opening")).toBeNull();
     expect(container.querySelector(".necessity-arc")).toBeNull();
     expect(loadPrince()!.runs[0]!.encounter).toMatchObject({ turnIndex: 1 });
+    expect(dots()).toEqual(["filled", "ringed"]);
     expect(loadPrince()!.numRelationalEncounters).toBe(64);
   });
 

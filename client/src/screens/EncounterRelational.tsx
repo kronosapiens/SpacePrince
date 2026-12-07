@@ -1,5 +1,6 @@
-import { type CSSProperties, useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Chart } from "@/components/Chart";
+import { LightStack, TurnDots } from "@/components/LightStack";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
 import { RelationalGuide } from "@/components/RelationalGuide";
 import { ACTION_NAME, ACTION_VERB, MOVE_OWNER } from "@/copy/encounter";
@@ -117,6 +118,9 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
         )
       : null;
   const settled = encounter.resolved && !animation && !openingActive;
+  // A turn is being answered until the encounter resolves and its last playback
+  // ends.
+  const answering = !encounter.resolved || !!animation;
   const displayedRunLight = animation?.runningLight ?? run.light;
   const lightFlashEpoch = animation?.lightFlashEpoch ?? 0;
   // Tint each Light flash with the color of the planet resolving on that
@@ -527,106 +531,6 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
             </span>
           </div>
         </div>
-        <div className="relational-turnbar" data-guide="turn-bar">
-          {/* The sentence is the caption that teaches the marks — the ring's
-              colour and the bites on the candidates say the same thing wordlessly,
-              and nothing else says which of them is Saturn. Once the encounter
-              settles the slot holds the way out instead. */}
-          <div className="relational-announce">
-            {openingActive ? (
-              <p className="relational-announce-line">
-                <span style={{ color: NEUTRAL.gold }}>Necessity</span> settles
-              </p>
-            ) : settled ? (
-              <EncounterContinue className="relational-continue" onContinue={onClearEncounter} />
-            ) : displayOpponentTurn && displayOpponentAction && (
-              // Keyed by turn, so each turn's move fades in rather than replacing
-              // the last in the frame its playback ends.
-              <p key={displayTurnIndex} className="relational-announce-line anim-announce-in" data-guide="opponent-move">
-                {MOVE_OWNER}{" "}
-                <span style={{ color: PLANET_PRIMARY[displayOpponentTurn] }}>
-                  {displayOpponentTurn}
-                </span>{" "}
-                <span style={{ color: VALENCE_COLOR[displayOpponentAction] }}>
-                  {ACTION_VERB[displayOpponentAction]}
-                  {displayOpponentAmount != null && ` ${displayOpponentAmount}`}
-                </span>
-              </p>
-            )}
-          </div>
-          <div className="relational-readouts">
-            {/* Position in the encounter's turn sequence. Unlike Light this has
-                a real denominator — the sequence length — so a fraction states it
-                exactly rather than inventing a ceiling. Live, the numerator is the
-                turn being answered; settled, it is the turns actually taken, so an
-                encounter that ended early (every opposing planet combust before
-                the sequence ran out) reads 2 of 3 rather than 3 of 3.
-                Rejected: a row of pips, filled per turn spent and ringed on the
-                current one. They separated spent / current / remaining, which a
-                fraction cannot, but at three turns that distinction bought little
-                and cost the strip a second visual language — the pips carried no
-                baseline of their own, so they could not sit with the type beside
-                them. */}
-            <div className="relational-turns">
-              <span className="eyebrow">Turn</span>
-              <span className="relational-turns-v">
-                {encounter.resolved && !animation
-                  ? displayTurnIndex
-                  : Math.min(displayTurnIndex + 1, encounter.sequence.length)}
-                <span className="relational-turns-sep">/</span>
-                {encounter.sequence.length}
-              </span>
-            </div>
-            {/* The score, plainly. Light has no upper bound, so the numeral is
-                the one rendering that invents nothing: no denominator, no ceiling,
-                nothing to decode. It reads the same here as on the narrative
-                screen.
-                Rejected: the doublings track (a tick per doubling banked plus a
-                bar for the run at the current one, `game/light-scale.ts`). It also
-                implied no ceiling, but it stated the score in a code that had to
-                be learned before it said anything, and the bar read as progress
-                toward a maximum regardless — the exact misread it was built to
-                avoid. */}
-            <div className="relational-light">
-              <span className="eyebrow"><TermText text="Light" /></span>
-              <span
-                className="relational-light-v"
-                style={
-                  lightFlashColor
-                    ? ({ "--flash-color": lightFlashColor } as CSSProperties)
-                    : undefined
-                }
-              >
-                {/* The per-beat gain pulse — the only feedback that Light moved
-                    during resolution, tinted by the planet resolving on it. */}
-                {lightFlashEpoch > 0 && (
-                  <span
-                    key={lightFlashEpoch}
-                    className="relational-light-flash anim-light-flash"
-                    aria-hidden
-                  />
-                )}
-                <span
-                  key={`n-${lightFlashEpoch}`}
-                  className={
-                    lightFlashEpoch > 0
-                      ? "relational-light-n anim-light-pop"
-                      : "relational-light-n"
-                  }
-                >
-                  {Math.round(displayedRunLight)}
-                </span>
-                {/* What the indicated gesture would add. */}
-                {projectedLight && (
-                  <span className="relational-light-delta" data-guide-part style={{ color: projectedLight.color }}>
-                    +{projectedLight.value}
-                  </span>
-                )}
-              </span>
-            </div>
-          </div>
-        </div>
-
         <div className="relational-side" data-guide="chart-other">
           <div className="relational-side-label">Other</div>
           <Chart
@@ -670,6 +574,45 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
           />
         </div>
       </div>
+      <LightStack
+        guide="turn-bar"
+        light={displayedRunLight}
+        gain={projectedLight}
+        pulse={lightFlashColor ? { epoch: lightFlashEpoch, color: lightFlashColor } : null}
+        // Position in the encounter's turn sequence, one dot per turn. Live, the
+        // ring is the turn being answered; settled, the filled dots are the turns
+        // actually taken, so an encounter that ended early (every opposing planet
+        // combust before the sequence ran out) leaves its unused turns faint.
+        // Dots rather than a fraction: an encounter runs one to seven turns by
+        // map, enough that spent, current and to come are worth telling apart,
+        // and the dots sit on a row of their own rather than beside type.
+        above={<TurnDots turns={encounter.sequence.length} taken={displayTurnIndex} answering={answering} />}
+      >
+        {/* The sentence is the caption that teaches the marks — the ring's
+            colour and the bites on the candidates say the same thing wordlessly,
+            and nothing else says which of them is Saturn. Once the encounter
+            settles the slot holds the way out instead. */}
+        {openingActive ? (
+          <p className="relational-announce-line">
+            <span style={{ color: NEUTRAL.gold }}>Necessity</span> settles
+          </p>
+        ) : settled ? (
+          <EncounterContinue className="relational-continue" onContinue={onClearEncounter} />
+        ) : displayOpponentTurn && displayOpponentAction && (
+          // Keyed by turn, so each turn's move fades in rather than replacing
+          // the last in the frame its playback ends.
+          <p key={displayTurnIndex} className="relational-announce-line anim-announce-in" data-guide="opponent-move">
+            {MOVE_OWNER}{" "}
+            <span style={{ color: PLANET_PRIMARY[displayOpponentTurn] }}>
+              {displayOpponentTurn}
+            </span>{" "}
+            <span style={{ color: VALENCE_COLOR[displayOpponentAction] }}>
+              {ACTION_VERB[displayOpponentAction]}
+              {displayOpponentAmount != null && ` ${displayOpponentAmount}`}
+            </span>
+          </p>
+        )}
+      </LightStack>
 
       {devAnimationControls && (
         <DevAnimationPanel

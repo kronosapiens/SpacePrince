@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import type { GameLayoutContext } from "./GameLayout";
 import { BeginButton } from "@/components/BeginButton";
+import { LightStack } from "@/components/LightStack";
 import { MapDiagram } from "@/components/MapDiagram";
 import { MapGuide } from "@/components/MapGuide";
 import { INSTRUCTION } from "@/copy/instruction";
@@ -161,12 +162,19 @@ export function MapScreen() {
         <div className="map-index">
           <span className="map-index-v">{ROMAN[mapIndex]}</span>
         </div>
-        {waiting && <BeginButton onClick={cross} disabled={openingActive}>{MAP_COPY.continue}</BeginButton>}
+      </div>
+      {/* Light holds still through a crossing; only Continue leaves with the map. */}
+      <LightStack className="anim-surface-in" light={run.light}>
+        {waiting && (
+          <BeginButton className={crossing === "close" ? "anim-crossing-close" : ""} onClick={cross} disabled={openingActive}>
+            {MAP_COPY.continue}
+          </BeginButton>
+        )}
         {/* New Run waits until every queued card, the run's star among them, has closed. */}
         {runOver && !card && (
           <BeginButton className="anim-announce-in" onClick={beginNew}>{MAP_COPY.newRun}</BeginButton>
         )}
-      </div>
+      </LightStack>
     </>
   );
 }

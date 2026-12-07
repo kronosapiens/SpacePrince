@@ -295,17 +295,17 @@ describe("encounter interactions", () => {
     focus(testimony);
     expect(get(testimony).classList.contains("is-previewed")).toBe(true);
     const expected = resolveTurn(run, prince.chart, "Moon", "Testimony", () => 0)!;
-    expect(get(".relational-light-delta").textContent).toBe(`+${expected.log.lightGain}`);
+    expect(get(".light-readout-delta").textContent).toBe(`+${expected.log.lightGain}`);
     expect(get(otherIncoming).querySelectorAll(".invite-ring circle").length)
       .toBe(getEffectiveStats(prince.chart, "Moon").testimony / 12);
     hover(affliction);
     expect(get(affliction).classList.contains("is-previewed")).toBe(true);
     leave(affliction);
     expect(get(testimony).classList.contains("is-previewed")).toBe(true);
-    expect(get(".relational-light-delta").textContent).toBe(`+${expected.log.lightGain}`);
+    expect(get(".light-readout-delta").textContent).toBe(`+${expected.log.lightGain}`);
     act(() => (get(testimony) as HTMLElement).blur());
     expect(container.querySelector(otherIncoming)).toBeNull();
-    expect(container.querySelector(".relational-light-delta")).toBeNull();
+    expect(container.querySelector(".light-readout-delta")).toBeNull();
     expect(onCommitTurn).not.toHaveBeenCalled();
   });
 
@@ -361,15 +361,15 @@ describe("encounter interactions", () => {
     click(moon);
     hover(affliction);
     click(mars);
-    expect(container.querySelector(".relational-light-delta")).toBeNull();
+    expect(container.querySelector(".light-readout-delta")).toBeNull();
     hover(testimony);
     click('[aria-label="Study Mars"]');
-    expect(container.querySelector(".relational-light-delta")).toBeNull();
+    expect(container.querySelector(".light-readout-delta")).toBeNull();
     click('[aria-label="Study Mars"]');
     hover(testimony);
     encounter.turnIndex = 1;
     render();
-    expect(container.querySelector(".relational-light-delta")).toBeNull();
+    expect(container.querySelector(".light-readout-delta")).toBeNull();
     expect(onCommitTurn).not.toHaveBeenCalled();
   });
 

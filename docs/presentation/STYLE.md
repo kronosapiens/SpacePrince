@@ -298,7 +298,7 @@ Also the instruction line, the figures in the readouts, the buttons (Begin, Cont
 
 ### Titles and labels: Almendra SC
 
-For the wordmark, the titles of panels and cards, and the eyebrows (Self, Other, Turn, Light, Ruler).
+For the wordmark, the titles of panels and cards, and the eyebrows (Self, Other, Light, Ruler).
 
 - **Weight:** 400 (Regular) only.
 - The eyebrows are written in mixed case and take the face's own small capitals, with no `text-transform`; sizes in the stylesheets.
@@ -330,7 +330,7 @@ No text the player reads is set in Inter.
 - No text on a planetary color.
   Text rests on neutral.
 - Avoid blockbuster game-UI text registers — no "+3 PERMISSION", "Level Up!", or HP-bar flourishes.
-  Restrained functional chrome (a Light readout, the turn fraction) is permitted where it does necessary work; see [SCREENS.md §3.7](SCREENS.md#37-chrome).
+  Restrained functional chrome (a Light readout, the turn dots) is permitted where it does necessary work; see [SCREENS.md §3.7](SCREENS.md#37-chrome).
 
 ---
 
@@ -560,7 +560,7 @@ The styles tighten at 1399px wide or 850px tall and below (`client/src/style/tok
 
 - The encounter screen places the player's chart on the left and the right-hand slot (the other chart, or the narrative column) on the right.
   The two charts face each other horizontally.
-- The map screen puts the diagram beside the chart with air around it; chrome lives at the top.
+- The map screen puts the diagram beside the chart with air around it; the instruction sits at the top, and Light with its button row at the bottom centre.
 - Chart wheels render at full proportion per §11.
 
 ### Mobile portrait (deferred)
