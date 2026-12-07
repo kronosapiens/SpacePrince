@@ -2,7 +2,7 @@ import type { HouseScenes } from "./shared";
 
 export const HOUSE_09_SCENES: HouseScenes = {
   Aries: {
-    text: "On the first night of spring, a mountain town at the end of the road leaps its bonfire, oldest first and children last, because the children go highest. Strangers are welcome to jump. The fire has been built up since sunset.",
+    text: "A mountain town at the end of the road leaps its spring bonfire, oldest first and children last, because the children go highest. Strangers are welcome to jump.",
     lines: {
       restore: "Take a run at the fire and jump.",
       joy: "Jump the fire again and again, once for each of you.",
@@ -10,7 +10,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     },
   },
   Taurus: {
-    text: "In the valley of the bull, pilgrims walk the last stretch to the shrine backwards, uphill through the freshly sown fields. The cowherds do it at a run. Their grandmothers do it carrying baskets.",
+    text: "The last stretch to the shrine in the valley of the bull is walked backwards, uphill through new-sown fields. Cowherds do it at a run, their grandmothers with baskets.",
     lines: {
       restore: "Turn round and start up the hill backwards.",
       joy: "Walk backwards to the top, and guide your company up.",
@@ -18,7 +18,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     },
   },
   Gemini: {
-    text: "At the school on the twin hills, every newcomer argues one side of the morning's question against the students, who argue for sport. \"Pick a side,\" says the boy who keeps the list. \"You'll be given the other one.\"",
+    text: "At the school on the twin hills, newcomers argue against students who do it for sport. \"Pick a side,\" a boy with a list tells you, \"and you'll be given the other one.\"",
     lines: {
       restore: "Stand up in the hall and argue the side you're given.",
       joy: "Argue every side in turn, one for each of your company.",
@@ -26,7 +26,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     },
   },
   Cancer: {
-    text: "On a shore at the other end of the sky, midsummer is kept by standing in the sea all morning, as still as the sun. The water is waist-deep and colder than it looks. Mothers stand in it with babies on their hips.",
+    text: "Midsummer on a shore at the other end of the sky is kept by standing waist-deep in the cold sea all morning, as still as the sun. Mothers do it with babies on their hips.",
     lines: {
       restore: "Wade out to your waist and stand with them.",
       joy: "Stand until noon, all of you in a row.",
@@ -34,7 +34,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     },
   },
   Leo: {
-    text: "Pilgrims to the shrine in the red desert set out at noon, when the sun is highest, though it lies half a day past the last shade. \"Anyone can go at dawn,\" says a woman with a burnt nose, tying on her sandals.",
+    text: "Pilgrims set out at noon for the shrine in the red desert, half a day past the last shade. \"Anyone can go at dawn,\" says a woman with a burnt nose, tying on her sandals.",
     lines: {
       restore: "Tie on your sandals and walk with her at noon.",
       joy: "Walk the whole way at noon, leading your company.",
@@ -42,7 +42,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     },
   },
   Virgo: {
-    text: "The herb-gatherers on the green moon eat nothing on gathering day but what they can name, and a guest eats by the same rule. Every leaf here has three names, and they want all three. By midday the gatherers are chewing happily and the guests are not.",
+    text: "A guest on the green moon keeps the herb-gatherers' rule: eat nothing you cannot name, by all three of its names. By midday only the gatherers are chewing.",
     lines: {
       restore: "Go out gathering with them, by their rule.",
       joy: "Keep the rule until dark, and name enough for everyone.",
@@ -50,7 +50,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     },
   },
   Libra: {
-    text: "In a town of windmills a long crossing away, everyone you pass gets the full greeting, with a bow in the middle and a question at the end. The vintage is in, and the street is shoulder to shoulder. Each person you meet waits for you to finish.",
+    text: "In a town of windmills a long crossing away, everyone you pass gets the full greeting, a bow in the middle and a question at the end. The street is shoulder to shoulder.",
     lines: {
       restore: "Make your way up the street, greeting as you go.",
       joy: "Greet the whole street in full, for all your company.",
@@ -58,7 +58,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     },
   },
   Scorpio: {
-    text: "At the shrine in the black marshes, each pilgrim lets the keeper's old grass snake wind once around their wrist. The children of the marsh do it laughing and ask to go again. \"He's never bitten anyone,\" the keeper says, \"that I know of.\"",
+    text: "Each pilgrim to the black marshes lets the keeper's old grass snake wind once around their wrist. \"He's never bitten anyone,\" the keeper says, \"that I know of.\"",
     lines: {
       restore: "Hold out your wrist and let the snake wind round.",
       joy: "Bring your whole company to hold out their wrists.",
@@ -66,7 +66,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     },
   },
   Sagittarius: {
-    text: "Out on the great plain, the herders end the autumn drive by putting each traveler on one of the young horses, in a ring, with everyone up on the fence. Nobody stays on long. \"Hold the mane, not the ears,\" an old herder calls down to you.",
+    text: "Out on the great plain the herders end the autumn drive by putting each traveler on a young horse in the ring, with everyone up on the fence. Nobody stays on long.",
     lines: {
       restore: "Climb on and stay up as long as you can.",
       joy: "Ride every young horse in the ring, for all your company.",
@@ -74,7 +74,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     },
   },
   Capricorn: {
-    text: "The monastery on the far peak can be reached in midwinter only by the goat path, while the snow holds it together. \"The goats do it before breakfast,\" says the girl who leads visitors up. \"Most people take the day.\"",
+    text: "Only the goat path reaches the monastery on the far peak, while the snow holds it together. \"The goats do it before breakfast,\" says the girl who leads visitors up.",
     lines: {
       restore: "Follow her up the goat path.",
       joy: "Climb all the way, and break the trail for the rest.",
@@ -82,7 +82,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     },
   },
   Aquarius: {
-    text: "On a far cold world, the pilgrims cut a hole in the ice of the holy lake at the new year and go under one by one. The old men climb out laughing and steaming, and the visitors climb out quieter.",
+    text: "Through a hole in the ice of a far world's holy lake, the pilgrims go under one by one at the new year. The old men climb out laughing and steaming, the visitors quieter.",
     lines: {
       restore: "Take your turn and go under the ice.",
       joy: "Go under again for each of your company.",
@@ -90,7 +90,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     },
   },
   Pisces: {
-    text: "On a far island the pilgrims sing the thaw in from dusk to dawn, in a language nobody speaks any more. The old women know every word and sing loudest, and nobody stops for a stranger to catch up.",
+    text: "On a far island the pilgrims sing the thaw in all night, in a language nobody speaks any more. The old women sing loudest, and nobody stops for a stranger to catch up.",
     lines: {
       restore: "Sit among them and sing what you can catch.",
       joy: "Sing the whole night through with all your company.",
