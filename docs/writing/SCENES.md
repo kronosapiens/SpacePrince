@@ -9,7 +9,8 @@ The [narrative voice research](../research/NARRATIVE_VOICE.md) retains the sourc
 
 ## The format
 
-A scene is a setting of two or three sentences and one line per option.
+A scene is a setting and one line per option.
+The setting is at most two sentences and 172 characters, which the house screen shows as three rows of text at 1440×900.
 Every house has two options and a house with a joy a third, so a scene has two or three lines.
 The options and their amounts come from the house's row ([ENCOUNTERS.md §2](../mechanics/ENCOUNTERS.md#2-the-twelve-houses)); the scene supplies only the words, and the screen sets each option's amounts beside its line.
 A Prince meets the same scene on every visit to a house.
@@ -120,7 +121,7 @@ Three scenes of the accepted shape, with each line's aside as the screen shows i
 
 **V · Creativity in Gemini**
 
-> Two sisters are teaching a hall of talking birds a song, one verse each, and the birds keep singing both verses at once.
+> Two sisters teach a hall of talking birds a song, a verse each, and the birds keep singing both at once.
 > "It wants a third voice," the elder says, "to keep us apart."
 
 - Sing the middle part. *Expend 48 Light · Ease 24 on a chosen planet*
@@ -129,17 +130,15 @@ Three scenes of the accepted shape, with each line's aside as the screen shows i
 
 **VII · Relationships in Capricorn**
 
-> On the longest night the gatekeeper opens for anyone who hands her a grudge, and a basketful sits by her stove: a bent nail, a letter, half a ring.
-> "They burn well," she says.
-> "Yours looks dry."
+> On the longest night the gatekeeper opens for anyone who hands her a grudge for her stove: a bent nail, a letter, half a ring.
+> "Yours looks dry," she says.
 
 - Hand it over for the one still out in the dark. *−12 Press on a chosen planet · call it back half restored*
 - Hand yours over and come in to the fire. *−12 Press on a chosen planet · restore it in full*
 
 **VI · Labor in Leo**
 
-> It is noon in high summer, and the baker's ovens cannot go out before the feast.
-> The boy who feeds them has fainted in the yard, and she puts his shovel in your hands.
+> The boy who feeds the baker's ovens faints in the heat before the feast, and she puts his shovel in your hands.
 > "It bites," she says, "and then you learn to bite back."
 
 - Feed the ovens until the bread is out. *Press 24 on a chosen planet · +12 Press*

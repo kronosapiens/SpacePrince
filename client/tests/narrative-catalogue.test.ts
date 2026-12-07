@@ -8,7 +8,7 @@ import { BASE_PRINCE, chartFor, stateFor, type Condition, type Occupancy } from 
 const CONDITIONS: Condition[] = ["clean", "injured", "near combustion", "one lit"];
 
 describe("narrative catalogue", () => {
-  it("holds one scene for each house–sign pair, with a line for each of its house's options", () => {
+  it("holds one scene for each house–sign pair, with a line for each of its house's options and a setting of at most 172 characters", () => {
     expect(NARRATIVE_SCENARIOS).toHaveLength(144);
     expect(new Set(NARRATIVE_SCENARIOS.map((s) => s.scenarioId)).size).toBe(144);
     for (const house of HOUSES) for (const sign of SIGNS) {
@@ -16,6 +16,8 @@ describe("narrative catalogue", () => {
       const [scene, ...rest] = SCENARIOS_BY_HOUSE[house.num]!.filter((s) => s.sign === sign);
       expect(rest, label).toEqual([]);
       expect(scene!.text.trim(), label).not.toBe("");
+      // 172 characters stands in for three rendered lines on the house screen at 1440×900.
+      expect(scene!.text.length, label).toBeLessThanOrEqual(172);
       expect(Object.keys(scene!.lines).sort(), label).toEqual(HOUSE_OPTIONS[house.num - 1]!.map((o) => o.id).sort());
       for (const line of Object.values(scene!.lines)) expect(line.trim(), label).not.toBe("");
       expect(pickScenario(house.num, sign, [scene!.scenarioId], () => 0.5), label).toBe(scene);
