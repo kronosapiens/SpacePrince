@@ -459,7 +459,7 @@ Renders the Sephirot-pattern node graph from [MAP.md](../mechanics/MAP.md) again
 Two content types, distinguished by shape and fill.
 Both share the same outer disc footprint so the diagram reads as one network of nodes; the *content inside* the disc tells you what kind of beat it is.
 
-- **Relational node:** thin disc-ring outline plus an eight-pointed star inside, filled with the color of the encounter's **ruler** (§4.3).
+- **Relational node:** thin disc-ring outline plus a twelve-pointed star inside, filled with the color of the encounter's **ruler** (§4.3).
   The star extends slightly past the disc rim.
   Reads as *"another chart waits here, anchored by [planet]."*
 - **Narrative node:** filled disc in the color of the house's fixed game ruler (§4.5).

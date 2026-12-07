@@ -1,5 +1,6 @@
 import { HOUSE_BORDER, HOUSE_NUMERAL, NODE_R } from "@/svg/map-style";
 import { NEUTRAL } from "@/svg/palette";
+import { useTuning } from "@/svg/tuning";
 
 interface HouseCoinProps {
   house: number;
@@ -12,14 +13,21 @@ interface HouseCoinProps {
 
 /** Shared SVG geometry, centered at the origin in map units. */
 export function HouseCoin({ house, color, opacity = 1, fillOpacity = opacity, strokeWidth = 1.8, guideId }: HouseCoinProps) {
+  const { houseVesicaCircleCount: count, houseVesicaOffset: offset, houseVesicaStroke } = useTuning();
   return (
     <>
       <circle r={NODE_R} data-guide={guideId}
         fill={color} fillOpacity={fillOpacity}
         stroke={color} strokeOpacity={opacity} strokeWidth={strokeWidth} />
-      <circle r={HOUSE_BORDER.rimR} fill="none"
-        stroke={NEUTRAL.void} strokeOpacity={opacity}
-        strokeWidth={HOUSE_BORDER.stroke} style={{ pointerEvents: "none" }} />
+      {/* The first circle sits straight up, so any count stays upright. */}
+      <g fill="none" stroke={NEUTRAL.void} strokeOpacity={opacity}
+        strokeWidth={houseVesicaStroke} style={{ pointerEvents: "none" }}>
+        {Array.from({ length: count }, (_, i) => {
+          const angle = (i / count) * 2 * Math.PI;
+          return <circle key={i} r={HOUSE_BORDER.rimR - offset}
+            cx={offset * Math.sin(angle)} cy={-offset * Math.cos(angle)} />;
+        })}
+      </g>
       <text textAnchor="middle" dominantBaseline="central"
         fontSize={HOUSE_NUMERAL.size} fill={NEUTRAL.void} fillOpacity={opacity}
         fontFamily="'Cormorant Garamond', Garamond, serif" fontWeight={700}

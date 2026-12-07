@@ -24,6 +24,16 @@ export const HOUSE_BORDER = {
   stroke: 1,
 } as const;
 
+// The vesica of the chart's ground, engraved on the house coin. Each circle's
+// far edge lands on `HOUSE_BORDER.rimR`, so the offset alone sets the width of
+// the band and the clear centre it leaves the numeral (`rimR - 2 * offset`).
+// 3.5 is the widest band the widest numeral, VIII, still sits inside.
+export const HOUSE_VESICA = {
+  circleCount: 6,
+  offset: 3.5,
+  stroke: 0.5,
+} as const;
+
 // The house's Roman numeral on the coin.
 export const HOUSE_NUMERAL = {
   size: 19,
