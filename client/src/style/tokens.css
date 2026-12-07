@@ -87,10 +87,6 @@
   --chart-label-gap: 24px;
   /* How far the encounter's SELF and OTHER labels step down toward the wheels. */
   --relational-chrome-shift: 8px;
-  /* The turn bar's middle against the wheels' bottom edge; positive is below
-     it. Set so the Other's move stands as far from the wheels' centre line as
-     the ruler's name does above. */
-  --relational-turnbar-shift: 5px;
   /* The ruler bar above the wheels: how far it stands off their top edge
      (negative reaches down between them), and the gap between its lines. */
   --relational-rulerbar-clearance: -34px;
@@ -104,14 +100,24 @@
   --music-parts-gap: 16px 28px;
   --music-part-size: 12px;
 
+  /* Light and the button row under it (`.light-stack`): how far the stack's
+     bottom sits below the wheels' bottom edge, the gap between its rows, the
+     button row's height whether or not it holds a button, and the turn dots. */
+  --light-stack-offset: 51px;
+  --light-stack-gap: 9px;
+  --light-stack-row-height: 44px;
+  --turn-dot-radius: 3.5px;
+  --turn-dot-gap: 11px;
+  --turn-dot-faint-opacity: 0.35;
+
   --narrative-coin-size: clamp(80px, 12svh, 120px);
   --narrative-heading-split: 40%;
   --narrative-heading-gap: 28px;
-  --narrative-gap: 20px;
+  --narrative-gap: 16px;
+  /* Each option's padding above and below. */
+  --narrative-option-pad-block: 10px;
   /* Each side of the narrative column's content. */
   --narrative-inset: 36px;
-  /* How far the house screen's Continue sits above the encounter's line. */
-  --narrative-continue-lift: 12px;
 
   /* Chart casting */
   --mint-framing-width: 600px;
@@ -168,7 +174,6 @@
     --mint-framing-gap: 16px;
     --narrative-coin-size: 80px;
     --narrative-heading-gap: 24px;
-    --narrative-gap: 16px;
   }
 }
 

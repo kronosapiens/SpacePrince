@@ -49,6 +49,8 @@
 
 /* The player's chart holds the left column; the current activity sits beside it. */
 .chart-layout {
+  /* The wheels' size, for chrome placed against their bottom edge. */
+  --wheel: min((100vw - 2 * var(--chart-pad-inline) - var(--chart-gap)) / 2, 100svh - 2 * var(--chart-pad-block));
   position: relative;
   overflow-x: clip;
   z-index: 1;
@@ -141,10 +143,6 @@
   text-decoration-thickness: 2px;
 }
 .begin-btn:disabled { opacity: 0.45; cursor: not-allowed; text-shadow: none; }
-/* An encounter's Continue sits in a line of chrome: the negative margin
-   cancels its block padding, so it keeps its touch area without growing the
-   line. */
-.encounter-continue { padding-block: 8px; margin-block: -8px; }
 
 /* ── Title ─────────────────────────────────────────────────────────────── */
 
@@ -501,6 +499,93 @@
   cursor: default;
 }
 
+/* ── Light ─────────────────────────────────────────────────────────────── */
+
+/* Light and the button row under it, fixed at the bottom centre of the window
+   and offset from the wheels' bottom edge, so Light stands at one height on
+   every screen. The stack overlaps the wheels' bottom edges, so only its
+   content-sized children take clicks. */
+.light-stack {
+  position: fixed;
+  inset: auto 0 calc((100svh - var(--wheel)) / 2 - var(--light-stack-offset));
+  z-index: 2;
+  width: max-content;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--light-stack-gap);
+  pointer-events: none;
+}
+.light-stack > * { pointer-events: auto; }
+/* One height whether or not it holds a button, so Light never moves. */
+.light-stack-row {
+  height: var(--light-stack-row-height);
+  display: flex;
+  align-items: center;
+}
+.light-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+/* Anchors the gain pulse, which is absolutely positioned behind the digits. */
+.light-readout-v { position: relative; }
+.light-readout-n {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+}
+/* The previewed gain appends beside the centered total without participating
+   in its width, so appearing and disappearing never recenter the readout. */
+.light-readout-delta {
+  position: absolute;
+  left: 100%;
+  bottom: 0;
+  z-index: 1;
+  font-size: 0.6em;
+  margin-left: 0.34em;
+  white-space: nowrap;
+}
+/* Pulse — a wash behind the number, replayed per beat in the colour the screen
+   passes. */
+.light-readout-flash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--flash-color) 0%, transparent 68%);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.turn-dots {
+  display: block;
+  width: calc(var(--turns) * (2 * var(--turn-dot-radius) + var(--turn-dot-gap)));
+  height: calc(2 * var(--turn-dot-radius));
+  overflow: visible;
+}
+.turn-dot {
+  r: var(--turn-dot-radius);
+  fill: var(--mist);
+  opacity: var(--turn-dot-faint-opacity);
+}
+.turn-dot.is-taken { fill: var(--bone); opacity: 1; }
+.turn-dot.is-current {
+  fill: none;
+  stroke: var(--bone);
+  stroke-width: var(--stroke-light);
+  opacity: 1;
+}
+@media (max-width: 899px) {
+  /* The page scrolls here, so the stack follows the screen's content in the flow. */
+  .light-stack { position: static; grid-column: 1; }
+  .relational > .light-stack { grid-row: 2; }
+}
+
 /* ── Map ──────────────────────────────────────────────────────────────── */
 
 .map-content {
@@ -599,44 +684,14 @@
 .relational-bands.is-self  { left: 0; }
 .relational-bands.is-other { right: 0; }
 .relational-bands .planet-band.is-current { transition-duration: 80ms; }
-.relational-turnbar {
-  position: absolute;
-  inset: auto 0 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  z-index: 2;
-  pointer-events: none;
-}
-.relational-turnbar > * { pointer-events: auto; }
-.relational-announce {
-  display: flex;
-  justify-content: center;
-  font-size: var(--relational-prose-size);
-  min-height: 34px;
-}
 .relational-announce-line {
   margin: 0;
   font-family: var(--serif);
+  font-size: var(--relational-prose-size);
   letter-spacing: 0.01em;
   color: var(--bone);
   text-align: center;
 }
-/* Continue takes the move line's place at the line's size, so the slot keeps
-   its height. */
-.relational-continue {
-  font-size: inherit;
-  line-height: inherit;
-}
-.relational-readouts {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px 36px;
-}
-.relational-turns,
 .relational-ruler {
   display: flex;
   align-items: baseline;
@@ -657,11 +712,6 @@
   pointer-events: none;
 }
 .relational-rulerbar > * { pointer-events: auto; }
-@media (min-width: 900px) {
-  /* The turn bar straddles the wheels' bottom edge: the Other's move in the
-     corner between the wheels, the turn and Light under it. */
-  .relational-turnbar { transform: translateY(calc(50% + var(--relational-turnbar-shift))); }
-}
 .relational-rule {
   margin: 0;
   font-family: var(--serif);
@@ -717,17 +767,9 @@
   color: var(--mist);
   font-weight: 400;
 }
-.relational-light {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  z-index: 3;
-}
 /* Readouts share a type scale and tabular figures as their values change. */
-.relational-turns-v,
-.relational-light-v,
+.light-readout-v,
 .relational-ruler-v,
-.narrative-light-v,
 .prince-light-v {
   font-family: var(--serif);
   font-size: var(--readout-size);
@@ -737,48 +779,9 @@
   letter-spacing: 0.02em;
   font-feature-settings: "tnum";
 }
-.relational-light-v,
-.narrative-light-v,
+.light-readout-v,
 .prince-light-v,
 .prince-light .eyebrow { color: var(--gold); }
-/* Anchors the gain pulse, which is absolutely positioned behind the digits. */
-.relational-light-v { position: relative; }
-/* The denominator is context, not the reading — the turn you are on is. */
-.relational-turns-sep {
-  color: var(--mist);
-  margin: 0 0.12em;
-}
-.relational-light-n {
-  position: relative;
-  z-index: 1;
-  display: inline-block;
-}
-/* The previewed gain appends beside the centered total without participating
-   in its width, so appearing and disappearing never recenter the readout. */
-.relational-light-delta {
-  position: absolute;
-  left: 100%;
-  bottom: 0;
-  z-index: 1;
-  font-size: 0.6em;
-  margin-left: 0.34em;
-  white-space: nowrap;
-}
-/* Gain pulse — a wash behind the number, replayed per resolution beat and
-   tinted by the planet resolving on it. */
-.relational-light-flash {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1.8em;
-  height: 1.8em;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--flash-color, var(--testimony)) 0%, transparent 68%);
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 0;
-}
 
 /* Stats panel — an HTML card inside an SVG <foreignObject> (client study chrome,
    not the on-chain artifact, so HTML-in-SVG is fine; see STYLE.md). The browser
@@ -1009,12 +1012,10 @@
 @media (max-width: 899px) {
   .relational-bands { width: 8px; }
   .relational-rulerbar { gap: 4px; }
-  .relational-light,
+  .light-readout,
   .relational-ruler { gap: 6px; }
-  .relational-turns-v,
-  .relational-light-v,
+  .light-readout-v,
   .relational-ruler-v,
-  .narrative-light-v,
   .prince-light-v { font-size: var(--mobile-readout-size); }
   .relational-rule { font-size: 19px; }
   .relational-opening { font-size: 19px; }
@@ -1022,24 +1023,6 @@
 
 /* ── Narrative ─────────────────────────────────────────────────────────── */
 
-.narrative-light {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 18px;
-}
-/* Continue sits at the centre of the screen's foot. With no lift it is level
-   with the encounter's: 17px above the wheel's bottom edge. */
-.narrative-continue {
-  --wheel: min((100vw - 2 * var(--chart-pad-inline) - var(--chart-gap)) / 2, 100svh - 2 * var(--chart-pad-block));
-  position: fixed;
-  inset: auto 0 calc((100svh - var(--wheel)) / 2 - 8px + var(--narrative-continue-lift));
-  z-index: 2;
-  width: fit-content;
-  margin: 0 auto;
-}
 .narrative-column {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1108,7 +1091,7 @@
   align-items: baseline;
   gap: 18px;
   text-align: left;
-  padding: 16px 6px 16px 14px;
+  padding: var(--narrative-option-pad-block) 6px var(--narrative-option-pad-block) 14px;
   border-bottom: 1px solid rgba(232, 226, 212, 0.12);
   transition: background 220ms ease;
   font-family: var(--serif);
@@ -1176,12 +1159,6 @@
     padding-inline: 0;
     overflow: visible;
   }
-  /* The page scrolls here, so Continue follows the column in the flow. */
-  .narrative-continue { position: static; grid-column: 1; }
-}
-
-@media (min-width: 900px) and (max-width: 1399px), (min-width: 900px) and (max-height: 850px) {
-  .narrative-light { margin-top: 0; }
 }
 
 /* ── Chart Study ───────────────────────────────────────────────────────── */
@@ -2382,7 +2359,7 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   .chart-layout.relational { grid-template-rows: repeat(4, auto); }
   .relational .chart-layout-chart { grid-row: 3; }
   .chart-layout > .relational-content { display: contents; }
-  .relational-rulerbar, .relational-turnbar, .relational-side {
+  .relational-rulerbar, .relational-side {
     position: relative;
     inset: auto;
     width: 100%;
@@ -2391,9 +2368,7 @@ body:has(.guide-overlay) .dev-keys { display: none; }
     grid-column: 1;
   }
   .relational-rulerbar { grid-row: 1; }
-  .relational-turnbar { grid-row: 2; display: flex; }
-  .relational-readouts { width: 100%; justify-content: space-around; }
-  .relational-announce { position: static; font-size: 23px; }
+  .relational-announce-line { font-size: 23px; }
   .relational-side { grid-row: 4; }
   .chart-layout-label, .relational-side > .relational-side-label {
     position: static;

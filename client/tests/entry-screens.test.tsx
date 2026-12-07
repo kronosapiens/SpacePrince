@@ -461,6 +461,15 @@ describe("entry screens", () => {
     expect(travel()).not.toBeNull();
   });
 
+  it("shows the run's Light on the map", () => {
+    const prince = createStubPrince();
+    const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+    run.light = 96;
+    prince.runs = [run];
+    play(prince);
+    expect(element(".map-screen .light-readout").textContent).toBe("Light96");
+  });
+
   it("offers no guide on a finished map", () => {
     const { prince } = finishedMap(1);
     play(prince);

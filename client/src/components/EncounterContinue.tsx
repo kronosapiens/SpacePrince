@@ -12,7 +12,7 @@ export function EncounterContinue({ className, onContinue }: {
   const left = useRef(false);
   return (
     <BeginButton
-      className={`encounter-continue anim-announce-in ${className}`}
+      className={`anim-announce-in ${className}`}
       autoFocus
       onClick={() => {
         if (left.current) return;

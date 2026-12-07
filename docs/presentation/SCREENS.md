@@ -156,8 +156,8 @@ The border, the overlap, and the height budget the wheel is sized from are decid
   - **Occupants:** one line naming the planets in the house and whether their dignity makes the terms better or worse; not shown when they leave the terms as they are, nor at an angle, where they change nothing.
   - **Options:** the single decision's options, each with its aside of Light expended and effects after occupant terms; an option that cannot be taken is shown disabled.
     A joy option's aside opens with the joy planet's name and "Joy", the name in the planet's colour while that planet is at full Composure.
-  - **Light:** the run's total, centred under the options.
-- **Continue** appears at the bottom centre of the screen once the choice has landed; the scene leaves for the map when the player activates it.
+- **Bottom centre:** Light, the run's total, where it stands on every screen (§3.7).
+  **Continue** appears in the row below it once the choice has landed; the scene leaves for the map when the player activates it.
 
 The heading stays put while the player selects targets and the decision resolves.
 The scene's setting and lines follow [SCENES.md](../writing/SCENES.md); the asides are worded in `client/src/copy/narrative.ts`.
@@ -368,7 +368,7 @@ None of it is chart data, so it reads as chrome without becoming a HUD sitting o
 
 **What is fixed sits above the charts; what moves sits below.**
 Above, under the instruction and between the SELF and OTHER labels: the rule, and under it the encounter's ruler, constant from the first turn to the last.
-Below: the sentence naming the other's move, then the turn and Light — the things that change during play.
+Below: the turn dots, Light, then the sentence naming the other's move — the things that change during play.
 
 **Allowed:**
 
@@ -376,7 +376,7 @@ Below: the sentence naming the other's move, then the turn and Light — the thi
   The run's accumulating score (per [MECHANICS.md §12](../mechanics/MECHANICS.md#12-scoring-light)), shown as a numeral.
   Light has no upper bound anywhere in the design, so it cannot be drawn as a fraction of anything without inventing one — and that would be the first dishonest number in the game.
   A numeral invents nothing: it has no denominator to imply and nothing to decode.
-  It reads the same here and on the narrative screen.
+  It reads the same on every screen: centred at the bottom of the encounter, the house screen and the map, at one height, with the button row below it.
   While a verb is indicated for a previewed planet, the numeral carries the projected gain for that move in the verb's colour, computed by the same function that will award it — verb-dependent information, so it appears only once a verb is indicated (§3.6), and it shows `+0` plainly on a node the planet cannot score on.
   A pulse behind the digits, tinted by whichever planet is resolving, is the only feedback that Light moved during a resolution wave.
 
@@ -384,14 +384,13 @@ Below: the sentence naming the other's move, then the turn and Light — the thi
   It measured a span of *log* rather than a fraction of any maximum, but a partial bar reads as progress toward a maximum whatever it measures, which is the misread it was built to avoid.
   On the NFT, final Light determines star radius and opacity; position is pseudorandom ([NFT.md](NFT.md), "The Star-Field").
 - **Turn.**
-  Position in the encounter's turn sequence, as a fraction — *2 / 3*.
-  Unlike Light this has a real denominator, the sequence length, so a fraction states it exactly rather than inventing a ceiling.
-  While the encounter is live the numerator is the turn being answered; once settled it is the turns actually taken, so an encounter that ends early reads *2 / 3* rather than *3 / 3*.
+  Position in the encounter's turn sequence, as a wordless row of dots above Light, one per turn: filled for turns taken, a ring for the turn being answered, faint for turns to come.
+  Unlike Light this has a real length, the sequence's, so the dots state it exactly rather than inventing a ceiling.
+  Once the encounter settles the filled dots are the turns actually taken, so an encounter that ends early leaves its unused turns faint.
   The final chart and Light total remain after resolution finishes, and **Continue** appears where the Other's move was named.
   The screen leaves for the map when the player activates it.
 
-  Rejected: a row of pips, filled to the current turn.
-  They separated three states where the fraction has two, and cost the strip a second visual language that could not share a baseline with the type beside it.
+  Dots rather than a fraction: an encounter runs one to seven turns by map, enough that turns taken, the turn being answered and turns to come are worth telling apart, and the dots sit on a row of their own rather than beside type.
 - **The sentence.**
   One line naming the turn's precommit — *"Their Jupiter presses 24"* — *Their* in bone to say whose planet acts, the planet in its own colour, the verb in its valence.
   The board already says all three wordlessly: the acting planet is the only one on its chart wearing a ring, that ring's colour is the verb, and the bites on the player's candidates are the magnitude.
@@ -450,9 +449,10 @@ Renders the Sephirot-pattern node graph from [MAP.md](../mechanics/MAP.md) again
   At a map's first node the chart plays the opening's revival rolls before the map can be entered ([MECHANICS.md §11.3](../mechanics/MECHANICS.md#113-necessity-at-relational-openings-and-revival-at-map-openings)).
   After a crossing, the returning planets stay combusted until the new map has arrived, then play.
 - **Unlock moments** land here as an interstitial: surfacing back from an encounter that crossed a Macrobian threshold (cumulative relational encounters 1, 2, 4, 8, 16, 32 — per [MECHANICS.md §11.1](../mechanics/MECHANICS.md#111-planet-unlock-schedule)) presents the new planet's introduction in the info card (§3.6.2); on dismissal the planet stands unghosted in its computed sign on the chart.
-- **Continue** appears under the numeral once a map other than the seventh is finished.
+- **Light** stands at the bottom centre, where it stands on every screen (§3.7).
+- **Continue** appears in the row below Light once a map other than the seventh is finished.
   The finished map stays until the player activates it; then the map fades out while the chart stays, and the next map fades in.
-- **New Run** appears in place of the next step once the run is over and its star's card has closed (§6).
+- **New Run** appears in that row once the run is over and its star's card has closed (§6).
 
 ### 4.2 Nodes
 
