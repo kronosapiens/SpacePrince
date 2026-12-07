@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { HOUSE_VESICA } from "@/svg/map-style";
 
 /**
  * Live overrides for the knobs that can only be judged in motion — radii that
@@ -20,8 +21,8 @@ import { useSyncExternalStore } from "react";
  *
  * What is left is the breath period, which may still speed up, the brightness
  * of the dimmed half of the screen, the house screen's block inset, how far
- * below the wheels Light and its button row sit, and five multipliers on the
- * pacing durations in `timings.ts`.
+ * below the wheels Light and its button row sit, the vesica on the house coin,
+ * and five multipliers on the pacing durations in `timings.ts`.
  *
  * CSS knobs use the stylesheet values as defaults and the console overrides
  * them as inline custom properties on :root (see `CSS_KNOBS`).
@@ -47,6 +48,10 @@ export interface ChartTuning {
   crossingDurationScale: number;
   /** Multiplies the run's star arriving when a run ends, on top of `durationScale`. */
   runEndDurationScale: number;
+  /** The vesica on the house coin (`HOUSE_VESICA`). */
+  houseVesicaCircleCount: number;
+  houseVesicaOffset: number;
+  houseVesicaStroke: number;
 }
 
 /** The keys the slider list can drive — every knob whose value is a number. */
@@ -63,6 +68,9 @@ export const TUNING_DEFAULTS: ChartTuning = {
   necessityDurationScale: 1,
   crossingDurationScale: 1,
   runEndDurationScale: 1,
+  houseVesicaCircleCount: HOUSE_VESICA.circleCount,
+  houseVesicaOffset: HOUSE_VESICA.offset,
+  houseVesicaStroke: HOUSE_VESICA.stroke,
 };
 
 /** Slider ranges for the console. Bounds are generous rather than safe — the
@@ -80,6 +88,9 @@ export const TUNING_KNOBS: ReadonlyArray<{
   { key: "necessityDurationScale", label: "Necessity durations ×", min: 0.25, max: 3, step: 0.05 },
   { key: "crossingDurationScale", label: "Crossing durations ×", min: 0.25, max: 3, step: 0.05 },
   { key: "runEndDurationScale", label: "Run's end durations ×", min: 0.25, max: 3, step: 0.05 },
+  { key: "houseVesicaCircleCount", label: "House coin circles", min: 0, max: 12, step: 1 },
+  { key: "houseVesicaOffset", label: "House coin circle offset", min: 0, max: 12, step: 0.5 },
+  { key: "houseVesicaStroke", label: "House coin circle stroke", min: 0.2, max: 1.5, step: 0.1 },
 ];
 
 /** The CSS custom properties the console can override. `suffix` is
