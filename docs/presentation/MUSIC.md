@@ -198,7 +198,7 @@ These planetary relationships are consequences of the current mappings and chang
 Propagation selects a sequence of these notes through the aspect web; overlapping notes also form harmonies within the mode.
 
 An action is a short phrase inside the ruler's mode: the acting planet's degree opens and the target planet's degree lands.
-Ease and Press use the same planetary notes.
+Heal and Damage use the same planetary notes.
 Each propagation sounds only the target's assigned note, regardless of aspect.
 Combustion is the loudest sound event: a low thud on the shared D, a burst of noise that darkens as it fades, and the target's ruler-relative note cut short.
 Strikes should remain legible with music playing and with music muted.

@@ -18,7 +18,7 @@ The client reads them from [houses.ts](../../client/src/data/houses.ts).
   The place decides the house's exchange ([ENCOUNTERS.md §1](ENCOUNTERS.md#1-places-and-exchanges)).
 - **Stat.** Each angle and each averse place has one of the four stats, which an angle gives up and an averse place grows.
 - **Joy.** Seven houses have a joy planet, from the traditional joys: Mercury in I, the Moon in III, Venus in V, Mars in VI, the Sun in IX, Jupiter in XI, and Saturn in XII.
-  Once that planet is unlocked, wherever it sits in the chart, the house adds an option that reaches every planet, taken only while the planet is at full Composure ([ENCOUNTERS.md §4](ENCOUNTERS.md#4-the-joy-option)).
+  Once that planet is unlocked, wherever it sits in the chart, the house adds an option that reaches every planet, taken only while the planet is at full Health ([ENCOUNTERS.md §4](ENCOUNTERS.md#4-the-joy-option)).
 - **Game ruler.** The traditional ruler of the sign whose number matches the house's: Aries for I, Taurus for II, and so on.
   It supplies presentation only: the node's color on the map, and the narrative screen's coin, tint, and music.
   It is distinct from the joy, the planets in the house, and the ruler of the sign the chart puts there, even when they name the same planet.
@@ -50,18 +50,18 @@ Only unlocked planets take part ([MECHANICS.md §11.1](MECHANICS.md#111-planet-u
 
 | House | Place | Stat | Joy | Game ruler | The exchange |
 |---|---|---|---|---|---|
-| [I Self](../writing/HOUSE_MATRIX.md#i--self) | angle | Composure | Mercury | Mars | Give up Composure to come back |
-| [II Livelihood](../writing/HOUSE_MATRIX.md#ii--livelihood) | averse | Ease | — | Venus | Take tension, gain Ease |
+| [I Self](../writing/HOUSE_MATRIX.md#i--self) | angle | Health | Mercury | Mars | Give up max Health to come back |
+| [II Livelihood](../writing/HOUSE_MATRIX.md#ii--livelihood) | averse | Healing | — | Venus | Take tension, gain Healing |
 | [III Communication](../writing/HOUSE_MATRIX.md#iii--communication) | favorable | — | Moon | Mercury | Expend Light to restore |
-| [IV Home](../writing/HOUSE_MATRIX.md#iv--home) | angle | Ease | — | Moon | Give up Ease to come back |
+| [IV Home](../writing/HOUSE_MATRIX.md#iv--home) | angle | Healing | — | Moon | Give up Healing to come back |
 | [V Creativity](../writing/HOUSE_MATRIX.md#v--creativity) | favorable | — | Venus | Sun | Expend Light to restore |
-| [VI Labor](../writing/HOUSE_MATRIX.md#vi--labor) | averse | Press | Mars | Mercury | Take tension, gain Press |
-| [VII Relationships](../writing/HOUSE_MATRIX.md#vii--relationships) | angle | Press | — | Venus | Give up Press to come back |
+| [VI Labor](../writing/HOUSE_MATRIX.md#vi--labor) | averse | Damage | Mars | Mercury | Take tension, gain Damage |
+| [VII Relationships](../writing/HOUSE_MATRIX.md#vii--relationships) | angle | Damage | — | Venus | Give up Damage to come back |
 | [VIII Transformation](../writing/HOUSE_MATRIX.md#viii--transformation) | averse | Fortune | — | Mars | Take tension, gain Fortune |
 | [IX Pilgrimage](../writing/HOUSE_MATRIX.md#ix--pilgrimage) | favorable | — | Sun | Jupiter | Expend Light to restore |
 | [X Achievement](../writing/HOUSE_MATRIX.md#x--achievement) | angle | Fortune | — | Saturn | Give up Fortune to come back |
 | [XI Friendship](../writing/HOUSE_MATRIX.md#xi--friendship) | favorable | — | Jupiter | Saturn | Expend Light to restore |
-| [XII The Hidden](../writing/HOUSE_MATRIX.md#xii--the-hidden) | averse | Composure | Saturn | Jupiter | Take tension, gain Composure |
+| [XII The Hidden](../writing/HOUSE_MATRIX.md#xii--the-hidden) | averse | Health | Saturn | Jupiter | Take tension, gain max Health |
 
 Each house links to its entry in the house matrix.
 The options and their amounts are in [ENCOUNTERS.md §2](ENCOUNTERS.md#2-the-twelve-houses), and the situation every scene in a house shares is in [SCENES.md](../writing/SCENES.md#the-house-fixes-the-situation).

@@ -54,46 +54,65 @@ When a design genuinely needs hidden information, it must be hidden onchain — 
 
 ### 1.2 Player-facing register: no martial language
 
-The game is about pressing and easing others — being *with* them — and the player-facing vocabulary carries that.
+The game is about damaging and healing others — being *with* them — and the player-facing vocabulary carries that.
 The surfaces are **Map**, **Encounter**, and **Narrative**; the encounter shows **self** and **other**.
-Press wears down Composure, Ease restores it; planets combust and return; nothing fights, wounds, or wins.
+Damage wears down Health, Heal restores it; planets combust and return; nothing fights or wins.
 Generated other-charts are named `Other N`, never `Adversary`.
 
 **Encounter** is the shared unit, with two types: **relational** and **narrative**.
 "Adversary" and "opponent" are internal names for the other chart (`MECHANICS.md`, code identifiers, this spec's internals).
 They do not reach player prose: not the openings, the scenes, the primer, the help, or labels and summaries.
-The mechanical terms the player sees are the actions Press and Ease, the operational readouts Composure and Fortune, and Light.
-The underlying stats are **Press, Ease, Composure, and luck**.
+The mechanical terms the player sees are the actions Damage and Heal, the operational readouts Health and Fortune, and Light.
+The underlying stats are **Damage, Healing, Health, and luck**.
 
 **One plain word per term.**
 The two actions and what a planet has left each have one plain word, and never a second:
 
 | Word | Means |
 |---|---|
-| **Press** | the action that wears down Composure, and the stat behind it |
-| **Ease** | the action that restores Composure, and the stat behind it |
-| **Composure** | what a planet has left; a planet that loses its Composure combusts |
+| **Damage** | the action that wears down Health, and the stat behind it; also a house option taking Health |
+| **Heal** | the action that restores Health; also a house option restoring Health |
+| **Healing** | the stat behind Heal |
+| **Health** | what a planet has left; a planet that runs out of Health combusts |
 
-One Composure serves both senses, read from context: "Composure 36/48" in the planet panel and "least Composure" in a rule line are what a planet has now; "+12 Composure" for a gain and "at half Composure" for a planet called back are the stat.
-"Max", "full" and "remaining" Composure are not used anywhere.
-The references may write "Composure stat" where a rule has to mean the stat; that phrase never appears on screen.
-On screen, the words Press and Ease name only the two actions; the exceptions are the Venus opening, the house guide's overview, and the chorus passages, which are quoted as written.
+Damage and Heal are word families: damage, damages, damaged, damaging; heal, heals, healed, healing.
+The action and its stat share a family rather than one exact word.
+
+1. **One Health, with "max" and "full" allowed.**
+   The bare word is what a planet has now ("Health 36/48" in the planet panel) and the stat where context makes that clear ("Moon's Health is strong by nature", "at half Health").
+   "Max Health" names the stat where a line could be read either way, as in a house gain ("+12 max Health").
+   "Full Health" means nothing has been taken.
+   "Remaining Health" is not used.
+2. **The same words in houses.**
+   A house option that takes Health reads Damage ("Damage 24 on a chosen planet"), and one that restores it reads Heal ("Heal 24 on a chosen planet", "heal it in full").
+3. **Combust.**
+   A planet that runs out of Health combusts and goes dark.
+4. **Color marks the term; capitals mark names.**
+   In `TermText`, every form of the Damage family takes amber and every form of the Heal family violet, in any case, so the word in prose matches the button it names.
+   Health takes the gold; aspect and combust take it in any case.
+   Names are capitalized, on screen and in the references: the actions ("Choose Damage or Heal", "Heal does"), the stats ("fire its Damage", "water its Healing") and Health.
+   Verb forms are lowercase ("intends to damage you", "a planet heals another", "healing the Other").
+5. **Each word only in its game sense.**
+   On screen, damage, heal and health appear only in the senses above, and a plain-English use that would clash is reworded.
+   Press and ease are plain English, as in Venus's opening, "Pleasure, where tension finds ease", and the house guide's "Here you may seek ease, repair, or growth".
+6. **Code names.**
+   `affliction`, `testimony`, `resolve`, `tension` and the rest keep astrology's terms, and the screen uses the game's.
+   Each code name maps to exactly one screen word.
+7. **Astrology's own words.**
+   Afflicted, testifies and testimony appear only in the codex, in the titles and traditional paragraphs of its Affliction and Testimony entries; their "in play" lines use the game's words.
+
 Tension is not an amount on screen: nothing on screen gives it a number or compares it.
 As plain English it may appear in prose, as in the Venus opening, "Pleasure, where tension finds ease".
-Astrology's own words — afflicted, testifies, testimony — appear only in the codex, in the titles and traditional paragraphs of its Affliction and Testimony entries.
-The screen guides (`client/src/copy/guide.ts`) and help (`client/src/copy/help.ts`) teach in Press, Ease and Composure too; damage, heal, and health are not used.
+The screen guides (`client/src/copy/guide.ts`) and help (`client/src/copy/help.ts`) teach in Damage, Heal and Health too.
 
 **Casing.**
-Named quantities are capitalized in prose — **Composure, Fortune, Light** — the capital marking the term of art against the common noun.
-Press, Ease and Composure are capitalized in their base form wherever they appear, on screen and in the references, whether used as a verb ("intends to Press you") or as a stat name ("fire its Press"); their other forms (presses, pressing, eased) are lowercase.
-The About text is the exception: it keeps "press" and "ease" lowercase, in quotation marks.
+Named quantities are capitalized in prose — **Health, Fortune, Light** — the capital marking the term of art against the common noun.
 Other substances, processes, and stats stay lowercase — tension, combustion, aspects, and luck in flowing text; the fortune roll is a process and stays lowercase.
 Display labels — table headers, stat lines, the uppercase micro-type (SELF, OTHER) — take title or upper case as chrome styling, independent of prose casing.
 Personification rides the capitalized form ("Fortune turns at the crossing").
 
 On player surfaces the named terms render in **gold** (`--gold`) — accent color replaces bold, the game-vernacular form of emphasis, and gold is already the attention color (selection rings, card titles, the chart ring).
-Gold marks terms of art only, never free emphasis; the wrapping is mechanical (`TermText`), keyed off the capitalized forms, so copy stays plain strings.
-Press and Ease are the exception: they render in their valence colors, amber and violet, so the word in prose matches the button it names.
+Gold marks terms of art only, never free emphasis; the wrapping is mechanical (`TermText`), keyed off the forms above, so copy stays plain strings.
 
 ---
 
@@ -155,7 +174,7 @@ The border, the overlap, and the height budget the wheel is sized from are decid
   - **Prompt:** the scene's setting, which stays after commitment; the result shows on the chart, with no text of its own.
   - **Occupants:** one line naming the planets in the house and whether their dignity makes the terms better or worse; not shown when they leave the terms as they are, nor at an angle, where they change nothing.
   - **Options:** the single decision's options, each with its aside of Light expended and effects after occupant terms; an option that cannot be taken is shown disabled.
-    A joy option's aside opens with the joy planet's name and "Joy", the name in the planet's colour while that planet is at full Composure.
+    A joy option's aside opens with the joy planet's name and "Joy", the name in the planet's colour while that planet is at full Health.
 - **Bottom centre:** Light, the run's total, where it stands on every screen (§3.7).
   **Continue** appears in the row below it once the choice has landed; the scene leaves for the map when the player activates it.
 
@@ -205,22 +224,22 @@ A turn's playback runs a little over two seconds with no propagation and half a 
 The per-motion durations live in `client/src/svg/timings.ts`.
 
 **Narrative.**
-During the **decision phase**, the player's chart is *gently active* — the house's joy planet, while at full Composure ([ENCOUNTERS.md §4](../mechanics/ENCOUNTERS.md#4-the-joy-option)), carries a soft Field-layer halo so the player can see *why* the joy option is open.
-On **resolution**, affected planets receive plain state-change flashes (Composure restored or worn down, combust applied).
+During the **decision phase**, the player's chart is *gently active* — the house's joy planet, while at full Health ([ENCOUNTERS.md §4](../mechanics/ENCOUNTERS.md#4-the-joy-option)), carries a soft Field-layer halo so the player can see *why* the joy option is open.
+On **resolution**, affected planets receive plain state-change flashes (Health restored or worn down, combust applied).
 No propagation through aspect lines — propagation is specific to relational encounters.
 The heading does not animate during resolution; it remains the steady framing presence.
 
-### 3.5.1 The Composure arc
+### 3.5.1 The Health arc
 
-Composure is drawn as an arc around each planet, at **1 point = 2°**.
-The Composure stat is a multiple of 12 ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion)).
-A full circle represents a Composure stat of 180, the provisional per-planet maximum for future run upgrades.
+Health is drawn as an arc around each planet, at **1 point = 2°**.
+Max Health is a multiple of 12 ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion)).
+A full circle represents a max Health of 180, the provisional per-planet maximum for future run upgrades.
 
-- The **faint track** is the planet's Composure stat.
-  Its length is proportional to the Composure stat, so a resting chart shows which planets are sturdy without a number.
-- The **bright span** is the planet's Composure, what it can still absorb.
+- The **faint track** is the planet's max Health.
+  Its length is proportional to max Health, so a resting chart shows which planets are sturdy without a number.
+- The **bright span** is the planet's Health, what it can still absorb.
 - The **combustion end is pinned at 6 o'clock**, and tension accumulates toward it, so the bright span shortens by its free end descending into the anchor and every planet dies at the same point on the dial.
-- The **projected span** is the change the declared action would make to the boundary — amber for Press, violet for Ease, ember when it would close the span ([STYLE.md §5](STYLE.md#5-color-rules)).
+- The **projected span** is the change the declared action would make to the boundary — amber for Damage, violet for Heal, ember when it would close the span ([STYLE.md §5](STYLE.md#5-color-rules)).
 - A **combusted planet drops the arc.**
   All that is left of it is the spent track, which gauges a capacity the planet no longer has; the dimmed disc and glyph already say it is out.
 
@@ -230,7 +249,7 @@ It also flattens the resting chart, since every undamaged planet would look iden
 
 **The projected span is focused only.**
 It appears on the planet under consideration — hovered, focused, or inspected — and nowhere else.
-A planet that cannot survive has its **whole remaining span** go ember, because the span clamps at the Composure stat — so combustion reads as geometry rather than as a warned number, and the read is categorical (this one dies) rather than a comparison of lengths.
+A planet that cannot survive has its **whole remaining span** go ember, because the span clamps at max Health — so combustion reads as geometry rather than as a warned number, and the read is categorical (this one dies) rather than a comparison of lengths.
 
 Rejected: the precommit's bite drawn on every live candidate at rest.
 The magnitude does not depend on which planet catches it, so the resting menu and the focused preview were the same mark answering different questions — *what each planet would absorb*, against *what happens if I send this one* — and focusing read as six threats disappearing rather than as the question narrowing.
@@ -248,7 +267,7 @@ Mobile adaptation is deferred.
 - **Activate a planet:** inspect.
   The chart highlights the planet's aspect web, narrows the defensive preview to that planet (below), and opens the inspect panel with its two actions.
   The inspected planet's ring goes steady.
-- **Hover or focus an action (Press / Ease):** preview the full turn and Light gain.
+- **Hover or focus an action (Damage / Heal):** preview the full turn and Light gain.
   Activate the action once to resolve the turn.
 - **Activate a different planet:** switch inspection without committing.
 - **Activate an opponent planet:** inspect the same information as an own planet.
@@ -295,21 +314,21 @@ A player who never touches it sees the plain panel; the annotations exist only w
 
 With study **off**, the panel shows only **operational numbers** — what matters this turn:
 
-- **Composure** — what a planet has left ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion)), shown against its Composure stat: how much more the planet endures before it gives out.
-  The arc shows the Composure a planet has left.
-  The Composure stat is the planet's base plus placement bonuses, shown directly.
+- **Health** — what a planet has left ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion)), shown against its max Health: how much more the planet endures before it gives out.
+  The arc shows a planet's Health.
+  Max Health is the planet's base plus placement bonuses, shown directly.
 - **Fortune %** — the fortune roll, `luck / 120` ([MECHANICS.md §7](../mechanics/MECHANICS.md#7-randomness)): the planet's odds of uncombusting at map openings, and the odds that each of its three necessity rolls adds nothing.
-  Necessity applies independently to both charts at each relational encounter opening: each missed roll adds a sixth of the planet's Composure stat, to the player's carried tension and to the Other's fresh state.
-  Each sweep shows the Composure every fielded planet loses on its arc at once, holds, then settles them together into the resulting state.
+  Necessity applies independently to both charts at each relational encounter opening: each missed roll adds a sixth of the planet's max Health, to the player's carried tension and to the Other's fresh state.
+  Each sweep shows the Health every fielded planet loses on its arc at once, holds, then settles them together into the resulting state.
   Wounded planets can combust at entry; fresh planets always survive it.
   Both charts show their opening sweep before the first action becomes available.
   If the player's entire roster combusts during the opening, both sweeps finish before the encounter advances without an action.
   Map openings show revival only; a new run begins with zero tension.
   These rolls settle before play; action resolution remains deterministic.
-- **Press / Ease** — the planet's Press and Ease amounts, carried by the two action buttons.
+- **Damage / Heal** — the planet's Damage and Healing amounts, carried by the two action buttons.
 
-Press and Ease show their matching stat amounts directly.
-The Composure stat is also shown directly; luck determines Fortune.
+Damage and Heal show their matching stat amounts directly.
+Max Health is also shown directly; luck determines Fortune.
 
 With study **on**, the box **drops open downward** (its top fixed) and the action buttons clear to make room for two things:
 
@@ -392,19 +411,19 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
 
   Dots rather than a fraction: an encounter runs one to seven turns by map, enough that turns taken, the turn being answered and turns to come are worth telling apart, and the dots sit on a row of their own rather than beside type.
 - **The sentence.**
-  One line naming the turn's precommit — *"Their Jupiter presses 24"* — *Their* in bone to say whose planet acts, the planet in its own colour, the verb in its valence.
+  One line naming the turn's precommit — *"Their Jupiter damages for 24"* — *Their* in bone to say whose planet acts, the planet in its own colour, the verb in its valence.
   The board already says all three wordlessly: the acting planet is the only one on its chart wearing a ring, that ring's colour is the verb, and the bites on the player's candidates are the magnitude.
   The sentence is the caption that teaches those marks, and the colour split is what makes it one — the name matches the disc on the other chart, the verb matches the corona around it.
   A glyph is not a name, and the audience premise is a player with no astrology, so this is the only place the other's planet is named at all.
   It is the one piece of prose on the relational surface, kept deliberately against a direction that otherwise removed words until the board carried none.
   The sentence clears after the final animation; its space remains so the charts stay still during the pause before advancing.
 - **The instruction.**
-  One line naming the player's next step — *Choose a planet to respond*, then *Choose Press or Ease* once a planet is selected.
+  One line naming the player's next step — *Choose a planet to respond*, then *Choose Damage or Heal* once a planet is selected.
   It sits top centre between the corner buttons, in bone, the same slot the map and narrative screens use for theirs.
   It shows on each run's first map only, and is absent while nothing waits on the player or the guide is open.
   Playtesters still found the game confusing with the invite rings alone, so the step is named outright.
 - **The rule and the ruler.**
-  One line stating how you gain Light here (*Gain Light from easing the Other*), above the wheels between the SELF and OTHER labels: the rule in the ruler's colour, and Light in the gold the named terms share.
+  One line stating how you gain Light here (*Gain Light from healing the Other*), above the wheels between the SELF and OTHER labels: the rule in the ruler's colour, and Light in the gold the named terms share.
   Under it, in the corner between the wheels, the encounter's ruler ([MECHANICS.md §11](../mechanics/MECHANICS.md#11-encounter--map--run-flow)), named in its own colour — the colour its node had on the map.
   One rule line per ruler lives in `client/src/copy/encounter-openings.ts`.
   The number's meaning changes per node, so the rule is stated for the whole encounter, in every state, rather than discovered, unchanged as turns and acting planets change, from entry through resolution.
@@ -413,8 +432,8 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
 
 - Section titles ("ENCOUNTER", "MAP") on the screens themselves — the player knows where they are.
 - The wordmark "SPACE PRINCE" inside the encounter — it lives on the title screen.
-- HP bars, "+N attack" registers, blockbuster game-UI flourishes.
-  The Composure arc is not one of these, and the distinction is the point: an HP bar fills against an invented maximum, while the arc's track is the planet's Composure stat, which the game already has ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion)).
+- Blockbuster game-UI flourishes, such as "+3 PERMISSION" or "Level Up!".
+  The arc around each planet is its Health, drawn in the game's own register: its track is the planet's max Health, which the game already has ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion)).
   Light, which has no ceiling to fill against, is a numeral rather than any kind of bar.
 - Always-visible logs of past turns (those are dev-only).
 - Run-management affordances inside an active run.
@@ -429,7 +448,7 @@ The durations live in `client/src/svg/timings.ts`.
 ### 3.9 Open questions
 
 - How a **zero-effect ripple** should read.
-  On a Press turn a hard aspect inverts to Ease, and a target that has lost no Composure has nothing to restore — so the arc draws nothing at all, and the player sees a lit aspect line with no consequence.
+  On a Damage turn a hard aspect inverts to Heal, and a target that has lost no Health has nothing to restore — so the arc draws nothing at all, and the player sees a lit aspect line with no consequence.
   The retired projection badge covered this by showing a violet zero.
 - Accessibility (color-channel parallel signal) — [STYLE.md §14](STYLE.md#14-open-questions).
 - What the encounter says about itself before, during, and after — the reading layer proposed in [#26](https://github.com/kronosapiens/SpacePrince/issues/26), now selected work under [#35](https://github.com/kronosapiens/SpacePrince/issues/35).
@@ -444,7 +463,7 @@ Renders the Sephirot-pattern node graph from [MAP.md](../mechanics/MAP.md) again
 ### 4.1 Layout
 
 - **The diagram** sits beside the player's chart, with the breathing room [STYLE.md §10](STYLE.md#10-the-maps-visual-treatment) asks for, and a Roman numeral naming which map of the run this is.
-- **The chart** is the same full-size, inspectable chart the layout keeps on every surface (§1), in its current state — combusts dimmed, Composure on the arc (§3.5.1).
+- **The chart** is the same full-size, inspectable chart the layout keeps on every surface (§1), in its current state — combusts dimmed, Health on the arc (§3.5.1).
   The "chart is always present" principle made literal on this surface.
   At a map's first node the chart plays the opening's revival rolls before the map can be entered ([MECHANICS.md §11.3](../mechanics/MECHANICS.md#113-necessity-at-relational-openings-and-revival-at-map-openings)).
   After a crossing, the returning planets stay combusted until the new map has arrived, then play.
@@ -499,7 +518,7 @@ The progression from faint (distant) through translucent (eligible) to full satu
 Hover or keyboard focus highlights an eligible node and its incoming route, and opens a card beside the node.
 The card names the kind of encounter, then a relational encounter's ruler in the ruler's colour, or a narrative encounter's house and its gloss as the scene's heading gives them.
 It wears the planet panel's card and type, and opens to the left of a left-pillar or centre node and to the right of a right-pillar node.
-Activating the node pins the card, which gains an **Enter** button in the style of the panel's Press and Ease.
+Activating the node pins the card, which gains an **Enter** button in the style of the panel's Damage and Heal.
 Activating the pinned node again, the background, or Escape unpins it; activating another eligible node moves the pin.
 While a card is pinned it stays where it is, and hover or focus elsewhere still highlights a node and its route.
 Enter commits node entry and presents the planetary chorus.
@@ -671,7 +690,7 @@ The point is to look at the web, not to act on it.
 
 ### 7.3 What's shown
 
-The chart at full size, in its current state — combusts grayed, Composure visible per the chart-rendering rules in [STYLE.md §11](STYLE.md#11-the-charts-visual-treatment); the title hides it, since nothing is at stake there.
+The chart at full size, in its current state — combusts grayed, Health visible per the chart-rendering rules in [STYLE.md §11](STYLE.md#11-the-charts-visual-treatment); the title hides it, since nothing is at stake there.
 
 ### 7.4 Earned layers (deferred)
 
@@ -752,7 +771,7 @@ The game's explanatory copy surfaces in two places, by length:
 - **The framing** — the short intent-and-stakes beat: six brief paragraphs in `client/src/copy/primer.ts`.
   Shown **once**, at first arrival, between the Title (§9.4) and Mint (§5).
   It says what the player is (a cosmic entity travelling the universe gathering Light) and what they will do: meet others, whose planets act and whose own planets answer.
-  It names Light and none of the actions or stats; Press, Ease and Composure are taught in play.
+  It names Light and none of the actions or stats; Damage, Heal and Health are taught in play.
   It says what Light is: generated by answering according to the circumstance, and becoming a star at a journey's end.
   It previews only enough to intrigue and orient, and stays short enough that **`Continue`** remains above the fold at 800px tall.
   "Clicking past" the framing *is* choosing to begin — the gesture leads into the mint, not around it.
