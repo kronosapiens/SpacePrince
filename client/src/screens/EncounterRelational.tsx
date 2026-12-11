@@ -3,7 +3,7 @@ import { Chart } from "@/components/Chart";
 import { LightStack, TurnDots } from "@/components/LightStack";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
 import { RelationalGuide } from "@/components/RelationalGuide";
-import { ACTION_NAME, ACTION_VERB, MOVE_OWNER } from "@/copy/encounter";
+import { ACTION_NAME, ACTION_VERB, MOVE_AMOUNT_LEAD, MOVE_OWNER } from "@/copy/encounter";
 import { ENCOUNTER_RULES } from "@/copy/encounter-openings";
 import { INSTRUCTION } from "@/copy/instruction";
 import { Instruction } from "@/components/Instruction";
@@ -608,7 +608,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
             </span>{" "}
             <span style={{ color: VALENCE_COLOR[displayOpponentAction] }}>
               {ACTION_VERB[displayOpponentAction]}
-              {displayOpponentAmount != null && ` ${displayOpponentAmount}`}
+              {displayOpponentAmount != null && ` ${MOVE_AMOUNT_LEAD} ${displayOpponentAmount}`}
             </span>
           </p>
         )}

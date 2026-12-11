@@ -62,7 +62,7 @@ describe("propagation projections", () => {
     }
   });
 
-  it("models phase order: the Other's Press that combusts your actor preempts your action", () => {
+  it("models phase order: the Other's Damage that combusts your actor preempts your action", () => {
     const chart = seededChart(42);
     const opp = seededChart(99);
     const base: ComputeProjectedEffectsInput = {
@@ -78,9 +78,9 @@ describe("propagation projections", () => {
       opponentAspects: getAspects(opp),
       roster: PLANETS,
     };
-    // Untouched, your actor survives the Other's Press and its action lands.
+    // Untouched, your actor survives the Other's Damage and its action lands.
     expect(Object.keys(computeProjectedEffects(base).other).length).toBeGreaterThan(0);
-    // One point of remaining Resolve: the Other's Press combusts your actor
+    // One point of remaining Resolve: the Other's Damage combusts your actor
     // first, so your action never lands.
     const playerState = blankSideState();
     playerState.Sun.tension = getEffectiveStatsFromPlacement(chart.planets.Sun).resolve - 1;

@@ -18,6 +18,8 @@ const FALLBACK_LEAVE_LINE = "Go on your way.";
 const LEAVE_ASIDE = "Leave";
 /** What follows the joy planet's name at the head of a joy option's aside. */
 const JOY_LABEL = "'s Joy";
+/** A gain to the Health stat, named apart from what a planet has left. */
+const MAX_HEALTH = `max ${STAT_LABEL.resolve}`;
 const MINUS = "−";
 
 /** An option's line: the scene's, or the shared one for the fallback leave. */
@@ -39,19 +41,20 @@ function effectParts(effect: Outcome, who: string, named: boolean, each: boolean
       return [{ text: `${ACTION_NAME[polarity]} ${Math.abs(effect.delta)}`, kind: polarity }, { text: ` on ${who}` }];
     }
     case "gain": {
-      const amount = `${effect.amount < 0 ? MINUS : "+"}${displayStat(effect.stat, Math.abs(effect.amount))} ${STAT_LABEL[effect.stat]}`;
+      const label = effect.stat === "resolve" ? MAX_HEALTH : STAT_LABEL[effect.stat];
+      const amount = `${effect.amount < 0 ? MINUS : "+"}${displayStat(effect.stat, Math.abs(effect.amount))} ${label}`;
       return [{ text: `${amount}${each ? " each" : named ? "" : ` on ${who}`}` }];
     }
-    case "uncombust": return [{ text: "call it back half restored" }];
-    case "restore": return [{ text: "restore it in full" }];
-    case "return": return [{ text: "call back or restore all" }];
+    case "uncombust": return [{ text: "call it back at half Health" }];
+    case "restore": return [{ text: "heal it in full" }];
+    case "return": return [{ text: "call back or heal all" }];
   }
 }
 
 /** The option's aside: the Light expended, then the tension, then the rest in
  *  the order they apply. The amounts are the house's terms; the chart preview
  *  shows actual changes. With the scene's context, a joy option's aside opens
- *  with its planet's name, marked as the planet while it is at full Composure. */
+ *  with its planet's name, marked as the planet while it is at full Health. */
 export function describeOptionParts(option: Option, ctx?: NarrativeContext): EffectTextPart[] {
   const each = option.target === "each";
   const who = each ? "each lit planet" : "a chosen planet";

@@ -17,11 +17,11 @@ export const ENCOUNTER_OPENINGS: Record<PlanetName, string> = {
  *  (`RULER_RULES` in `game/score.ts`). `lead` reads in the neutral colour,
  *  with Light in the gold of a named term, and `rule` in the ruler's. */
 export const ENCOUNTER_RULES: Record<PlanetName, { lead: string; rule: string }> = {
-  Moon:    { lead: "Gain Light through", rule: "your least Composed planet" },
+  Moon:    { lead: "Gain Light through", rule: "your least healthy planet" },
   Mercury: { lead: "Gain Light from",    rule: "contrary effects" },
-  Venus:   { lead: "Gain Light from",    rule: "easing the Other" },
-  Sun:     { lead: "Gain Light through", rule: "your most Composed planet" },
-  Mars:    { lead: "Gain Light from",    rule: "pressing the Other" },
+  Venus:   { lead: "Gain Light from",    rule: "healing the Other" },
+  Sun:     { lead: "Gain Light through", rule: "your healthiest planet" },
+  Mars:    { lead: "Gain Light from",    rule: "damaging the Other" },
   Jupiter: { lead: "Gain Light from",    rule: "aligned effects" },
   Saturn:  { lead: "Gain Light from",    rule: "planets combusting" },
 };

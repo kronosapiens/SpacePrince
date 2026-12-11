@@ -20,10 +20,10 @@ function setup(opponentSeed = 99) {
 }
 
 describe("sequential resolution — preemption", () => {
-  it("the Other's Press that combusts your acting planet in phase 1 zeroes your phase-2 action", () => {
+  it("the Other's Damage that combusts your acting planet in phase 1 zeroes your phase-2 action", () => {
     const { prince, run } = setup();
     const enc = run.encounter as RelationalEncounter;
-    // Park your acting planet one point under its Resolve — any Press combusts
+    // Park your acting planet one point under its Resolve — any Damage combusts
     // it (tension caps at Resolve, §10).
     run.state.Mars.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Mars).resolve - 1;
     enc.opponentActions[enc.turnIndex] = "Affliction";
@@ -45,7 +45,7 @@ describe("sequential resolution — preemption", () => {
     enc.opponentState[active].tension = 0;
     enc.opponentActions[enc.turnIndex] = "Affliction";
 
-    // A clean Mars withstands the Other's Press and still acts.
+    // A clean Mars withstands the Other's Damage and still acts.
     const result = resolveTurn(run, prince.chart, "Mars", "Affliction", () => 0.99)!;
     expect(isCombusted(prince.chart.planets.Mars, result.run.state.Mars)).toBe(false);
     expect(result.log.opponentDelta).toBeGreaterThan(0);

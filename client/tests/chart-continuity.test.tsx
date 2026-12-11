@@ -153,7 +153,7 @@ describe("shared player chart", () => {
     expect(loadPrince()!.numRelationalEncounters).toBe(prince.numRelationalEncounters + 1);
     click(`[data-guide="planet-self-${target.toLowerCase()}"]`);
     const resolve = getEffectiveStatsFromPlacement(prince.chart.planets[target]).resolve;
-    expect(element(".ps-ratio").textContent).toBe(`Composure${resolve - startingTension - 24}/${resolve}`);
+    expect(element(".ps-ratio").textContent).toBe(`Health${resolve - startingTension - 24}/${resolve}`);
     expect(container.querySelector(".ps-actions")).toBeNull();
   });
 

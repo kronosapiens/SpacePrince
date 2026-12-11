@@ -242,8 +242,8 @@ describe("chorus entry", () => {
     act(() => row.dispatchEvent(new MouseEvent("click", { bubbles: true })));
     act(() => document.querySelector('[data-guide="planet-self-moon"]')!
       .dispatchEvent(new MouseEvent("mouseover", { bubbles: true })));
-    // Composure grows by 12 before the tension lands, so the Moon takes 13.
-    expect(document.querySelector(".ps-effect")!.textContent).toBe("Press 13");
+    // Health grows by 12 before the tension lands, so the Moon takes 13.
+    expect(document.querySelector(".ps-effect")!.textContent).toBe("Damage 13");
     expect(current().light).toBe(0);
     click('[data-guide="planet-self-moon"]');
     expect(current()).toMatchObject({ light: 0, encounter: { resolved: true } });

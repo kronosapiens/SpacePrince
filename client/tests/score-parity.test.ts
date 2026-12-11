@@ -120,7 +120,7 @@ describe("preview and outcome score the same beats", () => {
 
   it("your own planet going dark generates nothing under Saturn", () => {
     const { projection, result, turn, playerPlanet } = compare(11, "Testimony", ({ run, enc, playerPlanet }) => {
-      // Your planet catches the Other's Press one point under its Resolve and
+      // Your planet catches the Other's Damage one point under its Resolve and
       // goes out before it acts, so nothing lands on their side either.
       run.state[playerPlanet].tension =
         getEffectiveStatsFromPlacement(createStubPrince({ seed: 7 }).chart.planets[playerPlanet]).resolve - 1;

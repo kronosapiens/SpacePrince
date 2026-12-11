@@ -86,7 +86,7 @@ describe("narrative catalogue", () => {
       { occupancy: "adverse", condition: "injured", light: 360 },
       { occupancy: "balanced", condition: "one lit", light: 360 },
       { occupancy: "empty", condition: "one lit", light: 360, stopped: true },
-      // The joy planet at full Composure among planets carrying tension, so every joy option can be taken.
+      // The joy planet at full Health among planets carrying tension, so every joy option can be taken.
       { occupancy: "empty", condition: "injured", light: 360, joyAtFullComposure: true },
     ];
     for (const scene of SCENARIOS_BY_HOUSE[house.num]!) {

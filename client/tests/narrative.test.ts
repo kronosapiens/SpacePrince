@@ -40,24 +40,24 @@ const aside = (id: string, house: number) =>
 describe("house options", () => {
   it("words each option's aside from the house's row", () => {
     expect([aside("revive", 7), aside("restore", 7)]).toEqual([
-      "−12 Press on a chosen planet · call it back half restored",
-      "−12 Press on a chosen planet · restore it in full",
+      "−12 Damage on a chosen planet · call it back at half Health",
+      "−12 Damage on a chosen planet · heal it in full",
     ]);
-    expect(aside("joy", 1)).toBe("−12 Composure each · call back or restore all");
+    expect(aside("joy", 1)).toBe("−12 max Health each · call back or heal all");
     expect([aside("restore", 5), aside("joy", 5), aside("leave", 5)]).toEqual([
-      "Expend 48 Light · Ease 24 on a chosen planet",
-      "Expend 96 Light · Ease 24 on each lit planet",
+      "Expend 48 Light · Heal 24 on a chosen planet",
+      "Expend 96 Light · Heal 24 on each lit planet",
       "Leave",
     ]);
     expect([aside("take", 6), aside("joy", 6), aside("spare", 6), aside("take", 8)]).toEqual([
-      "Press 24 on a chosen planet · +12 Press",
-      "Press 24 on each lit planet · +12 Press each",
+      "Damage 24 on a chosen planet · +12 Damage",
+      "Damage 24 on each lit planet · +12 Damage each",
       "Expend 48 Light",
-      "Press 24 on a chosen planet · +6 Fortune",
+      "Damage 24 on a chosen planet · +6 Fortune",
     ]);
     const { context, option } = setup(5);
     expect(describeOptionParts(option("joy"), context()).map((part) => part.text).join(""))
-      .toBe("Venus's Joy · Expend 96 Light · Ease 24 on each lit planet");
+      .toBe("Venus's Joy · Expend 96 Light · Heal 24 on each lit planet");
   });
 
   it("gives up the stat before bringing a combusted planet back at an angle", () => {
@@ -91,7 +91,7 @@ describe("house options", () => {
     expect(availableSelections(run, context(), option("restore"))).toEqual([{ chosen: "Sun" }]);
   });
 
-  it("with Mercury at full Composure, House I brings back every planet that needs it, leaving out one at the stop", () => {
+  it("with Mercury at full Health, House I brings back every planet that needs it, leaving out one at the stop", () => {
     const { run, prince, scenario, offered, setStat, darken, stat } = setup(1);
     const venus = stat("Venus", "resolve");
     darken("Venus");
@@ -146,7 +146,7 @@ describe("house options", () => {
     expect(previewOption(run, context(), option("joy")).ok).toBe(false);
   });
 
-  it("shows the joy option once its planet is unlocked, and lets it be taken only at full Composure", () => {
+  it("shows the joy option once its planet is unlocked, and lets it be taken only at full Health", () => {
     const { run, prince, scenario, offered, darken, context, option } = setup(6, 0);
     const canTake = () => availableSelections(run, context(), option("joy")).length > 0;
     expect(offered()).toEqual(["take", "spare"]);

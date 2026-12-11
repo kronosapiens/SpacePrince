@@ -309,9 +309,9 @@ describe("encounter interactions", () => {
     expect(onCommitTurn).not.toHaveBeenCalled();
   });
 
-  it("shows no amount on their chart from a planet their Press combusts first", () => {
+  it("shows no amount on their chart from a planet their Damage combusts first", () => {
     const { prince, run, render } = setup();
-    // Their Moon presses first, and your Moon is one point from combusting.
+    // Their Moon damages first, and your Moon is one point from combusting.
     run.state.Moon.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve - 1;
     render();
     click(moon);

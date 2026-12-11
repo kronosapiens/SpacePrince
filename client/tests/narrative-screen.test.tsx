@@ -47,7 +47,7 @@ function princeFor(house: number, sign: SignName = "Libra") {
   return prince;
 }
 
-/** Moon and Sun lightly pressed, Mars more, Venus combusted. */
+/** Moon and Sun lightly damaged, Mars more, Venus combusted. */
 function injure(run: Run, prince: Prince) {
   run.state.Moon.tension = 10;
   run.state.Sun.tension = 10;
@@ -100,8 +100,8 @@ const leaveOption = (index: number) => act(() => {
 });
 const texts = (selector: string) => [...document.querySelectorAll(selector)].map((el) => el.textContent);
 
-// House IV (an angle) brings a planet back for Ease; House XI (favorable)
-// restores for Light; House VI (averse) grows Press for tension.
+// House IV (an angle) brings a planet back for Healing; House XI (favorable)
+// restores for Light; House VI (averse) grows Damage for tension.
 describe("narrative chart interaction", () => {
   it("offers eligible mobile targets and commits revival through the shared handler", () => {
     vi.stubGlobal("matchMedia", () => ({ matches: true }));
@@ -132,7 +132,7 @@ describe("narrative chart interaction", () => {
     expect(onCommit).not.toHaveBeenCalled();
     focus('[data-guide="planet-self-venus"]');
     expect(document.querySelector('[data-guide="arc-self-venus"] .arc-diff')).not.toBeNull();
-    expect(element(".ps-effect").textContent).toBe(`Ease ${run.state.Venus.tension / 2}`);
+    expect(element(".ps-effect").textContent).toBe(`Heal ${run.state.Venus.tension / 2}`);
     expect(document.querySelector(".ps-action")).toBeNull();
     expect(onCommit).not.toHaveBeenCalled();
     act(() => {
@@ -153,14 +153,14 @@ describe("narrative chart interaction", () => {
   it("previews multiple targets and applies the activated planet without a preceding hover", () => {
     const { onCommit } = mount(11);
     const aside = element('[data-guide="option-aside-1"]').textContent;
-    expect(aside).toBe("Expend 48 Light · Ease 24 on a chosen planet");
+    expect(aside).toBe("Expend 48 Light · Heal 24 on a chosen planet");
     click('[data-guide="option-1"]');
     hoverPlanet("moon");
     expect(element('[data-guide="option-aside-1"]').textContent).toBe(aside);
-    expect(element(".ps-effect").textContent).toBe("Ease 10");
+    expect(element(".ps-effect").textContent).toBe("Heal 10");
     hoverPlanet("mars");
     expect(element(".ps-name").textContent).toContain("MARS");
-    expect(element(".ps-effect").textContent).toBe("Ease 24");
+    expect(element(".ps-effect").textContent).toBe("Heal 24");
     expect(element('[data-guide="option-aside-1"]').textContent).toBe(aside);
     expect(onCommit).not.toHaveBeenCalled();
     click('[data-guide="planet-self-moon"]');
@@ -172,12 +172,12 @@ describe("narrative chart interaction", () => {
 
   it("keeps the joy's restoring at its own amount while previewing and applying it per planet", () => {
     const { run, onCommit } = mount(11);
-    const aside = "Jupiter's Joy · Expend 96 Light · Ease 24 on each lit planet";
+    const aside = "Jupiter's Joy · Expend 96 Light · Heal 24 on each lit planet";
     expect(element('[data-guide="option-aside-2"]').textContent).toBe(aside);
     choose("sun");
     hoverOption(2);
     expect(element(".ps-name").textContent).toContain("SUN");
-    expect(element(".ps-effect").textContent).toBe("Ease 10");
+    expect(element(".ps-effect").textContent).toBe("Heal 10");
     expect(document.querySelector('[data-guide="arc-self-sun"] .arc-diff')).not.toBeNull();
     expect(element('[data-guide="option-aside-2"]').textContent).toBe(aside);
     expect(onCommit).not.toHaveBeenCalled();
@@ -194,13 +194,13 @@ describe("narrative chart interaction", () => {
     const { onCommit } = mount(6);
     click('[data-guide="option-1"]');
     hoverPlanet("sun");
-    expect(element(".ps-effect").textContent).toBe("Press 24");
+    expect(element(".ps-effect").textContent).toBe("Damage 24");
     hoverOption(3);
     expect(element('.option.is-selected').getAttribute("data-guide")).toBe("option-1");
     expect(document.querySelector(".ps-effect")).toBeNull();
     leaveOption(3);
     hoverPlanet("moon");
-    expect(element(".ps-effect").textContent).toBe("Press 24");
+    expect(element(".ps-effect").textContent).toBe("Damage 24");
     hoverOption(3);
     choose("mars");
     const next = onCommit.mock.calls[0]![0];
@@ -219,7 +219,7 @@ describe("narrative chart interaction", () => {
     expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-2");
     hoverPlanet("moon");
     expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-1");
-    expect(element(".ps-effect").textContent).toBe("Ease 10");
+    expect(element(".ps-effect").textContent).toBe("Heal 10");
     act(() => element('[data-guide="planet-self-moon"]').dispatchEvent(new MouseEvent("mouseout", {
       bubbles: true, relatedTarget: element('[data-guide="option-2"]'),
     })));
@@ -230,7 +230,7 @@ describe("narrative chart interaction", () => {
     hoverOption(2);
     focus('[data-guide="planet-self-mars"]');
     expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-1");
-    expect(element(".ps-effect").textContent).toBe("Ease 24");
+    expect(element(".ps-effect").textContent).toBe("Heal 24");
     expect(onCommit).not.toHaveBeenCalled();
   });
 
@@ -273,7 +273,7 @@ describe("narrative chart interaction", () => {
     };
     mount(2, withSaturn(2));
     expect(element(".narrative-occupants").textContent).toBe("Saturn is in domicile: the terms are better.");
-    expect(texts(".option-aside")).toEqual(["Press 12 on a chosen planet · +12 Ease", "Expend 24 Light"]);
+    expect(texts(".option-aside")).toEqual(["Damage 12 on a chosen planet · +12 Healing", "Expend 24 Light"]);
     mount(4, withSaturn(4));
     expect(document.querySelector(".narrative-occupants")).toBeNull();
   });
@@ -302,7 +302,7 @@ describe("options the house cannot give", () => {
     expect(onCommit.mock.calls[0]![0].encounter.resolved).toBe(true);
   });
 
-  it("keeps the joy option disabled, its planet's name uncoloured, until that planet is at full Composure", () => {
+  it("keeps the joy option disabled, its planet's name uncoloured, until that planet is at full Health", () => {
     const colouredName = () => [...element('[data-guide="option-aside-2"]').querySelectorAll("span")]
       .find((span) => span.textContent === "Jupiter");
     mount(11);
@@ -310,13 +310,13 @@ describe("options the house cannot give", () => {
     expect(colouredName()!.style.color).not.toBe("");
     mount(11, princeFor(11), (run, prince) => { injure(run, prince); run.state.Jupiter.tension = 12; });
     expect(element('[data-guide="option-2"]').hasAttribute("disabled")).toBe(true);
-    expect(element('[data-guide="option-aside-2"]').textContent).toBe("Jupiter's Joy · Expend 96 Light · Ease 24 on each lit planet");
+    expect(element('[data-guide="option-aside-2"]').textContent).toBe("Jupiter's Joy · Expend 96 Light · Heal 24 on each lit planet");
     expect(colouredName()).toBeUndefined();
   });
 });
 
 describe("narrative Resolve previews", () => {
-  it.each([false, true])("shows final capacity and Resolve before a Composure gain commits (Saturn in the house: %s)", (eased) => {
+  it.each([false, true])("shows final capacity and Resolve before a max Health gain commits (Saturn in the house: %s)", (eased) => {
     const prince = princeFor(12, "Capricorn");
     if (eased) Object.assign(prince.chart.planets.Saturn, { sign: "Capricorn", dignity: "Domicile" });
     const { run, onCommit, render } = mount(12, prince);
@@ -327,7 +327,7 @@ describe("narrative Resolve previews", () => {
     const trackBefore = arc().firstElementChild!.getAttribute("d");
     click('[data-guide="option-1"]');
     focus('[data-guide="planet-self-moon"]');
-    expect(element(".ps-ratio").textContent).toBe(`Composure${remaining}/${resolve}→ ${remaining + 12 - taken}/${resolve + 12}`);
+    expect(element(".ps-ratio").textContent).toBe(`Health${remaining}/${resolve}→ ${remaining + 12 - taken}/${resolve + 12}`);
     expect(arc().firstElementChild!.getAttribute("d")).not.toBe(trackBefore);
     // The arc marks a change in what the planet has left.
     expect(arc().querySelector(".arc-diff") !== null).toBe(!eased);
