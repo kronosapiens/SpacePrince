@@ -2,16 +2,14 @@ import { Fragment, type ReactNode } from "react";
 import type { PlanetName } from "@/game/types";
 import { PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
 
-/** Named quantities and actions keep their prose capitals; aspect and
- *  combust take the gold accent regardless of capitalization. */
-const NAMED_TERMS = new Set(["Composure", "Fortune", "Light", "Press", "Ease"]);
+/** Named quantities keep their prose capitals; aspect and combust take the
+ *  gold accent regardless of capitalization. */
+const NAMED_TERMS = new Set(["Health", "Fortune", "Light"]);
 const MECHANIC_TERM_RE = /^(?:aspects?|combust(?:ed)?)$/i;
-/** The two actions take their action colours, as on the action buttons, in
- *  place of the gold the other terms share. */
-const VERB_COLOR: Record<string, string> = {
-  Press: VALENCE_COLOR.Affliction,
-  Ease: VALENCE_COLOR.Testimony,
-};
+/** Every form of the two actions, in any case, takes its action colour, as on
+ *  the action buttons, in place of the gold the other terms share. */
+const DAMAGE_RE = /^damag(?:e[sd]?|ing)$/i;
+const HEAL_RE = /^heal(?:s|ed|ing)?$/i;
 
 /** `{name}` slots a template leaves for a caller's value. */
 const VAR_RE = /\{(\w+)\}/;
@@ -42,11 +40,12 @@ function emphasis(text: string): ReactNode {
 }
 
 function accentTerms(text: string): ReactNode {
-  return text.split(/\b/).map((part, i) =>
-    NAMED_TERMS.has(part) || MECHANIC_TERM_RE.test(part) ? (
-      <span key={i} className="term" style={VERB_COLOR[part] ? { color: VERB_COLOR[part] } : undefined}>{part}</span>
+  return text.split(/\b/).map((part, i) => {
+    const color = DAMAGE_RE.test(part) ? VALENCE_COLOR.Affliction : HEAL_RE.test(part) ? VALENCE_COLOR.Testimony : undefined;
+    return color || NAMED_TERMS.has(part) || MECHANIC_TERM_RE.test(part) ? (
+      <span key={i} className="term" style={color ? { color } : undefined}>{part}</span>
     ) : (
       part
-    ),
-  );
+    );
+  });
 }

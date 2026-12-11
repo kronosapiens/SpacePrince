@@ -63,7 +63,7 @@ describe("evaluation tension ledger", () => {
     if (verb === "Testimony") expect(step.combusts).toEqual(["Venus"]);
   });
 
-  it.each([{ revived: false, recovery: "ordinary easing" }, { revived: true, recovery: "revival recovery" }])("separates Composure given up from $recovery", ({ revived }) => {
+  it.each([{ revived: false, recovery: "ordinary easing" }, { revived: true, recovery: "revival recovery" }])("separates max Health given up from $recovery", ({ revived }) => {
     const prince = createStubPrince();
     prince.chart.ascendantSign = "Aries";
     for (const p of PLANETS) prince.chart.planets[p].sign = "Taurus";
@@ -71,7 +71,7 @@ describe("evaluation tension ledger", () => {
     run.gains.Venus.resolve = 24;
     const resolve = getEffectiveStatsFromPlacement(runChart(prince.chart, run).planets.Venus).resolve;
     run.state.Venus.tension = revived ? resolve : 12;
-    // House I, in Aries here: Venus gives up 12 Composure and comes back.
+    // House I, in Aries here: Venus gives up 12 max Health and comes back.
     const scenario = getScenario("house-01-aries");
     run.encounter = beginNarrativeEncounter({ run, house: 1, scenarioId: scenario.scenarioId });
     const play = { ...context(prince), policy: { ...policy, narrative: () => ({ optionId: revived ? "revive" : "restore", selection: { chosen: "Venus" as const } }) } };

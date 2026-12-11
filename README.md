@@ -9,10 +9,10 @@ That position determines an astrological natal chart: 7 planets, each placed in 
 The chart is the character sheet, the save file, and the artifact, all the same object.
 
 Play is a journey of encounters.
-When two charts meet, each turn the player chooses which planet to send and whether it presses or eases; the effect lands on the other chart and travels along that chart's own aspects.
+When two charts meet, each turn the player chooses which planet to send and whether it damages or heals; the effect lands on the other chart and travels along that chart's own aspects.
 Every such encounter has a ruler, the planet ruling the other chart's rising sign, and the ruler decides what generates **Light**.
 In the houses of the player's own chart, each scene asks for one choice about the chart they carry onward.
-Composure wears down, planets combust and return, and runs end.
+Health wears down, planets combust and return, and runs end.
 Over a lifetime of encounters the chart fills in, one planet at a time, and every run leaves one star in the Prince's sky, shaped by the Light it carried out.
 
 ---
@@ -59,9 +59,9 @@ It increases specificity.
   Everything else emerges from chart structure.
 
 - **The chart is the economy.**
-  No HP, gold, energy, or inventory.
-  A run holds seven planets' Composure, a few stat gains that last the run, and the Light gathered.
-  Press wears down Composure, Ease restores it, combustion silences; Light is what a skillful answer generates.
+  No gold, energy, or inventory.
+  A run holds seven planets' Health, a few stat gains that last the run, and the Light gathered.
+  Damage wears down Health, Heal restores it, combustion silences; Light is what a skillful answer generates.
 
 - **Aspects propagate with polarity.**
   Internal aspects carry effects between planets: trines and sextiles transmit, squares and oppositions invert, conjunctions fuse.

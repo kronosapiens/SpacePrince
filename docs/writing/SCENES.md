@@ -21,18 +21,18 @@ All twelve scenes for a house suit the same options, so each house has one situa
 
 | House | The exchange | Every scene is about |
 |---|---|---|
-| I Self | Give up Composure to come back | Someone tends your body and insists you drop your guard: a physician, a bather, a tailor. You are put right, and leave less hardened. |
-| II Livelihood | Take tension, gain Ease | There is not enough to go round. Going short yourself is hard and teaches you what others need; keeping your share is the uncomfortable way out. |
+| I Self | Give up max Health to come back | Someone tends your body and insists you drop your guard: a physician, a bather, a tailor. You are put right, and leave less hardened. |
+| II Livelihood | Take tension, gain Healing | There is not enough to go round. Going short yourself is hard and teaches you what others need; keeping your share is the uncomfortable way out. |
 | III Communication | Expend Light to restore | A small break between people who know each other. Mending it means saying the awkward thing or carrying the word yourself. |
-| IV Home | Give up Ease to come back | A household takes you back on its own terms. You are looked after, not the one looking after, and lose some readiness to tend others. |
+| IV Home | Give up Healing to come back | A household takes you back on its own terms. You are looked after, not the one looking after, and lose some readiness to tend others. |
 | V Creativity | Expend Light to restore | Something is being made or played. Joining in means performing unpractised in front of others. |
-| VI Labor | Take tension, gain Press | Necessary work lands on you. Doing it is hard and leaves you stronger; getting out of it leaves someone else to carry it. |
-| VII Relationships | Give up Press to come back | A partner or rival lets you back in if you lay down a claim against them: a grudge, a point, the last word. |
+| VI Labor | Take tension, gain Damage | Necessary work lands on you. Doing it is hard and leaves you stronger; getting out of it leaves someone else to carry it. |
+| VII Relationships | Give up Damage to come back | A partner or rival lets you back in if you lay down a claim against them: a grudge, a point, the last word. |
 | VIII Transformation | Take tension, gain Fortune | Something has ended and left something behind. Taking it up is heavy and brings luck that was someone else's; declining means refusing the bereaved. |
 | IX Pilgrimage | Expend Light to restore | A far place has a practice that asks the body or the pride: a climb, a fast, a rite done badly among those who do it well. |
 | X Achievement | Give up Fortune to come back | You are restored to standing by accepting a public tie: a title, a post, an oath. It puts you on your feet and closes off other chances. |
 | XI Friendship | Expend Light to restore | Friends offer help. Accepting means asking, or being seen in need. |
-| XII The Hidden | Take tension, gain Composure | A stretch of solitude or confinement to sit through. Enduring it enlarges what you can bear; slipping out leaves someone alone with it. |
+| XII The Hidden | Take tension, gain max Health | A stretch of solitude or confinement to sit through. Enduring it enlarges what you can bear; slipping out leaves someone alone with it. |
 
 ## The sign supplies the people and the place
 
@@ -57,7 +57,7 @@ When neither can be taken the screen adds a shared leave, "Go on your way.", whi
 
 ## The joy line
 
-In the seven houses with a joy, the third line is shown once the joy planet is unlocked and can be taken only while that planet is at full Composure, and it applies the house's exchange to every planet.
+In the seven houses with a joy, the third line is shown once the joy planet is unlocked and can be taken only while that planet is at full Health, and it applies the house's exchange to every planet.
 Write it as the same act reaching everyone: the whole hall taught the round, all six ovens stoked at once.
 The setting must stand without it, since the joy option often cannot be taken.
 The [house and planet matrix](HOUSE_PLANET_MATRIX.md) gives the joy planet's want in its house.
@@ -65,7 +65,7 @@ The [house and planet matrix](HOUSE_PLANET_MATRIX.md) gives the joy planet's wan
 ## Words
 
 - Amounts stay in the aside beside each line; the setting and the lines carry none.
-- Press and Ease are not used as ordinary words in the scene text.
+- Damage, Heal and Health are not used as ordinary words in the scene text.
 - Light is never money, a fee, or a wage.
 - Names are for flavor.
   Each scene stands alone: a Prince meets twelve scenes, one per house, and they need not agree on who that Prince's mother or brother is.
@@ -124,8 +124,8 @@ Three scenes of the accepted shape, with each line's aside as the screen shows i
 > Two sisters teach a hall of talking birds a song, a verse each, and the birds keep singing both at once.
 > "It wants a third voice," the elder says, "to keep us apart."
 
-- Sing the middle part. *Expend 48 Light · Ease 24 on a chosen planet*
-- With Venus present: Teach the whole hall the round. *Expend 96 Light · Ease 24 on each lit planet*
+- Sing the middle part. *Expend 48 Light · Heal 24 on a chosen planet*
+- With Venus present: Teach the whole hall the round. *Expend 96 Light · Heal 24 on each lit planet*
 - Listen from the doorway, then go on. *Leave*
 
 **VII · Relationships in Capricorn**
@@ -133,14 +133,14 @@ Three scenes of the accepted shape, with each line's aside as the screen shows i
 > On the longest night the gatekeeper opens for anyone who hands her a grudge for her stove: a bent nail, a letter, half a ring.
 > "Yours looks dry," she says.
 
-- Hand it over for the one still out in the dark. *−12 Press on a chosen planet · call it back half restored*
-- Hand yours over and come in to the fire. *−12 Press on a chosen planet · restore it in full*
+- Hand it over for the one still out in the dark. *−12 Damage on a chosen planet · call it back at half Health*
+- Hand yours over and come in to the fire. *−12 Damage on a chosen planet · heal it in full*
 
 **VI · Labor in Leo**
 
 > The boy who feeds the baker's ovens faints in the heat before the feast, and she puts his shovel in your hands.
 > "It bites," she says, "and then you learn to bite back."
 
-- Feed the ovens until the bread is out. *Press 24 on a chosen planet · +12 Press*
-- With Mars present: Stoke all six at once. *Press 24 on each lit planet · +12 Press each*
+- Feed the ovens until the bread is out. *Damage 24 on a chosen planet · +12 Damage*
+- With Mars present: Stoke all six at once. *Damage 24 on each lit planet · +12 Damage each*
 - Hand the shovel back and go. *Expend 48 Light*

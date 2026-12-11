@@ -7,7 +7,7 @@
 export const INSTRUCTION = {
   encounter: {
     planet: "Choose a planet to respond",
-    verb: "Choose Press or Ease",
+    verb: "Choose Damage or Heal",
   },
   narrative: {
     option: "Choose an action",

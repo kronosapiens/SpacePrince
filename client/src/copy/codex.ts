@@ -6,9 +6,10 @@
  *  them) and, for affliction, testimony and combustion, from the common
  *  traditional usage; `inPlay` appears only where the game really uses the
  *  concept, accurate to MECHANICS.md and client/src/game. Vocabulary per the
- *  copy/help.ts header: encounter / self / other; Composure, Fortune, Light,
- *  Press and Ease capped; luck and processes lowercase. One string per paragraph, rendered
- *  through `TermText`. `see` lists related entry ids. */
+ *  copy/help.ts header: encounter / self / other; the names Damage, Heal,
+ *  Healing, Health, Fortune and Light capped; verb forms, luck and processes
+ *  lowercase. One string per paragraph, rendered through `TermText`. `see`
+ *  lists related entry ids. */
 
 export interface CodexEntry {
   id: string;
@@ -44,7 +45,7 @@ export const CODEX: CodexGroup[] = [
           "To the ancients a planet was a wandering star — any light that moves against the fixed stars. Seven can be followed with the naked eye: the Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn. Babylon named them.",
           "Each is a way of acting — a will, a mood, a kind of force.",
         ],
-        inPlay: "Your planets are what you send. Each has its own Press, Ease, Composure and luck, set by its nature and lifted by its sign. They unlock one at a time, the Moon first.",
+        inPlay: "Your planets are what you send. Each has its own Damage, Healing, Health and luck, set by its nature and lifted by its sign. They unlock one at a time, the Moon first.",
         see: ["natal-chart", "rulership", "sect"],
       },
       {
@@ -64,7 +65,7 @@ export const CODEX: CodexGroup[] = [
           "Houses divide a chart into twelve domains of life: self, resources, siblings, home, pleasure, labor, partners, death, far journeys, public standing, friends, and what is hidden. Where a planet falls is where it has its say.",
           "The first astrologers to use them, in the Hellenistic world, counted whole signs: the rising sign is the first house, the next sign the second, and so on around the wheel. Each of seven houses is also the joy of one planet — the place it rejoices in.",
         ],
-        inPlay: "Some stops on the map are houses. A house's place in the chart sets the choices it offers, and its joy planet adds one that reaches every planet, open only while that planet is at full Composure.",
+        inPlay: "Some stops on the map are houses. A house's place in the chart sets the choices it offers, and its joy planet adds one that reaches every planet, open only while that planet is at full Health.",
         see: ["ascendant", "rulership", "dignity"],
       },
       {
@@ -89,7 +90,7 @@ export const CODEX: CodexGroup[] = [
           "Each sign belongs to one of four elements, three signs apiece, spaced evenly around the circle. Fire: Aries, Leo, Sagittarius. Earth: Taurus, Virgo, Capricorn. Air: Gemini, Libra, Aquarius. Water: Cancer, Scorpio, Pisces.",
           "The signs are older than the scheme laid over them. It became systematic in the 2nd century, when Ptolemy fitted astrology to Aristotle's physics of hot and cold, wet and dry.",
         ],
-        inPlay: "A planet's element lifts one stat: fire its Press, water its Ease, earth its Composure, air its luck.",
+        inPlay: "A planet's element lifts one stat: fire its Damage, water its Healing, earth its Health, air its luck.",
         see: ["modality", "trine", "sextile"],
       },
       {
@@ -99,7 +100,7 @@ export const CODEX: CodexGroup[] = [
           "Each season holds three signs. Cardinal signs open it and begin things: Aries, Cancer, Libra, Capricorn. Fixed signs hold its middle and sustain: Taurus, Leo, Scorpio, Aquarius. Mutable signs close it and turn toward what comes next: Gemini, Virgo, Sagittarius, Pisces.",
           "A Greek innovation. The Babylonians had the twelve signs but not this seasonal logic, which works only because the zodiac is fixed to the solstices and equinoxes.",
         ],
-        inPlay: "A planet's modality lifts one stat: cardinal its Press, mutable its Ease, fixed its Composure. Modality never touches luck.",
+        inPlay: "A planet's modality lifts one stat: cardinal its Damage, mutable its Healing, fixed its Health. Modality never touches luck.",
         see: ["element", "square"],
       },
     ],
@@ -114,7 +115,7 @@ export const CODEX: CodexGroup[] = [
           "An angle between two planets. The word is Latin, aspectus — beholding: planets in aspect see each other across the circle. Hellenistic astrologers counted four, sign to sign: sextile, square, trine and opposition.",
           "The sextile and trine are soft, and flow. The square and opposition are hard, and strain.",
         ],
-        inPlay: "Aspects are the lines on your chart, and effects travel along them at the aspect's share of the circle. Hard aspects turn an effect over: Press arrives as Ease, Ease as Press.",
+        inPlay: "Aspects are the lines on your chart, and effects travel along them at the aspect's share of the circle. Hard aspects turn an effect over: Damage arrives as Heal, Heal as Damage.",
         see: ["conjunction", "sextile", "square", "trine", "opposition", "aversion"],
       },
       {
@@ -193,7 +194,7 @@ export const CODEX: CodexGroup[] = [
           "How well a planet can act from where it stands. In its own sign or its exaltation it is strong, like an official in their home jurisdiction; in the signs opposite those — detriment and fall — it is out of place, weakened or undermined.",
           "Medieval astrologers worked the idea into a full system of strengths and weaknesses.",
         ],
-        inPlay: "Dignity never changes the numbers in an encounter. In a house, your planets in its sign make the terms better or worse by their dignity: they move a Light cost, or the Press a planet takes.",
+        inPlay: "Dignity never changes the numbers in an encounter. In a house, your planets in its sign make the terms better or worse by their dignity: they move a Light cost, or the Damage a planet takes.",
         see: ["domicile", "exaltation", "detriment", "fall"],
       },
       {
@@ -249,7 +250,7 @@ export const CODEX: CodexGroup[] = [
         paragraphs: [
           "A planet is afflicted when something harms it — the malefics Mars and Saturn, a hard aspect from them, or standing too near the Sun. An afflicted planet struggles to deliver what it signifies.",
         ],
-        inPlay: "Press is drawn from this: a planet presses another, wearing down its Composure. The arc around each planet shows the Composure it has left.",
+        inPlay: "Damage is drawn from this: a planet damages another, wearing down its Health. The arc around each planet shows its Health.",
         see: ["testimony", "combustion"],
       },
       {
@@ -258,7 +259,7 @@ export const CODEX: CodexGroup[] = [
         paragraphs: [
           "A planet testifies to a matter when it bears witness to it — aspecting it, ruling it, lending it strength. The more testimony a matter gathers, the surer its outcome.",
         ],
-        inPlay: "Ease is drawn from this: a planet eases another, restoring its Composure. It defends a planet, but never brings back one that has combusted.",
+        inPlay: "Heal is drawn from this: a planet heals another, restoring its Health. It defends a planet, but never brings back one that has combusted.",
         see: ["affliction", "combustion"],
       },
       {
@@ -267,7 +268,7 @@ export const CODEX: CodexGroup[] = [
         paragraphs: [
           "A planet too close to the Sun is combust — its light overwhelmed, unable to show itself or act. The tradition counted it among the worst conditions a planet could suffer.",
         ],
-        inPlay: "A planet combusts when it loses its Composure, and goes dark. It can return between maps on a roll of its Fortune, or be called back in a house — at half Composure.",
+        inPlay: "A planet combusts when it runs out of Health, and goes dark. It can return between maps on a roll of its Fortune, or be called back in a house — at half Health.",
         see: ["affliction", "testimony"],
       },
     ],
