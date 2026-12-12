@@ -857,10 +857,10 @@
    Widths, measured in panel units (inside the foreignObject a CSS px is a chart
    viewBox unit). The column takes the wider of name-plus-triangle and epithet,
    which is the Sun's THE SOVEREIGN; the right column takes the wider of its two
-   lines, the label Composure at 117u. At a 22u epithet and a 20u gap the Sun
-   comes to 338u and Saturn to 334u against 330u of content box; centred, each
-   runs at most 4u into the 27u of padding either side. Every other planet
-   fits. */
+   lines: the label Health at 82u, or figures of three digits each (120/120) at
+   91u. The name column is 197u for the Sun and 190u for Saturn, so with a 20u
+   gap the Sun comes to at most 308u and Saturn to 301u against 330u of content
+   box. Every planet fits. */
 .ps-head {
   display: flex;
   align-items: center;

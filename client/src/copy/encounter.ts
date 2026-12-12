@@ -7,16 +7,20 @@ export const ENCOUNTER_COPY = {
 
 /** The names of the two actions. */
 export const ACTION_NAME: Record<Polarity, string> = {
-  Testimony: "Ease",
-  Affliction: "Press",
+  Testimony: "Heal",
+  Affliction: "Damage",
 };
 
 /** The word that opens the line naming the Other's move and says whose planet
- *  acts ("Their Mars presses 12"). */
+ *  acts ("Their Mars damages for 12"). */
 export const MOVE_OWNER = "Their";
 
-/** The two actions as verbs, in the line naming the Other's move ("Their Mars presses 12"). */
+/** The two actions as verbs, in the line naming the Other's move ("Their Mars damages for 12"). */
 export const ACTION_VERB: Record<Polarity, string> = {
-  Testimony: "eases",
-  Affliction: "presses",
+  Testimony: "heals",
+  Affliction: "damages",
 };
+
+/** The word before the amount in that line. It goes with the amount, so the
+ *  line still reads when no amount is shown ("Their Mars damages"). */
+export const MOVE_AMOUNT_LEAD = "for";

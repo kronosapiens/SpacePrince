@@ -116,13 +116,13 @@ They do not travel: the run map and the encounter seam render at their own unit 
 | Light       | `1u`   | ground             | Substrate, aspect web at rest, chart inner ring, planet rim.                |
 | Medium      | `2u`   | structure          | Chart outer ring, sign ticks, combust shockwave.                             |
 | Heavy       | `3u`   | under attention    | Interaction ring, active aspect line, propagation pulse, combust ripple.     |
-| Extra heavy | `4u`   | the Composure arc | The arc alone.                                                              |
+| Extra heavy | `4u`   | the Health arc | The arc alone.                                                              |
 
 Four rungs, a unit apart, which at the chart's render size is about 0.67px per step.
 Half-unit steps were tried and draw distinctions the surface cannot express.
 
 Extra heavy has exactly one client on purpose.
-The Composure arc carries more than any other single mark on the chart — a planet's Composure stat, what it can still absorb, and what the declared action will take from it — so it outranks even the marks that are merely under attention.
+The Health arc carries more than any other single mark on the chart — a planet's max Health, what it can still absorb, and what the declared action will take from it — so it outranks even the marks that are merely under attention.
 A rung with one client is how the previous scale rotted, so if this one stays alone indefinitely it is worth folding back into Heavy rather than keeping a gradation nothing uses.
 
 Mixing weights inside a single drawn element is forbidden.
@@ -219,7 +219,7 @@ Three orthogonal signals share the chart and must read apart:
   The whole web renders at one opacity; **stroke weight, not opacity, carries the rest→active distinction** — a line steps from Light at rest to Heavy when hovered, selected, or propagating (§3), the same weight the propagation pulse rides.
   The tension red is kept luminant rather than deep-saturated on purpose: a dark, saturated red artifacts badly under social-media video chroma subsampling, where a light red survives.
   The propagation pulse brightens that same line briefly (§7); it does not crossfade or travel planet hues.
-- **Effect polarity (Press/Ease)** — Press and Ease, the projected span on the Composure arc, and the interaction ring use **amber** (`#E8913A`, Press) and **violet** (`#9D86D9`, Ease), kept deliberately off the aspect red/green so the two channels never collide.
+- **Effect polarity (Damage/Heal)** — Damage and Heal, the projected span on the Health arc, and the interaction ring use **amber** (`#E8913A`, Damage) and **violet** (`#9D86D9`, Heal), kept deliberately off the aspect red/green so the two channels never collide.
   The ring is **mist** until a verb is determined for its planet — the opponent's precommit, or the player's action preview — and takes the verb's colour then, the same grammar as the arc inside it.
   Mist rather than bone because the arc is bone, and a bone ring just outside a bone arc reads as one double ring on an undamaged planet.
   Mist separates them and puts the two neutrals where the scale already defines them: bone is state, mist is affordance.
@@ -229,10 +229,10 @@ Three orthogonal signals share the chart and must read apart:
   **The corona.**
   An acting planet — the opponent's precommitted actor, or the player's own while an action is hovered or focused — carries its verb as streamers: radial line segments beginning just outside the interaction ring, in the verb's colour.
   Colour alone was not enough to separate the two verbs at a glance, so they differ in silhouette as well, on the reference's own logic — a real corona is irregular and long-streamered at solar maximum, smooth and symmetric at minimum.
-  **Press flares:** fewer rays, reaching well past the halo, alternate ones falling short so the outline breaks up.
-  **Ease gathers:** more rays, all equal, hugging the rim.
+  **Damage flares:** fewer rays, reaching well past the halo, alternate ones falling short so the outline breaks up.
+  **Heal gathers:** more rays, all equal, hugging the rim.
   The two sit one stroke rung apart, so the weight difference survives while both stay present; the counts, reach and caps live in `chart-style.ts`.
-  Radial segments were the one primitive still free around a planet — the filled circle is the disc, a complete circle is the interaction ring, a partial arc is Composure, a gradient bloom is identity, an expanding circle is combustion.
+  Radial segments were the one primitive still free around a planet — the filled circle is the disc, a complete circle is the interaction ring, a partial arc is Health, a gradient bloom is identity, an expanding circle is combustion.
   They cannot be misread as aspect lines, which always span planet to planet; a streamer terminates in empty space.
   Unlike the arc and the ring the corona is exempt from the cluster radius budget, because only one planet per chart is ever acting — it may overlap a neighbour, since there is only ever one.
 
@@ -240,7 +240,7 @@ Three orthogonal signals share the chart and must read apart:
   The breath is the invite's language (§7: a slow breath is what marks the tappable), and an acting planet has already been committed to — a breathing corona would ask for a tap on a decision already made.
   It rotates instead, the two verbs in opposite directions at different periods, which is a channel that costs nothing.
   Symmetry is no obstacle to that: a wheel with evenly spaced spokes is plainly rotating, since motion is perceived directly rather than by comparing one configuration with the next.
-  So Ease's fringe can stay perfectly even and still visibly turn, and the even-versus-ragged silhouette survives as the verb distinction.
+  So Heal's fringe can stay perfectly even and still visibly turn, and the even-versus-ragged silhouette survives as the verb distinction.
 
   Rejected: an annular **wash** under the streamers — a gradient ring, transparent at the centre, which is what a corona physically is.
   It read well and degraded better than the rays do (a streamer is a third of a pixel wide on a phone; a gradient has no minimum feature size), but it was a second glow around a planet that already has one, and the streamers alone are the more distinctive mark.
@@ -253,20 +253,20 @@ Three orthogonal signals share the chart and must read apart:
   The same corona again, at the wheel's centre, around the magnitude arriving rather than around a planet, with no halo.
   The magnitude is a count of rings, one per 12 points, filling inward from the interaction ring's radius: a 12 is the bare ring and a 72 fills the disc.
   The outer ring is fixed, so the mark keeps one footprint whatever arrives and its density is the magnitude.
-  It sits at the centre because until the player commits the action has no target — `resolveTurn` lands it on whichever planet is sent — so "60 of Ease is coming" is a fact about the whole chart and not about anything in it.
+  It sits at the centre because until the player commits the action has no target — `resolveTurn` lands it on whichever planet is sent — so "60 of Heal is coming" is a fact about the whole chart and not about anything in it.
   That is one rule rather than two: the corona is the verb wherever it appears, the source when it surrounds a disc and the destination when it surrounds nothing, and no planet ever sits at the centre for the two readings to collide.
   Both charts carry it, on different clocks.
   Yours is live from the top of the turn, since their precommit is already drawn and its magnitude already fixed; theirs waits for an indicated verb, because until then your own outgoing amount is not determined and a number would assert a decision you have not made.
   Both ride through resolution rather than clearing at commit, and the stats panel is allowed to cover it.
 - **Combust warning** — combustion is on the table for this planet this turn.
   The same ember marks the combustion itself, in the flash and rings that play when it happens (§7).
-  A dedicated **luminant ember red** (`#FF5C33`, `COMBUST_WARNING` in `client/src/svg/palette.ts`): its own channel, kept off the valence amber (Press in flight), the luminant aspect red (edge language), the gold chrome (structure and invitation), and Mars vermillion (identity), which weight and kind separate it from besides.
+  A dedicated **luminant ember red** (`#FF5C33`, `COMBUST_WARNING` in `client/src/svg/palette.ts`): its own channel, kept off the valence amber (Damage in flight), the luminant aspect red (edge language), the gold chrome (structure and invitation), and Mars vermillion (identity), which weight and kind separate it from besides.
   Luminance is the constraint here, not saturation — the opposite of the aspect red, where thin-line artifacting is what governs.
-  The mark rides the Composure arc, whose whole vocabulary is *bright = still yours, dark = already spent*, so a dark ember (this was `#B03636`) reads as more spent and recedes into the track exactly where it should alarm.
+  The mark rides the Health arc, whose whole vocabulary is *bright = still yours, dark = already spent*, so a dark ember (this was `#B03636`) reads as more spent and recedes into the track exactly where it should alarm.
   It has to sit in the same value band as the amber and violet it escalates from (L\* ~60–68), never below them.
-  The treatment lives on the Composure arc: when the projected action would close a planet's remaining span, that span renders ember instead of the valence amber.
+  The treatment lives on the Health arc: when the projected action would close a planet's remaining span, that span renders ember instead of the valence amber.
   A doomed planet therefore shows no bone at all — the ember covers everything it had left — where a survivor keeps bone with an amber bite at the end.
-  Colour carries this rather than length, because length cannot: the projected span clamps at the Composure stat, so a planet that dies draws a *shorter* mark than one that survives, and "more amber is worse" reads backwards.
+  Colour carries this rather than length, because length cannot: the projected span clamps at max Health, so a planet that dies draws a *shorter* mark than one that survives, and "more amber is worse" reads backwards.
   Ember makes the read categorical — which of these dies — instead of a comparison of two lengths at seven different clock positions.
 
 Rejected: coloring the lines by the two connected planets' own hues (primary for trine, secondary for square, a band traveling along the line).
@@ -287,7 +287,7 @@ No face is loaded in italic, and the client does not synthesize a slant.
 ### Prose and buttons: Alegreya
 
 For the moments where the world is speaking: the encounter openings, the narrative scenes, the primer and the codex, the planet introductions.
-Also the instruction line, the figures in the readouts, the buttons (Begin, Continue, New Run, Ease, Press, Enter), the headings on the guide's notes, and the sign names around the chart.
+Also the instruction line, the figures in the readouts, the buttons (Begin, Continue, New Run, Heal, Damage, Enter), the headings on the guide's notes, and the sign names around the chart.
 
 - **Weight:** 400 (Regular) for body; 500 (Medium) and 600 (SemiBold) for headings and readouts.
   The file carries every weight from 400 to 900.
@@ -496,7 +496,7 @@ The natal chart is the game's central drawing — the visual ground, not a menu.
 - Aspect lines are drawn between planet glyph edges, never planet centers.
   This keeps the central area clear.
   They are visible at rest at Light weight — the player sees their internal web — and during an encounter each chart's own web lights as effects propagate through it.
-- Combusted planets dim; Composure reads on the arc ([SCREENS.md §3.5.1](SCREENS.md#351-the-composure-arc)), never as a number beside the glyph.
+- Combusted planets dim; Health reads on the arc ([SCREENS.md §3.5.1](SCREENS.md#351-the-health-arc)), never as a number beside the glyph.
 - The ascendant is marked by a single radial line from inner ring to outer ring at the rising sign's leading edge.
   Light weight.
 - The chart has no "front" — it does not rotate to put any sign at the top.

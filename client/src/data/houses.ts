@@ -9,11 +9,11 @@ export type HousePlace = "angle" | "favorable" | "averse";
 export interface HouseDef {
   num: number;
   name: string;
-  /** Short complementary gloss for UI (e.g. "health and service"). */
+  /** Short complementary gloss for UI (e.g. "illness and service"). */
   gloss: string;
   classicalName: string;
   place: HousePlace;
-  /** Joy planet: once unlocked it adds the option that reaches every planet, taken only while it is at full Composure. Null for the 5 houses without joys. */
+  /** Joy planet: once unlocked it adds the option that reaches every planet, taken only while it is at full Health. Null for the 5 houses without joys. */
   joy: PlanetName | null;
   /** Natural-zodiac ruler — visual color anchor (matches map node color). */
   ruler: PlanetName;
@@ -31,7 +31,7 @@ export const HOUSES: HouseDef[] = [
   { num: 3,  name: "Communication",   gloss: "siblings and short trips", classicalName: "Goddess",         place: "favorable", joy: "Moon",    ruler: "Mercury", theme: "Siblings, short journeys, dreams, daily speech — close, intimate.",                                   angular: null  },
   { num: 4,  name: "Home",            gloss: "roots and ancestry",      classicalName: "Hypogeion",       place: "angle",     joy: null,      ruler: "Moon",    theme: "Roots, ancestors, endings — the hidden foundation beneath the public self.",                         angular: "IC"  },
   { num: 5,  name: "Creativity",      gloss: "pleasure and play",       classicalName: "Good Fortune",    place: "favorable", joy: "Venus",   ruler: "Sun",     theme: "Children, pleasure, play, generative delight.",                                                       angular: null  },
-  { num: 6,  name: "Labor",           gloss: "health and service",      classicalName: "Bad Fortune",     place: "averse",    joy: "Mars",    ruler: "Mercury", theme: "Illness, servitude, toil — the body as a site of grinding work, contained when honestly employed.",  angular: null  },
+  { num: 6,  name: "Labor",           gloss: "illness and service",     classicalName: "Bad Fortune",     place: "averse",    joy: "Mars",    ruler: "Mercury", theme: "Illness, servitude, toil — the body as a site of grinding work, contained when honestly employed.",  angular: null  },
   { num: 7,  name: "Relationships",   gloss: "partners and rivals",     classicalName: "Dysis",           place: "angle",     joy: null,      ruler: "Venus",   theme: "Partnership, contracts, open enemies — the threshold of the other.",                                  angular: "DSC" },
   { num: 8,  name: "Transformation",  gloss: "death and inheritance",   classicalName: "Argon",           place: "averse",    joy: null,      ruler: "Mars",    theme: "Death, inheritance, others' resources, crisis — the zero-sum house.",                                 angular: null  },
   { num: 9,  name: "Pilgrimage",      gloss: "wisdom and far places",   classicalName: "Theos",           place: "favorable", joy: "Sun",     ruler: "Jupiter", theme: "Long journeys, wisdom, foreign lands — illumination at distance.",                                    angular: null  },

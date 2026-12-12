@@ -63,7 +63,7 @@ describe("strategic policies", () => {
     const chooser = createStubPrince({ seed: 3 });
     chooser.chart.ascendantSign = "Cancer";
     for (const p of PLANETS) chooser.chart.planets[p].sign = "Aries";
-    // House VI, in Sagittarius here: take the tension for Press, or expend Light to be spared it.
+    // House VI, in Sagittarius here: take the tension for Damage, or expend Light to be spared it.
     const scenario = getScenario("house-06-sagittarius");
     const scene = (state: (r: Run) => void): Run => {
       const r = { ...beginRun(chooser.chart, 1, chooser.numRelationalEncounters), light: 120 };
@@ -129,7 +129,7 @@ describe("strategic policies", () => {
     const relational = beginRelationalEncounter({ run: r, opponentSeed: 5, lifetimeRelationalEncounterCount: chooser.numRelationalEncounters });
     expect(relationalActions(r, chooser.chart, relational).map(a => a.planet)).toEqual(["Moon", "Moon"]);
 
-    // Saturn in the house eases its terms to 12 tension for 12 Composure, so the
+    // Saturn in the house eases its terms to 12 tension for 12 max Health, so the
     // Moon keeps what it has; sparing it would cost the Light.
     const scenario = getScenario("house-12-capricorn");
     r.light = 48;

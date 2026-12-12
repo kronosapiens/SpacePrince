@@ -82,8 +82,8 @@ For the onchain design, randomness is spent deliberately:
 - **Once per map rollover** — the next map's seed; from it derive node content and opening uncombust rolls (MECHANICS §11.3), shown on entry.
   Revival uses a separate seeded stream from node content; map openings add no tension.
 - **At relational encounter arrival** — the minted Prince that supplies the other chart, independent Necessity rolls for both charts (MECHANICS §11.3), and the opponent's first precommit, drawn after its Necessity.
-  Each fielded planet on either chart rolls Fortune three times, and each miss adds a sixth of its Composure stat.
-  The player carries existing tension, capped at the Composure stat; the other starts with fresh state.
+  Each fielded planet on either chart rolls Fortune three times, and each miss adds a sixth of its max Health.
+  The player carries existing tension, capped at max Health; the other starts with fresh state.
   Carried tension can cause combustion at entry; the Other's planets always arrive lit.
   In the prototype, each chart's Necessity uses a separate seeded stream from the other's and from the other chart's turn sequence.
 - **At turn resolution** — the opponent's *next* precommit (planet + verb), revealed behind the resolution animation.
@@ -109,7 +109,7 @@ Three tiers, separated by who needs to read the data.
 - The star-field derives from completed runs: Prince identity and original run index seed position, while final `light` determines radius and opacity ([NFT.md](../presentation/NFT.md), "The Star-Field").
   All earlier runs are finished; the tail contributes only after it ends.
   No separate star array or stored coordinates are needed.
-- A planet is **combusted** when `tension >= resolve` (MECHANICS §10): tension caps at the Composure stat and combustion triggers there, so the tension lane carries the flag for free.
+- A planet is **combusted** when `tension >= resolve` (MECHANICS §10): tension caps at max Health and combustion triggers there, so the tension lane carries the flag for free.
   Rejected: a stored per-planet combust bit — it widened `state` lanes to 10 bits (u128) to duplicate what the cap already encodes.
 - A run is **over** when `mapsCompleted == 7` or all seven planets have combusted — a pure function of stored fields, so no status flag is stored.
   At most one run is not-over: the active one, always at the tail of `runs`.

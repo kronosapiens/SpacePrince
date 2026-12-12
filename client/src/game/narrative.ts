@@ -8,13 +8,13 @@ import type { Dignity, PlanetName, PlanetPlacement, PlanetStats, Prince, Run, Si
 
 export type Selection = { chosen?: PlanetName };
 /** One change to a planet. A planet's effects apply in order, each against the
- *  Composure the earlier ones left. */
+ *  Health the earlier ones left. */
 export type Outcome =
   | { kind: "tension"; delta: number }
   /** A stat changed for the rest of the run (`Run.gains`), in raw stat units.
    *  A negative amount is a stat given up, which stops at `STAT_STOP`. */
   | { kind: "gain"; stat: keyof PlanetStats; amount: number }
-  /** A combusted planet returns at half its Composure. */
+  /** A combusted planet returns at half its Health. */
   | { kind: "uncombust" }
   /** A lit planet carrying tension is restored in full. */
   | { kind: "restore" }
@@ -30,7 +30,7 @@ export interface Option {
   cost?: number;
   effects: Outcome[];
   /** The house's joy option: offered once its joy planet is unlocked, and
-   *  taken only while that planet is at full Composure. */
+   *  taken only while that planet is at full Health. */
   joy?: boolean;
 }
 
@@ -71,7 +71,7 @@ export function narrativeContext(prince: Prince, run: Run, house: number, devUnl
 const combusted = (ctx: NarrativeContext, p: PlanetName) =>
   isCombusted(ctx.placements[p], ctx.perPlanetState[p]);
 
-/** The joy planet is at full Composure: unlocked and carrying no tension, so lit. */
+/** The joy planet is at full Health: unlocked and carrying no tension, so lit. */
 export const joyPresent = (ctx: NarrativeContext): boolean =>
   !!ctx.joyPlanet && ctx.unlocked.includes(ctx.joyPlanet) && ctx.perPlanetState[ctx.joyPlanet].tension === 0;
 
@@ -98,7 +98,7 @@ export type OptionPreview =
 /** Atomic: an unpaid cost or an ineligible chosen planet discards every
  *  effect. An option for each planet leaves out those that cannot take it,
  *  and is refused when none can. A joy option is refused unless its planet
- *  is at full Composure. */
+ *  is at full Health. */
 export function previewOption(run: Run, ctx: NarrativeContext, option: Option, selection: Selection = {}): OptionPreview {
   const cost = option.cost ?? 0;
   if (run.light < cost || (option.joy && !joyPresent(ctx))) return { ok: false };

@@ -100,7 +100,7 @@ Its conditions are in the [house rules](../mechanics/ENCOUNTERS.md#4-the-joy-opt
 Let the Prince's own gesture establish the terms on which the Prince is met.
 **Stakes:** being recognized; choosing how to appear; admitting that a once-familiar image no longer fits.
 
-**Game fit:** An angle: a planet comes back, or is restored in full, by giving up Composure; with Mercury present, every planet that needs it can.
+**Game fit:** An angle: a planet comes back, or is restored in full, by giving up max Health; with Mercury present, every planet that needs it can.
 Keep the attention on embodied identity; the Tenth concerns what an audience makes of it.
 
 ## II — Livelihood
@@ -115,7 +115,7 @@ Keep the attention on embodied identity; the Tenth concerns what an audience mak
 A seller's terms can constrain acquisition while leaving a meaningful choice about what to keep available.
 **Stakes:** enough for today; reserves for scarcity; accepting a smaller return that leaves strength intact.
 
-**Game fit:** An averse place: a planet takes tension and gains Ease, or Light is expended to be spared.
+**Game fit:** An averse place: a planet takes tension and gains Healing, or Light is expended to be spared.
 The central question is sufficiency, not whether wanting money reveals a moral flaw.
 
 ## III — Communication
@@ -148,7 +148,7 @@ Write the actual household relationship without treating either assignment as un
 Establish who can set the household terms; the authority can be intimate and private.
 **Stakes:** belonging without explanation; accepting inherited care; deciding what remains when a household ends.
 
-**Game fit:** An angle: a planet comes back, or is restored in full, by giving up Ease.
+**Game fit:** An angle: a planet comes back, or is restored in full, by giving up Healing.
 Coming back here is the game's fantasy of being welcomed home, not a sourced promise about this house.
 
 ## V — Creativity
@@ -185,7 +185,7 @@ Service need not be humiliating, and illness need not become a lesson about char
 A limited say over the task can still leave meaningful choices about method, effort, or care.
 **Stakes:** finishing without exhaustion; receiving care while work remains; refusing an unreasonable demand.
 
-**Game fit:** An averse place: a planet takes tension and gains Press, or Light is expended to be spared; with Mars present, every lit planet can take on the work.
+**Game fit:** An averse place: a planet takes tension and gains Damage, or Light is expended to be spared; with Mars present, every lit planet can take on the work.
 
 ## VII — Relationships
 
@@ -199,7 +199,7 @@ A limited say over the task can still leave meaningful choices about method, eff
 Make each party capable of changing the immediate agreement.
 **Stakes:** accepting help without surrendering agency; negotiating a fair share; remaining in relation through disagreement.
 
-**Game fit:** An angle: a planet comes back, or is restored in full, by giving up Press.
+**Game fit:** An angle: a planet comes back, or is restored in full, by giving up Damage.
 The other person's position should be intelligible even when it inconveniences the player.
 
 ## VIII — Transformation
@@ -285,7 +285,7 @@ These are attributed differences, not a combined universal definition.
 The Prince can change a bounded part of the situation without acquiring power over the whole confinement.
 **Stakes:** being remembered after exclusion; keeping company with an absence; limiting how much sorrow one takes on.
 
-**Game fit:** An averse place: a planet takes tension and gains Composure, or Light is expended to be spared; with Saturn present, every lit planet can do the same.
+**Game fit:** An averse place: a planet takes tension and gains max Health, or Light is expended to be spared; with Saturn present, every lit planet can do the same.
 Tie burdens to the specific action or obstacle, leaving room for wanted solitude and relief.
 
 ## Applying the matrix to a scene

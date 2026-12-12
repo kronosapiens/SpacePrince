@@ -63,7 +63,7 @@ export const PLANET_INTRODUCTIONS: Record<PlanetName, Record<SignName, string>> 
     Aries: "Once you see what needs doing, your hands are ready to begin. The first attempt brings a satisfaction of its own, especially when the obstacle has made everyone hesitate.",
     Taurus: "Your effort finds a pace it can keep. Day after day, another row is finished, and what first seemed too much begins to yield to your persistence.",
     Gemini: "When the first approach stalls, another occurs to you. An improvised tool or a different route can restore your appetite for the attempt.",
-    Cancer: "Your resolve gathers around what you care for. A damaged shelter or someone in need can give you a clear reason to act, even when your own wishes feel uncertain.",
+    Cancer: "Your resolve gathers around what you care for. A broken shelter or someone in need can give you a clear reason to act, even when your own wishes feel uncertain.",
     Leo: "You want to put your heart into what you attempt. There is pleasure in the bold gesture and the wholehearted effort, even in a rehearsal with no one watching.",
     Virgo: "You see where to adjust the tool or change the order of the work. Applied patiently, that attention turns a difficult undertaking into steps your hands know how to do.",
     Libra: "You notice who would bear the cost of a decision. The wish for a fair outcome can bring you back to a stalled discussion with the resolve to see it through.",

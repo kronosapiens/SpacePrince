@@ -130,10 +130,10 @@ export function PlanetStatsPanel({
       >
         <div className="ps-content" ref={contentRef}>
           <div className={`ps-title ${study ? "is-open" : ""}`}>
-            {/* Name and Composure share the line. The panel is where
+            {/* Name and Health share the line. The panel is where
                 numbers live, so this is the one place the arc's quantity is
-                stated outright, next to the Ease/Press figures below.
-                Composure, not tension taken: the arc's bright span is what
+                stated outright, next to the Heal/Damage figures below.
+                Health, not tension taken: the arc's bright span is what
                 the planet can still absorb, so the number has to count the same
                 way or it captions the dark half of the mark. Floored like the
                 arc's own clamp, so the two can't disagree. */}
@@ -218,7 +218,7 @@ export function PlanetStatsPanel({
               </table>
               {openKey && (
                 <div className="ps-blurb">
-                  {/* The blurb now leads with a named term ("Mars's Composure is
+                  {/* The blurb now leads with a named term ("Mars's Health is
                       …"), so it takes the same gold accent the help copy uses. */}
                   <TermText text={describeStat(chart.planets[planet], openKey)} />
                 </div>
