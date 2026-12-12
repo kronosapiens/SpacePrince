@@ -125,7 +125,7 @@ Three scenes of the accepted shape, with each line's aside as the screen shows i
 > "It wants a third voice," the elder says, "to keep us apart."
 
 - Sing the middle part. *Expend 48 Light · Heal 24 on a chosen planet*
-- With Venus present: Teach the whole hall the round. *Expend 96 Light · Heal 24 on each lit planet*
+- With Venus present: Teach the whole hall the round. *Expend 96 Light · Heal 24 on each planet*
 - Listen from the doorway, then go on. *Leave*
 
 **VII · Relationships in Capricorn**
@@ -142,5 +142,5 @@ Three scenes of the accepted shape, with each line's aside as the screen shows i
 > "It bites," she says, "and then you learn to bite back."
 
 - Feed the ovens until the bread is out. *Damage 24 on a chosen planet · +12 Damage*
-- With Mars present: Stoke all six at once. *Damage 24 on each lit planet · +12 Damage each*
+- With Mars present: Stoke all six at once. *Damage 24 on each planet · +12 Damage each*
 - Hand the shovel back and go. *Expend 48 Light*

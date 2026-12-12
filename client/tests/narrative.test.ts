@@ -46,18 +46,18 @@ describe("house options", () => {
     expect(aside("joy", 1)).toBe("−12 max Health each · call back or heal all");
     expect([aside("restore", 5), aside("joy", 5), aside("leave", 5)]).toEqual([
       "Expend 48 Light · Heal 24 on a chosen planet",
-      "Expend 96 Light · Heal 24 on each lit planet",
+      "Expend 96 Light · Heal 24 on each planet",
       "Leave",
     ]);
     expect([aside("take", 6), aside("joy", 6), aside("spare", 6), aside("take", 8)]).toEqual([
       "Damage 24 on a chosen planet · +12 Damage",
-      "Damage 24 on each lit planet · +12 Damage each",
+      "Damage 24 on each planet · +12 Damage each",
       "Expend 48 Light",
       "Damage 24 on a chosen planet · +6 Fortune",
     ]);
     const { context, option } = setup(5);
     expect(describeOptionParts(option("joy"), context()).map((part) => part.text).join(""))
-      .toBe("Venus's Joy · Expend 96 Light · Heal 24 on each lit planet");
+      .toBe("Venus's Joy · Expend 96 Light · Heal 24 on each planet");
   });
 
   it("gives up the stat before bringing a combusted planet back at an angle", () => {

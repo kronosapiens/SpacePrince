@@ -57,7 +57,7 @@ function effectParts(effect: Outcome, who: string, named: boolean, each: boolean
  *  with its planet's name, marked as the planet while it is at full Health. */
 export function describeOptionParts(option: Option, ctx?: NarrativeContext): EffectTextPart[] {
   const each = option.target === "each";
-  const who = each ? "each lit planet" : "a chosen planet";
+  const who = each ? "each planet" : "a chosen planet";
   const effects = [...option.effects.filter((e) => e.kind === "tension"), ...option.effects.filter((e) => e.kind !== "tension")];
   const joy = option.joy && ctx?.joyPlanet;
   const parts: EffectTextPart[][] = [
