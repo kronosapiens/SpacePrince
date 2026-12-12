@@ -126,6 +126,7 @@ export interface NarrativeEncounter {
   id: string;
   house: number; // 1..12
   scenarioId: string;
+  joy?: boolean;
   resolved: boolean;
 }
 
@@ -204,7 +205,27 @@ export interface MapState {
  *  events. See `STATE.md`. */
 export type RunEvent = { kind: "map-completed"; map: MapState };
 
+export interface AchievementProgress {
+  /** On older saves only, the first map whose turn history is known in full. */
+  firstTrackedMap?: number;
+  previousMapHouseFree?: boolean;
+  houses: number[];
+  joys: number[];
+  rulers: PlanetName[];
+  grown: Partial<Record<PlanetName, (keyof PlanetStats)[]>>;
+  conquered: number;
+  spentLight: boolean;
+  choseDamage: boolean;
+  lastEmber: "waiting" | "seven" | "one";
+  /** Reset at each map crossing. */
+  voices: PlanetName[];
+  actors: PlanetName[];
+}
+
 export interface Run {
+  achievementProgress?: AchievementProgress;
+  /** Newly earned marks awaiting inscription on the next return or run-end card. */
+  pendingAchievements?: number;
   id: string;
   seed: number;
   /** Per-planet tension; persists across encounters and maps, resets only
@@ -239,7 +260,7 @@ export interface Prince {
   chart: Chart;
   /** Cumulative lifetime relational encounters; gates the unlock ramp (MECHANICS §11.1). */
   numRelationalEncounters: number;
-  /** Earned achievement bitmap; rendered on the Prince, earning logic deferred. */
+  /** Earned achievement bitmap, retained across runs. */
   achievements: number;
   /** Every run this Prince has played. The active run is the tail iff it is not
    *  over (STATE.md). Historical runs (incl. their Light) are read off this. */

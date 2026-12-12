@@ -185,7 +185,7 @@ export function resolveNarrative(
   const house = HOUSES[encounter.house - 1]!;
   return {
     ...next,
-    encounter: { ...encounter, resolved: true },
+    encounter: { ...encounter, resolved: true, joy: option.joy },
     map: {
       ...run.map,
       outcomes: {

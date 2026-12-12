@@ -79,7 +79,7 @@ export function DevChrome() {
   const mintSpawn = (kind: SpawnKind, pinned = house) => {
     const spawned = spawn(kind, { tier, house: pinned });
     dispatch({ kind: "mint", prince: spawned });
-    if (kind === "end") enqueueCard({ kind: "run-star", runId: spawned.runs.at(-1)!.id });
+    if (kind === "end") enqueueCard({ kind: "prince", runId: spawned.runs.at(-1)!.id });
   };
 
   const launch = (kind: SpawnKind, pinned = house) => {

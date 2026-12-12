@@ -39,7 +39,7 @@ export function EncounterScreen() {
       dispatch({ kind: "incrementRelationalEncounters" });
     }
     // Judged at the new count: a planet unlocked here can keep the run going.
-    if (isOver(cleared, prince.chart, count)) enqueueCard({ kind: "run-star", runId: run.id });
+    if (isOver(cleared, prince.chart, count)) enqueueCard({ kind: "prince", runId: run.id });
     dispatch({ kind: "commitRun", run: cleared });
   };
 

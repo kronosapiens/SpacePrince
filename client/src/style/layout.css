@@ -1453,6 +1453,31 @@
   width: calc(100% - 2 * var(--prince-artwork-inset));
   height: auto;
 }
+.prince-artwork [aria-haspopup="dialog"] { cursor: pointer; outline: none; }
+.prince-artwork [aria-haspopup="dialog"]:is(:hover, :focus-visible) .mark-ring {
+  stroke: var(--gold-hi);
+  stroke-width: var(--stroke-heavy);
+  opacity: 1;
+}
+.achievement-modal .info-card-stage {
+  width: min(480px, 100%);
+  aspect-ratio: auto;
+  padding: 40px;
+  background: var(--void);
+  text-align: center;
+  font-size: var(--settings-label-size);
+}
+.achievement-modal article { max-height: calc(100svh - 132px); overflow-y: auto; }
+.achievement-modal svg { display: block; margin-inline: auto; }
+.achievement-modal .eyebrow { margin-top: var(--pad-tight); font-size: inherit; }
+.achievement-modal h2 { margin: 0; font-weight: 400; }
+.achievement-modal .earned h2 { color: var(--gold); }
+.achievement-modal p { margin: var(--pad-tight) 0 0; }
+.achievement-progress {
+  margin-top: var(--pad);
+  border-top: 1px solid var(--smoke);
+  white-space: pre-line;
+}
 .prince-modal .info-card-close {
   top: var(--prince-close-inset);
   right: var(--prince-close-inset);

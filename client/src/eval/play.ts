@@ -134,8 +134,11 @@ export function narrativeOptions(run: Run, prince: Prince, scenario: NarrativeSc
     .filter(({ selections }) => selections.length > 0);
 }
 
-/** Play the open encounter until it resolves. Each choice is reported to `record`. */
-export function playEncounter(play: PlayContext, run: Run, record?: (step: Step) => void): Run {
+/** Commit each choice in a trial so the next decision sees the same progress
+ *  as the player. Forecasts resolve choices without touching the store. */
+export function playEncounter(
+  play: PlayContext, run: Run, record?: (step: Step) => void, commit?: (next: Run) => Run,
+): Run {
   const { prince, policy } = play;
   const { chart } = prince;
   const encounter = run.encounter;
@@ -157,7 +160,7 @@ export function playEncounter(play: PlayContext, run: Run, record?: (step: Step)
       tensionChange: stateTension(chart, snapshot(run), snapshot(next), roster),
       ...snapshot(next),
     });
-    return next;
+    return commit ? commit(next) : next;
   }
   while (run.encounter?.kind === "relational" && !run.encounter.resolved) {
     const enc = run.encounter;
@@ -178,7 +181,7 @@ export function playEncounter(play: PlayContext, run: Run, record?: (step: Step)
       tensionChange: relationalTension(log),
       ...snapshot(result.run),
     });
-    run = result.run;
+    run = commit ? commit(result.run) : result.run;
   }
   return run;
 }

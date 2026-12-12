@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { achievementBit, MARK } from "@/data/achievements";
 import { runTrial } from "@/eval/runner";
 import type { Step, Trial } from "@/eval/play";
 import { POLICIES, type Strategy } from "@/eval/policies";
@@ -20,6 +21,15 @@ const progression = runTrial(trial(1, 1), undefined, { startingLifetimeRelationa
 describe("seeded runner", () => {
   it("opens a first run on the fixed first map", () => {
     expect(progression.steps[0]).toMatchObject({ kind: "boundary", map: 1, seed: FIRST_MAP_SEED });
+  });
+
+  it("keeps a mark earned before the last turn of an encounter", () => {
+    const { steps, summary } = runTrial(trial(1, 2));
+    const heal = steps.findIndex((s) =>
+      s.kind === "turn" && s.verb === "Testimony" && s.opponentDelta > 0 && s.opponentCombusts.length > 0,
+    );
+    expect(steps[heal + 1]?.kind).toBe("turn");
+    expect(summary.achievements & achievementBit(MARK.hardKindness)).toBeTruthy();
   });
 
   it("counts only relational encounters toward lifetime progress", () => {

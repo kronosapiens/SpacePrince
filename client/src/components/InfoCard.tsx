@@ -9,6 +9,8 @@ interface InfoCardProps {
   className?: string;
   onClose: () => void;
   restoreFocus?: boolean;
+  /** A second card is open above this one. */
+  covered?: boolean;
   children: ReactNode;
 }
 
@@ -16,7 +18,7 @@ interface InfoCardProps {
  *  stage + close button. Content-agnostic — the chart study view, planet
  *  introductions, and future tooltip/tutorial cards all render inside this
  *  one frame. Dismissed via backdrop click, the close button, or ESC. */
-export function InfoCard({ ariaLabel, className = "", onClose, children, restoreFocus = true }: InfoCardProps) {
+export function InfoCard({ ariaLabel, className = "", onClose, children, restoreFocus = true, covered = false }: InfoCardProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const close = useCallback(() => {
     playUISound("dismiss");
@@ -28,6 +30,7 @@ export function InfoCard({ ariaLabel, className = "", onClose, children, restore
   }, [restoreFocus]);
   useEffect(() => { stageRef.current?.focus(); }, [ariaLabel]);
   useEffect(() => {
+    if (covered) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       e.preventDefault();
@@ -36,7 +39,7 @@ export function InfoCard({ ariaLabel, className = "", onClose, children, restore
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [close]);
+  }, [close, covered]);
 
   // Portaled to <body>: host screens carry transforms/animations that trap
   // z-index in their own stacking contexts — the card must sit above all
@@ -45,7 +48,8 @@ export function InfoCard({ ariaLabel, className = "", onClose, children, restore
     <div
       className={`info-card-overlay anim-info-card-fade ${className}`}
       role="dialog"
-      aria-modal="true"
+      aria-modal={!covered}
+      aria-hidden={covered || undefined}
       aria-label={ariaLabel}
       onKeyDown={(event) => {
         event.stopPropagation();

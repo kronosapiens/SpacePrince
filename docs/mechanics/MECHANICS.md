@@ -318,11 +318,25 @@ The dev setting `unlockAll` (`client/src/state/settings.ts`) reveals all seven p
 
 ### 11.2 Achievements
 
-Achievements carry a Prince's progression past the planet unlocks.
-The Prince artifact reserves a fixed set of achievement slots, drawn as empty rings until earned ([NFT.md](../presentation/NFT.md), Placement).
-Twelve candidate marks are defined in `client/src/data/achievements.ts`, selected from the [achievement research](../research/ACHIEVEMENTS.md) — first completed run, a run without a combustion, every ruler scored under, and the like.
-Earning is not implemented: the bitmap exists on the Prince ([STATE.md](STATE.md)) but no condition is evaluated yet, and the artwork preview shows every assigned mark as earned until it is.
-Candidates that depend on lasting narrative consequences stay provisional, since the narrative system has no persistent effects ([ENCOUNTERS.md §7](ENCOUNTERS.md#7-one-decision)).
+A Prince can earn 24 permanent marks, six each for Milestones, Mastery, Exploration and Commitments.
+All conditions apply at once, without a declaration or gameplay reward.
+A mark stays earned even if the Prince goes dark on the next turn.
+Only The Seven uses the lifetime encounter count from §11.1.
+All other progress belongs to one run.
+
+The [catalogue](../../client/src/copy/achievements.ts) gives each mark's name and condition.
+An Other counts only in a relational encounter.
+Completing a map requires surviving its last encounter, and completing a run means finishing map seven.
+The Tree of Life checks the whole map's [canonical pattern](MAP.md#canonical-reference) on completion, whatever route the player took.
+
+The game and the balance planner evaluate the same resolved actions.
+The Hermit requires completing two consecutive maps without entering a house, anywhere in the same run.
+The Pacifist checks the choice of Heal even if a hard aspect deals Damage.
+The Whole Choir counts distinct planets that generated Light under the ruler's rule (§12).
+Unscathed counts combustion at encounter entry, during turns and in houses, even if the planet returns before the map ends.
+A Change of Heart compares the acting planet's current Damage and Healing with their order at the start of the run.
+An initial tie cannot qualify.
+The Philosopher’s Stone counts each stat grown on a planet even if the player later gives it up.
 
 ### 11.3 Necessity at relational openings and revival at map openings
 

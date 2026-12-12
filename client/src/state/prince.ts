@@ -1,3 +1,4 @@
+import { progressionMarks } from "@/game/achievements";
 import type { Chart, Prince, SideState } from "@/game/types";
 import { refreshChartStats, runChart } from "@/game/chart";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
@@ -28,6 +29,8 @@ export function loadPrince(): Prince | null {
         capSavedTension(run.encounter.opponentChart, run.encounter.opponentState);
       }
     }
+    const mostMaps = prince.runs.reduce((most, run) => Math.max(most, run.mapsCompleted), 0);
+    prince.achievements |= progressionMarks(prince.numRelationalEncounters, mostMaps);
     return prince;
   } catch {
     return null;

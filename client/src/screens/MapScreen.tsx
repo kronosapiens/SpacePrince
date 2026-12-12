@@ -99,11 +99,16 @@ export function MapScreen() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [pinnedNodeId, guideOpen, pinNode]);
 
+  // Marks earned since the last return share one card with any arriving star.
+  useEffect(() => {
+    if (run?.pendingAchievements) enqueueCard({ kind: "prince", runId: run.id });
+  }, [run?.id, run?.pendingAchievements, enqueueCard]);
+
   // The seventh map ends the run in place, and queues the card its star arrives on.
   useEffect(() => {
     if (!run || !prince || !finished || !lastMap) return;
     rolloverMap(run, prince.chart, playerUnlocked);
-    enqueueCard({ kind: "run-star", runId: run.id });
+    enqueueCard({ kind: "prince", runId: run.id });
   }, [run, prince, finished, lastMap, playerUnlocked, rolloverMap, enqueueCard]);
 
   useEffect(() => {

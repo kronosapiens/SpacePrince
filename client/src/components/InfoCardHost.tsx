@@ -1,5 +1,5 @@
 import { PlanetIntroCard } from "@/components/PlanetIntroCard";
-import { RunStarCard } from "@/components/RunStarCard";
+import { PrinceCard } from "@/components/PrinceCard";
 import { useInfoCards } from "@/state/InfoCardContext";
 import { usePrince } from "@/state/PrinceStore";
 
@@ -16,7 +16,7 @@ export function InfoCardHost() {
       return (
         <PlanetIntroCard key={current.planet} chart={prince.chart} planet={current.planet} onClose={dismissCard} />
       );
-    case "run-star":
-      return <RunStarCard key={current.runId} prince={prince} runId={current.runId} onClose={dismissCard} />;
+    case "prince":
+      return <PrinceCard key={current.runId} prince={prince} arrivingRunId={current.runId} onClose={dismissCard} />;
   }
 }

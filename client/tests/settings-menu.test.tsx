@@ -9,6 +9,7 @@ import { loadPrince, savePrince } from "@/state/prince";
 import { getMusicVolume, getSoundVolume, setMusicVolume, setSoundVolume } from "@/audio/engine";
 import { createStubPrince } from "./fixtures";
 import { beginRun } from "@/game/run";
+import { MARK, achievementBit } from "@/data/achievements";
 import { ACHIEVEMENT_SLOTS } from "@/svg/prince-style";
 
 vi.hoisted(() => { HTMLCanvasElement.prototype.getContext = () => null; });
@@ -37,6 +38,8 @@ function get<T extends HTMLElement = HTMLElement>(selector: string): T {
   return element;
 }
 const click = (selector: string) => act(() => get(selector).click());
+const clickMark = (name: string) => act(() => get(`.prince-modal [role="button"][aria-label="${name}"]`)
+  .dispatchEvent(new MouseEvent("click", { bubbles: true })));
 const menuButton = (label: string) =>
   Array.from(document.querySelectorAll<HTMLButtonElement>(".settings-menu-button")).find((b) => b.textContent === label)!;
 const inspect = () => act(() => menuButton("Inspect Prince").click());
@@ -109,8 +112,25 @@ describe("settings menu", () => {
     expect(dialog.getAttribute("aria-label")).toBe("Prince");
     expect(document.querySelectorAll('[role="dialog"]')).toHaveLength(1);
     expect(dialog.querySelector(".chart-svg")?.getAttribute("aria-label")).toBe(`${prince.chart.name} natal chart`);
-    expect(dialog.querySelectorAll('[role="button"]')).toHaveLength(0);
-    expect(dialog.querySelector('[aria-label="Achievements"]')?.children).toHaveLength(ACHIEVEMENT_SLOTS.length);
+    const marks = dialog.querySelectorAll<SVGGElement>('[aria-label="Achievements"] [role="button"]');
+    expect(marks).toHaveLength(ACHIEVEMENT_SLOTS.length);
+    expect(dialog.textContent).not.toContain("Complete your first map.");
+    clickMark("First Steps");
+    expect(get(".achievement-modal").textContent).toContain("Milestones · Unearned");
+    expect(get(".achievement-modal").textContent).toContain("Complete your first map.");
+    act(() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })));
+    expect(document.querySelector(".achievement-modal")).toBeNull();
+    expect(document.activeElement).toBe(marks[0]);
+    const hidden = marks[MARK.treeOfLife - 1]!;
+    act(() => {
+      hidden.focus();
+      hidden.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    });
+    expect(get(".achievement-modal").textContent).toContain("???");
+    expect(get(".achievement-modal").textContent).not.toContain("The Tree of Life");
+    expect(get(".achievement-modal").textContent).not.toContain("Sephiroth");
+    click(".achievement-modal .info-card-close");
+    expect(document.activeElement).toBe(hidden);
     click('[aria-label="Close prince"]');
     expect(document.querySelector('[role="dialog"]')).toBeNull();
     expect(document.activeElement).toBe(trigger);
@@ -120,6 +140,26 @@ describe("settings menu", () => {
     expect(document.querySelector('[role="dialog"]')).toBeNull();
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
     expect(loadPrince()).toEqual(prince);
+  });
+
+  it("reveals earned marks including the hidden one and lists the stats grown this run", () => {
+    const prince = createStubPrince({ numRelationalEncounters: 1, achievements: achievementBit(MARK.treeOfLife) });
+    const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+    run.achievementProgress = {
+      houses: [2, 6], joys: [], rulers: [], grown: { Mercury: ["affliction", "resolve"] },
+      conquered: 0, spentLight: false, choseDamage: false, lastEmber: "waiting", voices: [], actors: [],
+    };
+    prince.runs = [run];
+    savePrince(prince);
+    mount();
+    inspect();
+    expect(document.querySelectorAll('[aria-label="Achievements"] > g > g')).toHaveLength(1);
+    clickMark("The Tree of Life");
+    expect(get(".achievement-modal .earned").textContent).toContain("The Tree of Life");
+    expect(get(".achievement-modal .earned").textContent).toContain("Sephiroth");
+    click(".achievement-modal .info-card-close");
+    clickMark("The Philosopher’s Stone");
+    expect(get(".achievement-progress").textContent).toContain("Mercury · Damage, Health");
   });
 
   it("opens the codex without a Prince and follows index and related-term links", () => {

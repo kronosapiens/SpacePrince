@@ -47,7 +47,9 @@ describe("princeReducer", () => {
     state = princeReducer(state, { kind: "startRun", run: b })!;
     const bMoved = { ...b, light: 42 };
     const after = princeReducer(state, { kind: "commitRun", run: bMoved })!;
-    expect(after.runs).toEqual([a, bMoved]);
+    expect(after.runs).toHaveLength(2);
+    expect(after.runs[0]).toBe(a);
+    expect(after.runs[1]).toMatchObject(bMoved);
   });
 
   it("commitRun is a no-op when there are no runs", () => {

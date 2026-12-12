@@ -6,8 +6,8 @@ import type { PlanetName } from "@/game/types";
  *  New interstitial content kinds extend this union. */
 export type InfoCardRef =
   | { kind: "planet-intro"; planet: PlanetName }
-  /** The artifact when a run ends, with that run's star arriving. */
-  | { kind: "run-star"; runId: string };
+  /** The artifact with new marks, a new star, or both. */
+  | { kind: "prince"; runId: string };
 
 interface InfoCardContextValue {
   /** Head of the queue — the card the host should present, if any. */

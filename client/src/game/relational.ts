@@ -51,7 +51,7 @@ export function getEffectiveStats(chart: Chart, planet: PlanetName): PlanetStats
 }
 
 // Healing leads, matching the verb pair in the panel's action buttons.
-const STAT_KEYS = ["testimony", "affliction", "resolve", "luck"] as const;
+export const STAT_KEYS = ["testimony", "affliction", "resolve", "luck"] as const;
 
 /** The one player-facing name per stat — there is no second, "inner" vocabulary.
  *  These are the words on the headline and the table alike. */
