@@ -5,6 +5,7 @@ import { POLICIES, type Strategy } from "@/eval/policies";
 import { runChart, seededChart } from "@/game/chart";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS } from "@/game/data";
+import { FIRST_MAP_SEED } from "@/game/run";
 import { unlockedPlanets } from "@/game/unlocks";
 import type { PlanetName } from "@/game/types";
 
@@ -17,6 +18,10 @@ const completion = runTrial(trial(1483857519, 2048098407, 0, "survival"));
 const progression = runTrial(trial(1, 1), undefined, { startingLifetimeRelationalEncounterCount: 0 });
 
 describe("seeded runner", () => {
+  it("opens a first run on the fixed first map", () => {
+    expect(progression.steps[0]).toMatchObject({ kind: "boundary", map: 1, seed: FIRST_MAP_SEED });
+  });
+
   it("counts only relational encounters toward lifetime progress", () => {
     const { steps, summary } = progression;
     const entries = steps.filter((s) => s.kind === "enter");

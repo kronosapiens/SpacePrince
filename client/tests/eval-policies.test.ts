@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { relationalActions, narrativeOptions, snapshot, type Policy, type PlayContext } from "@/eval/play";
-import { forecast, lightPolicy, survivalPolicy } from "@/eval/policies";
+import { forecast, lightPolicy, POLICIES, survivalPolicy } from "@/eval/policies";
 import { getScenario } from "@/data/narrative-scenarios";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS } from "@/game/data";
@@ -115,6 +115,12 @@ describe("strategic policies", () => {
     expect([evenEncounter.sequence[0], evenEncounter.opponentActions[0]]).toEqual(["Sun", "Affliction"]);
     const evenTurn: Run = { ...even, encounter: evenEncounter };
     expect(lightPolicy.relational(context(prince, lightPolicy), evenTurn, relationalActions(evenTurn, prince.chart, evenEncounter)))
+      .toEqual({ planet: "Mars", verb: "Affliction" });
+
+    // Aggressive play sends Damage with the planet that leaves the Other the most
+    // tension: Mars, 208 in all against the Sun's 180.
+    const { aggressive } = POLICIES;
+    expect(aggressive.relational(context(prince, aggressive), evenTurn, relationalActions(evenTurn, prince.chart, evenEncounter)))
       .toEqual({ planet: "Mars", verb: "Affliction" });
   });
 

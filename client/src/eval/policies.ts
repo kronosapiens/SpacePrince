@@ -125,10 +125,26 @@ export const lightPolicy = strategic(
   (f) => [f.survived, f.light, f.lit, f.capacity],
 );
 
+/** Survival's routes and house choices around another encounter play, so two
+ *  strategies built this way differ only in their encounters. */
+const withEncounterPlay = (relational: Policy["relational"]): Policy => ({ ...survivalPolicy, relational });
+
+/** Damage every turn, with the planet that leaves the Other the most tension. */
+const damageRelational: Policy["relational"] = (play, run, actions) => best(
+  actions.filter((a) => a.verb === "Affliction"),
+  ({ planet, verb }) => {
+    const { opponentState } = resolveTurn(run, play.prince.chart, planet, verb, NO_DRAW)!.encounter;
+    return [Object.values(opponentState).reduce((sum, s) => sum + s.tension, 0)];
+  },
+  play.rng,
+);
+
 export const POLICIES = {
   random: randomPolicy,
   survival: survivalPolicy,
   light: lightPolicy,
+  aggressive: withEncounterPlay(damageRelational),
+  "light-encounters": withEncounterPlay(lightPolicy.relational),
   "relational-immediate": planningPolicy(survivalPolicy, { route: "relational" }),
   "relational-two-turn": planningPolicy(survivalPolicy, { route: "relational", horizon: 2 }),
   "narrative-immediate": planningPolicy(survivalPolicy, { route: "narrative" }),
