@@ -1,3 +1,4 @@
+import { evaluateAchievements, progressionMarks } from "@/game/achievements";
 import type { Prince, Run } from "@/game/types";
 
 /**
@@ -12,7 +13,8 @@ export type PrinceAction =
   | { kind: "setRelationalEncounters"; count: number }
   | { kind: "incrementRelationalEncounters" }
   | { kind: "startRun"; run: Run }
-  | { kind: "commitRun"; run: Run };
+  | { kind: "commitRun"; run: Run }
+  | { kind: "dismissAchievements" };
 
 export function princeReducer(state: Prince | null, action: PrinceAction): Prince | null {
   switch (action.kind) {
@@ -22,18 +24,26 @@ export function princeReducer(state: Prince | null, action: PrinceAction): Princ
       return null;
   }
   if (!state) return state;
+  const before = state.runs.at(-1);
   switch (action.kind) {
     case "setRelationalEncounters":
-      return { ...state, numRelationalEncounters: Math.max(0, action.count) };
-    case "incrementRelationalEncounters":
-      return { ...state, numRelationalEncounters: state.numRelationalEncounters + 1 };
-    case "startRun":
-      return { ...state, runs: [...state.runs, action.run] };
-    case "commitRun": {
-      if (state.runs.length === 0) return state;
-      const runs = [...state.runs];
-      runs[runs.length - 1] = action.run;
-      return { ...state, runs };
+    case "incrementRelationalEncounters": {
+      const count = action.kind === "setRelationalEncounters" ? Math.max(0, action.count) : state.numRelationalEncounters + 1;
+      const prince = { ...state, numRelationalEncounters: count };
+      if (!before) return { ...prince, achievements: prince.achievements | progressionMarks(count, 0) };
+      return commitRun(prince, before, before);
     }
+    case "startRun":
+      return { ...state, achievements: state.achievements | progressionMarks(state.numRelationalEncounters, 0), runs: [...state.runs, action.run] };
+    case "commitRun":
+      return before ? commitRun(state, before, action.run) : state;
+    case "dismissAchievements":
+      if (!before?.pendingAchievements) return state;
+      return { ...state, runs: [...state.runs.slice(0, -1), { ...before, pendingAchievements: undefined }] };
   }
+}
+
+function commitRun(prince: Prince, before: Run, next: Run): Prince {
+  const { achievements, run } = evaluateAchievements(prince, before, next);
+  return { ...prince, achievements, runs: [...prince.runs.slice(0, -1), run] };
 }

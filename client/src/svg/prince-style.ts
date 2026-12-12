@@ -56,6 +56,7 @@ export const STAR_STYLE = {
 export const ACHIEVEMENT_STYLE = {
   scale: 0.55,
   radius: 21,
+  hitRadius: 48,
   stroke: 1.6,
   outlineOpacity: 0.5,
   markOpacity: 0.6,

@@ -303,6 +303,22 @@
 }
 .run-star-ring { opacity: calc(0.6 + 0.4 * var(--breath)); }
 
+/* Trace each new ring, then bring up its glyph with the arriving star. */
+@keyframes inscribe-mark {
+  from { stroke-dashoffset: 1; opacity: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes mark-fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .mark-arrive > .mark-ring {
+    stroke-dasharray: 1;
+    animation: inscribe-mark var(--m-run-end-star-fade) ease-in-out var(--m-run-end-star-delay) backwards;
+  }
+  .mark-arrive > g {
+    animation: mark-fade-in var(--m-run-end-star-fade) ease-in var(--m-run-end-star-delay) backwards;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .planet-intro-modal.anim-info-card-fade,
   .planet-intro-header,

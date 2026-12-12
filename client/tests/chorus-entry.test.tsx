@@ -1,3 +1,4 @@
+import { princeReducer } from "@/state/prince-reducer";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -78,7 +79,8 @@ function reload() {
 describe("chorus entry", () => {
   it.each(["relational", "narrative"] as const)("commits %s once and holds its lifecycle without storing presentation state", (kind) => {
     const { prince, run, nodeId } = setup(kind);
-    const expected = enterNode({ run, chart: prince.chart, nodeId, lifetimeRelationalEncounterCount: prince.numRelationalEncounters, encounterIdSeed: ENTRY_SEED });
+    const entered = enterNode({ run, chart: prince.chart, nodeId, lifetimeRelationalEncounterCount: prince.numRelationalEncounters, encounterIdSeed: ENTRY_SEED });
+    const expected = princeReducer(prince, { kind: "commitRun", run: entered })!.runs[0];
     mount(prince);
     // GameLayout draws a decorative title chart on each mount, independently of entry.
     expect(randomSeed).toHaveBeenCalledTimes(1);

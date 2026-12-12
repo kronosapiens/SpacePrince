@@ -1,18 +1,18 @@
 import { Chart } from "./Chart";
 import { AchievementMarks } from "./AchievementMarks";
 import { RunStars } from "./RunStars";
+import type { Achievement } from "@/data/achievements";
 import type { Prince } from "@/game/types";
 import { unlockedPlanets } from "@/game/unlocks";
 import { NEUTRAL } from "@/svg/palette";
 import { PRINCE_CHART_INSET } from "@/svg/viewbox";
 import { SPANDREL_PATH, STAR_RECTANGLES } from "@/svg/prince-style";
 
-/** `draft` shows every assigned achievement as earned until earning is implemented.
- *  `arrivingRunId` names a run that just ended, whose star arrives (`RunStars`). */
-export function PrinceArtwork({ prince, draft = false, arrivingRunId }: {
+export function PrinceArtwork({ prince, arrivingMarks, arrivingRunId, onInspectMark }: {
   prince: Prince;
-  draft?: boolean;
+  arrivingMarks?: number;
   arrivingRunId?: string;
+  onInspectMark?: (achievement: Achievement) => void;
 }) {
   return (
     <svg className="prince-artwork" viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg" aria-label={`${prince.chart.name} Prince artwork`}>
@@ -32,7 +32,7 @@ export function PrinceArtwork({ prince, draft = false, arrivingRunId }: {
           hideResolveArc
         />
       </svg>
-      <AchievementMarks achievements={prince.achievements} draft={draft} />
+      <AchievementMarks achievements={prince.achievements} arriving={arrivingMarks} onInspect={onInspectMark} />
       <g fill="none" pointerEvents="none" aria-hidden="true">
         {STAR_RECTANGLES.map((rectangle) => (
           <rect key={rectangle.x} {...rectangle} data-dev-grid="shape" />

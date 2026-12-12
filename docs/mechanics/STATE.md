@@ -18,7 +18,7 @@ Prince {
   position:      Position,       -- birth lat/lon/dob; the uniqueness key (one Prince per quantized position)
   chart:         Chart,          -- memoized at mint: f(position) via compute_chart, stored to avoid re-running the ephemeris
   numRelationalEncounters: u8,             -- cumulative lifetime relational encounters (saturating; only needs to reach 32); gates planet unlock (MECHANICS §11.1)
-  achievements:  u64,            -- bitmap of achievement marks (reserved; earning not implemented, MECHANICS §11.2)
+  achievements:  u64,            -- earned marks, bit 0 for mark 1 through bit 23 for mark 24 (MECHANICS §11.2)
   runs:          Array<Run>,     -- every run this Prince has played; the star-field derives from runs[].light
   -- ERC-721 standard fields (token id, ownerOf, approvals) come from the token base and are not re-listed here.
 }
@@ -41,6 +41,7 @@ Run {
   gains:         u128,           -- per-planet stat changes from house choices, lasting the run, each a signed count of 12-point steps, negative where a stat was given up: 7 planets × 4 stats × 4 bits = 112 bits; zero at run start (ENCOUNTERS §3)
   map:           Map,            -- the current map only; past maps are emitted as events, not stored
   mapsCompleted: u3,             -- maps finished this run, 0..7; the run ends at 7 (completion, MECHANICS §11)
+  achievementProgress: AchievementProgress,  -- active run only (see Notes)
   encounter:     Option<Encounter>,  -- the active encounter; None while routing on the map
 }
 
@@ -124,6 +125,14 @@ Events cannot be read onchain, which is exactly why each run's `light` must stay
 `numRelationalEncounters` is materialized on the Prince rather than derived, because per-run relational encounter counts are not recoverable from stored state once a run's maps are evented.
 It is the planet-unlock counter; a saturating `u8` is plenty, since unlock completes at 32.
 The prototype uses the same `numRelationalEncounters` counter and excludes narrative encounters.
+
+The Prince's `achievements` bitmap only gains bits.
+The active run keeps the progress needed to award them after a reload, since past maps cannot be read from events during play.
+It tracks houses visited, joy options taken, rulers that yielded Light, stats grown per planet, Others fully combusted, house spending, action choices and the sequence of lit planets for The Last Ember.
+At each crossing the run records whether the map just completed was house-free.
+The sets of planets that acted and that generated Light on the current map reset at the crossing.
+The prototype also keeps a pending bitmap for the next inscription on the Prince artwork.
+Dismissing the inscription leaves earned marks intact.
 
 Only the tail run carries live state; earlier runs are inert apart from `light`.
 Whether to physically prune a finished run's other fields or keep the full struct is an implementation choice — conceptually the array's payload is the Light values.

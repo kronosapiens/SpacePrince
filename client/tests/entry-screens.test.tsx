@@ -8,6 +8,7 @@ import { beginRelationalEncounter } from "@/game/encounter";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { eligibleNext, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { PLANET_GLYPH } from "@/svg/glyphs";
+import { MARK, achievementBit } from "@/data/achievements";
 import { PLANETS } from "@/game/data";
 import { createStubPrince } from "./fixtures";
 import type { Prince } from "@/game/types";
@@ -77,6 +78,7 @@ function finishedMap(mapsCompleted: number) {
   const prince = createStubPrince();
   const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
   run.mapsCompleted = mapsCompleted;
+  prince.achievements |= achievementBit(MARK.firstSteps);
   run.map.currentNodeId = TERMINAL_NODE_ID;
   run.map.visitedNodeIds.push(TERMINAL_NODE_ID);
   prince.runs = [run];
@@ -340,6 +342,24 @@ describe("entry screens", () => {
     expect(element('[data-guide="map"]').querySelector('[role="button"]')).not.toBeNull();
   });
 
+  it("inscribes all new marks on one card on return, without another star or a replay after dismissal", () => {
+    const { prince, run } = finishedMap(0);
+    run.pendingAchievements = achievementBit(MARK.firstSteps) | achievementBit(MARK.treeOfLife);
+    prince.achievements |= run.pendingAchievements;
+    play(prince);
+    act(() => vi.advanceTimersByTime(TIMINGS.arrival.card));
+    expect(document.querySelectorAll(".prince-modal")).toHaveLength(1);
+    expect(document.querySelectorAll(".mark-arrive")).toHaveLength(2);
+    expect(document.querySelectorAll(".mark-arrive[role=button]")).toHaveLength(2);
+    expect(document.querySelector(".run-star-arrive, .prince-light")).toBeNull();
+    act(() => vi.advanceTimersByTime(TIMINGS.runEnd.starDelay));
+    expect(playStar).not.toHaveBeenCalled();
+    click(document.querySelector(".info-card-close")!);
+    expect(loadPrince()!.runs[0]!.pendingAchievements).toBeFalsy();
+    act(() => vi.advanceTimersByTime(60_000));
+    expect(document.querySelector(".prince-modal")).toBeNull();
+  });
+
   it("finishes the seventh map in place, opens its star's card once, offers New Run when it closes, and at once after reload", () => {
     const { prince, run } = finishedMap(MAPS_PER_RUN - 1);
     savePrince(prince);
@@ -347,7 +367,7 @@ describe("entry screens", () => {
     act(() => root.render(<StrictMode><GameTest path="/play" /></StrictMode>));
 
     const completed = loadPrince()!;
-    expect(completed.runs[0]).toEqual({ ...run, mapsCompleted: MAPS_PER_RUN });
+    expect(completed.runs[0]).toMatchObject({ ...run, mapsCompleted: MAPS_PER_RUN });
     expect(element(".map-index-v").textContent).toBe("VII");
     expect(container.querySelector(".begin-btn")).toBeNull();
     act(() => vi.advanceTimersByTime(TIMINGS.arrival.card - 1));
@@ -363,7 +383,7 @@ describe("entry screens", () => {
     act(() => root.unmount());
     root = createRoot(container);
     act(() => root.render(<GameTest path="/play" />));
-    expect(loadPrince()).toEqual(completed);
+    expect(loadPrince()).toEqual({ ...completed, runs: [{ ...completed.runs[0], pendingAchievements: undefined }] });
     expect(element(".map-index-v").textContent).toBe("VII");
     expect(element(".begin-btn").textContent).toBe("New Run");
     act(() => vi.advanceTimersByTime(60_000));
@@ -377,6 +397,7 @@ describe("entry screens", () => {
     act(() => vi.advanceTimersByTime(TIMINGS.arrival.card));
     const card = document.querySelector(".prince-modal")!;
     expect(card.querySelectorAll(".run-star-arrive .run-star-ring")).toHaveLength(1);
+    expect(card.querySelector('.mark-arrive[aria-label="The Far Shore"]')).not.toBeNull();
     expect(card.querySelector(".prince-light")!.textContent).toBe("Light96");
     act(() => vi.advanceTimersByTime(TIMINGS.runEnd.starDelay - 1));
     expect(playStar).not.toHaveBeenCalled();

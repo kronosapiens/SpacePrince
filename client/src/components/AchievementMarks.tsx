@@ -1,16 +1,9 @@
-import { ACHIEVEMENTS, ACHIEVEMENT_CATEGORIES, achievementBit, type Achievement } from "@/data/achievements";
+import { playUISound } from "@/audio/engine";
+import { playFocusSound, playHoverSound } from "@/audio/interaction";
+import { achievementCopy, MARKS } from "@/copy/achievements";
+import { ACHIEVEMENTS, achievementBit, type Achievement } from "@/data/achievements";
 import { NEUTRAL } from "@/svg/palette";
 import { ACHIEVEMENT_SLOTS, ACHIEVEMENT_STYLE as STYLE } from "@/svg/prince-style";
-
-const SLOTS_PER_CATEGORY = ACHIEVEMENT_SLOTS.length / ACHIEVEMENT_CATEGORIES.length;
-
-// Each category fills its own run of slots in list order.
-const SLOT_ACHIEVEMENTS: (Achievement | undefined)[] = [];
-for (const achievement of ACHIEVEMENTS) {
-  const region = ACHIEVEMENT_CATEGORIES.indexOf(achievement.category);
-  const rank = ACHIEVEMENTS.filter((a) => a.category === achievement.category).indexOf(achievement);
-  SLOT_ACHIEVEMENTS[region * SLOTS_PER_CATEGORY + rank] = achievement;
-}
 
 /** Circular placeholders with geometric glyphs. */
 function AchievementGlyph({ variant }: { variant: number }) {
@@ -26,23 +19,55 @@ function AchievementGlyph({ variant }: { variant: number }) {
   );
 }
 
-/** Every slot draws: gold with its glyph once earned, an empty mist ring until then.
- *  `draft` treats every assigned achievement as earned until earning is implemented. */
-export function AchievementMarks({ achievements, draft = false }: { achievements: number; draft?: boolean }) {
+export function AchievementMark({ index, earned }: { index: number; earned: boolean }) {
   return (
-    <g fill="none" aria-label="Achievements">
-      {ACHIEVEMENT_SLOTS.map(([x, y], index) => {
-        const achievement = SLOT_ACHIEVEMENTS[index];
-        const earned = !!achievement && (draft || (achievements & achievementBit(achievement.id)) !== 0);
+    <>
+      <circle
+        className="mark-ring"
+        r={STYLE.radius}
+        pathLength="1"
+        stroke={earned ? NEUTRAL.gold : NEUTRAL.mist}
+        strokeWidth={STYLE.stroke}
+        opacity={earned ? STYLE.outlineOpacity : STYLE.emptyOpacity}
+      />
+      {earned && <AchievementGlyph variant={index} />}
+    </>
+  );
+}
+
+export function AchievementMarks({ achievements, arriving = 0, onInspect }: {
+  achievements: number;
+  arriving?: number;
+  onInspect?: (achievement: Achievement) => void;
+}) {
+  return (
+    <g fill="none" aria-label={MARKS.title}>
+      {ACHIEVEMENTS.map((achievement) => {
+        const { id } = achievement;
+        const [x, y] = ACHIEVEMENT_SLOTS[id - 1]!;
+        const bit = achievementBit(id);
+        const earned = !!(achievements & bit);
+        const inspect = onInspect && (() => {
+          playUISound("select");
+          onInspect(achievement);
+        });
         return (
-          <g key={index} transform={`translate(${x} ${y}) scale(${STYLE.scale})`}>
-            <circle
-              r={STYLE.radius}
-              stroke={earned ? NEUTRAL.gold : NEUTRAL.mist}
-              strokeWidth={STYLE.stroke}
-              opacity={earned ? STYLE.outlineOpacity : STYLE.emptyOpacity}
-            />
-            {earned && <AchievementGlyph variant={achievement.id - 1} />}
+          <g key={id} transform={`translate(${x} ${y}) scale(${STYLE.scale})`}
+            className={arriving & bit ? "mark-arrive" : undefined}
+            role={inspect ? "button" : undefined}
+            tabIndex={inspect ? 0 : undefined}
+            aria-haspopup={inspect ? "dialog" : undefined}
+            aria-label={inspect ? achievementCopy(id, earned).name : undefined}
+            onPointerEnter={inspect && playHoverSound}
+            onFocus={inspect && playFocusSound}
+            onClick={inspect && ((event) => { event.currentTarget.focus(); inspect(); })}
+            onKeyDown={inspect && ((event) => {
+              if (event.key !== "Enter" && event.key !== " ") return;
+              event.preventDefault();
+              if (!event.repeat) inspect();
+            })}>
+            {inspect && <circle r={STYLE.hitRadius} fill="transparent" />}
+            <AchievementMark index={id - 1} earned={earned} />
           </g>
         );
       })}

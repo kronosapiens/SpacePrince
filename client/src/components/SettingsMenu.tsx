@@ -3,7 +3,7 @@ import { AudioControls } from "./AudioControls";
 import { Codex } from "./Codex";
 import { Credits } from "./Credits";
 import { InfoCard } from "./InfoCard";
-import { PrinceArtwork } from "./PrinceArtwork";
+import { PrinceCard } from "./PrinceCard";
 import { usePrince } from "@/state/PrinceStore";
 import { ABOUT } from "@/copy/about";
 import { CREDITS } from "@/copy/credits";
@@ -84,11 +84,7 @@ export function SettingsMenu() {
           ))}
         </svg>
       </button>
-      {inspecting && (
-        <InfoCard ariaLabel="Prince" className="prince-modal" onClose={close}>
-          <PrinceArtwork prince={prince} draft />
-        </InfoCard>
-      )}
+      {inspecting && <PrinceCard prince={prince} onClose={close} />}
       {view === "codex" && (
         <InfoCard ariaLabel={SETTINGS.codex} className="codex-modal" onClose={close}>
           <Codex />

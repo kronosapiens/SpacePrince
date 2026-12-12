@@ -104,11 +104,11 @@ The visual system mirrors the mechanical structure of the game.
    The permanent, accumulating record of play.
 
 4. **Achievement marks** — fixed slots below the wheel that fill as marks are earned (see Placement).
-   Earning is not implemented yet ([MECHANICS.md §11.2](../mechanics/MECHANICS.md#112-achievements)).
+   The Prince keeps each mark from the moment it is earned ([MECHANICS.md §11.2](../mechanics/MECHANICS.md#112-achievements)).
 
 ### The Star-Field
 
-Every completed run inscribes one **star** into the space above the chart wheel.
+Every finished run inscribes one **star** into the space above the chart wheel.
 The active run has no star until it ends.
 
 When a run ends — whether by completing its seven maps or by full combustion before then ([MECHANICS.md §11](../mechanics/MECHANICS.md#11-encounter--map--run-flow)) — its remaining **Light** ([MECHANICS.md §12](../mechanics/MECHANICS.md#12-scoring-light)) determines the star's radius and opacity.
@@ -120,13 +120,19 @@ The visual emphasis favors exceptional runs over accumulating many mediocre ones
 Each star keeps its position and appearance as later runs are added.
 
 There are **no scars and no entropy-darkening.**
-The only thing a run leaves behind is the star shaped by the Light it carried out.
+A run that ends in full combustion keeps its star and every mark it earned.
 
 #### Placement
 
 Stars occupy the upper **spandrel**, the space between the inset frame bounds and the curve above the wheel.
 The corresponding lower space holds the achievement marks in horizontal courses clipped by the wheel, a full row of twelve with six more stepping in above on each side, at fixed slot positions (`ACHIEVEMENT_SLOTS` in `client/src/svg/prince-style.ts`).
 Every slot draws: a gold ring with the achievement's bone glyph once earned, an empty mist ring until then, so the base keeps its shape and fills in with play.
+
+The 24 slots follow the catalogue in groups of six, in order of Milestones, Mastery, Exploration and Commitments.
+Selecting a ring on the Prince opens a modal with the mark’s name, category, condition, earned status and any current collection progress.
+The Tree of Life stays unidentified until earned.
+On returning to the map, the player sees a single inscription on the Prince artwork for all new marks.
+At run end the same inscription accompanies the new star on the run's card.
 
 The prototype divides the upper spandrel into **44 equal-area rectangles**, 22 on each side mirrored about the centre.
 They are wide and shallow near the centre, narrow and tall toward the edges, with their lower inner corners touching the curve.
@@ -167,9 +173,9 @@ The NFT evolves only on **meaningful state changes**:
 
 - A planet revealed by the unlock schedule
 - A run's final Light (a new star)
-- An achievement mark, once earning exists
+- A newly earned achievement mark
 
-It does not evolve on individual actions, minor choices, or time passage alone.
+Individual actions leave a permanent mark only when they satisfy an achievement condition.
 Earlier drafts also listed house unlocks, planetary-expression unlocks, and world thresholds; none of those systems exists, and the artifact makes no claim about them.
 
 ---
@@ -253,7 +259,7 @@ Princes become *objects of conversation*, not comparison.
 ## Transfer, Ownership, and Consequence
 
 The Prince is a standard ERC-721 and transfers like one.
-Its value as an artwork accrues through play: each run leaves a star, and the achievement marks fill in as earning arrives, so a Prince that has been played is a different object from one that has not.
+Each run leaves a star, and the Prince keeps the marks its players earn.
 Transfer carries no in-world ceremony; abdication, succession, and a visible mark of changed hands were considered and set aside, and could return as rites if a reason for them appears.
 The economics of minting and runs are in [intent.md](../intent.md), Economics, with the remaining work in [#31](https://github.com/kronosapiens/SpacePrince/issues/31).
 

@@ -9,7 +9,7 @@ import { beginRun, enterNode, FIRST_MAP_SEED, isOver, MAPS_PER_RUN, rolloverMap,
 import { relationalTurnRng } from "@/game/turn";
 import { thresholdCrossedBy, unlockedPlanets } from "@/game/unlocks";
 import { princeReducer } from "@/state/prince-reducer";
-import type { Chart, RelationalEncounter, NarrativeEncounter, PlanetName, Polarity, Run } from "@/game/types";
+import type { Chart, RelationalEncounter, NarrativeEncounter, PlanetName, Polarity, Prince, Run } from "@/game/types";
 import { emptyRelationalTension, playEncounter, snapshot, stateTension, type RelationalTension, type PlayContext, type Policy, type Snapshot, type Step, type Trial } from "./play";
 import { POLICIES } from "./policies";
 
@@ -32,6 +32,7 @@ export interface RunSummary {
   lastVerb: Polarity | null;
   lastOptionId: string | null;
   light: number;
+  achievements: number;
   /** Encounters survived, by kind — the fatal one is left out. A narrative
    *  encounter is one choice. */
   relationalEncounters: number;
@@ -103,33 +104,32 @@ export function runTrial(trial: Trial, policy: Policy = POLICIES[trial.strategy]
   };
   // A first run opens on the fixed first map, as in the game.
   const firstMap = startingLifetimeRelationalEncounterCount === 0 ? FIRST_MAP_SEED : undefined;
-  let run = beginRun(chart, gameSeed, startingLifetimeRelationalEncounterCount, false, firstMap);
-  play.prince = princeReducer(play.prince, { kind: "startRun", run })!;
+  function commit(run: Run, kind: "commitRun" | "startRun" = "commitRun"): Run {
+    play.prince = princeReducer(play.prince, { kind, run })!;
+    return play.prince.runs.at(-1)!;
+  }
+  let run = commit(beginRun(chart, gameSeed, startingLifetimeRelationalEncounterCount, false, firstMap), "startRun");
   const steps: Step[] = [boundaryStep(run)];
   while (!isOver(run, chart, play.prince.numRelationalEncounters)) {
     if (shouldRolloverMap(run, chart, play.prince.numRelationalEncounters)) {
-      run = rolloverMap(run, chart, unlockedPlanets(play.prince.numRelationalEncounters), mapSeed(gameSeed, run.mapsCompleted + 2));
-      play.prince = princeReducer(play.prince, { kind: "commitRun", run })!;
+      run = commit(rolloverMap(run, chart, unlockedPlanets(play.prince.numRelationalEncounters), mapSeed(gameSeed, run.mapsCompleted + 2)));
       if (run.mapsCompleted < MAPS_PER_RUN) steps.push(boundaryStep(run));
       continue;
     }
     const { graph, currentNodeId, visitedNodeIds } = run.map;
     const nodeId = play.policy.route(play, run, eligibleNext(graph, currentNodeId, visitedNodeIds));
     const lifetimeBefore = play.prince.numRelationalEncounters, beforeEntry = run;
-    run = enterNode({ run, chart, nodeId, lifetimeRelationalEncounterCount: lifetimeBefore });
-    play.prince = princeReducer(play.prince, { kind: "commitRun", run })!;
+    run = commit(enterNode({ run, chart, nodeId, lifetimeRelationalEncounterCount: lifetimeBefore }));
     const entry = entryStep(run, beforeEntry, chart, lifetimeBefore);
     steps.push(entry);
-    run = playEncounter(play, run, (step) => steps.push(step));
-    play.prince = princeReducer(play.prince, { kind: "commitRun", run })!;
+    run = playEncounter(play, run, (step) => steps.push(step), commit);
     const overBeforeClear = isOver(run, chart, lifetimeBefore);
     // EncounterScreen commits the resolved run, increments, then clears. A new
     // planet can rescue even a zero-turn entry wipe before isOver is checked again.
     if (run.encounter?.kind === "relational" && run.encounter.resolved) {
       play.prince = princeReducer(play.prince, { kind: "incrementRelationalEncounters" })!;
     }
-    run = { ...run, encounter: null };
-    play.prince = princeReducer(play.prince, { kind: "commitRun", run })!;
+    run = commit({ ...play.prince.runs.at(-1)!, encounter: null });
     const unlocked = thresholdCrossedBy(lifetimeBefore, play.prince.numRelationalEncounters);
     if (unlocked) steps.push({ kind: "unlock", planet: unlocked, lifetimeRelationalEncounterCount: play.prince.numRelationalEncounters,
       rescuedByUnlock: overBeforeClear && !isOver(run, chart, play.prince.numRelationalEncounters),
@@ -137,7 +137,7 @@ export function runTrial(trial: Trial, policy: Policy = POLICIES[trial.strategy]
       capacity: capacity(chart, snapshot(run), play.prince.numRelationalEncounters) - capacity(chart, snapshot(run), lifetimeBefore),
       ...snapshot(run) });
   }
-  return { trial, summary: summarize(steps, run, chart, startingLifetimeRelationalEncounterCount, play.prince.numRelationalEncounters), steps };
+  return { trial, summary: summarize(steps, run, play.prince, startingLifetimeRelationalEncounterCount), steps };
 }
 
 function capacity(chart: Chart, point: Snapshot, lifetimeRelationalEncounterCount: number): number {
@@ -165,7 +165,8 @@ function entryStep(run: Run, before: Run, chart: Chart, lifetimeRelationalEncoun
     : { ...entry, encounter: "narrative", house: content.house, scenarioId: (run.encounter as NarrativeEncounter).scenarioId };
 }
 
-function summarize(steps: Step[], run: Run, chart: Chart, startingLifetimeRelationalEncounterCount: number, finalLifetimeRelationalEncounterCount: number): RunSummary {
+function summarize(steps: Step[], run: Run, prince: Prince, startingLifetimeRelationalEncounterCount: number): RunSummary {
+  const { chart, numRelationalEncounters: finalLifetimeRelationalEncounterCount } = prince;
   const verbs: Record<Polarity, number> = { Affliction: 0, Testimony: 0 };
   const narrativeOptions: Record<string, number> = {};
   let entry: Extract<Step, { kind: "enter" }> | undefined;
@@ -233,6 +234,7 @@ function summarize(steps: Step[], run: Run, chart: Chart, startingLifetimeRelati
     lastVerb: final?.kind === "turn" ? final.verb : null,
     lastOptionId: final?.kind === "narrative" ? final.optionId : null,
     light: run.light,
+    achievements: prince.achievements,
     relationalEncounters: relationalEncounters - fatal("relational"),
     narrativeEncounters: narrativeEncounters - fatal("narrative"),
     relationalTurns,

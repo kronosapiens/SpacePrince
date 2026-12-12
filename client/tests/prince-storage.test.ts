@@ -1,3 +1,4 @@
+import { achievementBit, MARK } from "@/data/achievements";
 import { beforeEach, describe, expect, it } from "vitest";
 import { beginRun, MAPS_PER_RUN } from "@/game/run";
 import { loadPrince, savePrince } from "@/state/prince";
@@ -111,6 +112,7 @@ describe("Prince storage", () => {
     const historical = { ...beginRun(prince.chart, 6), light: 36, mapsCompleted: MAPS_PER_RUN };
     const active = { ...beginRun(prince.chart, 7), light: 72 };
     prince.runs = [historical, active];
+    prince.achievements |= achievementBit(MARK.firstSteps) | achievementBit(MARK.farShore);
 
     savePrince(prince);
 

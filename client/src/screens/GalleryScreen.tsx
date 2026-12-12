@@ -11,6 +11,7 @@ import { MusicVisualizer } from "@/components/MusicVisualizer";
 import { PlanetIntroCard } from "@/components/PlanetIntroCard";
 import { PrinceArtwork } from "@/components/PrinceArtwork";
 import { PropagationPhrases } from "@/components/PropagationPhrases";
+import { ACHIEVEMENTS, achievementBit } from "@/data/achievements";
 import { HOUSES } from "@/data/houses";
 import { seededChart } from "@/game/chart";
 import { PLANETS, PLANET_ROLE, SIGNS, UNLOCK_THRESHOLDS } from "@/game/data";
@@ -30,7 +31,7 @@ const prince: Prince = {
   position: { iso: "2000-01-01T12:00:00Z", lat: 0, lon: 0 },
   chart,
   numRelationalEncounters,
-  achievements: 0,
+  achievements: ACHIEVEMENTS.reduce((mask, { id }) => mask | achievementBit(id), 0),
   runs: [run],
 };
 
@@ -152,8 +153,8 @@ export default function GalleryScreen() {
         <p className="gallery-note">Fixed sample data, independent of your saved Prince.</p>
         <div className="gallery-compositions">
           <figure>
-            <div className="gallery-artwork"><PrinceArtwork prince={prince} draft /></div>
-            <figcaption>Prince artwork · all planets & draft achievement marks</figcaption>
+            <div className="gallery-artwork"><PrinceArtwork prince={prince} /></div>
+            <figcaption>Prince artwork · all planets & achievement marks</figcaption>
           </figure>
           <figure>
             <div className="gallery-map"><MapDiagram map={run.map} unlockedPlanets={unlockedPlanets(prince.numRelationalEncounters)} /></div>

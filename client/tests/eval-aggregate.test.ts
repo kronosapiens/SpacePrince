@@ -12,7 +12,7 @@ function row(strategy: Strategy, chartSeed: number, gameSeed: number, maps: numb
     endReason: maps === 7 ? "completion" : "combustion", mapsCompleted: maps, terminalMap: Math.min(maps + 1, 7),
     terminalNodeId: "5C", terminalKind: "relational", terminalScenarioId: null, terminalRuler: "Moon",
     lastPlanet: "Moon", lastVerb: "Affliction", lastOptionId: null,
-    light, relationalEncounters: 0, narrativeEncounters: 0, relationalTurns: 0, combustions: 0, boundaryRevivals: 0,
+    light, achievements: 0, relationalEncounters: 0, narrativeEncounters: 0, relationalTurns: 0, combustions: 0, boundaryRevivals: 0,
     narrativeRevivals: 0, verbs: { Affliction: 0, Testimony: 0 }, narrativeOptions: {},
     ...more,
   };
