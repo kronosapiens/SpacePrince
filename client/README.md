@@ -175,8 +175,10 @@ They retain the original survival route forecasts; `two-turn-survival` uses thos
 `relational-two-turn-entry-aware` values completed encounters as if another relational encounter arrived before recovery, using the current Necessity and Fortune rules.
 That continuation omits intervening narratives and revival; it is a heuristic, not optimal play.
 Planning enumerates possible future announcements without inspecting live future draws.
+`aggressive` sends Damage every turn with the planet that leaves the Other the most tension, and `light-encounters` takes the `light` strategy's relational actions.
+Both route and choose house options as `survival` does, so a comparison between them measures what playing to the ruler is worth.
 
-Use `--starting-encounters 0` to evaluate a first run with actual planet unlocks.
+Use `--starting-encounters 0` to evaluate a first run with actual planet unlocks, opening on the fixed first map as the game does.
 The count includes only resolved relational encounters.
 Each trial starts at the selected lifetime count independently; omitting the option starts with all seven planets unlocked.
 Clearing a relational encounter advances lifetime progress before checking for failure, including a new planet rescuing an otherwise combusted roster.

@@ -16,6 +16,8 @@ const DEFINITIONS: Record<Strategy, string> = {
     `routes by ${FORECAST_SAMPLES} sampled plays of each next encounter, then the shorter way to the map's exit.`,
   light: "Most Light among choices that keep the run going (any, if none do), then lit planets and capacity; " +
     `routes by ${FORECAST_SAMPLES} sampled plays of each next encounter, survival first.`,
+  aggressive: "Damage every turn, with the planet that leaves the Other the most tension; survival's routes and narratives.",
+  "light-encounters": "The Light strategy's relational actions; survival's routes and narratives, which spend Light.",
   "relational-immediate": "Immediate defensive actions and narratives; prefer relational nodes, then the shorter route to the exit.",
   "relational-two-turn": "Two-turn defensive actions; immediate defensive narratives; prefer relational nodes, then the shorter route to the exit.",
   "narrative-immediate": "Immediate defensive actions and narratives; prefer narrative nodes, then the shorter route to the exit.",

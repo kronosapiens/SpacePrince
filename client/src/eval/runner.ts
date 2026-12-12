@@ -5,7 +5,7 @@ import { UNLOCK_THRESHOLDS } from "@/game/data";
 import { encounterRuler } from "@/game/encounter";
 import { eligibleNext } from "@/game/map-gen";
 import { hashString, mulberry32 } from "@/game/rng";
-import { beginRun, enterNode, isOver, MAPS_PER_RUN, rolloverMap, shouldRolloverMap } from "@/game/run";
+import { beginRun, enterNode, FIRST_MAP_SEED, isOver, MAPS_PER_RUN, rolloverMap, shouldRolloverMap } from "@/game/run";
 import { relationalTurnRng } from "@/game/turn";
 import { thresholdCrossedBy, unlockedPlanets } from "@/game/unlocks";
 import { princeReducer } from "@/state/prince-reducer";
@@ -76,7 +76,7 @@ export interface RunRecord {
 const FULL_TIER: number = UNLOCK_THRESHOLDS[UNLOCK_THRESHOLDS.length - 1]!;
 
 /** Maps 2–7: seeded by (game seed, map number), never by the choices made.
- *  Map 1's seed derives inside `beginRun`. */
+ *  Map 1's is the fixed first map on a first run, else derived inside `beginRun`. */
 export function mapSeed(gameSeed: number, map: number): number {
   return hashString(`${gameSeed}_map_${map}`) % 2 ** 31;
 }
@@ -101,7 +101,9 @@ export function runTrial(trial: Trial, policy: Policy = POLICIES[trial.strategy]
     rng: mulberry32(hashString(`strategy_${chartSeed}_${gameSeed}_${strategy.replace("relational", "combat")}_${strategySeed}`)),
     turnRng: relationalTurnRng,
   };
-  let run = beginRun(chart, gameSeed, startingLifetimeRelationalEncounterCount);
+  // A first run opens on the fixed first map, as in the game.
+  const firstMap = startingLifetimeRelationalEncounterCount === 0 ? FIRST_MAP_SEED : undefined;
+  let run = beginRun(chart, gameSeed, startingLifetimeRelationalEncounterCount, false, firstMap);
   play.prince = princeReducer(play.prince, { kind: "startRun", run })!;
   const steps: Step[] = [boundaryStep(run)];
   while (!isOver(run, chart, play.prince.numRelationalEncounters)) {
