@@ -13,6 +13,7 @@ import { randomSeed } from "@/game/rng";
 import { loadPrince, savePrince } from "@/state/prince";
 import { saveDevSettings } from "@/state/settings";
 import { TIMINGS } from "@/svg/timings";
+import { resetTuning, setTuning } from "@/svg/tuning";
 import { CHORUS, chorusRuler } from "@/copy/chorus";
 import { setTheme } from "@/audio/engine";
 import type { Prince } from "@/game/types";
@@ -40,6 +41,7 @@ beforeEach(() => {
   root = createRoot(container);
 });
 afterEach(() => {
+  resetTuning();
   act(() => root.unmount());
   container.remove();
   localStorage.clear();
@@ -155,6 +157,15 @@ describe("chorus entry", () => {
     expect(document.querySelector(".chorus-modal")).toBeNull();
     expect(document.querySelector(kind === "relational" ? ".relational-rulerbar" : ".narrative-column")).not.toBeNull();
     expect(randomSeed).toHaveBeenCalledTimes(1);
+  });
+
+  it("opens the encounter with no chorus when the dev console turns the chorus off", () => {
+    setTuning({ showChorus: false });
+    const { prince, nodeId } = setup("relational");
+    mount(prince);
+    enter(nodeId);
+    expect(document.querySelector(".chorus-modal")).toBeNull();
+    expect(document.querySelector(".relational-rulerbar")).not.toBeNull();
   });
 
   it("contains keyboard focus and places it on the encounter when no guide opens", () => {
