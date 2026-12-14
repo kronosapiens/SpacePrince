@@ -8,6 +8,7 @@ import { MapScreen } from "./MapScreen";
 import { EncounterScreen } from "./EncounterScreen";
 import { useOutletContext } from "react-router-dom";
 import type { GameLayoutContext } from "./GameLayout";
+import { getTuning } from "@/svg/tuning";
 import type { EncounterState } from "@/game/types";
 
 /**
@@ -36,7 +37,9 @@ export function PlaySurface() {
 /** A fresh encounter mount, including reload, gets a new presentation-only draw. */
 function EncounterOpening({ encounter }: { encounter: EncounterState }) {
   const planet = chorusRuler(encounter);
-  const [passage, setPassage] = useState<ChorusPassage | null>(() => selectChorusPassage(planet));
+  const [passage, setPassage] = useState<ChorusPassage | null>(
+    () => (getTuning().showChorus ? selectChorusPassage(planet) : null),
+  );
   useEffect(() => {
     if (passage) return;
     const frame = requestAnimationFrame(() => {
