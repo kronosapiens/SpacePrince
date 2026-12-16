@@ -1,0 +1,150 @@
+diff --git a/client/src/copy/codex.ts b/client/src/copy/codex.ts
+index fae3bc1..a59d1c3 100644
+--- a/client/src/copy/codex.ts
++++ b/client/src/copy/codex.ts
+@@ -258,18 +258,18 @@ export const CODEX: CodexGroup[] = [
+         term: "Testimony",
+         paragraphs: [
+           "A planet testifies to a matter when it bears witness to it — aspecting it, ruling it, lending it strength. The more testimony a matter gathers, the surer its outcome.",
+         ],
+-        inPlay: "Heal is drawn from this: a planet heals another, restoring its Health. It defends a planet, but never brings back one that has combusted.",
++        inPlay: "In a relational encounter, a planet can Heal another, restoring its Health. A planet that has combusted is beyond the reach of this action.",
+         see: ["affliction", "combustion"],
+       },
+       {
+         id: "combustion",
+         term: "Combustion",
+         paragraphs: [
+           "A planet too close to the Sun is combust — its light overwhelmed, unable to show itself or act. The tradition counted it among the worst conditions a planet could suffer.",
+         ],
+-        inPlay: "A planet combusts when it runs out of Health, and goes dark. It can return between maps on a roll of its Fortune, or be called back in a house — at half Health.",
++        inPlay: "A planet at zero Health combusts and cannot act. In a house, you can spend Light to heal it from zero or give up a stat to bring it back at half Health. It can also return at half Health between maps on a roll of its Fortune.",
+         see: ["affliction", "testimony"],
+       },
+     ],
+   },
+diff --git a/client/src/data/houses.ts b/client/src/data/houses.ts
+index eb9654e..59426f0 100644
+--- a/client/src/data/houses.ts
++++ b/client/src/data/houses.ts
+@@ -66,18 +66,18 @@ const spare = (cost: number): Option => ({ id: "spare", cost, effects: [] });
+ /** Each house's options in display order, by house number less one, in raw
+  *  stat units (one step is 12; Fortune shows 12 as 6). Every scene in a house
+  *  offers its row; the scene supplies only the words. */
+ export const HOUSE_OPTIONS: Option[][] = [
+-  /* I    */ [revive("resolve", 12), restoreInFull("resolve", 12),
+-    { id: "joy", joy: true, target: "each", effects: [gain("resolve", -12), { kind: "return" }] }],
+-  /* II   */ [take("testimony", 12, 24), spare(48)],
+-  /* III  */ [restore(24, 48), restoreEach(24, 96), LEAVE],
+-  /* IV   */ [revive("testimony", 12), restoreInFull("testimony", 12)],
+-  /* V    */ [restore(24, 48), restoreEach(24, 96), LEAVE],
+-  /* VI   */ [take("affliction", 12, 24), takeEach("affliction", 12, 24), spare(48)],
+-  /* VII  */ [revive("affliction", 12), restoreInFull("affliction", 12)],
+-  /* VIII */ [take("luck", 12, 24), spare(48)],
+-  /* IX   */ [restore(24, 48), restoreEach(24, 96), LEAVE],
+-  /* X    */ [revive("luck", 12), restoreInFull("luck", 12)],
+-  /* XI   */ [restore(24, 48), restoreEach(24, 96), LEAVE],
+-  /* XII  */ [take("resolve", 12, 24), takeEach("resolve", 12, 24), spare(48)],
++  /* I    */ [revive("resolve", 36), restoreInFull("resolve", 36),
++    { id: "joy", joy: true, target: "each", effects: [gain("resolve", -36), { kind: "return" }] }],
++  /* II   */ [take("testimony", 12, 36), spare(72)],
++  /* III  */ [restore(36, 120), restoreEach(24, 240), LEAVE],
++  /* IV   */ [revive("testimony", 36), restoreInFull("testimony", 36)],
++  /* V    */ [restore(36, 120), restoreEach(24, 240), LEAVE],
++  /* VI   */ [take("affliction", 12, 36), takeEach("affliction", 12, 36), spare(72)],
++  /* VII  */ [revive("affliction", 36), restoreInFull("affliction", 36)],
++  /* VIII */ [take("luck", 12, 36), spare(72)],
++  /* IX   */ [restore(36, 120), restoreEach(24, 240), LEAVE],
++  /* X    */ [revive("luck", 36), restoreInFull("luck", 36)],
++  /* XI   */ [restore(36, 120), restoreEach(24, 240), LEAVE],
++  /* XII  */ [take("resolve", 12, 36), takeEach("resolve", 12, 36), spare(72)],
+ ];
+diff --git a/client/src/game/combust.ts b/client/src/game/combust.ts
+index d35a85b..16681c6 100644
+--- a/client/src/game/combust.ts
++++ b/client/src/game/combust.ts
+@@ -43,12 +43,9 @@ export function newlyCombusted(chart: Chart, before: SideState, after: SideState
+     (p) => isCombusted(chart.planets[p], after[p]) && !isCombusted(chart.planets[p], before[p]),
+   );
+ }
+
+-/**
+- * Uncombust (MECHANICS.md §10) — the only way back, and it never happens in
+- * relational. The map-boundary fortune roll and the narrative uncombust rites both
+- * land here: the planet returns at half its Resolve — back, but scarred.
+- */
++/** Fortune between maps and stat sacrifices in houses bring a planet back
++ *  at half Health. Healing bought with Light adds its usual amount instead. */
+ export function uncombust(placement: PlanetPlacement, state: PlanetState): void {
+   state.tension = getEffectiveStatsFromPlacement(placement).resolve / 2;
+ }
+diff --git a/client/src/game/data.ts b/client/src/game/data.ts
+index 85da408..d0ef814 100644
+--- a/client/src/game/data.ts
++++ b/client/src/game/data.ts
+@@ -37,15 +37,15 @@ export const PLANET_ROLE: Record<PlanetName, string> = {
+
+ // Unscaled base stats for tuning. Chart derivation multiplies these by 12
+ // before adding placement buffs, keeping aspect magnitudes whole.
+ export const PLANET_BASE_STATS: Record<PlanetName, PlanetBaseStats> = {
+-  Sun:     { affliction: 3, testimony: 2, resolve: 8,  luck: 2 }, // total 15
+-  Moon:    { affliction: 1, testimony: 3, resolve: 4,  luck: 3 }, // total 11
+-  Mercury: { affliction: 2, testimony: 2, resolve: 6,  luck: 4 }, // total 14
+-  Venus:   { affliction: 1, testimony: 3, resolve: 6,  luck: 1 }, // total 11
+-  Mars:    { affliction: 4, testimony: 1, resolve: 6,  luck: 1 }, // total 12
+-  Jupiter: { affliction: 2, testimony: 2, resolve: 7,  luck: 3 }, // total 14
+-  Saturn:  { affliction: 3, testimony: 1, resolve: 10, luck: 1 }, // total 15
++  Sun:     { affliction: 4, testimony: 2, resolve: 8,  luck: 2 }, // total 16
++  Moon:    { affliction: 2, testimony: 3, resolve: 4,  luck: 3 }, // total 12
++  Mercury: { affliction: 3, testimony: 2, resolve: 6,  luck: 4 }, // total 15
++  Venus:   { affliction: 2, testimony: 3, resolve: 6,  luck: 1 }, // total 12
++  Mars:    { affliction: 5, testimony: 1, resolve: 6,  luck: 1 }, // total 13
++  Jupiter: { affliction: 3, testimony: 2, resolve: 7,  luck: 3 }, // total 15
++  Saturn:  { affliction: 4, testimony: 1, resolve: 10, luck: 1 }, // total 16
+ };
+
+ export const SIGN_ELEMENT: Record<SignName, ElementType> = {
+   Aries: "Fire", Taurus: "Earth", Gemini: "Air", Cancer: "Water",
+diff --git a/client/src/game/narrative.ts b/client/src/game/narrative.ts
+index f1546af..aeff5eb 100644
+--- a/client/src/game/narrative.ts
++++ b/client/src/game/narrative.ts
+@@ -75,10 +75,10 @@ const combusted = (ctx: NarrativeContext, p: PlanetName) =>
+ export const joyPresent = (ctx: NarrativeContext): boolean =>
+   !!ctx.joyPlanet && ctx.unlocked.includes(ctx.joyPlanet) && ctx.perPlanetState[ctx.joyPlanet].tension === 0;
+
+ /** Whether a planet can take these effects, judged on the state before the
+- *  choice. A combusted planet can only come back; restoring needs tension to
+- *  remove; a stat given up must stay at or above the stop. */
++ *  choice. Light can heal a planet from zero Health.
++ *  A stat given up must stay at or above the stop. */
+ function canTake(ctx: NarrativeContext, effects: Outcome[], p: PlanetName): boolean {
+   if (!ctx.unlocked.includes(p)) return false;
+   const dark = combusted(ctx, p);
+   const tension = ctx.perPlanetState[p].tension;
+@@ -86,9 +86,9 @@ function canTake(ctx: NarrativeContext, effects: Outcome[], p: PlanetName): bool
+   return effects.every((e) =>
+     e.kind === "uncombust" ? dark
+     : e.kind === "restore" ? !dark && tension > 0
+     : e.kind === "return" ? dark || tension > 0
+-    : e.kind === "tension" ? !dark && (e.delta > 0 || tension > 0)
++    : e.kind === "tension" ? (e.delta < 0 ? tension > 0 : !dark)
+     : (!dark || e.amount < 0) && stats[e.stat] + e.amount >= STAT_STOP);
+ }
+
+ export type OptionPreview =
+diff --git a/client/src/game/necessity.ts b/client/src/game/necessity.ts
+index f7bb7dc..86a6aaa 100644
+--- a/client/src/game/necessity.ts
++++ b/client/src/game/necessity.ts
+@@ -3,9 +3,9 @@ import { fortuneChance, getEffectiveStats } from "./relational";
+ import { isCombusted, remainingResolve } from "./combust";
+ import type { Chart, NecessityEntry, PlanetName, SideState } from "./types";
+
+ /** Necessity: each fielded planet rolls its Fortune this many times, */
+-export const NECESSITY_ROLLS = 3;
++export const NECESSITY_ROLLS = 1;
+ /** and each miss adds its Resolve over this divisor as tension. */
+ const NECESSITY_RESOLVE_DIVISOR = 6;
+
+ /** The tension one missed roll adds to the planet. */

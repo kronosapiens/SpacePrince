@@ -1,0 +1,57 @@
+[
+  [
+    "game/map-content.ts",
+    "rng() < NARRATIVE_NODE_PROB",
+    "rng() < (input.fixed ? NARRATIVE_NODE_PROB : globalThis.ex.freq / 60)"
+  ],
+  [
+    "game/run.ts",
+    "rollNodeContent({ rng:",
+    "rollNodeContent({ fixed:seed===FIRST_MAP_SEED, rng:"
+  ],
+  [
+    "game/run.ts",
+    "    const opening = applyNecessity(",
+    "    const count=Object.values(run.map.outcomes).filter(o=>o.kind==='relational').length\n    globalThis.cut = count >= (globalThis.rule?.after??999) && run.mapsCompleted+1 >= (globalThis.rule?.from??1) ? (globalThis.rule?.divide??1) : 1\n    const opening = applyNecessity("
+  ],
+  [
+    "game/necessity.ts",
+    "Math.min(rollNecessity(chart, planet, rng),",
+    "Math.min((globalThis.cut>100?0:rollNecessity(chart, planet, rng)/globalThis.cut),"
+  ],
+  [
+    "game/encounter.ts",
+    "import { chartRuler, seededChart }",
+    "import { chartRuler, seededChart, runChart, blankGains }"
+  ],
+  [
+    "game/encounter.ts",
+    "  const opponentChart = seededChart(acceptedSeed, `Other ${acceptedSeed % 9999}`);",
+    "  let opponentChart = seededChart(acceptedSeed, `Other ${acceptedSeed % 9999}`);\n  const profile=globalThis.ex.other\n  if(profile){\n    const gains=blankGains()\n    let changed=false\n    for(const [stat,amounts] of Object.entries(profile)){\n      const n=amounts[run.mapsCompleted]\n      if(!n)continue\n      changed=true\n      for(const p of roster) gains[p][stat]=n*12\n    }\n    if(changed)opponentChart=runChart(opponentChart,{gains})\n  }"
+  ],
+  [
+    "game/narrative.ts",
+    "selection: Selection, devUnlockAll = false,",
+    "selection: Selection, devUnlockAll = false, actual?:Option,"
+  ],
+  [
+    "game/narrative.ts",
+    "const preview = previewOption(run, ctx, option, selection);",
+    "const preview = previewOption(run, ctx, actual??option, selection);"
+  ],
+  [
+    "eval/play.ts",
+    "const { optionId, selection } = policy.narrative",
+    "const { optionId, selection, actual } = policy.narrative"
+  ],
+  [
+    "eval/play.ts",
+    "resolveNarrative(run, prince, scenario, optionId, selection)!",
+    "resolveNarrative(run, prince, scenario, optionId, selection,false,actual)!"
+  ],
+  [
+    "eval/policies.ts",
+    "export const POLICIES = {",
+    "export function careful(weight,first){\n return strategic(m=>{\n   const a=first?[m.lit]:[m.over?0:1]\n   return [...a, m.light+weight*m.capacity,m.light,m.lit,m.capacity]\n },()=>[]).relational\n}\nexport const POLICIES = {"
+  ]
+]
