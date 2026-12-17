@@ -6,7 +6,7 @@ import { PLANETS } from "@/game/data";
 import { narrativeContext, resolveNarrative, visibleOptions, type NarrativeScenario, type Option, type Selection } from "@/game/narrative";
 import { resolveTurn } from "@/game/turn";
 import { unlockedPlanets } from "@/game/unlocks";
-import type { Chart, RelationalEncounter, MapBoundary, NecessityEntry, PlanetName, Polarity, Prince, Run, TurnLogEntry } from "@/game/types";
+import type { Chart, RelationalEncounter, NecessityEntry, PlanetName, Polarity, Prince, Run, TurnLogEntry } from "@/game/types";
 import type { Strategy } from "./policies";
 
 /** One evaluated run. Strategies share a chart/game-seed pair and choose their own path. */
@@ -83,7 +83,7 @@ export function relationalTension(log: TurnLogEntry): RelationalTension {
 export interface StateTension { created: number; eased: number; revivalRecovery: number; resolveGain: number }
 
 /** Tension changes and Resolve gains remain separate sources of capacity. */
-export function stateTension(chart: Chart, before: Snapshot, after: Snapshot, roster: readonly PlanetName[]): StateTension {
+function stateTension(chart: Chart, before: Snapshot, after: Snapshot, roster: readonly PlanetName[]): StateTension {
   const oldChart = runChart(chart, before), newChart = runChart(chart, after);
   const tension: StateTension = { created: 0, eased: 0, revivalRecovery: 0, resolveGain: 0 };
   for (const planet of roster) {
@@ -100,7 +100,7 @@ export function stateTension(chart: Chart, before: Snapshot, after: Snapshot, ro
 
 /** Every step carries the state it leaves, so replay shows each change. */
 export type Step = ReturnType<typeof snapshot> & (
-  | { kind: "boundary"; map: number; seed: number; uncombusts: MapBoundary["uncombusts"]; necessity: MapBoundary["necessity"] }
+  | { kind: "boundary"; map: number; seed: number }
   | { kind: "enter"; map: number; nodeId: string; lifetimeRelationalEncounterCount: number;
       encounter: "relational"; opponentSeed: number; ruler: PlanetName; necessity: NecessityEntry[]; combusts: PlanetName[]; wipe: boolean }
   | { kind: "enter"; map: number; nodeId: string; lifetimeRelationalEncounterCount: number; encounter: "narrative"; house: number; scenarioId: string }

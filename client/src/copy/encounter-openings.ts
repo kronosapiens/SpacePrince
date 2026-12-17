@@ -23,5 +23,5 @@ export const ENCOUNTER_RULES: Record<PlanetName, { lead: string; rule: string }>
   Sun:     { lead: "Gain Light through", rule: "your healthiest planet" },
   Mars:    { lead: "Gain Light from",    rule: "damaging the Other" },
   Jupiter: { lead: "Gain Light from",    rule: "aligned effects" },
-  Saturn:  { lead: "Gain Light from",    rule: "planets combusting" },
+  Saturn:  { lead: "Gain Light when",    rule: "their planets go dark" },
 };

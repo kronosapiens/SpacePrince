@@ -7,13 +7,11 @@ Narrative encounters are specified in [ENCOUNTERS.md](ENCOUNTERS.md) and their r
 **Number model — the sexagesimal lattice.** The mechanics use the arithmetic of their source material: the 360° circle.
 Stat divisions in relational encounters produce whole numbers without rounding.
 Effective stats are multiples of `12` — the smallest number every aspect fraction (§9) divides — so halves, thirds, quarters, and sixths of any stat are integers.
-Max Health is the tension at which a planet combusts, also a multiple of `12` (§10).
-Necessity adds a sixth of a planet's max Health for each of three Fortune rolls it misses (§11.3).
-On the player's chart its addition is limited to the planet's Health, and a planet with none left combusts.
+Max Health is a multiple of `12` (§10).
+Missing the Fortune roll at relational entry costs a sixth of max Health, capped at the Health a planet has left (§11.3).
 Probabilities are stated in sixtieths (§7); percentages appear only as glosses.
 Lattice membership is an invariant: never introduce a buff, multiplier, or knob that steps off it.
 Exempt from the lattice: the planet-unlock schedule (`2^i` — temporal pacing, not an operand), the seven planets themselves, and economy numbers (Light totals, the Light a house option expends) — sums, never divided.
-Tension accumulates toward deterministic combustion at max Health, and is capped there — a combusted planet holds tension equal to its max Health, never more.
 
 ## 1. Entities
 
@@ -151,8 +149,7 @@ There are no crits and no hidden rolls: anything derivable before commitment is 
 
 Fresh randomness enters only where the game is already pausing to reveal something new, and every reveal rides a transaction the player is already waiting on:
 
-- **Map creation.** The map seed comes from a VRF request; from it derive node content ([MAP.md](MAP.md)) and opening uncombust rolls (§11.3).
-  These are settled and displayed before the first node is entered.
+- **Map creation.** The map seed comes from a VRF request and determines node content ([MAP.md](MAP.md)).
 - **Relational encounter arrival.** Both charts receive necessity before the first action (§11.3).
   In the prototype, each chart's opening tension uses a separate seeded stream from the other's and from the turn sequence.
   The Other's first move is drawn after its necessity, because some rulers read its Health (§11.4).
@@ -162,10 +159,9 @@ Fresh randomness enters only where the game is already pausing to reveal somethi
 
 Narrative choices roll nothing: every option's effect is determined and previewed before commitment ([ENCOUNTERS.md](ENCOUNTERS.md)).
 
-Luck is therefore not a stat used during relational turns.
-Damage, Healing, and Health decide what a planet does inside an encounter; luck decides uncombust rolls and relief from necessity.
-The **fortune roll**, `luck / 120` — in sixtieths, `(luck/2) / 60` — is the one luck-based probability: the chance a combusted planet uncombusts at a map opening, and the chance each of a planet's three necessity rolls adds nothing (§11.3).
-One roll, one name: the UI surfaces it as `Fortune`, and a planet's displayed Fortune is its odds wherever fate is asked.
+**Fortune** is a planet's chance of avoiding Necessity at relational entry (§11.3).
+The roll uses `luck / 120`, or `(luck/2) / 60` in sixtieths.
+Luck has no effect on turn resolution.
 
 ## 8. Tension Value Model
 
@@ -200,39 +196,22 @@ Rules:
 - unfielded targets are skipped — only the roster conducts (§11.1)
 - combustion resolves before propagation: if the action combusts the planet it lands on, that planet conducts nothing onward — propagation is short-circuited, not computed then negated
 
-## 10. Combustion
+## 10. Health and recovery
 
-Each planet's tension rises **at most once** per turn — by the direct action if it is the acting planet, otherwise by a single propagated ripple if aspected to it.
-Combustion is checked once, at that application, and only when tension rises.
+A planet's **max Health** is its base Resolve plus placement bonuses and gains from this run.
+The provisional maximum of 180 fills one Health arc at 2° per point.
+**Health** is max Health less tension.
+Tension ranges from zero to max Health, so the [stored tension](STATE.md) tells us when a planet has gone dark.
 
-Tension accumulates toward **max Health**, the total a planet can take.
-**Health** is what a planet has left, its max Health less its tension; [SCREENS.md §1.2](../presentation/SCREENS.md) holds the player-facing words.
-A planet combusts **the moment its tension reaches its max Health** — deterministic, no roll:
+At zero Health a planet cannot act, receive a relational action or pass effects along aspects.
+If the Other's action leaves the player's planet at zero, it cannot respond (§6).
+The preview shows this before the player commits.
+The code calls the moment a planet goes dark combustion.
+Under Saturn, each of the Other's planets that goes dark awards its max Health in Light (§12).
 
-- Max Health is `base.resolve + buffs.resolve` (§4), in the same units as Damage and Healing.
-- combust when `tension >= resolve`
-
-**Provisional maximum for future run upgrades: a max Health of 180 per planet**, including base stats, placement bonuses, and run bonuses.
-At 2° per point, this fills one Health arc.
-
-Max Health reads directly as how much tension a planet absorbs before it goes out — durable planets soak many actions; fragile ones fold in a few.
-Tension **below** max Health is recoverable: a planet never combusts from a hit that leaves it under the line, and healing can restore its Health in full.
-During an exchange, the player can read the exact combustion outcome before acting.
-Relational entry adds Necessity (§11.3), so preparation must account for its possible amounts.
-
-Tension is **capped at max Health** — a combusted planet holds `tension = resolve`, never more.
-Within encounters, combustion is terminal: a combusted planet is zero-output, takes no further tension, is not healed, and is skipped by propagation.
-Heal defends Health; it never resurrects.
-
-The cap makes combustion **derived state**: a planet is combusted exactly when `tension >= resolve`, so no combust flag is stored anywhere ([STATE.md](STATE.md)) — tension is the whole per-planet state.
-
-A combusted planet returns only by **uncombusting**, and uncombusting never happens in relational encounters.
-Two processes exist: the map-boundary fortune roll (§11.3) and narrative revival choices ([ENCOUNTERS.md §3](ENCOUNTERS.md#3-how-an-option-resolves)).
-Both return the planet at `tension = resolve / 2` — back, but scarred, with half its max Health already spent.
-Combustion is intended to be **frequent and recoverable**.
-A strong Mars can combust a clean Moon in one action, while a clean Saturn survives that action.
-Revival choices appear at the four angles, where the planet gives up one step of a stat to return ([ENCOUNTERS.md §1](ENCOUNTERS.md#1-places-and-exchanges)), alongside the boundary rolls.
-Combustion scores only under Saturn's rule (§12); under every other ruler, combusting an opponent planet is a trade: stopping its later actions against forfeiting the harvest banked on it.
+Health carries across encounters and maps.
+In houses that offer healing for Light, a purchase adds Health even from zero, up to the planet's maximum.
+Houses I, IV, VII and X also allow a planet at zero to give up a stat and return at half Health ([ENCOUNTERS.md §3](ENCOUNTERS.md#3-how-an-option-resolves)).
 
 **Dignity is not an input to relational encounters.** Essential dignity (a planet's strength by sign — domicile, exaltation, detriment, fall) is reserved for the **house-encounter** system ([HOUSES.md](HOUSES.md)), where a planet in the encounter's house makes the terms of its choices better or worse ([ENCOUNTERS.md §5](ENCOUNTERS.md#5-planets-in-the-house)).
 The chart still computes each planet's dignity; relational encounters simply do not read it.
@@ -248,8 +227,7 @@ The game's progression is layered:
 - **Run** — **up to seven maps** (`MAPS_PER_RUN` in `client/src/game/run.ts`).
   After completing a map, the player crosses into the next, which is generated at the crossing.
   The structure is similar to FTL's sectors.
-- **Run end** — a run ends on whichever comes first: **full combustion** (every planet the player fields combusts) or **completion** (the seventh map is finished).
-  Combustion is early failure — dying before the final boss, in Slay the Spire / FTL terms; completion is the full passage.
+- **Run end** — a run ends when all fielded planets reach zero Health or the player finishes the seventh map.
   Either way, the run's **final Light (§12)** is its permanent record, inscribed as a star in the NFT field ([NFT.md](../presentation/NFT.md)).
 
 Per encounter:
@@ -258,7 +236,7 @@ Per encounter:
   The Other is then a chart whose Ascendant that planet rules (`RULERSHIP` in `client/src/game/data.ts`, `chartRuler` in `chart.ts`).
   One planet drives three surfaces: the node's colour on the map, the relational theme ([MUSIC.md](../presentation/MUSIC.md)), and the encounter's scoring rule (§12).
   Narrative encounters use their house's [fixed game ruler](HOUSES.md#1-what-a-house-fixes) for presentation.
-- Both charts receive **Necessity at relational entry** (§11.3), up to half of each fielded planet's max Health as tension: the player adds it to carried tension, while the Other begins with fresh state.
+- Both charts receive **Necessity at relational entry** (§11.3), up to one sixth of each lit fielded planet's max Health.
   Fortune can leave a planet with no added tension, and every fielded planet on the Other's chart arrives lit.
 - Opponent planet is drawn randomly each turn from its non-combusted **fielded** planets (the roster mirrors the player's unlock tier, §11.1), at odds the ruler sets (§11.4).
   The VRF request for turn N+1 happens at turn N's resolution — the encounter arrival request covers the first — so the reveal rides a transaction already in flight (§7).
@@ -266,9 +244,8 @@ Per encounter:
 - If all fielded opponent planets combust before the final turn, the encounter ends early.
 - Once the outcome settles, the encounter stays on screen until the player continues to the map.
 
-The player's tension and combust state **persist across encounters and across maps within a run**.
-Each map opening applies uncombust rolls without adding tension (§11.3).
-A new run begins with zero tension; the first relational entry applies its first Necessity sweep.
+A new run begins with every planet at full Health.
+Crossing to the next map leaves Health unchanged.
 
 ### 11.1 Planet Unlock Schedule
 
@@ -338,37 +315,20 @@ A Change of Heart compares the acting planet's current Damage and Healing with t
 An initial tie cannot qualify.
 The Philosopher’s Stone counts each stat grown on a planet even if the player later gives it up.
 
-### 11.3 Necessity at relational openings and revival at map openings
+### 11.3 Necessity at relational openings
 
-Necessity is the tension a chart brings into a new situation; Fortune offers relief from it.
-It applies to both charts at every relational encounter opening, by one rule (`client/src/game/necessity.ts`).
-Each fielded planet rolls Fortune (`luck / 120`, §7) three times, and each miss adds a sixth of its max Health as tension.
-A planet takes between none and half of its max Health, and the higher its Fortune the less it takes.
-Its average is half its max Health times its chance of missing a roll.
-Max Health is a multiple of `12`, so every amount is a whole number.
+At each relational opening, every lit fielded planet on both charts rolls Fortune once (`client/src/game/necessity.ts`).
+A miss costs one sixth of max Health, capped at the Health the planet has left.
+A success costs nothing.
+Necessity does not scale with map depth, propagate or award Light.
 
-**The player.** The player's state carries forward (`applyNecessity`).
-Each available fielded planet adds its Necessity to the tension it already carries, capped at max Health.
-A planet whose tension reaches max Health combusts.
-A planet carrying no tension always survives the opening: the most it can take is half its max Health.
+The player carries Health into the encounter, so a wounded planet can go dark on entry.
+The Other starts fresh, so each planet opens with full Health or five sixths of it.
+Both charts show the results before the first action.
 
-**The Other.** Each other chart begins with fresh state (`applyOtherNecessity`), so every fielded planet arrives lit.
-The intent is that an Other arrives with its Health between a half and two-thirds of its max Health; on base stats the chart averages 40% of its max Health as tension.
-
-Combusted and unfielded planets receive nothing.
-There is no map-depth multiplier, and necessity does not propagate or award Light.
-If Necessity combusts the player's entire fielded roster, the encounter resolves with zero actions and zero Light.
-Clearing that encounter still advances the lifetime relational encounter count; a newly unlocked planet can keep the run alive.
-
-Map openings apply revival only: each combusted fielded planet rolls Fortune and, on success, returns at half Health (§10).
-Available planets retain their existing tension, and revived planets receive no further tension at the boundary.
-A new run starts at zero tension, with no combusted planets to revive.
-Narrative entry applies no Necessity, and relational entry provides no resurrection.
-
-The map seed determines revival in a separate stream from node content; results are applied and displayed before the first node is entered (§7).
-At relational arrival, both Necessity sweeps settle before the first action and are visible on their respective charts.
-Encounter length still increases with map number, while repeated necessity adds to the player's carried tension and revival provides a way back from combustion.
-An earlier balancing study of the player's Necessity, made under a different rule, is summarised on [PR #18](https://github.com/kronosapiens/SpacePrince/pull/18#issuecomment-6457613560).
+If the player's entire roster goes dark on entry, the encounter resolves with zero actions and zero Light.
+Clearing it still advances the lifetime relational encounter count.
+A newly unlocked planet can keep the run alive.
 
 ### 11.4 The Other's move
 
@@ -414,7 +374,7 @@ As a general rule, each condition should offer roughly the same potential to gen
 | Mercury | Contrary | Any | Applied magnitude |
 | Moon | Either | Least Health | Applied magnitude |
 | Sun | Either | Most Health | Applied magnitude |
-| Saturn | Combustion | Any | Target's max Health |
+| Saturn | Planet goes dark | Any | Target's max Health |
 
 `Accord` means that a resolved beat has the same polarity as the Other's announced action.
 `Contrary` means that it has the opposite polarity.

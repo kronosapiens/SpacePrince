@@ -25,7 +25,7 @@ import "@/style/gallery.css";
 
 const chart = seededChart(42, "Gallery Prince");
 const numRelationalEncounters = UNLOCK_THRESHOLDS[UNLOCK_THRESHOLDS.length - 1]!;
-const run = beginRun(chart, 42, numRelationalEncounters);
+const run = beginRun(42);
 const prince: Prince = {
   id: "gallery-prince",
   position: { iso: "2000-01-01T12:00:00Z", lat: 0, lon: 0 },
@@ -71,6 +71,7 @@ export default function GalleryScreen() {
       </header>
 
       <nav className="gallery-nav" aria-label="Gallery sections">
+        {import.meta.env.DEV && <Link to={ROUTES.crossingPreview}>The Crossing ↗</Link>}
         <a href="#planets">Planets & reveals</a>
         <a href="#symbols">Symbols & houses</a>
         <a href="#compositions">Chart & map</a>

@@ -14,7 +14,7 @@ export type Outcome =
   /** A stat changed for the rest of the run (`Run.gains`), in raw stat units.
    *  A negative amount is a stat given up, which stops at `STAT_STOP`. */
   | { kind: "gain"; stat: keyof PlanetStats; amount: number }
-  /** A combusted planet returns at half its Health. */
+  /** A planet at zero returns at half Health. */
   | { kind: "uncombust" }
   /** A lit planet carrying tension is restored in full. */
   | { kind: "restore" }
@@ -75,9 +75,8 @@ const combusted = (ctx: NarrativeContext, p: PlanetName) =>
 export const joyPresent = (ctx: NarrativeContext): boolean =>
   !!ctx.joyPlanet && ctx.unlocked.includes(ctx.joyPlanet) && ctx.perPlanetState[ctx.joyPlanet].tension === 0;
 
-/** Whether a planet can take these effects, judged on the state before the
- *  choice. A combusted planet can only come back; restoring needs tension to
- *  remove; a stat given up must stay at or above the stop. */
+/** Check eligibility before applying any effects.
+ *  Purchased healing works from zero Health. */
 function canTake(ctx: NarrativeContext, effects: Outcome[], p: PlanetName): boolean {
   if (!ctx.unlocked.includes(p)) return false;
   const dark = combusted(ctx, p);
@@ -87,7 +86,7 @@ function canTake(ctx: NarrativeContext, effects: Outcome[], p: PlanetName): bool
     e.kind === "uncombust" ? dark
     : e.kind === "restore" ? !dark && tension > 0
     : e.kind === "return" ? dark || tension > 0
-    : e.kind === "tension" ? !dark && (e.delta > 0 || tension > 0)
+    : e.kind === "tension" ? (e.delta < 0 ? tension > 0 : !dark)
     : (!dark || e.amount < 0) && stats[e.stat] + e.amount >= STAT_STOP);
 }
 

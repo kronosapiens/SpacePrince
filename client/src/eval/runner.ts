@@ -10,7 +10,7 @@ import { relationalTurnRng } from "@/game/turn";
 import { thresholdCrossedBy, unlockedPlanets } from "@/game/unlocks";
 import { princeReducer } from "@/state/prince-reducer";
 import type { Chart, RelationalEncounter, NarrativeEncounter, PlanetName, Polarity, Prince, Run } from "@/game/types";
-import { emptyRelationalTension, playEncounter, snapshot, stateTension, type RelationalTension, type PlayContext, type Policy, type Snapshot, type Step, type Trial } from "./play";
+import { emptyRelationalTension, playEncounter, snapshot, type RelationalTension, type PlayContext, type Policy, type Snapshot, type Step, type Trial } from "./play";
 import { POLICIES } from "./policies";
 
 export interface RunSummary {
@@ -40,7 +40,6 @@ export interface RunSummary {
   relationalTurns: number;
   /** Player planets combusted, counting each time a revived planet goes out again. */
   combustions: number;
-  boundaryRevivals: number;
   narrativeRevivals: number;
   verbs: Record<Polarity, number>;
   /** Keyed `scenarioId/optionId`. */
@@ -52,14 +51,13 @@ export interface RunTension {
   relational: RelationalTension;
   entryTension: number; entryDeaths: number; entryWipes: number; entryWipeRescues: number;
   narrativeCreated: number; narrativeEased: number; narrativeRevivalRecovery: number; resolveGain: number;
-  boundaryRevivalRecovery: number; unlockCapacity: number;
-  capacityStart: number; capacityEnd: number;
+  unlockCapacity: number; capacityStart: number; capacityEnd: number;
 }
 
 export function emptyRunTension(): RunTension {
   return { relational: emptyRelationalTension(), entryTension: 0, entryDeaths: 0, entryWipes: 0, entryWipeRescues: 0,
     narrativeCreated: 0, narrativeEased: 0, narrativeRevivalRecovery: 0, resolveGain: 0,
-    boundaryRevivalRecovery: 0, unlockCapacity: 0, capacityStart: 0, capacityEnd: 0 };
+    unlockCapacity: 0, capacityStart: 0, capacityEnd: 0 };
 }
 
 export interface RunTrialOptions {
@@ -108,11 +106,11 @@ export function runTrial(trial: Trial, policy: Policy = POLICIES[trial.strategy]
     play.prince = princeReducer(play.prince, { kind, run })!;
     return play.prince.runs.at(-1)!;
   }
-  let run = commit(beginRun(chart, gameSeed, startingLifetimeRelationalEncounterCount, false, firstMap), "startRun");
+  let run = commit(beginRun(gameSeed, firstMap), "startRun");
   const steps: Step[] = [boundaryStep(run)];
   while (!isOver(run, chart, play.prince.numRelationalEncounters)) {
     if (shouldRolloverMap(run, chart, play.prince.numRelationalEncounters)) {
-      run = commit(rolloverMap(run, chart, unlockedPlanets(play.prince.numRelationalEncounters), mapSeed(gameSeed, run.mapsCompleted + 2)));
+      run = commit(rolloverMap(run, mapSeed(gameSeed, run.mapsCompleted + 2)));
       if (run.mapsCompleted < MAPS_PER_RUN) steps.push(boundaryStep(run));
       continue;
     }
@@ -147,11 +145,7 @@ function capacity(chart: Chart, point: Snapshot, lifetimeRelationalEncounterCoun
 }
 
 function boundaryStep(run: Run): Step {
-  const { seed, boundary } = run.map;
-  return {
-    kind: "boundary", map: run.mapsCompleted + 1, seed,
-    uncombusts: boundary!.uncombusts, necessity: boundary!.necessity, ...snapshot(run),
-  };
+  return { kind: "boundary", map: run.mapsCompleted + 1, seed: run.map.seed, ...snapshot(run) };
 }
 
 function entryStep(run: Run, before: Run, chart: Chart, lifetimeRelationalEncounterCount: number): Extract<Step, { kind: "enter" }> {
@@ -172,19 +166,15 @@ function summarize(steps: Step[], run: Run, prince: Prince, startingLifetimeRela
   let entry: Extract<Step, { kind: "enter" }> | undefined;
   let choice: Extract<Step, { kind: "turn" | "narrative" }> | undefined;
   let relationalEncounters = 0, narrativeEncounters = 0, relationalTurns = 0;
-  let combustions = 0, boundaryRevivals = 0, narrativeRevivals = 0;
+  let combustions = 0, narrativeRevivals = 0;
   const tension = emptyRunTension(), unlocks: PlanetName[] = [];
-  let unlockRescues = 0, lifetimeRelationalEncounterCount = startingLifetimeRelationalEncounterCount;
+  let unlockRescues = 0;
   tension.capacityStart = capacity(chart, steps[0]!, startingLifetimeRelationalEncounterCount);
   tension.capacityEnd = capacity(chart, snapshot(run), finalLifetimeRelationalEncounterCount);
-  for (const [index, step] of steps.entries()) {
-    if (step.kind === "boundary") {
-      boundaryRevivals += step.uncombusts.filter((u) => u.success).length;
-      if (index > 0) tension.boundaryRevivalRecovery += stateTension(chart, steps[index - 1]!, step, unlockedPlanets(lifetimeRelationalEncounterCount)).revivalRecovery;
-    } else if (step.kind === "enter") {
+  for (const step of steps) {
+    if (step.kind === "enter") {
       entry = step;
       choice = undefined;
-      lifetimeRelationalEncounterCount = step.lifetimeRelationalEncounterCount;
       if (step.encounter === "relational") {
         relationalEncounters++;
         combustions += step.combusts.length;
@@ -209,8 +199,7 @@ function summarize(steps: Step[], run: Run, prince: Prince, startingLifetimeRela
       tension.narrativeEased += step.tensionChange.eased;
       tension.narrativeRevivalRecovery += step.tensionChange.revivalRecovery;
       tension.resolveGain += step.tensionChange.resolveGain;
-    } else {
-      lifetimeRelationalEncounterCount = step.lifetimeRelationalEncounterCount;
+    } else if (step.kind === "unlock") {
       unlocks.push(step.planet);
       unlockRescues += +step.rescuedByUnlock;
       tension.unlockCapacity += step.capacity;
@@ -239,7 +228,6 @@ function summarize(steps: Step[], run: Run, prince: Prince, startingLifetimeRela
     narrativeEncounters: narrativeEncounters - fatal("narrative"),
     relationalTurns,
     combustions,
-    boundaryRevivals,
     narrativeRevivals,
     verbs,
     narrativeOptions,

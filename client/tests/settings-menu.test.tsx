@@ -58,7 +58,7 @@ function mount() {
 describe("settings menu", () => {
   it.each(["/", "/play"])("re-rolls the Prince inside its preview from %s without navigating or closing it", (path) => {
     const prince = createStubPrince({ numRelationalEncounters: 4 });
-    prince.runs = [beginRun(prince.chart, 1, 4)];
+    prince.runs = [beginRun(1)];
     savePrince(prince);
     act(() => root.render(
       <MemoryRouter initialEntries={[path]}>
@@ -144,7 +144,7 @@ describe("settings menu", () => {
 
   it("reveals earned marks including the hidden one and lists the stats grown this run", () => {
     const prince = createStubPrince({ numRelationalEncounters: 1, achievements: achievementBit(MARK.treeOfLife) });
-    const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+    const run = beginRun(42);
     run.achievementProgress = {
       houses: [2, 6], joys: [], rulers: [], grown: { Mercury: ["affliction", "resolve"] },
       conquered: 0, spentLight: false, choseDamage: false, lastEmber: "waiting", voices: [], actors: [],

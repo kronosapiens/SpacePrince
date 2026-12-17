@@ -7,5 +7,6 @@ export const ROUTES = {
   play: "/play",
   index: "/__index",
   gallery: "/gallery",
+  crossingPreview: "/gallery/crossing",
   token: "/token",
 } as const;

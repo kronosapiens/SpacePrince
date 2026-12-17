@@ -102,7 +102,7 @@ describe("chart feedback", () => {
 
   it("keeps a rejected first activation silent and leaves inspection available", () => {
     const prince = createStubPrince();
-    const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+    const run = beginRun(42);
     const encounter = beginRelationalEncounter({ run, opponentSeed: 99, lifetimeRelationalEncounterCount: prince.numRelationalEncounters });
     run.encounter = encounter;
     const onCommitTurn = vi.fn(() => null);

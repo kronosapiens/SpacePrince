@@ -1,0 +1,43 @@
+.crossing-content {
+  --vc: var(--moon);
+  font-variant-numeric: tabular-nums;
+}
+.crossing-price { color: var(--gold); white-space: nowrap; }
+.crossing-heading svg {
+  display: block;
+  width: min(100%, 432px);
+  height: clamp(60px, 9svh, 86px);
+  margin-inline: auto;
+  color: var(--gold);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 17%, transparent), transparent);
+}
+.crossing-heading h1 {
+  margin: 4px 0 0;
+  text-align: center;
+  font: 400 clamp(32px, 4.4svh, 42px) / 1.1 var(--chrome);
+  letter-spacing: .04em;
+}
+.crossing-note { margin: 4px 0 0; color: var(--mist); font-size: 20px; text-align: center; }
+.crossing-reset {
+  justify-self: center;
+  padding: 8px 16px;
+  font-size: 20px;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.crossing-reset:disabled { color: var(--mist); opacity: .55; cursor: default; }
+.crossing-reset:enabled:is(:hover, :focus-visible) { color: var(--gold-hi); }
+/* Keep the buttons still when a preview adds a third line to Health. */
+.crossing .ps-mobile .ps-ratio {
+  min-height: 3lh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@media (max-width: 899px) {
+  .crossing-content .option {
+    font-size: var(--mobile-panel-text-size);
+    gap: 8px;
+    padding-inline: 8px;
+  }
+}

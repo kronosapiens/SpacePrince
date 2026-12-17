@@ -124,7 +124,7 @@ describe("the next move at turn resolution", () => {
    *  them, opening on the opponent's afflicting Moon. */
   function turn(ascendantSign: SignName) {
     const prince = createStubPrince();
-    const run: Run = { ...beginRun(prince.chart, 42, prince.numRelationalEncounters), mapsCompleted: 1 };
+    const run: Run = { ...beginRun(42), mapsCompleted: 1 };
     const encounter = beginRelationalEncounter({ run, opponentSeed: 99, lifetimeRelationalEncounterCount: prince.numRelationalEncounters });
     const other = encounter.opponentChart;
     other.ascendantSign = ascendantSign;

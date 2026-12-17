@@ -22,7 +22,7 @@ function randomPrince(): Prince {
     achievements |= achievementBit(achievement!.id);
   }
   // Only the completed runs' Light is drawn; their unused map and state can be shared.
-  const run = beginRun(chart, seed, numRelationalEncounters);
+  const run = beginRun(seed);
   return {
     id: `preview_${seed}`,
     position: { iso: "2000-01-01T00:00:00Z", lat: 0, lon: 0 },

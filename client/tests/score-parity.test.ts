@@ -12,7 +12,7 @@ import type { RelationalEncounter, PlanetName, Polarity, Run } from "@/game/type
 
 function setup(opponentSeed: number) {
   const prince = createStubPrince({ seed: 7 });
-  const base = beginRun(prince.chart, 42);
+  const base = beginRun(42);
   const enc = beginRelationalEncounter({
     run: base,
     opponentSeed,
@@ -105,7 +105,8 @@ describe("preview and outcome score the same beats", () => {
       const active = enc.sequence[enc.turnIndex]!;
       enc.opponentState[active].tension =
         getEffectiveStatsFromPlacement(enc.opponentChart.planets[active]).resolve - 1;
-      enc.opponentActions[enc.turnIndex] = "Affliction";
+      // Let the player's action land regardless of the Other's Damage.
+      enc.opponentActions[enc.turnIndex] = "Testimony";
     });
     const active = result.log.opponentPlanet;
     expect(result.log.opponentCombust).toBe(true);

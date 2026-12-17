@@ -22,7 +22,7 @@ function advance(ms: number) { act(() => vi.advanceTimersByTime(ms)); }
 function input(): Input {
   const state = blankSideState();
   state.Moon.tension = 30;
-  return { id: "map-1", chart, state, necessity: [{ planet: "Moon", amount: 6 }], enabled: true };
+  return { id: "encounter-1", chart, state, necessity: [{ planet: "Moon", amount: 6 }], enabled: true };
 }
 beforeEach(() => {
   vi.useFakeTimers();
@@ -36,25 +36,6 @@ afterEach(() => {
   act(() => root.unmount());
   vi.useRealTimers();
   vi.unstubAllGlobals();
-});
-it("shows revival, then the tension appearing and settling, then committed state without mutation", () => {
-  const props = input();
-  props.uncombusts = [{ planet: "Moon", chance: 0.5, success: true }];
-  render(props);
-  expect(result.opening?.phase).toBe("revival");
-  expect(result.opening?.revived).toEqual(["Moon"]);
-  expect(result.state.Moon.tension).toBe(getEffectiveStatsFromPlacement(chart.planets.Moon).resolve);
-  advance(timing.revival);
-  expect(result.opening?.phase).toBe("reveal");
-  expect(result.state.Moon.tension).toBe(24);
-  expect(result.opening?.entries).toEqual(props.necessity);
-  advance(timing.reveal);
-  expect(result.opening?.phase).toBe("settle");
-  expect(result.state).toEqual(props.state);
-  advance(timing.settle);
-  expect(result.active).toBe(false);
-  expect(result.opening).toBeUndefined();
-  expect(props.state.Moon.tension).toBe(30);
 });
 it("does not restart on ordinary rerenders", () => {
   const props = input();
@@ -121,40 +102,6 @@ it("plays only recorded planets for a noncontiguous roster", () => {
   expect(result.state.Mars.tension).toBe(9);
   advance(timing.settle);
   expect(result.active).toBe(false);
-});
-it("finishes successful revivals in order before necessity and retains each restoration", () => {
-  const props = input();
-  props.state.Saturn.tension = 20;
-  props.uncombusts = [
-    { planet: "Saturn", chance: 0.5, success: true },
-    { planet: "Venus", chance: 0.5, success: false },
-    { planet: "Moon", chance: 0.5, success: true },
-  ];
-  render(props);
-  expect(result.opening).toMatchObject({ phase: "revival", entries: [], revived: ["Moon"] });
-  expect(result.state.Saturn.tension).toBe(getEffectiveStatsFromPlacement(chart.planets.Saturn).resolve);
-  advance(timing.revival);
-  expect(result.opening).toMatchObject({ phase: "revival", entries: [], revived: ["Saturn"] });
-  expect(result.state.Moon.tension).toBe(24);
-  expect(result.state.Saturn.tension).toBe(getEffectiveStatsFromPlacement(chart.planets.Saturn).resolve);
-  advance(timing.revival);
-  expect(result.opening?.phase).toBe("reveal");
-  expect(result.opening?.revived).toBeUndefined();
-  expect(result.state.Saturn.tension).toBe(20);
-  expect(result.state.Moon.tension).toBe(24);
-});
-it("finishes a revival-only map opening without a necessity sweep", () => {
-  const props = input();
-  props.necessity = [];
-  props.state.Moon.tension = getEffectiveStatsFromPlacement(chart.planets.Moon).resolve / 2;
-  props.uncombusts = [{ planet: "Moon", chance: 0.5, success: true }];
-  render(props);
-  expect(result.opening).toMatchObject({ phase: "revival", entries: [], revived: ["Moon"] });
-  expect(result.state.Moon.tension).toBe(getEffectiveStatsFromPlacement(chart.planets.Moon).resolve);
-  advance(timing.revival);
-  expect(result.active).toBe(false);
-  expect(result.state).toEqual(props.state);
-  expect(vi.getTimerCount()).toBe(0);
 });
 it.each(["click", "Enter", "Escape"])("continues through %s and finishes without replaying on rerender", (gesture) => {
   const props = input();

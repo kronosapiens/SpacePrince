@@ -47,9 +47,6 @@ export const TIMINGS = {
   necessity: {
     reveal: 1000,
     settle: 250,
-    /** The hold for each returning planet. */
-    revival: 500,
-    revivalReveal: 250,
   },
   /** After a house choice, the wait before Continue shows, so the choice lands first. */
   house: {
@@ -73,7 +70,6 @@ export const TIMINGS = {
   /** Crossing to the next map: the finished map fades out, then the next fades in. */
   crossing: {
     close: 500,
-    /** Returning planets wait for it before they play. */
     arrive: 1000,
   },
   /** The card that opens when a run ends shows the artifact without that run's
@@ -123,7 +119,6 @@ export function applyTimings(): void {
     "--m-announce-fade": turn.announceFade,
     "--m-necessity-accent": necessity.reveal + necessity.settle,
     "--m-necessity-arc": necessity.reveal,
-    "--m-necessity-revival": necessity.revivalReveal,
     "--m-necessity-settle": necessity.settle,
     "--m-framing-fade": mint.framingFade,
     "--m-title-fade": mint.titleFade,

@@ -56,7 +56,8 @@ When a design genuinely needs hidden information, it must be hidden onchain — 
 
 The game is about damaging and healing others — being *with* them — and the player-facing vocabulary carries that.
 The surfaces are **Map**, **Encounter**, and **Narrative**; the encounter shows **self** and **other**.
-Damage wears down Health, Heal restores it; planets combust and return; nothing fights or wins.
+Damage wears down Health and Heal restores it.
+Planets go dark and return.
 Generated other-charts are named `Other N`, never `Adversary`.
 
 **Encounter** is the shared unit, with two types: **relational** and **narrative**.
@@ -73,7 +74,7 @@ The two actions and what a planet has left each have one plain word, and never a
 | **Damage** | the action that wears down Health, and the stat behind it; also a house option taking Health |
 | **Heal** | the action that restores Health; also a house option restoring Health |
 | **Healing** | the stat behind Heal |
-| **Health** | what a planet has left; a planet that runs out of Health combusts |
+| **Health** | what a planet has left; a planet that runs out of Health goes dark |
 
 Damage and Heal are word families: damage, damages, damaged, damaging; heal, heals, healed, healing.
 The action and its stat share a family rather than one exact word.
@@ -85,11 +86,11 @@ The action and its stat share a family rather than one exact word.
    "Remaining Health" is not used.
 2. **The same words in houses.**
    A house option that takes Health reads Damage ("Damage 24 on a chosen planet"), and one that restores it reads Heal ("Heal 24 on a chosen planet", "heal it in full").
-3. **Combust.**
-   A planet that runs out of Health combusts and goes dark.
+3. **Zero Health.**
+   A planet at zero Health goes dark and cannot act until it regains Health.
 4. **Color marks the term; capitals mark names.**
    In `TermText`, every form of the Damage family takes amber and every form of the Heal family violet, in any case, so the word in prose matches the button it names.
-   Health takes the gold; aspect and combust take it in any case.
+   Health takes gold, as does aspect in any case.
    Names are capitalized, on screen and in the references: the actions ("Choose Damage or Heal", "Heal does"), the stats ("fire its Damage", "water its Healing") and Health.
    Verb forms are lowercase ("intends to damage you", "a planet heals another", "healing the Other").
 5. **Each word only in its game sense.**
@@ -107,9 +108,8 @@ The screen guides (`client/src/copy/guide.ts`) and help (`client/src/copy/help.t
 
 **Casing.**
 Named quantities are capitalized in prose — **Health, Fortune, Light** — the capital marking the term of art against the common noun.
-Other substances, processes, and stats stay lowercase — tension, combustion, aspects, and luck in flowing text; the fortune roll is a process and stays lowercase.
+Other substances, processes, and stats stay lowercase — tension, aspects, and luck in flowing text; the fortune roll is a process and stays lowercase.
 Display labels — table headers, stat lines, the uppercase micro-type (SELF, OTHER) — take title or upper case as chrome styling, independent of prose casing.
-Personification rides the capitalized form ("Fortune turns at the crossing").
 
 On player surfaces the named terms render in **gold** (`--gold`) — accent color replaces bold, the game-vernacular form of emphasis, and gold is already the attention color (selection rings, card titles, the chart ring).
 Gold marks terms of art only, never free emphasis; the wrapping is mechanical (`TermText`), keyed off the forms above, so copy stays plain strings.
@@ -232,7 +232,7 @@ The heading does not animate during resolution; it remains the steady framing pr
 ### 3.5.1 The Health arc
 
 Health is drawn as an arc around each planet, at **1 point = 2°**.
-Max Health is a multiple of 12 ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion)).
+Max Health is a multiple of 12 ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-health-and-recovery)).
 A full circle represents a max Health of 180, the provisional per-planet maximum for future run upgrades.
 
 - The **faint track** is the planet's max Health.
@@ -298,7 +298,8 @@ The readout shows the actual effect amount, including clamped recovery, without 
 Previewing another option leaves the selected targeting option unchanged; returning to the chart restores that option's preview.
 Choosing another option replaces the selection; background click or Escape cancels targeting.
 Outside targeting, planet activation remains safe inspection.
-Only eligible targets invite selection; revival can select combusted planets without enabling them in relational encounters.
+Only eligible targets invite selection.
+In a house a planet at zero Health can be selected for paid healing or a stat trade.
 Determined effects project on the chart through the same resolver used at commit.
 An option that cannot be taken remains visible, disabled.
 An open guide disables nothing: selections, previews, and commitments all go through it, and its page follows the step the screen is on.
@@ -314,17 +315,14 @@ A player who never touches it sees the plain panel; the annotations exist only w
 
 With study **off**, the panel shows only **operational numbers** — what matters this turn:
 
-- **Health** — what a planet has left ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion)), shown against its max Health: how much more the planet endures before it gives out.
+- **Health** — what a planet has left ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-health-and-recovery)), shown against its max Health: how much more the planet endures before it gives out.
   The arc shows a planet's Health.
-  Max Health is the planet's base plus placement bonuses, shown directly.
-- **Fortune %** — the fortune roll, `luck / 120` ([MECHANICS.md §7](../mechanics/MECHANICS.md#7-randomness)): the planet's odds of uncombusting at map openings, and the odds that each of its three necessity rolls adds nothing.
-  Necessity applies independently to both charts at each relational encounter opening: each missed roll adds a sixth of the planet's max Health, to the player's carried tension and to the Other's fresh state.
-  Each sweep shows the Health every fielded planet loses on its arc at once, holds, then settles them together into the resulting state.
-  Wounded planets can combust at entry; fresh planets always survive it.
-  Both charts show their opening sweep before the first action becomes available.
-  If the player's entire roster combusts during the opening, both sweeps finish before the encounter advances without an action.
-  Map openings show revival only; a new run begins with zero tension.
-  These rolls settle before play; action resolution remains deterministic.
+  Max Health includes placement bonuses and gains from the run.
+- **Fortune %** — the chance to avoid Necessity, `luck / 120` ([MECHANICS.md §7](../mechanics/MECHANICS.md#7-randomness)).
+  At relational entry each lit fielded planet on both charts rolls once.
+  A miss costs one sixth of max Health, capped at the Health the planet has left.
+  Each chart shows its losses on the Health arcs together, holds, then settles.
+  Both sweeps finish before the first action or, if every player planet went dark, before the encounter advances.
 - **Damage / Heal** — the planet's Damage and Healing amounts, carried by the two action buttons.
 
 Damage and Heal show their matching stat amounts directly.
@@ -336,7 +334,7 @@ With study **on**, the box **drops open downward** (its top fixed) and the actio
   Authored, never generated (`client/src/game/glossary.ts`).
 - **Stat table** — rows for the four core stats, columns **Core · Placement · Total**.
   `Core` is the innate base; `Placement` bundles the sign-derived buffs (element, mode, sect); `Total` is the sum, tying back to the operational numbers above.
-  Dignity is **not** here — it's a house-encounter input, not a stat used during relational turns; see [MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion).
+  Dignity is **not** here — it's a house-encounter input, not a stat used during relational turns; see [MECHANICS.md §10](../mechanics/MECHANICS.md#10-health-and-recovery).
 
 Depth scales inversely with how often a thing is needed.
 The table shows the numbers at a glance; the *concept* explanations — what Core or Placement each mean — sit one tap deeper (tap a column header), since a player needs them roughly once.
@@ -433,7 +431,7 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
 - Section titles ("ENCOUNTER", "MAP") on the screens themselves — the player knows where they are.
 - The wordmark "SPACE PRINCE" inside the encounter — it lives on the title screen.
 - Blockbuster game-UI flourishes, such as "+3 PERMISSION" or "Level Up!".
-  The arc around each planet is its Health, drawn in the game's own register: its track is the planet's max Health, which the game already has ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-combustion)).
+  The arc around each planet is its Health, drawn in the game's own register: its track is the planet's max Health, which the game already has ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-health-and-recovery)).
   Light, which has no ceiling to fill against, is a numeral rather than any kind of bar.
 - Always-visible logs of past turns (those are dev-only).
 - Run-management affordances inside an active run.
@@ -463,10 +461,8 @@ Renders the Sephirot-pattern node graph from [MAP.md](../mechanics/MAP.md) again
 ### 4.1 Layout
 
 - **The diagram** sits beside the player's chart, with the breathing room [STYLE.md §10](STYLE.md#10-the-maps-visual-treatment) asks for, and a Roman numeral naming which map of the run this is.
-- **The chart** is the same full-size, inspectable chart the layout keeps on every surface (§1), in its current state — combusts dimmed, Health on the arc (§3.5.1).
-  The "chart is always present" principle made literal on this surface.
-  At a map's first node the chart plays the opening's revival rolls before the map can be entered ([MECHANICS.md §11.3](../mechanics/MECHANICS.md#113-necessity-at-relational-openings-and-revival-at-map-openings)).
-  After a crossing, the returning planets stay combusted until the new map has arrived, then play.
+- **The chart** stays inspectable at full size, with Health on each arc and planets at zero dimmed (§3.5.1).
+  It carries the same Health across a map crossing with no recovery animation.
 - **Unlock moments** land here as an interstitial: surfacing back from an encounter that crossed a Macrobian threshold (cumulative relational encounters 1, 2, 4, 8, 16, 32 — per [MECHANICS.md §11.1](../mechanics/MECHANICS.md#111-planet-unlock-schedule)) presents the new planet's introduction in the info card (§3.6.2); on dismissal the planet stands unghosted in its computed sign on the chart.
 - **Light** stands at the bottom centre, where it stands on every screen (§3.7).
 - **Continue** appears in the row below Light once a map other than the seventh is finished.

@@ -61,8 +61,7 @@ function enter(nodeId: string) {
 }
 function current() { return loadPrince()!.runs.at(-1)!; }
 function setup(kind: "relational" | "narrative", prince = createStubPrince(), seed = 42) {
-  const run = beginRun(prince.chart, seed, prince.numRelationalEncounters);
-  run.map.boundary = undefined;
+  const run = beginRun(seed);
   const nodeId = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
   run.map.rolledNodes[nodeId] = kind === "relational" ? { kind, opponentSeed: 99 } : { kind, house: 4 };
   prince.runs = [run];
@@ -170,7 +169,7 @@ describe("chorus entry", () => {
 
   it("contains keyboard focus and places it on the encounter when no guide opens", () => {
     const { prince, nodeId, run } = setup("narrative");
-    prince.runs = [beginRun(prince.chart, 1, 64), run]; // Established Prince: no first-sight guide.
+    prince.runs = [beginRun(1), run]; // Established Prince: no first-sight guide.
     mount(prince);
     enter(nodeId);
     const stage = document.querySelector<HTMLElement>(".info-card-stage")!;
@@ -243,7 +242,6 @@ describe("chorus entry", () => {
     const nodeId = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
     run.encounter = null;
     run.mapsCompleted = 1;
-    run.map.boundary = undefined;
     run.map.rolledNodes[nodeId] = { kind: "narrative", house: 12 };
     prince.runs = [run];
     mount(prince);

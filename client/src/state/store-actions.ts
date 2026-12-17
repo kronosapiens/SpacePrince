@@ -17,19 +17,14 @@ import type { Chart, PlanetName, Polarity, Run } from "@/game/types";
 export function useStartRun() {
   const prince = usePrince();
   const dispatch = usePrinceDispatch();
-  const devUnlockAll = loadDevSettings().unlockAll;
-  const lifetimeRelationalEncounterCount = prince?.numRelationalEncounters ?? 0;
   return useCallback(
     (seed: number = randomSeed()): Run => {
       if (!prince) throw new Error("A Prince is required to start a run");
-      const run = beginRun(
-        prince.chart, seed, lifetimeRelationalEncounterCount, devUnlockAll,
-        prince.runs.length === 0 ? FIRST_MAP_SEED : undefined,
-      );
+      const run = beginRun(seed, prince.runs.length === 0 ? FIRST_MAP_SEED : undefined);
       dispatch({ kind: "startRun", run });
       return run;
     },
-    [dispatch, prince, lifetimeRelationalEncounterCount, devUnlockAll],
+    [dispatch, prince],
   );
 }
 
@@ -86,13 +81,11 @@ export function useCommitTurn() {
   );
 }
 
-/** Roll over to a fresh map (terminal node reached). The fielded roster
- *  feeds the boundary's uncombust rolls and necessity. */
 export function useRolloverMap() {
   const dispatch = usePrinceDispatch();
   return useCallback(
-    (run: Run, chart: Chart, roster: PlanetName[], seed: number = randomSeed()): Run => {
-      const nextRun = rolloverMapFn(run, chart, roster, seed);
+    (run: Run, seed?: number): Run => {
+      const nextRun = rolloverMapFn(run, seed);
       dispatch({ kind: "commitRun", run: nextRun });
       return nextRun;
     },

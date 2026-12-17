@@ -142,7 +142,7 @@ describe("propagation — only the fielded roster conducts", () => {
 
   it("the resolver logs no hop into a ghost and leaves its tension alone", () => {
     const prince = createStubPrince({ seed: 7 });
-    const run = beginRun(prince.chart, 42);
+    const run = beginRun(42);
     const full = beginRelationalEncounter({ run, opponentSeed: 99, lifetimeRelationalEncounterCount: 64 });
     // Sun has a web on both charts, so the full roster has somewhere to
     // ripple; the same fight, that planet against itself, at the two rosters.

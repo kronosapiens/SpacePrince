@@ -17,12 +17,12 @@ import type { PlanetName } from "@/game/types";
  *  the Other wants something.
  *  One plain word per term (SCREENS.md §1.2): Damage wears down Health,
  *  what a planet has left; Heal restores it; a planet that runs out of
- *  Health combusts and goes dark.
+ *  Health goes dark.
  *  Casing per SCREENS.md §1.2: names capped — the actions Damage and Heal,
  *  the stats Damage and Healing, Health, Fortune, Light; verb forms (damage
  *  you, heals, healing the Other), substances and processes lowercase in prose.
  *  TermText accents Health, Fortune and Light, and in any case every form of
- *  damage and heal, aspect/aspects and combust/combusted.
+ *  damage and heal, plus aspect and aspects.
  *  A note runs two beats: the label names the thing, the body says what it is
  *  and what turns on it. A note is at most 30 words, label included
  *  (`tests/guide-copy.test.ts`).
@@ -53,7 +53,7 @@ export const GUIDE_COPY = {
     planet: {
       movePress: {
         label: "The other's action",
-        body: "Their {planet} intends to damage you, wearing down your Health. A planet that runs out of Health will Combust.",
+        body: "Their {planet} intends to damage you. At zero Health, your planet goes dark and cannot respond.",
       },
       moveEase: {
         label: "The other's action",
@@ -84,7 +84,7 @@ export const GUIDE_COPY = {
         Venus: "This encounter, Heal does, from any planet.",
         Mars: "This encounter, Damage does, from any planet.",
         Jupiter: "This turn, {yours} does, from any planet.",
-        Saturn: "This encounter, combusting any of their planets does.",
+        Saturn: "This encounter, you gain Light each time one of their planets goes dark.",
       } satisfies Record<PlanetName, string>,
     },
   },
@@ -95,7 +95,7 @@ export const GUIDE_COPY = {
     node: {
       here: {
         label: "You are here",
-        body: "You travel a map gathering Light.",
+        body: "Gather Light as you travel. Your planets carry their Health from one map to the next.",
       },
       reachable: {
         label: "Choose your next encounter",
@@ -120,7 +120,7 @@ export const GUIDE_COPY = {
     option: {
       choose: {
         label: "Choose your response",
-        body: "Choices may heal or revive planets, or increase their stats, in exchange for Light or Health.",
+        body: "Some houses offer healing for Light, even at zero Health. Others let you trade Health for stronger stats or give up a stat to heal.",
       },
     },
     target: {

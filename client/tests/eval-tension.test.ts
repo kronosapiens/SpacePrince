@@ -31,7 +31,7 @@ describe("evaluation tension ledger", () => {
     prince.chart.planets.Moon.sign = "Aries";
     prince.chart.planets.Mercury.sign = "Gemini";
     prince.chart.planets.Venus.sign = "Libra";
-    const run = beginRun(prince.chart, 2, prince.numRelationalEncounters);
+    const run = beginRun(2);
     run.gains.Moon.resolve = 12;
     const encounter = beginRelationalEncounter({ run, opponentSeed: 99, lifetimeRelationalEncounterCount: prince.numRelationalEncounters });
     encounter.sequence = ["Moon"];
@@ -63,11 +63,30 @@ describe("evaluation tension ledger", () => {
     if (verb === "Testimony") expect(step.combusts).toEqual(["Venus"]);
   });
 
+  it("counts paid group healing from zero separately and charges Light once", () => {
+    const prince = createStubPrince();
+    prince.chart.ascendantSign = "Aries";
+    for (const p of PLANETS) prince.chart.planets[p].sign = "Taurus";
+    const run = beginRun(2);
+    run.light = 96;
+    run.state.Venus.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Venus).resolve;
+    run.state.Mercury.tension = 12;
+    run.encounter = beginNarrativeEncounter({ run, house: 3, scenarioId: "house-03-gemini" });
+    const play = { ...context(prince), policy: { ...policy, narrative: () => ({ optionId: "joy", selection: {} }) } };
+    const steps: Step[] = [];
+    const next = playEncounter(play, run, (step) => steps.push(step));
+    expect(steps).toMatchObject([{
+      kind: "narrative", lightDelta: -96, revivals: ["Venus"],
+      tensionChange: { eased: 12, revivalRecovery: 24 },
+    }]);
+    expect(capacity(prince, next) - capacity(prince, run)).toBe(36);
+  });
+
   it.each([{ revived: false, recovery: "ordinary easing" }, { revived: true, recovery: "revival recovery" }])("separates max Health given up from $recovery", ({ revived }) => {
     const prince = createStubPrince();
     prince.chart.ascendantSign = "Aries";
     for (const p of PLANETS) prince.chart.planets[p].sign = "Taurus";
-    const run = beginRun(prince.chart, 2, prince.numRelationalEncounters);
+    const run = beginRun(2);
     run.gains.Venus.resolve = 24;
     const resolve = getEffectiveStatsFromPlacement(runChart(prince.chart, run).planets.Venus).resolve;
     run.state.Venus.tension = revived ? resolve : 12;

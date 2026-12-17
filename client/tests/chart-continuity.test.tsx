@@ -69,7 +69,7 @@ function planetPositions() {
 describe("shared player chart", () => {
   it("keeps the same wheel through first guides, relational, narrative choices, and both returns to Map", () => {
     const prince = createStubPrince();
-    const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+    const run = beginRun(42);
     const relationalNode = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
     const narrativeNode = eligibleNext(run.map.graph, relationalNode, [...run.map.visitedNodeIds, relationalNode])[0]!;
     run.map.rolledNodes[relationalNode] = { kind: "relational", opponentSeed: 99 };
@@ -78,7 +78,6 @@ describe("shared player chart", () => {
     savePrince(prince);
     act(() => root.render(<GameTest path="/play" />));
 
-    if (container.querySelector(".necessity-opening")) act(() => vi.runOnlyPendingTimers());
     const chart = playerChart();
     const positions = planetPositions();
     const expectStableChart = () => {
@@ -133,7 +132,7 @@ describe("shared player chart", () => {
     click('[data-guide="option-1"]');
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(false);
     const target = PLANETS.find((planet) =>
-      getEffectiveStatsFromPlacement(prince.chart.planets[planet]).resolve - afterRelational.runs[0]!.state[planet].tension >= 24)!;
+      getEffectiveStatsFromPlacement(prince.chart.planets[planet]).resolve - afterRelational.runs[0]!.state[planet].tension > 24)!;
     expect(target).toBeDefined();
     const startingTension = afterRelational.runs[0]!.state[target].tension;
     click(`[data-guide="planet-self-${target.toLowerCase()}"]`);
@@ -176,13 +175,12 @@ describe("shared player chart", () => {
 describe("map guide", () => {
   it("turns to the pinned card's page and back", () => {
     const prince = createStubPrince();
-    const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+    const run = beginRun(42);
     const node = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
     run.map.rolledNodes[node] = { kind: "narrative", house: 4 };
     prince.runs = [run];
     savePrince(prince);
     act(() => root.render(<GameTest path="/play" />));
-    if (container.querySelector(".necessity-opening")) act(() => vi.runOnlyPendingTimers());
 
     const noteLabels = () => [...document.querySelectorAll(".guide-notes .guide-note-label")].map((el) => el.textContent);
     const nodePage = [GUIDE_COPY.map.node.here.label, GUIDE_COPY.map.node.reachable.label];

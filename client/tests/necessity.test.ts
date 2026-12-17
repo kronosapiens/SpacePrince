@@ -13,16 +13,16 @@ import type { Chart, RelationalEncounter, PlanetName } from "@/game/types";
 const chart = seededChart(7);
 
 describe("necessity", () => {
-  it("rolls Fortune three times, adding a sixth of Resolve for each miss, and a roll equal to the chance misses", () => {
+  it("rolls Fortune once, adding a sixth of Resolve on a miss, including a roll equal to the chance", () => {
     const { luck, resolve } = getEffectiveStats(chart, "Sun");
     const chance = fortuneChance(luck);
-    for (const misses of [0, 1, 2, 3]) {
-      const rng = vi.fn();
-      for (let roll = 0; roll < 3; roll++) rng.mockReturnValueOnce(roll < misses ? chance : chance - 0.001);
+    for (const roll of [chance - 0.001, chance]) {
+      const rng = vi.fn(() => roll);
+      const amount = roll < chance ? 0 : resolve / 6;
       const result = applyNecessity(chart, blankSideState(), ["Sun"], rng);
-      expect(result.state.Sun.tension).toBe(misses * resolve / 6);
-      expect(result.necessity).toEqual([{ planet: "Sun", amount: misses * resolve / 6 }]);
-      expect(rng).toHaveBeenCalledTimes(3);
+      expect(result.state.Sun.tension).toBe(amount);
+      expect(result.necessity).toEqual([{ planet: "Sun", amount }]);
+      expect(rng).toHaveBeenCalledTimes(1);
     }
   });
 
@@ -32,7 +32,7 @@ describe("necessity", () => {
       const state = blankSideState();
       state.Moon.tension = initial;
       const result = applyNecessity(chart, state, ["Moon"], () => 0.999);
-      const expected = Math.min(initial + resolve / 2, resolve);
+      const expected = Math.min(initial + resolve / 6, resolve);
       expect(result.state.Moon.tension).toBe(expected);
       expect(isCombusted(chart.planets.Moon, result.state.Moon)).toBe(expected === resolve);
       expect(state.Moon.tension).toBe(initial);
@@ -45,7 +45,7 @@ describe("necessity", () => {
     state.Mars.tension = getEffectiveStatsFromPlacement(chart.planets.Mars).resolve;
     const rng = vi.fn(() => 0);
     const result = applyNecessity(chart, state, ["Mars", "Moon"], rng);
-    expect(rng).toHaveBeenCalledTimes(3);
+    expect(rng).toHaveBeenCalledTimes(1);
     expect(result.necessity).toEqual([{ planet: "Moon", amount: 0 }]);
     for (const planet of PLANETS) {
       expect(result.state[planet].tension).toBe(state[planet].tension);
@@ -58,7 +58,7 @@ describe("necessity", () => {
       const fresh: Chart = { id: "fresh", name: "fresh", isDiurnal, ...derivePlacements({ longitudes, ascendantLongitude: 0, isDiurnal }) };
       const result = applyNecessity(fresh, blankSideState(), PLANETS, () => 0.999);
       for (const planet of PLANETS) {
-        expect(result.state[planet].tension).toBe(getEffectiveStatsFromPlacement(fresh.planets[planet]).resolve / 2);
+        expect(result.state[planet].tension).toBe(getEffectiveStatsFromPlacement(fresh.planets[planet]).resolve / 6);
         expect(isCombusted(fresh.planets[planet], result.state[planet])).toBe(false);
       }
     }
@@ -66,7 +66,7 @@ describe("necessity", () => {
 
   it("keeps map content and Other's rolls independent, and resamples both sides for forecasts", () => {
     const roster = unlockedPlanets(32);
-    const run = beginRun(chart, 42, 32);
+    const run = beginRun(42);
     const mapSeed = Math.floor(mulberry32(42)() * 2 ** 31);
     expect(run.map.rolledNodes).toEqual(newMapState(mapSeed).rolledNodes);
     expect(run.state).toEqual(blankSideState());
@@ -102,7 +102,7 @@ describe("necessity", () => {
   });
 
   it.each([0, 32])("adds Self Necessity to retained state and gained stats for unlock tier %i", (lifetimeRelationalEncounterCount) => {
-    const run = beginRun(chart, 42, lifetimeRelationalEncounterCount);
+    const run = beginRun(42);
     run.gains.Moon.resolve = 24;
     run.gains.Moon.luck = 120;
     run.state.Moon.tension = getEffectiveStatsFromPlacement(chart.planets.Moon).resolve + 6;
@@ -131,11 +131,11 @@ describe("necessity", () => {
 describe("the Other's necessity", () => {
   const resolve = (planet: PlanetName) => getEffectiveStats(chart, planet).resolve;
 
-  it.each([[3, 0.999], [0, 0]])("adds %i sixths of Resolve to each fielded planet, and nothing to the rest, when every roll is %d", (sixths, roll) => {
+  it.each([[1, 0.999], [0, 0]])("adds %i sixths of Resolve to each fielded planet, and nothing to the rest, when every roll is %d", (sixths, roll) => {
     const roster: PlanetName[] = ["Moon", "Mars", "Saturn"];
     const rng = vi.fn(() => roll);
     const result = applyOtherNecessity(chart, roster, rng);
-    expect(rng).toHaveBeenCalledTimes(3 * roster.length);
+    expect(rng).toHaveBeenCalledTimes(roster.length);
     expect(result.necessity).toEqual(roster.map((planet) =>
       ({ planet, amount: sixths * resolve(planet) / 6 })));
     for (const planet of PLANETS) {
@@ -147,9 +147,9 @@ describe("the Other's necessity", () => {
   it("adds a sixth of Resolve per missed roll, and a roll equal to the chance misses", () => {
     const chance = (planet: PlanetName) => fortuneChance(getEffectiveStats(chart, planet).luck);
     const rng = vi.fn();
-    for (const roll of [0.999, 0, chance("Sun"), 0, chance("Moon") - 0.001, 0.999]) rng.mockReturnValueOnce(roll);
+    rng.mockReturnValueOnce(chance("Sun")).mockReturnValueOnce(chance("Moon") - 0.001);
     const result = applyOtherNecessity(chart, ["Sun", "Moon"], rng);
-    expect(result.state.Sun.tension).toBe(resolve("Sun") / 3);
-    expect(result.state.Moon.tension).toBe(resolve("Moon") / 6);
+    expect(result.state.Sun.tension).toBe(resolve("Sun") / 6);
+    expect(result.state.Moon.tension).toBe(0);
   });
 });

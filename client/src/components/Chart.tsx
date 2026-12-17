@@ -520,13 +520,6 @@ export function Chart(props: ChartProps) {
         );
       })}
 
-      {opening?.phase === "revival" && points.map((p) =>
-        isUnlocked(p.planet) && opening.revived?.includes(p.planet) ? (
-          <circle key={`revival-${p.planet}`} cx={p.cx} cy={p.cy} r={p.glyphR + 9}
-            fill={`url(#v2-halo-${p.planet})`} className="necessity-revival" pointerEvents="none" />
-        ) : null,
-      )}
-
       {/* Arc layer: above every planet's halo — the arc is
           the primary read of how much a planet can still absorb, so a
           neighbour's bloom must not sit on top of it. A combusted planet has
@@ -565,7 +558,7 @@ export function Chart(props: ChartProps) {
       {opening && (
         <g className="necessity-opening"
           role="status" aria-label="Chart opening.">
-          {opening.phase !== "revival" && <NecessityMark />}
+          <NecessityMark />
         </g>
       )}
 

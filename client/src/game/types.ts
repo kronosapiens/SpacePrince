@@ -174,16 +174,8 @@ export interface NodeOutcome {
 
 export interface NecessityEntry {
   planet: PlanetName;
-  /** Tension added; zero when every roll succeeds, still recorded for a lit planet. */
+  /** Tension added; zero on a successful Fortune roll. */
   amount: number;
-}
-
-/** The player's uncombust rolls, seeded at map creation and shown on entry. */
-export interface MapBoundary {
-  /** One entry per planet combusted at the crossing; failed rolls included. */
-  uncombusts: Array<{ planet: PlanetName; chance: number; success: boolean }>;
-  /** Legacy map Necessity records; empty on newly created maps. */
-  necessity: NecessityEntry[];
 }
 
 export interface MapState {
@@ -194,8 +186,6 @@ export interface MapState {
   visitedNodeIds: string[];
   rolledNodes: Record<string, NodeContent>;
   outcomes: Record<string, NodeOutcome>;
-  /** Absent on legacy maps created before boundary records. */
-  boundary?: MapBoundary;
 }
 
 // ── Run / Prince (STATE.md) ──────────────────────────────────────────────────

@@ -1,14 +1,13 @@
 import { pickScenario } from "@/data/narrative-scenarios";
-import { blankGains, blankSideState, cloneSideState, houseSign, runChart } from "./chart";
-import { fortuneChance, getEffectiveStats } from "./relational";
-import { isCombusted, newlyCombusted, uncombust } from "./combust";
+import { blankGains, blankSideState, houseSign, runChart } from "./chart";
+import { isCombusted, newlyCombusted } from "./combust";
 import { beginRelationalEncounter, beginNarrativeEncounter, encounterRuler } from "./encounter";
 import { applyNecessity } from "./necessity";
 import { rollNodeContent } from "./map-content";
 import { buildMapGraph, ROOT_NODE_ID, TERMINAL_NODE_ID } from "./map-gen";
 import { hashString, mulberry32, randomSeed } from "./rng";
 import { unlockedPlanets } from "./unlocks";
-import type { Chart, MapBoundary, MapState, NodeContent, PlanetName, Run, SideState } from "./types";
+import type { Chart, MapState, NodeContent, Run } from "./types";
 
 /** A run spans up to seven maps; the seventh's completion ends it (MECHANICS §11). */
 export const MAPS_PER_RUN = 7;
@@ -41,25 +40,14 @@ export function newMapState(seed: number): MapState {
  *  the central nodes every route passes, narrative encounters on the two pairs between. */
 export const FIRST_MAP_SEED = 127977;
 
-export function beginRun(
-  chart: Chart,
-  seed = randomSeed(),
-  lifetimeRelationalEncounterCount = 0,
-  devUnlockAll = false,
-  mapSeed = Math.floor(mulberry32(seed)() * 2 ** 31),
-): Run {
-  const roster = unlockedPlanets(lifetimeRelationalEncounterCount, devUnlockAll);
-  const crossed = rollMapBoundary(
-    chart, blankSideState(), roster,
-    mulberry32(hashString(`${mapSeed}_boundary`)),
-  );
+export function beginRun(seed = randomSeed(), mapSeed = Math.floor(mulberry32(seed)() * 2 ** 31)): Run {
   return {
     id: `run_${seed}`,
     seed,
-    state: crossed.state,
+    state: blankSideState(),
     light: 0,
     gains: blankGains(),
-    map: { ...newMapState(mapSeed), boundary: crossed.boundary },
+    map: newMapState(mapSeed),
     mapsCompleted: 0,
     encounter: null,
     seenScenarioIds: [],
@@ -127,11 +115,7 @@ export function enterNode(input: EnterNodeInput): Run {
   };
 }
 
-/** Whether a run has ended — derived, never stored (STATE.md). A run is over
- *  when the seventh map is finished (completion) or every planet the player has
- *  *fielded* (its unlock tier) is combust (full combustion). Needs the chart
- *  because combustion is itself derived — tension against each planet's Resolve,
- *  which the run's gains change. */
+/** The seventh map is complete or every fielded planet is at zero Health. */
 export function isOver(run: Run, chart: Chart, numRelationalEncounters: number): boolean {
   if (run.mapsCompleted >= MAPS_PER_RUN) return true;
   const tier = unlockedPlanets(numRelationalEncounters);
@@ -139,56 +123,16 @@ export function isOver(run: Run, chart: Chart, numRelationalEncounters: number):
   return tier.length > 0 && tier.every((p) => isCombusted(planets[p], run.state[p]));
 }
 
-/**
- * The map boundary, rolled from the new map's seed. Each combusted fielded
- * planet rolls Fortune to return at half Resolve; lit planets are unchanged.
- * Returns the crossed state and the record the map screen shows on entry.
- */
-export function rollMapBoundary(
-  chart: Chart,
-  state: SideState,
-  roster: PlanetName[],
-  rng: () => number,
-): { state: SideState; boundary: MapBoundary } {
-  const next = cloneSideState(state);
-  const uncombusts: MapBoundary["uncombusts"] = [];
-  for (const planet of roster) {
-    if (!isCombusted(chart.planets[planet], next[planet])) continue;
-    const chance = fortuneChance(getEffectiveStats(chart, planet).luck);
-    const success = rng() < chance;
-    if (success) uncombust(chart.planets[planet], next[planet]);
-    uncombusts.push({ planet, chance, success });
-  }
-  return { state: next, boundary: { uncombusts, necessity: [] } };
-}
-
-/** Whether the run crosses into its next map: the terminal node's encounter
- *  has cleared and the run is not over. Full combustion ends the run first,
- *  so a spent chart never reaches the boundary's uncombust rolls. */
 export function shouldRolloverMap(run: Run, chart: Chart, numRelationalEncounters: number): boolean {
   return !run.encounter && run.map.currentNodeId === TERMINAL_NODE_ID && !isOver(run, chart, numRelationalEncounters);
 }
 
-/** Called at L7 traversal. Bumps `mapsCompleted`; for a non-final map it archives
- *  the finished map to the event log, generates a fresh one, and passes the
- *  chart, with the run's gains, through the map boundary's uncombust rolls,
- *  seeded by the new map. The seventh completion ends the
- *  run: the final map stays current (not archived). */
-export function rolloverMap(
-  run: Run,
-  chart: Chart,
-  roster: PlanetName[],
-  seed = randomSeed(),
-): Run {
+/** Carry Health and gains across maps. The seventh map stays visible after completion. */
+export function rolloverMap(run: Run, seed = randomSeed()): Run {
   const mapsCompleted = run.mapsCompleted + 1;
   if (mapsCompleted >= MAPS_PER_RUN) {
     return { ...run, mapsCompleted, encounter: null };
   }
   const events = [...run.events, { kind: "map-completed" as const, map: run.map }];
-  const crossed = rollMapBoundary(
-    runChart(chart, run), run.state, roster,
-    mulberry32(hashString(`${seed}_boundary`)),
-  );
-  const map: MapState = { ...newMapState(seed), boundary: crossed.boundary };
-  return { ...run, map, state: crossed.state, mapsCompleted, encounter: null, events };
+  return { ...run, map: newMapState(seed), mapsCompleted, encounter: null, events };
 }

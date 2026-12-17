@@ -1,0 +1,33 @@
+.crossing-controls {
+  position: absolute;
+  inset: 0 var(--chart-pad-inline) auto;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr min(266px, 100% - 100px) 1fr;
+  align-items: center;
+  min-height: 56px;
+  font: 13px var(--dev-font);
+  color: var(--mist);
+}
+.crossing-controls a { color: inherit; justify-self: start; text-decoration: none; }
+.crossing-controls button { padding: 10px 0; color: inherit; }
+.crossing-controls div { display: flex; }
+.crossing-controls div button { flex: 1; font: 18px var(--chrome); }
+.crossing-controls [aria-current] { color: var(--gold); text-decoration: underline; text-underline-offset: 6px; }
+.crossing-controls :is(a, button):is(:hover, :focus-visible) { color: var(--bone); }
+
+.crossing-finish {
+  position: relative;
+  min-height: 100svh;
+  padding: 64px 1rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 12px;
+}
+.crossing-finish .prince-artwork { width: min(100%, (100svh - 220px) * var(--prince-aspect-ratio)); }
+@media (max-width: 899px) {
+  .crossing-controls { inset-inline: var(--mobile-gap); }
+}

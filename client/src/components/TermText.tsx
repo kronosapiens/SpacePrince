@@ -2,10 +2,9 @@ import { Fragment, type ReactNode } from "react";
 import type { PlanetName } from "@/game/types";
 import { PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
 
-/** Named quantities keep their prose capitals; aspect and combust take the
- *  gold accent regardless of capitalization. */
+/** Named quantities keep their capitals. Aspect takes gold in any case. */
 const NAMED_TERMS = new Set(["Health", "Fortune", "Light"]);
-const MECHANIC_TERM_RE = /^(?:aspects?|combust(?:ed)?)$/i;
+const ASPECT_RE = /^aspects?$/i;
 /** Every form of the two actions, in any case, takes its action colour, as on
  *  the action buttons, in place of the gold the other terms share. */
 const DAMAGE_RE = /^damag(?:e[sd]?|ing)$/i;
@@ -42,7 +41,7 @@ function emphasis(text: string): ReactNode {
 function accentTerms(text: string): ReactNode {
   return text.split(/\b/).map((part, i) => {
     const color = DAMAGE_RE.test(part) ? VALENCE_COLOR.Affliction : HEAL_RE.test(part) ? VALENCE_COLOR.Testimony : undefined;
-    return color || NAMED_TERMS.has(part) || MECHANIC_TERM_RE.test(part) ? (
+    return color || NAMED_TERMS.has(part) || ASPECT_RE.test(part) ? (
       <span key={i} className="term" style={color ? { color } : undefined}>{part}</span>
     ) : (
       part

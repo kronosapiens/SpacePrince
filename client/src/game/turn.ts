@@ -49,16 +49,17 @@ export function resolveTurn(
   playerValence: Polarity,
   rng: () => number,
 ): TurnResult | null {
-  const playerChart = runChart(chart, run);
   const enc = run.encounter;
   if (!enc || enc.kind !== "relational" || enc.resolved) return null;
+  const playerChart = runChart(chart, run);
+  const playerPlacement = playerChart.planets[playerPlanet];
+  if (isCombusted(playerPlacement, run.state[playerPlanet])) return null;
   const opponentPlanet = enc.sequence[enc.turnIndex];
   if (!opponentPlanet) return null;
   const opponentValence = enc.opponentActions[enc.turnIndex] ?? "Affliction";
 
   const playerStateMap = cloneSideState(run.state);
   const opponentStateMap = cloneSideState(enc.opponentState);
-  const playerPlacement = playerChart.planets[playerPlanet];
   const opponentPlacement = enc.opponentChart.planets[opponentPlanet];
 
   // Sequential resolution (MECHANICS §6): the opponent's announced action lands

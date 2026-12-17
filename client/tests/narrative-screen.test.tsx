@@ -47,7 +47,7 @@ function princeFor(house: number, sign: SignName = "Libra") {
   return prince;
 }
 
-/** Moon and Sun lightly damaged, Mars more, Venus combusted. */
+/** Moon and Sun lightly damaged, Mars more, Venus at zero Health. */
 function injure(run: Run, prince: Prince) {
   run.state.Moon.tension = 10;
   run.state.Sun.tension = 10;
@@ -58,7 +58,7 @@ function injure(run: Run, prince: Prince) {
 function mount(house: number, prince: Prince = princeFor(house), state = injure) {
   const sign = SIGNS[(SIGNS.indexOf(prince.chart.ascendantSign) + house - 1) % 12]!;
   const scenario = NARRATIVE_SCENARIOS.find((s) => s.house === house && s.sign === sign)!;
-  const run = { ...beginRun(prince.chart, 42, prince.numRelationalEncounters), light: 120 };
+  const run = { ...beginRun(42), light: 120 };
   for (const planet of PLANETS) run.state[planet].tension = 0;
   state(run, prince);
   const encounter = beginNarrativeEncounter({ run, house, scenarioId: scenario.scenarioId });
@@ -100,8 +100,8 @@ const leaveOption = (index: number) => act(() => {
 });
 const texts = (selector: string) => [...document.querySelectorAll(selector)].map((el) => el.textContent);
 
-// House IV (an angle) brings a planet back for Healing; House XI (favorable)
-// restores for Light; House VI (averse) grows Damage for tension.
+// House IV brings a planet back for Healing, House XI restores for Light,
+// and House VI grows Damage for tension.
 describe("narrative chart interaction", () => {
   it("offers eligible mobile targets and commits revival through the shared handler", () => {
     vi.stubGlobal("matchMedia", () => ({ matches: true }));
@@ -151,7 +151,7 @@ describe("narrative chart interaction", () => {
   });
 
   it("previews multiple targets and applies the activated planet without a preceding hover", () => {
-    const { onCommit } = mount(11);
+    const { run, onCommit } = mount(11);
     const aside = element('[data-guide="option-aside-1"]').textContent;
     expect(aside).toBe("Expend 48 Light · Heal 24 on a chosen planet");
     click('[data-guide="option-1"]');
@@ -163,10 +163,11 @@ describe("narrative chart interaction", () => {
     expect(element(".ps-effect").textContent).toBe("Heal 24");
     expect(element('[data-guide="option-aside-1"]').textContent).toBe(aside);
     expect(onCommit).not.toHaveBeenCalled();
-    click('[data-guide="planet-self-moon"]');
+    click('[data-guide="planet-self-venus"]');
     const next = onCommit.mock.calls[0]![0];
     expect(next.state.Mars.tension).toBe(24);
-    expect(next.state.Moon.tension).toBe(0);
+    expect(next.state.Moon.tension).toBe(10);
+    expect(next.state.Venus.tension).toBe(run.state.Venus.tension - 24);
     expect(next.light).toBe(72);
   });
 
@@ -179,6 +180,7 @@ describe("narrative chart interaction", () => {
     expect(element(".ps-name").textContent).toContain("SUN");
     expect(element(".ps-effect").textContent).toBe("Heal 10");
     expect(document.querySelector('[data-guide="arc-self-sun"] .arc-diff')).not.toBeNull();
+    expect(document.querySelector('[data-guide="arc-self-venus"] .arc-diff')).not.toBeNull();
     expect(element('[data-guide="option-aside-2"]').textContent).toBe(aside);
     expect(onCommit).not.toHaveBeenCalled();
     click('[data-guide="option-2"]');
@@ -186,7 +188,7 @@ describe("narrative chart interaction", () => {
     expect(next.state.Sun.tension).toBe(0);
     expect(next.state.Moon.tension).toBe(0);
     expect(next.state.Mars.tension).toBe(0);
-    expect(next.state.Venus.tension).toBe(run.state.Venus.tension);
+    expect(next.state.Venus.tension).toBe(run.state.Venus.tension - 24);
     expect(next.light).toBe(24);
   });
 

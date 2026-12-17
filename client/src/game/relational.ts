@@ -21,10 +21,7 @@ export function drawValence(stats: PlanetStats, rng: () => number): Polarity {
   return rng() < afflictionChance(stats) ? "Affliction" : "Testimony";
 }
 
-/** The fortune roll (MECHANICS.md §7) — `luck / 120`, i.e. `(luck/2)` sixtieths
- *  (10–60% at effective luck 12–72). The shared chance for:
- *  uncombusting a combusted planet, and each Necessity roll. Surfaced in the
- *  UI as `Fortune` (fortuneSixtieths below). */
+/** A planet's chance to avoid Necessity, shown as Fortune in sixtieths. */
 export function fortuneChance(luck: number): number {
   return Math.max(0, Math.min(1, luck / 120));
 }

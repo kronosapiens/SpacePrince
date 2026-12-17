@@ -179,9 +179,7 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
       : isDistant ? TIER.background.opacity
       : 1; // current
 
-    // The root carries the Lot of Fortune's X — the threshold where the
-    // fortune roll acts at each crossing (MECHANICS §11.3). Its glow follows
-    // the same state language as every node: current pulses, history is quiet.
+    // The Lot of Fortune marks the root of each map.
     const isFortune = n.id === ROOT_NODE_ID;
     const strokeWidth = isCurrent ? 2.4 : isDistant ? TIER.background.stroke : 1.8;
 

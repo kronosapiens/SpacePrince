@@ -21,7 +21,7 @@ function setup(house: number, numRelationalEncounters = 64) {
   const prince = createStubPrince({ numRelationalEncounters });
   prince.chart.ascendantSign = SIGNS[(SIGNS.indexOf("Libra") - house + 13) % 12]!;
   for (const p of PLANETS) prince.chart.planets[p].sign = "Aries";
-  const run = { ...beginRun(prince.chart, 42, numRelationalEncounters), light: 120 };
+  const run = { ...beginRun(42), light: 120 };
   for (const p of PLANETS) run.state[p].tension = 0;
   run.encounter = beginNarrativeEncounter({ run, house, scenarioId: scenario.scenarioId });
   const context = () => narrativeContext(prince, run, house);
@@ -60,7 +60,7 @@ describe("house options", () => {
       .toBe("Venus's Joy · Expend 96 Light · Heal 24 on each planet");
   });
 
-  it("gives up the stat before bringing a combusted planet back at an angle", () => {
+  it("gives up the stat before bringing a planet back at half Health in House I", () => {
     const { run, prince, scenario, setStat, darken } = setup(1);
     setStat("Venus", "resolve", 24);
     darken("Venus");
@@ -132,17 +132,30 @@ describe("house options", () => {
     expect({ light: next.light, state: next.state, gains: next.gains }).toEqual({ light: 0, state: run.state, gains: run.gains });
   });
 
-  it("restores for Light in a favorable house, and every lit planet carrying tension with the joy", () => {
-    const { run, prince, scenario, context, option, darken } = setup(11);
+  it("heals from zero for the ordinary Light cost", () => {
+    const { run, prince, scenario, darken, stat } = setup(11);
+    darken("Mars");
+    run.light = 47;
+    expect(resolveNarrative(run, prince, scenario, "restore", { chosen: "Mars" })).toBeNull();
+    run.light = 48;
+    const next = resolveNarrative(run, prince, scenario, "restore", { chosen: "Mars" })!;
+    expect(next.state.Mars.tension).toBe(stat("Mars", "resolve") - 24);
+    expect(next.light).toBe(0);
+  });
+
+  it("heals every injured unlocked planet with the joy, including planets at zero Health", () => {
+    const { run, prince, scenario, context, option, darken } = setup(11, 16);
     run.state.Moon.tension = 12;
     run.state.Sun.tension = 36;
     darken("Venus");
-    expect(availableSelections(run, context(), option("restore"))).toEqual([{ chosen: "Moon" }, { chosen: "Sun" }]);
+    darken("Saturn"); // Still locked.
+    expect(availableSelections(run, context(), option("restore"))).toEqual([{ chosen: "Moon" }, { chosen: "Venus" }, { chosen: "Sun" }]);
     const next = resolveNarrative(run, prince, scenario, "joy", {})!;
     expect([next.state.Moon.tension, next.state.Sun.tension, next.state.Venus.tension])
-      .toEqual([0, 12, run.state.Venus.tension]);
+      .toEqual([0, 12, run.state.Venus.tension - 24]);
+    expect(next.state.Saturn).toEqual(run.state.Saturn);
     expect(next.light).toBe(24);
-    for (const p of ["Moon", "Sun"] as const) run.state[p].tension = 0;
+    for (const p of ["Moon", "Sun", "Venus"] as const) run.state[p].tension = 0;
     expect(previewOption(run, context(), option("joy")).ok).toBe(false);
   });
 

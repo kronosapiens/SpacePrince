@@ -38,13 +38,13 @@ export const PLANET_ROLE: Record<PlanetName, string> = {
 // Unscaled base stats for tuning. Chart derivation multiplies these by 12
 // before adding placement buffs, keeping aspect magnitudes whole.
 export const PLANET_BASE_STATS: Record<PlanetName, PlanetBaseStats> = {
-  Sun:     { affliction: 3, testimony: 2, resolve: 8,  luck: 2 }, // total 15
-  Moon:    { affliction: 1, testimony: 3, resolve: 4,  luck: 3 }, // total 11
-  Mercury: { affliction: 2, testimony: 2, resolve: 6,  luck: 4 }, // total 14
-  Venus:   { affliction: 1, testimony: 3, resolve: 6,  luck: 1 }, // total 11
-  Mars:    { affliction: 4, testimony: 1, resolve: 6,  luck: 1 }, // total 12
-  Jupiter: { affliction: 2, testimony: 2, resolve: 7,  luck: 3 }, // total 14
-  Saturn:  { affliction: 3, testimony: 1, resolve: 10, luck: 1 }, // total 15
+  Sun:     { affliction: 4, testimony: 2, resolve: 8,  luck: 2 }, // total 16
+  Moon:    { affliction: 2, testimony: 3, resolve: 4,  luck: 3 }, // total 12
+  Mercury: { affliction: 3, testimony: 2, resolve: 6,  luck: 4 }, // total 15
+  Venus:   { affliction: 2, testimony: 3, resolve: 6,  luck: 1 }, // total 12
+  Mars:    { affliction: 5, testimony: 1, resolve: 6,  luck: 1 }, // total 13
+  Jupiter: { affliction: 3, testimony: 2, resolve: 7,  luck: 3 }, // total 15
+  Saturn:  { affliction: 4, testimony: 1, resolve: 10, luck: 1 }, // total 16
 };
 
 export const SIGN_ELEMENT: Record<SignName, ElementType> = {
