@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useMatch } from "react-router-dom";
 import { ActivePlanetTint } from "@/components/ActivePlanetTint";
 import { Starfield } from "@/components/Starfield";
 import { DevChrome } from "@/components/DevChrome";
@@ -13,12 +13,14 @@ import { installAudioUnlock } from "@/audio/engine";
 import { useDevMode } from "@/state/settings";
 
 const GalleryScreen = lazy(() => import("@/screens/GalleryScreen"));
+const CrossingPreview = import.meta.env.DEV && lazy(() => import("@/screens/CrossingPreview"));
 
 export function App() {
   // Audio boots on the first gesture (browser autoplay policy); every sound
   // call before then no-ops.
   useEffect(() => installAudioUnlock(), []);
   const devMode = useDevMode();
+  const preview = useMatch(ROUTES.crossingPreview);
   return (
     <>
       <Starfield />
@@ -30,6 +32,9 @@ export function App() {
         </Route>
         <Route path={ROUTES.index} element={<IndexScreen />} />
         <Route path={ROUTES.token} element={<TokenScreen />} />
+        {CrossingPreview && <Route path={ROUTES.crossingPreview} element={
+          <Suspense fallback={null}><CrossingPreview /></Suspense>
+        } />}
         <Route path={ROUTES.gallery} element={
           <Suspense fallback={<div className="screen">Loading gallery…</div>}>
             <GalleryScreen />
@@ -37,7 +42,7 @@ export function App() {
         } />
         <Route path="*" element={<Navigate to={ROUTES.title} replace />} />
       </Routes>
-      {devMode && <DevChrome />}
+      {devMode && !preview && <DevChrome />}
     </>
   );
 }

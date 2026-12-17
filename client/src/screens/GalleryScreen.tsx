@@ -71,6 +71,7 @@ export default function GalleryScreen() {
       </header>
 
       <nav className="gallery-nav" aria-label="Gallery sections">
+        {import.meta.env.DEV && <Link to={ROUTES.crossingPreview}>The Crossing ↗</Link>}
         <a href="#planets">Planets & reveals</a>
         <a href="#symbols">Symbols & houses</a>
         <a href="#compositions">Chart & map</a>
