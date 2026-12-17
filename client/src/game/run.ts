@@ -14,14 +14,13 @@ export const MAPS_PER_RUN = 7;
 
 export function newMapState(seed: number): MapState {
   const graph = buildMapGraph(seed);
-  // Every node's content is fixed at map creation, seeded on (map seed, node
+  // Every encounter's content is fixed at map creation, seeded on (map seed, node
   // id). Onchain the map seed itself is a VRF draw at creation — a map is
   // unknowable until it exists, then fully derivable, and the client renders
-  // all of it (no fog of war). The root is an entry, not an encounter, so it
-  // carries no content.
+  // all of it (no fog of war). The entry and The Crossing have fixed roles.
   const rolledNodes: Record<string, NodeContent> = {};
   for (const node of graph.nodes) {
-    if (node.id === ROOT_NODE_ID) continue;
+    if (node.id === ROOT_NODE_ID || node.id === TERMINAL_NODE_ID) continue;
     rolledNodes[node.id] = rollNodeContent({ rng: mulberry32(hashString(`${seed}_${node.id}`)) });
   }
   return {
@@ -36,7 +35,7 @@ export function newMapState(seed: number): MapState {
 }
 
 /** The seed of the map every Prince's first run opens on (MAP.md §4). Found by
- *  search, so it holds only for this generator: four relational encounters on
+ *  search, so it holds only for this generator: three relational encounters on
  *  the central nodes every route passes, narrative encounters on the two pairs between. */
 export const FIRST_MAP_SEED = 127977;
 
@@ -67,18 +66,21 @@ export interface EnterNodeInput {
   encounterIdSeed?: number;
 }
 
-/** Commit a node and initialize its encounter from entry randomness.
+/** Visit a node. Only encounters draw randomness on entry.
  *  The node's kind, house and Other do not depend on that randomness, and a
  *  relational node records the ruler it starts under; narrative selection draws
  *  from the matching house/sign's unseen pool and joins the no-repeat history. */
 export function enterNode(input: EnterNodeInput): Run {
   const { run, chart, nodeId, lifetimeRelationalEncounterCount, devUnlockAll, encounterIdSeed } = input;
-  const content = run.map.rolledNodes[nodeId];
-  if (!content) throw new Error(`Node ${nodeId} has no content`);
   const entered: Run = {
     ...run,
     map: { ...run.map, currentNodeId: nodeId, visitedNodeIds: [...run.map.visitedNodeIds, nodeId] },
+    encounter: null,
   };
+  // Older maps may have rolled an encounter at the exit.
+  if (nodeId === TERMINAL_NODE_ID) return entered;
+  const content = run.map.rolledNodes[nodeId];
+  if (!content) throw new Error(`Node ${nodeId} has no content`);
   if (content.kind === "relational") {
     const encounter = beginRelationalEncounter({
       run: entered,
@@ -123,16 +125,17 @@ export function isOver(run: Run, chart: Chart, numRelationalEncounters: number):
   return tier.length > 0 && tier.every((p) => isCombusted(planets[p], run.state[p]));
 }
 
-export function shouldRolloverMap(run: Run, chart: Chart, numRelationalEncounters: number): boolean {
+/** The Crossing waits for Continue, including on the seventh map. */
+export function isAtCrossing(run: Run, chart: Chart, numRelationalEncounters: number): boolean {
   return !run.encounter && run.map.currentNodeId === TERMINAL_NODE_ID && !isOver(run, chart, numRelationalEncounters);
 }
 
 /** Carry Health and gains across maps. The seventh map stays visible after completion. */
-export function rolloverMap(run: Run, seed = randomSeed()): Run {
+export function rolloverMap(run: Run, seed?: number): Run {
   const mapsCompleted = run.mapsCompleted + 1;
   if (mapsCompleted >= MAPS_PER_RUN) {
     return { ...run, mapsCompleted, encounter: null };
   }
   const events = [...run.events, { kind: "map-completed" as const, map: run.map }];
-  return { ...run, map: newMapState(seed), mapsCompleted, encounter: null, events };
+  return { ...run, map: newMapState(seed ?? randomSeed()), mapsCompleted, encounter: null, events };
 }

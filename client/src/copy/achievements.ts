@@ -32,7 +32,7 @@ const ACHIEVEMENT_COPY: Record<Achievement["id"], { name: string; condition: str
   [MARK.treeOfLife]: { name: "The Tree of Life", condition: "Complete a map laid out as the canonical Sephiroth tree." },
   [MARK.philosophersStone]: { name: "The Philosopher’s Stone", condition: "Grow all four stats of a single planet in one run." },
 
-  [MARK.ascetic]: { name: "The Ascetic", condition: "Complete a seven-map run without spending Light in a house." },
+  [MARK.ascetic]: { name: "The Ascetic", condition: "Complete a seven-map run without spending Light." },
   [MARK.pacifist]: { name: "The Pacifist", condition: "Complete the first four maps choosing only Heal against Others." },
   [MARK.conqueror]: { name: "The Conqueror", condition: "By the end of the fourth map, bring every planet of at least three Others to zero Health." },
   [MARK.hermit]: { name: "The Hermit", condition: "Complete two consecutive maps without entering a house." },

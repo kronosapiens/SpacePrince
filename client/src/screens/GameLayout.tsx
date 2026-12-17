@@ -6,6 +6,7 @@ import { SettingsMenu } from "@/components/SettingsMenu";
 import { PLANETS } from "@/game/data";
 import { seededChart } from "@/game/chart";
 import { randomSeed } from "@/game/rng";
+import { isAtCrossing } from "@/game/run";
 import { unlockedPlanets } from "@/game/unlocks";
 import { usePrince, useActiveRun, useRunChart } from "@/state/PrinceStore";
 import { useInfoCards, type InfoCardRef } from "@/state/InfoCardContext";
@@ -19,6 +20,7 @@ export interface GameLayoutContext {
   guideOpen: boolean;
   setGuideOpen: (open: boolean) => void;
   cardWaiting: boolean;
+  atCrossing: boolean;
 }
 
 const RECHART_INTERVAL_MS = 3000;
@@ -32,11 +34,13 @@ export function GameLayout() {
   const isTitle = pathname === ROUTES.title;
   const isCasting = !isTitle && (!prince || !run);
   const isEncounter = !isTitle && !!run?.encounter;
+  const atCrossing = !isTitle && !!prince && !!run && isAtCrossing(run, prince.chart, prince.numRelationalEncounters);
   const casting = useCasting(isCasting);
   const isFraming = isCasting && casting.stage === "framing";
   const cycleSample = !prince && (isTitle || isFraming);
   const [sample, setSample] = useState(() => seededChart(randomSeed(), "Sample"));
-  const surface = isTitle ? "title" : isCasting ? "mint-screen" : run?.encounter?.kind ?? "map-screen";
+  const surface = isTitle ? "title" : isCasting ? "mint-screen"
+    : atCrossing ? "crossing" : run?.encounter?.kind ?? "map-screen";
   // The guide belongs to the surface it opened on, so leaving that surface
   // closes it — derived, not reset in an effect, which would run after the
   // screen's own effects and close a guide the screen opens on arrival.
@@ -54,7 +58,7 @@ export function GameLayout() {
   const chart = isCasting ? casting.chart ?? sample : princeChart ?? sample;
   const unlocked = isFraming ? PLANETS : isCasting ? casting.revealedPlanets
     : prince ? unlockedPlanets(prince.numRelationalEncounters, loadDevSettings().unlockAll) : PLANETS;
-  const isMap = !isTitle && !isCasting && !isEncounter;
+  const isMap = surface === "map-screen";
   // Let the player see the map for a moment before each queued card opens.
   const { current: card } = useInfoCards();
   const [cardDue, setCardDue] = useState<InfoCardRef | null>(null);
@@ -67,7 +71,7 @@ export function GameLayout() {
     return () => window.clearTimeout(timer);
   }, [isMap, card]);
   const cardWaiting = isMap && !!card && cardDue !== card;
-  const context: GameLayoutContext = { casting, guideOpen, setGuideOpen, cardWaiting };
+  const context: GameLayoutContext = { casting, guideOpen, setGuideOpen, cardWaiting, atCrossing };
 
   return (
     <>
@@ -79,7 +83,7 @@ export function GameLayout() {
         unlockedPlanets={unlocked}
         mode={isCasting ? "passive" : prince ? "inspect" : "preview"}
         invite={isTitle}
-        disabled={isEncounter}
+        disabled={isEncounter || atCrossing}
         activePlanet={isCasting ? casting.currentRevealing : null}
         hideResolveArc={isTitle || isCasting}
         onReroll={isTitle && !prince ? reroll : undefined}

@@ -25,9 +25,8 @@ export function relinquishPrice(run: Run): number {
 }
 
 /** At the last crossing even dark planets can release all their gains. */
-function releaseAll(prince: Prince, visit: CrossingVisit): CrossingVisit | null {
+function releaseAll(prince: Prince, visit: CrossingVisit, unlocked: PlanetName[]): CrossingVisit | null {
   const { run } = visit;
-  const unlocked = unlockedPlanets(prince.numRelationalEncounters);
   const gains = { ...run.gains };
   let steps = 0;
   for (const planet of unlocked) {
@@ -52,17 +51,20 @@ function releaseAll(prince: Prince, visit: CrossingVisit): CrossingVisit | null 
 }
 
 /** Trades update the draft. Continue carries the resulting run to the next map. */
-export function previewCrossing(prince: Prince, visit: CrossingVisit, action: CrossingAction): CrossingVisit | null {
+export function previewCrossing(
+  prince: Prince, visit: CrossingVisit, action: CrossingAction,
+  unlocked = unlockedPlanets(prince.numRelationalEncounters),
+): CrossingVisit | null {
   const { run } = visit;
   if (isOver(run, prince.chart, prince.numRelationalEncounters)) return null;
 
   if (run.mapsCompleted === MAPS_PER_RUN - 1) {
-    return action.kind === "release" ? releaseAll(prince, visit) : null;
+    return action.kind === "release" ? releaseAll(prince, visit, unlocked) : null;
   }
   if (action.kind === "release") return null;
 
   const context = {
-    unlocked: unlockedPlanets(prince.numRelationalEncounters),
+    unlocked,
     placements: runChart(prince.chart, run).planets,
     perPlanetState: run.state,
     occupants: [],

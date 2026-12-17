@@ -64,6 +64,8 @@ export function renderReport(agg: Aggregates, ctx: ReportContext): string {
     `Every trial starts independently at ${startingCount} lifetime relational encounters${startingCount >= UNLOCK_THRESHOLDS.at(-1)! ? ", with all seven planets fielded" : ""}.`,
     "Every resolved relational encounter increments that count before clearing and checking the run's end; a newly unlocked planet can rescue an entry wipe.",
     "Encounters survived leave out the one a run ended in; turns count every choice, the last included.",
+    "Every strategy buys as many full Restores as it can at Crossings I–VI, targeting the planet missing the most Health each time.",
+    "All strategies keep their gains for Release all at Crossing VII.",
     `Intervals are 95%, by cluster bootstrap over charts (${BOOTSTRAP_RESAMPLES} resamples seeded from the master seed); ` +
       "a zero-width interval means no sampled chart deviated. Percentiles interpolate linearly between order statistics.",
     "",
@@ -97,7 +99,7 @@ export function renderReport(agg: Aggregates, ctx: ReportContext): string {
     "## Per run (means)",
     "",
     table(
-      ["Strategy", "Relational survived", "Narrative survived", "Relational turns", "Narrative turns", "Planets reaching zero Health", "Planets healed from zero in houses", "Afflict share"],
+      ["Strategy", "Relational survived", "Narrative survived", "Relational turns", "Narrative turns", "Planets reaching zero Health in encounters", "Planets healed from zero in houses", "Afflict share"],
       ss.map((s) => [
         s.strategy, two(s.perRun.relationalSurvived), two(s.perRun.narrativeSurvived), two(s.perRun.relationalTurns), two(s.perRun.narrativeTurns),
         two(s.perRun.combustions), two(s.perRun.narrativeRevivals),
@@ -119,11 +121,11 @@ export function renderReport(agg: Aggregates, ctx: ReportContext): string {
     "",
     "House choices record the net change in tension for each planet, splitting healing by the planet's starting Health.",
     "To calculate final capacity, subtract entry tension and all tension created from starting capacity.",
-    "Add back all tension eased, Resolve gains and unlocked capacity.",
+    "Add back all tension eased, Resolve gains, unlocked capacity and the net change from Restores and Release all.",
     table(
-      ["Strategy", "House tension created", "House tension eased above zero Health", "House tension eased at zero Health", "Resolve gains", "Unlocked capacity", "Unlocks", "Unlock rescues", "Starting capacity", "Final capacity"],
+      ["Strategy", "House tension created", "House tension eased above zero Health", "House tension eased at zero Health", "Resolve gains", "Crossing capacity change", "Unlocked capacity", "Unlocks", "Unlock rescues", "Starting capacity", "Final capacity"],
       ss.map(({ strategy, tension: t, progression: u }) => [strategy, two(t.narrativeCreated), two(t.narrativeEased),
-        two(t.narrativeRevivalRecovery), two(t.resolveGain), two(t.unlockCapacity),
+        two(t.narrativeRevivalRecovery), two(t.resolveGain), two(t.crossingCapacity), two(t.unlockCapacity),
         two(u.unlocks), two(u.unlockRescues), two(t.capacityStart), two(t.capacityEnd)]),
     ),
     "",

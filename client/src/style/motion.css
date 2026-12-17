@@ -290,8 +290,7 @@
 /* The Other's move arrives rather than swapping in the frame its turn begins;
    an encounter's Continue arrives the same way. */
 .anim-announce-in { animation: surface-fade-in var(--m-announce-fade) var(--ease-out) both; }
-/* Crossing to the next map: the finished map fades out and holds there until
-   the next one replaces it and fades in. */
+/* The Crossing fades out before the map fades in. */
 @keyframes surface-fade-out { from { opacity: 1; } to { opacity: 0; } }
 .anim-crossing-close { animation: surface-fade-out var(--m-crossing-close) ease forwards; }
 .anim-crossing-arrive { animation: surface-fade-in var(--m-crossing-arrive) var(--ease-out) both; }

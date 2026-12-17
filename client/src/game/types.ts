@@ -184,6 +184,7 @@ export interface MapState {
   graph: MapGraph;
   currentNodeId: string;
   visitedNodeIds: string[];
+  /** Encounters between the entry and The Crossing. */
   rolledNodes: Record<string, NodeContent>;
   outcomes: Record<string, NodeOutcome>;
 }

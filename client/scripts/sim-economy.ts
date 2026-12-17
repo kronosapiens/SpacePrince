@@ -9,7 +9,8 @@
  *   pnpm sim:economy [--charts N] [--roster 7] [--maps 1,3,5] [--seed 1] [--json out.json]
  *
  * Node entry and turn resolution use the client's rules. This simulation
- * skips house choices and keeps one roster throughout the run.
+ * skips house choices and Crossing trades to isolate the treatments, and
+ * keeps one roster throughout the run.
  */
 import { writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
@@ -336,8 +337,8 @@ const out: string[] = [];
 out.push(
   `Space Prince economy simulation — roster ${ROSTER.length} (${ROSTER.join(", ")}), ` +
     `${CHARTS} charts, treatments at maps ${TREAT_MAPS.join(",")}, seed ${BASE_SEED}`,
-  `Policy: greedy max Light per turn (ties: least own tension, then roster/verb order); ` +
-    `uniform random path; narrative nodes walked away from.`,
+  `The policy maximizes Light per turn, breaking ties by least own tension, then roster and verb order.`,
+  `It follows a uniform random path and skips house choices and Crossing trades.`,
   `Runtime: ${elapsed.toFixed(1)}s (${(elapsed / CHARTS).toFixed(2)}s per chart, ` +
     `${observations.length} treated runs)`,
   "",

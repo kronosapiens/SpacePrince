@@ -1,9 +1,11 @@
 import { runChart } from "@/game/chart";
 import { getScenario } from "@/data/narrative-scenarios";
 import { isCombusted, newlyCombusted } from "@/game/combust";
+import { previewCrossing, RESTORE, type CrossingVisit } from "@/game/crossing";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS } from "@/game/data";
 import { narrativeContext, resolveNarrative, visibleOptions, type NarrativeScenario, type Option, type Selection } from "@/game/narrative";
+import { MAPS_PER_RUN } from "@/game/run";
 import { resolveTurn } from "@/game/turn";
 import { unlockedPlanets } from "@/game/unlocks";
 import type { Chart, RelationalEncounter, NecessityEntry, PlanetName, Polarity, Prince, Run, TurnLogEntry } from "@/game/types";
@@ -101,6 +103,7 @@ function stateTension(chart: Chart, before: Snapshot, after: Snapshot, roster: r
 /** Every step carries the state it leaves, so replay shows each change. */
 export type Step = ReturnType<typeof snapshot> & (
   | { kind: "boundary"; map: number; seed: number }
+  | { kind: "crossing"; map: number; lightDelta: number; capacityDelta: number }
   | { kind: "enter"; map: number; nodeId: string; lifetimeRelationalEncounterCount: number;
       encounter: "relational"; opponentSeed: number; ruler: PlanetName; necessity: NecessityEntry[]; combusts: PlanetName[]; wipe: boolean }
   | { kind: "enter"; map: number; nodeId: string; lifetimeRelationalEncounterCount: number; encounter: "narrative"; house: number; scenarioId: string }
@@ -132,6 +135,23 @@ export function relationalActions(run: Run, chart: Chart, encounter: RelationalE
 export function narrativeOptions(run: Run, prince: Prince, scenario: NarrativeScenario): NarrativeOption[] {
   return visibleOptions(run, narrativeContext(prince, run, scenario.house), scenario)
     .filter(({ selections }) => selections.length > 0);
+}
+
+/** Shared by every strategy and its route forecasts. Buy full increments of
+ * Health for the planet missing the most, keeping all gains until VII. */
+export function playCrossing(prince: Prince, run: Run): Run {
+  let visit: CrossingVisit = { run, relinquished: [] };
+  if (run.mapsCompleted === MAPS_PER_RUN - 1) {
+    return previewCrossing(prince, visit, { kind: "release" })?.run ?? run;
+  }
+  const roster = unlockedPlanets(prince.numRelationalEncounters);
+  while (visit.run.light >= RESTORE.cost) {
+    const { state } = visit.run;
+    const target = roster.reduce((a, b) => state[b].tension > state[a].tension ? b : a);
+    if (state[target].tension < RESTORE.health) break;
+    visit = previewCrossing(prince, visit, { kind: "restore", target })!;
+  }
+  return visit.run;
 }
 
 /** Commit each choice in a trial so the next decision sees the same progress

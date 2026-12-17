@@ -81,7 +81,7 @@ export default function CrossingPreview() {
       ) : (
         <PlayerChartLayout className="crossing" chart={chart} state={run.state}
           unlockedPlanets={PLANETS} disabled>
-          <Crossing key={`${run.id}-${map}`} prince={prince} arrival={run} onContinue={cross} />
+          <Crossing key={`${run.id}-${map}`} prince={prince} arrival={run} planets={PLANETS} onContinue={cross} />
         </PlayerChartLayout>
       )}
     </main>

@@ -5,6 +5,7 @@ import { beginRun, enterNode, FIRST_MAP_SEED, isOver, rolloverMap as rolloverMap
 import { hashString, mulberry32, randomSeed } from "@/game/rng";
 import { loadDevSettings } from "./settings";
 import { rollNodeContent } from "@/game/map-content";
+import { TERMINAL_NODE_ID } from "@/game/map-gen";
 import type { Chart, PlanetName, Polarity, Run } from "@/game/types";
 
 /**
@@ -35,9 +36,10 @@ export function useEnterNode() {
   const dispatch = usePrinceDispatch();
   return useCallback((nodeId: string) => {
     if (!prince || !run || run.encounter || isOver(run, prince.chart, prince.numRelationalEncounters)) return;
+    const crossing = nodeId === TERMINAL_NODE_ID;
     const settings = loadDevSettings();
     let nextRun = run;
-    if (settings.forceRelational || settings.forceNarrativeHouse) {
+    if (!crossing && (settings.forceRelational || settings.forceNarrativeHouse)) {
       const content = rollNodeContent({
         rng: mulberry32(hashString(`${run.map.seed}_${nodeId}`)),
         forceNarrativeHouse: settings.forceNarrativeHouse,
@@ -51,9 +53,8 @@ export function useEnterNode() {
       nodeId,
       lifetimeRelationalEncounterCount: prince.numRelationalEncounters,
       devUnlockAll: settings.unlockAll,
-      encounterIdSeed: randomSeed(),
+      encounterIdSeed: crossing ? undefined : randomSeed(),
     });
-    if (!nextRun.encounter) return;
     dispatch({ kind: "commitRun", run: nextRun });
   }, [prince, run, dispatch]);
 }
@@ -81,11 +82,12 @@ export function useCommitTurn() {
   );
 }
 
+/** Commit the Crossing's trades and map completion together on Continue. */
 export function useRolloverMap() {
   const dispatch = usePrinceDispatch();
   return useCallback(
-    (run: Run, seed?: number): Run => {
-      const nextRun = rolloverMapFn(run, seed);
+    (draft: Run, seed?: number): Run => {
+      const nextRun = rolloverMapFn(draft, seed);
       dispatch({ kind: "commitRun", run: nextRun });
       return nextRun;
     },

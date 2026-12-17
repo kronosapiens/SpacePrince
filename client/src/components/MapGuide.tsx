@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { NODE_R } from "@/svg/map-style";
 import { GUIDE_COPY } from "@/copy/guide";
 import { INSTRUCTION } from "@/copy/instruction";
-import { eligibleNext } from "@/game/map-gen";
+import { eligibleNext, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { TermText } from "@/components/TermText";
 import { cardShape } from "@/components/chart-guide";
 import {
@@ -64,13 +64,14 @@ export function MapGuide({ open, choosing, pinned, map, onOpen, onClose }: MapGu
   const notes = useMemo<GuideNote[]>(() => {
     if (!choosing) return [];
     if (pinned) {
+      const card = pinned === TERMINAL_NODE_ID ? COPY.card.crossing : COPY.card.kind;
       return [
         {
           key: "kind",
           anchor: CARD,
           placement: "bottom",
-          label: COPY.card.kind.label,
-          body: <TermText text={COPY.card.kind.body} />,
+          label: card.label,
+          body: <TermText text={card.body} />,
         },
       ];
     }

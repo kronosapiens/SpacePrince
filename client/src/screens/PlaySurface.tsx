@@ -21,7 +21,7 @@ import type { EncounterState } from "@/game/types";
 export function PlaySurface() {
   const prince = usePrince();
   const run = useActiveRun();
-  const { cardWaiting } = useOutletContext<GameLayoutContext>();
+  const { cardWaiting, atCrossing } = useOutletContext<GameLayoutContext>();
   if (!prince || !run) return <StartScreen />;
   if (run.encounter) return <EncounterOpening key={run.encounter.id} encounter={run.encounter} />;
   // The map is the stable surface — queued info cards (e.g. a planet
@@ -29,7 +29,7 @@ export function PlaySurface() {
   return (
     <>
       <MapScreen />
-      {!cardWaiting && <InfoCardHost />}
+      {!atCrossing && !cardWaiting && <InfoCardHost />}
     </>
   );
 }

@@ -73,9 +73,10 @@ export function entryLeafValue(run: Run, chart: Chart): Value {
   const encounter = run.encounter as RelationalEncounter;
   const effective = runChart(chart, run);
   const current = measure(run, effective, encounter.roster);
-  const completed = run.mapsCompleted >= MAPS_PER_RUN ||
-    (run.mapsCompleted === MAPS_PER_RUN - 1 && run.map.currentNodeId === TERMINAL_NODE_ID);
-  if (!encounter.resolved || !current.alive || completed) return current;
+  if (!encounter.resolved || !current.alive || run.mapsCompleted >= MAPS_PER_RUN) return current;
+  const { graph, currentNodeId, visitedNodeIds } = run.map;
+  if (run.mapsCompleted === MAPS_PER_RUN - 1 &&
+    eligibleNext(graph, currentNodeId, visitedNodeIds).every((id) => id === TERMINAL_NODE_ID)) return current;
 
   let allLost = 1, lit = 0, capacity = 0;
   for (const planet of encounter.roster) {
@@ -135,7 +136,7 @@ export function encountersToExit(map: MapState, nodeId: string): number {
 }
 
 function preferredRoute(kind: "relational" | "narrative", play: PlayContext, run: Run, nodes: string[]): string {
-  const preferred = nodes.filter((id) => run.map.rolledNodes[id]!.kind === kind);
+  const preferred = nodes.filter((id) => run.map.rolledNodes[id]?.kind === kind);
   const candidates = preferred.length ? preferred : nodes;
   const distances = candidates.map((id) => encountersToExit(run.map, id));
   const shortest = Math.min(...distances);

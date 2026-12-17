@@ -16,30 +16,30 @@ import {
 import { displayStat, getEffectiveStats, STAT_LABEL } from "@/game/relational";
 import { MAPS_PER_RUN } from "@/game/run";
 import type { PlanetName, Prince, Run } from "@/game/types";
-import { unlockedPlanets } from "@/game/unlocks";
 import { NEUTRAL, VALENCE_COLOR } from "@/svg/palette";
 import "@/style/crossing.css";
 
 interface CrossingProps {
   prince: Prince;
   arrival: Run;
+  planets: PlanetName[];
+  closing?: boolean;
   onContinue: (run: Run) => void;
 }
 
 const RELEASE_ORDER = ["affliction", "testimony", "resolve", "luck"] as const;
 
-export function Crossing({ prince, arrival, onContinue }: CrossingProps) {
+export function Crossing({ prince, arrival, planets, closing = false, onContinue }: CrossingProps) {
   const [visit, setVisit] = useState<CrossingVisit>({ run: arrival, relinquished: [] });
   const { run } = visit;
   const final = run.mapsCompleted === MAPS_PER_RUN - 1;
   const chart = runChart(prince.chart, run);
-  const planets = unlockedPlanets(prince.numRelationalEncounters);
   const [selected, select] = useState<PlanetName | null>("Moon");
   const [study, setStudy] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
   const [pulse, setPulse] = useState<{ epoch: number; color: string } | null>(null);
-  const release = final ? previewCrossing(prince, visit, { kind: "release" }) : null;
+  const release = final ? previewCrossing(prince, visit, { kind: "release" }, planets) : null;
 
   const rows = final ? [{
     key: "release", label: copy.releaseAll, next: release,
@@ -48,15 +48,15 @@ export function Crossing({ prince, arrival, onContinue }: CrossingProps) {
     {
       key: `restore-${selected}`, amount: copy.cost(RESTORE.cost),
       label: copy.restore(RESTORE.health),
-      next: selected && previewCrossing(prince, visit, { kind: "restore", target: selected }),
+      next: selected && previewCrossing(prince, visit, { kind: "restore", target: selected }, planets),
     },
     ...RELEASE_ORDER.map((stat) => ({
       key: `${selected}-${stat}`, amount: copy.gain(relinquishPrice(run)),
       label: copy.releaseStat(displayStat(stat, RELINQUISH_STEP), stat === "resolve" ? copy.maxHealth : STAT_LABEL[stat]),
-      next: selected && previewCrossing(prince, visit, { kind: "relinquish", planet: selected, stat }),
+      next: selected && previewCrossing(prince, visit, { kind: "relinquish", planet: selected, stat }, planets),
     })),
   ];
-  const preview = rows.find(({ key }) => key === (hover ?? focus))?.next;
+  const preview = !closing && rows.find(({ key }) => key === (hover ?? focus))?.next;
   const projection: ProjectionChips = { deltas: {} };
   if (preview) {
     const after = runChart(prince.chart, preview.run);
@@ -75,6 +75,7 @@ export function Crossing({ prince, arrival, onContinue }: CrossingProps) {
     setFocus(null);
   }
   function choose(planet: PlanetName | null) {
+    if (closing) return;
     const next = planet === selected ? null : planet;
     playUISound(next ? "select" : "dismiss");
     select(next);
@@ -105,7 +106,7 @@ export function Crossing({ prince, arrival, onContinue }: CrossingProps) {
 
   return (
     <>
-      <section className="narrative-column anim-surface-in crossing-content">
+      <section className={`narrative-column crossing-content ${closing ? "anim-crossing-close" : "anim-surface-in"}`}>
         <header className="crossing-heading">
           <svg viewBox="-216 -44 432 88" aria-hidden="true">
             <g fill="none" stroke="currentColor" strokeWidth=".8" opacity=".55">
@@ -131,7 +132,7 @@ export function Crossing({ prince, arrival, onContinue }: CrossingProps) {
         </header>
         <div className="narrative-options" onClick={(e) => e.stopPropagation()}>
           {rows.map(({ key, next, label, amount }) => (
-            <button type="button" key={key} className="option" disabled={!next}
+            <button type="button" key={key} className="option" disabled={closing || !next}
               onPointerEnter={(e) => { playHoverSound(e); setHover(key); }} onPointerLeave={() => setHover(null)}
               onFocus={(e) => { playFocusSound(e); setHover(null); setFocus(key); }} onBlur={() => setFocus(null)}
               onClick={() => next && trade(next)}>
@@ -140,13 +141,14 @@ export function Crossing({ prince, arrival, onContinue }: CrossingProps) {
             </button>
           ))}
         </div>
-        <button type="button" className="crossing-reset" disabled={run === arrival}
+        <button type="button" className="crossing-reset" disabled={closing || run === arrival}
           onPointerEnter={playHoverSound} onFocus={playFocusSound} onClick={(e) => { e.stopPropagation(); reset(); }}>
           {copy.resetAll}
         </button>
       </section>
       <LightStack className="anim-surface-in" light={run.light} pulse={pulse}>
-        <BeginButton disabled={!!release} onClick={(e) => { e.stopPropagation(); playUISound("select"); onContinue(run); }}>
+        <BeginButton className={closing ? "anim-crossing-close" : ""} disabled={closing || !!release}
+          onClick={(e) => { e.stopPropagation(); playUISound("commit"); onContinue(run); }}>
           {ENCOUNTER_COPY.continue}
         </BeginButton>
       </LightStack>

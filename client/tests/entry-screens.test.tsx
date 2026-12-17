@@ -69,7 +69,7 @@ function input(selector: string, value: string) {
   });
 }
 
-function finishedMap(mapsCompleted: number) {
+function atCrossing(mapsCompleted: number) {
   const prince = createStubPrince();
   const run = beginRun(42);
   run.mapsCompleted = mapsCompleted;
@@ -295,10 +295,14 @@ describe("entry screens", () => {
   });
 
   it("inscribes all new marks on one card on return, without another star or a replay after dismissal", () => {
-    const { prince, run } = finishedMap(0);
+    const { prince, run } = atCrossing(0);
     run.pendingAchievements = achievementBit(MARK.firstSteps) | achievementBit(MARK.treeOfLife);
     prince.achievements |= run.pendingAchievements;
     play(prince);
+    act(() => vi.advanceTimersByTime(TIMINGS.arrival.card));
+    expect(document.querySelector(".prince-modal")).toBeNull();
+    click(element(".begin-btn"));
+    act(() => vi.advanceTimersByTime(TIMINGS.crossing.close));
     act(() => vi.advanceTimersByTime(TIMINGS.arrival.card));
     expect(document.querySelectorAll(".prince-modal")).toHaveLength(1);
     expect(document.querySelectorAll(".mark-arrive")).toHaveLength(2);
@@ -312,14 +316,21 @@ describe("entry screens", () => {
     expect(document.querySelector(".prince-modal")).toBeNull();
   });
 
-  it("finishes the seventh map in place, opens its star's card once, offers New Run when it closes, and at once after reload", () => {
-    const { prince, run } = finishedMap(MAPS_PER_RUN - 1);
+  it("allows a final Crossing with nothing to release and shows the star once even without new marks", () => {
+    const { prince, run } = atCrossing(MAPS_PER_RUN - 1);
+    prince.achievements |= achievementBit(MARK.farShore) | achievementBit(MARK.shepherd);
     savePrince(prince);
     // Effects run twice here, as in development.
     act(() => root.render(<StrictMode><GameTest path="/play" /></StrictMode>));
 
+    act(() => vi.advanceTimersByTime(60_000));
+    expect(loadPrince()).toEqual(prince);
+    expect(element(".option:disabled").textContent).toContain("Release all");
+    click(element(".begin-btn"));
+    act(() => vi.advanceTimersByTime(TIMINGS.crossing.close));
     const completed = loadPrince()!;
     expect(completed.runs[0]).toMatchObject({ ...run, mapsCompleted: MAPS_PER_RUN });
+    expect(completed.runs[0]!.pendingAchievements).toBeFalsy();
     expect(element(".map-index-v").textContent).toBe("VII");
     expect(container.querySelector(".begin-btn")).toBeNull();
     act(() => vi.advanceTimersByTime(TIMINGS.arrival.card - 1));
@@ -342,15 +353,25 @@ describe("entry screens", () => {
     expect(document.querySelector('[role="dialog"]')).toBeNull();
   });
 
-  it("brings the ended run's star in with its ring and bell above the run's Light, neither of which Inspect Prince shows", () => {
-    const { prince, run } = finishedMap(MAPS_PER_RUN - 1);
-    run.light = 96;
+  it("scores Release all once on the final star and shows its Light only on arrival", () => {
+    const { prince, run } = atCrossing(MAPS_PER_RUN - 1);
+    run.light = 12;
+    run.gains.Moon.affliction = 12;
     play(prince);
+    expect(element(".begin-btn:disabled").textContent).toBe("Continue");
+    click(element(".option"));
+    expect(element(".light-readout").textContent).toBe("Light108");
+    expect(loadPrince()).toEqual(prince);
+    click(element(".begin-btn"));
+    act(() => vi.advanceTimersByTime(TIMINGS.crossing.close));
+    expect(loadPrince()!.runs[0]).toMatchObject({
+      mapsCompleted: MAPS_PER_RUN, light: 108, gains: { Moon: { affliction: 0 } },
+    });
     act(() => vi.advanceTimersByTime(TIMINGS.arrival.card));
     const card = document.querySelector(".prince-modal")!;
     expect(card.querySelectorAll(".run-star-arrive .run-star-ring")).toHaveLength(1);
     expect(card.querySelector('.mark-arrive[aria-label="The Far Shore"]')).not.toBeNull();
-    expect(card.querySelector(".prince-light")!.textContent).toBe("Light96");
+    expect(card.querySelector(".prince-light")!.textContent).toBe("Light108");
     act(() => vi.advanceTimersByTime(TIMINGS.runEnd.starDelay - 1));
     expect(playStar).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
@@ -364,27 +385,50 @@ describe("entry screens", () => {
     expect(inspected.querySelector(".run-star-arrive, .run-star-ring, .prince-light")).toBeNull();
   });
 
-  it("keeps a finished map that is not the seventh, with its numeral and Continue, across a reload", () => {
-    const { prince } = finishedMap(0);
+  it("saves arrival at The Crossing and carries only confirmed trades onto the next map", () => {
+    const prince = createStubPrince({ numRelationalEncounters: 3 });
+    const run = beginRun(42, FIRST_MAP_SEED);
+    run.light = 36;
+    run.gains.Moon.affliction = 12;
+    run.state.Moon.tension = 24;
+    run.map.currentNodeId = "6C";
+    run.map.visitedNodeIds.push("2C", "3C", "6C");
+    prince.runs = [run];
     play(prince);
-    const unchanged = () => {
-      expect(loadPrince()).toEqual(prince);
-      expect(element(".map-index-v").textContent).toBe("I");
-      expect(element(".begin-btn").textContent).toBe("Continue");
-      expect(document.activeElement).not.toBe(element(".begin-btn"));
-      expect(container.querySelector(".instruction")).toBeNull();
+    const chart = element(".chart-svg");
+    click(element('[aria-label="The Crossing"]'));
+    click(element(".map-node-card .ps-action"));
+    expect(element(".chart-svg")).toBe(chart);
+    expect(element(".crossing-heading h1").textContent).toBe("The Crossing");
+    expect(container.querySelector(".instruction, .map-index-v, .necessity-opening")).toBeNull();
+    const arrival = loadPrince()!;
+    expect(arrival.runs[0]).toMatchObject({
+      map: { currentNodeId: TERMINAL_NODE_ID }, encounter: null, light: 36, mapsCompleted: 0, state: run.state,
+    });
+    const trade = () => {
+      click(element(".option:nth-child(2)"));
+      click(element(".option:first-child"));
+      expect(element(".light-readout").textContent).toBe("Light0");
+      expect(loadPrince()).toEqual(arrival);
     };
-    unchanged();
-    act(() => vi.advanceTimersByTime(60_000));
-    unchanged();
+    trade();
     act(() => root.unmount());
     root = createRoot(container);
     act(() => root.render(<GameTest path="/play" />));
-    unchanged();
+    expect(element(".light-readout").textContent).toBe("Light36");
+    expect(element(".crossing-reset:disabled")).toBeDefined();
+    trade();
+    click(element(".begin-btn"));
+    act(() => vi.advanceTimersByTime(TIMINGS.crossing.close));
+    expect(loadPrince()).toMatchObject({
+      numRelationalEncounters: 3,
+      runs: [{ mapsCompleted: 1, light: 0, gains: { Moon: { affliction: 0 } }, state: { Moon: { tension: 12 } } }],
+    });
+    expect(element(".map-index-v").textContent).toBe("II");
   });
 
-  it("crosses once after the map closes, keeping planets at zero Health and allowing immediate travel", () => {
-    const { prince, run } = finishedMap(0);
+  it("crosses once without trading, keeping planets at zero Health and allowing immediate travel", () => {
+    const { prince, run } = atCrossing(0);
     const health = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve;
     run.state.Moon.tension = health;
     run.gains.Moon.luck = 120;
@@ -393,10 +437,10 @@ describe("entry screens", () => {
     click(element(".begin-btn"));
     click(element(".begin-btn"));
     expect(vi.mocked(playUISound).mock.calls).toEqual([["commit"]]);
-    expect(element(".map-content").classList).toContain("anim-crossing-close");
+    expect(element(".crossing-content").classList).toContain("anim-crossing-close");
     act(() => vi.advanceTimersByTime(TIMINGS.crossing.close - 1));
     expect(loadPrince()).toEqual(prince);
-    expect(element(".map-index-v").textContent).toBe("I");
+    expect(element(".begin-btn:disabled")).toBeDefined();
 
     act(() => vi.advanceTimersByTime(1));
     const crossed = loadPrince()!.runs[0]!;
@@ -421,12 +465,5 @@ describe("entry screens", () => {
     prince.runs = [run];
     play(prince);
     expect(element(".map-screen .light-readout").textContent).toBe("Light96");
-  });
-
-  it("offers no guide on a finished map", () => {
-    const { prince } = finishedMap(1);
-    play(prince);
-    expect(container.querySelector('[aria-label="Study this map"]')).toBeNull();
-    expect(element(".begin-btn")).toBeDefined();
   });
 });

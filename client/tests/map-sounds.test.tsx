@@ -9,10 +9,11 @@ import { nodeRuler } from "@/game/map-content";
 import { GameTest } from "./game-layout";
 import { loadPrince, savePrince } from "@/state/prince";
 import { playUISound } from "@/audio/engine";
-import { buildMapGraph, eligibleNext } from "@/game/map-gen";
+import { buildMapGraph, eligibleNext, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { beginRun } from "@/game/run";
 import { unlockedPlanets } from "@/game/unlocks";
 import { TIMINGS } from "@/svg/timings";
+import { NEUTRAL } from "@/svg/palette";
 import { createStubPrince } from "./fixtures";
 
 vi.hoisted(() => { HTMLCanvasElement.prototype.getContext = () => null; });
@@ -64,6 +65,29 @@ function setup() {
 const cues = () => vi.mocked(playUISound).mock.calls.map(([cue]) => cue);
 
 describe("map feedback", () => {
+  it.each(["new", "legacy"])("previews and enters The Crossing on a %s map", (version) => {
+    const { map, unlocked } = setup();
+    // With no intermediate centre node, the root links straight to The Crossing.
+    map.graph = buildMapGraph(42, { forced: [2, 2, 2, 2, 2] });
+    if (version === "legacy") map.rolledNodes[TERMINAL_NODE_ID] = { kind: "narrative", house: 4 };
+    else delete map.rolledNodes[TERMINAL_NODE_ID];
+    const onEnterNode = vi.fn();
+    const render = (pinnedNodeId: string | null) => root.render(
+      <MapDiagram map={map} unlockedPlanets={unlocked} pinnedNodeId={pinnedNodeId}
+        onSelectNode={render} onEnterNode={onEnterNode} />
+    );
+    act(() => render(null));
+    const node = '[role="button"][aria-label="The Crossing"]';
+    expect(get(`[data-guide="node-${TERMINAL_NODE_ID}"]`).getAttribute("stroke")).toBe(NEUTRAL.gold);
+    act(() => get(node).dispatchEvent(new FocusEvent("focusin", { bubbles: true })));
+    expect(get(".map-node-card").textContent).toBe("The Crossing");
+    press(node, "Enter");
+    expect(get(node).getAttribute("aria-pressed")).toBe("true");
+    expect(onEnterNode).not.toHaveBeenCalled();
+    click(".map-node-card .ps-action");
+    expect(onEnterNode).toHaveBeenCalledWith(TERMINAL_NODE_ID);
+  });
+
   it.each(["Enter", " "])("pins a node's card on the first %j activation, ignoring key repeat, and travels from its button", (key) => {
     const { prince, map, unlocked, node, next } = setup();
     act(() => root.render(<GameTest path="/play" />));

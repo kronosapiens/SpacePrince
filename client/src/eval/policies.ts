@@ -7,7 +7,7 @@ import { enterNode, isOver } from "@/game/run";
 import { resolveTurn } from "@/game/turn";
 import { unlockedPlanets } from "@/game/unlocks";
 import type { NarrativeEncounter, Prince, Run } from "@/game/types";
-import { playEncounter, type Policy, type PlayContext } from "./play";
+import { playCrossing, playEncounter, type Policy, type PlayContext } from "./play";
 import { encountersToExit, planningPolicy } from "./planning";
 
 /** Uniform among the legal choices: route, (planet, verb), then a narrative
@@ -58,6 +58,12 @@ export function forecast(play: PlayContext, run: Run, nodeId: string): Forecast 
     const entered = enterNode({
       run, chart: play.prince.chart, nodeId, lifetimeRelationalEncounterCount: play.prince.numRelationalEncounters, encounterIdSeed: hashString(`${seed}_arrival`),
     });
+    if (!entered.encounter) {
+      // The Crossing is deterministic. Releasing Resolve at VII still completes the run.
+      const after = measure(playCrossing(play.prince, entered), play.prince);
+      return { survived: FORECAST_SAMPLES, lit: after.lit * FORECAST_SAMPLES,
+        capacity: after.capacity * FORECAST_SAMPLES, light: (after.light - run.light) * FORECAST_SAMPLES };
+    }
     const after = measure(playEncounter(forecastContext(play, seed), entered), play.prince);
     total.survived += after.over ? 0 : 1;
     total.lit += after.lit;

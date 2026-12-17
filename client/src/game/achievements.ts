@@ -4,7 +4,7 @@ import { isCombusted } from "./combust";
 import { PLANETS } from "./data";
 import { encounterRuler } from "./encounter";
 import { getEffectiveStats, STAT_KEYS } from "./relational";
-import { MAPS_PER_RUN, shouldRolloverMap } from "./run";
+import { MAPS_PER_RUN } from "./run";
 import { beatScore, logToBeats } from "./score";
 import type { AchievementProgress, Chart, PlanetName, Prince, RelationalEncounter, Run } from "./types";
 import { unlockedPlanets } from "./unlocks";
@@ -100,16 +100,16 @@ function houseMarks(before: Run, run: Run, progress: AchievementProgress): numbe
   return marks;
 }
 
-function mapMarks(prince: Prince, finished: Run, progress: AchievementProgress, crossed: boolean): number {
-  const number = finished.mapsCompleted + 1;
-  const { map } = finished;
+function mapMarks(prince: Prince, before: Run, run: Run, progress: AchievementProgress): number {
+  const number = run.mapsCompleted;
+  const { map } = before;
   let marks = progressionMarks(prince.numRelationalEncounters, number);
   if (map.graph.pattern.join() === "1,2,2,1,2,1,1") marks |= achievementBit(MARK.treeOfLife);
   const outcomes = Object.values(map.outcomes);
   const others = outcomes.filter((o) => o.kind === "relational").length;
   const houseFree = others === outcomes.length;
   if (progress.previousMapHouseFree && houseFree) marks |= achievementBit(MARK.hermit);
-  if (crossed) progress.previousMapHouseFree = houseFree;
+  progress.previousMapHouseFree = houseFree;
   if (number >= Math.max(4, progress.firstTrackedMap ?? 1) && others >= 3) {
     if (outcomes.every((o) => !o.combusts.length)) marks |= achievementBit(MARK.unscathed);
     if (progress.actors.length === 1) marks |= achievementBit(MARK.devotee);
@@ -118,10 +118,13 @@ function mapMarks(prince: Prince, finished: Run, progress: AchievementProgress, 
     if (!progress.firstTrackedMap && !progress.choseDamage) marks |= achievementBit(MARK.pacifist);
     if (progress.conquered >= 3) marks |= achievementBit(MARK.conqueror);
   }
-  if (number === MAPS_PER_RUN) {
-    if (finished.light >= BRIGHTEST_STAR_LIGHT) marks |= achievementBit(MARK.brightestStar);
+  if (number < MAPS_PER_RUN) {
+    // Sales can cover a restore. Only the final Release can reduce tension without spending Light.
+    progress.spentLight ||= PLANETS.some((p) => run.state[p].tension < before.state[p].tension);
+  } else {
+    if (run.light >= BRIGHTEST_STAR_LIGHT) marks |= achievementBit(MARK.brightestStar);
     if (!progress.firstTrackedMap && !progress.spentLight) marks |= achievementBit(MARK.ascetic);
-    if ((marks & achievementBit(MARK.seven)) && lit(prince.chart, finished) === PLANETS.length) {
+    if ((marks & achievementBit(MARK.seven)) && lit(prince.chart, run) === PLANETS.length) {
       marks |= achievementBit(MARK.shepherd);
     }
   }
@@ -138,10 +141,10 @@ export function evaluateAchievements(prince: Prince, before: Run, run: Run): { a
     lastEmber: "waiting", voices: [], actors: [],
   };
   const { chart, numRelationalEncounters: lifetime } = prince;
-  let marks = progressionMarks(lifetime, run.mapsCompleted);
   const crossed = run.mapsCompleted > before.mapsCompleted;
+  let marks = crossed ? mapMarks(prince, before, run, progress) : progressionMarks(lifetime, run.mapsCompleted);
   const enc = run.encounter;
-  if (enc && !before.encounter && run.map.graph.nodes.length >= 10 &&
+  if (run.map.visitedNodeIds.length > before.map.visitedNodeIds.length && run.map.graph.nodes.length >= 10 &&
       run.map.visitedNodeIds.length === run.map.graph.nodes.length) {
     marks |= achievementBit(MARK.longWayHome);
   }
@@ -156,10 +159,6 @@ export function evaluateAchievements(prince: Prince, before: Run, run: Run): { a
     if (progress.lastEmber === "one" && count === PLANETS.length) marks |= achievementBit(MARK.lastEmber);
   }
 
-  // Non-final maps wait for Continue. Inscribe on return from the terminal node.
-  if (crossed || (before.encounter && run.mapsCompleted < MAPS_PER_RUN - 1 && shouldRolloverMap(run, chart, lifetime))) {
-    marks |= mapMarks(prince, crossed ? before : run, progress, crossed);
-  }
   if (crossed) {
     progress.voices = [];
     progress.actors = [];

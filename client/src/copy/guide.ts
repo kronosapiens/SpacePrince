@@ -1,4 +1,5 @@
 import type { PlanetName } from "@/game/types";
+import { CROSSING } from "./crossing";
 
 /** Guide copy — every player-facing word in the three guides
  *  (`RelationalGuide`, `MapGuide`, `NarrativeGuide`), gathered so the wording
@@ -95,14 +96,18 @@ export const GUIDE_COPY = {
     node: {
       here: {
         label: "You are here",
-        body: "Gather Light as you travel. Your planets carry their Health from one map to the next.",
+        body: "Gather Light as you travel. Between maps, spend it at The Crossing to restore your planets’ Health.",
       },
       reachable: {
-        label: "Choose your next encounter",
+        label: "Choose your next stop",
         body: "The glowing circles are where you can go next. Choose one to see what it holds.",
       },
     },
     card: {
+      crossing: {
+        label: CROSSING.title,
+        body: "Spend Light to restore Health. You can also release one stat gain per planet for Light. At the last Crossing, release all gains.",
+      },
       kind: {
         label: "This encounter",
         body: "Relational encounters put you face-to-face with another, while narrative encounters put you inside a story.",

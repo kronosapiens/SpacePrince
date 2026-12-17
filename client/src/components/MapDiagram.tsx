@@ -1,12 +1,13 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
-import { layoutNodes, eligibleNext, ROOT_NODE_ID } from "@/game/map-gen";
+import { layoutNodes, eligibleNext, ROOT_NODE_ID, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { nodeRuler } from "@/game/map-content";
+import { MAP_COPY } from "@/copy/map";
 import { HOUSES } from "@/data/houses";
 import { HouseCoin, romanHouse } from "@/components/HouseCoin";
 import { MapNodeCard, MapNodeCardSlot } from "@/components/MapNodeCard";
 import { NEUTRAL, PLANET_PRIMARY } from "@/svg/palette";
-import { FORTUNE_STYLE, HOUSE_BORDER, MAP_PADDING, NODE_GLOW, NODE_R, NODE_RING } from "@/svg/map-style";
+import { LOT_STYLE, MAP_PADDING, NODE_GLOW, NODE_R, NODE_RING } from "@/svg/map-style";
 import { hexagramPoints } from "@/svg/geometry";
 import type { MapState, PlanetName } from "@/game/types";
 
@@ -55,9 +56,6 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
     return raw.map((n) => ({ ...n, y: maxY - n.y }));
   }, [map.graph.nodes, bottomUp]);
 
-  // "Eligible" = nodes exactly 1 layer ahead of the current position
-  // (forward-only). Sibling nodes at the same layer aren't eligible — the
-  // player can't backtrack or step sideways.
   const eligible = useMemo(
     () => new Set(eligibleNext(map.graph, map.currentNodeId, map.visitedNodeIds)),
     [map.graph, map.currentNodeId, map.visitedNodeIds],
@@ -80,15 +78,16 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
   const w = maxX - minX;
   const h = maxY - minY;
 
-  // Resolve ruler color for a node.
+  // The Crossing is fixed, even on maps saved with a roll at the last node.
+  const contentAt = (id: string) => id === TERMINAL_NODE_ID ? { kind: "crossing" } as const : map.rolledNodes[id];
   const ruler = (id: string): PlanetName | null => {
-    const c = map.rolledNodes[id];
-    if (!c) return null;
+    const c = contentAt(id);
+    if (!c || c.kind === "crossing") return null;
     return c.kind === "narrative" ? HOUSES[c.house - 1]!.ruler : nodeRuler(c, unlockedPlanets);
   };
 
   const nodeColor = (id: string) => {
-    if (id === ROOT_NODE_ID) return NEUTRAL.gold;
+    if (id === ROOT_NODE_ID || id === TERMINAL_NODE_ID) return NEUTRAL.gold;
     const r = ruler(id);
     return r ? PLANET_PRIMARY[r] : NEUTRAL.bone;
   };
@@ -152,7 +151,7 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
 
   const haloDefs: JSX.Element[] = [];
   const nodeEls = positioned.map((n) => {
-    const content = map.rolledNodes[n.id];
+    const content = contentAt(n.id);
     const isCurrent = n.id === map.currentNodeId;
     const isEligible = eligible.has(n.id);
     const isTraversed = visited.has(n.id) && !isCurrent;
@@ -161,6 +160,9 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
     const color = nodeColor(n.id);
     const isNarrative = content?.kind === "narrative";
     const isRelational = content?.kind === "relational";
+    const isCrossing = content?.kind === "crossing";
+    const label = isCrossing ? MAP_COPY.kind.crossing
+      : isNarrative ? `House ${romanHouse(content.house)}` : `${r ?? "Planet"} encounter`;
     const selectNode = onSelectNode && isEligible
       ? () => onSelectNode(n.id)
       : undefined;
@@ -179,9 +181,11 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
       : isDistant ? TIER.background.opacity
       : 1; // current
 
-    // The Lot of Fortune marks the root of each map.
     const isFortune = n.id === ROOT_NODE_ID;
+    const isLot = isFortune || isCrossing;
     const strokeWidth = isCurrent ? 2.4 : isDistant ? TIER.background.stroke : 1.8;
+    // Inset the black rim by one gold band plus half the rim's own stroke.
+    const rimR = NODE_R + strokeWidth / 2 - LOT_STYLE.goldBand - LOT_STYLE.stroke / 2;
 
     // Halo gradient for clickable nodes: the breathing "you can go here" glow,
     // mirroring relational planets.
@@ -200,7 +204,7 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
         transform={`translate(${n.x}, ${n.y})`}
         role={isClickable ? "button" : undefined}
         tabIndex={isClickable ? 0 : undefined}
-        aria-label={isClickable ? isNarrative ? `House ${romanHouse(content.house)}` : `${r ?? "Planet"} encounter` : undefined}
+        aria-label={isClickable ? label : undefined}
         aria-pressed={isClickable ? pinnedId === n.id : undefined}
         onClick={selectNode ? (e) => { e.stopPropagation(); selectNode(); } : undefined}
         onKeyDown={selectNode ? (e) => {
@@ -248,26 +252,29 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
         ) : (
           <circle r={NODE_R}
             data-guide={`node-${n.id}`}
-            fill={isFortune ? color : "transparent"}
-            fillOpacity={isFortune ? op : 0}
+            fill={isLot ? color : "transparent"}
+            fillOpacity={op}
             stroke={color}
             strokeOpacity={op}
             strokeWidth={strokeWidth} />
         )}
-        {/* Dark cross and inner rim divide the solid gold Fortune disc. */}
-        {isFortune && (() => {
-          // Match the outside edge of the house's dark rim, leaving the same colored band.
-          const innerR = HOUSE_BORDER.rimR + (HOUSE_BORDER.stroke - FORTUNE_STYLE.stroke) / 2;
-          const d = innerR * Math.SQRT1_2;
-          return (
-            <g stroke={NEUTRAL.void} strokeOpacity={op} strokeWidth={FORTUNE_STYLE.stroke}
-              strokeLinecap="round" style={{ pointerEvents: "none" }}>
-              <circle r={innerR} fill="none" />
-              <line x1={-d} y1={-d} x2={d} y2={d} />
-              <line x1={-d} y1={d} x2={d} y2={-d} />
-            </g>
-          );
-        })()}
+        {isLot && (
+          <g fill="none" stroke={NEUTRAL.void} strokeOpacity={op} strokeWidth={LOT_STYLE.stroke}
+            strokeLinecap="round" pointerEvents="none">
+            <circle r={rimR} />
+            {isFortune ? (
+              <g transform="rotate(45)">
+                <line x1={-rimR} x2={rimR} />
+                <line y1={-rimR} y2={rimR} />
+              </g>
+            ) : (
+              <>
+                <circle r={LOT_STYLE.spiritRadius} />
+                <line y1={-rimR} y2={rimR} />
+              </>
+            )}
+          </g>
+        )}
         {isRelational && (() => {
           const fillOp = isCurrent ? 0.85 : op * 0.78;
           return (
@@ -287,7 +294,7 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
 
   // The card of the pinned node, or else of the one under the pointer or focus.
   const cardNode = positioned.find((n) => n.id === (pinnedId ?? indicatedNodeId) && eligible.has(n.id));
-  const cardContent = cardNode && map.rolledNodes[cardNode.id];
+  const cardContent = cardNode && contentAt(cardNode.id);
 
   return (
     <svg
@@ -296,14 +303,14 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
       viewBox={`${minX} ${minY} ${w} ${h}`}
       preserveAspectRatio="xMidYMid meet"
       style={{ width: "100%", height: "100%", ...style }}
-      role="img"
+      role={onSelectNode ? "group" : "img"}
       aria-label="Map"
     >
       <defs>{edgeDefs}{haloDefs}</defs>
       {edgeEls}
       {nodeEls}
       {onSelectNode && positioned.map((n) => {
-        const content = map.rolledNodes[n.id];
+        const content = contentAt(n.id);
         return eligible.has(n.id) && content ? <MapNodeCardSlot key={`slot-${n.id}`} node={n} content={content} /> : null;
       })}
       {cardNode && cardContent && (

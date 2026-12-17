@@ -78,7 +78,7 @@ if (!args["menus-only"]) for (const starting of [0, 32]) {
     const record = runTrial(trial, { ...policy, route(play, run, nodeIds) {
       const chosen = policy.route(play, run, nodeIds);
       routes.push({ map: run.mapsCompleted + 1, from: run.map.currentNodeId, chosen,
-        offered: nodeIds.map((nodeId) => ({ nodeId, content: run.map.rolledNodes[nodeId] })), ...snapshot(run) });
+        offered: nodeIds.map((nodeId) => ({ nodeId, content: run.map.rolledNodes[nodeId] ?? { kind: "crossing" } })), ...snapshot(run) });
       return chosen;
     } }, { startingLifetimeRelationalEncounterCount: starting });
     if ((index + 1) % 30 === 0) process.stderr.write(`Starting ${starting}: ${index + 1}/${trials.length}\n`);

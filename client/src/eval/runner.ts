@@ -5,12 +5,12 @@ import { UNLOCK_THRESHOLDS } from "@/game/data";
 import { encounterRuler } from "@/game/encounter";
 import { eligibleNext } from "@/game/map-gen";
 import { hashString, mulberry32 } from "@/game/rng";
-import { beginRun, enterNode, FIRST_MAP_SEED, isOver, MAPS_PER_RUN, rolloverMap, shouldRolloverMap } from "@/game/run";
+import { beginRun, enterNode, FIRST_MAP_SEED, isOver, MAPS_PER_RUN, rolloverMap, isAtCrossing } from "@/game/run";
 import { relationalTurnRng } from "@/game/turn";
 import { thresholdCrossedBy, unlockedPlanets } from "@/game/unlocks";
 import { princeReducer } from "@/state/prince-reducer";
 import type { Chart, RelationalEncounter, NarrativeEncounter, PlanetName, Polarity, Prince, Run } from "@/game/types";
-import { emptyRelationalTension, playEncounter, snapshot, type RelationalTension, type PlayContext, type Policy, type Snapshot, type Step, type Trial } from "./play";
+import { emptyRelationalTension, playCrossing, playEncounter, snapshot, type RelationalTension, type PlayContext, type Policy, type Snapshot, type Step, type Trial } from "./play";
 import { POLICIES } from "./policies";
 
 export interface RunSummary {
@@ -21,10 +21,10 @@ export interface RunSummary {
   tension: RunTension;
   endReason: "completion" | "combustion";
   mapsCompleted: number;
-  /** Where the run ended: the last encounter entered, and the last choice made in it. */
+  /** The final Crossing for completions, or the encounter where the run ended. */
   terminalMap: number;
   terminalNodeId: string;
-  terminalKind: "relational" | "narrative";
+  terminalKind: "relational" | "narrative" | "crossing";
   terminalScenarioId: string | null;
   terminalRuler: PlanetName | null;
   /** The final turn's planet and verb, or the narrative option and its chosen planet. */
@@ -38,7 +38,7 @@ export interface RunSummary {
   relationalEncounters: number;
   narrativeEncounters: number;
   relationalTurns: number;
-  /** Player planets combusted, counting each time a revived planet goes out again. */
+  /** Player planets combusted during encounters, counting each time a revived planet goes out again. */
   combustions: number;
   narrativeRevivals: number;
   verbs: Record<Polarity, number>;
@@ -51,13 +51,13 @@ export interface RunTension {
   relational: RelationalTension;
   entryTension: number; entryDeaths: number; entryWipes: number; entryWipeRescues: number;
   narrativeCreated: number; narrativeEased: number; narrativeRevivalRecovery: number; resolveGain: number;
-  unlockCapacity: number; capacityStart: number; capacityEnd: number;
+  crossingCapacity: number; unlockCapacity: number; capacityStart: number; capacityEnd: number;
 }
 
 export function emptyRunTension(): RunTension {
   return { relational: emptyRelationalTension(), entryTension: 0, entryDeaths: 0, entryWipes: 0, entryWipeRescues: 0,
     narrativeCreated: 0, narrativeEased: 0, narrativeRevivalRecovery: 0, resolveGain: 0,
-    unlockCapacity: 0, capacityStart: 0, capacityEnd: 0 };
+    crossingCapacity: 0, unlockCapacity: 0, capacityStart: 0, capacityEnd: 0 };
 }
 
 export interface RunTrialOptions {
@@ -109,15 +109,19 @@ export function runTrial(trial: Trial, policy: Policy = POLICIES[trial.strategy]
   let run = commit(beginRun(gameSeed, firstMap), "startRun");
   const steps: Step[] = [boundaryStep(run)];
   while (!isOver(run, chart, play.prince.numRelationalEncounters)) {
-    if (shouldRolloverMap(run, chart, play.prince.numRelationalEncounters)) {
-      run = commit(rolloverMap(run, mapSeed(gameSeed, run.mapsCompleted + 2)));
-      if (run.mapsCompleted < MAPS_PER_RUN) steps.push(boundaryStep(run));
-      continue;
-    }
     const { graph, currentNodeId, visitedNodeIds } = run.map;
     const nodeId = play.policy.route(play, run, eligibleNext(graph, currentNodeId, visitedNodeIds));
     const lifetimeBefore = play.prince.numRelationalEncounters, beforeEntry = run;
     run = commit(enterNode({ run, chart, nodeId, lifetimeRelationalEncounterCount: lifetimeBefore }));
+    if (isAtCrossing(run, chart, lifetimeBefore)) {
+      const draft = playCrossing(play.prince, run);
+      const after = snapshot(draft);
+      steps.push({ kind: "crossing", map: run.mapsCompleted + 1, lightDelta: draft.light - run.light,
+        capacityDelta: capacity(chart, after, lifetimeBefore) - capacity(chart, snapshot(run), lifetimeBefore), ...after });
+      run = commit(rolloverMap(draft, mapSeed(gameSeed, run.mapsCompleted + 2)));
+      if (run.mapsCompleted < MAPS_PER_RUN) steps.push(boundaryStep(run));
+      continue;
+    }
     const entry = entryStep(run, beforeEntry, chart, lifetimeBefore);
     steps.push(entry);
     run = playEncounter(play, run, (step) => steps.push(step), commit);
@@ -199,6 +203,9 @@ function summarize(steps: Step[], run: Run, prince: Prince, startingLifetimeRela
       tension.narrativeEased += step.tensionChange.eased;
       tension.narrativeRevivalRecovery += step.tensionChange.revivalRecovery;
       tension.resolveGain += step.tensionChange.resolveGain;
+    } else if (step.kind === "crossing") {
+      tension.crossingCapacity += step.capacityDelta;
+      entry = choice = undefined;
     } else if (step.kind === "unlock") {
       unlocks.push(step.planet);
       unlockRescues += +step.rescuedByUnlock;
@@ -207,18 +214,18 @@ function summarize(steps: Step[], run: Run, prince: Prince, startingLifetimeRela
     }
   }
   // A relational may end at entry, before any choice.
-  const last = entry!, final = choice;
+  const last = entry, final = choice;
   const endReason = run.mapsCompleted >= MAPS_PER_RUN ? "completion" : "combustion";
-  const fatal = (kind: "relational" | "narrative") => (endReason === "combustion" && last.encounter === kind ? 1 : 0);
+  const fatal = (kind: "relational" | "narrative") => last?.encounter === kind ? 1 : 0;
   return {
     startingLifetimeRelationalEncounterCount, finalLifetimeRelationalEncounterCount, unlocks, unlockRescues, tension,
     endReason,
     mapsCompleted: run.mapsCompleted,
-    terminalMap: last.map,
-    terminalNodeId: last.nodeId,
-    terminalKind: last.encounter,
-    terminalScenarioId: last.encounter === "narrative" ? last.scenarioId : null,
-    terminalRuler: last.encounter === "relational" ? last.ruler : null,
+    terminalMap: last?.map ?? MAPS_PER_RUN,
+    terminalNodeId: run.map.currentNodeId,
+    terminalKind: last?.encounter ?? "crossing",
+    terminalScenarioId: last?.encounter === "narrative" ? last.scenarioId : null,
+    terminalRuler: last?.encounter === "relational" ? last.ruler : null,
     lastPlanet: final?.kind === "turn" ? final.planet : final?.chosen ?? null,
     lastVerb: final?.kind === "turn" ? final.verb : null,
     lastOptionId: final?.kind === "narrative" ? final.optionId : null,

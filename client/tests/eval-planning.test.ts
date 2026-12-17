@@ -6,7 +6,7 @@ import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { beginRelationalEncounter } from "@/game/encounter";
 import { eligibleNext, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { hashString, mulberry32, pickWeighted } from "@/game/rng";
-import { beginRun, MAPS_PER_RUN } from "@/game/run";
+import { beginRun, FIRST_MAP_SEED, MAPS_PER_RUN, newMapState } from "@/game/run";
 import { relationalTurnRng } from "@/game/turn";
 import type { RelationalEncounter, Run, TurnLogEntry } from "@/game/types";
 import { createStubPrince } from "./fixtures";
@@ -176,7 +176,7 @@ describe("next-entry expectation", () => {
     expect(run).toEqual(before);
   });
 
-  it("does not charge unresolved encounters, already dead rosters, or a completed final map", () => {
+  it("does not charge unresolved encounters, already dead rosters, or a run with only the last Crossing left", () => {
     const { run, encounter, play } = leaf(6);
     const unchanged = { alive: 1, lit: 1, capacity: 6, light: 37 };
     encounter.resolved = false;
@@ -185,7 +185,8 @@ describe("next-entry expectation", () => {
     run.mapsCompleted = MAPS_PER_RUN;
     expect(entryLeafValue(run, play.prince.chart)).toEqual(unchanged);
     run.mapsCompleted = MAPS_PER_RUN - 1;
-    run.map.currentNodeId = TERMINAL_NODE_ID;
+    run.map = newMapState(FIRST_MAP_SEED);
+    run.map.currentNodeId = "6C";
     expect(entryLeafValue(run, play.prince.chart)).toEqual(unchanged);
     run.mapsCompleted = 0;
     run.state.Moon.tension = 120;
@@ -216,6 +217,7 @@ describe("planning route controls", () => {
       expect(POLICIES[name].route(context, run, ids)).toBe("2R");
     }
     expect(POLICIES["narrative-immediate"].route(context, run, ids)).toBe("3C");
+    expect(POLICIES["relational-immediate"].route(context, run, [TERMINAL_NODE_ID])).toBe(TERMINAL_NODE_ID);
     run.map.rolledNodes["3C"] = { kind: "relational", opponentSeed: 99 };
     expect(POLICIES["relational-immediate"].route(context, run, ids)).toBe("3C");
     expect(POLICIES["narrative-immediate"].route(context, run, ids)).toBe("3C");

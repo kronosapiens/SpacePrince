@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { playEncounter, type PlayContext } from "@/eval/play";
-import { beginRun, enterNode, isOver, newMapState, rolloverMap, shouldRolloverMap, FIRST_MAP_SEED, MAPS_PER_RUN } from "@/game/run";
+import { beginRun, enterNode, isOver, newMapState, rolloverMap, isAtCrossing, FIRST_MAP_SEED, MAPS_PER_RUN } from "@/game/run";
 import { houseSign } from "@/game/chart";
 import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
@@ -53,10 +53,10 @@ describe("Run loop integration", () => {
     expect(ratio).toBeLessThan(0.55);
   });
 
-  it("a new map pre-rolls content for every node except the root, deterministically", () => {
+  it("a new map pre-rolls encounters only between the entry and The Crossing", () => {
     const map = newMapState(123);
     for (const node of map.graph.nodes) {
-      if (node.id === ROOT_NODE_ID) {
+      if (node.id === ROOT_NODE_ID || node.id === TERMINAL_NODE_ID) {
         expect(map.rolledNodes[node.id]).toBeUndefined();
       } else {
         expect(map.rolledNodes[node.id]).toBeDefined();
@@ -65,14 +65,14 @@ describe("Run loop integration", () => {
     expect(newMapState(123).rolledNodes).toEqual(map.rolledNodes);
   });
 
-  it("the first map puts four relational encounters on every route, ruled Moon, Mercury, Venus, Moon", () => {
+  it("the first map puts the Moon, Mercury and Venus on every route to The Crossing", () => {
     const { graph, rolledNodes } = newMapState(FIRST_MAP_SEED);
     expect(graph.pattern).toEqual([1, 1, 1, 2, 2, 1, 1]);
     // Encounter n starts with n relational encounters completed; house scenes do not count.
-    expect(["2C", "3C", "6C", "7C"].map((id, completed) => {
+    expect(["2C", "3C", "6C"].map((id, completed) => {
       const content = rolledNodes[id]!;
       return content.kind === "relational" && seedRuler(content.opponentSeed, unlockedPlanets(completed));
-    })).toEqual(["Moon", "Mercury", "Venus", "Moon"]);
+    })).toEqual(["Moon", "Mercury", "Venus"]);
     expect(["4L", "4R", "5L", "5R"].map((id) => {
       const content = rolledNodes[id]!;
       return content.kind === "narrative" && content.house;
@@ -380,14 +380,28 @@ describe("Shared run transitions", () => {
     expect(current.map.outcomes[nodeId]).toMatchObject({ lightDelta: light, combusts: ["Moon", "Mercury", "Venus"] });
   });
 
-  it("rolls over only from the cleared terminal node, and full combustion ends the run first", () => {
-    const atExit: Run = { ...run, map: { ...run.map, currentNodeId: TERMINAL_NODE_ID } };
+  it("visits The Crossing without starting an encounter, even on a map with old terminal content", () => {
+    const legacy = structuredClone(run);
+    legacy.map.rolledNodes[TERMINAL_NODE_ID] = { kind: "relational", opponentSeed: 99 };
+    for (const before of [run, legacy]) {
+      const arrived = enter(before, TERMINAL_NODE_ID);
+      expect(arrived).toEqual({
+        ...before,
+        map: { ...before.map, currentNodeId: TERMINAL_NODE_ID, visitedNodeIds: [...before.map.visitedNodeIds, TERMINAL_NODE_ID] },
+      });
+      expect(isAtCrossing(arrived, prince.chart, prince.numRelationalEncounters)).toBe(true);
+    }
+  });
+
+  it("lets a saved terminal encounter finish before The Crossing and excludes ended runs", () => {
+    const atExit = enter(run, TERMINAL_NODE_ID);
     const spent: Run = { ...atExit, state: { ...atExit.state } };
     for (const p of PLANETS) spent.state[p] = { tension: getEffectiveStatsFromPlacement(prince.chart.planets[p]).resolve };
-    const rolls = (r: Run) => shouldRolloverMap(r, prince.chart, prince.numRelationalEncounters);
-    expect(rolls(run)).toBe(false);
-    expect(rolls(enter(run, TERMINAL_NODE_ID))).toBe(false);
-    expect(rolls(atExit)).toBe(true);
-    expect(rolls(spent)).toBe(false);
+    const atCrossing = (r: Run) => isAtCrossing(r, prince.chart, prince.numRelationalEncounters);
+    expect(atCrossing(run)).toBe(false);
+    expect(atCrossing({ ...atExit, encounter: enter(run, nodeOf("relational")).encounter })).toBe(false);
+    expect(atCrossing(atExit)).toBe(true);
+    expect(atCrossing(spent)).toBe(false);
+    expect(atCrossing({ ...atExit, mapsCompleted: MAPS_PER_RUN })).toBe(false);
   });
 });

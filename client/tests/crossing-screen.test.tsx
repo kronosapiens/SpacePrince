@@ -38,7 +38,7 @@ function mount(map = 3) {
   const onContinue = vi.fn();
   act(() => root.render(
     <PlayerChartLayout chart={prince.chart} className="crossing" unlockedPlanets={PLANETS}>
-      <Crossing prince={prince} arrival={run} onContinue={onContinue} />
+      <Crossing prince={prince} arrival={run} planets={PLANETS} onContinue={onContinue} />
     </PlayerChartLayout>
   ));
   return { run, onContinue };

@@ -67,7 +67,7 @@ export const TIMINGS = {
     /** A queued card over the map, such as a planet's introduction. */
     card: 1000,
   },
-  /** Crossing to the next map: the finished map fades out, then the next fades in. */
+  /** The Crossing fades out, then the map fades in. */
   crossing: {
     close: 500,
     arrive: 1000,
