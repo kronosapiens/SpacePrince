@@ -64,7 +64,7 @@ function finishOpening() {
 
 function setup(settleOpening = true, openingCounts?: { self: number; other: number; combust?: { side: "self" | "other"; planet: PlanetName }; amount?: number }, devAnimationControls = false) {
   const prince = createStubPrince();
-  const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+  const run = beginRun(42);
   const encounter = beginRelationalEncounter({ run, opponentSeed: 99, lifetimeRelationalEncounterCount: prince.numRelationalEncounters });
   encounter.sequence = ["Moon", "Mars"];
   encounter.opponentActions = ["Affliction", "Testimony"];

@@ -55,7 +55,7 @@ function press(selector: string, key: string, repeat = false) {
 }
 function setup() {
   const prince = createStubPrince();
-  const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+  const run = beginRun(42);
   prince.runs = [run];
   savePrince(prince);
   const next = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
@@ -67,7 +67,6 @@ describe("map feedback", () => {
   it.each(["Enter", " "])("pins a node's card on the first %j activation, ignoring key repeat, and travels from its button", (key) => {
     const { prince, map, unlocked, node, next } = setup();
     act(() => root.render(<GameTest path="/play" />));
-    if (container.querySelector(".necessity-opening")) act(() => vi.runOnlyPendingTimers());
     press(node, key, true);
     expect(cues()).toEqual([]);
     expect(container.querySelector(".map-node-card")).toBeNull();
@@ -91,7 +90,6 @@ describe("map feedback", () => {
     map.rolledNodes["2L"] = map.rolledNodes["2R"] = { kind: "narrative", house: 4 };
     savePrince(prince);
     act(() => root.render(<GameTest path="/play" />));
-    if (container.querySelector(".necessity-opening")) act(() => vi.runOnlyPendingTimers());
     const left = '[data-guide="node-2L"]';
     const pressed = (node: string) => get(node).closest('[role="button"]')!.getAttribute("aria-pressed");
     click(left);
@@ -113,7 +111,7 @@ describe("map feedback", () => {
 
   it("does not reopen the first map guide after a narrative-only encounter", () => {
     const prince = createStubPrince({ numRelationalEncounters: 0 });
-    const run = beginRun(prince.chart, 42, 0);
+    const run = beginRun(42);
     const nodeId = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
     run.map.currentNodeId = nodeId;
     run.map.visitedNodeIds.push(nodeId);

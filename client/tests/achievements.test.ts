@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { achievementBit, BRIGHTEST_STAR_LIGHT, MARK, type Achievement } from "@/data/achievements";
+import { getScenario } from "@/data/narrative-scenarios";
 import { blankSideState } from "@/game/chart";
 import { PLANETS } from "@/game/data";
-import { beginRelationalEncounter } from "@/game/encounter";
+import { beginNarrativeEncounter, beginRelationalEncounter } from "@/game/encounter";
 import { buildMapGraph, TERMINAL_NODE_ID } from "@/game/map-gen";
+import { resolveNarrative } from "@/game/narrative";
 import { getEffectiveStats } from "@/game/relational";
 import { beginRun, rolloverMap } from "@/game/run";
 import { resolveTurn } from "@/game/turn";
@@ -16,7 +18,7 @@ function game(count = 64) {
   let prince = createStubPrince({ numRelationalEncounters: count });
   const { chart } = prince;
   const start = () => {
-    prince = princeReducer(prince, { kind: "startRun", run: beginRun(chart, 42, prince.numRelationalEncounters) })!;
+    prince = princeReducer(prince, { kind: "startRun", run: beginRun(42) })!;
   };
   start();
   const run = () => prince.runs.at(-1)!;
@@ -26,8 +28,9 @@ function game(count = 64) {
   const other = () => beginRelationalEncounter({ run: run(), opponentSeed: 8, lifetimeRelationalEncounterCount: count });
   const earned = (id: Achievement["id"]) => !!(prince.achievements & achievementBit(id));
   return { chart, run, commit, start, other, earned,
+    get prince() { return prince; },
     increment() { prince = princeReducer(prince, { kind: "incrementRelationalEncounters" })!; },
-    cross() { commit(rolloverMap(run(), chart, PLANETS, 7)); },
+    cross() { commit(rolloverMap(run(), 7)); },
     dismiss() { prince = princeReducer(prince, { kind: "dismissAchievements" })!; },
     reload() { savePrince(prince); prince = loadPrince()!; },
   };
@@ -57,17 +60,20 @@ describe("earning marks", () => {
     expect(g.run().achievementProgress).toBeUndefined();
   });
 
-  it("counts planets lost on entry and recovered at the map boundary in The Last Ember", () => {
+  it("awards The Last Ember when paid healing restores the chart after a crossing", () => {
     const g = game();
     const state = blankSideState();
     for (const p of PLANETS.slice(1)) {
       state[p].tension = getEffectiveStats(g.chart, p).resolve;
-      g.chart.planets[p].base.luck = 120;
     }
     g.commit({ state, encounter: g.other() });
     expect(g.earned(MARK.lastEmber)).toBe(false);
     g.reload();
     g.cross();
+    expect(g.earned(MARK.lastEmber)).toBe(false);
+    const scenario = getScenario("house-03-gemini");
+    g.commit({ light: 120, encounter: beginNarrativeEncounter({ run: g.run(), house: 3, scenarioId: scenario.scenarioId }) });
+    g.commit(resolveNarrative(g.run(), g.prince, scenario, "joy", {})!);
     expect(g.earned(MARK.lastEmber)).toBe(true);
   });
 
@@ -119,7 +125,7 @@ describe("earning marks", () => {
     g.commit({ encounter });
     for (const p of PLANETS) {
       expect(g.earned(MARK.perfectAccord)).toBe(false);
-      g.commit(resolveTurn(g.run(), g.chart, p, "Affliction", () => 0)!.run);
+      g.commit(resolveTurn(g.run(), g.chart, p, "Affliction", () => 0.999)!.run);
     }
     expect(g.earned(MARK.perfectAccord)).toBe(true);
     expect(g.earned(MARK.sevenVoices)).toBe(true);

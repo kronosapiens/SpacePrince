@@ -11,14 +11,9 @@ export function remainingResolve(placement: PlanetPlacement, state: PlanetState)
   return getEffectiveStatsFromPlacement(placement).resolve - state.tension;
 }
 
-/**
- * Combustion is derived, never stored (STATE.md): tension caps at Resolve
- * and a planet combusts the moment it reaches it (MECHANICS.md §10),
- * so a planet is combusted exactly when its tension holds at its Resolve.
- * The one predicate every combusted-check goes through.
- */
+/** A planet goes dark at zero Health. */
 export function isCombusted(placement: PlanetPlacement, state: PlanetState): boolean {
-  return state.tension >= getEffectiveStatsFromPlacement(placement).resolve;
+  return remainingResolve(placement, state) <= 0;
 }
 
 /**
@@ -32,8 +27,8 @@ export function wouldCombust(
   state: PlanetState,
   amount: number,
 ): boolean {
-  if (amount <= 0 || isCombusted(placement, state)) return false;
-  return state.tension + amount >= getEffectiveStatsFromPlacement(placement).resolve;
+  const health = remainingResolve(placement, state);
+  return health > 0 && amount >= health;
 }
 
 /** The planets combusted in `after` but not in `before` — the diff the
@@ -44,11 +39,7 @@ export function newlyCombusted(chart: Chart, before: SideState, after: SideState
   );
 }
 
-/**
- * Uncombust (MECHANICS.md §10) — the only way back, and it never happens in
- * relational. The map-boundary fortune roll and the narrative uncombust rites both
- * land here: the planet returns at half its Resolve — back, but scarred.
- */
+/** Trading a stat in a house returns a planet at half Health. */
 export function uncombust(placement: PlanetPlacement, state: PlanetState): void {
   state.tension = getEffectiveStatsFromPlacement(placement).resolve / 2;
 }

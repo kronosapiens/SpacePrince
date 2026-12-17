@@ -50,7 +50,7 @@ afterEach(() => {
 
 function relational(turns = 1, count = 64) {
   const prince = createStubPrince({ numRelationalEncounters: count });
-  const run = beginRun(prince.chart, 42, count);
+  const run = beginRun(42);
   const encounter = beginRelationalEncounter({ run, opponentSeed: 99, lifetimeRelationalEncounterCount: count });
   encounter.sequence = Array.from({ length: turns }, () => "Moon");
   encounter.opponentActions = Array.from({ length: turns }, () => "Testimony");
@@ -64,7 +64,7 @@ function entryWipe(count: number) {
   const prince = createStubPrince({ numRelationalEncounters: count });
   prince.chart.planets.Moon.base.luck = 0;
   prince.chart.planets.Moon.buffs.luck = 0;
-  let run = beginRun(prince.chart, 42, count);
+  let run = beginRun(42);
   for (const planet of unlockedPlanets(count)) {
     run.state[planet].tension = getEffectiveStatsFromPlacement(prince.chart.planets[planet]).resolve;
   }
@@ -321,7 +321,7 @@ describe("encounter advancement", () => {
 
   it("takes a house choice with the guide open and drops the guide once it is made", () => {
     const prince = createStubPrince();
-    const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+    const run = beginRun(42);
     run.encounter = beginNarrativeEncounter({ run, house: 5, scenarioId: "house-05-scorpio" });
     run.mapsCompleted = 1;
     prince.runs = [run];
@@ -336,7 +336,7 @@ describe("encounter advancement", () => {
 
   it("keeps a house's scene after a choice and leaves on Continue once it has landed, without counting it", () => {
     const prince = createStubPrince({ numRelationalEncounters: 31 });
-    const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+    const run = beginRun(42);
     run.encounter = beginNarrativeEncounter({ run, house: 5, scenarioId: "house-05-scorpio" });
     run.mapsCompleted = 1;
     prince.runs = [run];

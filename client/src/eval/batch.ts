@@ -28,7 +28,7 @@ export function gameSeed(master: number, i: number, j: number): number {
 export const SEED_DERIVATIONS = {
   chart: "hashString(`${seed}_chart_${i}`) % 2**31; chart = seededChart(chartSeed)",
   game: "hashString(`${seed}_game_${i}_${j}`) % 2**31",
-  map1: "FIRST_MAP_SEED when the trial starts at lifetime count 0, else beginRun(chart, gameSeed): mulberry32(gameSeed) draws map 1's seed",
+  map1: "FIRST_MAP_SEED when the trial starts at lifetime count 0, else beginRun(gameSeed) draws map 1's seed with mulberry32(gameSeed)",
   maps2to7: "hashString(`${gameSeed}_map_${k}`) % 2**31",
   strategy: "mulberry32(hashString(`strategy_${chartSeed}_${gameSeed}_${strategy.replace(\"relational\", \"combat\")}_${strategySeed}`))",
   forecast: "hashString(`forecast_${chartSeed}_${gameSeed}_${strategySeed}_${map}_${nodeId}_${sample}`); arrival, ties and turns hash `${seed}_arrival|_ties|_turns`",

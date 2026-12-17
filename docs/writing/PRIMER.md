@@ -18,7 +18,8 @@ The foothold principle holds ([intent](../intent.md), "Audience and exposition")
 Spare, confident, unhurried: Space Prince explaining itself, not a textbook.
 Assumes no astrology.
 Introduces every term on first use.
-The framing names Light and none of the actions or stats; Damage, Heal and Health, and combustion and fortune, are taught later, in play.
+The framing names Light.
+The player learns Damage, Heal, Health and Fortune later, in play.
 
 ---
 

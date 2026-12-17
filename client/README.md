@@ -110,11 +110,11 @@ Key modules:
 - `relational.ts`: stats, the valence draw, direct exchange, the fortune roll (shared by resolution and projection)
 - `projections.ts`: preview deltas and projected Light, over the same beats the scorer reads
 - `score.ts`: Light by the encounter's ruler (`RULER_RULES`)
-- `combust.ts`: Health, combustion, uncombust
-- `necessity.ts`: relational-entry Necessity for both charts, from Fortune rolls
+- `combust.ts`: Health, planets going dark, and half-Health returns in houses
+- `necessity.ts`: relational-entry Necessity, one Fortune roll per lit fielded planet on each chart
 - `encounter.ts`: `beginRelationalEncounter`, `beginNarrativeEncounter`, `encounterRuler`
 - `narrative.ts`: scene context, targets, occupant terms (`withOccupants`), preview and resolve
-- `run.ts`: `beginRun`, map rollover, boundary revival, `isOver`
+- `run.ts`: `beginRun`, map rollover, `isOver`
 - `chart.ts` / `aspects.ts`: chart construction, the run chart with gains, aspect lookup
 - `map-gen.ts` / `map-content.ts`: the Sephirot graph and per-node content rolls
 - `unlocks.ts`: the Macrobian threshold ladder
@@ -173,7 +173,7 @@ pnpm eval:balance --seed 20261028 --charts 5 --runs 2 --strategies relational-im
 `capacity-12` and `two-turn-capacity-12` allow up to 12 less remaining capacity for additional Light while preserving the best available survival and lit-planet measures.
 They retain the original survival route forecasts; `two-turn-survival` uses those forecasts with no score allowance.
 `relational-two-turn-entry-aware` values completed encounters as if another relational encounter arrived before recovery, using the current Necessity and Fortune rules.
-That continuation omits intervening narratives and revival; it is a heuristic, not optimal play.
+That estimate omits intervening narratives and unlocks.
 Planning enumerates possible future announcements without inspecting live future draws.
 `aggressive` sends Damage every turn with the planet that leaves the Other the most tension, and `light-encounters` takes the `light` strategy's relational actions.
 Both route and choose house options as `survival` does, so a comparison between them measures what playing to the ruler is worth.

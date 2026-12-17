@@ -18,7 +18,7 @@ import { createStubPrince } from "./fixtures";
 describe("Run loop integration", () => {
   it("resolves a relational encounter and persists run state across turns", () => {
     const prince = createStubPrince({ seed: 7 });
-    const run = beginRun(prince.chart, 42);
+    const run = beginRun(42);
     const enc = beginRelationalEncounter({
       run,
       opponentSeed: 99,
@@ -93,7 +93,7 @@ describe("Run loop integration", () => {
   it("meets an Other whose ruler is the one the map showed for the node", () => {
     for (const count of [0, 1, 2, 4, 8, 16, 32]) {
       const prince = createStubPrince({ numRelationalEncounters: count });
-      const run = beginRun(prince.chart, 1_000 + count, count);
+      const run = beginRun(1_000 + count);
       const relationalNodes = Object.entries(run.map.rolledNodes).filter(([, content]) => content.kind === "relational");
       expect(relationalNodes.length).toBeGreaterThan(0);
       for (const [nodeId, content] of relationalNodes) {
@@ -111,7 +111,7 @@ describe("Run loop integration", () => {
       (seed) => seedRuler(seed, atEntry) !== seedRuler(seed, PLANETS),
     )!;
     const prince = createStubPrince({ numRelationalEncounters: 0 });
-    const run = beginRun(prince.chart, 42, 0);
+    const run = beginRun(42);
     const nodeId = Object.keys(run.map.rolledNodes)[0]!;
     run.map.rolledNodes[nodeId] = { kind: "relational", opponentSeed };
     const entered = enterNode({ run, chart: prince.chart, nodeId, lifetimeRelationalEncounterCount: 0 });
@@ -121,7 +121,7 @@ describe("Run loop integration", () => {
   });
 
   it("eligibleNext returns 1-edge neighbors at layer ≥ current, never backward", () => {
-    const run = beginRun(createStubPrince().chart, 17);
+    const run = beginRun(17);
     const startId = run.map.currentNodeId;
     const startLayer = run.map.graph.nodes.find((n) => n.id === startId)!.layer;
     const next = eligibleNext(run.map.graph, startId, run.map.visitedNodeIds);
@@ -133,7 +133,7 @@ describe("Run loop integration", () => {
   });
 
   it("eligibleNext excludes already-visited neighbors", () => {
-    const run = beginRun(createStubPrince().chart, 17);
+    const run = beginRun(17);
     const startId = run.map.currentNodeId;
     const firstNeighbor = eligibleNext(run.map.graph, startId, [])[0]!;
     // After "visiting" firstNeighbor, calling eligibleNext from it with a
@@ -144,7 +144,7 @@ describe("Run loop integration", () => {
   });
 
   it("relational length equals the map number; the opponent fields the player's tier (mirror)", () => {
-    const run = beginRun(createStubPrince().chart, 42);
+    const run = beginRun(42);
     const begin = (lifetimeRelationalEncounterCount: number, mapsCompleted = 0) =>
       beginRelationalEncounter({
         run: { ...run, mapsCompleted },
@@ -170,12 +170,11 @@ describe("Run loop integration", () => {
 
   it("a run ends by completion when the seventh map is finished", () => {
     const prince = createStubPrince({ seed: 3 });
-    const roster = unlockedPlanets(prince.numRelationalEncounters);
-    let r = beginRun(prince.chart, 9);
+    let r = beginRun(9);
     // Six rollovers: each archives the current map and begins a fresh one,
     // never ending the run.
     for (let i = 0; i < MAPS_PER_RUN - 1; i++) {
-      r = rolloverMap(r, prince.chart, roster, 100 + i);
+      r = rolloverMap(r, 100 + i);
       expect(isOver(r, prince.chart, prince.numRelationalEncounters)).toBe(false);
       expect(r.events).toHaveLength(i + 1);
       expect(r.mapsCompleted).toBe(i + 1);
@@ -183,7 +182,7 @@ describe("Run loop integration", () => {
     // On the seventh map now (events hold six). Completing it ends the run by
     // completion: the final map stays current and is NOT archived.
     const finalMap = r.map;
-    r = rolloverMap(r, prince.chart, roster, 999);
+    r = rolloverMap(r, 999);
     expect(isOver(r, prince.chart, prince.numRelationalEncounters)).toBe(true);
     expect(r.mapsCompleted).toBe(MAPS_PER_RUN);
     expect(r.events).toHaveLength(MAPS_PER_RUN - 1);
@@ -194,7 +193,7 @@ describe("Run loop integration", () => {
 
   it("isOver true iff every fielded player planet is combusted", () => {
     const prince = createStubPrince({ seed: 13 });
-    const run = beginRun(prince.chart, 1);
+    const run = beginRun(1);
     expect(isOver(run, prince.chart, prince.numRelationalEncounters)).toBe(false);
     const dead = { ...run, state: { ...run.state } };
     for (const p of PLANETS) {
@@ -206,7 +205,7 @@ describe("Run loop integration", () => {
 
 describe("Shared run transitions", () => {
   const prince = createStubPrince();
-  const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+  const run = beginRun(42);
   const nodeOf = (kind: NodeContent["kind"]) =>
     Object.keys(run.map.rolledNodes).find((id) => run.map.rolledNodes[id]!.kind === kind)!;
   const enter = (r: Run, nodeId: string, encounterIdSeed?: number) =>
@@ -225,7 +224,7 @@ describe("Shared run transitions", () => {
     );
 
     // Check every narrative node of a few runs against its actual house sign.
-    for (const r of [42, 43, 44].map((seed) => beginRun(prince.chart, seed, prince.numRelationalEncounters))) {
+    for (const r of [42, 43, 44].map((seed) => beginRun(seed))) {
       for (const [nodeId, content] of Object.entries(r.map.rolledNodes)) {
         if (content.kind !== "narrative") continue;
         const { house } = content;
@@ -341,7 +340,7 @@ describe("Shared run transitions", () => {
     expect(wounded).toEqual(before);
   });
 
-  it("records entry and later losses once, including planets whose opening Fortune rolls all succeeded", () => {
+  it("records entry and later losses once, including planets that passed their opening Fortune roll", () => {
     const chart = structuredClone(prince.chart);
     chart.planets.Moon.sign = "Aries";
     chart.planets.Mercury.sign = "Taurus";
@@ -352,7 +351,7 @@ describe("Shared run transitions", () => {
       chart.planets[planet].base.luck = 120;
       chart.planets[planet].buffs.luck = 0;
     }
-    const wounded = { ...beginRun(chart, 42, 2), mapsCompleted: 2 };
+    const wounded = { ...beginRun(42), mapsCompleted: 2 };
     wounded.state.Moon.tension = getEffectiveStatsFromPlacement(chart.planets.Moon).resolve - 1;
     const nodeId = Object.keys(wounded.map.rolledNodes).find((id) => wounded.map.rolledNodes[id]!.kind === "relational")!;
     let current = enterNode({ run: wounded, chart, nodeId, lifetimeRelationalEncounterCount: 2 });

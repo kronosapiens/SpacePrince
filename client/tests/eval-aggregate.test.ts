@@ -12,7 +12,7 @@ function row(strategy: Strategy, chartSeed: number, gameSeed: number, maps: numb
     endReason: maps === 7 ? "completion" : "combustion", mapsCompleted: maps, terminalMap: Math.min(maps + 1, 7),
     terminalNodeId: "5C", terminalKind: "relational", terminalScenarioId: null, terminalRuler: "Moon",
     lastPlanet: "Moon", lastVerb: "Affliction", lastOptionId: null,
-    light, achievements: 0, relationalEncounters: 0, narrativeEncounters: 0, relationalTurns: 0, combustions: 0, boundaryRevivals: 0,
+    light, achievements: 0, relationalEncounters: 0, narrativeEncounters: 0, relationalTurns: 0, combustions: 0,
     narrativeRevivals: 0, verbs: { Affliction: 0, Testimony: 0 }, narrativeOptions: {},
     ...more,
   };
@@ -24,7 +24,7 @@ const rows = [
   // Combusted during a relational encounter against a Mars-ruled chart.
   row("random", 1, 11, 2, 100, {
     terminalNodeId: "3L", terminalRuler: "Mars", lastPlanet: "Sun", lastVerb: "Testimony",
-    relationalEncounters: 4, narrativeEncounters: 2, relationalTurns: 6, combustions: 7, boundaryRevivals: 1,
+    relationalEncounters: 4, narrativeEncounters: 2, relationalTurns: 6, combustions: 7,
     verbs: { Affliction: 4, Testimony: 2 }, narrativeOptions: { "song/finish": 1, "song/sleep": 1 },
   }),
   // Combusted by its own narrative choice, which is not counted as survived.
@@ -87,7 +87,7 @@ describe("balance aggregation", () => {
     // Sums over random's four runs, divided by four.
     expect(random!.perRun).toEqual({
       relationalSurvived: 6.5, narrativeSurvived: 3.75, relationalTurns: 2.25, narrativeTurns: 1.5,
-      combustions: 3.5, boundaryRevivals: 0.25, narrativeRevivals: 0.25,
+      combustions: 3.5, narrativeRevivals: 0.25,
     });
     expect(random!.verbs).toEqual({ Affliction: 5, Testimony: 4 });
     expect(survival!.completedRuns).toEqual({ runs: 3, relationalSurvived: 18, narrativeSurvived: 12 });

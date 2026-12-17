@@ -64,7 +64,7 @@ export function spawnMap(opts: SpawnOpts = {}): Prince {
   // Relational encounter length rides the map number (MECHANICS §11.1); park the spawn on a
   // random mid-run map so encounters entered from here exercise every length.
   const mapsCompleted = Math.floor(mulberry32(hashString(`${seed}_map`))() * MAPS_PER_RUN);
-  const base = { ...beginRun(devPlayerChart(seed), seed, tier), mapsCompleted };
+  const base = { ...beginRun(seed), mapsCompleted };
   // Park the player partway through a rolled map (never on the terminal).
   const map = walkMap(seed, false);
   const run: Run = {
@@ -83,7 +83,7 @@ export function spawnRelational(opts: SpawnOpts = {}): Prince {
   // Relational encounter length rides the map number (MECHANICS §11.1); park the spawn on a
   // random mid-run map so every length gets exercised.
   const mapsCompleted = Math.floor(mulberry32(hashString(`${seed}_map`))() * MAPS_PER_RUN);
-  const base = { ...beginRun(devPlayerChart(seed), seed, tier), mapsCompleted };
+  const base = { ...beginRun(seed), mapsCompleted };
   const fresh = beginRelationalEncounter({ run: base, opponentSeed: seed, lifetimeRelationalEncounterCount: tier });
   // Mid-fight: a random turn and lived-in boards. Keep the opponent's acting
   // planet alive so the seam reads a real "their turn".
@@ -112,7 +112,7 @@ export function spawnNarrative(opts: SpawnOpts = {}): Prince {
   const tier = opts.tier ?? DEFAULT_TIER;
   const fielded = unlockedPlanets(tier);
   const chart = devPlayerChart(seed);
-  const base = beginRun(chart, seed, tier);
+  const base = beginRun(seed);
   const rng = mulberry32(seed);
   const house = opts.house ?? 1 + Math.floor(rng() * 12);
   const scenario = pickScenario(house, houseSign(chart, house), [], rng);
@@ -191,7 +191,7 @@ function devPrince(seed: number, tier = DEFAULT_TIER, run: Run): Prince {
   const history = Array.from({ length: 8 + Math.floor(rng() * 73) }, (_, index): Run => {
     const pastSeed = hashString(`${seed}_history_${index}`);
     return {
-      ...beginRun(devPlayerChart(seed), pastSeed, tier),
+      ...beginRun(pastSeed),
       map: walkMap(pastSeed, true),
       mapsCompleted: MAPS_PER_RUN,
       // Sample doublings to expose both faint and bright stars in the preview.

@@ -44,7 +44,7 @@ describe("Prince storage", () => {
 
   it("restores an unresolved scene and keeps a resolved result from applying twice", () => {
     const prince = createStubPrince();
-    const run = beginRun(prince.chart, 7, prince.numRelationalEncounters);
+    const run = beginRun(7);
     const scenario = getScenario("house-02-leo");
     run.state.Moon.tension = 0;
     run.encounter = beginNarrativeEncounter({ run, house: 2, scenarioId: scenario.scenarioId });
@@ -63,7 +63,7 @@ describe("Prince storage", () => {
 
   it("rebuilds saved player and opponent stats without changing run progress", () => {
     const prince = createStubPrince();
-    const run = beginRun(prince.chart, 7, prince.numRelationalEncounters);
+    const run = beginRun(7);
     run.light = 72;
     run.state.Moon.tension = 24;
     run.encounter = beginRelationalEncounter({
@@ -86,7 +86,7 @@ describe("Prince storage", () => {
 
   it("caps saved tension at the current Resolve on both charts", () => {
     const prince = createStubPrince();
-    const run = beginRun(prince.chart, 7, prince.numRelationalEncounters);
+    const run = beginRun(7);
     run.light = 72;
     const encounter = beginRelationalEncounter({
       run, opponentSeed: 8, lifetimeRelationalEncounterCount: prince.numRelationalEncounters,
@@ -109,8 +109,8 @@ describe("Prince storage", () => {
 
   it("round-trips historical and active Light state", () => {
     const prince = createStubPrince();
-    const historical = { ...beginRun(prince.chart, 6), light: 36, mapsCompleted: MAPS_PER_RUN };
-    const active = { ...beginRun(prince.chart, 7), light: 72 };
+    const historical = { ...beginRun(6), light: 36, mapsCompleted: MAPS_PER_RUN };
+    const active = { ...beginRun(7), light: 72 };
     prince.runs = [historical, active];
     prince.achievements |= achievementBit(MARK.firstSteps) | achievementBit(MARK.farShore);
 

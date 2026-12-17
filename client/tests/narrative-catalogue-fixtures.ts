@@ -10,7 +10,7 @@ import { unlockedPlanets } from "@/game/unlocks";
 import { createStubPrince } from "./fixtures";
 
 export const BASE_PRINCE = createStubPrince();
-const BASE_RUN = beginRun(BASE_PRINCE.chart, 42, 64);
+const BASE_RUN = beginRun(42);
 export type Occupancy = "empty" | "favorable" | "adverse" | "neutral" | "balanced";
 export type Condition = "clean" | "injured" | "near combustion" | "one lit";
 

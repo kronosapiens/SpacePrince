@@ -44,7 +44,7 @@ afterEach(() => {
 
 function mount(screen: "title" | "map") {
   const prince = createStubPrince();
-  const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+  const run = beginRun(42);
   run.state.Moon.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve;
   prince.runs = [run];
   savePrince(prince);
@@ -69,14 +69,9 @@ function input(selector: string, value: string) {
   });
 }
 
-function finishOpening() {
-  if (container.querySelector(".necessity-opening")) act(() => vi.runOnlyPendingTimers());
-  expect(container.querySelector(".necessity-opening")).toBeNull();
-}
-
 function finishedMap(mapsCompleted: number) {
   const prince = createStubPrince();
-  const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+  const run = beginRun(42);
   run.mapsCompleted = mapsCompleted;
   prince.achievements |= achievementBit(MARK.firstSteps);
   run.map.currentNodeId = TERMINAL_NODE_ID;
@@ -97,44 +92,9 @@ function planetPositions() {
 }
 
 describe("entry screens", () => {
-  it("finishes map revival before allowing travel and study", () => {
-    const prince = createStubPrince();
-    const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
-    run.state.Moon.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve / 2;
-    run.map.boundary = { uncombusts: [{ planet: "Moon", chance: 0.5, success: true }], necessity: [] };
-    prince.runs = [run];
-    savePrince(prince);
-    act(() => root.render(<GameTest path="/play" />));
-    const next = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
-    const node = `[data-guide="node-${next}"]`;
-
-    expect(container.querySelector(".map-boundary")).toBeNull();
-    act(() => vi.advanceTimersByTime(TIMINGS.crossing.arrive));
-    expect(element(".chart-layout-chart .necessity-opening").textContent).toBe("");
-    expect(container.querySelector(".necessity-revival")).not.toBeNull();
-    expect(container.querySelector(".necessity-accent")).toBeNull();
-    expect(container.querySelector(".necessity-arc")).toBeNull();
-    expect(element('[data-guide="map"]').querySelector('[role="button"]')).toBeNull();
-    click(element(node));
-    act(() => element(node).dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })));
-    expect(container.querySelector(".necessity-opening")).not.toBeNull();
-    expect(loadPrince()).toEqual(prince);
-
-    finishOpening();
-    expect(element(node).closest('[role="button"]')).not.toBeNull();
-    expect(loadPrince()).toEqual(prince);
-    click(element('[data-guide="planet-self-moon"]'));
-    click(element('[aria-label="Study Moon"]'));
-    expect(element(".ps-study").textContent).not.toContain("Necessity");
-    click(element(node));
-    click(element(".map-node-card .ps-action"));
-    expect(loadPrince()!.runs[0]!.map.currentNodeId).toBe(next);
-    expect(loadPrince()!.runs[0]!.encounter).not.toBeNull();
-  });
-
   it("holds travel until a planet introduction earned on the way opens, a moment after the map", () => {
     const prince = createStubPrince({ numRelationalEncounters: 0 });
-    const run = beginRun(prince.chart, 42, 0);
+    const run = beginRun(42);
     run.encounter = { ...beginRelationalEncounter({ run, opponentSeed: 99, lifetimeRelationalEncounterCount: 0 }), resolved: true, turnIndex: 1 };
     // Past the first map, so no first-visit guide opens.
     run.mapsCompleted = 1;
@@ -221,10 +181,8 @@ describe("entry screens", () => {
     expect(minted.runs).toHaveLength(1);
     const first = minted.runs[0]!;
     expect(first.map.seed).toBe(FIRST_MAP_SEED);
-    expect(first.state).toEqual(beginRun(minted.chart, first.seed, minted.numRelationalEncounters).state);
+    expect(first.state).toEqual(beginRun(first.seed).state);
     expect(first.state.Moon.tension).toBe(0);
-    expect(first.map.boundary!.necessity).toEqual([]);
-    expect(container.querySelector(".map-boundary")).toBeNull();
     expect(container.querySelector(".map-screen .chart-svg .necessity-opening")).toBeNull();
     expect(container.querySelector(".necessity-title")).toBeNull();
     // A new Prince's first map opens its guide by itself, a moment after arriving.
@@ -233,7 +191,6 @@ describe("entry screens", () => {
     expect(document.querySelector(".guide-overlay")!.getAttribute("aria-label")).toBe("Choose where to go next");
     click(document.querySelector(".guide-close")!);
     expect(document.querySelector(".guide-overlay")).toBeNull();
-    finishOpening();
     click(element('[role="button"][aria-label="Moon"]'));
     expect(element(".ps-name").textContent).toContain("MOON");
   });
@@ -245,7 +202,6 @@ describe("entry screens", () => {
     click(element(".begin-btn"));
     act(() => vi.advanceTimersByTime(TIMINGS.mint.titleFade));
     expect(element(".map-screen .chart-svg")).toBe(chart);
-    finishOpening();
     expect(element(".ps-name").textContent).toContain("MOON");
   });
 
@@ -275,7 +231,6 @@ describe("entry screens", () => {
 
   it("inspects knocked-out planets safely and enters a route on its first click", () => {
     const prince = mount("map");
-    finishOpening();
     act(() => element('[role="button"][aria-label="Moon"]').dispatchEvent(
       new KeyboardEvent("keydown", { key: " ", bubbles: true }),
     ));
@@ -300,7 +255,7 @@ describe("entry screens", () => {
 
   it("keeps a combusted run inspectable on a passive map and starts again on the same Prince", () => {
     const prince = createStubPrince();
-    const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+    const run = beginRun(42);
     for (const planet of PLANETS) {
       run.state[planet].tension = getEffectiveStatsFromPlacement(prince.chart.planets[planet]).resolve;
     }
@@ -318,7 +273,6 @@ describe("entry screens", () => {
     const node = element(`[data-guide="node-${next}"]`);
     click(node);
     expect(loadPrince()).toEqual(prince);
-    finishOpening();
     click(element('[role="button"][aria-label="Moon"]'));
     expect(element(".ps-ratio").textContent).toBe(`Health0/${getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve}`);
 
@@ -331,11 +285,9 @@ describe("entry screens", () => {
     expect(restarted.runs[0]).toEqual(run);
     const fresh = restarted.runs[1]!;
     expect(fresh.map.seed).not.toBe(FIRST_MAP_SEED);
-    expect(fresh.state).toEqual(beginRun(prince.chart, fresh.seed, prince.numRelationalEncounters).state);
+    expect(fresh.state).toEqual(beginRun(fresh.seed).state);
     expect(fresh.state.Moon.tension).toBe(0);
     expect(container.querySelector(".necessity-opening")).toBeNull();
-    expect(element('[data-guide="map"]').querySelector('[role="button"]')).not.toBeNull();
-    finishOpening();
     expect(restarted.runs[1]!.light).toBe(0);
     expect(container.querySelector(".begin-btn")).toBeNull();
     expect(element(".map-index-v").textContent).toBe("I");
@@ -431,8 +383,11 @@ describe("entry screens", () => {
     unchanged();
   });
 
-  it("crosses once, after the finished map closes, and the next map arrives with its numeral", () => {
+  it("crosses once after the map closes, keeping planets at zero Health and allowing immediate travel", () => {
     const { prince, run } = finishedMap(0);
+    const health = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve;
+    run.state.Moon.tension = health;
+    run.gains.Moon.luck = 120;
     play(prince);
     vi.mocked(playUISound).mockClear();
     click(element(".begin-btn"));
@@ -447,44 +402,21 @@ describe("entry screens", () => {
     const crossed = loadPrince()!.runs[0]!;
     expect(crossed.mapsCompleted).toBe(1);
     expect(crossed.map.id).not.toBe(run.map.id);
+    expect(crossed.state).toEqual(run.state);
+    expect(container.querySelector(".necessity-opening")).toBeNull();
     expect(element(".map-index-v").textContent).toBe("II");
     expect(element(".map-content").classList).toContain("anim-crossing-arrive");
     expect(container.querySelector(".begin-btn")).toBeNull();
-    // No planet returns, so nothing is held.
     expect(element('[data-guide="map"]').querySelector('[role="button"]')).not.toBeNull();
     act(() => vi.advanceTimersByTime(60_000));
     expect(loadPrince()!.runs[0]).toEqual(crossed);
-  });
-
-  it("keeps a returning planet combusted until the next map has arrived, then returns it", () => {
-    const { prince, run } = finishedMap(1);
-    const resolve = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve;
-    run.state.Moon.tension = resolve;
-    // Fortune of 120 or more makes the Moon's return certain.
-    run.gains.Moon.luck = 120;
-    play(prince);
-    const moonCombusted = () => !!container.querySelector('.anim-combust > [data-guide="planet-self-moon"]');
-    const travel = () => element('[data-guide="map"]').querySelector('[role="button"]');
-    expect(moonCombusted()).toBe(true);
-    click(element(".begin-btn"));
-    act(() => vi.advanceTimersByTime(TIMINGS.crossing.close));
-    expect(loadPrince()!.runs[0]!.state.Moon.tension).toBe(resolve / 2);
-
-    expect(element(".map-index-v").textContent).toBe("III");
-    act(() => vi.advanceTimersByTime(TIMINGS.crossing.arrive - 1));
-    expect(moonCombusted()).toBe(true);
-    expect(container.querySelector(".necessity-revival")).toBeNull();
-    expect(travel()).toBeNull();
-    act(() => vi.advanceTimersByTime(1));
-    expect(container.querySelector(".necessity-revival")).not.toBeNull();
-    act(() => vi.advanceTimersByTime(TIMINGS.necessity.revival));
-    expect(moonCombusted()).toBe(false);
-    expect(travel()).not.toBeNull();
+    click(element('[data-guide="planet-self-moon"]'));
+    expect(element(".ps-ratio").textContent).toBe(`Health0/${health}`);
   });
 
   it("shows the run's Light on the map", () => {
     const prince = createStubPrince();
-    const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+    const run = beginRun(42);
     run.light = 96;
     prince.runs = [run];
     play(prince);

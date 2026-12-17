@@ -34,7 +34,7 @@ export function MapScreen() {
   const rolloverMap = useRolloverMap();
   const startRun = useStartRun();
   const { setActive } = useActivePlanet();
-  const { guideOpen, setGuideOpen, openingActive } = useOutletContext<GameLayoutContext>();
+  const { guideOpen, setGuideOpen, cardWaiting } = useOutletContext<GameLayoutContext>();
   const { current: card, enqueueCard } = useInfoCards();
   const [crossing, setCrossing] = useState<"close" | "arrive" | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
@@ -44,7 +44,7 @@ export function MapScreen() {
   // A finished map other than the seventh stays until the player crosses.
   const waiting = finished && !lastMap;
   const openGuide = useCallback(() => setGuideOpen(true), [setGuideOpen]);
-  useFirstGuide("map", !openingActive, openGuide);
+  useFirstGuide("map", !cardWaiting, openGuide);
 
   const settings = loadDevSettings();
   const playerUnlocked = useMemo(
@@ -69,7 +69,7 @@ export function MapScreen() {
   }, [princeRuler]);
 
   // Travel waits on the player: a reachable node's card can be pinned and entered.
-  const travelling = !runOver && !openingActive;
+  const travelling = !runOver && !cardWaiting;
   const pinnedNodeId = travelling ? pinned : null;
   const pinNode = useCallback((nodeId: string | null) => {
     playUISound(nodeId ? "select" : "dismiss");
@@ -106,22 +106,20 @@ export function MapScreen() {
 
   // The seventh map ends the run in place, and queues the card its star arrives on.
   useEffect(() => {
-    if (!run || !prince || !finished || !lastMap) return;
-    rolloverMap(run, prince.chart, playerUnlocked);
+    if (!run || !finished || !lastMap) return;
+    rolloverMap(run);
     enqueueCard({ kind: "prince", runId: run.id });
-  }, [run, prince, finished, lastMap, playerUnlocked, rolloverMap, enqueueCard]);
+  }, [run, finished, lastMap, rolloverMap, enqueueCard]);
 
   useEffect(() => {
-    if (crossing !== "close" || !run || !prince) return;
+    if (crossing !== "close" || !run) return;
     const delay = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? 0 : timings().crossing.close;
     const timer = window.setTimeout(() => {
-      // The chart + fielded roster cross the map boundary (MECHANICS §11.3):
-      // uncombust rolls, seeded by the new map.
-      rolloverMap(run, prince.chart, playerUnlocked);
+      rolloverMap(run);
       setCrossing("arrive");
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [crossing, run, prince, playerUnlocked, rolloverMap]);
+  }, [crossing, run, rolloverMap]);
 
   if (!prince || !run) return null;
 
@@ -144,14 +142,14 @@ export function MapScreen() {
       {!runOver && !waiting && (
         <MapGuide
           open={guideOpen}
-          choosing={!openingActive}
+          choosing={!cardWaiting}
           pinned={pinnedNodeId}
           map={run.map}
           onOpen={openGuide}
           onClose={() => setGuideOpen(false)}
         />
       )}
-      {!guideOpen && !openingActive && !runOver && !waiting && (
+      {!guideOpen && travelling && !waiting && (
         <Instruction text={INSTRUCTION.map.node} />
       )}
       <div className={`map-content ${motion}`} onClick={pinnedNodeId ? () => pinNode(null) : undefined}>
@@ -171,7 +169,7 @@ export function MapScreen() {
       {/* Light holds still through a crossing; only Continue leaves with the map. */}
       <LightStack className="anim-surface-in" light={run.light}>
         {waiting && (
-          <BeginButton className={crossing === "close" ? "anim-crossing-close" : ""} onClick={cross} disabled={openingActive}>
+          <BeginButton className={crossing === "close" ? "anim-crossing-close" : ""} onClick={cross} disabled={cardWaiting}>
             {MAP_COPY.continue}
           </BeginButton>
         )}

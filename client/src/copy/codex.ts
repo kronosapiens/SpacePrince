@@ -3,7 +3,7 @@
  *  Register: PRIMER.md "Voice" — spare, confident, unhurried; assumes no
  *  astrology; not a textbook. `paragraphs` give the traditional meaning,
  *  drawn from docs/research/ASTROLOGY.md (eras and attributions as it gives
- *  them) and, for affliction, testimony and combustion, from the common
+ *  them) and, for affliction and testimony, from the common
  *  traditional usage; `inPlay` appears only where the game really uses the
  *  concept, accurate to MECHANICS.md and client/src/game. Vocabulary per the
  *  copy/help.ts header: encounter / self / other; the names Damage, Heal,
@@ -250,8 +250,8 @@ export const CODEX: CodexGroup[] = [
         paragraphs: [
           "A planet is afflicted when something harms it — the malefics Mars and Saturn, a hard aspect from them, or standing too near the Sun. An afflicted planet struggles to deliver what it signifies.",
         ],
-        inPlay: "Damage is drawn from this: a planet damages another, wearing down its Health. The arc around each planet shows its Health.",
-        see: ["testimony", "combustion"],
+        inPlay: "Damage wears down the Health shown by a planet’s arc. At zero Health the planet goes dark and cannot act.",
+        see: ["testimony"],
       },
       {
         id: "testimony",
@@ -259,17 +259,8 @@ export const CODEX: CodexGroup[] = [
         paragraphs: [
           "A planet testifies to a matter when it bears witness to it — aspecting it, ruling it, lending it strength. The more testimony a matter gathers, the surer its outcome.",
         ],
-        inPlay: "Heal is drawn from this: a planet heals another, restoring its Health. It defends a planet, but never brings back one that has combusted.",
-        see: ["affliction", "combustion"],
-      },
-      {
-        id: "combustion",
-        term: "Combustion",
-        paragraphs: [
-          "A planet too close to the Sun is combust — its light overwhelmed, unable to show itself or act. The tradition counted it among the worst conditions a planet could suffer.",
-        ],
-        inPlay: "A planet combusts when it runs out of Health, and goes dark. It can return between maps on a roll of its Fortune, or be called back in a house — at half Health.",
-        see: ["affliction", "testimony"],
+        inPlay: "In a relational encounter, Heal restores Health to a lit planet. In a house, you can spend Light to heal a planet even from zero Health.",
+        see: ["affliction"],
       },
     ],
   },

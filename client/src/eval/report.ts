@@ -97,10 +97,10 @@ export function renderReport(agg: Aggregates, ctx: ReportContext): string {
     "## Per run (means)",
     "",
     table(
-      ["Strategy", "Relational survived", "Narrative survived", "Relational turns", "Narrative turns", "Player planets combusted", "Boundary revivals", "Narrative revivals", "Afflict share"],
+      ["Strategy", "Relational survived", "Narrative survived", "Relational turns", "Narrative turns", "Planets reaching zero Health", "Planets healed from zero in houses", "Afflict share"],
       ss.map((s) => [
         s.strategy, two(s.perRun.relationalSurvived), two(s.perRun.narrativeSurvived), two(s.perRun.relationalTurns), two(s.perRun.narrativeTurns),
-        two(s.perRun.combustions), two(s.perRun.boundaryRevivals), two(s.perRun.narrativeRevivals),
+        two(s.perRun.combustions), two(s.perRun.narrativeRevivals),
         pct(s.verbs.Affliction / (s.verbs.Affliction + s.verbs.Testimony)),
       ]),
     ),
@@ -117,12 +117,13 @@ export function renderReport(agg: Aggregates, ctx: ReportContext): string {
     "",
     "## Recovery and unlocks (means per run)",
     "",
-    "Narrative tension created and eased are net changes per planet within each choice; revival recovery and Resolve gains are separate sources of capacity.",
-    "Final capacity equals starting capacity minus entry tension and relational/narrative tension created, plus relational/narrative tension eased, revival recovery, Resolve gains, and capacity unlocked.",
+    "House choices record the net change in tension for each planet, splitting healing by the planet's starting Health.",
+    "To calculate final capacity, subtract entry tension and all tension created from starting capacity.",
+    "Add back all tension eased, Resolve gains and unlocked capacity.",
     table(
-      ["Strategy", "Narrative tension created", "Narrative tension eased", "Revival recovery", "Resolve gains", "Unlocked capacity", "Unlocks", "Unlock rescues", "Starting capacity", "Final capacity"],
+      ["Strategy", "House tension created", "House tension eased above zero Health", "House tension eased at zero Health", "Resolve gains", "Unlocked capacity", "Unlocks", "Unlock rescues", "Starting capacity", "Final capacity"],
       ss.map(({ strategy, tension: t, progression: u }) => [strategy, two(t.narrativeCreated), two(t.narrativeEased),
-        two(t.boundaryRevivalRecovery + t.narrativeRevivalRecovery), two(t.resolveGain), two(t.unlockCapacity),
+        two(t.narrativeRevivalRecovery), two(t.resolveGain), two(t.unlockCapacity),
         two(u.unlocks), two(u.unlockRescues), two(t.capacityStart), two(t.capacityEnd)]),
     ),
     "",
@@ -134,7 +135,7 @@ export function renderReport(agg: Aggregates, ctx: ReportContext): string {
         [strategy, c.runs, ...(c.runs ? [two(c.relationalSurvived), two(c.narrativeSurvived)] : ["—", "—"])]),
     ),
     "",
-    "## Runs ending by combustion",
+    "## Runs ending with every planet at zero Health",
     "",
     table(
       ["Strategy", "Runs", "Maps", "Nodes", "Kinds", "Last encounters", "Last choices"],
@@ -167,7 +168,7 @@ export function renderReport(agg: Aggregates, ctx: ReportContext): string {
     `Regenerate one with \`pnpm -s eval:balance --replay <id>${options.startingLifetimeRelationalEncounterCount === undefined ? "" : ` --starting-encounters ${startingCount}`}\`.`,
     "",
     table(["Trials", "Ids"], [
-      ...agg.replays.failures.map((f) => [`${f.strategy} combusting at ${f.node}`, f.trials.join(", ")]),
+      ...agg.replays.failures.map((f) => [`${f.strategy} ending at ${f.node}`, f.trials.join(", ")]),
       ["Widest disagreements (best / worst)", agg.replays.disagreements.map((d) => `${d.best} / ${d.worst} (${d.spread} maps)`).join("; ") || "—"],
       ["Random completions", agg.replays.randomCompletions.join(", ") || "—"],
     ]),

@@ -32,14 +32,14 @@ Under whole-sign houses the Ascendant's sign falls on I and each later sign on t
 - **The planets in the house** are the unlocked planets whose natal sign is the house's sign.
   Their dignity in that sign makes the terms better or worse, and changes nothing at an angle ([ENCOUNTERS.md §5](ENCOUNTERS.md#5-planets-in-the-house)).
   Scenes are written to work with any planet in the house, or none.
-  Dignity is not an input to relational encounters ([MECHANICS.md §10](MECHANICS.md#10-combustion)).
+  Dignity is not an input to relational encounters ([MECHANICS.md §10](MECHANICS.md#10-health-and-recovery)).
 
 ## 3. What the run supplies
 
 The run's state decides which options can be taken, and by which planets.
 
-- **Tension** decides who can be restored, and how near a planet is to combusting from tension taken.
-- **Combustion**, derived from tension, decides who can come back at an angle.
+- **Health** determines which planets can take each exchange.
+  A planet at zero can receive healing for Light or give up a stat to return at half Health.
 - **Light** decides whether an option that expends it can be taken.
 - **Gains**, the stat changes from earlier houses in the run, add to each stat; a stat given up stops at 12 (Fortune at 6), measured on the total.
 - The joy planet's tension decides whether the joy option can be taken: only while it carries none.

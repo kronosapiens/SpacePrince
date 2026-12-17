@@ -80,12 +80,12 @@ For the onchain design, randomness is spent deliberately:
 
 - **Once per run** — `Run.seed`, set by a VRF request at run start; the first map derives from it, and the player's tension starts at zero.
   A Prince's first run opens on the fixed first map instead ([MAP.md §4](MAP.md#4-seeding)).
-- **Once per map rollover** — the next map's seed; from it derive node content and opening uncombust rolls (MECHANICS §11.3), shown on entry.
-  Revival uses a separate seeded stream from node content; map openings add no tension.
+- **Once per map rollover** — the next map's seed determines node content.
+  The player's Health carries over unchanged.
 - **At relational encounter arrival** — the minted Prince that supplies the other chart, independent Necessity rolls for both charts (MECHANICS §11.3), and the opponent's first precommit, drawn after its Necessity.
-  Each fielded planet on either chart rolls Fortune three times, and each miss adds a sixth of its max Health.
+  Each lit fielded planet on either chart rolls Fortune once, and a miss adds a sixth of its max Health as tension.
   The player carries existing tension, capped at max Health; the other starts with fresh state.
-  Carried tension can cause combustion at entry; the Other's planets always arrive lit.
+  A wounded planet can go dark at entry, while the Other's planets always arrive lit.
   In the prototype, each chart's Necessity uses a separate seeded stream from the other's and from the other chart's turn sequence.
 - **At turn resolution** — the opponent's *next* precommit (planet + verb), revealed behind the resolution animation.
   The ruler draws the move twice and keeps one (MECHANICS §11.4).
@@ -110,9 +110,9 @@ Three tiers, separated by who needs to read the data.
 - The star-field derives from completed runs: Prince identity and original run index seed position, while final `light` determines radius and opacity ([NFT.md](../presentation/NFT.md), "The Star-Field").
   All earlier runs are finished; the tail contributes only after it ends.
   No separate star array or stored coordinates are needed.
-- A planet is **combusted** when `tension >= resolve` (MECHANICS §10): tension caps at max Health and combustion triggers there, so the tension lane carries the flag for free.
-  Rejected: a stored per-planet combust bit — it widened `state` lanes to 10 bits (u128) to duplicate what the cap already encodes.
-- A run is **over** when `mapsCompleted == 7` or all seven planets have combusted — a pure function of stored fields, so no status flag is stored.
+- A planet is at **zero Health** when `tension >= resolve` (MECHANICS §10).
+  Healing lowers tension, including from this cap.
+- A run is **over** when `mapsCompleted == 7` or every fielded planet is at zero Health.
   At most one run is not-over: the active one, always at the tail of `runs`.
 - Map `layout` and node types — `f(Run.seed, position)`.
 

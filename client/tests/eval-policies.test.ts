@@ -20,7 +20,7 @@ const context = (prince: Prince, policy: Policy): PlayContext => ({
 describe("strategic policies", () => {
   const prince = createStubPrince();
   // Three candidates of both kinds, on a map whose relational encounters run three turns.
-  const run: Run = { ...beginRun(prince.chart, 2, prince.numRelationalEncounters), mapsCompleted: 2 };
+  const run: Run = { ...beginRun(2), mapsCompleted: 2 };
   const nodeIds = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds);
   const relationalId = nodeIds.find((id) => run.map.rolledNodes[id]!.kind === "relational")!;
 
@@ -66,7 +66,7 @@ describe("strategic policies", () => {
     // House VI, in Sagittarius here: take the tension for Damage, or expend Light to be spared it.
     const scenario = getScenario("house-06-sagittarius");
     const scene = (state: (r: Run) => void): Run => {
-      const r = { ...beginRun(chooser.chart, 1, chooser.numRelationalEncounters), light: 120 };
+      const r = { ...beginRun(1), light: 120 };
       for (const p of PLANETS) r.state[p].tension = 0;
       state(r);
       return { ...r, encounter: beginNarrativeEncounter({ run: r, house: scenario.house, scenarioId: scenario.scenarioId }) };
@@ -88,13 +88,13 @@ describe("strategic policies", () => {
 
   it("ranks relational actions by each strategy's criteria", () => {
     // Every planet sits 6 short of combusting, against a testifying Venus. Venus
-    // afflicting keeps all seven lit (28 Light). Sun and Moon afflicting gain the
-    // most (84) but combust a planet without ending the run; the Sun leaves more capacity.
-    const r = beginRun(prince.chart, 1, prince.numRelationalEncounters);
+    // afflicting keeps all seven lit (56 Light). Sun and Moon afflicting gain the
+    // most (112) but combust a planet without ending the run; the Sun leaves more capacity.
+    const r = beginRun(1);
     for (const p of PLANETS) r.state[p].tension = getEffectiveStatsFromPlacement(prince.chart.planets[p]).resolve - 6;
     const encounter = beginRelationalEncounter({ run: r, opponentSeed: 282, lifetimeRelationalEncounterCount: prince.numRelationalEncounters });
     // Fix the tactical state independently of encounter-opening tuning.
-    const otherTension = { Moon: 24, Mercury: 18, Venus: 24, Sun: 12, Mars: 12, Jupiter: 36, Saturn: 12 };
+    const otherTension = { Moon: 24, Mercury: 18, Venus: 12, Sun: 12, Mars: 12, Jupiter: 36, Saturn: 12 };
     for (const p of PLANETS) encounter.opponentState[p].tension = otherTension[p];
     encounter.sequence = ["Venus"];
     encounter.opponentActions = ["Testimony"];
@@ -103,25 +103,26 @@ describe("strategic policies", () => {
     expect(choose(survivalPolicy)).toEqual({ planet: "Venus", verb: "Affliction" });
     expect(choose(lightPolicy)).toEqual({ planet: "Sun", verb: "Affliction" });
 
-    // Against an afflicting Sun, Mars and Saturn afflicting earn the same 112
+    // Against an afflicting Sun, Mars and Saturn afflicting earn the same 140
     // Light: Mars keeps all seven lit, Saturn leaves more capacity but loses a
     // planet. Light ranks lit planets before capacity.
-    const even = beginRun(prince.chart, 14, prince.numRelationalEncounters);
-    const tensions = { Moon: 24, Mercury: 42, Venus: 36, Sun: 42, Mars: 18, Jupiter: 42, Saturn: 90 };
+    const tied = createStubPrince({ seed: 307 });
+    const even = beginRun(14);
+    const tensions = { Moon: 24, Mercury: 42, Venus: 36, Sun: 24, Mars: 18, Jupiter: 42, Saturn: 54 };
     for (const p of PLANETS) even.state[p].tension = tensions[p];
-    const evenEncounter = beginRelationalEncounter({ run: even, opponentSeed: 563, lifetimeRelationalEncounterCount: prince.numRelationalEncounters });
+    const evenEncounter = beginRelationalEncounter({ run: even, opponentSeed: 563, lifetimeRelationalEncounterCount: tied.numRelationalEncounters });
     const evenOtherTension = { Moon: 18, Mercury: 6, Venus: 24, Sun: 12, Mars: 12, Jupiter: 6, Saturn: 24 };
     for (const p of PLANETS) evenEncounter.opponentState[p].tension = evenOtherTension[p];
     expect([evenEncounter.sequence[0], evenEncounter.opponentActions[0]]).toEqual(["Sun", "Affliction"]);
     const evenTurn: Run = { ...even, encounter: evenEncounter };
-    expect(lightPolicy.relational(context(prince, lightPolicy), evenTurn, relationalActions(evenTurn, prince.chart, evenEncounter)))
+    expect(lightPolicy.relational(context(tied, lightPolicy), evenTurn, relationalActions(evenTurn, tied.chart, evenEncounter)))
       .toEqual({ planet: "Mars", verb: "Affliction" });
 
-    // Aggressive play sends Damage with the planet that leaves the Other the most
-    // tension: Mars, 208 in all against the Sun's 180.
+    // Aggressive play leaves 236 tension with Mars or Saturn against the Sun's
+    // 208. The seeded tie goes to Saturn even though it loses a planet.
     const { aggressive } = POLICIES;
-    expect(aggressive.relational(context(prince, aggressive), evenTurn, relationalActions(evenTurn, prince.chart, evenEncounter)))
-      .toEqual({ planet: "Mars", verb: "Affliction" });
+    expect(aggressive.relational(context(tied, aggressive), evenTurn, relationalActions(evenTurn, tied.chart, evenEncounter)))
+      .toEqual({ planet: "Saturn", verb: "Affliction" });
   });
 
   it("uses run gains when selecting planets and valuing narrative growth", () => {
@@ -129,7 +130,7 @@ describe("strategic policies", () => {
     chooser.chart.ascendantSign = "Aquarius"; // House XII holds Capricorn
     for (const p of PLANETS) chooser.chart.planets[p].sign = "Aries";
     Object.assign(chooser.chart.planets.Saturn, { sign: "Capricorn", dignity: "Domicile" });
-    const r = beginRun(chooser.chart, 1, chooser.numRelationalEncounters);
+    const r = beginRun(1);
     for (const p of PLANETS) r.state[p].tension = getEffectiveStatsFromPlacement(chooser.chart.planets[p]).resolve;
     r.gains.Moon.resolve = 12;
     const relational = beginRelationalEncounter({ run: r, opponentSeed: 5, lifetimeRelationalEncounterCount: chooser.numRelationalEncounters });
@@ -155,7 +156,7 @@ describe("strategic policies", () => {
     };
     const resolve = (p: PlanetName) => getEffectiveStatsFromPlacement(prince.chart.planets[p]).resolve;
     const at = (mapsCompleted: number, tension: (p: PlanetName) => number): Run => {
-      const r = { ...beginRun(prince.chart, 133, prince.numRelationalEncounters), mapsCompleted };
+      const r = { ...beginRun(133), mapsCompleted };
       for (const p of PLANETS) r.state[p].tension = tension(p);
       return useHome(r);
     };
@@ -176,7 +177,7 @@ describe("strategic policies", () => {
     expect(route(lightPolicy, clean)).toBe("2R");
 
     // Two scenes forecast alike; survival takes the one nearer the map's exit.
-    const tied = useHome(beginRun(prince.chart, 61, prince.numRelationalEncounters));
+    const tied = useHome(beginRun(61));
     const estimate = (id: string) => forecast(context(prince, survivalPolicy), tied, id);
     expect(estimate("2R")).toEqual(estimate("3C"));
     expect(survivalPolicy.route(context(prince, survivalPolicy), tied, ["3C", "2R"])).toBe("3C");
