@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { relationalActions, type PlayContext } from "@/eval/play";
-import { entryLeafValue, evaluateRelational, nextAnnouncements, preferred, type Candidate } from "@/eval/planning";
+import { evaluateRelational, nextAnnouncements, preferred, type Candidate } from "@/eval/planning";
 import { POLICIES, survivalPolicy } from "@/eval/policies";
-import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { beginRelationalEncounter } from "@/game/encounter";
 import { eligibleNext, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { hashString, mulberry32, pickWeighted } from "@/game/rng";
-import { beginRun, FIRST_MAP_SEED, MAPS_PER_RUN, newMapState } from "@/game/run";
+import { beginRun } from "@/game/run";
 import { relationalTurnRng } from "@/game/turn";
 import type { RelationalEncounter, Run, TurnLogEntry } from "@/game/types";
 import { createStubPrince } from "./fixtures";
@@ -21,18 +20,6 @@ function fixture(seed = 2) {
     prince, policy: survivalPolicy, rng: mulberry32(91), turnRng: relationalTurnRng,
   };
   return { run, encounter, play };
-}
-
-function leaf(capacity: number, luck = 60) {
-  const result = fixture();
-  const { run, encounter, play } = result;
-  encounter.resolved = true;
-  encounter.roster = ["Moon"];
-  play.prince.chart.planets.Moon.base = { affliction: 12, testimony: 12, resolve: 120, luck };
-  play.prince.chart.planets.Moon.buffs = { affliction: 0, testimony: 0, resolve: 0, luck: 0 };
-  run.state.Moon.tension = 120 - capacity;
-  run.light = 37;
-  return result;
 }
 
 describe("relational planning", () => {
@@ -62,6 +49,7 @@ describe("relational planning", () => {
     const { run, encounter } = fixture();
     encounter.roster = ["Moon", "Mercury", "Venus"];
     for (const planet of encounter.roster) {
+      delete encounter.opponentChart.planets[planet].gains;
       encounter.opponentChart.planets[planet].base = { affliction: 12, testimony: 36, resolve: 120, luck: 12 };
       encounter.opponentChart.planets[planet].buffs = { affliction: 0, testimony: 0, resolve: 0, luck: 0 };
     }
@@ -93,7 +81,7 @@ describe("relational planning", () => {
     ]);
   });
 
-  it("never reads hidden future draws or consumes RNG while evaluating either leaf rule", () => {
+  it("never reads hidden future draws or consumes RNG while planning two turns", () => {
     const { run, encounter, play } = fixture(5);
     encounter.sequence = encounter.sequence.slice(0, 2);
     encounter.opponentActions = encounter.opponentActions.slice(0, 2);
@@ -107,22 +95,21 @@ describe("relational planning", () => {
     other.sequence[1] = "Mars";
     other.opponentActions[1] = "Affliction";
     const noRng = () => { throw new Error("Evaluation must not read live or tie draws"); };
-    for (const anticipateEntry of [false, true]) {
-      const options = { horizon: 2 as const, capacityAllowance: 12, anticipateEntry };
-      const expected = evaluateRelational(play, run, actions, options);
-      expect(evaluateRelational({ ...play, rng: noRng, turnRng: noRng }, hidden, actions, options)).toEqual(expected);
-    }
+    const options = { horizon: 2 as const, capacityAllowance: 12 };
+    const expected = evaluateRelational(play, run, actions, options);
+    expect(evaluateRelational({ ...play, rng: noRng, turnRng: noRng }, hidden, actions, options)).toEqual(expected);
     expect(run).toEqual(before);
     expect(play.rng()).toBe(mulberry32(91)());
   });
 
-  it("matches a hand-calculated two-turn expectation and uses entry anticipation only after resolution", () => {
+  it("matches a hand-calculated two-turn expectation", () => {
     const { run, encounter, play } = fixture();
     encounter.roster = ["Moon"];
     encounter.sequence = ["Moon", "Moon"];
     encounter.opponentActions = ["Testimony", "Testimony"];
     encounter.opponentChart.ascendantSign = "Cancer";
     for (const placement of [play.prince.chart.planets.Moon, encounter.opponentChart.planets.Moon]) {
+      delete placement.gains;
       placement.base = { affliction: 12, testimony: 12, resolve: 120, luck: 60 };
       placement.buffs = { affliction: 0, testimony: 0, resolve: 0, luck: 0 };
     }
@@ -133,64 +120,11 @@ describe("relational planning", () => {
     // its 12 Testimony on the Other counts: 12 Light. The Other's
     // Testimony clears our 12. Next turn it equally afflicts 12 or testifies
     // to nothing: expected capacity is 114. Either way the best reply afflicts
-    // its cleared Moon for 12 more: 24 Light. The next opening costs 20 half
-    // the time, so entry anticipation leaves 104 on average.
-    const immediate = evaluateRelational(play, run, actions, { anticipateEntry: true })[0]!;
+    // its cleared Moon for 12 more: 24 Light.
+    const immediate = evaluateRelational(play, run, actions)[0]!;
     expect(immediate.value).toEqual({ alive: 1, lit: 1, capacity: 120, light: 12 });
     const defensive = evaluateRelational(play, run, actions, { horizon: 2 })[0]!;
     expect(defensive.value).toEqual({ alive: 1, lit: 1, capacity: 114, light: 24 });
-    const entry = evaluateRelational(play, run, actions, { horizon: 2, anticipateEntry: true })[0]!;
-    expect(entry.value.alive).toBeCloseTo(1);
-    expect(entry.value.lit).toBeCloseTo(1);
-    expect(entry.value.capacity).toBeCloseTo(104);
-    expect(entry.value.light).toBe(24);
-  });
-});
-
-describe("next-entry expectation", () => {
-  // With Resolve 120 and luck 60 the planet loses 20 half the time.
-  it.each([
-    [6, 60, 0.5, 3], [20, 60, 0.5, 10], [40, 60, 1, 30], [12, 0, 0, 0], [6, 120, 1, 6],
-  ])("values capacity %i with luck %i over one Fortune roll", (capacity, luck, survives, remaining) => {
-    const { run, play } = leaf(capacity, luck);
-    const value = entryLeafValue(run, play.prince.chart);
-    expect(value.alive).toBeCloseTo(survives);
-    expect(value.lit).toBeCloseTo(survives);
-    expect(value.capacity).toBeCloseTo(remaining);
-    expect(value.light).toBe(37);
-  });
-
-  it("includes gained Resolve and Fortune, combines independent survival, and ignores dead or unfielded planets", () => {
-    const { run, encounter, play } = leaf(6, 0);
-    encounter.roster = ["Moon", "Mercury", "Venus"];
-    const chart = play.prince.chart;
-    run.gains.Moon.resolve = 12;
-    run.gains.Moon.luck = 60;
-    chart.planets.Mercury.base = { affliction: 12, testimony: 12, resolve: 120, luck: 60 };
-    chart.planets.Mercury.buffs = { affliction: 0, testimony: 0, resolve: 0, luck: 0 };
-    run.state.Mercury.tension = 102;
-    run.state.Venus.tension = getEffectiveStatsFromPlacement(chart.planets.Venus).resolve;
-    const before = structuredClone(run);
-    // Each planet has 18 left and survives only on a successful roll.
-    expect(entryLeafValue(run, chart)).toEqual({ alive: 0.75, lit: 1, capacity: 18, light: 37 });
-    expect(run).toEqual(before);
-  });
-
-  it("does not charge unresolved encounters, already dead rosters, or a run with only the last Crossing left", () => {
-    const { run, encounter, play } = leaf(6);
-    const unchanged = { alive: 1, lit: 1, capacity: 6, light: 37 };
-    encounter.resolved = false;
-    expect(entryLeafValue(run, play.prince.chart)).toEqual(unchanged);
-    encounter.resolved = true;
-    run.mapsCompleted = MAPS_PER_RUN;
-    expect(entryLeafValue(run, play.prince.chart)).toEqual(unchanged);
-    run.mapsCompleted = MAPS_PER_RUN - 1;
-    run.map = newMapState(FIRST_MAP_SEED);
-    run.map.currentNodeId = "6C";
-    expect(entryLeafValue(run, play.prince.chart)).toEqual(unchanged);
-    run.mapsCompleted = 0;
-    run.state.Moon.tension = 120;
-    expect(entryLeafValue(run, play.prince.chart)).toEqual({ alive: 0, lit: 0, capacity: 0, light: 37 });
   });
 });
 
@@ -213,7 +147,7 @@ describe("planning route controls", () => {
     run.map.rolledNodes["3C"] = { kind: "narrative", house: 4 };
     const noForecast = () => { throw new Error("Simple routes need no forecasts or strategy draws"); };
     const context = { ...play, rng: noForecast, turnRng: noForecast, policy: { route: noForecast, relational: noForecast, narrative: noForecast } };
-    for (const name of ["relational-immediate", "relational-two-turn", "relational-two-turn-entry-aware"] as const) {
+    for (const name of ["relational-immediate", "relational-two-turn"] as const) {
       expect(POLICIES[name].route(context, run, ids)).toBe("2R");
     }
     expect(POLICIES["narrative-immediate"].route(context, run, ids)).toBe("3C");
@@ -228,7 +162,7 @@ describe("planning route controls", () => {
     const ids = ["2L", "2R"];
     for (const id of ids) run.map.rolledNodes[id] = { kind: "relational", opponentSeed: 99 };
     const expected = pickWeighted(ids, mulberry32(hashString(`difficulty_route_7_61_3_${run.map.currentNodeId}`)));
-    for (const name of ["relational-immediate", "relational-two-turn", "relational-two-turn-entry-aware", "narrative-immediate"] as const) {
+    for (const name of ["relational-immediate", "relational-two-turn", "narrative-immediate"] as const) {
       const context = { ...play, trial: { ...play.trial, strategy: name, strategySeed: 99 }, rng: () => 0.999 };
       expect(POLICIES[name].route(context, { ...run, id: "other", seed: 999 }, ids)).toBe(expected);
     }

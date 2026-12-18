@@ -85,15 +85,20 @@ function deriveBaseStats(planet: PlanetName): PlanetBaseStats {
 
 /** Rebuild cached stats from placements when loading saved charts.
  *  Sect luck depends on longitude, so retain its saved contribution. */
-export function refreshChartStats(chart: Chart): void {
+export function refreshChartStats(chart: Chart): Chart {
+  const planets = {} as Chart["planets"];
   for (const planet of PLANETS) {
     const placement = chart.planets[planet];
-    placement.base = deriveBaseStats(planet);
-    placement.buffs = {
-      ...addStats(ELEMENT_BUFFS[placement.element], MODALITY_BUFFS[placement.modality]),
-      luck: placement.buffs.luck,
+    planets[planet] = {
+      ...placement,
+      base: deriveBaseStats(planet),
+      buffs: {
+        ...addStats(ELEMENT_BUFFS[placement.element], MODALITY_BUFFS[placement.modality]),
+        luck: placement.buffs.luck,
+      },
     };
   }
+  return { ...chart, planets };
 }
 
 function normalizeLongitude(value: number): number {

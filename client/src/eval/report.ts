@@ -24,7 +24,6 @@ const DEFINITIONS: Record<Strategy, string> = {
   "capacity-12": "Immediate defense may spend up to 12 capacity for Light after preserving survival and lit planets; baseline survival routing and narratives.",
   "two-turn-survival": "Two-turn defensive actions; baseline survival routing and immediate defensive narratives.",
   "two-turn-capacity-12": "Two-turn defense may spend up to 12 expected capacity for Light after preserving survival and expected lit planets; baseline survival routing and narratives.",
-  "relational-two-turn-entry-aware": "Two-turn defense values the next Necessity rolls at resolved encounter leaves; prefer relational nodes, then the shorter route to the exit; immediate defensive narratives.",
 };
 
 const pct = (x: number) => `${(100 * x).toFixed(1)}%`;
@@ -62,7 +61,7 @@ export function renderReport(agg: Aggregates, ctx: ReportContext): string {
     "Charts come from `seededChart`: birth day uniform over the 73,000 days from 1900-01-01, time of day uniform (UTC), " +
       "latitude uniform in ±66°, longitude uniform in ±180°. Figures describe that sample.",
     `Every trial starts independently at ${startingCount} lifetime relational encounters${startingCount >= UNLOCK_THRESHOLDS.at(-1)! ? ", with all seven planets fielded" : ""}.`,
-    "Every resolved relational encounter increments that count before clearing and checking the run's end; a newly unlocked planet can rescue an entry wipe.",
+    "Resolving a relational encounter increments that count and can unlock a new planet before the game checks whether the run has ended.",
     "Encounters survived leave out the one a run ended in; turns count every choice, the last included.",
     "Every strategy buys as many full Restores as it can at Crossings I–VI, targeting the planet missing the most Health each time.",
     "All strategies keep their gains for Release all at Crossing VII.",
@@ -110,17 +109,16 @@ export function renderReport(agg: Aggregates, ctx: ReportContext): string {
     "## Tension on Self (means per run)",
     "",
     "Relational effects use the tension actually created and eased, including propagation and inversion, rather than the announced verb alone.",
-    "Entry wipes include those rescued by an unlock; entry deaths count planets, while wipes count encounters.",
     table(
-      ["Strategy", "Entry tension", "Entry deaths", "Entry wipes", "Entry wipe rescues", "Relational tension created", "Relational tension eased", "Tension created by inverted Testimony", "Tension eased by inverted Affliction"],
-      ss.map(({ strategy, tension: t }) => [strategy, two(t.entryTension), two(t.entryDeaths), two(t.entryWipes), two(t.entryWipeRescues),
+      ["Strategy", "Relational tension created", "Relational tension eased", "Tension created by inverted Testimony", "Tension eased by inverted Affliction"],
+      ss.map(({ strategy, tension: t }) => [strategy,
         two(t.relational.created), two(t.relational.eased), two(t.relational.invertedTestimonyCreated), two(t.relational.invertedAfflictionEased)]),
     ),
     "",
     "## Recovery and unlocks (means per run)",
     "",
     "House choices record the net change in tension for each planet, splitting healing by the planet's starting Health.",
-    "To calculate final capacity, subtract entry tension and all tension created from starting capacity.",
+    "To calculate final capacity, subtract all tension created from starting capacity.",
     "Add back all tension eased, Resolve gains, unlocked capacity and the net change from Restores and Release all.",
     table(
       ["Strategy", "House tension created", "House tension eased above zero Health", "House tension eased at zero Health", "Resolve gains", "Crossing capacity change", "Unlocked capacity", "Unlocks", "Unlock rescues", "Starting capacity", "Final capacity"],

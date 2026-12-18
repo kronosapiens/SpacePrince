@@ -7,8 +7,7 @@ export type PhraseVariant = typeof PHRASE_VARIANTS[number];
 export const ACTION_PHRASES = {
   Testimony: "Thirds",
   Affliction: "Falling thirds",
-  Necessity: "Arch",
-} as const satisfies Record<Polarity | "Necessity", PhraseVariant>;
+} as const satisfies Record<Polarity, PhraseVariant>;
 
 export interface PropagationNote {
   planet: PlanetName;

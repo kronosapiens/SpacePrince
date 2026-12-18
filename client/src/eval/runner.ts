@@ -1,5 +1,4 @@
 import { runChart, seededChart } from "@/game/chart";
-import { newlyCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { UNLOCK_THRESHOLDS } from "@/game/data";
 import { encounterRuler } from "@/game/encounter";
@@ -49,13 +48,12 @@ export interface RunSummary {
 /** Capacity ledger for the fielded Self roster, in actual tension points. */
 export interface RunTension {
   relational: RelationalTension;
-  entryTension: number; entryDeaths: number; entryWipes: number; entryWipeRescues: number;
   narrativeCreated: number; narrativeEased: number; narrativeRevivalRecovery: number; resolveGain: number;
   crossingCapacity: number; unlockCapacity: number; capacityStart: number; capacityEnd: number;
 }
 
 export function emptyRunTension(): RunTension {
-  return { relational: emptyRelationalTension(), entryTension: 0, entryDeaths: 0, entryWipes: 0, entryWipeRescues: 0,
+  return { relational: emptyRelationalTension(),
     narrativeCreated: 0, narrativeEased: 0, narrativeRevivalRecovery: 0, resolveGain: 0,
     crossingCapacity: 0, unlockCapacity: 0, capacityStart: 0, capacityEnd: 0 };
 }
@@ -111,7 +109,7 @@ export function runTrial(trial: Trial, policy: Policy = POLICIES[trial.strategy]
   while (!isOver(run, chart, play.prince.numRelationalEncounters)) {
     const { graph, currentNodeId, visitedNodeIds } = run.map;
     const nodeId = play.policy.route(play, run, eligibleNext(graph, currentNodeId, visitedNodeIds));
-    const lifetimeBefore = play.prince.numRelationalEncounters, beforeEntry = run;
+    const lifetimeBefore = play.prince.numRelationalEncounters;
     run = commit(enterNode({ run, chart, nodeId, lifetimeRelationalEncounterCount: lifetimeBefore }));
     if (isAtCrossing(run, chart, lifetimeBefore)) {
       const draft = playCrossing(play.prince, run);
@@ -122,12 +120,10 @@ export function runTrial(trial: Trial, policy: Policy = POLICIES[trial.strategy]
       if (run.mapsCompleted < MAPS_PER_RUN) steps.push(boundaryStep(run));
       continue;
     }
-    const entry = entryStep(run, beforeEntry, chart, lifetimeBefore);
-    steps.push(entry);
+    steps.push(entryStep(run, lifetimeBefore));
     run = playEncounter(play, run, (step) => steps.push(step), commit);
     const overBeforeClear = isOver(run, chart, lifetimeBefore);
-    // EncounterScreen commits the resolved run, increments, then clears. A new
-    // planet can rescue even a zero-turn entry wipe before isOver is checked again.
+    // EncounterScreen checks for a surviving planet after applying the unlock.
     if (run.encounter?.kind === "relational" && run.encounter.resolved) {
       play.prince = princeReducer(play.prince, { kind: "incrementRelationalEncounters" })!;
     }
@@ -135,7 +131,6 @@ export function runTrial(trial: Trial, policy: Policy = POLICIES[trial.strategy]
     const unlocked = thresholdCrossedBy(lifetimeBefore, play.prince.numRelationalEncounters);
     if (unlocked) steps.push({ kind: "unlock", planet: unlocked, lifetimeRelationalEncounterCount: play.prince.numRelationalEncounters,
       rescuedByUnlock: overBeforeClear && !isOver(run, chart, play.prince.numRelationalEncounters),
-      entryWipe: entry.encounter === "relational" && entry.wipe,
       capacity: capacity(chart, snapshot(run), play.prince.numRelationalEncounters) - capacity(chart, snapshot(run), lifetimeBefore),
       ...snapshot(run) });
   }
@@ -152,14 +147,12 @@ function boundaryStep(run: Run): Step {
   return { kind: "boundary", map: run.mapsCompleted + 1, seed: run.map.seed, ...snapshot(run) };
 }
 
-function entryStep(run: Run, before: Run, chart: Chart, lifetimeRelationalEncounterCount: number): Extract<Step, { kind: "enter" }> {
+function entryStep(run: Run, lifetimeRelationalEncounterCount: number): Extract<Step, { kind: "enter" }> {
   const nodeId = run.map.currentNodeId;
   const content = run.map.rolledNodes[nodeId]!;
   const entry = { kind: "enter" as const, map: run.mapsCompleted + 1, nodeId, lifetimeRelationalEncounterCount, ...snapshot(run) };
   return content.kind === "relational"
-    ? { ...entry, encounter: "relational", opponentSeed: content.opponentSeed, ruler: encounterRuler(run.encounter as RelationalEncounter),
-      necessity: (run.encounter as RelationalEncounter).selfNecessity ?? [],
-      combusts: newlyCombusted(runChart(chart, run), before.state, run.state), wipe: isOver(run, chart, lifetimeRelationalEncounterCount) }
+    ? { ...entry, encounter: "relational", opponentSeed: content.opponentSeed, ruler: encounterRuler(run.encounter as RelationalEncounter) }
     : { ...entry, encounter: "narrative", house: content.house, scenarioId: (run.encounter as NarrativeEncounter).scenarioId };
 }
 
@@ -178,14 +171,7 @@ function summarize(steps: Step[], run: Run, prince: Prince, startingLifetimeRela
   for (const step of steps) {
     if (step.kind === "enter") {
       entry = step;
-      choice = undefined;
-      if (step.encounter === "relational") {
-        relationalEncounters++;
-        combustions += step.combusts.length;
-        tension.entryTension += step.necessity.reduce((sum, n) => sum + n.amount, 0);
-        tension.entryDeaths += step.combusts.length;
-        tension.entryWipes += +step.wipe;
-      }
+      if (step.encounter === "relational") relationalEncounters++;
       else narrativeEncounters++;
     } else if (step.kind === "turn") {
       choice = step;
@@ -210,10 +196,8 @@ function summarize(steps: Step[], run: Run, prince: Prince, startingLifetimeRela
       unlocks.push(step.planet);
       unlockRescues += +step.rescuedByUnlock;
       tension.unlockCapacity += step.capacity;
-      tension.entryWipeRescues += +(step.entryWipe && step.rescuedByUnlock);
     }
   }
-  // A relational may end at entry, before any choice.
   const last = entry, final = choice;
   const endReason = run.mapsCompleted >= MAPS_PER_RUN ? "completion" : "combustion";
   const fatal = (kind: "relational" | "narrative") => last?.encounter === kind ? 1 : 0;

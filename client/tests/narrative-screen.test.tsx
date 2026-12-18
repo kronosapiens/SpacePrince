@@ -202,7 +202,7 @@ describe("narrative chart interaction", () => {
     expect(document.querySelector(".ps-effect")).toBeNull();
     leaveOption(3);
     hoverPlanet("moon");
-    expect(element(".ps-effect").textContent).toBe("Damage 24");
+    expect(element(".ps-effect").textContent).toBe("Damage 14");
     hoverOption(3);
     choose("mars");
     const next = onCommit.mock.calls[0]![0];

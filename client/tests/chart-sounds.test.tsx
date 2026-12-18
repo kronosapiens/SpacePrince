@@ -110,7 +110,6 @@ describe("chart feedback", () => {
       <EncounterRelationalScreen prince={prince} run={run} encounter={encounter}
       onCommitTurn={onCommitTurn} onClearEncounter={vi.fn()} devUnlockAll={false} />
     </PlayerChartLayout>));
-    if (container.querySelector(".necessity-opening")) act(() => vi.runOnlyPendingTimers());
     click(moon);
     click('[data-guide="action-testimony"]');
     expect(onCommitTurn).toHaveBeenCalledTimes(1);

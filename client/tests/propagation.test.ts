@@ -122,15 +122,15 @@ describe("propagation — only the fielded roster conducts", () => {
   it("the projection reaches no planet outside the roster", () => {
     const chart = seededChart(7);
     const opp = seededChart(11);
-    // Testimony keeps the other Moon lit so both sides send an effect.
+    // Both Moons have room to heal and send an effect through their web.
     const projected = computeProjectedEffects({
       playerChart: chart,
       opponentChart: opp,
       playerPlanet: "Moon",
       opponentPlanet: "Moon",
       playerValence: "Testimony",
-      opponentValence: "Affliction",
-      playerState: blankSideState(),
+      opponentValence: "Testimony",
+      playerState: { ...blankSideState(), Moon: { tension: 12 } },
       opponentState: { ...blankSideState(), Moon: { tension: 12 } },
       playerAspects: getAspects(chart),
       opponentAspects: getAspects(opp),

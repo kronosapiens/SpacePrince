@@ -75,12 +75,14 @@ Dev settings (`state/settings.ts`, key `sp:settings:v1`) are small and toggle-sh
 ### Planetary chorus at encounter entry
 
 `useEnterNode` applies development overrides, samples a fresh entry seed, and commits the initialized encounter through `enterNode`.
-That seed selects the narrative scene or the relational opening action and independent Necessity streams; the map's houses, rulers, and assigned Other remain fixed.
+That seed selects the narrative scene or the Other's opening move.
+The map fixes the houses, rulers and assigned Other.
+The player carries current Health into each encounter and the Other starts at half of its maximum Health after map bonuses.
 Tests and forecasts can inject an entry seed, while seeded evaluation retains its deterministic default draws.
 The catalogue in `copy/chorus.ts` imports the seven canonical YAML files under `docs/research/chorus/` through `@rollup/plugin-yaml` in both Vite and Vitest.
 
 `PlaySurface` mounts an opening component keyed by encounter ID, which selects a random passage once and holds it in local UI state.
-It renders `ChorusCard` before mounting `EncounterScreen`, so opening playback, guides, and automatic advancement wait for Continue.
+It renders `ChorusCard` before mounting `EncounterScreen`, so guides and automatic advancement wait for Continue.
 The shared chart stays mounted with inspection disabled behind an opaque backdrop.
 All dismissal paths discard the local passage without changing game state.
 Reloading an encounter, including an existing save or direct development spawn, shows a newly selected card; ordinary rerenders and turn updates do not reopen it.
@@ -107,12 +109,11 @@ Adding a new `Math.random()` or `Date.now()` inside resolution-path game code is
 Key modules:
 
 - `turn.ts`: `resolveTurn`, sequential relational resolution with preemption
-- `relational.ts`: stats, the valence draw, direct exchange, the fortune roll (shared by resolution and projection)
+- `relational.ts` computes effective stats, the valence draw and direct exchange
 - `projections.ts`: preview deltas and projected Light, over the same beats the scorer reads
 - `score.ts`: Light by the encounter's ruler (`RULER_RULES`)
 - `combust.ts`: Health, planets going dark, and half-Health returns in houses
-- `necessity.ts`: relational-entry Necessity, one Fortune roll per lit fielded planet on each chart
-- `encounter.ts`: `beginRelationalEncounter`, `beginNarrativeEncounter`, `encounterRuler`
+- `encounter.ts` initializes encounters and applies the Other's map bonuses
 - `narrative.ts`: scene context, targets, occupant terms (`withOccupants`), preview and resolve
 - `run.ts`: `beginRun`, map rollover, `isOver`
 - `chart.ts` / `aspects.ts`: chart construction, the run chart with gains, aspect lookup
@@ -145,7 +146,7 @@ While `animation` is non-null the screen reads display values from it; when it b
 The store always holds the truth; animation only controls what the player sees and when.
 
 Per-planet visual tells are flag maps on animation state (`actionPulse`, `effectPlanets`, `combustingPlanets`), read by `Chart.tsx` and translated into CSS class toggles; keyframes live in `style/motion.css`.
-`useNecessityAnimation.ts` plays the opening sweeps the same way, and `useEncounterAdvance.ts` advances a settled encounter after a pause, with tap to skip.
+`useEncounterAdvance.ts` advances a settled encounter after a pause, with tap to skip.
 `PropagationLine` is RAF-driven gradient travel along a `<line>`.
 
 ## Known gaps and watch points
@@ -172,8 +173,6 @@ pnpm eval:balance --seed 20261028 --charts 5 --runs 2 --strategies relational-im
 `narrative-immediate` provides a narrative-preferring control with the same immediate decisions.
 `capacity-12` and `two-turn-capacity-12` allow up to 12 less remaining capacity for additional Light while preserving the best available survival and lit-planet measures.
 They retain the original survival route forecasts; `two-turn-survival` uses those forecasts with no score allowance.
-`relational-two-turn-entry-aware` values completed encounters as if another relational encounter arrived before recovery, using the current Necessity and Fortune rules.
-That estimate omits intervening narratives and unlocks.
 Planning enumerates possible future announcements without inspecting live future draws.
 `aggressive` sends Damage every turn with the planet that leaves the Other the most tension, and `light-encounters` takes the `light` strategy's relational actions.
 Both route and choose house options as `survival` does, so a comparison between them measures what playing to the ruler is worth.
@@ -185,7 +184,7 @@ Clearing a relational encounter advances lifetime progress before checking for f
 Programmatic callers can pass a run's final lifetime count into the next `runTrial` call.
 
 Outputs include configuration, source revision and working-tree patch, run summaries, and paired comparisons with intervals resampled by chart.
-The report separates relational tension created and eased, relational-entry tension and losses, and unlocks.
+The report tracks tension created and eased during turns, planet losses and unlocks.
 These fixed policies provide comparisons, not calibrated human win rates.
 Regenerate a full record with the replay ID from the report, supplying the same starting count when used:
 

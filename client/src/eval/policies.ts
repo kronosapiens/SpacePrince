@@ -157,6 +157,5 @@ export const POLICIES = {
   "capacity-12": planningPolicy(survivalPolicy, { capacityAllowance: 12 }),
   "two-turn-survival": planningPolicy(survivalPolicy, { horizon: 2 }),
   "two-turn-capacity-12": planningPolicy(survivalPolicy, { horizon: 2, capacityAllowance: 12 }),
-  "relational-two-turn-entry-aware": planningPolicy(survivalPolicy, { route: "relational", horizon: 2, anticipateEntry: true }),
 } satisfies Record<string, Policy>;
 export type Strategy = keyof typeof POLICIES;

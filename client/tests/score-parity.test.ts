@@ -18,8 +18,6 @@ function setup(opponentSeed: number) {
     opponentSeed,
     lifetimeRelationalEncounterCount: prince.numRelationalEncounters,
   });
-  // Give Testimony something to resolve even when opening Fortune blocks the draw.
-  enc.opponentState[enc.sequence[0]!].tension = 12;
   const run: Run = { ...base, encounter: enc };
   return { prince, run, enc };
 }
@@ -33,8 +31,8 @@ function compare(
   prepare?: (ctx: { run: Run; enc: RelationalEncounter; playerPlanet: PlanetName }) => void,
 ) {
   const { prince, run, enc } = setup(opponentSeed);
-  // A planet with a web, so the hops are exercised on the player's side too.
-  const playerPlanet = getAspects(prince.chart)[0]?.from ?? "Moon";
+  // This Saturn has a web and enough Health to answer a 48 Damage hit.
+  const playerPlanet = "Saturn";
   prepare?.({ run, enc, playerPlanet });
   const opponentPlanet = enc.sequence[enc.turnIndex]!;
   const opponentAction = enc.opponentActions[enc.turnIndex]!;
@@ -134,7 +132,7 @@ describe("preview and outcome score the same beats", () => {
   });
 
   it("the Sun reads the remaining Resolve before the turn, in outcome as in preview", () => {
-    // Your acting planet starts one point ahead of every other lit planet, with
+    // Your acting planet starts ahead of every other lit planet, with
     // enough left to survive the Other's Affliction, which drops it behind them
     // before it acts. It had the most before the turn, so its hits on the Other
     // still count.
@@ -143,12 +141,13 @@ describe("preview and outcome score the same beats", () => {
       enc.opponentActions[enc.turnIndex] = "Affliction";
       const chart = createStubPrince({ seed: 7 }).chart;
       for (const p of enc.roster) {
-        run.state[p].tension =
-          getEffectiveStatsFromPlacement(chart.planets[p]).resolve - (p === playerPlanet ? 48 : 47);
+        const max = getEffectiveStatsFromPlacement(chart.planets[p]).resolve;
+        run.state[p].tension = Math.max(0, max - (p === playerPlanet ? 60 : 59));
       }
     });
     expect(ruler).toBe("Sun");
     expect(result.log.playerDelta).toBeGreaterThan(1);
+    expect(result.log.lightGain).toBeGreaterThan(0);
     expect(result.log.lightGain).toBe(
       scoreBeats("Venus", projection.beats, turn) + scoreBeats("Mars", projection.beats, turn),
     );

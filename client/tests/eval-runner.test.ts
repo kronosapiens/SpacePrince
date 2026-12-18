@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { achievementBit, MARK } from "@/data/achievements";
 import { runTrial } from "@/eval/runner";
 import type { Step, Trial } from "@/eval/play";
-import { POLICIES, type Strategy } from "@/eval/policies";
+import type { Strategy } from "@/eval/policies";
 import { runChart, seededChart } from "@/game/chart";
 import { RESTORE } from "@/game/crossing";
 import { TERMINAL_NODE_ID } from "@/game/map-gen";
@@ -17,7 +17,7 @@ const trial = (chartSeed: number, gameSeed: number, strategySeed = 0, strategy: 
 // Run before any other trial, so replaying them later shows nothing else leaks in.
 const strategic = (["survival", "light"] as const).map((s) => runTrial(trial(3, 7, 0, s)));
 const batch = [1, 2, 3, 4, 5].flatMap((c) => [1, 2, 3, 4, 5].map((g) => runTrial(trial(c, g))));
-const completion = runTrial(trial(1483857519, 2048098407, 0, "survival"));
+const completion = runTrial(trial(1, 1, 0, "survival"));
 const progression = runTrial(trial(1, 1), undefined, { startingLifetimeRelationalEncounterCount: 0 });
 
 describe("seeded runner", () => {
@@ -26,7 +26,7 @@ describe("seeded runner", () => {
   });
 
   it("keeps a mark earned before the last turn of an encounter", () => {
-    const { steps, summary } = runTrial(trial(1, 87));
+    const { steps, summary } = batch[0]!;
     const heal = steps.findIndex((s) =>
       s.kind === "turn" && s.verb === "Testimony" && s.opponentDelta > 0 && s.opponentCombusts.length > 0,
     );
@@ -47,32 +47,16 @@ describe("seeded runner", () => {
     expect(runTrial(progression.trial, undefined, { startingLifetimeRelationalEncounterCount: 0 })).toEqual(progression);
   });
 
-  it("clears a zero-turn wipe before checking the enlarged unlock roster", () => {
-    let first = true;
-    const policy = {
-      ...POLICIES.random,
-      route: (...args: Parameters<typeof POLICIES.random.route>) => {
-        const [play, run] = args;
-        const nodeId = POLICIES.random.route(...args);
-        if (first) {
-          first = false;
-          run.map.rolledNodes[nodeId] = { kind: "relational", opponentSeed: 99 };
-          for (const p of unlockedPlanets(15)) {
-            play.prince.chart.planets[p].base.luck = 0;
-            play.prince.chart.planets[p].buffs.luck = 0;
-            run.state[p].tension = getEffectiveStatsFromPlacement(play.prince.chart.planets[p]).resolve - 1;
-          }
-        }
-        return nodeId;
-      },
-    };
-    const { steps } = runTrial(trial(1, 1), policy, { startingLifetimeRelationalEncounterCount: 15 });
-    const [entered, unlocked, next] = steps.slice(1);
-    expect(entered).toMatchObject({ kind: "enter", encounter: "relational", lifetimeRelationalEncounterCount: 15, wipe: true });
-    expect(unlocked).toMatchObject({ kind: "unlock", planet: "Jupiter", lifetimeRelationalEncounterCount: 16, rescuedByUnlock: true, entryWipe: true });
-    expect(next).toMatchObject({ kind: "enter", lifetimeRelationalEncounterCount: 16 });
-    expect(unlocked!.light).toBe(entered!.light);
-    expect(unlocked!.tension.Jupiter).toBe(0);
+  it("keeps the run alive when a new planet unlocks after the last lit planet falls", () => {
+    const { steps } = runTrial(trial(7, 28), undefined, { startingLifetimeRelationalEncounterCount: 1 });
+    const [house, entered, turn, unlocked, next] = steps.slice(2);
+    expect(house).toMatchObject({ kind: "narrative", combusts: ["Moon"] });
+    expect(entered).toMatchObject({ kind: "enter", encounter: "relational", lifetimeRelationalEncounterCount: 1 });
+    expect(turn).toMatchObject({ kind: "turn", combusts: ["Mercury"] });
+    expect(unlocked).toMatchObject({ kind: "unlock", planet: "Venus", lifetimeRelationalEncounterCount: 2, rescuedByUnlock: true });
+    expect(next).toMatchObject({ kind: "enter", lifetimeRelationalEncounterCount: 2 });
+    expect(unlocked!.light).toBe(turn!.light);
+    expect(unlocked!.tension.Venus).toBe(0);
   });
 
   it("can start the next fresh run at the previous run's final lifetime count", () => {
@@ -108,7 +92,7 @@ describe("seeded runner", () => {
       expect(t.capacityStart).toBe(capacity(record.steps[0]!, start));
       expect(t.capacityEnd).toBe(capacity(record.steps.at(-1)!, end));
       expect(t.capacityEnd - t.capacityStart).toBe(
-        t.relational.eased - t.relational.created - t.entryTension + t.narrativeEased - t.narrativeCreated +
+        t.relational.eased - t.relational.created + t.narrativeEased - t.narrativeCreated +
         t.narrativeRevivalRecovery + t.resolveGain + t.crossingCapacity + t.unlockCapacity,
       );
     }
@@ -191,24 +175,6 @@ describe("seeded runner", () => {
         narrative: summary.narrativeEncounters,
       });
     }
-  });
-
-  it("counts entry deaths once and clears the terminal choice when an entry wipe ends the run", () => {
-    const record = runTrial(trial(1, 20));
-    const { steps, summary } = record;
-    expect(steps.at(-1)?.kind).toBe("enter");
-    expect(summary).toMatchObject({ endReason: "combustion", terminalKind: "relational", lastPlanet: null, lastVerb: null, lastOptionId: null });
-    expect(steps.at(-1)!.light).toBe(steps.at(-2)!.light);
-    expect(steps.some((step) => step.kind === "turn" || step.kind === "narrative")).toBe(true);
-    const chart = seededChart(record.trial.chartSeed);
-    const entryDeaths = steps.reduce((sum, step, i) => step.kind === "enter" && step.encounter === "relational" ? sum + PLANETS.filter((p) => {
-      const resolve = getEffectiveStatsFromPlacement(runChart(chart, step).planets[p]).resolve;
-      return steps[i - 1]!.tension[p] < resolve && step.tension[p] >= resolve;
-    }).length : sum, 0);
-    const actionDeaths = steps.reduce((sum, step) => sum + (step.kind === "turn" || step.kind === "narrative" ? step.combusts.length : 0), 0);
-    expect(entryDeaths).toBeGreaterThan(0);
-    expect(summary.combustions).toBe(entryDeaths + actionDeaths);
-    expect(summary.relationalTurns).toBe(steps.filter((step) => step.kind === "turn").length);
   });
 
   it("ends a run whose planets all combust before the relational encounter's last turn", () => {

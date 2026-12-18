@@ -24,7 +24,7 @@ const ARRANGEMENTS = [
   { label: "Current order", variant: "Current order" },
   { label: ACTION_NAME.Testimony, variant: ACTION_PHRASES.Testimony },
   { label: ACTION_NAME.Affliction, variant: ACTION_PHRASES.Affliction },
-  { label: "Necessity", variant: ACTION_PHRASES.Necessity },
+  { label: "Arch", variant: "Arch" },
 ] as const;
 
 export function PropagationPhrases() {

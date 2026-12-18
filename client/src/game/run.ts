@@ -1,8 +1,7 @@
 import { pickScenario } from "@/data/narrative-scenarios";
 import { blankGains, blankSideState, houseSign, runChart } from "./chart";
-import { isCombusted, newlyCombusted } from "./combust";
+import { isCombusted } from "./combust";
 import { beginRelationalEncounter, beginNarrativeEncounter, encounterRuler } from "./encounter";
-import { applyNecessity } from "./necessity";
 import { rollNodeContent } from "./map-content";
 import { buildMapGraph, ROOT_NODE_ID, TERMINAL_NODE_ID } from "./map-gen";
 import { hashString, mulberry32, randomSeed } from "./rng";
@@ -60,7 +59,7 @@ export interface EnterNodeInput {
   nodeId: string;
   lifetimeRelationalEncounterCount: number;
   devUnlockAll?: boolean;
-  /** Entry randomness for the narrative scene or relational opening and Necessity.
+  /** Entry randomness for the narrative scene or the Other's opening move.
    *  Live entry samples this in the store; forecasts and tests inject a seed.
    *  Omission retains deterministic evaluation. Map content does not depend on it. */
   encounterIdSeed?: number;
@@ -89,24 +88,12 @@ export function enterNode(input: EnterNodeInput): Run {
       devUnlockAll,
       encounterIdSeed,
     });
-    const playerChart = runChart(chart, entered);
-    const opening = applyNecessity(
-      playerChart, entered.state, encounter.roster,
-      mulberry32(hashString(`${encounterIdSeed ?? run.id}_${run.map.seed}_${nodeId}_player_necessity`)),
-    );
-    const wiped = encounter.roster.every((planet) => isCombusted(playerChart.planets[planet], opening.state[planet]));
-    const next = {
+    return {
       ...entered,
-      state: opening.state,
-      encounter: { ...encounter, selfNecessity: opening.necessity, resolved: wiped },
+      encounter,
       // The node keeps the ruler its encounter started under; a later unlock does not change it.
       map: { ...entered.map, rolledNodes: { ...entered.map.rolledNodes, [nodeId]: { ...content, ruler: encounterRuler(encounter) } } },
     };
-    if (wiped) next.map = { ...next.map, outcomes: { ...next.map.outcomes, [nodeId]: {
-      nodeId, kind: "relational", summary: `Encounter · ${encounter.opponentChart.name}`, lightDelta: 0,
-      combusts: newlyCombusted(playerChart, entered.state, opening.state),
-    } } };
-    return next;
   }
   const rng = mulberry32(encounterIdSeed ?? hashString(`${run.id}_${content.house}_${nodeId}`));
   const { scenarioId } = pickScenario(content.house, houseSign(chart, content.house), run.seenScenarioIds, rng);

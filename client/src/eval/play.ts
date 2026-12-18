@@ -8,7 +8,7 @@ import { narrativeContext, resolveNarrative, visibleOptions, type NarrativeScena
 import { MAPS_PER_RUN } from "@/game/run";
 import { resolveTurn } from "@/game/turn";
 import { unlockedPlanets } from "@/game/unlocks";
-import type { Chart, RelationalEncounter, NecessityEntry, PlanetName, Polarity, Prince, Run, TurnLogEntry } from "@/game/types";
+import type { Chart, RelationalEncounter, PlanetName, Polarity, Prince, Run, TurnLogEntry } from "@/game/types";
 import type { Strategy } from "./policies";
 
 /** One evaluated run. Strategies share a chart/game-seed pair and choose their own path. */
@@ -105,9 +105,9 @@ export type Step = ReturnType<typeof snapshot> & (
   | { kind: "boundary"; map: number; seed: number }
   | { kind: "crossing"; map: number; lightDelta: number; capacityDelta: number }
   | { kind: "enter"; map: number; nodeId: string; lifetimeRelationalEncounterCount: number;
-      encounter: "relational"; opponentSeed: number; ruler: PlanetName; necessity: NecessityEntry[]; combusts: PlanetName[]; wipe: boolean }
+      encounter: "relational"; opponentSeed: number; ruler: PlanetName }
   | { kind: "enter"; map: number; nodeId: string; lifetimeRelationalEncounterCount: number; encounter: "narrative"; house: number; scenarioId: string }
-  | { kind: "unlock"; planet: PlanetName; lifetimeRelationalEncounterCount: number; rescuedByUnlock: boolean; entryWipe: boolean; capacity: number }
+  | { kind: "unlock"; planet: PlanetName; lifetimeRelationalEncounterCount: number; rescuedByUnlock: boolean; capacity: number }
   | {
       kind: "turn"; planet: PlanetName; verb: Polarity; opponentPlanet: PlanetName; opponentVerb: Polarity;
       playerDelta: number; opponentDelta: number; lightGain: number;

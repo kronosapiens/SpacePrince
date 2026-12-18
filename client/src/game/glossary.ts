@@ -34,7 +34,7 @@ const article = (s: string) => (/^[aeiou]/i.test(s) ? "an" : "a");
 export function describeStat(p: PlanetPlacement, key: keyof PlanetStats): string {
   const word = STAT_LABEL[key];
   const core = p.base[key];
-  const strong = key === "resolve" ? 72 : 36;
+  const strong = key === "resolve" ? 48 : 36;
   const slight = key === "resolve" ? 24 : 12;
   const coreQual = core >= strong ? "strong" : core <= slight ? "slight" : "modest";
   // Qualitative only — the numbers sit in the table right above this prose.

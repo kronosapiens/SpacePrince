@@ -10,13 +10,13 @@ describe("timings", () => {
   });
 
   it("scales only the group its multiplier names", () => {
-    setTuning({ necessityDurationScale: 2 });
-    const { necessity, ...rest } = timings();
-    expect(necessity).toEqual(
-      Object.fromEntries(Object.entries(TIMINGS.necessity).map(([key, ms]) => [key, ms * 2])),
+    setTuning({ turnDurationScale: 2 });
+    const { turn, ...rest } = timings();
+    expect(turn).toEqual(
+      Object.fromEntries(Object.entries(TIMINGS.turn).map(([key, ms]) => [key, ms * 2])),
     );
     expect(rest).toEqual({
-      turn: TIMINGS.turn, house: TIMINGS.house, mint: TIMINGS.mint, arrival: TIMINGS.arrival, crossing: TIMINGS.crossing,
+      house: TIMINGS.house, mint: TIMINGS.mint, arrival: TIMINGS.arrival, crossing: TIMINGS.crossing,
       runEnd: TIMINGS.runEnd,
     });
   });

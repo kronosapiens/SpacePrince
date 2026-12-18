@@ -96,7 +96,7 @@ export function spawnRelational(opts: SpawnOpts = {}): Prince {
     const resolve = getEffectiveStatsFromPlacement(fresh.opponentChart.planets[acting]).resolve;
     opponentState[acting] = { tension: Math.min(opponentState[acting].tension, resolve - 1) };
   }
-  const encounter: RelationalEncounter = { ...fresh, turnIndex, opponentState, necessity: undefined };
+  const encounter: RelationalEncounter = { ...fresh, turnIndex, opponentState };
   const run: Run = {
     ...base,
     state: livedInState(seed, "self", devPlayerChart(seed), roster),

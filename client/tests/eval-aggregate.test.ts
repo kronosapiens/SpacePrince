@@ -45,23 +45,18 @@ const rows = [
 describe("balance aggregation", () => {
   it("reports actual tension and unlock recovery with the run denominator", () => {
     const tension = emptyRunTension();
-    tension.entryTension = 12;
-    tension.entryDeaths = 1;
-    tension.entryWipes = 1;
-    tension.entryWipeRescues = 1;
     tension.relational = { created: 48, eased: 24, directAffliction: 24, propagatedAffliction: 12,
       invertedTestimonyCreated: 12, directTestimony: 12, propagatedTestimony: 6, invertedAfflictionEased: 6 };
     tension.resolveGain = 12;
     tension.unlockCapacity = 72;
     tension.capacityStart = 100;
-    tension.capacityEnd = 148;
+    tension.capacityEnd = 160;
     const agg = aggregate([
       row("random", 1, 1, 7, 0, { tension, startingLifetimeRelationalEncounterCount: 0, finalLifetimeRelationalEncounterCount: 32, unlocks: ["Mercury"], unlockRescues: 1 }),
       row("random", 1, 2, 1, 0),
     ], 1);
     const actual = agg.strategies[0]!;
-    expect(actual.tension).toMatchObject({ entryTension: 6, entryDeaths: .5, entryWipes: .5, entryWipeRescues: .5,
-      resolveGain: 6, unlockCapacity: 36, capacityStart: 50, capacityEnd: 74,
+    expect(actual.tension).toMatchObject({ resolveGain: 6, unlockCapacity: 36, capacityStart: 50, capacityEnd: 80,
       relational: { created: 24, eased: 12, invertedTestimonyCreated: 6, invertedAfflictionEased: 3 } });
     expect(actual.progression).toEqual({ unlocks: .5, unlockRescues: .5, finalLifetimeRelationalEncounterCount: 32 });
     const report = renderReport(agg, { revision: "fixture", dirty: false,

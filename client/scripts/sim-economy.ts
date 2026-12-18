@@ -342,8 +342,7 @@ out.push(
   `Runtime: ${elapsed.toFixed(1)}s (${(elapsed / CHARTS).toFixed(2)}s per chart, ` +
     `${observations.length} treated runs)`,
   "",
-  "Baseline by map (Light and tension per relational encounter; tension is the net rise on the player's",
-  "fielded planets across the relational encounter, including Necessity on entry)",
+  "Baseline by map (tension is the net rise on the player's fielded planets across each relational encounter)",
   table(
     ["map", "reached", "lit at open", "relational encounters", "Light/relational encounter", "tension/relational encounter", "Light/map"],
     baselineRows.map((r) => [

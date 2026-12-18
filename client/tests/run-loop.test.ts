@@ -1,11 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
-import { playEncounter, type PlayContext } from "@/eval/play";
+import { describe, expect, it } from "vitest";
 import { beginRun, enterNode, isOver, newMapState, rolloverMap, isAtCrossing, FIRST_MAP_SEED, MAPS_PER_RUN } from "@/game/run";
 import { houseSign } from "@/game/chart";
 import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { relationalTurnRng, resolveTurn } from "@/game/turn";
-import { beginRelationalEncounter, encounterRuler } from "@/game/encounter";
+import { beginRelationalEncounter, encounterRuler, rollOpponentTurns } from "@/game/encounter";
 import { hashString, mulberry32 } from "@/game/rng";
 import { unlockedPlanets } from "@/game/unlocks";
 import { nodeRuler, rollNodeContent, seedRuler } from "@/game/map-content";
@@ -168,6 +167,35 @@ describe("Run loop integration", () => {
     expect(begin(1).roster).toEqual(["Moon", "Mercury"]);
   });
 
+  it("gives each Other half Health and draws the opening move with the current map's bonuses", () => {
+    const run = beginRun(42);
+    const baseHealth = { Moon: 24, Mercury: 36, Venus: 36, Sun: 48, Mars: 36, Jupiter: 48, Saturn: 60 };
+    const bonuses = [
+      [0, 0, 0], [12, 12, 0], [24, 12, 0], [36, 24, 0],
+      [48, 24, 0], [60, 36, 12], [72, 36, 12],
+    ] as const;
+    for (const [mapsCompleted, [health, healing, damage]] of bonuses.entries()) {
+      const encounter = beginRelationalEncounter({
+        run: { ...run, mapsCompleted }, opponentSeed: 99, lifetimeRelationalEncounterCount: 32, encounterIdSeed: 13,
+      });
+      const { opponentChart, opponentState, roster } = encounter;
+      for (const planet of roster) {
+        const placement = opponentChart.planets[planet];
+        const { base, buffs } = placement;
+        expect(base.resolve).toBe(baseHealth[planet]);
+        const stats = getEffectiveStatsFromPlacement(placement);
+        expect(stats).toEqual({
+          resolve: base.resolve + buffs.resolve + health,
+          testimony: base.testimony + buffs.testimony + healing,
+          affliction: base.affliction + buffs.affliction + damage,
+          luck: base.luck + buffs.luck,
+        });
+        expect(opponentState[planet].tension).toBe(stats.resolve / 2);
+      }
+      expect(encounter).toMatchObject(rollOpponentTurns(opponentChart, opponentState, roster, mulberry32(13), mapsCompleted + 1));
+    }
+  });
+
   it("a run ends by completion when the seventh map is finished", () => {
     const prince = createStubPrince({ seed: 3 });
     let r = beginRun(9);
@@ -217,9 +245,7 @@ describe("Shared run transitions", () => {
     const relational = enter(run, relationalId);
     expect(relational.map.currentNodeId).toBe(relationalId);
     expect(relational.map.visitedNodeIds).toEqual([...run.map.visitedNodeIds, relationalId]);
-    const { selfNecessity, ...other } = relational.encounter as RelationalEncounter;
-    expect(selfNecessity!.length).toBeGreaterThan(0);
-    expect(other).toEqual(
+    expect(relational.encounter).toEqual(
       beginRelationalEncounter({ run, opponentSeed, lifetimeRelationalEncounterCount: prince.numRelationalEncounters }),
     );
 
@@ -254,8 +280,6 @@ describe("Shared run transitions", () => {
       expect((draw.encounter as RelationalEncounter).opponentChart).toEqual(encounters[0]!.opponentChart);
     }
     expect(new Set(encounters.map((enc) => `${enc.sequence[0]}_${enc.opponentActions[0]}`)).size).toBeGreaterThan(1);
-    expect(new Set(encounters.map((enc) => JSON.stringify(enc.necessity))).size).toBeGreaterThan(1);
-    expect(new Set(encounters.map((enc) => JSON.stringify(enc.selfNecessity))).size).toBeGreaterThan(1);
     expect(enter(run, relationalId, 7)).toEqual(draws[7]);
     expect({ ...enter(other, relationalId, 7).encounter, id: encounters[7]!.id }).toEqual(encounters[7]);
     const laterDraws = encounters.map((enc) => {
@@ -277,7 +301,7 @@ describe("Shared run transitions", () => {
     expect(getScenario(encounter.scenarioId)).toMatchObject({
       house: encounter.house, sign: houseSign(prince.chart, encounter.house),
     });
-    expect(next.state).toEqual(run.state); // Narrative entry applies no Necessity.
+    expect(next.state).toEqual(run.state);
     expect(next.map.rolledNodes).toEqual(run.map.rolledNodes);
     expect(run).toEqual(before);
   });
@@ -304,8 +328,7 @@ describe("Shared run transitions", () => {
         ...entered.state[p],
         tension: getEffectiveStatsFromPlacement(prince.chart.planets[p]).resolve - (p === "Moon" ? 1 : 0),
       }])) as Run["state"],
-      // This manually constructed starting state has no recorded opening sweep.
-      encounter: { ...enc, selfNecessity: undefined, opponentActions: enc.opponentActions.map((a, i) => (i === 0 ? "Affliction" : a)) },
+      encounter: { ...enc, opponentActions: enc.opponentActions.map((a, i) => (i === 0 ? "Affliction" : a)) },
     };
     const fatal = turn(nearlySpent);
     expect(fatal.runEnded).toBe(true);
@@ -313,71 +336,45 @@ describe("Shared run transitions", () => {
     expect(fatal.run.map.outcomes[entered.map.currentNodeId]).toMatchObject({ kind: "relational", combusts: ["Moon"] });
   });
 
-  it("resolves a full entry wipe with zero Light, an outcome, and no action", () => {
-    const chart = structuredClone(prince.chart);
-    for (const p of PLANETS) {
-      chart.planets[p].base.luck = 0;
-      chart.planets[p].buffs.luck = 0;
-    }
+  it("starts the player full and preserves remaining Health on relational entry", () => {
+    const nodeId = nodeOf("relational");
+    const fresh = enter(run, nodeId);
+    for (const p of PLANETS) expect(fresh.state[p].tension).toBe(0);
     const wounded = structuredClone(run);
-    wounded.light = 123;
-    for (const p of PLANETS) wounded.state[p].tension = getEffectiveStatsFromPlacement(prince.chart.planets[p]).resolve - 1;
-    wounded.state.Sun.tension++; // Already combusted before this encounter.
-    const before = structuredClone(wounded), nodeId = nodeOf("relational");
-    const entered = enterNode({ run: wounded, chart, nodeId, lifetimeRelationalEncounterCount: prince.numRelationalEncounters });
-    expect(entered.encounter).toMatchObject({ kind: "relational", resolved: true, turnIndex: 0, log: [] });
-    expect(entered.light).toBe(123);
-    expect(entered.map.outcomes[nodeId]).toMatchObject({ kind: "relational", lightDelta: 0, combusts: PLANETS.filter((p) => p !== "Sun") });
-    const unused = vi.fn(() => { throw new Error("An entry wipe has no action"); });
-    const play: PlayContext = {
-      prince: { ...prince, chart }, trial: { chartSeed: 7, gameSeed: 42, strategy: "survival", strategySeed: 0 },
-      policy: { route: unused, relational: unused, narrative: unused }, rng: unused, turnRng: unused,
-    };
-    expect(playEncounter(play, entered, unused)).toBe(entered);
-    expect(resolveTurn(entered, chart, "Moon", "Testimony", unused)).toBeNull();
-    expect(unused).not.toHaveBeenCalled();
-    expect(isOver(entered, chart, prince.numRelationalEncounters)).toBe(true);
-    expect(wounded).toEqual(before);
+    for (const p of PLANETS) {
+      const max = getEffectiveStatsFromPlacement(prince.chart.planets[p]).resolve;
+      wounded.state[p].tension = p === "Moon" ? max - 1 : max;
+    }
+    const before = structuredClone(wounded.state);
+    const entered = enter(wounded, nodeId);
+    expect(entered.state).toEqual(before);
+    expect(entered.encounter).toMatchObject({ kind: "relational", resolved: false, turnIndex: 0 });
+    expect(entered.map.outcomes[nodeId]).toBeUndefined();
   });
 
-  it("records entry and later losses once, including planets that passed their opening Fortune roll", () => {
+  it("records propagated and direct losses across turns, excluding planets already dark", () => {
     const chart = structuredClone(prince.chart);
     chart.planets.Moon.sign = "Aries";
-    chart.planets.Mercury.sign = "Taurus";
-    chart.planets.Venus.sign = "Gemini";
-    chart.planets.Moon.base.luck = 0;
-    chart.planets.Moon.buffs.luck = 0;
-    for (const planet of ["Mercury", "Venus"] as const) {
-      chart.planets[planet].base.luck = 120;
-      chart.planets[planet].buffs.luck = 0;
-    }
-    const wounded = { ...beginRun(42), mapsCompleted: 2 };
-    wounded.state.Moon.tension = getEffectiveStatsFromPlacement(chart.planets.Moon).resolve - 1;
-    const nodeId = Object.keys(wounded.map.rolledNodes).find((id) => wounded.map.rolledNodes[id]!.kind === "relational")!;
+    chart.planets.Mercury.sign = "Aries";
+    const wounded = { ...beginRun(42), mapsCompleted: 1 };
+    wounded.state.Moon.tension = getEffectiveStatsFromPlacement(chart.planets.Moon).resolve - 12;
+    wounded.state.Mercury.tension = getEffectiveStatsFromPlacement(chart.planets.Mercury).resolve - 24;
+    wounded.state.Venus.tension = getEffectiveStatsFromPlacement(chart.planets.Venus).resolve;
+    const nodeId = nodeOf("relational");
     let current = enterNode({ run: wounded, chart, nodeId, lifetimeRelationalEncounterCount: 2 });
     const encounter = current.encounter as RelationalEncounter;
-    expect(encounter.selfNecessity!.filter(({ amount }) => amount === 0)).toEqual([
-      { planet: "Mercury", amount: 0 },
-      { planet: "Venus", amount: 0 },
-    ]);
-    expect(isCombusted(chart.planets.Moon, current.state.Moon)).toBe(true);
-    expect(encounter.resolved).toBe(false);
-    expect(current.map.outcomes[nodeId]).toBeUndefined();
-    // Fix later wounds and the incoming magnitude to exercise all three loss stages.
-    current.state.Venus.tension = getEffectiveStatsFromPlacement(chart.planets.Venus).resolve - 12;
-    current.state.Mercury.tension = getEffectiveStatsFromPlacement(chart.planets.Mercury).resolve - 24;
-    encounter.sequence = ["Moon", "Moon", "Moon"];
-    encounter.opponentActions = ["Affliction", "Affliction", "Affliction"];
+    encounter.sequence[0] = "Moon";
+    encounter.opponentActions[0] = "Affliction";
     encounter.opponentChart.planets.Moon.base.affliction = 12;
     encounter.opponentChart.planets.Moon.buffs.affliction = 0;
     let light = 0;
-    for (const planet of ["Venus", "Mercury", "Mercury"] as const) {
-      const result = resolveTurn(current, chart, planet, "Testimony", () => 0)!;
+    for (let turn = 0; turn < 2; turn++) {
+      const result = resolveTurn(current, chart, "Mercury", "Testimony", () => 0)!;
       current = result.run;
       light += result.log.lightGain;
     }
-    expect(current.encounter).toMatchObject({ resolved: true, turnIndex: 3 });
-    expect(current.map.outcomes[nodeId]).toMatchObject({ lightDelta: light, combusts: ["Moon", "Mercury", "Venus"] });
+    expect(current.encounter).toMatchObject({ resolved: true, turnIndex: 2 });
+    expect(current.map.outcomes[nodeId]).toMatchObject({ lightDelta: light, combusts: ["Mercury", "Moon"] });
   });
 
   it("visits The Crossing without starting an encounter, even on a map with old terminal content", () => {

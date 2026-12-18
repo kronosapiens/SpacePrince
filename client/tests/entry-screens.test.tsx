@@ -183,8 +183,6 @@ describe("entry screens", () => {
     expect(first.map.seed).toBe(FIRST_MAP_SEED);
     expect(first.state).toEqual(beginRun(first.seed).state);
     expect(first.state.Moon.tension).toBe(0);
-    expect(container.querySelector(".map-screen .chart-svg .necessity-opening")).toBeNull();
-    expect(container.querySelector(".necessity-title")).toBeNull();
     // A new Prince's first map opens its guide by itself, a moment after arriving.
     expect(document.querySelector(".guide-overlay")).toBeNull();
     act(() => vi.advanceTimersByTime(TIMINGS.arrival.guide));
@@ -287,7 +285,6 @@ describe("entry screens", () => {
     expect(fresh.map.seed).not.toBe(FIRST_MAP_SEED);
     expect(fresh.state).toEqual(beginRun(fresh.seed).state);
     expect(fresh.state.Moon.tension).toBe(0);
-    expect(container.querySelector(".necessity-opening")).toBeNull();
     expect(restarted.runs[1]!.light).toBe(0);
     expect(container.querySelector(".begin-btn")).toBeNull();
     expect(element(".map-index-v").textContent).toBe("I");
@@ -390,7 +387,7 @@ describe("entry screens", () => {
     const run = beginRun(42, FIRST_MAP_SEED);
     run.light = 36;
     run.gains.Moon.affliction = 12;
-    run.state.Moon.tension = 24;
+    run.state.Moon.tension = 18;
     run.map.currentNodeId = "6C";
     run.map.visitedNodeIds.push("2C", "3C", "6C");
     prince.runs = [run];
@@ -400,7 +397,7 @@ describe("entry screens", () => {
     click(element(".map-node-card .ps-action"));
     expect(element(".chart-svg")).toBe(chart);
     expect(element(".crossing-heading h1").textContent).toBe("The Crossing");
-    expect(container.querySelector(".instruction, .map-index-v, .necessity-opening")).toBeNull();
+    expect(container.querySelector(".instruction, .map-index-v")).toBeNull();
     const arrival = loadPrince()!;
     expect(arrival.runs[0]).toMatchObject({
       map: { currentNodeId: TERMINAL_NODE_ID }, encounter: null, light: 36, mapsCompleted: 0, state: run.state,
@@ -422,7 +419,7 @@ describe("entry screens", () => {
     act(() => vi.advanceTimersByTime(TIMINGS.crossing.close));
     expect(loadPrince()).toMatchObject({
       numRelationalEncounters: 3,
-      runs: [{ mapsCompleted: 1, light: 0, gains: { Moon: { affliction: 0 } }, state: { Moon: { tension: 12 } } }],
+      runs: [{ mapsCompleted: 1, light: 0, gains: { Moon: { affliction: 0 } }, state: { Moon: { tension: 6 } } }],
     });
     expect(element(".map-index-v").textContent).toBe("II");
   });
@@ -447,7 +444,6 @@ describe("entry screens", () => {
     expect(crossed.mapsCompleted).toBe(1);
     expect(crossed.map.id).not.toBe(run.map.id);
     expect(crossed.state).toEqual(run.state);
-    expect(container.querySelector(".necessity-opening")).toBeNull();
     expect(element(".map-index-v").textContent).toBe("II");
     expect(element(".map-content").classList).toContain("anim-crossing-arrive");
     expect(container.querySelector(".begin-btn")).toBeNull();

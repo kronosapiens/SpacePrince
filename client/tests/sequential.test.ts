@@ -46,9 +46,6 @@ describe("sequential resolution — preemption", () => {
   it("without a phase-1 combust, your action still lands on the Other", () => {
     const { prince, run } = setup();
     const enc = run.encounter as RelationalEncounter;
-    const active = "Saturn";
-    enc.sequence[enc.turnIndex] = active;
-    enc.opponentState[active].tension = 0;
     enc.opponentActions[enc.turnIndex] = "Affliction";
 
     // A clean Mars withstands the Other's Damage and still acts.

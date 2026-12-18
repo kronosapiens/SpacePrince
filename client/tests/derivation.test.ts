@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deriveStatTable, fortuneChance, getEffectiveStatsFromPlacement } from "@/game/relational";
+import { deriveStatTable, getEffectiveStatsFromPlacement } from "@/game/relational";
 import { seededChart } from "@/game/chart";
 import { PLANETS } from "@/game/data";
 import type { PlanetStats } from "@/game/types";
@@ -43,12 +43,9 @@ describe("deriveStatTable", () => {
       for (const planet of PLANETS) {
         const placement = chart.planets[planet];
         const table = deriveStatTable(placement);
-        expect(table.resolve).toBe(getEffectiveStatsFromPlacement(placement).resolve);
-        // Fortune is the same roll as fortuneChance, stated in sixtieths.
-        expect(table.fortune / 60).toBeCloseTo(
-          fortuneChance(placement.base.luck + placement.buffs.luck),
-          10,
-        );
+        const stats = getEffectiveStatsFromPlacement(placement);
+        expect(table.resolve).toBe(stats.resolve);
+        expect(table.fortune).toBe(stats.luck / 2);
       }
     }
   });

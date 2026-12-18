@@ -102,7 +102,7 @@ describe("chorus entry", () => {
     expect(document.querySelector(".chorus-modal")!.contains(document.activeElement)).toBe(true);
     act(() => vi.advanceTimersByTime(60_000));
     expect(current()).toEqual(committed);
-    expect(document.querySelector(".necessity-opening, .guide-overlay, .relational-rulerbar, .narrative-column")).toBeNull();
+    expect(document.querySelector(".guide-overlay, .relational-rulerbar, .narrative-column")).toBeNull();
     click(".chorus-continue");
     expect(current()).toEqual(expected);
     expect(document.querySelector(".chorus-modal")).toBeNull();
@@ -196,30 +196,18 @@ describe("chorus entry", () => {
     expect(current().encounter).toMatchObject({ kind: "relational" });
   });
 
-  it("keeps a roster wiped on entry behind the chorus, then plays and advances", () => {
+  it("lets the last planet respond immediately after the chorus at one Health", () => {
     const prince = createStubPrince({ numRelationalEncounters: 0 });
     const { run, nodeId } = setup("relational", prince);
     run.state.Moon.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve - 1;
-    // Find a deterministic ordinary entry where Necessity combusts the last planet.
-    for (let seed = 0; seed < 100; seed++) {
-      if (enterNode({ run, chart: prince.chart, nodeId, lifetimeRelationalEncounterCount: 0, encounterIdSeed: seed }).encounter!.resolved) {
-        vi.mocked(randomSeed).mockReturnValue(seed);
-        break;
-      }
-    }
     mount(prince);
     enter(nodeId);
-    expect(current().encounter).toMatchObject({ resolved: true });
-    act(() => vi.advanceTimersByTime(60_000));
-    expect(current().encounter).not.toBeNull();
-    expect(loadPrince()!.numRelationalEncounters).toBe(0);
-    expect(document.querySelector(".necessity-opening")).toBeNull();
+    expect(current().encounter).toMatchObject({ resolved: false, turnIndex: 0 });
+    expect(current().state).toEqual(run.state);
     click(".chorus-continue");
-    expect(document.querySelector(".necessity-opening")).not.toBeNull();
-    act(() => vi.runOnlyPendingTimers());
-    click(".relational-continue");
-    expect(current().encounter).toBeNull();
-    expect(loadPrince()!.numRelationalEncounters).toBe(1);
+    expect(document.querySelector('[data-guide="opponent-move"]')).not.toBeNull();
+    click('[data-guide="planet-self-moon"]');
+    expect(document.querySelector(".ps-action")).not.toBeNull();
   });
 
   it("shows a chorus for an existing encounter save before resuming", () => {

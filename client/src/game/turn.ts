@@ -1,10 +1,10 @@
 import { directAmount, getEffectiveStatsFromPlacement } from "./relational";
 import { getAspects, propagatedMagnitude } from "./aspects";
-import { isCombusted, newlyCombusted } from "./combust";
+import { isCombusted } from "./combust";
 import { cloneSideState, runChart } from "./chart";
 import { encounterRuler } from "./encounter";
 import { drawOpponentMove } from "./opponent-move";
-import { turnLight } from "./score";
+import { logToBeats, turnLight } from "./score";
 import { hashString, mulberry32 } from "./rng";
 import type {
   Chart,
@@ -170,12 +170,9 @@ export function resolveTurn(
       kind: "relational",
       summary: `Encounter · ${enc.opponentChart.name}`,
       lightDelta: updatedEnc.log.reduce((sum, entry) => sum + entry.lightGain, 0),
-      // Necessity records every initially lit planet; none revive during relational.
-      // Keep final-turn losses too for older saves without a complete opening record.
-      combusts: [...new Set([
-        ...(enc.selfNecessity ?? []).filter(({ planet }) => isCombusted(playerChart.planets[planet], playerStateMap[planet])).map(({ planet }) => planet),
-        ...newlyCombusted(playerChart, run.state, playerStateMap),
-      ])],
+      combusts: updatedEnc.log.flatMap(logToBeats)
+        .filter((beat) => beat.side === "self" && beat.kind === "combust")
+        .map((beat) => beat.target),
     };
     updatedRun.map = { ...run.map, outcomes: { ...run.map.outcomes, [nodeId]: outcome } };
   }

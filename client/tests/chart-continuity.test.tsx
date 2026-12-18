@@ -96,7 +96,6 @@ describe("shared player chart", () => {
     expectStableChart();
     expect(element('[data-guide="chart-other"] .chart-svg')).not.toBe(chart);
     expect(container.querySelectorAll(".chart-svg")).toHaveLength(2);
-    if (container.querySelector(".necessity-opening")) act(() => vi.runOnlyPendingTimers());
     closeFirstGuide("Choose a planet to respond");
     click('[data-guide="planet-self-moon"]');
     click('[data-guide="action-testimony"]');

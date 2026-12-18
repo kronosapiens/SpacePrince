@@ -32,7 +32,7 @@ export interface PlanetPlacement {
   dignity: Dignity;
   base: PlanetBaseStats;
   buffs: PlanetBaseStats;
-  /** The run's stat gains, set only by `runChart` (chart.ts); natal charts omit it. */
+  /** The player's run gains or the Other's map bonuses. Natal charts omit these. */
   gains?: PlanetStats;
 }
 
@@ -100,17 +100,12 @@ export interface RelationalEncounter {
   id: string;
   opponentChart: Chart;
   opponentState: SideState;
-  /** Other's opening rolls; absent on encounters saved before necessity animation. */
-  necessity?: NecessityEntry[];
-  /** Self's relational-entry rolls; absent on older saves and manually spawned encounters. */
-  selfNecessity?: NecessityEntry[];
   /** Fielded planets — the roster both sides draw from, mirroring the player's
    *  unlock tier (MECHANICS §11.1). The opponent's chart still holds all seven
    *  placements; only these are sent and rendered solid. */
   roster: PlanetName[];
-  /** Opponent's planet per turn; the length is the encounter's turn count
-   *  (`relationalTurnCount`). Entries past the current turn are redrawn as
-   *  each turn resolves. */
+  /** The Other's planet per turn. The length equals the map number.
+   *  Entries past the current turn are redrawn as each turn resolves. */
   sequence: PlanetName[];
   /** Opponent's precommitted action per turn, parallel to `sequence`. Drawn
    *  with the planet by the ruler's rule (`drawOpponentMove`) and locked at
@@ -170,12 +165,6 @@ export interface NodeOutcome {
   summary: string;
   lightDelta: number;
   combusts: PlanetName[];
-}
-
-export interface NecessityEntry {
-  planet: PlanetName;
-  /** Tension added; zero on a successful Fortune roll. */
-  amount: number;
 }
 
 export interface MapState {

@@ -52,7 +52,7 @@ describe("wouldCombust", () => {
 
   it("a strong Mars combusts a clean ordinary Moon while a sturdy Saturn survives", () => {
     const { planets } = derivePlacements({
-      longitudes: { Sun: 0, Moon: 60, Mercury: 60, Venus: 30, Mars: 0, Jupiter: 120, Saturn: 30 },
+      longitudes: { Sun: 0, Moon: 60, Mercury: 60, Venus: 30, Mars: 120, Jupiter: 120, Saturn: 30 },
       ascendantLongitude: 0,
       isDiurnal: true,
     });

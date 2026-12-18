@@ -21,18 +21,6 @@ export function drawValence(stats: PlanetStats, rng: () => number): Polarity {
   return rng() < afflictionChance(stats) ? "Affliction" : "Testimony";
 }
 
-/** A planet's chance to avoid Necessity, shown as Fortune in sixtieths. */
-export function fortuneChance(luck: number): number {
-  return Math.max(0, Math.min(1, luck / 120));
-}
-
-/** The same roll in the unit the player reads it in — sixtieths, the spec's
- *  own statement of it (`(luck/2) / 60`). Luck is a multiple of 12, so this is
- *  always a whole number of sixtieths. */
-export function fortuneSixtieths(luck: number): number {
-  return Math.max(0, Math.min(60, luck / 2));
-}
-
 export function getEffectiveStatsFromPlacement(p: PlanetPlacement): PlanetStats {
   const stat = (key: keyof PlanetStats) => Math.max(0, p.base[key] + p.buffs[key] + (p.gains?.[key] ?? 0));
   return {
@@ -71,7 +59,7 @@ export interface StatRow {
   core: number;
   /** Sign-derived buffs: element + modality, plus in-sect luck. */
   placement: number;
-  /** This run's gains from narrative choices. */
+  /** The player's gains from house choices or the Other's map bonuses. */
   gains: number;
   total: number;
 }
@@ -81,14 +69,14 @@ export interface StatTable {
   /** Operational read-outs for the closed modal — the same numbers, and the
    *  same units, as the matching row totals. */
   resolve: number; // the planet's Resolve
-  fortune: number; // the fortune roll, in sixtieths
+  fortune: number;
   afflict: number;
   testify: number;
 }
 
 /** The stat table behind the operational numbers (the study drop-down,
  *  docs/presentation/SCREENS.md §3.6.1). `placement` bundles every sign/position buff
- *  (element + modality + in-sect luck); `gains` is the run's. Every column is
+ *  (element + modality + in-sect luck). Every column is
  *  already in the stat's display unit, so core + placement + gains = total and
  *  each total is the headline number — the player never meets a raw stat or has
  *  to apply a transform. */
@@ -109,7 +97,7 @@ export function deriveStatTable(p: PlanetPlacement): StatTable {
   return {
     rows,
     resolve: eff.resolve,
-    fortune: fortuneSixtieths(eff.luck),
+    fortune: displayStat("luck", eff.luck),
     afflict: eff.affliction,
     testify: eff.testimony,
   };

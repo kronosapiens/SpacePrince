@@ -124,7 +124,7 @@ function encounterKey(s: RunSummary): string {
 function choiceKey(s: RunSummary): string {
   return s.terminalKind === "narrative"
     ? `${s.terminalScenarioId}/${s.lastOptionId}${s.lastPlanet ? ` on ${s.lastPlanet}` : ""}`
-    : s.lastPlanet === null ? "Necessity (no action)" : `${s.lastPlanet} ${s.lastVerb}`;
+    : `${s.lastPlanet} ${s.lastVerb}`;
 }
 
 function strategyStats(strategy: Strategy, rows: Row[], charts: number[], draws: number[][]): StrategyStats {
