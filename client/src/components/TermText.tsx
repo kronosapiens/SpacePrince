@@ -27,7 +27,7 @@ export function TermText({ text, vars }: { text: string; vars?: Record<string, R
   ));
 }
 
-/** A planet's name in its own colour — the other accented run in guide copy. */
+/** Use the chart colour for planet names in prose and labels. */
 export function planetName(planet: PlanetName): ReactNode {
   return <span style={{ color: PLANET_PRIMARY[planet] }}>{planet}</span>;
 }
@@ -40,6 +40,9 @@ function emphasis(text: string): ReactNode {
 
 function accentTerms(text: string): ReactNode {
   return text.split(/\b/).map((part, i) => {
+    if (Object.hasOwn(PLANET_PRIMARY, part)) {
+      return <Fragment key={i}>{planetName(part as PlanetName)}</Fragment>;
+    }
     const color = DAMAGE_RE.test(part) ? VALENCE_COLOR.Affliction : HEAL_RE.test(part) ? VALENCE_COLOR.Testimony : undefined;
     return color || NAMED_TERMS.has(part) || ASPECT_RE.test(part) ? (
       <span key={i} className="term" style={color ? { color } : undefined}>{part}</span>

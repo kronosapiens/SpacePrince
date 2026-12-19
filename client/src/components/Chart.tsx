@@ -10,6 +10,7 @@ import {
   PLANET_STATS_PANEL_W,
   panelHeightFor,
   type PlanetStatsActions,
+  type PlanetStatsEffect,
 } from "@/components/PlanetStatsPanel";
 import { PropagationLine } from "@/components/PropagationLine";
 import { useMobileLayout } from "@/components/useMobileLayout";
@@ -124,6 +125,8 @@ export interface ChartProps {
   unlockedPlanets?: PlanetName[];
   /** Inspected planet. Holds its ring and aspect emphasis. */
   selectedPlanet?: PlanetName | null;
+  /** A second selection on the same chart. Null while inviting a partner. */
+  partnerPlanet?: PlanetName | null;
   /** Always-active planet (e.g. opponent-of-the-turn). Pulses with full halo. */
   activePlanet?: PlanetName | null;
   /** Encountered house: its sign glows steadily in the house ruler's color. */
@@ -155,9 +158,7 @@ export interface ChartProps {
   interactionPlanets?: ReadonlySet<PlanetName>;
   /** The verb determined for whichever planet is wearing the ring — the
    *  opponent's precommit, or the player's indicated choice. Colours the
-   *  ring; without one it stays neutral. Only ever one planet at a time wears a
-   *  steady ring, and an inviting planet has no verb yet, so a single value
-   *  covers the chart. */
+   *  ring; without one it stays neutral. Paired selections have no verb. */
   ringVerb?: Polarity | null;
   style?: CSSProperties;
   className?: string;
@@ -191,7 +192,7 @@ export interface ChartProps {
   statsPanelPlanet?: PlanetName | null;
   /** When set, render the relational action fan-out under the stats panel. */
   statsPanelActions?: PlanetStatsActions;
-  statsPanelEffect?: { verb: Polarity; value: number };
+  statsPanelEffect?: PlanetStatsEffect;
   /** Reserve the taller (action-row) panel height when placing, so the panel
    *  doesn't shift between hover (stats only) and select (stats + actions). */
   statsPanelReserveActions?: boolean;
@@ -208,6 +209,7 @@ export function Chart(props: ChartProps) {
     state,
     unlockedPlanets,
     selectedPlanet,
+    partnerPlanet,
     activePlanet,
     activeHouse,
     allActive = false,
@@ -327,7 +329,8 @@ export function Chart(props: ChartProps) {
         const isActive = isPropagating ||
                          activePlanet === a.from || activePlanet === a.to ||
                          hoveredPlanet === a.from || hoveredPlanet === a.to ||
-                         selectedPlanet === a.from || selectedPlanet === a.to;
+                         selectedPlanet === a.from || selectedPlanet === a.to ||
+                         partnerPlanet === a.from || partnerPlanet === a.to;
         // Two orthogonal signals: aspect mood (harmony/tension) and effect
         // polarity (heal/harm). Aspects use the red/green of astrological
         // convention; polarity uses amber/violet — different hue families, so
@@ -480,7 +483,7 @@ export function Chart(props: ChartProps) {
       {points.map((p) => {
         const combusted = planetCombusted(p.planet);
         const unlocked = isUnlocked(p.planet);
-        const isSelected = selectedPlanet === p.planet;
+        const isSelected = selectedPlanet === p.planet || partnerPlanet === p.planet;
         const isActive = (allActive && !combusted) || activePlanet === p.planet;
         const isHovered = hoveredPlanet === p.planet;
         const isActionPulse = actionPulsePlanet === p.planet;
@@ -504,7 +507,7 @@ export function Chart(props: ChartProps) {
             onFocus={handleFocus}
             passive={passive}
             eligible={interactionPlanets ? interactionPlanets.has(p.planet) : !combusted}
-            invite={inviteInteraction && !selectedPlanet}
+            invite={inviteInteraction && (!selectedPlanet || partnerPlanet === null)}
             ringVerb={ringVerb}
             actionPulse={isActionPulse}
             combusting={isCombusting}

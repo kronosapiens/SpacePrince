@@ -7,7 +7,7 @@ import { PLANET_GLOSS, describeStat } from "@/game/glossary";
 import { TermText } from "@/components/TermText";
 import { ACTION_NAME } from "@/copy/encounter";
 import { STAT_COLUMNS } from "@/copy/stats";
-import { VALENCE_COLOR } from "@/svg/palette";
+import { PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
 import { playUISound } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
 
@@ -18,6 +18,10 @@ export interface PlanetStatsActions {
   onChoose: (v: Polarity) => void;
   onPreview: (v: Polarity | null) => void;
 }
+
+export type PlanetStatsEffect =
+  | { verb: Polarity; value: number }
+  | { stats: { stat: "testimony" | "affliction"; from: number; to: number }[] };
 
 interface PlanetStatsPanelProps {
   chart: Chart;
@@ -37,7 +41,7 @@ interface PlanetStatsPanelProps {
   height: number;
   actions?: PlanetStatsActions;
   /** Actual narrative effect, computed by the encounter's resolver. */
-  effect?: { verb: Polarity; value: number };
+  effect?: PlanetStatsEffect;
   /** Final values for a pending narrative Resolve change. */
   resolvePreview?: { resolve: number; tension: number };
   /** Study mode on — the card drops open to the gloss + stat table. */
@@ -112,6 +116,7 @@ export function PlanetStatsPanel({
   });
 
   const table = deriveStatTable(chart.planets[planet]);
+  const name = <span style={{ color: PLANET_PRIMARY[planet] }}>{planet.toUpperCase()}</span>;
   const hasGains = table.rows.some((row) => row.gains);
   const x0 = cx - W / 2;
   // Top fixed; study grows downward — unless the grown box would run off the
@@ -152,9 +157,9 @@ export function PlanetStatsPanel({
                     <svg className="ps-tri" viewBox="0 0 10 10" aria-hidden="true">
                       <polygon points="0.67,0 9.33,5 0.67,10" fill="currentColor" />
                     </svg>
-                    {planet.toUpperCase()}
+                    {name}
                   </button>
-                ) : planet.toUpperCase()}
+                ) : name}
                 <span className="ps-epithet">{PLANET_ROLE[planet].toUpperCase()}</span>
               </span>
               <span className="ps-ratio">
@@ -218,8 +223,6 @@ export function PlanetStatsPanel({
               </table>
               {openKey && (
                 <div className="ps-blurb">
-                  {/* The blurb now leads with a named term ("Mars's Health is
-                      …"), so it takes the same gold accent the help copy uses. */}
                   <TermText text={describeStat(chart.planets[planet], openKey)} />
                 </div>
               )}
@@ -263,11 +266,17 @@ export function PlanetStatsPanel({
                   ))}
                 </div>
               )}
-              {effect && (
+              {effect && ("stats" in effect ? (
+                <div className="ps-effect">
+                  {effect.stats.map(({ stat, from, to }) => (
+                    <div key={stat}><TermText text={STAT_LABEL[stat]} /> {from} → {to}</div>
+                  ))}
+                </div>
+              ) : (
                 <div className="ps-effect" style={{ color: VALENCE_COLOR[effect.verb] }}>
                   {ACTION_NAME[effect.verb]} {effect.value}
                 </div>
-              )}
+              ))}
             </div>
           )}
         </div>

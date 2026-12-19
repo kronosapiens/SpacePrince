@@ -13,7 +13,7 @@ import { beginRun, MAPS_PER_RUN, rolloverMap } from "@/game/run";
 import type { Prince, Run } from "@/game/types";
 import { ROUTES } from "@/routes";
 import { Crossing } from "./Crossing";
-import "@/style/crossing-preview.css";
+import "@/style/gallery-preview.css";
 
 const prince: Prince = {
   id: "crossing-preview",
@@ -59,7 +59,7 @@ export default function CrossingPreview() {
 
   return (
     <main className="crossing-preview">
-      <nav className="crossing-controls" aria-label={copy.title}>
+      <nav className="preview-controls" aria-label={copy.title}>
         <Link to={ROUTES.gallery}>{copy.gallery}</Link>
         <div>
           {Array.from({ length: MAPS_PER_RUN }, (_, i) => {

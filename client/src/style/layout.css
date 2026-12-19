@@ -1132,6 +1132,7 @@
 /* Other options stay available while the selected choice awaits a target. */
 .narrative-options.is-targeting .option:not(.is-selected):not(.is-preview):not(:hover) { box-shadow: none; }
 .option-index {
+  align-self: center;
   font-family: var(--serif);
   color: var(--mist);
   font-size: 18px;

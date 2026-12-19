@@ -31,11 +31,10 @@ export function wouldCombust(
   return health > 0 && amount >= health;
 }
 
-/** The planets combusted in `after` but not in `before` — the diff the
- *  outcome records and the resolution flashes read. */
-export function newlyCombusted(chart: Chart, before: SideState, after: SideState): PlanetName[] {
+/** A house can change maximum Health, so compare each state with its own placements. */
+export function newlyCombusted(chart: Chart, before: SideState, after: SideState, beforePlanets = chart.planets): PlanetName[] {
   return PLANETS.filter(
-    (p) => isCombusted(chart.planets[p], after[p]) && !isCombusted(chart.planets[p], before[p]),
+    (p) => isCombusted(chart.planets[p], after[p]) && !isCombusted(beforePlanets[p], before[p]),
   );
 }
 

@@ -1,6 +1,6 @@
 import { ACTION_NAME } from "@/copy/encounter";
 import { displayStat, STAT_LABEL } from "@/game/relational";
-import { DIGNITY_STEP, joyPresent, occupantLean, type NarrativeContext, type NarrativeScenario, type Occupant, type Option, type Outcome } from "@/game/narrative";
+import { DIGNITY_STEP, occupantLean, type NarrativeContext, type NarrativeScenario, type Occupant, type Option, type Outcome } from "@/game/narrative";
 import type { PlanetName, Polarity } from "@/game/types";
 
 /** A house's name, by house number less one: the scene's heading and the map's
@@ -51,17 +51,14 @@ function effectParts(effect: Outcome, who: string, named: boolean, each: boolean
   }
 }
 
-/** The option's aside: the Light expended, then the tension, then the rest in
- *  the order they apply. The amounts are the house's terms; the chart preview
- *  shows actual changes. With the scene's context, a joy option's aside opens
- *  with its planet's name, marked as the planet while it is at full Health. */
+/** The amounts are the house's terms. The chart preview shows actual changes. */
 export function describeOptionParts(option: Option, ctx?: NarrativeContext): EffectTextPart[] {
   const each = option.target === "each";
   const who = each ? "each planet" : "a chosen planet";
   const effects = [...option.effects.filter((e) => e.kind === "tension"), ...option.effects.filter((e) => e.kind !== "tension")];
   const joy = option.joy && ctx?.joyPlanet;
   const parts: EffectTextPart[][] = [
-    ...(joy ? [[joyPresent(ctx!) ? { text: joy, kind: joy } : { text: joy }, { text: JOY_LABEL }]] : []),
+    ...(joy ? [[{ text: joy, kind: joy }, { text: JOY_LABEL }]] : []),
     ...(option.cost ? [[{ text: "Expend " }, { text: `${option.cost} Light`, kind: "Light" as const }]] : []),
     ...effects.map((e, i) => effectParts(e, who, i > 0, each)),
   ];

@@ -8,5 +8,6 @@ export const ROUTES = {
   index: "/__index",
   gallery: "/gallery",
   crossingPreview: "/gallery/crossing",
+  housePreview: "/gallery/houses",
   token: "/token",
 } as const;
