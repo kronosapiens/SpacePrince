@@ -158,7 +158,7 @@ describe("strategic policies", () => {
     expect(route(lightPolicy, clean)).toBe("2L");
 
     // Two scenes forecast alike; survival takes the one nearer the map's exit.
-    const tied = useHome(beginRun(61));
+    const tied = useHome(beginRun(37));
     const estimate = (id: string) => forecast(context(prince, survivalPolicy), tied, id);
     expect(estimate("2R")).toEqual(estimate("3C"));
     expect(survivalPolicy.route(context(prince, survivalPolicy), tied, ["3C", "2R"])).toBe("3C");

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { achievementBit, BRIGHTEST_STAR_LIGHT, MARK, type Achievement } from "@/data/achievements";
 import { getScenario } from "@/data/narrative-scenarios";
 import { blankSideState } from "@/game/chart";
-import { previewCrossing, type CrossingVisit } from "@/game/crossing";
+import { previewCrossing, RELINQUISH_PRICE, type CrossingVisit } from "@/game/crossing";
 import { PLANETS } from "@/game/data";
 import { beginNarrativeEncounter, beginRelationalEncounter } from "@/game/encounter";
 import { buildMapGraph, TERMINAL_NODE_ID } from "@/game/map-gen";
@@ -222,22 +222,21 @@ describe("earning marks", () => {
 
   it("counts a restore against The Ascetic even when multiple releases leave more Light", () => {
     const g = game();
-    for (let i = 0; i < 4; i++) g.cross();
+    const sellers = PLANETS.slice(0, 4);
     g.run().state.Moon.tension = 12;
-    g.run().gains.Moon.affliction = 12;
-    g.run().gains.Mercury.testimony = 12;
+    for (const planet of sellers) g.run().gains[planet].affliction = 12;
     g.arrive();
     let visit: CrossingVisit = { run: g.run(), relinquished: [] };
-    visit = previewCrossing(g.prince, visit, { kind: "relinquish", planet: "Moon", stat: "affliction" })!;
-    visit = previewCrossing(g.prince, visit, { kind: "relinquish", planet: "Mercury", stat: "testimony" })!;
+    for (const planet of sellers) {
+      visit = previewCrossing(g.prince, visit, { kind: "relinquish", planet, stat: "affliction" })!;
+    }
     visit = previewCrossing(g.prince, visit, { kind: "restore", target: "Moon" })!;
     g.cross(visit.run);
     g.reload();
-    expect(g.run().light).toBe(48);
+    expect(g.run().light).toBe(12);
     expect(g.run().state.Moon.tension).toBe(0);
     expect(g.run().gains.Moon.affliction).toBe(0);
-    g.cross();
-    g.cross();
+    for (let i = 0; i < 6; i++) g.cross();
     expect(g.earned(MARK.ascetic)).toBe(false);
   });
 
@@ -280,7 +279,7 @@ describe("earning marks", () => {
     for (let i = 0; i < 6; i++) g.cross();
     g.run().gains.Moon.resolve = 12;
     g.run().state.Moon.tension = getEffectiveStats(g.chart, "Moon").resolve + 12;
-    g.run().light = BRIGHTEST_STAR_LIGHT - 96;
+    g.run().light = BRIGHTEST_STAR_LIGHT - RELINQUISH_PRICE;
     g.arrive();
     const released = previewCrossing(g.prince, { run: g.run(), relinquished: [] }, { kind: "release" })!;
     expect(g.earned(MARK.brightestStar)).toBe(false);

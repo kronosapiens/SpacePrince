@@ -4,7 +4,7 @@ import { runTrial } from "@/eval/runner";
 import type { Step, Trial } from "@/eval/play";
 import type { Strategy } from "@/eval/policies";
 import { runChart, seededChart } from "@/game/chart";
-import { RESTORE } from "@/game/crossing";
+import { RESTORE_HEALTH, restorePrice } from "@/game/crossing";
 import { TERMINAL_NODE_ID } from "@/game/map-gen";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS } from "@/game/data";
@@ -26,7 +26,7 @@ describe("seeded runner", () => {
   });
 
   it("keeps a mark earned before the last turn of an encounter", () => {
-    const { steps, summary } = batch[0]!;
+    const { steps, summary } = runTrial(trial(4, 4));
     const heal = steps.findIndex((s) =>
       s.kind === "turn" && s.verb === "Testimony" && s.opponentDelta > 0 && s.opponentCombusts.length > 0,
     );
@@ -74,7 +74,7 @@ describe("seeded runner", () => {
     expect(crossings).toHaveLength(MAPS_PER_RUN);
     expect(crossings.some((s) => s.capacityDelta > 0)).toBe(true);
     for (const visit of crossings.slice(0, -1)) {
-      expect(visit.lightDelta + (visit.capacityDelta / RESTORE.health) * RESTORE.cost).toBe(0);
+      expect(visit.lightDelta + (visit.capacityDelta / RESTORE_HEALTH) * restorePrice(visit.map - 1)).toBe(0);
       expect(visit.gains).toEqual(steps[steps.indexOf(visit) - 1]!.gains);
     }
     const last = crossings.at(-1)!;

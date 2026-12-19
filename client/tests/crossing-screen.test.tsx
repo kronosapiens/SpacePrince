@@ -64,17 +64,17 @@ it("clears the planet and its preview without undoing trades when clicking away 
   select("moon");
   expect(container.querySelector(".ps-card")).toBeNull();
   click("Continue");
-  expect(onContinue.mock.lastCall![0].light).toBe(336);
+  expect(onContinue.mock.lastCall![0].light).toBe(324);
 });
 
 it("stages trades across planets and repeated restoration until Continue", () => {
   const { run, onContinue } = mount();
   const original = structuredClone(run);
   expect([...container.querySelectorAll(".option-text")].map((el) => el.textContent)).toEqual([
-    "Restore 12 Health", "Release 12 Damage", "Release 12 Healing", "Release 12 max Health", "Release 6 Fortune",
+    "Restore 24 Health", "Release 12 Damage", "Release 12 Healing", "Release 12 max Health", "Release 6 Fortune",
   ]);
-  expect(button("Restore").textContent).toContain("−48 Light");
-  expect(button("Release 12 Damage").textContent).toContain("+24 Light");
+  expect(button("Restore").textContent).toContain("−60 Light");
+  expect(button("Release 12 Damage").textContent).toContain("+12 Light");
   click("Release 12 Damage");
   expect(button("Release 6 Fortune").disabled).toBe(true);
   act(() => button("Restore").focus());
@@ -83,21 +83,22 @@ it("stages trades across planets and repeated restoration until Continue", () =>
   expect(container.querySelector(".ps-ratio-preview")).toBeNull();
   expect(button("Release 12 Healing").disabled).toBe(true);
   act(() => button("Restore").focus());
-  expect(container.querySelector(".ps-ratio-preview")?.textContent).toMatch(/^→ 12\//);
+  expect(container.querySelector(".ps-ratio-preview")?.textContent).toMatch(/^→ 24\//);
   expect(container.querySelector(".light-readout-delta")).toBeNull();
   click("Restore");
-  click("Restore");
   expect(container.querySelector(".ps-ratio")?.textContent).toContain("24/");
+  click("Restore");
+  expect(button("Restore").disabled).toBe(true);
   click("Release 12 Healing");
   expect(container.querySelector(".crossing-heading p")).not.toBeNull();
-  expect(container.querySelector(".light-readout-n")?.textContent).toBe("264");
+  expect(container.querySelector(".light-readout-n")?.textContent).toBe("216");
   expect(run).toEqual(original);
   expect(onContinue).not.toHaveBeenCalled();
   click("Continue");
   expect(onContinue).toHaveBeenCalledOnce();
   expect(onContinue.mock.lastCall![0]).toMatchObject({
-    light: 264, gains: { Moon: { affliction: 0 }, Venus: { testimony: 0 } },
-    state: { Venus: { tension: run.state.Venus.tension - 24 } },
+    light: 216, gains: { Moon: { affliction: 0 }, Venus: { testimony: 0 } },
+    state: { Venus: { tension: 0 } },
   });
 });
 
@@ -108,8 +109,7 @@ it("resets all planets, trades and projections while keeping the selected planet
   select("venus");
   click("Restore");
   click("Release 12 Healing");
-  click("Restore");
-  expect(container.querySelector(".light-readout-n")?.textContent).toBe("264");
+  expect(container.querySelector(".light-readout-n")?.textContent).toBe("276");
   act(() => button("Restore").focus());
   expect(container.querySelector(".ps-ratio-preview")).not.toBeNull();
   click("Reset all");
@@ -130,14 +130,14 @@ it("keeps Release all in place and lets the player reset it before continuing", 
   expect(container.querySelector(".crossing-heading p")).toBeNull();
   expect(button("Reset all").disabled).toBe(true);
   expect(container.querySelectorAll(".narrative-options .option")).toHaveLength(1);
-  expect(button("Release all").textContent).toContain("+288 Light");
+  expect(button("Release all").textContent).toContain("+36 Light");
   expect(button("Continue").disabled).toBe(true);
   act(() => button("Release all").focus());
   expect(container.querySelector(".light-readout-delta")).toBeNull();
   click("Release all");
-  expect(container.querySelector(".light-readout-n")?.textContent).toBe("600");
+  expect(container.querySelector(".light-readout-n")?.textContent).toBe("348");
   expect(button("Release all").disabled).toBe(true);
-  expect(button("Release all").textContent).toContain("+288 Light");
+  expect(button("Release all").textContent).toContain("+36 Light");
   expect(button("Reset all").disabled).toBe(false);
   expect(button("Continue").disabled).toBe(false);
   click("Reset all");
@@ -150,5 +150,5 @@ it("keeps Release all in place and lets the player reset it before continuing", 
   expect(onContinue).not.toHaveBeenCalled();
   click("Continue");
   expect(onContinue).toHaveBeenCalledOnce();
-  expect(onContinue.mock.lastCall![0].light).toBe(600);
+  expect(onContinue.mock.lastCall![0].light).toBe(348);
 });

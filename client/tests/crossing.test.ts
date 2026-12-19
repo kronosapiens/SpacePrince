@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { runChart } from "@/game/chart";
 import { remainingResolve } from "@/game/combust";
-import { previewCrossing, relinquishPrice, type CrossingVisit } from "@/game/crossing";
+import { previewCrossing, type CrossingVisit } from "@/game/crossing";
 import { getEffectiveStats } from "@/game/relational";
 import { beginRun } from "@/game/run";
 import type { PlanetName } from "@/game/types";
@@ -17,13 +17,19 @@ function setup(map = 3, light = 24) {
 }
 
 describe("The Crossing", () => {
-  it("uses the current map's price for one acquired step", () => {
-    expect([1, 2, 3, 4, 5, 6, 7].map((map) => relinquishPrice(setup(map).run)))
-      .toEqual([12, 12, 24, 24, 48, 48, 96]);
+  it("raises the restore price each map and pays 12 Light per release", () => {
+    for (const [index, price] of [36, 48, 60, 72, 84, 96].entries()) {
+      const { prince, run, visit } = setup(index + 1, price);
+      run.gains.Moon.affliction = 12;
+      run.state.Moon.tension = 12;
+      expect(previewCrossing(prince, visit, { kind: "restore", target: "Moon" })!.run.light).toBe(0);
+      const sale = previewCrossing(prince, visit, { kind: "relinquish", planet: "Moon", stat: "affliction" })!;
+      expect(sale.run.light).toBe(price + 12);
+    }
   });
 
   it("can fund restoration immediately and relinquish from a newly lit planet", () => {
-    const { prince, run, visit, health } = setup();
+    const { prince, run, visit, health } = setup(1);
     run.state.Moon.tension = 18;
     run.state.Venus.tension = getEffectiveStats(prince.chart, "Venus").resolve;
     run.gains.Venus.luck = 12;
@@ -35,15 +41,15 @@ describe("The Crossing", () => {
 
     const give = { kind: "relinquish", planet: "Moon", stat: "affliction" } as const;
     const paid = previewCrossing(prince, visit, give)!;
-    expect(paid.run.light).toBe(48);
+    expect(paid.run.light).toBe(36);
     expect(paid.run.gains.Moon.affliction).toBe(12);
     const healed = previewCrossing(prince, paid, restore)!;
     expect(healed.run.light).toBe(0);
     expect(healed.run.state.Moon.tension).toBe(18);
-    expect(health(healed, "Venus")).toBe(12);
+    expect(health(healed, "Venus")).toBe(24);
     expect(previewCrossing(prince, healed, give)).toBeNull();
     const next = previewCrossing(prince, healed, fortune)!;
-    expect(next.run.light).toBe(24);
+    expect(next.run.light).toBe(12);
     expect(next.run.gains.Venus.luck).toBe(0);
     expect(next.relinquished).toEqual(["Moon", "Venus"]);
     expect(run.light).toBe(24);
@@ -51,21 +57,21 @@ describe("The Crossing", () => {
     expect(health(visit, "Venus")).toBe(0);
   });
 
-  it("charges 48 per restore, including a partial one, until full or short of Light", () => {
-    const { prince, run, visit } = setup(4, 191);
-    run.state.Mercury.tension = 18;
-    run.state.Venus.tension = 24;
+  it("charges the full price for repeated and partial restores until full or short of Light", () => {
+    const { prince, run, visit } = setup(4, 287);
+    run.state.Mercury.tension = 30;
+    run.state.Venus.tension = 36;
     const mercury = { kind: "restore", target: "Mercury" } as const;
     const venus = { kind: "restore", target: "Venus" } as const;
     const first = previewCrossing(prince, visit, mercury)!;
     expect(first.run.state.Mercury.tension).toBe(6);
     const full = previewCrossing(prince, first, mercury)!;
     expect(full.run.state.Mercury.tension).toBe(0);
-    expect(full.run.light).toBe(95);
+    expect(full.run.light).toBe(143);
     expect(previewCrossing(prince, full, mercury)).toBeNull();
     const next = previewCrossing(prince, full, venus)!;
     expect(next.run.state.Venus.tension).toBe(12);
-    expect(next.run.light).toBe(47);
+    expect(next.run.light).toBe(71);
     expect(previewCrossing(prince, next, venus)).toBeNull();
   });
 
@@ -101,7 +107,7 @@ describe("The Crossing", () => {
     expect(previewCrossing(prince, visit, { kind: "restore", target: "Venus" })).toBeNull();
     expect(previewCrossing(prince, visit, { kind: "relinquish", planet: "Moon", stat: "affliction" })).toBeNull();
     const next = previewCrossing(prince, visit, { kind: "release" })!;
-    expect(next.run.light).toBe(500 + 6 * 96);
+    expect(next.run.light).toBe(500 + 6 * 12);
     expect(next.run.mapsCompleted).toBe(6);
     expect(next.run.gains.Moon).toEqual({ affliction: 0, testimony: 0, resolve: 0, luck: -12 });
     expect(next.run.gains.Venus).toEqual({ affliction: 0, testimony: 0, resolve: 0, luck: 0 });

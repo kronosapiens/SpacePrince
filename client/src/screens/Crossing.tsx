@@ -10,7 +10,7 @@ import { CROSSING as copy } from "@/copy/crossing";
 import { ENCOUNTER_COPY } from "@/copy/encounter";
 import { runChart } from "@/game/chart";
 import {
-  previewCrossing, relinquishPrice, RELINQUISH_STEP, RESTORE,
+  previewCrossing, restorePrice, RELINQUISH_PRICE, RELINQUISH_STEP, RESTORE_HEALTH,
   type CrossingVisit,
 } from "@/game/crossing";
 import { displayStat, getEffectiveStats, STAT_LABEL } from "@/game/relational";
@@ -46,12 +46,12 @@ export function Crossing({ prince, arrival, planets, closing = false, onContinue
     amount: copy.gain((release?.run.light ?? run.light) - arrival.light),
   }] : [
     {
-      key: `restore-${selected}`, amount: copy.cost(RESTORE.cost),
-      label: copy.restore(RESTORE.health),
+      key: `restore-${selected}`, amount: copy.cost(restorePrice(run.mapsCompleted)),
+      label: copy.restore(RESTORE_HEALTH),
       next: selected && previewCrossing(prince, visit, { kind: "restore", target: selected }, planets),
     },
     ...RELEASE_ORDER.map((stat) => ({
-      key: `${selected}-${stat}`, amount: copy.gain(relinquishPrice(run)),
+      key: `${selected}-${stat}`, amount: copy.gain(RELINQUISH_PRICE),
       label: copy.releaseStat(displayStat(stat, RELINQUISH_STEP), stat === "resolve" ? copy.maxHealth : STAT_LABEL[stat]),
       next: selected && previewCrossing(prince, visit, { kind: "relinquish", planet: selected, stat }, planets),
     })),

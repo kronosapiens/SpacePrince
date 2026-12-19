@@ -1,7 +1,7 @@
 import { runChart } from "@/game/chart";
 import { getScenario } from "@/data/narrative-scenarios";
 import { isCombusted, newlyCombusted } from "@/game/combust";
-import { previewCrossing, RESTORE, type CrossingVisit } from "@/game/crossing";
+import { previewCrossing, RESTORE_HEALTH, restorePrice, type CrossingVisit } from "@/game/crossing";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS } from "@/game/data";
 import { narrativeContext, resolveNarrative, visibleOptions, type NarrativeScenario, type Option, type Selection } from "@/game/narrative";
@@ -145,10 +145,11 @@ export function playCrossing(prince: Prince, run: Run): Run {
     return previewCrossing(prince, visit, { kind: "release" })?.run ?? run;
   }
   const roster = unlockedPlanets(prince.numRelationalEncounters);
-  while (visit.run.light >= RESTORE.cost) {
+  const price = restorePrice(run.mapsCompleted);
+  while (visit.run.light >= price) {
     const { state } = visit.run;
     const target = roster.reduce((a, b) => state[b].tension > state[a].tension ? b : a);
-    if (state[target].tension < RESTORE.health) break;
+    if (state[target].tension < RESTORE_HEALTH) break;
     visit = previewCrossing(prince, visit, { kind: "restore", target })!;
   }
   return visit.run;

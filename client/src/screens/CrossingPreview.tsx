@@ -35,11 +35,11 @@ function sample(map: number): Run {
   run.gains.Mars.testimony = 12;
   run.gains.Jupiter.affliction = 12;
   run.gains.Saturn.resolve = 12;
-  run.state.Moon.tension = 36;
+  run.state.Moon.tension = 24;
   run.state.Mercury.tension = 18;
   run.state.Venus.tension = getEffectiveStats(prince.chart, "Venus").resolve;
   run.state.Mars.tension = 56;
-  run.state.Saturn.tension = 86;
+  run.state.Saturn.tension = 60;
   return run;
 }
 

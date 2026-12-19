@@ -16,12 +16,12 @@ export type CrossingAction =
   | { kind: "relinquish"; planet: PlanetName; stat: keyof PlanetStats }
   | { kind: "release" };
 
-export const RESTORE = { cost: 48, health: 12 } as const;
+export const RESTORE_HEALTH = 24;
 export const RELINQUISH_STEP = 12;
-const PRICES = [12, 12, 24, 24, 48, 48, 96];
+export const RELINQUISH_PRICE = 12;
 
-export function relinquishPrice(run: Run): number {
-  return PRICES[Math.min(run.mapsCompleted, MAPS_PER_RUN - 1)]!;
+export function restorePrice(mapsCompleted: number): number {
+  return 36 + 12 * mapsCompleted;
 }
 
 /** At the last crossing even dark planets can release all their gains. */
@@ -46,7 +46,7 @@ function releaseAll(prince: Prince, visit: CrossingVisit, unlocked: PlanetName[]
     const max = getEffectiveStatsFromPlacement(planets[planet]).resolve;
     state[planet].tension = Math.min(state[planet].tension, max);
   }
-  const light = run.light + steps * relinquishPrice(run);
+  const light = run.light + steps * RELINQUISH_PRICE;
   return { ...visit, run: { ...run, gains, state, light } };
 }
 
@@ -72,7 +72,8 @@ export function previewCrossing(
   };
   if (action.kind === "restore") {
     const result = previewOption(run, context, {
-      id: "restore", target: "chosen", cost: RESTORE.cost, effects: [{ kind: "tension", delta: -RESTORE.health }],
+      id: "restore", target: "chosen", cost: restorePrice(run.mapsCompleted),
+      effects: [{ kind: "tension", delta: -RESTORE_HEALTH }],
     }, { chosen: action.target });
     return result.ok ? { ...visit, run: result.success } : null;
   }
@@ -88,7 +89,7 @@ export function previewCrossing(
   if (!result.ok) return null;
   return {
     ...visit,
-    run: { ...result.success, light: run.light + relinquishPrice(run) },
+    run: { ...result.success, light: run.light + RELINQUISH_PRICE },
     relinquished: [...visit.relinquished, planet],
   };
 }

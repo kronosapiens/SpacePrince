@@ -38,18 +38,10 @@ describe("Run loop integration", () => {
     expect((r.encounter as any).resolved).toBe(true);
   });
 
-  it("frontier rolls produce ~50% narrative content over many seeds", () => {
-    let narrative = 0;
-    let total = 0;
-    for (let seed = 0; seed < 1000; seed++) {
-      const rng = mulberry32(seed);
-      const c = rollNodeContent({ rng });
-      total++;
-      if (c.kind === "narrative") narrative++;
-    }
-    const ratio = narrative / total;
-    expect(ratio).toBeGreaterThan(0.45);
-    expect(ratio).toBeLessThan(0.55);
+  it("gives ordinary nodes 24 chances in 60 of a house and 36 of a relational encounter", () => {
+    const draws = Array.from({ length: 60 }, (_, roll) => rollNodeContent({ rng: () => roll / 60 }));
+    expect(draws.filter((node) => node.kind === "narrative")).toHaveLength(24);
+    expect(draws.filter((node) => node.kind === "relational")).toHaveLength(36);
   });
 
   it("a new map pre-rolls encounters only between the entry and The Crossing", () => {
