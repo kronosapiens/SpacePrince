@@ -60,7 +60,7 @@ it("clears the planet and its preview without undoing trades when clicking away 
   expect(button("Reset all").disabled).toBe(false);
   select("moon");
   expect(button("Restore").disabled).toBe(false);
-  expect(button("Release 6 Fortune").disabled).toBe(true);
+  expect(button("Release 12 Fortune").disabled).toBe(true);
   select("moon");
   expect(container.querySelector(".ps-card")).toBeNull();
   click("Continue");
@@ -71,12 +71,12 @@ it("stages trades across planets and repeated restoration until Continue", () =>
   const { run, onContinue } = mount();
   const original = structuredClone(run);
   expect([...container.querySelectorAll(".option-text")].map((el) => el.textContent)).toEqual([
-    "Restore 24 Health", "Release 12 Damage", "Release 12 Healing", "Release 12 max Health", "Release 6 Fortune",
+    "Restore 24 Health", "Release 12 Damage", "Release 12 Healing", "Release 12 max Health", "Release 12 Fortune",
   ]);
   expect(button("Restore").textContent).toContain("−72 Light");
   expect(button("Release 12 Damage").textContent).toContain("+12 Light");
   click("Release 12 Damage");
-  expect(button("Release 6 Fortune").disabled).toBe(true);
+  expect(button("Release 12 Fortune").disabled).toBe(true);
   act(() => button("Restore").focus());
   expect(container.querySelector(".ps-ratio-preview")).not.toBeNull();
   select("venus");

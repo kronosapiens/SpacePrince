@@ -2,6 +2,7 @@ import { HOUSE_OPTIONS, HOUSES, LEAVE } from "@/data/houses";
 import type { SceneText } from "@/data/narrative/shared";
 import { cloneSideState, houseSign, runChart } from "./chart";
 import { isCombusted, newlyCombusted, remainingResolve, uncombust } from "./combust";
+import { FORTUNE_BONUS } from "./fortune";
 import { getEffectiveStatsFromPlacement } from "./relational";
 import { unlockedPlanets } from "./unlocks";
 import type { Dignity, PlanetName, PlanetPlacement, PlanetStats, Prince, Run, SignName } from "./types";
@@ -24,7 +25,7 @@ export interface Exchange {
  *  Health the earlier ones left. */
 export type Outcome =
   | { kind: "tension"; delta: number }
-  /** A stat changed for the rest of the run (`Run.gains`), in raw stat units.
+  /** A stat changed for the rest of the run (`Run.gains`).
    *  A negative amount is a stat given up, which stops at `STAT_STOP`. */
   | { kind: "gain"; stat: keyof PlanetStats; amount: number }
   /** A planet at zero returns at half Health. */
@@ -57,8 +58,13 @@ export interface NarrativeScenario extends SceneText {
   options?: Option[];
 }
 
-/** A stat given up stops here, in raw units (Fortune's 12 shows as 6). */
+/** A stat given up stops here. */
 export const STAT_STOP = 12;
+
+/** Fortune discounts each payer's fixed Health cost after any house adjustments. */
+export function houseHealthCost(amount: number, payer?: PlanetPlacement): number {
+  return amount > 0 && payer?.fortunate === "narrative" ? amount - FORTUNE_BONUS : amount;
+}
 
 export type Occupant = Pick<PlanetPlacement, "planet" | "dignity">;
 
@@ -152,10 +158,10 @@ function previewExchange(
     const stats = getEffectiveStatsFromPlacement(ctx.placements[planet]);
     const current = stats.resolve - state[planet].tension;
     if ((terms.dark && current > 0) || stats.affliction + affliction < STAT_STOP) return { ok: false };
+    const health = terms.health === "all" ? current : houseHealthCost(terms.health, ctx.placements[planet]);
     if (terms.health === "all") {
       if (current <= 0 || !ctx.unlocked.some((p) => p !== planet && !combusted(ctx, p))) return { ok: false };
-    } else if (terms.health > 0 && current <= terms.health) return { ok: false };
-    const health = terms.health === "all" ? current : terms.health;
+    } else if (terms.health > 0 && current <= health) return { ok: false };
     const before = gains[planet];
     const after = {
       ...before, resolve: before.resolve + resolve,
@@ -193,8 +199,10 @@ export function previewOption(run: Run, ctx: NarrativeContext, option: Option, s
       const placement = { ...ctx.placements[p], gains: gains[p] };
       const ps = state[p];
       if (effect.kind === "gain") gains[p] = { ...gains[p], [effect.stat]: gains[p][effect.stat] + effect.amount };
-      else if (effect.kind === "tension") ps.tension = Math.max(0, Math.min(getEffectiveStatsFromPlacement(placement).resolve, ps.tension + effect.delta));
-      else if (effect.kind === "uncombust" || (effect.kind === "return" && dark)) uncombust(placement, ps);
+      else if (effect.kind === "tension") {
+        const delta = houseHealthCost(effect.delta, placement);
+        ps.tension = Math.max(0, Math.min(getEffectiveStatsFromPlacement(placement).resolve, ps.tension + delta));
+      } else if (effect.kind === "uncombust" || (effect.kind === "return" && dark)) uncombust(placement, ps);
       else ps.tension = 0;
     }
   }

@@ -34,7 +34,7 @@ describe("narrative catalogue", () => {
         expect((option.cost ?? 0) % 12, house.name).toBe(0);
         for (const effect of option.effects) {
           if (effect.kind === "tension") expect(Math.abs(effect.delta) % 12, house.name).toBe(0);
-          if (effect.kind === "gain") expect(Math.abs(effect.amount) % 12, house.name).toBe(0); // Fortune's 6 is 12 raw.
+          if (effect.kind === "gain") expect(Math.abs(effect.amount) % 12, house.name).toBe(0);
         }
       }
     }

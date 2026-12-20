@@ -3,7 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getScenario } from "@/data/narrative-scenarios";
 import { Chart } from "@/components/Chart";
-import { PLANETS } from "@/game/data";
+import * as rng from "@/game/rng";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { eligibleNext } from "@/game/map-gen";
 import { beginRun } from "@/game/run";
@@ -68,6 +68,7 @@ function planetPositions() {
 
 describe("shared player chart", () => {
   it("keeps the same wheel through first guides, relational, narrative choices, and both returns to Map", () => {
+    vi.spyOn(rng, "randomSeed").mockReturnValue(2);
     const prince = createStubPrince();
     const run = beginRun(42);
     const relationalNode = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
@@ -130,14 +131,13 @@ describe("shared player chart", () => {
     expect(element('[data-guide="option-1"]').textContent).toContain(getScenario(scene.scenarioId).lines.take);
     click('[data-guide="option-1"]');
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(false);
-    const target = PLANETS.find((planet) =>
-      getEffectiveStatsFromPlacement(prince.chart.planets[planet]).resolve - afterRelational.runs[0]!.state[planet].tension > 24)!;
-    expect(target).toBeDefined();
+    const target = "Mercury";
+    expect(scene.fortunate).toContain(target);
     const startingTension = afterRelational.runs[0]!.state[target].tension;
     click(`[data-guide="planet-self-${target.toLowerCase()}"]`);
     const afterNarrative = loadPrince()!.runs[0]!;
     expect(afterNarrative.encounter?.resolved).toBe(true);
-    expect(afterNarrative.state[target].tension).toBe(startingTension + 24);
+    expect(afterNarrative.state[target].tension).toBe(startingTension + 12);
     expect(afterNarrative.gains[target].testimony).toBe(12);
     expect(afterNarrative.light).toBe(afterRelational.runs[0]!.light);
     act(() => vi.advanceTimersByTime(TIMINGS.house.choice));
@@ -151,7 +151,8 @@ describe("shared player chart", () => {
     expect(loadPrince()!.numRelationalEncounters).toBe(prince.numRelationalEncounters + 1);
     click(`[data-guide="planet-self-${target.toLowerCase()}"]`);
     const resolve = getEffectiveStatsFromPlacement(prince.chart.planets[target]).resolve;
-    expect(element(".ps-ratio").textContent).toBe(`Health${resolve - startingTension - 24}/${resolve}`);
+    expect(element(".ps-ratio").textContent).toBe(`Health${resolve - startingTension - 12}/${resolve}`);
+    expect(container.querySelector(".ps-fortune")).toBeNull();
     expect(container.querySelector(".ps-actions")).toBeNull();
   });
 

@@ -97,6 +97,7 @@ export const CHART_STYLE = {
     rimStrokeMin: STROKE_LIGHT,
     symbolRatio: 1.2,
   },
+  fortune: { stroke: STROKE_HEAVY, glow: 7, glowOpacity: 0.72 },
   /** Diagram — ghost (un-revealed) planet: dashed outline + faded glyph. */
   ghost: { outlineOpacity: 0.35, glyphOpacity: 0.4, dash: "2 4" },
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { beginRun } from "@/game/run";
+import { runChart } from "@/game/chart";
 import { beginRelationalEncounter, encounterRuler } from "@/game/encounter";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { computeProjectedEffects } from "@/game/projections";
@@ -37,12 +38,12 @@ function compare(
   const opponentAction = enc.opponentActions[enc.turnIndex]!;
   // `resolveTurn` clones the player's state, so `run.state` stays the pre-turn read.
   const before = {
-    self: prince.chart, other: enc.opponentChart, selfState: run.state, roster: enc.roster,
+    self: runChart(prince.chart, run), other: enc.opponentChart, selfState: run.state, roster: enc.roster,
   };
   const turn: ScoreTurn = { ...before, playerPlanet, opponentAction };
 
   const projection = computeProjectedEffects({
-    playerChart: prince.chart,
+    playerChart: before.self,
     opponentChart: enc.opponentChart,
     playerPlanet,
     opponentPlanet,
@@ -91,6 +92,22 @@ describe("preview and outcome score the same beats", () => {
       });
     }
   }
+
+  it("includes Fortune in the reply, propagation and the ruler's Light", () => {
+    const { projection, result } = compare(99, "Testimony", ({ enc, playerPlanet }) => {
+      enc.fortunate = [playerPlanet];
+      enc.roster = ["Sun", "Saturn"];
+      enc.opponentChart.ascendantSign = "Taurus"; // Venus rewards healing.
+      enc.sequence[0] = "Sun";
+      enc.opponentActions[0] = "Testimony";
+      enc.opponentChart.planets.Sun.sign = enc.opponentChart.planets.Saturn.sign;
+      enc.opponentState.Sun.tension = enc.opponentState.Saturn.tension = 36;
+    });
+    const healing = getEffectiveStatsFromPlacement(createStubPrince().chart.planets.Saturn).testimony + 12;
+    expect(projection.other.Sun?.delta).toBe(-healing);
+    expect(projection.other.Saturn?.delta).toBe(-healing);
+    expect(result.log.lightGain).toBe(healing * 2);
+  });
 
   it("a finishing hit conducts full Damage and scores what each planet takes", () => {
     const { projection, result, turn } = compare(99, "Affliction", ({ enc }) => {

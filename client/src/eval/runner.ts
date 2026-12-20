@@ -150,7 +150,10 @@ function boundaryStep(run: Run): Step {
 function entryStep(run: Run, lifetimeRelationalEncounterCount: number): Extract<Step, { kind: "enter" }> {
   const nodeId = run.map.currentNodeId;
   const content = run.map.rolledNodes[nodeId]!;
-  const entry = { kind: "enter" as const, map: run.mapsCompleted + 1, nodeId, lifetimeRelationalEncounterCount, ...snapshot(run) };
+  const entry = {
+    kind: "enter" as const, map: run.mapsCompleted + 1, nodeId, lifetimeRelationalEncounterCount,
+    fortunate: run.encounter?.fortunate ?? [], ...snapshot(run),
+  };
   return content.kind === "relational"
     ? { ...entry, encounter: "relational", opponentSeed: content.opponentSeed, ruler: encounterRuler(run.encounter as RelationalEncounter) }
     : { ...entry, encounter: "narrative", house: content.house, scenarioId: (run.encounter as NarrativeEncounter).scenarioId };

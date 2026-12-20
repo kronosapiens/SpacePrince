@@ -53,6 +53,7 @@ Map {
 Encounter = Relational | Narrative -- tagged union
 
 Relational {
+  fortunate:  u7,                -- one bit per player planet for this encounter
   placements: u32,               -- the other chart, copied from the minted Prince picked by a VRF request on arrival (same packing as Chart)
   state:      u64,               -- the other chart's per-planet state (same shape as Run.state)
   turn:       u3,                -- turn counter, 0..6 (turns per encounter = map number = mapsCompleted + 1, MECHANICS §11)
@@ -60,6 +61,7 @@ Relational {
 }
 
 Narrative {
+  fortunate: u7,                 -- one bit per player planet for this visit
   house:    u4,                  -- 1 of 12 houses
   storyIdx: u3,                  -- which of the scenes written for this house and the Prince's sign on it, one today (the sign is derived from the chart, ENCOUNTERS §8); one decision among the house's options; the contract validates the option and targets
 }
@@ -82,11 +84,9 @@ For the onchain design, randomness is spent deliberately:
   A Prince's first run opens on the fixed first map instead ([MAP.md §4](MAP.md#4-seeding)).
 - **Once per map rollover** — the next map's seed determines node content.
   The player's Health carries over unchanged.
-- **At relational encounter arrival** — the minted Prince that supplies the other chart, independent Necessity rolls for both charts (MECHANICS §11.3), and the opponent's first precommit, drawn after its Necessity.
-  Each lit fielded planet on either chart rolls Fortune once, and a miss adds a sixth of its max Health as tension.
-  The player carries existing tension, capped at max Health; the other starts with fresh state.
-  A wounded planet can go dark at entry, while the Other's planets always arrive lit.
-  In the prototype, each chart's Necessity uses a separate seeded stream from the other's and from the other chart's turn sequence.
+- **On arrival at either encounter** — the same entry request supplies the house scene or the Other and its opening move, plus the player's Fortune rolls ([MECHANICS §11.3](MECHANICS.md#113-fortune)).
+  The client shows all fortunate planets before the first choice and keeps the results with the encounter.
+  Temporary bonuses leave the run's stat gains untouched.
 - **At turn resolution** — the opponent's *next* precommit (planet + verb), revealed behind the resolution animation.
   The ruler draws the move twice and keeps one (MECHANICS §11.4).
   It reads the other chart's stored placements and state and the action in the transaction being resolved, so it stores nothing.

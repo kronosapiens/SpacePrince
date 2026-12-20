@@ -38,13 +38,13 @@ export const PLANET_ROLE: Record<PlanetName, string> = {
 // Unscaled base stats for tuning. Chart derivation multiplies these by 12
 // before adding placement buffs, keeping aspect magnitudes whole.
 export const PLANET_BASE_STATS: Record<PlanetName, PlanetBaseStats> = {
-  Sun:     { affliction: 4, testimony: 2, resolve: 4, luck: 2 },
-  Moon:    { affliction: 2, testimony: 3, resolve: 2, luck: 3 },
-  Mercury: { affliction: 3, testimony: 2, resolve: 4, luck: 4 },
-  Venus:   { affliction: 2, testimony: 3, resolve: 4, luck: 1 },
-  Mars:    { affliction: 5, testimony: 1, resolve: 3, luck: 1 },
-  Jupiter: { affliction: 3, testimony: 2, resolve: 5, luck: 3 },
-  Saturn:  { affliction: 4, testimony: 1, resolve: 5, luck: 1 },
+  Sun:     { affliction: 4, testimony: 2, resolve: 4, luck: 4 },
+  Moon:    { affliction: 2, testimony: 3, resolve: 2, luck: 6 },
+  Mercury: { affliction: 3, testimony: 2, resolve: 4, luck: 8 },
+  Venus:   { affliction: 2, testimony: 3, resolve: 4, luck: 2 },
+  Mars:    { affliction: 5, testimony: 1, resolve: 3, luck: 2 },
+  Jupiter: { affliction: 3, testimony: 2, resolve: 5, luck: 6 },
+  Saturn:  { affliction: 4, testimony: 1, resolve: 5, luck: 2 },
 };
 
 export const SIGN_ELEMENT: Record<SignName, ElementType> = {
@@ -90,6 +90,7 @@ export const PLANET_SECT: Record<PlanetName, "Day" | "Night" | "Flexible"> = {
 };
 
 export const IN_SECT_LUCK_BONUS = 12;
+export const FORTUNE_BONUS = 12;
 
 // Circle fractions (MECHANICS.md §9): each aspect's share of the 360° circle,
 // negative where the aspect inverts valence. Exact rationals — every `den`

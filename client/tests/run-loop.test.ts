@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { beginRun, enterNode, isOver, newMapState, rolloverMap, isAtCrossing, FIRST_MAP_SEED, MAPS_PER_RUN } from "@/game/run";
-import { houseSign } from "@/game/chart";
+import { houseSign, runChart } from "@/game/chart";
 import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { relationalTurnRng, resolveTurn } from "@/game/turn";
@@ -237,9 +237,10 @@ describe("Shared run transitions", () => {
     const relational = enter(run, relationalId);
     expect(relational.map.currentNodeId).toBe(relationalId);
     expect(relational.map.visitedNodeIds).toEqual([...run.map.visitedNodeIds, relationalId]);
-    expect(relational.encounter).toEqual(
-      beginRelationalEncounter({ run, opponentSeed, lifetimeRelationalEncounterCount: prince.numRelationalEncounters }),
-    );
+    expect(relational.encounter).toEqual({
+      ...beginRelationalEncounter({ run, opponentSeed, lifetimeRelationalEncounterCount: prince.numRelationalEncounters }),
+      fortunate: ["Saturn"],
+    });
 
     // Check every narrative node of a few runs against its actual house sign.
     for (const r of [42, 43, 44].map((seed) => beginRun(seed))) {
@@ -296,6 +297,29 @@ describe("Shared run transitions", () => {
     expect(next.state).toEqual(run.state);
     expect(next.map.rolledNodes).toEqual(run.map.rolledNodes);
     expect(run).toEqual(before);
+  });
+
+  it("rolls Fortune at both kinds of encounter for lit, unlocked player planets with their current stats", () => {
+    const chart = prince.chart;
+    const base = PLANETS.map((p) => chart.planets[p].base.luck);
+    expect(base).toEqual([72, 96, 24, 48, 24, 72, 24]);
+    const visit = (r: Run, nodeId: string, count: number, seed: number) =>
+      enterNode({ run: r, chart, nodeId, lifetimeRelationalEncounterCount: count, encounterIdSeed: seed });
+    // Entry 3 would favor all three. The Moon is dark and Venus is still locked.
+    const wounded = structuredClone(run);
+    wounded.state.Moon.tension = getEffectiveStatsFromPlacement(chart.planets.Moon).resolve;
+    for (const kind of ["relational", "narrative"] as const) {
+      const id = nodeOf(kind);
+      expect(visit(run, id, 2, 3).encounter?.fortunate).toEqual(["Moon", "Mercury", "Venus"]);
+      const entered = visit(wounded, id, 1, 3);
+      expect(entered.encounter?.fortunate).toEqual(["Mercury"]);
+      expect(runChart(chart, entered).planets.Mercury.fortunate).toBe(kind);
+    }
+    // The Moon draws 74 out of 360 on this arrival. A house gain changes its result.
+    const trained = structuredClone(run);
+    trained.gains.Moon.luck += 12;
+    expect(visit(run, nodeOf("relational"), 0, 15).encounter?.fortunate).toEqual([]);
+    expect(visit(trained, nodeOf("relational"), 0, 15).encounter?.fortunate).toEqual(["Moon"]);
   });
 
   it("a relational encounter ends on its last turn, or on the turn its run ends, and records its outcome on the map", () => {

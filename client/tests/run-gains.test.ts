@@ -4,7 +4,7 @@ import { deriveStatTable, getEffectiveStats, getEffectiveStatsFromPlacement } fr
 import { beginRelationalEncounter, beginNarrativeEncounter } from "@/game/encounter";
 import { resolveNarrative } from "@/game/narrative";
 import { mulberry32 } from "@/game/rng";
-import { beginRun, isOver, rolloverMap } from "@/game/run";
+import { beginRun, enterNode, FIRST_MAP_SEED, isOver, rolloverMap } from "@/game/run";
 import { resolveTurn } from "@/game/turn";
 import { getScenario } from "@/data/narrative-scenarios";
 import { loadPrince, savePrince } from "@/state/prince";
@@ -28,7 +28,7 @@ describe("run gains", () => {
     const table = deriveStatTable(chart.planets.Mars);
     const row = (key: keyof PlanetStats) => table.rows.find((r) => r.key === key)!;
     expect(row("resolve")).toMatchObject({ gains: 12, total: table.resolve });
-    expect(row("luck").gains).toBe(6);
+    expect(row("luck")).toMatchObject({ gains: 12, total: table.fortune });
     for (const r of table.rows) expect(r.core + r.placement + r.gains).toBe(r.total);
   });
 
@@ -38,6 +38,28 @@ describe("run gains", () => {
     expect(getEffectiveStats(runChart(prince.chart, run), "Moon").testimony).toBe(getEffectiveStats(prince.chart, "Moon").testimony - 12);
     const row = deriveStatTable(moon).rows.find((r) => r.key === "testimony")!;
     expect(row).toMatchObject({ gains: -12, total: row.core + row.placement - 12 });
+  });
+
+  it("keeps Fortune through turns and reloads, separate from the planet's lasting gains", () => {
+    const run = gain({ ...beginRun(42, FIRST_MAP_SEED), mapsCompleted: 6 }, "Mercury", "testimony", 12);
+    const entered = enterNode({
+      run, chart: prince.chart, nodeId: "2C", lifetimeRelationalEncounterCount: 1, encounterIdSeed: 2,
+    });
+    expect(entered.encounter?.fortunate).toEqual(["Mercury"]);
+    const chart = runChart(prince.chart, entered);
+    const before = getEffectiveStats(runChart(prince.chart, run), "Mercury");
+    const boosted = { ...before, testimony: before.testimony + 12, affliction: before.affliction + 12 };
+    expect(getEffectiveStats(chart, "Mercury")).toEqual(boosted);
+    expect(deriveStatTable(chart.planets.Mercury).rows.find((r) => r.key === "testimony"))
+      .toMatchObject({ gains: 12, bonus: 12, total: boosted.testimony });
+    const result = resolveTurn(entered, chart, "Mercury", "Affliction", () => 0)!;
+    expect(result.encounterEnded).toBe(false);
+    expect(result.log.opponentDelta).toBe(boosted.affliction);
+    expect(result.run.gains).toEqual(run.gains);
+    savePrince({ ...prince, runs: [result.run] });
+    const saved = loadPrince()!.runs[0]!;
+    expect(getEffectiveStats(runChart(prince.chart, saved), "Mercury")).toEqual(boosted);
+    expect(getEffectiveStats(runChart(chart, { ...saved, encounter: null }), "Mercury")).toEqual(before);
   });
 
   it("last from a narrative choice through later encounters and maps, and reset at a new run", () => {

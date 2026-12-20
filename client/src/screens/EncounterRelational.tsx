@@ -61,8 +61,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
   const { run, prince, encounter, onCommitTurn, onClearEncounter, devUnlockAll } = props;
   const devAnimationControls = props.devAnimationControls ?? false;
   const { setActive } = useActivePlanet();
-  // The run's chart: every stat, Resolve, preview and score here reads its gains.
-  const playerChart = useMemo(() => runChart(prince.chart, run), [prince.chart, run.gains]);
+  const playerChart = useMemo(() => runChart(prince.chart, run), [prince.chart, run.gains, encounter.fortunate]);
 
   const [selected, setSelected] = useState<PlanetName | null>(null);
   const [hovered, setHovered] = useState<PlanetName | null>(null);

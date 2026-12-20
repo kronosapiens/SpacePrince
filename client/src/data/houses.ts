@@ -63,9 +63,8 @@ const takeEach = (stat: Stat, amount: number, taken: number): Option =>
   ({ id: "joy", joy: true, target: "each", effects: [gain(stat, amount), tension(taken)] });
 const spare = (cost: number): Option => ({ id: "spare", cost, effects: [] });
 
-/** Each house's options in display order, by house number less one, in raw
- *  stat units (one step is 12; Fortune shows 12 as 6). Every scene in a house
- *  offers its row; the scene supplies only the words. */
+/** Each house's options in display order, by house number less one.
+ *  Every scene in a house offers its row and supplies only the words. */
 export const HOUSE_OPTIONS: Option[][] = [
   /* I    */ [revive("resolve", 12), restoreInFull("resolve", 12),
     { id: "joy", joy: true, target: "each", effects: [gain("resolve", -12), { kind: "return" }] }],

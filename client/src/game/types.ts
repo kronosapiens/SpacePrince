@@ -34,6 +34,8 @@ export interface PlanetPlacement {
   buffs: PlanetBaseStats;
   /** The player's run gains or the Other's map bonuses. Natal charts omit these. */
   gains?: PlanetStats;
+  /** Derived from the current encounter on the player's chart. */
+  fortunate?: EncounterState["kind"];
 }
 
 /** Per-planet mutable state. Combustion carries no flag — it is derived,
@@ -98,6 +100,7 @@ export type SideState = Record<PlanetName, PlanetState>;
 export interface RelationalEncounter {
   kind: "relational";
   id: string;
+  fortunate?: PlanetName[];
   opponentChart: Chart;
   opponentState: SideState;
   /** Fielded planets — the roster both sides draw from, mirroring the player's
@@ -119,6 +122,7 @@ export interface RelationalEncounter {
 export interface NarrativeEncounter {
   kind: "narrative";
   id: string;
+  fortunate?: PlanetName[];
   house: number; // 1..12
   scenarioId: string;
   joy?: boolean;

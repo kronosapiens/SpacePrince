@@ -53,8 +53,9 @@ describe("house options", () => {
       "Damage 24 on a chosen planet · +12 Damage",
       "Damage 24 on each planet · +12 Damage each",
       "Expend 48 Light",
-      "Damage 24 on a chosen planet · +6 Fortune",
+      "Damage 24 on a chosen planet · +12 Fortune",
     ]);
+    expect(aside("restore", 10)).toBe("−12 Fortune on a chosen planet · heal it in full");
     const { context, option } = setup(5);
     expect(describeOptionParts(option("joy"), context()).map((part) => part.text).join(""))
       .toBe("Venus's Joy · Expend 96 Light · Heal 24 on each planet");
@@ -145,6 +146,7 @@ describe("house options", () => {
 
   it("heals every injured unlocked planet with the joy, including planets at zero Health", () => {
     const { run, prince, scenario, context, option, darken } = setup(11, 16);
+    run.encounter!.fortunate = ["Sun"];
     run.state.Moon.tension = 12;
     run.state.Sun.tension = 36;
     darken("Venus");
@@ -194,6 +196,17 @@ describe("planets in the house", () => {
   const saturn: Occupant = { planet: "Saturn", dignity: "Domicile" };
   const moon: Occupant = { planet: "Moon", dignity: "Detriment" };
   const terms = (house: number, occupants: Occupant[]) => HOUSE_OPTIONS[house - 1]!.map((o) => withOccupants(o, occupants));
+
+  it("applies Fortune per planet after occupants lower the joy's Health cost", () => {
+    const { run, prince, scenario } = setup(6);
+    run.encounter!.fortunate = ["Moon"];
+    Object.assign(prince.chart.planets.Saturn, { sign: scenario.sign, dignity: "Domicile" });
+    const next = resolveNarrative(run, prince, scenario, "joy", {})!;
+    expect(next.state.Moon.tension).toBe(0);
+    expect(next.state.Mars.tension).toBe(12);
+    expect(next.gains.Moon.affliction).toBe(12);
+    expect(next.gains.Mars.affliction).toBe(12);
+  });
 
   it.each([
     { occupants: [], cost: 48, taken: 24 },

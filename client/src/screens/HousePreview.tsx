@@ -6,9 +6,10 @@ import { PlayerChartLayout } from "@/components/PlayerChartLayout";
 import { HOUSE_PREVIEW as copy } from "@/copy/house-preview";
 import { HOUSES } from "@/data/houses";
 import { HOUSE_PREVIEW_SCENES } from "@/data/narrative/house-preview";
-import { seededChart } from "@/game/chart";
+import { runChart, seededChart } from "@/game/chart";
 import { PLANETS, UNLOCK_THRESHOLDS } from "@/game/data";
 import { beginNarrativeEncounter } from "@/game/encounter";
+import { rollFortune } from "@/game/fortune";
 import { getEffectiveStats } from "@/game/relational";
 import { beginRun } from "@/game/run";
 import type { Prince, Run } from "@/game/types";
@@ -28,7 +29,7 @@ const prince: Prince = {
 
 /** Every visit starts independently of the saved Prince. */
 function visit(house: number, injured: boolean, light: number) {
-  const run = beginRun(42);
+  const run = beginRun(49); // The Moon and Mercury are fortunate when lit.
   run.light = light;
   if (injured) {
     for (const p of PLANETS) {
@@ -38,6 +39,7 @@ function visit(house: number, injured: boolean, light: number) {
   }
   const { scenarioId } = HOUSE_PREVIEW_SCENES[house - 1]!;
   run.encounter = beginNarrativeEncounter({ run, house, scenarioId });
+  run.encounter.fortunate = rollFortune(prince.chart, run.state, PLANETS, run.seed);
   return { run, injured, light };
 }
 
@@ -86,7 +88,7 @@ export default function HousePreview() {
           <button type="button" onClick={() => start(house)}>{copy.reset}</button>
         </span>
       </nav>
-      <PlayerChartLayout className="narrative" chart={prince.chart} state={run.state} unlockedPlanets={PLANETS} disabled>
+      <PlayerChartLayout className="narrative" chart={runChart(prince.chart, run)} state={run.state} unlockedPlanets={PLANETS} disabled>
         <EncounterNarrativeScreen key={encounter.id} run={run} prince={prince} encounter={encounter}
           previewScenario={HOUSE_PREVIEW_SCENES[house - 1]} onCommit={(next: Run) => setSample({ ...sample, run: next })}
           onClearEncounter={() => start(house % HOUSES.length + 1)} />

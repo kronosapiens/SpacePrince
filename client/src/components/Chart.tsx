@@ -5,6 +5,7 @@ import { houseSign } from "@/game/chart";
 import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { HOUSES } from "@/data/houses";
+import { FORTUNE_EFFECT } from "@/copy/stats";
 import {
   PlanetStatsPanel,
   PLANET_STATS_PANEL_W,
@@ -422,7 +423,7 @@ export function Chart(props: ChartProps) {
       className={["chart-svg", tuning.showGlow ? "" : "no-glow", className ?? ""].filter(Boolean).join(" ")}
       style={style}
       data-guide={side ? `wheel-${side}` : undefined}
-      role="img"
+      role={handleClick ? "group" : "img"}
       aria-label={`${chart.name} natal chart${side === "other" ? " (other)" : ""}`}
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -437,8 +438,8 @@ export function Chart(props: ChartProps) {
             </radialGradient>
           );
         })}
-        {PLANETS.map((p) => {
-          const c = PLANET_PRIMARY[p];
+        {[...PLANETS, "Fortune" as const].map((p) => {
+          const c = p === "Fortune" ? NEUTRAL.gold : PLANET_PRIMARY[p];
           return (
             <radialGradient key={`h-${p}`} id={`v2-halo-${p}`}>
               <stop offset="0%" stopColor={c} stopOpacity={CHART_STYLE.glow.halo.core} />
@@ -498,6 +499,7 @@ export function Chart(props: ChartProps) {
               .filter((other) => other !== p)
               .map((other) => (Math.hypot(p.cx - other.cx, p.cy - other.cy) - MOBILE_PLANET_HIT_GAP) / 2)) : undefined}
             combusted={combusted}
+            fortunate={combusted || isCombusting ? undefined : chart.planets[p.planet].fortunate}
             ghost={!unlocked}
             selected={isSelected}
             active={isActive}
@@ -576,7 +578,7 @@ export function aspectKey(from: PlanetName, to: PlanetName): string {
 
 function PlanetGlyph({
   tuning,
-  point, hitRadius, combusted, ghost,
+  point, hitRadius, combusted, fortunate, ghost,
   selected, active, hovered,
   onClick, onHover, onFocus, passive, eligible, invite, ringVerb,
   actionPulse, combusting,
@@ -588,6 +590,7 @@ function PlanetGlyph({
   point: PlanetPoint;
   hitRadius?: number;
   combusted: boolean;
+  fortunate?: PlanetPlacement["fortunate"];
   ghost: boolean;
   selected: boolean;
   active: boolean;
@@ -606,7 +609,6 @@ function PlanetGlyph({
   guideId?: string;
 }) {
   const c = PLANET_PRIMARY[point.planet];
-  const sec = PLANET_SECONDARY[point.planet];
   // Active state is carried by the ring, not glyph size.
   const r = point.glyphR;
   const interactive = !passive && (!!onClick || !!onHover) && eligible && !ghost;
@@ -639,10 +641,13 @@ function PlanetGlyph({
 
   const fill = combusted ? NEUTRAL.char : c;
   const fillOpacity = combusted ? CHART_STYLE.planet.discCombustedOpacity : CHART_STYLE.planet.discOpacity;
-  // Glyph in a deep shade of the planet's own color: colored and high-contrast
-  // (via value), but on-palette — same hue family, so no complementary clash
-  // and the rainbow corona stays coherent.
-  const glyphFill = combusted ? NEUTRAL.mist : deepShade(c);
+  const rim = fortunate ? NEUTRAL.gold : PLANET_SECONDARY[point.planet];
+  const halo = `url(#v2-halo-${fortunate ? "Fortune" : point.planet})`;
+  const { glow, glowOpacity } = CHART_STYLE.fortune;
+  const rimGlow = fortunate && tuning.showGlow
+    ? `drop-shadow(0 0 ${glow}px color-mix(in srgb, ${rim} ${glowOpacity * 100}%, transparent))`
+    : undefined;
+  const glyphFill = fortunate ? NEUTRAL.gold : combusted ? NEUTRAL.mist : deepShade(c);
 
   // Outer wrapper carries the optional action-glow pulse. The desaturation
   // envelope (.anim-combust) lives on the inner glyph wrapper so the burst /
@@ -676,6 +681,7 @@ function PlanetGlyph({
       role={handleClick ? "button" : undefined}
       tabIndex={handleClick ? 0 : undefined}
       aria-label={handleClick ? point.planet : undefined}
+      aria-description={fortunate && FORTUNE_EFFECT[fortunate]}
       aria-pressed={handleClick ? selected : undefined}
       onKeyDown={handleClick ? (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -706,7 +712,7 @@ function PlanetGlyph({
         <circle
           className="anim-active-halo"
           r={ACTIVE_HALO_R}
-          fill={`url(#v2-halo-${point.planet})`}
+          fill={halo}
           style={{ pointerEvents: "none" }}
         />
       )}
@@ -720,7 +726,7 @@ function PlanetGlyph({
           with it, so a committed choice can't read dimmer than a hovered one. */}
       {ringShown && !active && tuning.showGlow && (
         <circle r={INVITE_HALO_R}
-          fill={`url(#v2-halo-${point.planet})`}
+          fill={halo}
           className={ringSteady ? undefined : "anim-invite-glow"}
           style={{ opacity: ringSteady ? CHART_STYLE.invite.halo.steady : undefined, pointerEvents: "none" }} />
       )}
@@ -754,8 +760,9 @@ function PlanetGlyph({
             around it breathe, and a box that breathes moves the guide's ring. */}
         <circle r={r} data-guide={guideId}
           fill={fill} fillOpacity={fillOpacity}
-          stroke={sec} strokeOpacity={CHART_STYLE.planet.rimOpacity}
-          strokeWidth={Math.max(CHART_STYLE.planet.rimStrokeMin, r * CHART_STYLE.planet.rimStrokeRatio)} />
+          stroke={rim} strokeOpacity={fortunate ? 1 : CHART_STYLE.planet.rimOpacity}
+          strokeWidth={fortunate ? CHART_STYLE.fortune.stroke : Math.max(CHART_STYLE.planet.rimStrokeMin, r * CHART_STYLE.planet.rimStrokeRatio)}
+          style={{ filter: rimGlow }} />
         <text textAnchor="middle" dominantBaseline="central"
           fontSize={Math.round(r * CHART_STYLE.planet.symbolRatio)}
           fill={glyphFill}

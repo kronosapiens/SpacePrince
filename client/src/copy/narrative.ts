@@ -1,6 +1,6 @@
 import { ACTION_NAME } from "@/copy/encounter";
-import { displayStat, STAT_LABEL } from "@/game/relational";
-import { DIGNITY_STEP, occupantLean, type NarrativeContext, type NarrativeScenario, type Occupant, type Option, type Outcome } from "@/game/narrative";
+import { STAT_LABEL } from "@/game/relational";
+import { DIGNITY_STEP, houseHealthCost, occupantLean, type NarrativeContext, type NarrativeScenario, type Occupant, type Option, type Outcome } from "@/game/narrative";
 import type { PlanetName, Polarity } from "@/game/types";
 
 /** A house's name, by house number less one: the scene's heading and the map's
@@ -34,15 +34,28 @@ export interface EffectTextPart {
 
 /** One effect's words. The first names who takes it; the rest refer back.
  *  A stat change on each planet says only "each". */
-function effectParts(effect: Outcome, who: string, named: boolean, each: boolean): EffectTextPart[] {
+function effectParts(effect: Outcome, named: boolean, each: boolean, ctx?: NarrativeContext, chosen?: PlanetName): EffectTextPart[] {
+  const who = each ? "each planet" : "a chosen planet";
   switch (effect.kind) {
     case "tension": {
       const polarity: Polarity = effect.delta < 0 ? "Testimony" : "Affliction";
+      const fortunate = ctx?.unlocked.find((p) => ctx.placements[p].fortunate === "narrative");
+      if (effect.delta > 0 && ctx && fortunate) {
+        const payer = each ? undefined : chosen;
+        const price = houseHealthCost(effect.delta, ctx.placements[payer ?? fortunate]);
+        if (payer) return [
+          { text: `Damage ${price}`, kind: polarity }, { text: " on " }, { text: payer, kind: payer },
+        ];
+        return [
+          { text: `Damage ${effect.delta}`, kind: polarity },
+          { text: `${each ? " each" : " on one planet"} (${price} with Fortune)` },
+        ];
+      }
       return [{ text: `${ACTION_NAME[polarity]} ${Math.abs(effect.delta)}`, kind: polarity }, { text: ` on ${who}` }];
     }
     case "gain": {
       const label = effect.stat === "resolve" ? MAX_HEALTH : STAT_LABEL[effect.stat];
-      const amount = `${effect.amount < 0 ? MINUS : "+"}${displayStat(effect.stat, Math.abs(effect.amount))} ${label}`;
+      const amount = `${effect.amount < 0 ? MINUS : "+"}${Math.abs(effect.amount)} ${label}`;
       return [{ text: `${amount}${each ? " each" : named ? "" : ` on ${who}`}` }];
     }
     case "uncombust": return [{ text: "call it back at half Health" }];
@@ -51,16 +64,15 @@ function effectParts(effect: Outcome, who: string, named: boolean, each: boolean
   }
 }
 
-/** The amounts are the house's terms. The chart preview shows actual changes. */
-export function describeOptionParts(option: Option, ctx?: NarrativeContext): EffectTextPart[] {
+/** Show both prices while the payer is open or an option applies to the whole chart. */
+export function describeOptionParts(option: Option, ctx?: NarrativeContext, chosen?: PlanetName): EffectTextPart[] {
   const each = option.target === "each";
-  const who = each ? "each planet" : "a chosen planet";
   const effects = [...option.effects.filter((e) => e.kind === "tension"), ...option.effects.filter((e) => e.kind !== "tension")];
   const joy = option.joy && ctx?.joyPlanet;
   const parts: EffectTextPart[][] = [
     ...(joy ? [[{ text: joy, kind: joy }, { text: JOY_LABEL }]] : []),
     ...(option.cost ? [[{ text: "Expend " }, { text: `${option.cost} Light`, kind: "Light" as const }]] : []),
-    ...effects.map((e, i) => effectParts(e, who, i > 0, each)),
+    ...effects.map((e, i) => effectParts(e, i > 0, each, ctx, chosen)),
   ];
   return parts.length ? parts.flatMap((p, i) => i ? [{ text: " · " }, ...p] : p) : [{ text: LEAVE_ASIDE }];
 }

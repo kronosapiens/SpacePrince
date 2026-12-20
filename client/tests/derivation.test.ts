@@ -19,8 +19,6 @@ describe("deriveStatTable", () => {
     }
   });
 
-  // Each column is already in the stat's display unit, so the headline number
-  // IS the row total — there is no transform left for the player to apply.
   it("every operational read-out is exactly its row total", () => {
     for (let seed = 0; seed < 20; seed++) {
       const chart = seededChart(seed);
@@ -45,22 +43,19 @@ describe("deriveStatTable", () => {
         const table = deriveStatTable(placement);
         const stats = getEffectiveStatsFromPlacement(placement);
         expect(table.resolve).toBe(stats.resolve);
-        expect(table.fortune).toBe(stats.luck / 2);
+        expect(table.fortune).toBe(stats.luck);
       }
     }
   });
 
-  // The lattice forbids rounding anywhere (MECHANICS.md, "Number model"), and
-  // the display scaling introduces a ÷2 — stats are multiples of 12, so every
-  // scaled cell must still land whole.
-  it("every cell is a whole number", () => {
+  it("shows all four stats in steps of 12", () => {
     for (let seed = 0; seed < 40; seed++) {
       const chart = seededChart(seed);
       for (const planet of PLANETS) {
         for (const row of deriveStatTable(chart.planets[planet]).rows) {
-          expect(Number.isInteger(row.core)).toBe(true);
-          expect(Number.isInteger(row.placement)).toBe(true);
-          expect(Number.isInteger(row.total)).toBe(true);
+          expect(row.core % 12).toBe(0);
+          expect(row.placement % 12).toBe(0);
+          expect(row.total % 12).toBe(0);
         }
       }
     }

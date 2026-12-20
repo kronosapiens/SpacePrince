@@ -6,7 +6,7 @@ import { PLANET_ROLE } from "@/game/data";
 import { PLANET_GLOSS, describeStat } from "@/game/glossary";
 import { TermText } from "@/components/TermText";
 import { ACTION_NAME } from "@/copy/encounter";
-import { STAT_COLUMNS } from "@/copy/stats";
+import { FORTUNE_EFFECT, FORTUNE_ROLL, STAT_COLUMNS } from "@/copy/stats";
 import { PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
 import { playUISound } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
@@ -115,9 +115,11 @@ export function PlanetStatsPanel({
     return () => ro.disconnect();
   });
 
+  const { fortunate } = chart.planets[planet];
   const table = deriveStatTable(chart.planets[planet]);
   const name = <span style={{ color: PLANET_PRIMARY[planet] }}>{planet.toUpperCase()}</span>;
   const hasGains = table.rows.some((row) => row.gains);
+  const hasBonus = table.rows.some((row) => row.bonus);
   const x0 = cx - W / 2;
   // Top fixed; study grows downward — unless the grown box would run off the
   // chart's bottom edge, in which case the panel
@@ -170,16 +172,21 @@ export function PlanetStatsPanel({
             </div>
           </div>
 
+          {fortunate && (
+            <div className="ps-fortune"><TermText text={FORTUNE_EFFECT[fortunate]} /></div>
+          )}
+
           {study ? (
             <div className="ps-study">
               <div className="ps-gloss">{PLANET_GLOSS[planet]}</div>
-              <table className={`ps-table ${hasGains ? "has-gains" : ""}`}>
+              <table className={`ps-table ${hasGains ? "has-gains" : ""} ${hasBonus ? "has-bonus" : ""}`}>
                 {/* Reserve the stat-name column; numeric columns share the rest. */}
                 <colgroup>
                   <col className="c-label" />
                   <col className="c-base" />
                   <col className="c-place" />
                   {hasGains && <col className="c-gains" />}
+                  {hasBonus && <col className="c-bonus" />}
                   <col className="c-total" />
                 </colgroup>
                 <thead>
@@ -188,6 +195,7 @@ export function PlanetStatsPanel({
                     <th scope="col">{STAT_COLUMNS.core}</th>
                     <th scope="col">{STAT_COLUMNS.placement}</th>
                     {hasGains && <th scope="col">{STAT_COLUMNS.gains}</th>}
+                    {hasBonus && <th scope="col">{STAT_LABEL.luck}</th>}
                     <th scope="col">{STAT_COLUMNS.total}</th>
                   </tr>
                 </thead>
@@ -216,6 +224,7 @@ export function PlanetStatsPanel({
                       <td>{row.core}</td>
                       <td>{row.placement || ""}</td>
                       {hasGains && <td>{row.gains < 0 ? `−${-row.gains}` : row.gains || ""}</td>}
+                      {hasBonus && <td>{row.bonus || ""}</td>}
                       <td>{row.total}</td>
                     </tr>
                   ))}
@@ -224,6 +233,7 @@ export function PlanetStatsPanel({
               {openKey && (
                 <div className="ps-blurb">
                   <TermText text={describeStat(chart.planets[planet], openKey)} />
+                  {openKey === "luck" && <> <TermText text={FORTUNE_ROLL} /></>}
                 </div>
               )}
             </div>

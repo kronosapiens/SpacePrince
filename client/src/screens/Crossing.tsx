@@ -13,7 +13,7 @@ import {
   previewCrossing, restorePrice, RELINQUISH_PRICE, RELINQUISH_STEP, RESTORE_HEALTH,
   type CrossingVisit,
 } from "@/game/crossing";
-import { displayStat, getEffectiveStats, STAT_LABEL } from "@/game/relational";
+import { getEffectiveStats, STAT_LABEL } from "@/game/relational";
 import { MAPS_PER_RUN } from "@/game/run";
 import type { PlanetName, Prince, Run } from "@/game/types";
 import { NEUTRAL, VALENCE_COLOR } from "@/svg/palette";
@@ -52,7 +52,7 @@ export function Crossing({ prince, arrival, planets, closing = false, onContinue
     },
     ...RELEASE_ORDER.map((stat) => ({
       key: `${selected}-${stat}`, amount: copy.gain(RELINQUISH_PRICE),
-      label: copy.releaseStat(displayStat(stat, RELINQUISH_STEP), stat === "resolve" ? copy.maxHealth : STAT_LABEL[stat]),
+      label: copy.releaseStat(RELINQUISH_STEP, stat === "resolve" ? copy.maxHealth : STAT_LABEL[stat]),
       next: selected && previewCrossing(prince, visit, { kind: "relinquish", planet: selected, stat }, planets),
     })),
   ];

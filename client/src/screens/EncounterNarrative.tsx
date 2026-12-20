@@ -12,7 +12,7 @@ import { timings } from "@/svg/timings";
 import { PLANETS } from "@/game/data";
 import { HouseCoin } from "@/components/HouseCoin";
 import { HOUSE_COIN_GLOW } from "@/svg/map-style";
-import { joyPresent, narrativeContext, previewOption, resolveNarrative, visibleOptions, type NarrativeScenario, type Selection } from "@/game/narrative";
+import { houseHealthCost, joyPresent, narrativeContext, previewOption, resolveNarrative, visibleOptions, type NarrativeScenario, type Selection } from "@/game/narrative";
 import { ENCOUNTER_COPY } from "@/copy/encounter";
 import { INSTRUCTION } from "@/copy/instruction";
 import { Instruction } from "@/components/Instruction";
@@ -72,7 +72,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
   }, [rulerPlanet]);
 
   // The run's chart: the wheel, its stats and Resolve read the run's gains.
-  const chart = useMemo(() => runChart(prince.chart, run), [prince.chart, run.gains]);
+  const chart = useMemo(() => runChart(prince.chart, run), [prince.chart, run.gains, encounter.fortunate]);
   // Keep the original terms on screen while the chart shows the outcome.
   const [beforeCommit, setBeforeCommit] = useState<Run | null>(null);
   const offeredRun = encounter.resolved && beforeCommit ? beforeCommit : run;
@@ -126,6 +126,9 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
   const indicatesPlanet = !exchange && indicatedOption?.target === "chosen";
   const targetTension = indicatesPlanet ? indicatedOption?.effects.find((e) => e.kind === "tension") : undefined;
   const verb: Polarity = targetTension?.kind === "tension" && targetTension.delta > 0 ? "Affliction" : "Testimony";
+  const amount = targetTension?.kind === "tension"
+    ? Math.abs(houseHealthCost(targetTension.delta, inspectedPlanet ? ctx.placements[inspectedPlanet] : undefined))
+    : undefined;
   const choosePlanet = (planet: PlanetName) => {
     if (resolved || committedRef.current || !eligiblePlanets.has(planet)) return;
     if (targeting && !exchange) {
@@ -178,7 +181,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
           .map((stat) => ({ stat, from: before[stat], to: after[stat] }));
         if (stats.length) planetEffect = { stats };
       } else if (targetTension || delta) {
-        planetEffect = { verb: polarity, value: Math.abs(delta) };
+        planetEffect = { verb: targetTension ? verb : polarity, value: Math.abs(delta) };
       }
     }
   }
@@ -190,6 +193,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
     committedRef.current = true;
     playUISound("commit");
     setSelectedOptionId(optionId);
+    setSelection(selection);
     setBeforeCommit(run);
 
     // Dramatize the resolution on the chart: heal/harm valence bloom per planet,
@@ -258,10 +262,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
       onPlanetClick: resolved ? undefined : choosePlanet,
       interactionPlanets: eligiblePlanets,
       inviteInteraction: !resolved && targeting && !ready,
-      incoming: !resolved && indicatesPlanet ? {
-        verb,
-        amount: targetTension?.kind === "tension" ? Math.abs(targetTension.delta) : undefined,
-      } : null,
+      incoming: !resolved && indicatesPlanet ? { verb, amount } : null,
       projection,
       statsPanelPlanet: resolved ? null : inspectedPlanet,
       statsPanelEffect: planetEffect,
@@ -323,7 +324,8 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
           {rows.map(({ option: o, selections: assignments }, i) => {
             const isSelected = selectedOptionId === o.id;
             const line = exchange && o.id === LEAVE.id ? HOUSE_PREVIEW.leave : optionLine(scenario, o);
-            const parts = exchange ? exchangeAside(o, isSelected ? selection : {}) : describeOptionParts(o, ctx);
+            const shown = isSelected ? (ready || resolved ? selection : previewSelection) : {};
+            const parts = exchange ? exchangeAside(o, shown, ctx) : describeOptionParts(o, ctx, shown.chosen);
             const choose = () => {
               if (!assignments.length || committedRef.current) return;
               if (!exchange && o.target !== "chosen") {
@@ -367,7 +369,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
                     <span className="option-aside" data-guide={`option-aside-${i + 1}`}>
                       {parts.map((part, index) => part.kind
                         ? <span key={index} style={{ color: EFFECT_COLORS[part.kind] }}>{part.text}</span>
-                        : exchange ? <TermText key={index} text={part.text} /> : part.text)}
+                        : <TermText key={index} text={part.text} />)}
                     </span>
                   </span>
                 </button>

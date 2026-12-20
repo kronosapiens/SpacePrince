@@ -41,7 +41,8 @@ The run's state decides which options can be taken, and by which planets.
 - **Health** determines which planets can take each exchange.
   A planet at zero can receive healing for Light or give up a stat to return at half Health.
 - **Light** decides whether an option that expends it can be taken.
-- **Gains**, the stat changes from earlier houses in the run, add to each stat; a stat given up stops at 12 (Fortune at 6), measured on the total.
+- **Gains** are the stat changes from earlier houses in the run.
+  A planet that gives up a stat must keep at least 12 points in it.
 - The joy planet's tension decides whether the joy option can be taken: only while it carries none.
 
 Only unlocked planets take part ([MECHANICS.md §11.1](MECHANICS.md#111-planet-unlock-schedule)).

@@ -185,6 +185,23 @@ describe("gallery exchanges", () => {
     click(".narrative-continue");
     expect(onCommit.mock.calls[0]![0]).toMatchObject({ state: run.state, gains: run.gains, light: run.light });
   });
+
+  it("shows the discounted prices of both planets as the pair is chosen", () => {
+    const { run, render, onCommit } = mount(7, createStubPrince({ seed: 760 }), () => {}, HOUSE_PREVIEW_SCENES[6]);
+    render({ ...run, encounter: { ...run.encounter!, fortunate: ["Mercury", "Moon"] } });
+    const terms = () => element(".is-selected .option-aside").textContent;
+    click('[data-guide="option-1"]');
+    hoverPlanet("mercury");
+    expect(terms()).toBe("Mercury pays 12 Health.");
+    click('[data-guide="option-2"]');
+    choose("mercury");
+    hoverPlanet("moon");
+    expect(terms()).toBe("Mercury and Moon both pay 0 Health.");
+    choose("sun");
+    expect(terms()).toBe("Mercury pays 0 Health · Sun pays 12 Health.");
+    click(".narrative-continue");
+    expect(onCommit.mock.calls[0]![0].state).toMatchObject({ Mercury: { tension: 0 }, Sun: { tension: 12 } });
+  });
 });
 
 // House IV brings a planet back for Healing, House XI restores for Light,
@@ -296,6 +313,19 @@ describe("narrative chart interaction", () => {
     expect(next.state.Mars.tension).toBe(48);
     expect(next.gains.Mars.affliction).toBe(12);
     expect(next.light).toBe(120);
+  });
+
+  it("previews the fortunate target's actual Damage in the house terms and chart", () => {
+    const { run, render, onCommit } = mount(6);
+    render({ ...run, encounter: { ...run.encounter!, fortunate: ["Sun"] } });
+    expect(texts(".option-aside")[1]).toContain("Damage 24 each (12 with Fortune)");
+    click('[data-guide="option-1"]');
+    hoverPlanet("sun");
+    expect(texts(".option-aside")[0]).toBe("Damage 12 on Sun · +12 Damage");
+    expect(element(".ps-effect").textContent).toBe("Damage 12");
+    expect(document.querySelectorAll('[data-guide="incoming"] .invite-ring circle')).toHaveLength(1);
+    choose("sun");
+    expect(onCommit.mock.calls[0]![0].state.Sun.tension).toBe(run.state.Sun.tension + 12);
   });
 
   it("keeps focus previews after pointer exit and restores the selected action over the chart", () => {

@@ -2,6 +2,7 @@ import { pickScenario } from "@/data/narrative-scenarios";
 import { blankGains, blankSideState, houseSign, runChart } from "./chart";
 import { isCombusted } from "./combust";
 import { beginRelationalEncounter, beginNarrativeEncounter, encounterRuler } from "./encounter";
+import { rollFortune } from "./fortune";
 import { rollNodeContent } from "./map-content";
 import { buildMapGraph, ROOT_NODE_ID, TERMINAL_NODE_ID } from "./map-gen";
 import { hashString, mulberry32, randomSeed } from "./rng";
@@ -59,7 +60,7 @@ export interface EnterNodeInput {
   nodeId: string;
   lifetimeRelationalEncounterCount: number;
   devUnlockAll?: boolean;
-  /** Entry randomness for the narrative scene or the Other's opening move.
+  /** Entry randomness for Fortune and the narrative scene or the Other's opening move.
    *  Live entry samples this in the store; forecasts and tests inject a seed.
    *  Omission retains deterministic evaluation. Map content does not depend on it. */
   encounterIdSeed?: number;
@@ -80,6 +81,10 @@ export function enterNode(input: EnterNodeInput): Run {
   if (nodeId === TERMINAL_NODE_ID) return entered;
   const content = run.map.rolledNodes[nodeId];
   if (!content) throw new Error(`Node ${nodeId} has no content`);
+  const fortunate = rollFortune(
+    runChart(chart, entered), entered.state, unlockedPlanets(lifetimeRelationalEncounterCount, devUnlockAll),
+    encounterIdSeed ?? hashString(`${run.seed}_${run.map.seed}_${nodeId}`),
+  );
   if (content.kind === "relational") {
     const encounter = beginRelationalEncounter({
       run: entered,
@@ -90,7 +95,7 @@ export function enterNode(input: EnterNodeInput): Run {
     });
     return {
       ...entered,
-      encounter,
+      encounter: { ...encounter, fortunate },
       // The node keeps the ruler its encounter started under; a later unlock does not change it.
       map: { ...entered.map, rolledNodes: { ...entered.map.rolledNodes, [nodeId]: { ...content, ruler: encounterRuler(encounter) } } },
     };
@@ -99,7 +104,7 @@ export function enterNode(input: EnterNodeInput): Run {
   const { scenarioId } = pickScenario(content.house, houseSign(chart, content.house), run.seenScenarioIds, rng);
   return {
     ...entered,
-    encounter: beginNarrativeEncounter({ run: entered, house: content.house, scenarioId }),
+    encounter: { ...beginNarrativeEncounter({ run: entered, house: content.house, scenarioId }), fortunate },
     seenScenarioIds: [...run.seenScenarioIds, scenarioId],
   };
 }

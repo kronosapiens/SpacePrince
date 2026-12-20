@@ -145,6 +145,23 @@ it("lets a dark planet gain Damage only as the second planet when the first pays
   expect(resolveNarrative(run, prince, scenario, "first", pair)).toBeNull();
 });
 
+it("uses each payer's Fortune for eligibility, preview and payment at Relationships", () => {
+  const { prince, run, scenario } = visit(7);
+  run.encounter!.fortunate = ["Moon"];
+  const pair = { chosen: "Sun", partner: "Moon" } as const;
+  run.state.Moon.tension = getEffectiveStats(prince.chart, "Moon").resolve - 12;
+  const ctx = narrativeContext(prince, run, 7);
+  const shared = visibleOptions(run, ctx, scenario)[1]!;
+  expect(shared.selections).toContainEqual(pair);
+  const next = resolveNarrative(run, prince, scenario, "second", pair)!;
+  expect(next.state.Sun.tension).toBe(12);
+  expect(next.state.Moon.tension).toBe(run.state.Moon.tension);
+  expect(previewOption(run, ctx, shared.option, pair)).toMatchObject({ ok: true, success: { state: next.state } });
+  const alone = resolveNarrative(run, prince, scenario, "first", pair)!;
+  expect(alone.state.Sun.tension).toBe(24);
+  expect(alone.state.Moon).toEqual(run.state.Moon);
+});
+
 it("requires Damage from the recipient or a dark donor at Transformation, leaving at least 12", () => {
   const { prince, run, scenario } = visit(8);
   const chosen = "Sun", partner = "Moon";
@@ -226,6 +243,7 @@ it("at Friendship, offers a free gain to any lit planet tied for least current H
 
 it("at The Hidden, withdrawal spends all current Health unless this is the last lit planet", () => {
   const { prince, run, scenario } = visit(12);
+  run.encounter!.fortunate = ["Moon"];
   run.state.Moon.tension = 12;
   const withdraw = () => resolveNarrative(run, prince, scenario, "first", { chosen: "Moon" });
   const next = withdraw()!;

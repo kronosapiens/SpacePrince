@@ -1,15 +1,15 @@
 # Space Prince — Mechanics
 
 The maintained reference for relational encounters: the rules and the reasoning behind them.
-The implementation lives in `client/src/game/` (`turn.ts`, `relational.ts`, `combust.ts`, `necessity.ts`, `score.ts`); when this document and the code disagree, investigate which is stale rather than assuming either is right.
+The implementation lives in `client/src/game/` (`turn.ts`, `relational.ts`, `combust.ts`, `fortune.ts`, `score.ts`); when this document and the code disagree, investigate which is stale rather than assuming either is right.
 Narrative encounters are specified in [ENCOUNTERS.md](ENCOUNTERS.md) and their references in [HOUSES.md](HOUSES.md); data shapes in [STATE.md](STATE.md); chart construction in [CHART.md](CHART.md); map topology in [MAP.md](MAP.md).
 
 **Number model — the sexagesimal lattice.** The mechanics use the arithmetic of their source material: the 360° circle.
 Stat divisions in relational encounters produce whole numbers without rounding.
 Effective stats are multiples of `12` — the smallest number every aspect fraction (§9) divides — so halves, thirds, quarters, and sixths of any stat are integers.
 Max Health is a multiple of `12` (§10).
-Missing the Fortune roll at relational entry costs a sixth of max Health, capped at the Health a planet has left (§11.3).
-Probabilities are stated in sixtieths (§7); percentages appear only as glosses.
+Fortune uses the full circle of 360 (§11.3).
+Each 12 points of Fortune adds 2 chances in 60.
 Lattice membership is an invariant: never introduce a buff, multiplier, or knob that steps off it.
 Exempt from the lattice: the planet-unlock schedule (`2^i` — temporal pacing, not an operand), the seven planets themselves, and economy numbers (Light totals, the Light a house option expends) — sums, never divided.
 
@@ -33,8 +33,8 @@ The short display label per planet (e.g., "the warrior") lives in `client/src/ga
 
 - **Sun** — balanced presence in every stat; the centered self.
 - **Moon** — top Healing, fragile elsewhere; the reflective interior.
-- **Mercury** — top luck, average elsewhere; paradox, the turn.
-- **Venus** — strong Healing with more Health and less luck than the Moon; beauty, relation, the sensed world.
+- **Mercury** — top Fortune, average elsewhere; paradox, the turn.
+- **Venus** — strong Healing with more Health and less Fortune than the Moon; beauty, relation, the sensed world.
 - **Mars** — top Damage, brittle elsewhere; the decisive cut.
 - **Jupiter** — balanced and generous across all stats; expansion, gift.
 - **Saturn** — top Health, slow elsewhere; limit, time, endurance.
@@ -68,28 +68,27 @@ The onchain version of this computation is the subject of [CHART.md](CHART.md).
 ## 4. Stat Buffs
 
 Buffs are additive at generation, always in `+12` steps, so effective stats stay on the 12-lattice.
-A planet's effective stat is base + buffs — the value used in relational encounters.
+Effective stats include the base, placement bonuses, changes during the run and any Fortune bonus for this encounter (§11.3).
 
 Element — each element buffs the one stat it expresses:
 
-| Element | Damage | Healing | Health | Luck |
+| Element | Damage | Healing | Health | Fortune |
 |---------|:------:|:-------:|:----------:|:----:|
 | Fire    |  +12   |         |            |      |
 | Water   |        |  +12    |            |      |
 | Earth   |        |         |    +12     |      |
 | Air     |        |         |            | +12  |
 
-Modality — three of the four stats; modality does not touch luck:
+Modality affects Damage, Healing and Health.
 
-| Modality | Damage | Healing | Health | Luck |
+| Modality | Damage | Healing | Health | Fortune |
 |----------|:------:|:-------:|:----------:|:----:|
 | Cardinal |  +12   |         |            |      |
 | Mutable  |        |  +12    |            |      |
 | Fixed    |        |         |    +12     |      |
 
-Sect — a conditional `+12 luck`, the companion to Air.
-A planet gains it when its sect matches the chart's.
-Chart sect is `Day` when the birth is diurnal, else `Night`; sect changes nothing but luck.
+Matching sect adds 12 Fortune.
+Chart sect is `Day` when the birth is diurnal and `Night` otherwise.
 
 | Sect  | Planets              |
 |-------|----------------------|
@@ -128,16 +127,7 @@ The Other's action is precommitted (§5), so you choose with full information.
 Choosing which planet acts is choosing which planet takes the announced action, and it acts only if it survives.
 Preemption only fires on combustion — a planet the announced action leaves lit acts at full stat.
 
-Base amount is the stat for the action:
-
-- Damage: `affliction`
-- Heal: `testimony`
-
-Raw direct amount:
-
-- `raw = baseStat` — no multipliers; there are no crits (§7)
-
-Magnitude is the planet's own stat; sect and element/modality buffs (§4) are the only sources of contextual strength.
+The magnitude of an action is the planet's effective Damage or Healing (§4), including any Fortune bonus shown before the player chooses.
 
 ## 7. Randomness
 
@@ -150,18 +140,13 @@ There are no crits and no hidden rolls: anything derivable before commitment is 
 Fresh randomness enters only where the game is already pausing to reveal something new, and every reveal rides a transaction the player is already waiting on:
 
 - **Map creation.** The map seed comes from a VRF request and determines node content ([MAP.md](MAP.md)).
-- **Relational encounter arrival.** Both charts receive necessity before the first action (§11.3).
-  In the prototype, each chart's opening tension uses a separate seeded stream from the other's and from the turn sequence.
-  The Other's first move is drawn after its necessity, because some rulers read its Health (§11.4).
+- **Encounter arrival.** The entry draw supplies the player's Fortune rolls (§11.3) alongside the house scene or the Other's opening move.
+  Fortune uses its own stream so it leaves the other draws unchanged.
 - **Turn boundaries.** The transaction that resolves turn N also draws the opponent's next precommit — planet and verb (§5, §11.4).
   By the time the resolution animation finishes, the next move has landed.
   Randomness in relational encounters is not knowing what comes next — never not knowing what your committed action will do.
 
-Narrative choices roll nothing: every option's effect is determined and previewed before commitment ([ENCOUNTERS.md](ENCOUNTERS.md)).
-
-**Fortune** is a planet's chance of avoiding Necessity at relational entry (§11.3).
-The roll uses `luck / 120`, or `(luck/2) / 60` in sixtieths.
-Luck has no effect on turn resolution.
+House prices include Fortune before the player commits ([ENCOUNTERS.md](ENCOUNTERS.md)).
 
 ## 8. Tension Value Model
 
@@ -194,7 +179,7 @@ Rules:
 - propagation applies the same integer effect model as direct effects
 - combusted targets are skipped
 - unfielded targets are skipped — only the roster conducts (§11.1)
-- combustion resolves before propagation: if the action combusts the planet it lands on, that planet conducts nothing onward — propagation is short-circuited, not computed then negated
+- the hit that takes a planet to zero still propagates at full strength, including any Fortune bonus
 
 ## 10. Health and recovery
 
@@ -236,8 +221,8 @@ Per encounter:
   The Other is then a chart whose Ascendant that planet rules (`RULERSHIP` in `client/src/game/data.ts`, `chartRuler` in `chart.ts`).
   One planet drives three surfaces: the node's colour on the map, the relational theme ([MUSIC.md](../presentation/MUSIC.md)), and the encounter's scoring rule (§12).
   Narrative encounters use their house's [fixed game ruler](HOUSES.md#1-what-a-house-fixes) for presentation.
-- Both charts receive **Necessity at relational entry** (§11.3), up to one sixth of each lit fielded planet's max Health.
-  Fortune can leave a planet with no added tension, and every fielded planet on the Other's chart arrives lit.
+- The player carries Health into each encounter and sees the Fortune results before choosing (§11.3).
+  Each of the Other's planets arrives at half its maximum Health, including map bonuses.
 - Opponent planet is drawn randomly each turn from its non-combusted **fielded** planets (the roster mirrors the player's unlock tier, §11.1), at odds the ruler sets (§11.4).
   The VRF request for turn N+1 happens at turn N's resolution — the encounter arrival request covers the first — so the reveal rides a transaction already in flight (§7).
 - The opponent's action verb is drawn stat-weighted and precommitted at the same time (§5, §11.4).
@@ -272,7 +257,6 @@ A Prince's first run opens on a fixed first map with four relational encounters 
 Difficulty therefore ramps on two axes.
 The opponent's *roster* mirrors the player's unlock tier — Moon vs Moon at the first encounter, up to a full seven-vs-seven — so the challenge grows with the player's own chart rather than throwing a seven-planet opponent at a single-planet newcomer.
 Encounter *length* rides the run instead: one-turn encounters on the first map, full arcs on late maps.
-Necessity applies at every relational opening without a depth multiplier; the player's existing tension carries forward.
 On a first run the unlock schedule and the map number rise roughly together, so the two ramps stay aligned; for a veteran at full roster, length reads purely as stakes.
 Both sides may send the same planet on more than one turn, so a one-planet player still plays every turn with the Moon alone.
 Only fielded planets conduct: propagation (§9) ripples through the roster's aspect web alone, so an unfielded planet takes nothing, passes nothing on, and scores nothing — the web the game resolves is the web the chart draws.
@@ -310,25 +294,24 @@ The game and the balance planner evaluate the same resolved actions.
 The Hermit requires completing two consecutive maps without entering a house, anywhere in the same run.
 The Pacifist checks the choice of Heal even if a hard aspect deals Damage.
 The Whole Choir counts distinct planets that generated Light under the ruler's rule (§12).
-Unscathed counts combustion at encounter entry, during turns and in houses, even if the planet returns before the map ends.
+Unscathed counts combustion during turns and in houses, even if the planet returns before the map ends.
 A Change of Heart compares the acting planet's current Damage and Healing with their order at the start of the run.
 An initial tie cannot qualify.
 The Philosopher’s Stone counts each stat grown on a planet even if the player later gives it up.
 
-### 11.3 Necessity at relational openings
+### 11.3 Fortune
 
-At each relational opening, every lit fielded planet on both charts rolls Fortune once (`client/src/game/necessity.ts`).
-A miss costs one sixth of max Health, capped at the Health the planet has left.
-A success costs nothing.
-Necessity does not scale with map depth, propagate or award Light.
+At the start of a relational or narrative encounter, each lit, unlocked player planet has an independent chance equal to its Fortune out of 360.
+Mercury starts at 96, the Moon and Jupiter at 72, the Sun at 48, and Venus, Mars and Saturn at 24.
+Air and matching sect each add 12.
+Only the player rolls, and a miss leaves the planet unchanged.
 
-The player carries Health into the encounter, so a wounded planet can go dark on entry.
-The Other starts fresh, so each planet opens with full Health or five sixths of it.
-Both charts show the results before the first action.
-
-If the player's entire roster goes dark on entry, the encounter resolves with zero actions and zero Light.
-Clearing it still advances the lifetime relational encounter count.
-A newly unlocked planet can keep the run alive.
+The planet's symbol turns gold on a success, visible before the first choice.
+In a relational encounter the planet gains 12 Damage and 12 Healing on every turn.
+In a house it pays [12 less Health](ENCOUNTERS.md#3-how-an-option-resolves) on fixed Health costs.
+The result stays the same through the encounter, including on reload.
+Leaving clears the bonus.
+The Crossing has no Fortune roll.
 
 ### 11.4 The Other's move
 
@@ -354,7 +337,7 @@ The action the player last used is announced if either draw gives it.
 An encounter's first move has no last action, so it is a single draw.
 A planet that would give that action half the time gives it three times in four.
 
-Health is read as the Other's chart stands when the move is drawn: after its Necessity for the first move (§11.3), and after the turn's resolution for each later one.
+The first move uses the Other's starting Health, and each later move uses its Health after the previous turn.
 The rule reads the two charts as they stand and the action just resolved, and never tries moves out, so it needs no further VRF request and stores nothing ([STATE.md](STATE.md), "Randomness").
 
 ## 12. Scoring (Light)

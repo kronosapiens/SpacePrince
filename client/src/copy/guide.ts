@@ -1,3 +1,4 @@
+import { FORTUNE_BONUS } from "@/game/fortune";
 import type { PlanetName } from "@/game/types";
 import { CROSSING } from "./crossing";
 
@@ -11,8 +12,7 @@ import { CROSSING } from "./crossing";
  *  they are doing, and what the player's choice means. Say the plain thing
  *  first and attach the game's term to it second; never explain a term with
  *  another term of the game. The note on the Other's action states the
- *  amount of their move; no other note states an amount, since the screen
- *  shows its own numbers.
+ *  amount of their move. The note on the gold symbol explains the Fortune bonus.
  *  A chart is a person, and each planet on it is a part of that person. An
  *  encounter's ruler sets what generates Light there; the wording never says
  *  the Other wants something.
@@ -62,7 +62,7 @@ export const GUIDE_COPY = {
       },
       choose: {
         label: "Choose a planet to respond",
-        body: "Choose which planet receives their action and sends a response. The gray arc shows the planet's Health.",
+        body: `Your planet receives their action before responding. The gray arc shows Health. A planet with a gold symbol gains ${FORTUNE_BONUS} Damage and Healing.`,
       },
     },
     verb: {
@@ -125,7 +125,7 @@ export const GUIDE_COPY = {
     option: {
       choose: {
         label: "Choose your response",
-        body: "Some houses offer healing for Light, even at zero Health. Others let you trade Health for stronger stats or give up a stat to heal.",
+        body: `Some houses offer healing for Light, even at zero Health. When training, a planet with a gold symbol pays ${FORTUNE_BONUS} less Health.`,
       },
     },
     target: {

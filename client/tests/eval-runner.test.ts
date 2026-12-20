@@ -1,17 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { achievementBit, MARK } from "@/data/achievements";
 import { runTrial } from "@/eval/runner";
-import type { Step, Trial } from "@/eval/play";
+import type { Snapshot, Step, Trial } from "@/eval/play";
 import type { Strategy } from "@/eval/policies";
 import { runChart, seededChart } from "@/game/chart";
 import { RESTORE_HEALTH, restorePrice } from "@/game/crossing";
 import { TERMINAL_NODE_ID } from "@/game/map-gen";
-import { getEffectiveStatsFromPlacement } from "@/game/relational";
+import { getEffectiveStats } from "@/game/relational";
 import { PLANETS } from "@/game/data";
 import { FIRST_MAP_SEED, MAPS_PER_RUN } from "@/game/run";
 import { unlockedPlanets } from "@/game/unlocks";
-import type { PlanetName } from "@/game/types";
+import type { Chart, PlanetName } from "@/game/types";
 
+const health = (chart: Chart, { gains, tension }: Snapshot, planet: PlanetName) =>
+  getEffectiveStats(runChart(chart, { gains }), planet).resolve - tension[planet];
 const trial = (chartSeed: number, gameSeed: number, strategySeed = 0, strategy: Strategy = "random"): Trial =>
   ({ chartSeed, gameSeed, strategy, strategySeed });
 // Run before any other trial, so replaying them later shows nothing else leaks in.
@@ -25,8 +27,14 @@ describe("seeded runner", () => {
     expect(progression.steps[0]).toMatchObject({ kind: "boundary", map: 1, seed: FIRST_MAP_SEED });
   });
 
+  it("records fortunate planets on arrival at both kinds of encounter", () => {
+    const entries = progression.steps.filter((s) => s.kind === "enter");
+    expect(entries[3]).toMatchObject({ encounter: "narrative", fortunate: ["Mercury"] });
+    expect(entries[4]).toMatchObject({ encounter: "relational", fortunate: ["Moon"] });
+  });
+
   it("keeps a mark earned before the last turn of an encounter", () => {
-    const { steps, summary } = runTrial(trial(6, 2));
+    const { steps, summary } = runTrial(trial(1, 14));
     const heal = steps.findIndex((s) =>
       s.kind === "turn" && s.verb === "Testimony" && s.opponentDelta > 0 && s.opponentCombusts.length > 0,
     );
@@ -48,7 +56,7 @@ describe("seeded runner", () => {
   });
 
   it("keeps the run alive when a new planet unlocks after the last lit planet falls", () => {
-    const { steps } = runTrial(trial(11, 99), undefined, { startingLifetimeRelationalEncounterCount: 1 });
+    const { steps } = runTrial(trial(1, 142), undefined, { startingLifetimeRelationalEncounterCount: 1 });
     const [house, entered, turn, unlocked, next] = steps.slice(2);
     expect(house).toMatchObject({ kind: "narrative", combusts: ["Moon"] });
     expect(entered).toMatchObject({ kind: "enter", encounter: "relational", lifetimeRelationalEncounterCount: 1 });
@@ -88,7 +96,7 @@ describe("seeded runner", () => {
       const { tension: t, startingLifetimeRelationalEncounterCount: start, finalLifetimeRelationalEncounterCount: end } = record.summary;
       const chart = seededChart(record.trial.chartSeed);
       const capacity = (step: Step, count: number) => unlockedPlanets(count).reduce((sum, planet) =>
-        sum + Math.max(0, getEffectiveStatsFromPlacement(runChart(chart, step).planets[planet]).resolve - step.tension[planet]), 0);
+        sum + Math.max(0, health(chart, step, planet)), 0);
       expect(t.capacityStart).toBe(capacity(record.steps[0]!, start));
       expect(t.capacityEnd).toBe(capacity(record.steps.at(-1)!, end));
       expect(t.capacityEnd - t.capacityStart).toBe(
@@ -137,7 +145,7 @@ describe("seeded runner", () => {
       return r.steps.filter((s, i) => {
         if (s.kind !== "turn") return false;
         const prev = r.steps[i - 1]!;
-        return prev.tension[s.planet] >= getEffectiveStatsFromPlacement(runChart(chart, prev).planets[s.planet]).resolve;
+        return health(chart, prev, s.planet) <= 0;
       });
     });
     expect(sentDark).toEqual([]);
@@ -152,7 +160,7 @@ describe("seeded runner", () => {
   it("summarizes what the steps record", () => {
     for (const { trial, steps, summary } of [...batch, completion]) {
       const chart = seededChart(trial.chartSeed);
-      const dark = (s: Step, p: PlanetName) => s.tension[p] >= getEffectiveStatsFromPlacement(runChart(chart, s).planets[p]).resolve;
+      const dark = (s: Step, p: PlanetName) => health(chart, s, p) <= 0;
       let combustions = 0, revivals = 0, light = 0;
       steps.forEach((s, i) => {
         const prev = steps[i - 1];
@@ -185,8 +193,8 @@ describe("seeded runner", () => {
     )!;
     const entry = lastEntry(record);
     const last = record.steps.at(-1)!;
-    const chart = runChart(seededChart(record.trial.chartSeed), last);
-    expect(PLANETS.every((p) => last.tension[p] >= getEffectiveStatsFromPlacement(chart.planets[p]).resolve)).toBe(true);
+    const chart = seededChart(record.trial.chartSeed);
+    expect(PLANETS.every((p) => health(chart, last, p) <= 0)).toBe(true);
     expect(record.summary.endReason).toBe("combustion");
     // The summary alone names the encounter and the choice the run ended on.
     const entered = record.steps[entry]!;

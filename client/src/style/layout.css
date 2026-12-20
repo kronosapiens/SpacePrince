@@ -881,6 +881,17 @@
    Stacking reads as a name/title pair and is immune to label length. */
 .ps-epithet { display: block; font-size: 22px; }
 
+.ps-fo .ps-card:has(.ps-fortune) { background: rgba(11, 10, 15, 0.9); }
+.ps-fortune {
+  text-align: center;
+  margin-top: 6px;
+  font: 500 21px/1.2 var(--serif);
+  color: var(--bone);
+}
+/* Allow for the Fortune line above the actions or house preview. */
+.ps-content:has(.ps-fortune + .ps-ops) { padding-block: 8px 10px; }
+.ps-fortune + .ps-ops .ps-effect { margin-top: 10px; }
+
 /* Closed: operational read-outs (Resolve · Fortune + the action fan-out). No
    entrance fade here — this is the panel's initial state on click, which should
    simply appear; the fade is reserved for the study drop-down below. */
@@ -960,6 +971,13 @@
 /* Reserve the stat names' width; numeric columns share the remaining room. */
 .ps-table col.c-label { width: var(--ps-table-label-width); }
 .ps-table.has-gains :is(th, td) { padding-inline: 3px; }
+.ps-table.has-bonus {
+  --ps-table-label-width: 112px;
+  --ps-table-heading-size: 18px;
+  --ps-table-heading-tracking: 0;
+}
+.ps-table col.c-bonus { width: 74px; }
+.ps-table.has-bonus :is(th, td) { padding-inline: 1px; }
 .ps-table thead th,
 .ps-table td.ps-rowlabel {
   white-space: nowrap;
@@ -2364,7 +2382,7 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   .ps-mobile .ps-content { padding: var(--mobile-gap); }
   .ps-mobile .ps-head { gap: 12px; flex-wrap: wrap; }
   .ps-mobile .ps-title { font-size: var(--mobile-panel-title-size); }
-  .ps-mobile :is(.ps-ratio, .ps-gloss, .ps-blurb, .ps-effect) { font-size: var(--mobile-panel-text-size); }
+  .ps-mobile :is(.ps-ratio, .ps-gloss, .ps-blurb, .ps-effect, .ps-fortune) { font-size: var(--mobile-panel-text-size); }
   .ps-mobile .ps-epithet { font-size: var(--mobile-panel-small-size); }
   .ps-mobile .ps-actions { gap: 12px; margin-top: var(--mobile-gap); }
   .ps-mobile .ps-action {
@@ -2377,7 +2395,7 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   .ps-mobile .ps-study-toggle { min-height: var(--mobile-touch-size); }
   .ps-mobile .ps-table { table-layout: auto; }
   .ps-mobile .ps-table col { width: auto; }
-  .ps-mobile .ps-table :is(th, td) { padding-inline: 3px; }
+  .ps-mobile .ps-table:not(.has-bonus) :is(th, td) { padding-inline: 3px; }
   .ps-mobile .ps-table thead th { font-size: var(--mobile-panel-small-size); letter-spacing: 0; }
   .ps-mobile .ps-table tbody td,
   .ps-mobile .ps-table tbody td.ps-rowlabel { font-size: var(--mobile-panel-text-size); }

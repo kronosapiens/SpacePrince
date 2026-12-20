@@ -63,8 +63,7 @@ Generated other-charts are named `Other N`, never `Adversary`.
 **Encounter** is the shared unit, with two types: **relational** and **narrative**.
 "Adversary" and "opponent" are internal names for the other chart (`MECHANICS.md`, code identifiers, this spec's internals).
 They do not reach player prose: not the openings, the scenes, the primer, the help, or labels and summaries.
-The mechanical terms the player sees are the actions Damage and Heal, the operational readouts Health and Fortune, and Light.
-The underlying stats are **Damage, Healing, Health, and luck**.
+The player sees the actions Damage and Heal, the four stats **Damage, Healing, Health, and Fortune**, and Light.
 
 **One plain word per term.**
 The two actions and what a planet has left each have one plain word, and never a second:
@@ -108,7 +107,7 @@ The screen guides (`client/src/copy/guide.ts`) and help (`client/src/copy/help.t
 
 **Casing.**
 Named quantities are capitalized in prose — **Health, Fortune, Light** — the capital marking the term of art against the common noun.
-Other substances, processes, and stats stay lowercase — tension, aspects, and luck in flowing text; the fortune roll is a process and stays lowercase.
+Tension and aspects stay lowercase in flowing text.
 Display labels — table headers, stat lines, the uppercase micro-type (SELF, OTHER) — take title or upper case as chrome styling, independent of prose casing.
 
 On player surfaces the named terms render in **gold** (`--gold`) — accent color replaces bold, the game-vernacular form of emphasis, and gold is already the attention color (selection rings, card titles, the chart ring).
@@ -318,26 +317,25 @@ With study **off**, the panel shows only **operational numbers** — what matter
 - **Health** — what a planet has left ([MECHANICS.md §10](../mechanics/MECHANICS.md#10-health-and-recovery)), shown against its max Health: how much more the planet endures before it gives out.
   The arc shows a planet's Health.
   Max Health includes placement bonuses and gains from the run.
-- **Fortune %** — the chance to avoid Necessity, `luck / 120` ([MECHANICS.md §7](../mechanics/MECHANICS.md#7-randomness)).
-  At relational entry each lit fielded planet on both charts rolls once.
-  A miss costs one sixth of max Health, capped at the Health the planet has left.
-  Each chart shows its losses on the Health arcs together, holds, then settles.
-  Both sweeps finish before the first action or, if every player planet went dark, before the encounter advances.
 - **Damage / Heal** — the planet's Damage and Healing amounts, carried by the two action buttons.
 
 Damage and Heal show their matching stat amounts directly.
-Max Health is also shown directly; luck determines Fortune.
+Max Health is also shown directly.
 
 With study **on**, the box **drops open downward** (its top fixed) and the action buttons clear to make room for two things:
 
 - **Symbolic gloss** — one evocative line naming what the planet is *about* (e.g. *"Mars — the drive to act, to cut, to assert"*), drawn from the planetary archetypes ([PLANETS.md](../writing/PLANETS.md)); it names the symbol plainly.
   Authored, never generated (`client/src/game/glossary.ts`).
-- **Stat table** — rows for the four core stats, columns **Core · Placement · Total**.
-  `Core` is the innate base; `Placement` bundles the sign-derived buffs (element, mode, sect); `Total` is the sum, tying back to the operational numbers above.
+- **Stat table** — rows for the four core stats, with **Base** for innate values, **Place** for placement bonuses and **Total** for the effective value.
+  **Run** appears when a stat has changed during the run.
+  The **Fortune** column shows temporary Damage and Healing bonuses during relational encounters.
+  Fortune uses the same 12-point steps as Damage, Healing and Health.
+  A gold glyph, bright rim and soft halo mark each [fortunate planet](../mechanics/MECHANICS.md#113-fortune) before the player chooses.
+  The panel explains the benefit.
   Dignity is **not** here — it's a house-encounter input, not a stat used during relational turns; see [MECHANICS.md §10](../mechanics/MECHANICS.md#10-health-and-recovery).
 
 Depth scales inversely with how often a thing is needed.
-The table shows the numbers at a glance; the *concept* explanations — what Core or Placement each mean — sit one tap deeper (tap a column header), since a player needs them roughly once.
+Tapping a stat name explains how the planet's nature and placement contribute to its value.
 A basic explanation three taps deep is acceptable.
 
 **Scope.**
@@ -520,8 +518,7 @@ While a card is pinned it stays where it is, and hover or focus elsewhere still 
 Enter commits node entry and presents the planetary chorus.
 The chorus selects independently from the encounter ruler’s YAML corpus, with repeats permitted: the other chart’s ruler for relational encounters, the house’s fixed ruler for narratives.
 The full passage is ready immediately, and the player can read for as long as they wish.
-Continue reveals the same initialized encounter, followed by its existing opening effects and first-time guide.
-Even an encounter resolved by entry Necessity waits at the chorus before its opening plays and normal advancement resumes.
+Continue reveals the initialized encounter with its Fortune results and first-time guide.
 Travel goes through an open map guide, which ends with the map screen; while a card is pinned the guide turns to a page on that card.
 The finished run's map remains noninteractive, without invitations to travel.
 

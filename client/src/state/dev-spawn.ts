@@ -3,6 +3,7 @@ import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { beginRun, newMapState, MAPS_PER_RUN } from "@/game/run";
 import { beginRelationalEncounter, beginNarrativeEncounter, rollOpponentTurns } from "@/game/encounter";
+import { rollFortune } from "@/game/fortune";
 import { eligibleNext, ROOT_NODE_ID, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { mulberry32, hashString, randomSeed } from "@/game/rng";
 import { PLANETS } from "@/game/data";
@@ -96,12 +97,14 @@ export function spawnRelational(opts: SpawnOpts = {}): Prince {
     const resolve = getEffectiveStatsFromPlacement(fresh.opponentChart.planets[acting]).resolve;
     opponentState[acting] = { tension: Math.min(opponentState[acting].tension, resolve - 1) };
   }
-  const encounter: RelationalEncounter = { ...fresh, turnIndex, opponentState };
+  const chart = devPlayerChart(seed);
+  const state = livedInState(seed, "self", chart, roster);
+  const fortunate = rollFortune(chart, state, roster, seed);
   const run: Run = {
     ...base,
-    state: livedInState(seed, "self", devPlayerChart(seed), roster),
+    state,
     light: livedInLight(seed),
-    encounter,
+    encounter: { ...fresh, turnIndex, opponentState, fortunate },
   };
   return devPrince(seed, tier, run);
 }
@@ -122,11 +125,12 @@ export function spawnNarrative(opts: SpawnOpts = {}): Prince {
     house,
     scenarioId: scenario.scenarioId,
   });
+  const state = livedInState(seed, "self", chart, fielded);
   const run: Run = {
     ...base,
-    state: livedInState(seed, "self", chart, fielded),
+    state,
     light: livedInLight(seed),
-    encounter,
+    encounter: { ...encounter, fortunate: rollFortune(chart, state, fielded, seed) },
     seenScenarioIds: [scenario.scenarioId],
   };
   return devPrince(seed, tier, run);

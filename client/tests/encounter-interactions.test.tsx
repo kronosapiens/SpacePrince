@@ -74,6 +74,29 @@ function setup(devAnimationControls = false) {
 }
 
 describe("encounter interactions", () => {
+  it("marks fortunate planets before selection and distinguishes the temporary bonus from run gains", () => {
+    const { prince, run, encounter, render } = setup();
+    encounter.fortunate = ["Moon"];
+    run.gains.Moon.testimony = 24;
+    render();
+    const { testimony: healing, affliction: damage } = getEffectiveStats(prince.chart, "Moon");
+    const mark = get(moon).closest('[role="button"]')!;
+    expect(mark.getAttribute("aria-description")).toContain("Fortune");
+    expect(get(moon).getAttribute("stroke")).toBe(NEUTRAL.gold);
+    expect(mark.querySelector("text")?.getAttribute("fill")).toBe(NEUTRAL.gold);
+    expect(container.querySelectorAll("g[aria-description]")).toHaveLength(1);
+    click(moon);
+    expect(get(".ps-fortune").textContent).toBe(mark.getAttribute("aria-description"));
+    expect(get(testimony).textContent).toBe(`Heal ${healing + 24 + 12}`);
+    expect(get(affliction).textContent).toBe(`Damage ${damage + 12}`);
+    click('[aria-label="Study Moon"]');
+    expect(get(".ps-table th:nth-last-child(2)").textContent).toBe("Fortune");
+    const row = get('[aria-label="Explain Healing"]').closest("tr")!;
+    expect([...row.cells].slice(-3).map(cell => cell.textContent)).toEqual(["24", "12", String(healing + 24 + 12)]);
+    click('[aria-label="Explain Fortune"]');
+    expect(get(".ps-blurb").textContent).toContain("360");
+  });
+
   it("keeps the selected planet and shared actions when switching to the mobile layout", () => {
     let mobile = false;
     const listeners = new Set<() => void>();

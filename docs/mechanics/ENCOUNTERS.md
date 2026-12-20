@@ -27,24 +27,30 @@ The sign changes only the words: all twelve signs of a house share its options a
 | V Creativity | Expend 48 Light to restore up to 24 Health on a planet | Leave | Venus: expend 96 Light to restore up to 24 Health on each injured planet |
 | VI Labor | A planet takes 24 tension and gains 12 Damage | Expend 48 Light and take nothing | Mars: every lit planet takes 24 tension and gains 12 Damage |
 | VII Relationships | A planet at zero returns at half Health and gives up 12 Damage | A lit planet is restored in full and gives up 12 Damage | |
-| VIII Transformation | A planet takes 24 tension and gains 6 Fortune | Expend 48 Light and take nothing | |
+| VIII Transformation | A planet takes 24 tension and gains 12 Fortune | Expend 48 Light and take nothing | |
 | IX Pilgrimage | Expend 48 Light to restore up to 24 Health on a planet | Leave | Sun: expend 96 Light to restore up to 24 Health on each injured planet |
-| X Achievement | A planet at zero returns at half Health and gives up 6 Fortune | A lit planet is restored in full and gives up 6 Fortune | |
+| X Achievement | A planet at zero returns at half Health and gives up 12 Fortune | A lit planet is restored in full and gives up 12 Fortune | |
 | XI Friendship | Expend 48 Light to restore up to 24 Health on a planet | Leave | Jupiter: expend 96 Light to restore up to 24 Health on each injured planet |
 | XII The Hidden | A planet takes 24 tension and gains 12 max Health | Expend 48 Light and take nothing | Saturn: every lit planet takes 24 tension and gains 12 max Health |
 
-Amounts are as the screen shows them: one step of a stat is 12, which Fortune shows as 6.
+One step of any stat is 12.
 On screen a joy option comes before the leave or the option that expends Light, and after the other two in House I.
 The amounts are placeholders, to be retuned after playing.
 
 ## 3. How an option resolves
+
+On entry, each lit, unlocked player planet rolls [Fortune](MECHANICS.md#113-fortune) once.
+A fortunate planet pays 12 less on a positive fixed Health cost, after any adjustment for occupants (§5).
+A cost of 12 becomes zero.
+Apply the discount to each payer separately, including when one pays for another.
+Light costs, stat sacrifices, healing and offers that take all remaining Health stay unchanged.
 
 An option is taken whole or not at all: if its Light cannot be expended, or the chosen planet cannot take it, nothing in it applies.
 A planet's effects apply in order, each against the Health the earlier ones left.
 Tension stops at max Health, where the planet goes dark ([MECHANICS.md §10](MECHANICS.md#10-health-and-recovery)).
 
 - **In I, IV, VII and X** the player chooses one planet, and it gives up one step of the house's stat before anything else.
-  A stat given up stops at 12, which Fortune shows as 6: a planet whose stat is already there cannot be chosen.
+  A planet whose stat is already at the minimum of 12 cannot be chosen.
   A planet at zero returns at half Health.
   A lit planet has all its tension removed; one carrying no tension cannot be chosen.
   Because the stat is given up first, in House I the planet comes back against its lowered max Health.
@@ -61,7 +67,7 @@ In III, V, IX and XI the player pays once to restore up to 24 Health on every in
 In VI and XII every lit planet gains the stat and takes the tension.
 
 A stat gained or given up lasts the rest of the run (`gains` in [STATE.md](STATE.md)).
-The stop at 12 (Fortune at 6) applies to the stat the planet panel shows: the planet's base, its sign's additions, and the run's changes together.
+The minimum of 12 applies to the total shown in the planet panel, including placement bonuses and changes during the run.
 
 ## 4. The joy option
 

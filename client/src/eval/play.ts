@@ -104,9 +104,10 @@ function stateTension(chart: Chart, before: Snapshot, after: Snapshot, roster: r
 export type Step = ReturnType<typeof snapshot> & (
   | { kind: "boundary"; map: number; seed: number }
   | { kind: "crossing"; map: number; lightDelta: number; capacityDelta: number }
-  | { kind: "enter"; map: number; nodeId: string; lifetimeRelationalEncounterCount: number;
-      encounter: "relational"; opponentSeed: number; ruler: PlanetName }
-  | { kind: "enter"; map: number; nodeId: string; lifetimeRelationalEncounterCount: number; encounter: "narrative"; house: number; scenarioId: string }
+  | ({ kind: "enter"; map: number; nodeId: string; lifetimeRelationalEncounterCount: number; fortunate: PlanetName[] } & (
+      | { encounter: "relational"; opponentSeed: number; ruler: PlanetName }
+      | { encounter: "narrative"; house: number; scenarioId: string }
+    ))
   | { kind: "unlock"; planet: PlanetName; lifetimeRelationalEncounterCount: number; rescuedByUnlock: boolean; capacity: number }
   | {
       kind: "turn"; planet: PlanetName; verb: Polarity; opponentPlanet: PlanetName; opponentVerb: Polarity;

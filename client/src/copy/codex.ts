@@ -1,3 +1,6 @@
+import { IN_SECT_LUCK_BONUS } from "@/game/data";
+import { FORTUNE_BONUS, FORTUNE_SCALE } from "@/game/fortune";
+
 /** Astral Codex copy — the glossary summoned from settings. One entry per
  *  term of art the player meets in play, grouped as the index shows them.
  *  Register: PRIMER.md "Voice" — spare, confident, unhurried; assumes no
@@ -45,7 +48,7 @@ export const CODEX: CodexGroup[] = [
           "To the ancients a planet was a wandering star — any light that moves against the fixed stars. Seven can be followed with the naked eye: the Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn. Babylon named them.",
           "Each is a way of acting — a will, a mood, a kind of force.",
         ],
-        inPlay: "Your planets are what you send. Each has its own Damage, Healing, Health and luck, set by its nature and lifted by its sign. They unlock one at a time, the Moon first.",
+        inPlay: `Your planets unlock one at a time, the Moon first. At each encounter, every lit planet you have unlocked rolls its Fortune out of ${FORTUNE_SCALE}. On a success its symbol turns gold. For this encounter the planet gains ${FORTUNE_BONUS} Damage and Healing, or pays ${FORTUNE_BONUS} less Health to train in a house.`,
         see: ["natal-chart", "rulership", "sect"],
       },
       {
@@ -55,7 +58,7 @@ export const CODEX: CodexGroup[] = [
           "The band of sky the Sun, Moon and planets travel through, divided into twelve signs of 30° each, from Aries to Pisces. The 360° circle and the twelve signs come from Babylon.",
           "Its arithmetic is base sixty, which divides by 2, 3, 4, 5, 6, 10 and 12 — so halves, thirds and quarters of the sky come out whole. Western astrology fixes the zodiac to the seasons: 0° Aries is the spring equinox.",
         ],
-        inPlay: "The game's numbers use the same arithmetic. Stats are multiples of 12, aspects carry fractions of the circle, and odds are counted in sixtieths.",
+        inPlay: "The game's numbers use the same arithmetic. Stats are multiples of 12, aspects carry fractions of the circle, and Fortune measures a planet's chances against the whole circle.",
         see: ["element", "modality", "aspect"],
       },
       {
@@ -90,7 +93,7 @@ export const CODEX: CodexGroup[] = [
           "Each sign belongs to one of four elements, three signs apiece, spaced evenly around the circle. Fire: Aries, Leo, Sagittarius. Earth: Taurus, Virgo, Capricorn. Air: Gemini, Libra, Aquarius. Water: Cancer, Scorpio, Pisces.",
           "The signs are older than the scheme laid over them. It became systematic in the 2nd century, when Ptolemy fitted astrology to Aristotle's physics of hot and cold, wet and dry.",
         ],
-        inPlay: "A planet's element lifts one stat: fire its Damage, water its Healing, earth its Health, air its luck.",
+        inPlay: "Fire adds 12 Damage, water adds 12 Healing, earth adds 12 Health and air adds 12 Fortune.",
         see: ["modality", "trine", "sextile"],
       },
       {
@@ -100,7 +103,7 @@ export const CODEX: CodexGroup[] = [
           "Each season holds three signs. Cardinal signs open it and begin things: Aries, Cancer, Libra, Capricorn. Fixed signs hold its middle and sustain: Taurus, Leo, Scorpio, Aquarius. Mutable signs close it and turn toward what comes next: Gemini, Virgo, Sagittarius, Pisces.",
           "A Greek innovation. The Babylonians had the twelve signs but not this seasonal logic, which works only because the zodiac is fixed to the solstices and equinoxes.",
         ],
-        inPlay: "A planet's modality lifts one stat: cardinal its Damage, mutable its Healing, fixed its Health. Modality never touches luck.",
+        inPlay: "Cardinal signs lift Damage, mutable signs lift Healing and fixed signs lift Health. Modality leaves Fortune unchanged.",
         see: ["element", "square"],
       },
     ],
@@ -236,7 +239,7 @@ export const CODEX: CodexGroup[] = [
           "Charts divide into day and night, by whether the Sun was above the horizon at birth. The Sun, Jupiter and Saturn belong to the day; the Moon, Venus and Mars to the night; Mercury joins the day as a morning star and the night as an evening star. A planet of the chart's own sect acts more easily.",
           "Sect fell out of use for centuries, and was recovered by the traditional revival that began in the 1990s.",
         ],
-        inPlay: "A planet whose sect matches its chart's gains luck.",
+        inPlay: `A planet gains ${IN_SECT_LUCK_BONUS} Fortune when its sect matches its chart's.`,
         see: ["planet"],
       },
     ],

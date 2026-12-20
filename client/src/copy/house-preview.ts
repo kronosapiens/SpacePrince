@@ -1,4 +1,5 @@
-import { lowestStat, TRAINING_STATS, type Exchange, type NarrativeContext, type Option, type Selection } from "@/game/narrative";
+import { houseHealthCost, lowestStat, TRAINING_STATS, type Exchange, type NarrativeContext, type Option, type Selection } from "@/game/narrative";
+import type { PlanetName } from "@/game/types";
 import { STAT_LABEL } from "@/game/relational";
 import type { EffectTextPart } from "./narrative";
 
@@ -85,18 +86,27 @@ export function exchangePrompt(
 }
 
 /** The prompt names the gains. Each response tells the player who pays. */
-export function exchangeAside(option: Option, { chosen, partner }: Selection): EffectTextPart[] {
+export function exchangeAside(option: Option, { chosen, partner }: Selection, ctx: NarrativeContext): EffectTextPart[] {
   if (!option.exchange) return [{ text: "Everything stays as-is" }];
   const { chosen: first, partner: second } = option.exchange;
-  const health: EffectTextPart = { text: `${first.health} Health`, kind: "Affliction" };
+  const price = (terms: Exchange, planet?: PlanetName) =>
+    terms.health === "all" ? "all" : houseHealthCost(terms.health, planet && ctx.placements[planet]);
+  const payment = (amount: Exchange["health"]): EffectTextPart => ({ text: `${amount} Health`, kind: "Affliction" });
+  const cost = price(first, chosen);
+  const health = payment(cost);
   const light: EffectTextPart = { text: HOUSE_PREVIEW.light(option.cost ?? 0), kind: "Light" };
   const who = chosen ?? "One planet";
   if (second?.requires === "student") {
     return [{ text: `${chosen ?? "The teacher"} pays ` }, health, { text: ` to give ${gains(second)}.` }];
   }
+  if (second?.health && chosen) {
+    if (!partner) return [{ text: `${chosen} pays ` }, health, { text: "." }];
+    const other = price(second, partner);
+    if (other === cost) return [{ text: `${chosen} and ${partner} both pay ` }, health, { text: "." }];
+    return [{ text: `${chosen} pays ` }, health, { text: ` · ${partner} pays ` }, payment(other), { text: "." }];
+  }
   if (first.testimony && second) {
-    const both = chosen && partner ? `${chosen} and ${partner} both` : "Both planets";
-    const payer = second.health ? `${both} pay ` : `${chosen ?? "The first planet"} pays `;
+    const payer = second.health ? "Both planets pay " : `${chosen ?? "The first planet"} pays `;
     return [{ text: payer }, health, { text: "." }];
   }
   if (second?.dark) return [
