@@ -124,7 +124,7 @@ describe("gallery exchanges", () => {
     click('[data-guide="option-3"]');
     choose("mercury");
     expect(texts(".ps-effect > div")).toEqual(["Healing 36 → 48", "Damage 36 → 48"]);
-    expect(element(".ps-ratio").textContent).toBe("Health36/36→ 12/36");
+    expect(element(".ps-ratio").textContent).toBe("Health48/48→ 24/48");
   });
 
   it("keeps the chosen gain visible after it stops being the lowest stat at Pilgrimage", () => {
@@ -132,7 +132,7 @@ describe("gallery exchanges", () => {
     click('[data-guide="option-2"]');
     choose("mercury");
     const gain = element(".exchange-instruction").textContent;
-    expect(gain).toBe("Mercury +24 max Health");
+    expect(gain).toBe("Mercury +24 Healing");
     click(".narrative-continue");
     render(onCommit.mock.calls[0]![0]);
     expect(element(".exchange-instruction").textContent).toBe(gain);

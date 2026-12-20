@@ -69,7 +69,7 @@ export function beginRelationalEncounter(input: BeginRelationalInput): Relationa
     placement.gains = {
       resolve: 12 * run.mapsCompleted,
       testimony: 12 * Math.floor(mapNumber / 2),
-      affliction: mapNumber >= 6 ? 12 : 0,
+      affliction: mapNumber === 7 ? 12 : 0,
       luck: 0,
     };
     opponentState[placement.planet].tension = getEffectiveStatsFromPlacement(placement).resolve / 2;

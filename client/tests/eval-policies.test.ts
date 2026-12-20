@@ -96,14 +96,16 @@ describe("strategic policies", () => {
     };
 
     // Against Jupiter, Venus keeps all seven planets lit and earns 24 Light.
-    // The Sun earns 60 Light at the cost of one planet.
+    // The Sun earns 72 Light at the cost of one planet.
     expect(choose(312, survivalPolicy)).toEqual({ planet: "Venus", verb: "Testimony" });
     expect(choose(312, lightPolicy)).toEqual({ planet: "Sun", verb: "Affliction" });
 
-    // Against the Moon, both earn 36 Light and leave the Other with 180 tension.
-    // Venus keeps all seven lit. Mars leaves more capacity and loses a planet.
+    // Against the Moon, every attack earns 36 Light. Venus keeps all seven lit.
+    // Mars and Saturn tie for the most tension on the Other, losing one planet.
     expect(choose(23, lightPolicy)).toEqual({ planet: "Venus", verb: "Affliction" });
-    expect(choose(23, POLICIES.aggressive)).toEqual({ planet: "Mars", verb: "Affliction" });
+    const attack = choose(23, POLICIES.aggressive);
+    expect(attack.verb).toBe("Affliction");
+    expect(["Mars", "Saturn"]).toContain(attack.planet);
   });
 
   it("uses run gains when selecting planets and valuing narrative growth", () => {

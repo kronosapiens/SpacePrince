@@ -222,7 +222,7 @@ describe("earning marks", () => {
 
   it("counts a restore against The Ascetic even when multiple releases leave more Light", () => {
     const g = game();
-    const sellers = PLANETS.slice(0, 4);
+    const sellers = PLANETS.slice(0, 5);
     g.run().state.Moon.tension = 12;
     for (const planet of sellers) g.run().gains[planet].affliction = 12;
     g.arrive();

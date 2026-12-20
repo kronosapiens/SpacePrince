@@ -161,10 +161,10 @@ describe("Run loop integration", () => {
 
   it("gives each Other half Health and draws the opening move with the current map's bonuses", () => {
     const run = beginRun(42);
-    const baseHealth = { Moon: 24, Mercury: 36, Venus: 36, Sun: 48, Mars: 36, Jupiter: 48, Saturn: 60 };
+    const baseHealth = { Moon: 24, Mercury: 48, Venus: 48, Sun: 48, Mars: 36, Jupiter: 60, Saturn: 60 };
     const bonuses = [
       [0, 0, 0], [12, 12, 0], [24, 12, 0], [36, 24, 0],
-      [48, 24, 0], [60, 36, 12], [72, 36, 12],
+      [48, 24, 0], [60, 36, 0], [72, 36, 12],
     ] as const;
     for (const [mapsCompleted, [health, healing, damage]] of bonuses.entries()) {
       const encounter = beginRelationalEncounter({

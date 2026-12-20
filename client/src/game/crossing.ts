@@ -21,7 +21,7 @@ export const RELINQUISH_STEP = 12;
 export const RELINQUISH_PRICE = 12;
 
 export function restorePrice(mapsCompleted: number): number {
-  return 36 + 12 * mapsCompleted;
+  return 48 + 12 * mapsCompleted;
 }
 
 /** At the last crossing even dark planets can release all their gains. */

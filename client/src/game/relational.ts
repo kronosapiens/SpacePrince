@@ -103,10 +103,7 @@ export function deriveStatTable(p: PlanetPlacement): StatTable {
   };
 }
 
-/** What a verb sends, in one direction: the acting planet's matching stat,
- *  floored at zero. The resolver (`turn.ts` `resolveAction`), the exchange
- *  preview below, and the encounter's readouts all call it, so no display can
- *  drift from the outcome. */
+/** The amount sent through the target's chart before any Health limits. */
 export function directAmount(stats: PlanetStats, valence: Polarity): number {
   return Math.max(0, valence === "Testimony" ? stats.testimony : stats.affliction);
 }
@@ -121,20 +118,4 @@ export function computeDirectExchange(
     playerToOpponent: directAmount(playerStats, playerValence),
     opponentToPlayer: directAmount(opponentStats, opponentValence),
   };
-}
-
-export function getProjectedPair(
-  playerChart: Chart,
-  opponentChart: Chart,
-  playerPlanet: PlanetName,
-  opponentPlanet: PlanetName,
-  playerValence: Polarity,
-  opponentValence: Polarity,
-) {
-  const playerStats = getEffectiveStats(playerChart, playerPlanet);
-  const opponentStats = getEffectiveStats(opponentChart, opponentPlanet);
-  const exchange = computeDirectExchange(playerValence, opponentValence, playerStats, opponentStats);
-  const selfDelta = opponentValence === "Testimony" ? -exchange.opponentToPlayer : exchange.opponentToPlayer;
-  const otherDelta = playerValence === "Testimony" ? -exchange.playerToOpponent : exchange.playerToOpponent;
-  return { playerValence, opponentValence, selfDelta, otherDelta, ...exchange };
 }

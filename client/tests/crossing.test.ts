@@ -18,7 +18,7 @@ function setup(map = 3, light = 24) {
 
 describe("The Crossing", () => {
   it("raises the restore price each map and pays 12 Light per release", () => {
-    for (const [index, price] of [36, 48, 60, 72, 84, 96].entries()) {
+    for (const [index, price] of [48, 60, 72, 84, 96, 108].entries()) {
       const { prince, run, visit } = setup(index + 1, price);
       run.gains.Moon.affliction = 12;
       run.state.Moon.tension = 12;
@@ -29,7 +29,7 @@ describe("The Crossing", () => {
   });
 
   it("can fund restoration immediately and relinquish from a newly lit planet", () => {
-    const { prince, run, visit, health } = setup(1);
+    const { prince, run, visit, health } = setup(1, 36);
     run.state.Moon.tension = 18;
     run.state.Venus.tension = getEffectiveStats(prince.chart, "Venus").resolve;
     run.gains.Venus.luck = 12;
@@ -41,7 +41,7 @@ describe("The Crossing", () => {
 
     const give = { kind: "relinquish", planet: "Moon", stat: "affliction" } as const;
     const paid = previewCrossing(prince, visit, give)!;
-    expect(paid.run.light).toBe(36);
+    expect(paid.run.light).toBe(48);
     expect(paid.run.gains.Moon.affliction).toBe(12);
     const healed = previewCrossing(prince, paid, restore)!;
     expect(healed.run.light).toBe(0);
@@ -52,13 +52,13 @@ describe("The Crossing", () => {
     expect(next.run.light).toBe(12);
     expect(next.run.gains.Venus.luck).toBe(0);
     expect(next.relinquished).toEqual(["Moon", "Venus"]);
-    expect(run.light).toBe(24);
+    expect(run.light).toBe(36);
     expect(run.gains.Moon.affliction).toBe(24);
     expect(health(visit, "Venus")).toBe(0);
   });
 
   it("charges the full price for repeated and partial restores until full or short of Light", () => {
-    const { prince, run, visit } = setup(4, 287);
+    const { prince, run, visit } = setup(4, 335);
     run.state.Mercury.tension = 30;
     run.state.Venus.tension = 36;
     const mercury = { kind: "restore", target: "Mercury" } as const;
@@ -67,11 +67,11 @@ describe("The Crossing", () => {
     expect(first.run.state.Mercury.tension).toBe(6);
     const full = previewCrossing(prince, first, mercury)!;
     expect(full.run.state.Mercury.tension).toBe(0);
-    expect(full.run.light).toBe(143);
+    expect(full.run.light).toBe(167);
     expect(previewCrossing(prince, full, mercury)).toBeNull();
     const next = previewCrossing(prince, full, venus)!;
     expect(next.run.state.Venus.tension).toBe(12);
-    expect(next.run.light).toBe(71);
+    expect(next.run.light).toBe(83);
     expect(previewCrossing(prince, next, venus)).toBeNull();
   });
 

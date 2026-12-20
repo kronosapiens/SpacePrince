@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { beginRun } from "@/game/run";
 import { beginRelationalEncounter, encounterRuler } from "@/game/encounter";
-import { getAspects } from "@/game/aspects";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { computeProjectedEffects } from "@/game/projections";
 import { PLANETS } from "@/game/data";
@@ -51,8 +50,6 @@ function compare(
     opponentValence: opponentAction,
     playerState: run.state,
     opponentState: enc.opponentState,
-    playerAspects: getAspects(prince.chart),
-    opponentAspects: getAspects(enc.opponentChart),
     roster: enc.roster,
   });
   const result = resolveTurn(run, prince.chart, playerPlanet, playerValence, () => 0)!;
@@ -95,25 +92,28 @@ describe("preview and outcome score the same beats", () => {
     }
   }
 
-  it("a fatal blow pays only the remainder, in preview as in outcome", () => {
-    // Park the opponent's actor one point under its Resolve: the blow combusts
-    // it, and the projected magnitude must be that one point — not the
-    // planet's full swing.
+  it("a finishing hit conducts full Damage and scores what each planet takes", () => {
     const { projection, result, turn } = compare(99, "Affliction", ({ enc }) => {
-      const active = enc.sequence[enc.turnIndex]!;
-      enc.opponentState[active].tension =
-        getEffectiveStatsFromPlacement(enc.opponentChart.planets[active]).resolve - 1;
-      // Let the player's action land regardless of the Other's Damage.
+      enc.roster = ["Sun", "Saturn"];
+      enc.sequence[enc.turnIndex] = "Sun";
       enc.opponentActions[enc.turnIndex] = "Testimony";
+      const { Sun, Saturn } = enc.opponentChart.planets;
+      Sun.sign = Saturn.sign;
+      enc.opponentState.Sun.tension = getEffectiveStatsFromPlacement(Sun).resolve - 1;
+      enc.opponentState.Saturn.tension = getEffectiveStatsFromPlacement(Saturn).resolve - 24;
     });
-    const active = result.log.opponentPlanet;
     expect(result.log.opponentCombust).toBe(true);
     expect(result.log.opponentDelta).toBe(1);
-    expect(projection.other[active]!.delta).toBe(1);
-    expect(projection.beats).toContainEqual({ kind: "combust", side: "other", target: active });
-    // Saturn counts the planet that went dark at its full Resolve, not the remainder.
+    expect(projection.other.Sun?.delta).toBe(1);
+    expect(projection.other.Saturn?.delta).toBe(24);
+    expect(scoreBeats("Mars", projection.beats, turn)).toBe(25);
+    expect(projection.beats.slice(-2)).toEqual([
+      { kind: "combust", side: "other", target: "Saturn" },
+      { kind: "combust", side: "other", target: "Sun" },
+    ]);
     expect(scoreBeats("Saturn", projection.beats, turn)).toBe(
-      getEffectiveStatsFromPlacement(turn.other.planets[active]).resolve,
+      getEffectiveStatsFromPlacement(turn.other.planets.Sun).resolve +
+      getEffectiveStatsFromPlacement(turn.other.planets.Saturn).resolve,
     );
   });
 

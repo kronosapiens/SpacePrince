@@ -189,7 +189,7 @@ it("at Labor, longer work on one planet adds Damage, then capacity, then more Da
 it("at Pilgrimage, trains the lowest effective stat, breaking ties by max Health, Healing, then Damage", () => {
   const { prince, run, scenario } = visit(9);
   const train = (id: string) => resolveNarrative(run, prince, scenario, id, { chosen: "Mercury" })!;
-  // Mercury starts with 36 in all three stats.
+  prince.chart.planets.Mercury.base.resolve = 36; // Tie all three effective stats.
   const first = train("first");
   expect(first.gains.Mercury.resolve).toBe(12);
   run.gains.Mercury.resolve = 12;

@@ -40,10 +40,10 @@ export const PLANET_ROLE: Record<PlanetName, string> = {
 export const PLANET_BASE_STATS: Record<PlanetName, PlanetBaseStats> = {
   Sun:     { affliction: 4, testimony: 2, resolve: 4, luck: 2 },
   Moon:    { affliction: 2, testimony: 3, resolve: 2, luck: 3 },
-  Mercury: { affliction: 3, testimony: 2, resolve: 3, luck: 4 },
-  Venus:   { affliction: 2, testimony: 3, resolve: 3, luck: 1 },
+  Mercury: { affliction: 3, testimony: 2, resolve: 4, luck: 4 },
+  Venus:   { affliction: 2, testimony: 3, resolve: 4, luck: 1 },
   Mars:    { affliction: 5, testimony: 1, resolve: 3, luck: 1 },
-  Jupiter: { affliction: 3, testimony: 2, resolve: 4, luck: 3 },
+  Jupiter: { affliction: 3, testimony: 2, resolve: 5, luck: 3 },
   Saturn:  { affliction: 4, testimony: 1, resolve: 5, luck: 1 },
 };
 

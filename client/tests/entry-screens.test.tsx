@@ -385,7 +385,7 @@ describe("entry screens", () => {
   it("saves arrival at The Crossing and carries only confirmed trades onto the next map", () => {
     const prince = createStubPrince({ numRelationalEncounters: 3 });
     const run = beginRun(42, FIRST_MAP_SEED);
-    run.light = 24;
+    run.light = 36;
     run.gains.Moon.affliction = 12;
     run.state.Moon.tension = 18;
     run.map.currentNodeId = "6C";
@@ -400,7 +400,7 @@ describe("entry screens", () => {
     expect(container.querySelector(".instruction, .map-index-v")).toBeNull();
     const arrival = loadPrince()!;
     expect(arrival.runs[0]).toMatchObject({
-      map: { currentNodeId: TERMINAL_NODE_ID }, encounter: null, light: 24, mapsCompleted: 0, state: run.state,
+      map: { currentNodeId: TERMINAL_NODE_ID }, encounter: null, light: 36, mapsCompleted: 0, state: run.state,
     });
     const trade = () => {
       click(element(".option:nth-child(2)"));
@@ -412,7 +412,7 @@ describe("entry screens", () => {
     act(() => root.unmount());
     root = createRoot(container);
     act(() => root.render(<GameTest path="/play" />));
-    expect(element(".light-readout").textContent).toBe("Light24");
+    expect(element(".light-readout").textContent).toBe("Light36");
     expect(element(".crossing-reset:disabled")).toBeDefined();
     trade();
     click(element(".begin-btn"));

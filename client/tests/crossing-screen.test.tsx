@@ -73,7 +73,7 @@ it("stages trades across planets and repeated restoration until Continue", () =>
   expect([...container.querySelectorAll(".option-text")].map((el) => el.textContent)).toEqual([
     "Restore 24 Health", "Release 12 Damage", "Release 12 Healing", "Release 12 max Health", "Release 6 Fortune",
   ]);
-  expect(button("Restore").textContent).toContain("−60 Light");
+  expect(button("Restore").textContent).toContain("−72 Light");
   expect(button("Release 12 Damage").textContent).toContain("+12 Light");
   click("Release 12 Damage");
   expect(button("Release 6 Fortune").disabled).toBe(true);
@@ -91,13 +91,13 @@ it("stages trades across planets and repeated restoration until Continue", () =>
   expect(button("Restore").disabled).toBe(true);
   click("Release 12 Healing");
   expect(container.querySelector(".crossing-heading p")).not.toBeNull();
-  expect(container.querySelector(".light-readout-n")?.textContent).toBe("216");
+  expect(container.querySelector(".light-readout-n")?.textContent).toBe("192");
   expect(run).toEqual(original);
   expect(onContinue).not.toHaveBeenCalled();
   click("Continue");
   expect(onContinue).toHaveBeenCalledOnce();
   expect(onContinue.mock.lastCall![0]).toMatchObject({
-    light: 216, gains: { Moon: { affliction: 0 }, Venus: { testimony: 0 } },
+    light: 192, gains: { Moon: { affliction: 0 }, Venus: { testimony: 0 } },
     state: { Venus: { tension: 0 } },
   });
 });
@@ -109,7 +109,7 @@ it("resets all planets, trades and projections while keeping the selected planet
   select("venus");
   click("Restore");
   click("Release 12 Healing");
-  expect(container.querySelector(".light-readout-n")?.textContent).toBe("276");
+  expect(container.querySelector(".light-readout-n")?.textContent).toBe("264");
   act(() => button("Restore").focus());
   expect(container.querySelector(".ps-ratio-preview")).not.toBeNull();
   click("Reset all");

@@ -187,8 +187,6 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
     if (animation) return null;
     if (!previewPlanet || !opponentTurn) return null;
     if (isCombusted(playerChart.planets[previewPlanet], run.state[previewPlanet])) return null;
-    const playerAspects = getAspects(playerChart);
-    const opponentAspects = getAspects(encounter.opponentChart);
     return computeProjectedEffects({
       playerChart,
       opponentChart: encounter.opponentChart,
@@ -198,8 +196,6 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
       opponentValence: opponentAction,
       playerState: run.state,
       opponentState: encounter.opponentState,
-      playerAspects,
-      opponentAspects,
       roster: encounter.roster,
     });
   }, [animation, previewPlanet, previewAction, opponentTurn, opponentAction, run.state, encounter.opponentState, encounter.opponentChart, encounter.roster, playerChart]);
@@ -332,8 +328,6 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
         opponentValence: opponentAction,
         playerState: run.state,
         opponentState: encounter.opponentState,
-        playerAspects: getAspects(playerChart),
-        opponentAspects: getAspects(encounter.opponentChart),
         roster: encounter.roster,
       });
       const committed = onCommitTurn(planet, action, rng);

@@ -72,7 +72,7 @@ export const GUIDE_COPY = {
       },
       aspects: {
         label: "The lines between planets",
-        body: "The lines are Aspects, which carry effects between planets. Green keeps the effect, red inverts, and angle dissipates.",
+        body: "Aspects carry effects between planets. Green keeps the effect and red reverses it. Planets in the same sign share the full effect.",
       },
       ruler: {
         label: "The ruling planet",

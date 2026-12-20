@@ -17,7 +17,7 @@ const trial = (chartSeed: number, gameSeed: number, strategySeed = 0, strategy: 
 // Run before any other trial, so replaying them later shows nothing else leaks in.
 const strategic = (["survival", "light"] as const).map((s) => runTrial(trial(3, 7, 0, s)));
 const batch = [1, 2, 3, 4, 5].flatMap((c) => [1, 2, 3, 4, 5].map((g) => runTrial(trial(c, g))));
-const completion = runTrial(trial(1, 1, 0, "survival"));
+const completion = runTrial(trial(1, 2, 0, "survival"));
 const progression = runTrial(trial(1, 1), undefined, { startingLifetimeRelationalEncounterCount: 0 });
 
 describe("seeded runner", () => {
@@ -26,7 +26,7 @@ describe("seeded runner", () => {
   });
 
   it("keeps a mark earned before the last turn of an encounter", () => {
-    const { steps, summary } = runTrial(trial(4, 4));
+    const { steps, summary } = runTrial(trial(6, 2));
     const heal = steps.findIndex((s) =>
       s.kind === "turn" && s.verb === "Testimony" && s.opponentDelta > 0 && s.opponentCombusts.length > 0,
     );
@@ -48,7 +48,7 @@ describe("seeded runner", () => {
   });
 
   it("keeps the run alive when a new planet unlocks after the last lit planet falls", () => {
-    const { steps } = runTrial(trial(7, 28), undefined, { startingLifetimeRelationalEncounterCount: 1 });
+    const { steps } = runTrial(trial(11, 99), undefined, { startingLifetimeRelationalEncounterCount: 1 });
     const [house, entered, turn, unlocked, next] = steps.slice(2);
     expect(house).toMatchObject({ kind: "narrative", combusts: ["Moon"] });
     expect(entered).toMatchObject({ kind: "enter", encounter: "relational", lifetimeRelationalEncounterCount: 1 });
@@ -131,7 +131,7 @@ describe("seeded runner", () => {
     expect(summaries.some((s) => s.narrativeRevivals > 0)).toBe(true);
     expect(summaries.some((s) => s.endReason === "combustion")).toBe(true);
     expect(summaries.some((s) => s.endReason === "completion" && s.mapsCompleted === 7)).toBe(true);
-    // `resolveTurn` silently zeroes a combusted planet, so only this shows every turn sent a lit one.
+    // Check each action against the actor's Health immediately before the turn.
     const sentDark = batch.flatMap((r) => {
       const chart = seededChart(r.trial.chartSeed);
       return r.steps.filter((s, i) => {

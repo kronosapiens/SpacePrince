@@ -108,9 +108,11 @@ Adding a new `Math.random()` or `Date.now()` inside resolution-path game code is
 
 Key modules:
 
-- `turn.ts`: `resolveTurn`, sequential relational resolution with preemption
+- `turn.ts` shares `resolveExchange` between the preview and `resolveTurn`.
+  Each aspect carries its share of the full action even when the target goes dark.
+  The Other acts first, so a player planet that goes dark cannot reply.
 - `relational.ts` computes effective stats, the valence draw and direct exchange
-- `projections.ts`: preview deltas and projected Light, over the same beats the scorer reads
+- `projections.ts` converts the exchange into preview deltas and scoring beats
 - `score.ts`: Light by the encounter's ruler (`RULER_RULES`)
 - `combust.ts`: Health, planets going dark, and half-Health returns in houses
 - `encounter.ts` initializes encounters and applies the Other's map bonuses
