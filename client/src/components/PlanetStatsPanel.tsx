@@ -21,7 +21,7 @@ export interface PlanetStatsActions {
 
 export type PlanetStatsEffect =
   | { verb: Polarity; value: number }
-  | { stats: { stat: "testimony" | "affliction"; from: number; to: number }[] };
+  | { stats: { stat: "testimony" | "affliction" | "luck"; from: number; to: number }[] };
 
 interface PlanetStatsPanelProps {
   chart: Chart;

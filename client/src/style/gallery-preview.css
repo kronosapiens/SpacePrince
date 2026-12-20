@@ -34,6 +34,8 @@
 .house-preview .preview-controls select:is(:hover, :focus-visible) { color: var(--bone); }
 .house-preview .option-aside { text-wrap: pretty; }
 .house-preview .exchange-instruction { font-size: 20px; }
+.house-preview .exchange-joy { font-size: 18px; color: var(--mist); }
+.house-preview .exchange-joy[aria-hidden="true"] { visibility: hidden; }
 /* Leave can sit alongside the central Light readout. */
 @media (min-width: 900px) {
   .house-preview .narrative-column {

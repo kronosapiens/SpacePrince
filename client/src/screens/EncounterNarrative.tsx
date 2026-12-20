@@ -176,7 +176,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
       if (delta || resolve) projection.deltas[p] = { delta: Math.abs(delta), polarity, resolve };
       if (p !== inspectedPlanet) continue;
       if (exchange) {
-        const stats = (["testimony", "affliction"] as const)
+        const stats = (["testimony", "affliction", "luck"] as const)
           .filter((stat) => before[stat] !== after[stat])
           .map((stat) => ({ stat, from: before[stat], to: after[stat] }));
         if (stats.length) planetEffect = { stats };
@@ -315,9 +315,16 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
           </div>
           <p data-guide="narrative-text">{scenario.text}</p>
           {occupants && <p className="narrative-occupants"><TermText text={occupants} /></p>}
-          {exchange && <p className="exchange-instruction" aria-live="polite">
-            <TermText text={exchangePrompt(encounter.house, selection, exchange, selectedOption, ctx)} />
-          </p>}
+          {exchange && <div aria-live="polite">
+            <p className="exchange-instruction">
+              <TermText text={exchangePrompt(encounter.house, selection, exchange, selectedOption, ctx)} />
+            </p>
+            {joyPlanet && joyPresent(ctx) && (
+              <p className="exchange-joy" aria-hidden={selectedOptionId === LEAVE.id}>
+                <TermText text={HOUSE_PREVIEW.joy(joyPlanet, selection, exchange)} />
+              </p>
+            )}
+          </div>}
         </div>
 
         <div className={`narrative-options ${resolved ? "is-resolved" : ""} ${targeting ? "is-targeting" : ""}`} data-guide="narrative-options" style={{ "--vc": PLANET_PRIMARY[rulerPlanet] } as CSSProperties}>

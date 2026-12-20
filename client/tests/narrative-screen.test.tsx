@@ -111,19 +111,21 @@ describe("gallery exchanges", () => {
     expect(element(".exchange-instruction").textContent).toBe("Select a planet to teach Healing.");
     choose("mercury");
     expect(element(".exchange-instruction").textContent).toContain("less Healing than Mercury");
+    expect(element(".exchange-joy").textContent).toBe("Moon's Joy · +12 Fortune for the student");
     choose("venus");
     expect(canContinue()).toBe(false);
     choose("mars");
     expect(canContinue()).toBe(true);
     expect(element(".exchange-instruction").textContent).toBe("Mars learns from Mercury · +12 Healing");
+    expect(element(".exchange-joy").textContent).toBe("Moon's Joy · +12 Fortune for Mars");
     expect(element(".is-selected .option-aside").textContent).toBe("Mercury pays 12 Health to give +12 Healing.");
   });
 
-  it("previews both action changes together at Creativity", () => {
+  it("previews the two action gains and one Fortune gain at Creativity", () => {
     mount(5, createStubPrince({ seed: 760 }), () => {}, HOUSE_PREVIEW_SCENES[4]);
     click('[data-guide="option-3"]');
     choose("mercury");
-    expect(texts(".ps-effect > div")).toEqual(["Healing 36 → 48", "Damage 36 → 48"]);
+    expect(texts(".ps-effect > div")).toEqual(["Healing 36 → 48", "Damage 36 → 48", "Fortune 108 → 120"]);
     expect(element(".ps-ratio").textContent).toBe("Health48/48→ 24/48");
   });
 

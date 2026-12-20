@@ -37,6 +37,7 @@ it("always offers Leave without charging or changing the chart", () => {
     const { prince, run, scenario } = visit(house);
     const next = resolveNarrative(run, prince, scenario, "leave", {})!;
     expect(next).toMatchObject({ encounter: { resolved: true }, gains: run.gains, state: run.state, light: run.light });
+    expect(next.encounter).not.toMatchObject({ joy: true });
   }
 });
 
@@ -44,10 +45,21 @@ it("at Self, any single stat costs 12 Health", () => {
   const { prince, run, scenario } = visit(1);
   for (const [id, stat] of [["first", "resolve"], ["second", "testimony"], ["third", "affliction"]] as const) {
     const next = resolveNarrative(run, prince, scenario, id, { chosen: "Sun" })!;
-    expect(next.gains.Sun).toEqual({ ...run.gains.Sun, [stat]: 12 });
+    expect(next.gains.Sun).toEqual({ ...run.gains.Sun, [stat]: 12, luck: 12 });
     expect(remainingResolve(runChart(prince.chart, next).planets.Sun, next.state.Sun))
       .toBe(getEffectiveStats(prince.chart, "Sun").resolve - 12);
   }
+});
+
+it("keeps training available without a bonus when the joy planet is locked or injured", () => {
+  const { prince, run, scenario } = visit(1);
+  const train = () => resolveNarrative(run, prince, scenario, "second", { chosen: "Moon" });
+  const ordinary = { gains: { Moon: { testimony: 12, luck: 0 } }, encounter: { joy: false } };
+  prince.numRelationalEncounters = 0;
+  expect(train()).toMatchObject(ordinary);
+  prince.numRelationalEncounters = 1;
+  run.state.Mercury.tension = 12;
+  expect(train()).toMatchObject(ordinary);
 });
 
 it("at Livelihood, charges 36 Light for the extra capacity regardless of occupants", () => {
@@ -77,7 +89,8 @@ it("at Communication, only the teacher pays and the lit student must be weaker i
   const healing = teachHealing()!;
   expect(healing.state.Moon.tension).toBe(12);
   expect(healing.state.Sun.tension).toBe(0);
-  expect(healing.gains.Sun.testimony).toBe(12);
+  expect(healing.gains.Sun).toMatchObject({ testimony: 12, luck: 12 });
+  expect(healing.gains.Moon.luck).toBe(0);
   expect(resolveNarrative(run, prince, scenario, "second", pair)).toBeNull();
   const damage = resolveNarrative(run, prince, scenario, "second", { chosen: "Sun", partner: "Moon" })!;
   expect(damage.gains.Moon.affliction).toBe(12);
@@ -180,13 +193,21 @@ it("requires Damage from the recipient or a dark donor at Transformation, leavin
   expect(inherit()).toBeNull();
 });
 
-it("at Creativity, one planet must be able to take both gains", () => {
+it("at Creativity, both gains must fit and the trainee receives one joy bonus", () => {
   const { prince, run, scenario } = visit(5);
-  const take = () => resolveNarrative(run, prince, scenario, "third", { chosen: "Sun" });
+  const selected = { chosen: "Venus" } as const;
+  run.gains.Venus.luck = 12;
+  const ctx = narrativeContext(prince, run, 5);
+  const option = visibleOptions(run, ctx, scenario)[2]!.option;
+  const preview = previewOption(run, ctx, option, selected);
+  const take = () => resolveNarrative(run, prince, scenario, option.id, selected);
   const next = take()!;
-  expect(next.gains.Sun).toMatchObject({ testimony: 12, affliction: 12 });
-  expect(next.state.Sun.tension).toBe(24);
-  run.gains.Sun.testimony = 24;
+  expect(next.gains.Venus).toMatchObject({ testimony: 12, affliction: 12, luck: 24 });
+  expect(next.state.Venus.tension).toBe(24);
+  expect(next.encounter).toMatchObject({ joy: true });
+  expect(preview).toMatchObject({ ok: true, success: { gains: next.gains, state: next.state } });
+  expect(run.gains.Venus.luck).toBe(12);
+  run.gains.Venus.testimony = 24;
   expect(take()).toBeNull();
 });
 
@@ -267,5 +288,6 @@ it("at The Hidden, investing Light in a dark planet leaves it dark without a new
   expect(next.map.outcomes[run.map.currentNodeId]!.combusts).toEqual([]);
   const crossing = { run: { ...next, encounter: null }, relinquished: [] };
   const released = previewCrossing(prince, crossing, { kind: "release" })!;
-  expect(released.run.light).toBe(2 * RELINQUISH_PRICE);
+  expect(next.gains.Moon.luck).toBe(12);
+  expect(released.run.light).toBe(3 * RELINQUISH_PRICE);
 });

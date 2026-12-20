@@ -60,6 +60,7 @@ export interface NarrativeScenario extends SceneText {
 
 /** A stat given up stops here. */
 export const STAT_STOP = 12;
+export const JOY_FORTUNE = 12;
 
 /** Fortune discounts each payer's fixed Health cost after any house adjustments. */
 export function houseHealthCost(amount: number, payer?: PlanetPlacement): number {
@@ -148,6 +149,7 @@ function previewExchange(
   if (!chosen || chosen === partner || !!partner !== !!exchange.partner) return { ok: false };
   const state = { ...run.state };
   const gains = { ...run.gains };
+  const joy = joyPresent(ctx);
   for (const role of ["chosen", "partner"] as const) {
     const planet = selection[role];
     const terms = exchange[role];
@@ -168,6 +170,7 @@ function previewExchange(
       testimony: before.testimony + testimony, affliction: before.affliction + affliction,
     };
     if (after.resolve > 144 || after.testimony > 24 || after.affliction > 24) return { ok: false };
+    if (joy && TRAINING_STATS.some((key) => after[key] > before[key])) after.luck += JOY_FORTUNE;
     gains[planet] = after;
     // Added capacity starts empty. Paying Health increases the deficit further.
     state[planet] = { ...state[planet], tension: state[planet].tension + resolve + health };
@@ -272,7 +275,7 @@ export function resolveNarrative(
   const combusts = newlyCombusted(runChart(prince.chart, next), run.state, next.state, ctx.placements);
   return {
     ...next,
-    encounter: { ...encounter, resolved: true, joy: option.joy },
+    encounter: { ...encounter, resolved: true, joy: option.exchange ? joyPresent(ctx) : option.joy },
     map: {
       ...run.map,
       outcomes: {

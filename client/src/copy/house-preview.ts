@@ -1,4 +1,4 @@
-import { houseHealthCost, lowestStat, TRAINING_STATS, type Exchange, type NarrativeContext, type Option, type Selection } from "@/game/narrative";
+import { houseHealthCost, JOY_FORTUNE, lowestStat, TRAINING_STATS, type Exchange, type NarrativeContext, type Option, type Selection } from "@/game/narrative";
 import type { PlanetName } from "@/game/types";
 import { STAT_LABEL } from "@/game/relational";
 import type { EffectTextPart } from "./narrative";
@@ -12,6 +12,10 @@ export const HOUSE_PREVIEW = {
   injured: "Injured",
   reset: "Reset",
   leave: "Leave",
+  joy: (planet: PlanetName, { chosen, partner }: Selection, exchange: NonNullable<Option["exchange"]>) => {
+    const recipient = exchange.partner?.requires === "student" ? partner ?? "the student" : chosen ?? "the trained planet";
+    return `${planet}'s Joy · +${JOY_FORTUNE} Fortune for ${recipient}`;
+  },
 } as const;
 
 const labels = { ...STAT_LABEL, resolve: `max ${STAT_LABEL.resolve}` };
