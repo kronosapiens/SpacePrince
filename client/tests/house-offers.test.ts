@@ -62,7 +62,7 @@ it("keeps training available without a bonus when the joy planet is locked or in
   expect(train()).toMatchObject(ordinary);
 });
 
-it("at Livelihood, charges 36 Light for the extra capacity regardless of occupants", () => {
+it("at Livelihood, domicile waives the Moon's Health cost and leaves the 36 Light price intact", () => {
   const { prince, run, scenario } = visit(2);
   Object.assign(prince.chart.planets.Moon, { sign: scenario.sign, dignity: "Domicile" });
   const buy = (id: string) => resolveNarrative(run, prince, scenario, id, { chosen: "Moon" });
@@ -78,8 +78,43 @@ it("at Livelihood, charges 36 Light for the extra capacity regardless of occupan
   expect(large.map.outcomes[run.map.currentNodeId]!.lightDelta).toBe(-36);
   for (const next of [small, large]) {
     expect(remainingResolve(runChart(prince.chart, next).planets.Moon, next.state.Moon))
-      .toBe(getEffectiveStats(prince.chart, "Moon").resolve - 12);
+      .toBe(getEffectiveStats(prince.chart, "Moon").resolve);
   }
+});
+
+it("adjusts a fixed Health price by the payer's dignity without turning a discount into healing", () => {
+  const { prince, run, scenario } = visit(5);
+  const saturn = prince.chart.planets.Saturn;
+  saturn.sign = scenario.sign;
+  const train = () => resolveNarrative(run, prince, scenario, "third", { chosen: "Saturn" })!;
+  for (const [dignity, price] of [
+    ["Fall", 48], ["Detriment", 36], ["Neutral", 24], ["Domicile", 12], ["Exaltation", 0],
+  ] as const) {
+    saturn.dignity = dignity;
+    expect(train().state.Saturn.tension).toBe(price);
+  }
+  run.state.Saturn.tension = 12;
+  run.encounter!.fortunate = ["Saturn"];
+  expect(train().state.Saturn.tension).toBe(12);
+});
+
+it("requires Mars in fall to survive the adjusted price even when training max Health", () => {
+  const { prince, run, scenario } = visit(2);
+  Object.assign(prince.chart.planets.Mars, { sign: scenario.sign, dignity: "Fall" });
+  const healthAfterTraining = () => {
+    const next = resolveNarrative(run, prince, scenario, "first", { chosen: "Mars" });
+    return next && remainingResolve(runChart(prince.chart, next).planets.Mars, next.state.Mars);
+  };
+  expect(getEffectiveStats(prince.chart, "Mars").resolve).toBe(36);
+  expect(healthAfterTraining()).toBeNull();
+  run.encounter!.fortunate = ["Mars"];
+  expect(healthAfterTraining()).toBe(12);
+  run.encounter!.fortunate = [];
+  run.gains.Mars.resolve = 12;
+  run.state.Mars.tension = 12; // The new capacity starts empty.
+  expect(healthAfterTraining()).toBeNull();
+  run.state.Mars.tension = 0;
+  expect(healthAfterTraining()).toBe(12);
 });
 
 it("at Communication, only the teacher pays and the lit student must be weaker in the chosen action", () => {
@@ -175,6 +210,18 @@ it("uses each payer's Fortune for eligibility, preview and payment at Relationsh
   expect(alone.state.Moon).toEqual(run.state.Moon);
 });
 
+it("prices each payer independently and ignores dignity outside the house and on unpaid roles", () => {
+  const { prince, run, scenario } = visit(7);
+  Object.assign(prince.chart.planets.Jupiter, { sign: scenario.sign, dignity: "Domicile" });
+  Object.assign(prince.chart.planets.Mercury, { sign: scenario.sign, dignity: "Detriment" });
+  Object.assign(prince.chart.planets.Sun, { sign: "Leo", dignity: "Domicile" });
+  const pair = { chosen: "Jupiter", partner: "Mercury" } as const;
+  const share = resolveNarrative(run, prince, scenario, "second", pair)!;
+  expect(share.state).toMatchObject({ Jupiter: { tension: 0 }, Mercury: { tension: 24 } });
+  const alone = resolveNarrative(run, prince, scenario, "first", { ...pair, chosen: "Sun" })!;
+  expect(alone.state).toMatchObject({ Sun: { tension: 24 }, Mercury: { tension: 0 } });
+});
+
 it("requires Damage from the recipient or a dark donor at Transformation, leaving at least 12", () => {
   const { prince, run, scenario } = visit(8);
   const chosen = "Sun", partner = "Moon";
@@ -264,6 +311,7 @@ it("at Friendship, offers a free gain to any lit planet tied for least current H
 
 it("at The Hidden, withdrawal spends all current Health unless this is the last lit planet", () => {
   const { prince, run, scenario } = visit(12);
+  Object.assign(prince.chart.planets.Moon, { sign: scenario.sign, dignity: "Exaltation" });
   run.encounter!.fortunate = ["Moon"];
   run.state.Moon.tension = 12;
   const withdraw = () => resolveNarrative(run, prince, scenario, "first", { chosen: "Moon" });

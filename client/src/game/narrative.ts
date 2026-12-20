@@ -62,12 +62,20 @@ export interface NarrativeScenario extends SceneText {
 export const STAT_STOP = 12;
 export const JOY_FORTUNE = 12;
 
-/** Fortune discounts each payer's fixed Health cost after any house adjustments. */
-export function houseHealthCost(amount: number, payer?: PlanetPlacement): number {
-  return amount > 0 && payer?.fortunate === "narrative" ? amount - FORTUNE_BONUS : amount;
-}
-
 export type Occupant = Pick<PlanetPlacement, "planet" | "dignity">;
+
+export const DIGNITY_COST: Record<Dignity, number> = {
+  Exaltation: -24, Domicile: -12, Neutral: 0, Detriment: 12, Fall: 24,
+};
+
+/** Only exchanges pass occupants. Live options already include the house-wide adjustment. */
+export function houseHealthCost(amount: number, payer?: PlanetPlacement, occupants?: readonly Occupant[]): number {
+  if (amount <= 0 || !payer) return amount;
+  const occupant = occupants?.find((p) => p.planet === payer.planet);
+  const adjustment = occupant ? DIGNITY_COST[occupant.dignity] : 0;
+  const discount = payer.fortunate === "narrative" ? FORTUNE_BONUS : 0;
+  return Math.max(0, amount + adjustment - discount);
+}
 
 export interface NarrativeContext {
   joyPlanet: PlanetName | null;
@@ -160,7 +168,7 @@ function previewExchange(
     const stats = getEffectiveStatsFromPlacement(ctx.placements[planet]);
     const current = stats.resolve - state[planet].tension;
     if ((terms.dark && current > 0) || stats.affliction + affliction < STAT_STOP) return { ok: false };
-    const health = terms.health === "all" ? current : houseHealthCost(terms.health, ctx.placements[planet]);
+    const health = terms.health === "all" ? current : houseHealthCost(terms.health, ctx.placements[planet], ctx.occupants);
     if (terms.health === "all") {
       if (current <= 0 || !ctx.unlocked.some((p) => p !== planet && !combusted(ctx, p))) return { ok: false };
     } else if (terms.health > 0 && current <= health) return { ok: false };

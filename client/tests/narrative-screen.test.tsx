@@ -105,6 +105,20 @@ const texts = (selector: string) => [...document.querySelectorAll(selector)].map
 
 describe("gallery exchanges", () => {
   const canContinue = () => !element(".narrative-continue").hasAttribute("disabled");
+  it("shows Mars's fall before selection and the adjusted price once Fortune makes it affordable", () => {
+    const { run, render, onCommit } = mount(2, createStubPrince({ seed: 41889 }), () => {}, HOUSE_PREVIEW_SCENES[1]);
+    expect(element(".exchange-terms").textContent).toBe("Mars in fall · Health cost +24");
+    click('[data-guide="option-1"]');
+    choose("mars");
+    expect(canContinue()).toBe(false);
+    render({ ...run, encounter: { ...run.encounter!, fortunate: ["Mars"] } });
+    choose("mars");
+    expect(element(".is-selected .option-aside").textContent).toBe("Mars pays 24 Health for +12 max Health.");
+    expect(element(".ps-ratio").textContent).toBe("Health36/36→ 12/48");
+    click(".narrative-continue");
+    expect(onCommit.mock.calls[0]![0].state.Mars.tension).toBe(36);
+  });
+
   it("asks for a teacher first, then offers only weaker students", () => {
     mount(3, createStubPrince({ seed: 760 }), () => {}, HOUSE_PREVIEW_SCENES[2]);
     click('[data-guide="option-1"]');

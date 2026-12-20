@@ -1,4 +1,7 @@
-import { houseHealthCost, JOY_FORTUNE, lowestStat, TRAINING_STATS, type Exchange, type NarrativeContext, type Option, type Selection } from "@/game/narrative";
+import {
+  DIGNITY_COST, houseHealthCost, JOY_FORTUNE, lowestStat, TRAINING_STATS,
+  type Exchange, type NarrativeContext, type Occupant, type Option, type Selection,
+} from "@/game/narrative";
 import type { PlanetName } from "@/game/types";
 import { STAT_LABEL } from "@/game/relational";
 import type { EffectTextPart } from "./narrative";
@@ -12,6 +15,10 @@ export const HOUSE_PREVIEW = {
   injured: "Injured",
   reset: "Reset",
   leave: "Leave",
+  dignity: ({ planet, dignity }: Occupant) => {
+    const cost = DIGNITY_COST[dignity];
+    return `${planet} in ${dignity.toLowerCase()} · Health cost ${cost > 0 ? "+" : "−"}${Math.abs(cost)}`;
+  },
   joy: (planet: PlanetName, { chosen, partner }: Selection, exchange: NonNullable<Option["exchange"]>) => {
     const recipient = exchange.partner?.requires === "student" ? partner ?? "the student" : chosen ?? "the trained planet";
     return `${planet}'s Joy · +${JOY_FORTUNE} Fortune for ${recipient}`;
@@ -94,7 +101,7 @@ export function exchangeAside(option: Option, { chosen, partner }: Selection, ct
   if (!option.exchange) return [{ text: "Everything stays as-is" }];
   const { chosen: first, partner: second } = option.exchange;
   const price = (terms: Exchange, planet?: PlanetName) =>
-    terms.health === "all" ? "all" : houseHealthCost(terms.health, planet && ctx.placements[planet]);
+    terms.health === "all" ? "all" : houseHealthCost(terms.health, planet && ctx.placements[planet], ctx.occupants);
   const payment = (amount: Exchange["health"]): EffectTextPart => ({ text: `${amount} Health`, kind: "Affliction" });
   const cost = price(first, chosen);
   const health = payment(cost);

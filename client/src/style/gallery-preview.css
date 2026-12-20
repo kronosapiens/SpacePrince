@@ -34,8 +34,8 @@
 .house-preview .preview-controls select:is(:hover, :focus-visible) { color: var(--bone); }
 .house-preview .option-aside { text-wrap: pretty; }
 .house-preview .exchange-instruction { font-size: 20px; }
-.house-preview .exchange-joy { font-size: 18px; color: var(--mist); }
-.house-preview .exchange-joy[aria-hidden="true"] { visibility: hidden; }
+.house-preview .exchange-terms { font-size: 18px; color: var(--mist); }
+.house-preview .exchange-terms[aria-hidden="true"] { visibility: hidden; }
 /* Leave can sit alongside the central Light readout. */
 @media (min-width: 900px) {
   .house-preview .narrative-column {
@@ -47,7 +47,7 @@
 @media (min-width: 900px) and (max-height: 800px) {
   .house-preview .narrative-column {
     --narrative-gap: 10px;
-    --narrative-option-pad-block: 7px;
+    --narrative-option-pad-block: 4px;
   }
   .house-preview .narrative-body { line-height: 1.4; }
   .house-preview .option-aside { font-size: 18px; }

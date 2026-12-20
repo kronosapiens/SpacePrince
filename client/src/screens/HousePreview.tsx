@@ -21,7 +21,7 @@ import "@/style/gallery-preview.css";
 const prince: Prince = {
   id: "house-preview",
   position: { iso: "2000-01-01T00:00:00Z", lat: 0, lon: 0 },
-  chart: seededChart(760), // Gemini rising
+  chart: seededChart(41889), // Gemini rising with all five dignities.
   numRelationalEncounters: UNLOCK_THRESHOLDS.at(-1)!,
   achievements: 0,
   runs: [],

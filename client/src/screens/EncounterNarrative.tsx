@@ -319,11 +319,16 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
             <p className="exchange-instruction">
               <TermText text={exchangePrompt(encounter.house, selection, exchange, selectedOption, ctx)} />
             </p>
-            {joyPlanet && joyPresent(ctx) && (
-              <p className="exchange-joy" aria-hidden={selectedOptionId === LEAVE.id}>
-                <TermText text={HOUSE_PREVIEW.joy(joyPlanet, selection, exchange)} />
-              </p>
-            )}
+            <div className="exchange-terms" aria-hidden={selectedOptionId === LEAVE.id}>
+              {joyPlanet && joyPresent(ctx) && (
+                <p className="exchange-joy"><TermText text={HOUSE_PREVIEW.joy(joyPlanet, selection, exchange)} /></p>
+              )}
+              {exchange.chosen.health !== "all" && exchange.chosen.health > 0 && ctx.occupants.map((occupant) =>
+                occupant.dignity !== "Neutral" && (
+                  <p key={occupant.planet}><TermText text={HOUSE_PREVIEW.dignity(occupant)} /></p>
+                )
+              )}
+            </div>
           </div>}
         </div>
 
