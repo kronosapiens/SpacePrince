@@ -3,12 +3,13 @@
 *The archetype, voice, and colour of each of the seven classical planets, as writing guidance.*
 
 Each planet is a way of acting and a register of speech.
-This reference gives every planet an archetype, a voice with its rules, and its colour and sonic character, for anyone writing in a planet's manner: encounter openings, scene choices, glosses, and introductions.
+Use this reference for the chorus, introductions, and other writing in a planet’s voice.
+For the narrator and the people in [house scenes](SCENES.md), follow [Writing Space Prince](README.md#voice).
 The [planet and sign matrix](PLANET_MATRIX.md) develops how each planet expresses itself in each sign; the [house and planet matrix](HOUSE_PLANET_MATRIX.md) develops what it wants in each house.
 
 ## 1. Status
 
-The **chorus** presents one complete curated excerpt from the encounter ruler's corpus at entry to relational and narrative encounters.
+When enabled, the **chorus** presents one complete curated excerpt from the encounter ruler's corpus at entry to relational and narrative encounters.
 It uses the existing planetary artwork and waits for Continue before the encounter's opening effects and guides.
 The older fragment selection and tracking system, removed in commit `386a87a`, remains retired.
 Each planet's chorus roster below describes its register; authored encounter copy and sourced passages can differ in length.

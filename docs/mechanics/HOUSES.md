@@ -1,5 +1,8 @@
 # Space Prince — Houses
 
+The exchanges below describe live runs.
+The [house writing guide](../writing/SCENES.md) covers the new choices being tried in the gallery.
+
 The twelve houses of the Prince's own chart are where narrative encounters happen.
 This reference describes what each house fixes, what the chart and the run supply, and each house's exchange.
 The rules of an encounter are in [ENCOUNTERS.md](ENCOUNTERS.md), and how its scene is written in [SCENES.md](../writing/SCENES.md).
@@ -27,7 +30,7 @@ The client reads them from [houses.ts](../../client/src/data/houses.ts).
 
 Under whole-sign houses the Ascendant's sign falls on I and each later sign on the next house, so a Prince always meets the same sign in a house.
 
-- **The sign on the house** selects the scene: one is written for each house–sign pair, and the sign supplies its people, place, season, and manner ([SCENES.md](../writing/SCENES.md#the-sign-supplies-the-people-and-the-place)).
+- **The sign on the house** selects the [scene](../writing/SCENES.md#the-sign) and shapes its people, place, season, and manner.
   The sign changes only the words; all twelve signs of a house share its options and amounts.
 - **The planets in the house** are the unlocked planets whose natal sign is the house's sign.
   Their dignity in that sign makes the terms better or worse, and changes nothing at an angle ([ENCOUNTERS.md §5](ENCOUNTERS.md#5-planets-in-the-house)).
@@ -65,4 +68,4 @@ Only unlocked planets take part ([MECHANICS.md §11.1](MECHANICS.md#111-planet-u
 | [XII The Hidden](../writing/HOUSE_MATRIX.md#xii--the-hidden) | averse | Health | Saturn | Jupiter | Take tension, gain max Health |
 
 Each house links to its entry in the house matrix.
-The options and their amounts are in [ENCOUNTERS.md §2](ENCOUNTERS.md#2-the-twelve-houses), and the situation every scene in a house shares is in [SCENES.md](../writing/SCENES.md#the-house-fixes-the-situation).
+The options and their amounts are in [ENCOUNTERS.md §2](ENCOUNTERS.md#2-the-twelve-houses).

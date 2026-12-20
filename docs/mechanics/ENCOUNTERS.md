@@ -1,5 +1,8 @@
 # Space Prince — House Encounters
 
+This page describes the exchanges in live runs.
+For new scenes, use the [house writing guide](../writing/SCENES.md) and the [offers in the gallery](../../client/src/data/house-offers.ts).
+
 A narrative encounter is one decision in one of the twelve houses of the Prince's own chart.
 The house fixes the options and their amounts; the scene, written for the house and the sign on it, supplies only the words.
 The houses are described in [HOUSES.md](HOUSES.md), how scenes are written in [SCENES.md](../writing/SCENES.md), and the screen in [SCREENS.md §3.2](../presentation/SCREENS.md#32-narrative-layout-asymmetric).

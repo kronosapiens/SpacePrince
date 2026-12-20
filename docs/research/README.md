@@ -14,7 +14,8 @@ Observations keep the dates and qualifications they were written with; update th
 ## Games
 
 - [FTL](FTL.md) and [Slay the Spire](STS.md) inventory the two games' text events; [SURVEY.md](SURVEY.md) is the analysis drawn from them, written against the narrative encounters as they stood in September 2026.
-- [Narrative voice](NARRATIVE_VOICE.md) retains the game and horoscope comparisons, scene development feedback, and Gibran reading behind the [voice reference](../writing/VOICE.md).
+- [Narrative voice](NARRATIVE_VOICE.md) retains the game and horoscope comparisons, scene development feedback, and Gibran reading behind the [writing guide](../writing/README.md).
+- [Drives and emotional range](DRIVES.md) preserves the distinction between a possible motive for the Prince and the experience of the player, with the sources used in developing the house and planet matrix.
 - [Achievement research](ACHIEVEMENTS.md), with the [FTL](FTL_ACHIEVEMENTS.md) and [Slay the Spire](STS_ACHIEVEMENTS.md) achievement inventories, compares the two catalogues and proposes twenty candidates; the client draws twelve of them as reserved marks on the Prince artwork, with no earning logic yet.
 
 ## Balance
@@ -25,9 +26,9 @@ Observations keep the dates and qualifications they were written with; update th
 - The [evaluation methods guide](../../client/src/eval/README.md) keeps the study design those experiments used, and the [client README](../../client/README.md#balance-evaluation) documents the evaluator commands.
 - [Issue #12](https://github.com/kronosapiens/SpacePrince/issues/12) holds the in-run economy findings that priced the narrative trades.
 
-## The retired chorus
+## The planetary chorus
 
-- [chorus/](chorus/README.md): the sourcing record for the planetary chorus (license discipline, public-domain editions, candidate sources) and the curated quotations in one YAML per planet; the system that delivered them was removed in commit `386a87a`.
+- [The chorus](chorus/README.md) records editions, permissions, and sources for the seven collections of quotations used by the client.
 
 ## Keeping research
 

@@ -1,146 +1,117 @@
-# Writing house scenes
+# Writing a house encounter
 
-The guide for the house scenes, one for each of the 144 house–sign pairs, in the [house modules](../../client/src/data/narrative).
-The [prose and voice guide](VOICE.md) keeps the narrator plain and gives convictions to speakers, with *The Little Prince* and *The Prophet* as references.
-The [setting guide](SETTING.md) describes the cosmic fable, its strange details, and encounters that work in any order.
-The rules a scene's options follow are in [ENCOUNTERS.md](../mechanics/ENCOUNTERS.md), and the houses in [HOUSES.md](../mechanics/HOUSES.md).
-Each house's sourced meanings are in the [house matrix](HOUSE_MATRIX.md), and each sign's in the [sign notes](../research/SIGN_NOTES.md).
-The [narrative voice research](../research/NARRATIVE_VOICE.md) retains the source comparisons and reader feedback behind this guidance.
+Start with [Writing Space Prince](README.md).
+The house supplies the human experience, the sign gives it particular expression, and the mechanics supply the decision.
 
-## The format
+These examples are drafts for the [new house offers](../../client/src/data/house-offers.ts) in the [gallery](../../client/src/data/narrative/house-preview.ts).
+The [live scenes](../../client/src/data/narrative) still use the [earlier exchanges](../mechanics/ENCOUNTERS.md).
 
-A scene is a setting and one line per option.
-The setting is at most two sentences and 172 characters, which the house screen shows as three rows of text at 1440×900.
-Every house has two options and a house with a joy a third, so a scene has two or three lines.
-The options and their amounts come from the house's row ([ENCOUNTERS.md §2](../mechanics/ENCOUNTERS.md#2-the-twelve-houses)); the scene supplies only the words, and the screen sets each option's amounts beside its line.
-A Prince meets the same scene on every visit to a house.
+## One decision, two worlds
 
-## The house fixes the situation
+**VII · Relationships in Aries**
 
-All twelve scenes for a house suit the same options, so each house has one situation that every sign's scene is a version of.
+> Your friend, who wanted to race you to the top of the hill, has stopped three times to admire the view.
+> You’re still in the trees.
 
-| House | The exchange | Every scene is about |
-|---|---|---|
-| I Self | Give up max Health to come back | Someone tends your body and insists you drop your guard: a physician, a bather, a tailor. You are put right, and leave less hardened. |
-| II Livelihood | Take tension, gain Healing | There is not enough to go round. Going short yourself is hard and teaches you what others need; keeping your share is the uncomfortable way out. |
-| III Communication | Expend Light to restore | A small break between people who know each other. Mending it means saying the awkward thing or carrying the word yourself. |
-| IV Home | Give up Healing to come back | A household takes you back on its own terms. You are looked after, not the one looking after, and lose some readiness to tend others. |
-| V Creativity | Expend Light to restore | Something is being made or played. Joining in means performing unpractised in front of others. |
-| VI Labor | Take tension, gain Damage | Necessary work lands on you. Doing it is hard and leaves you stronger; getting out of it leaves someone else to carry it. |
-| VII Relationships | Give up Damage to come back | A partner or rival lets you back in if you lay down a claim against them: a grudge, a point, the last word. |
-| VIII Transformation | Take tension, gain Fortune | Something has ended and left something behind. Taking it up is heavy and brings luck that was someone else's; declining means refusing the bereaved. |
-| IX Pilgrimage | Expend Light to restore | A far place has a practice that asks the body or the pride: a climb, a fast, a rite done badly among those who do it well. |
-| X Achievement | Give up Fortune to come back | You are restored to standing by accepting a public tie: a title, a post, an oath. It puts you on your feet and closes off other chances. |
-| XI Friendship | Expend Light to restore | Friends offer help. Accepting means asking, or being seen in need. |
-| XII The Hidden | Take tension, gain max Health | A stretch of solitude or confinement to sit through. Enduring it enlarges what you can bear; slipping out leaves someone alone with it. |
+1. Carry her bag the rest of the way.
+2. Take half of what she’s carrying.
+3. Leave.
 
-## The sign supplies the people and the place
+**VII · Relationships in Cancer**
 
-Under whole-sign houses a Prince always meets the same sign in each house, so the sign makes that house the Prince's own.
-Following the [sign notes](../research/SIGN_NOTES.md#how-a-sign-qualifies-a-house), the sign supplies the people, the place, the season, and the manner of the house's situation, not the Prince.
-It should change who is present and what they want, not only the backdrop.
-A sign's planets of dignity and debility often name its tensions: Capricorn's Saturn, Mars, Moon, and Jupiter map onto thrift, labor, comfort, and generosity deferred.
-Use them as a source of situations, not as a checklist.
+> On this little world the moon stays up as long as someone sings.
+> Your friend wants her daughter to see it when she wakes.
 
-## Expending Light
+1. Sing until the child wakes.
+2. Take turns singing.
+3. Leave.
 
-Expending Light in a scene is a challenging physical exertion, an uncomfortable social situation, or doing something ethically ambiguous.
-Nobody is paid.
-In an averse house the first option is already the hard work, so the option that expends Light leans on the social or the ethically ambiguous, as handing the shovel back does in the VI scene below.
+In both scenes the first planet gains Healing and the second gains Damage.
+The first planet can bear the Health cost alone or share it with the second.
+The race makes room for rivalry between friends.
+Keeping the moon up gives the same decision the tenderness of looking after a child.
 
-## An angle's two readings
+## The house and the choice
 
-At an angle both options are the same act, giving up the house's stat, and the scene needs two readings of it, one per option.
-In one you come back whole: the option restores a lit planet in full.
-In the other someone absent is brought back: the option calls back a combusted planet, as "the one still out in the dark" is in the VII scene below.
-When neither can be taken the screen adds a shared leave, "Go on your way.", which every angle's setting must allow.
+Read the [house’s meanings](HOUSE_MATRIX.md) and the offers together.
+Find an everyday decision that takes the same shape as the exchange.
+The questions below are starting points for different stories in each house.
+The three stats a planet can train are max Health, Healing, and Damage.
+Gaining max Health makes room for future recovery and leaves that new capacity empty.
 
-## The joy line
+| House | A question for the scene | What the player chooses |
+| --- | --- | --- |
+| I · Self | How do you introduce yourself without saying a word? | Which stat to train on one planet |
+| II · Livelihood | How much will you put aside for later? | Gain max Health or spend Light as well for twice the gain |
+| III · Communication | What can you pass on to someone close to you? | A stronger planet pays to teach a weaker one Healing or Damage |
+| IV · Home | Who gets the warm place to sleep? | Give one planet the whole gain in max Health or divide it between two |
+| V · Creativity | What can you make out of a tune everyone knows? | Which pair of stats to train on one planet |
+| VI · Labor | How much of the work will you take on? | How far to push one planet for increasing gains |
+| VII · Relationships | What will you do for someone, and what will you do together? | Have the first planet pay or share the cost |
+| VIII · Transformation | Whose place will you take, and what will you give up? | Gain max Health by giving up Damage from the recipient or a dark planet |
+| IX · Pilgrimage | How long will you stay a beginner? | How much to invest in a planet’s weakest stat |
+| X · Achievement | What do others turn to you for? | Which planet to train in a stat where it leads or ties for first |
+| XI · Friendship | What help would you accept from a friend? | A free gain for a lit planet with the least Health |
+| XII · The Hidden | Will you step away or sit beside someone already apart? | Let a planet go dark or spend Light on one already dark, increasing max Health either way |
 
-In the seven houses with a joy, the third line is shown once the joy planet is unlocked and can be taken only while that planet is at full Health, and it applies the house's exchange to every planet.
-Write it as the same act reaching everyone: the whole hall taught the round, all six ovens stoked at once.
-The setting must stand without it, since the joy option often cannot be taken.
-The [house and planet matrix](HOUSE_PLANET_MATRIX.md) gives the joy planet's want in its house.
+### The sign
 
-## Words
+A Prince meets the same sign in a house on every visit.
+Across all Princes there are twelve scenes per house, one for each sign.
+All twelve share the same offers.
 
-- Amounts stay in the aside beside each line; the setting and the lines carry none.
-- Damage, Heal and Health are not used as ordinary words in the scene text.
-- Light is never money, a fee, or a wage.
-- Names are for flavor.
-  Each scene stands alone: a Prince meets twelve scenes, one per house, and they need not agree on who that Prince's mother or brother is.
-  Supply enough context for the scene to be meaningful in any order, without earlier meetings or a later payoff, and do not depend on the Prince having exactly one of anyone.
-- The people in a scene want ordinary things for understandable reasons; villains, antagonists, and epic stakes are out of register.
-- Avoid generic reassurance, unsupported predictions, prescribed responses, and assumptions about the Prince's personality.
-  The house's sign is not necessarily the Prince's Sun sign.
-- Promise nothing the game does not track: no future reward, debt, or relationship that carries on.
+Use the [sign notes](../research/SIGN_NOTES.md#how-a-sign-qualifies-a-house) to change what brings people together, what they want, or how they ask.
+Draw on the season, the place, or a way of moving.
+A historical list of occupations can suggest what people do with their hands.
+A harvest can give you the first fruit someone has been waiting to taste.
+The sign describes the situation.
+Leave the Prince’s personality open.
 
-## Reading down a house and across a sign
+### The planets
 
-Write one house at a time, all twelve signs, and read down the house and across each sign for repeated situations before moving on.
-Down a house the twelve scenes share one situation, so vary the people, the place, the season, and the sentence shapes.
-Across a sign, watch for one idea taking over, such as every Capricorn scene turning on thrift, and for uniformly wise or solemn speakers.
+Try a [planet’s concern in this house](HOUSE_PLANET_MATRIX.md) when looking for a motive.
+In VII, Mars might enjoy the challenge of an equal and Venus the pleasure of doing something together.
+The race can hold both possibilities.
+It works with either planet in the house, with both, or with neither.
 
-## Review the prose
+The player chooses the planets after choosing a response.
+Keep planet names, eligibility, numerical costs, and gains in the interface.
+Fortune and dignity can change a fixed Health payment, even to zero.
+Joy can add Fortune to the gain without adding a line of dialogue.
 
-Read the setting and its lines before any rationale for them.
-Apply [VOICE.md](VOICE.md) and [SETTING.md](SETTING.md) while checking:
+## Write the responses
 
-- What is happening, and what matters to the people here?
-- What does each line change, and is that understandable without interpreting a metaphor?
-- Can the scene be understood on its own, including the practical consequences of any unfamiliar condition?
-- Do a few concrete details establish the place without burdening the scene with explanation?
-- Do the sentences flow when read aloud, and does the dialogue suit the speaker?
-- Does the Prince retain room to respond without accepting an assigned motive or feeling?
+**III · Communication in Gemini**
 
-Revise unclear situations before polishing their cadence.
+> Your little sister has learnt to whistle through her teeth.
+> “Now teach me one that means something,” she says.
+
+1. Teach her the call that brings the dogs home.
+2. Teach her the one that scatters the crows.
+3. Leave.
+
+Give the opening at most two sentences and 172 characters.
+Write one short line of action per exchange, in menu order.
+The screen supplies **Leave** and the terms beside each response.
+Allow the Prince to walk away without a rebuke.
+
+Read each line with its effect.
+In III the teacher pays and the student gains, so both lines make clear who learns.
+A call can gather or scatter without the characters having to say “Healing” or “Damage.”
+If a choice costs Light, show what the Prince gives of themselves.
+Light stays in the interface.
 
 ## Review through comparisons
 
-Use comparisons when a question about the scene or voice remains unresolved.
-Compare a small number of scenes before expanding a change.
-Show the setting and its lines without an explanation of why the writing is supposed to work.
+1. Read the opening and responses aloud without the heading, numbers, or explanation.
+   Can a reader tell what someone wants and what each action changes?
+2. Put the terms back.
+   Check that each choice still makes sense with different eligible planets and prices.
+   Check the text on screen at 1440×900 and for clipping at 1280×720.
+3. Read the twelve scenes in one house together, then the twelve for one sign.
+   Look for repeated situations, an unintended historical setting, or a string of speakers all giving advice.
+4. When a question remains, show two versions without a rationale.
+   Ask which detail mattered, allowing both or neither.
+   Try the lesson on a fresh scene with a different mood before applying it to the rest.
 
-1. Establish whether the situation holds interest and whether the choice matters.
-   If neither version does, revise the situation before comparing sentence polish.
-2. Compare two constructions that test an unresolved writing question.
-   Keep the circumstances and lines steady where possible, and identify when the comparison changes more than wording.
-   Avoid retesting an accepted preference through nearly identical examples.
-3. Invite **A, B, both, or neither**, with a reason or the detail that decided it.
-   Distinguish the reader's feedback from our interpretation and proposed revision.
-   Mixed judgments can preserve a useful feature of the less-preferred version.
-4. Revise and test the lesson on a fresh scene, including a different emotional register.
-   Keep only feedback useful to the next iteration.
-   A model's approval does not establish the reader's preference or readiness to generate at scale.
-
-The [research record](../research/NARRATIVE_VOICE.md#scene-development-feedback) retains the reader feedback from catalogue development.
-
-## Worked examples
-
-Three scenes of the accepted shape, with each line's aside as the screen shows it.
-
-**V · Creativity in Gemini**
-
-> Two sisters teach a hall of talking birds a song, a verse each, and the birds keep singing both at once.
-> "It wants a third voice," the elder says, "to keep us apart."
-
-- Sing the middle part. *Expend 48 Light · Heal 24 on a chosen planet*
-- With Venus present: Teach the whole hall the round. *Expend 96 Light · Heal 24 on each planet*
-- Listen from the doorway, then go on. *Leave*
-
-**VII · Relationships in Capricorn**
-
-> On the longest night the gatekeeper opens for anyone who hands her a grudge for her stove: a bent nail, a letter, half a ring.
-> "Yours looks dry," she says.
-
-- Hand it over for the one still out in the dark. *−12 Damage on a chosen planet · call it back at half Health*
-- Hand yours over and come in to the fire. *−12 Damage on a chosen planet · heal it in full*
-
-**VI · Labor in Leo**
-
-> The boy who feeds the baker's ovens faints in the heat before the feast, and she puts his shovel in your hands.
-> "It bites," she says, "and then you learn to bite back."
-
-- Feed the ovens until the bread is out. *Damage 24 on a chosen planet · +12 Damage*
-- With Mars present: Stoke all six at once. *Damage 24 on each planet · +12 Damage each*
-- Hand the shovel back and go. *Expend 48 Light*
+[Earlier reader comparisons](../research/NARRATIVE_VOICE.md#scene-development-feedback) show how a change in the situation can matter more than a change in phrasing.

@@ -2,7 +2,8 @@
 
 Sources and comparisons for short narrative encounters.
 The game and horoscope research was consulted on 2026-10-08, asking how short scenes can carry a specific human situation while borrowing some of a newspaper horoscope's intimacy and confidence.
-The [Gibran reading and comparisons](#gibran-and-encounter-prose) record the later prose direction; current authoring guidance lives in [VOICE.md](../writing/VOICE.md) and [SCENES.md](../writing/SCENES.md).
+The [Gibran reading and comparisons](#gibran-and-encounter-prose) record the later prose direction.
+See [Writing Space Prince](../writing/README.md) and [Writing a house encounter](../writing/SCENES.md) for current guidance.
 
 ## Scope and source limits
 
@@ -165,8 +166,13 @@ Reader feedback from the catalogue's development, retained separately from the [
 ## Gibran and encounter prose
 
 Readings and scene comparisons, 2026-11-08.
-The [voice reference](../writing/VOICE.md) pairs passages from *The Prophet* with instructions for adapting their techniques to encounters.
-The readings use the original English text published in 1923, with chapter sources linked beside each passage.
+The earlier voice guide drew on three passages from the original English text of *The Prophet* (1923).
+
+- In [“On Children”](https://poets.org/poem/children-1), Gibran distinguishes giving a child love from giving them your thoughts, then offers a plain reason for the distinction.
+- In [“On Giving”](https://poets.org/poem/giving), the fear of thirst beside a full well gives the reader a way to follow a paradox.
+- In [“On Work”](https://poets.org/poem/work-4), imagining a beloved person living in the house gives the work of building it personal meaning.
+
+The [writing guide](../writing/README.md#voice) gives observations of this kind to individual speakers.
 
 | Exercise | Reader feedback | Editorial application |
 | --- | --- | --- |
