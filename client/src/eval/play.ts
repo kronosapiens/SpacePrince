@@ -116,7 +116,7 @@ export type Step = ReturnType<typeof snapshot> & (
       tensionChange: RelationalTension;
     }
   | {
-      kind: "narrative"; optionId: string; chosen: PlanetName | null; lightDelta: number;
+      kind: "narrative"; optionId: string; chosen: PlanetName | null; partner: PlanetName | null; lightDelta: number;
       combusts: PlanetName[]; revivals: PlanetName[];
       tensionChange: StateTension;
     }
@@ -176,6 +176,7 @@ export function playEncounter(
       kind: "narrative",
       optionId,
       chosen: selection.chosen ?? null,
+      partner: selection.partner ?? null,
       lightDelta: next.light - run.light,
       combusts: roster.filter((p) => !combustedBefore(p) && combustedAfter(p)),
       revivals: roster.filter((p) => combustedBefore(p) && !combustedAfter(p)),

@@ -10,7 +10,6 @@ export const INSTRUCTION = {
     verb: "Choose Damage or Heal",
   },
   narrative: {
-    option: "Choose an action",
     target: "Choose a planet",
     exchange: "Choose a response",
     first: "Choose the first planet",

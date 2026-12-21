@@ -1,9 +1,9 @@
 import type { Exchange, Option } from "@/game/narrative";
 
-export const LEAVE: Option = { id: "leave", effects: [] };
+const LEAVE: Option = { id: "leave" };
 
 const exchange = (id: string, chosen: Exchange, partner?: Exchange): Option =>
-  ({ id, target: "chosen", exchange: { chosen, partner }, effects: [] });
+  ({ id, exchange: { chosen, partner } });
 
 const oneStat = (health: number, requires?: Exchange["requires"]): Option[] => [
   exchange("first", { health, resolve: 12, requires }),
@@ -12,6 +12,7 @@ const oneStat = (health: number, requires?: Exchange["requires"]): Option[] => [
   LEAVE,
 ];
 
+/** Each scene supplies the words for its house's offers, in display order. */
 export const HOUSE_OFFERS: Option[][] = [
   oneStat(12), // I Self
   [ // II Livelihood

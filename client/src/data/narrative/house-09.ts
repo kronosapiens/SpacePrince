@@ -2,99 +2,87 @@ import type { HouseScenes } from "./shared";
 
 export const HOUSE_09_SCENES: HouseScenes = {
   Aries: {
-    text: "A mountain town at the end of the road leaps its spring bonfire, oldest first and children last, because the children go highest. Strangers are welcome to jump.",
+    text: "At the end of your journey everyone leaps the spring fire. You land in the ashes beside a very old traveler who offers to teach you.",
     lines: {
-      restore: "Take a run at the fire and jump.",
-      joy: "Jump the fire again and again, once for each of you.",
-      leave: "Watch the children go over, then walk on.",
+      first: "Practice until you clear the embers.",
+      second: "Keep jumping as they build the fire higher.",
     },
   },
   Taurus: {
-    text: "The last stretch to the shrine in the valley of the bull is walked backwards, uphill through new-sown fields. Cowherds do it at a run, their grandmothers with baskets.",
+    text: "On the far side of the sky you taste the sweetest bread of your life. Your first attempt at making it hurts your teeth.",
     lines: {
-      restore: "Turn round and start up the hill backwards.",
-      joy: "Walk backwards to the top, and guide your company up.",
-      leave: "Thank the grandmothers and go round by the road.",
+      first: "Spend a morning learning to knead.",
+      second: "Stay until you can teach the next guest.",
     },
   },
   Gemini: {
-    text: "At the school on the twin hills, newcomers argue against students who do it for sport. \"Pick a side,\" a boy with a list tells you, \"and you'll be given the other one.\"",
+    text: "Here the same word means both “welcome” and “get out,” depending on what you do with your eyebrows. You’ve had a hard morning.",
     lines: {
-      restore: "Stand up in the hall and argue the side you're given.",
-      joy: "Argue every side in turn, one for each of your company.",
-      leave: "Leave before the bell rings.",
+      first: "Practice in front of a mirror.",
+      second: "Greet everyone at the door until nightfall.",
     },
   },
   Cancer: {
-    text: "Midsummer on a shore at the other end of the sky is kept by standing waist-deep in the cold sea all morning, as still as the sun. Mothers do it with babies on their hips.",
+    text: "After a long journey you reach a shore where everyone knows the way home by the sound of the water. You hear only waves.",
     lines: {
-      restore: "Wade out to your waist and stand with them.",
-      joy: "Stand until noon, all of you in a row.",
-      leave: "Wave from the sand and walk on up the beach.",
+      first: "Learn the sound of one sheltered cove.",
+      second: "Walk the coast until you know every inlet.",
     },
   },
   Leo: {
-    text: "Pilgrims set out at noon for the shrine in the red desert, half a day past the last shade. \"Anyone can go at dawn,\" says a woman with a burnt nose, tying on her sandals.",
+    text: "On the brightest world you’ve ever seen, guests sing their own names at sunrise. Yours comes out in a squeak.",
     lines: {
-      restore: "Tie on your sandals and walk with her at noon.",
-      joy: "Walk the whole way at noon, leading your company.",
-      leave: "Turn back toward the town.",
+      first: "Stay for a lesson after breakfast.",
+      second: "Practice all day and lead the evening song.",
     },
   },
   Virgo: {
-    text: "A guest on the green moon keeps the herb-gatherers' rule: eat nothing you cannot name, by all three of its names. By midday only the gatherers are chewing.",
+    text: "An old traveler tells you the names of every flower on the mountain. By the time you reach the top you remember one.",
     lines: {
-      restore: "Go out gathering with them, by their rule.",
-      joy: "Keep the rule until dark, and name enough for everyone.",
-      leave: "Go back down the hill before midday.",
+      first: "Walk back down and learn a handful.",
+      second: "Climb it both ways until you know them all.",
     },
   },
   Libra: {
-    text: "In a town of windmills a long crossing away, everyone you pass gets the full greeting, a bow in the middle and a question at the end. The street is shoulder to shoulder.",
+    text: "On a distant hill you meet two people who settle disputes by telling each other’s side of the story. You keep getting your own side in.",
     lines: {
-      restore: "Make your way up the street, greeting as you go.",
-      joy: "Greet the whole street in full, for all your company.",
-      leave: "Take the back lanes out of town.",
+      first: "Tell your last quarrel as your friend would.",
+      second: "Keep trying until both listeners believe you.",
     },
   },
   Scorpio: {
-    text: "Each pilgrim to the black marshes lets the keeper's old grass snake wind once around their wrist. \"He's never bitten anyone,\" the keeper says, \"that I know of.\"",
+    text: "The path to the black lake runs through a cave. At the first bend a child takes your hand and shows you how to see in the dark.",
     lines: {
-      restore: "Hold out your wrist and let the snake wind round.",
-      joy: "Bring your whole company to hold out their wrists.",
-      leave: "Thank the keeper and go on round the marsh.",
+      first: "Learn to find your way to the next bend.",
+      second: "Practice until you can lead the way back.",
     },
   },
   Sagittarius: {
-    text: "Out on the great plain the herders end the autumn drive by putting each traveler on a young horse in the ring, with everyone up on the fence. Nobody stays on long.",
+    text: "You’ve come a long way to learn to ride. Before your first lesson the horse sets off without you.",
     lines: {
-      restore: "Climb on and stay up as long as you can.",
-      joy: "Ride every young horse in the ring, for all your company.",
-      leave: "Leave the herders to their horses and go.",
+      first: "Learn to climb on while it walks.",
+      second: "Stay on until you can ride without reins.",
     },
   },
   Capricorn: {
-    text: "Only the goat path reaches the monastery on the far peak, while the snow holds it together. \"The goats do it before breakfast,\" says the girl who leads visitors up.",
+    text: "You reach the foot of the mountain everyone dreams of climbing. A goat watches you slide back down the first few feet.",
     lines: {
-      restore: "Follow her up the goat path.",
-      joy: "Climb all the way, and break the trail for the rest.",
-      leave: "Wave her off up the path and go.",
+      first: "Follow its tracks to the first ledge.",
+      second: "Keep climbing until you can pick your own way.",
     },
   },
   Aquarius: {
-    text: "Through a hole in the ice of a far world's holy lake, the pilgrims go under one by one at the new year. The old men climb out laughing and steaming, the visitors quieter.",
+    text: "At the lake where travelers come to bathe in winter, an old couple is chatting in a hole in the ice. You’ve managed one foot.",
     lines: {
-      restore: "Take your turn and go under the ice.",
-      joy: "Go under again for each of your company.",
-      leave: "Leave them to the lake and walk on.",
+      first: "Let them talk you through a quick dip.",
+      second: "Stay in long enough to tell your story.",
     },
   },
   Pisces: {
-    text: "On a far island the pilgrims sing the thaw in all night, in a language nobody speaks any more. The old women sing loudest, and nobody stops for a stranger to catch up.",
+    text: "On a far island people sing the thaw in all night in a language nobody speaks anymore. You lose your place on the second word.",
     lines: {
-      restore: "Sit among them and sing what you can catch.",
-      joy: "Sing the whole night through with all your company.",
-      leave: "Walk back down to the shore and go on.",
+      first: "Learn the part that comes round again.",
+      second: "Sing till dawn and learn every verse.",
     },
   },
 };

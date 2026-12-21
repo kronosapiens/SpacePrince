@@ -54,13 +54,13 @@ describe("Prince storage", () => {
     savePrince(prince);
     const restored = loadPrince()!;
     expect(restored.runs[0]!.encounter).toEqual(run.encounter);
-    const resolved = resolveNarrative(restored.runs[0]!, restored, scenario, "take", { chosen: "Moon" })!;
+    const resolved = resolveNarrative(restored.runs[0]!, restored, scenario, "first", { chosen: "Moon" })!;
     savePrince({ ...restored, runs: [resolved] });
     const reloaded = loadPrince()!;
     expect(reloaded.runs[0]!.encounter).toEqual(resolved.encounter);
     expect(reloaded.runs[0]!.state.Moon.tension).toBe(24);
-    expect(reloaded.runs[0]!.gains.Moon.testimony).toBe(12);
-    expect(resolveNarrative(reloaded.runs[0]!, reloaded, scenario, "take", { chosen: "Moon" })).toBeNull();
+    expect(reloaded.runs[0]!.gains.Moon.resolve).toBe(12);
+    expect(resolveNarrative(reloaded.runs[0]!, reloaded, scenario, "first", { chosen: "Moon" })).toBeNull();
   });
 
   it("rebuilds saved stats while preserving the Other's map bonuses and run progress", () => {

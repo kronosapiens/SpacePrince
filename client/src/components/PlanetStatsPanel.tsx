@@ -19,9 +19,7 @@ export interface PlanetStatsActions {
   onPreview: (v: Polarity | null) => void;
 }
 
-export type PlanetStatsEffect =
-  | { verb: Polarity; value: number }
-  | { stats: { stat: "testimony" | "affliction" | "luck"; from: number; to: number }[] };
+export type PlanetStatsEffect = { stat: "testimony" | "affliction" | "luck"; from: number; to: number }[];
 
 interface PlanetStatsPanelProps {
   chart: Chart;
@@ -276,17 +274,13 @@ export function PlanetStatsPanel({
                   ))}
                 </div>
               )}
-              {effect && ("stats" in effect ? (
+              {effect && (
                 <div className="ps-effect">
-                  {effect.stats.map(({ stat, from, to }) => (
+                  {effect.map(({ stat, from, to }) => (
                     <div key={stat}><TermText text={STAT_LABEL[stat]} /> {from} → {to}</div>
                   ))}
                 </div>
-              ) : (
-                <div className="ps-effect" style={{ color: VALENCE_COLOR[effect.verb] }}>
-                  {ACTION_NAME[effect.verb]} {effect.value}
-                </div>
-              ))}
+              )}
             </div>
           )}
         </div>

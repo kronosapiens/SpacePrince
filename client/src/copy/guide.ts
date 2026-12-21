@@ -118,33 +118,53 @@ export const GUIDE_COPY = {
   narrative: {
     open: "Study this scene",
     close: "Close scene guide",
-    overview: {
-      label: "A narrative encounter",
-      body: "A scene in one of the twelve houses, the domains of a life. Here you may seek ease, repair, or growth.",
-    },
-    option: {
-      choose: {
-        label: "Choose your response",
-        body: `Some houses offer healing for Light, even at zero Health. When training, a planet with a gold symbol pays ${FORTUNE_BONUS} less Health.`,
-      },
+    exchange: {
+      label: "Train your planets",
+      body: `Choose a response. Gold symbols save up to ${FORTUNE_BONUS} Health on fixed costs.`,
     },
     target: {
-      planet: {
-        label: "Choose a planet",
-        body: "This choice affects one planet only. Choose a planet, or click away to go back.",
+      label: "Choose a planet",
+      body: "Hover to preview the change. Gains last until you release them or the run ends.",
+    },
+    communication: {
+      first: {
+        label: "Choose a teacher",
+        body: "The teacher pays Health. It needs a higher stat than the planet it teaches.",
+      },
+      second: {
+        label: "Choose a student",
+        body: "This planet gains the stat. Select the teacher again to change it.",
       },
     },
-    exchange: {
-      label: "Who pays?",
-      body: `Choose a response, then two planets. A planet with a gold symbol pays ${FORTUNE_BONUS} less Health.`,
+    home: {
+      first: {
+        label: "The first planet",
+        body: "Both planets pay Health and gain max Health. Hover to see the first planet’s cost.",
+      },
+      second: {
+        label: "The second planet",
+        body: "Hover to compare both costs. Select the first planet again to change it.",
+      },
     },
-    first: {
-      label: "The first planet",
-      body: "It gains Healing and must stay lit. Hover to see what it pays.",
+    relationships: {
+      first: {
+        label: "The first planet",
+        body: "It gains Healing and must stay lit. Hover to see what it pays.",
+      },
+      second: {
+        label: "The second planet",
+        body: "It gains Damage. Hover to preview both costs. Select the first planet again to change it.",
+      },
     },
-    second: {
-      label: "The second planet",
-      body: "It gains Damage. Hover to preview both costs. Select the first planet again to change it.",
+    transformation: {
+      first: {
+        label: "Choose a lit planet",
+        body: "It pays Health and gains max Health. A dark planet will give up Damage for it.",
+      },
+      second: {
+        label: "Choose a dark planet",
+        body: "It gives up Damage and stays dark. Select the first planet again to change it.",
+      },
     },
     ready: {
       label: "Review your choice",

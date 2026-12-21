@@ -1,6 +1,5 @@
 import { cloneSideState, runChart } from "./chart";
 import { remainingResolve } from "./combust";
-import { previewOption } from "./narrative";
 import { getEffectiveStatsFromPlacement, STAT_KEYS } from "./relational";
 import { isOver, MAPS_PER_RUN } from "./run";
 import type { PlanetName, PlanetStats, Prince, Run } from "./types";
@@ -63,33 +62,25 @@ export function previewCrossing(
   }
   if (action.kind === "release") return null;
 
-  const context = {
-    unlocked,
-    placements: runChart(prince.chart, run).planets,
-    perPlanetState: run.state,
-    occupants: [],
-    joyPlanet: null,
-  };
   if (action.kind === "restore") {
-    const result = previewOption(run, context, {
-      id: "restore", target: "chosen", cost: restorePrice(run.mapsCompleted),
-      effects: [{ kind: "tension", delta: -RESTORE_HEALTH }],
-    }, { chosen: action.target });
-    return result.ok ? { ...visit, run: result.success } : null;
+    const { target } = action;
+    const cost = restorePrice(run.mapsCompleted);
+    const { tension } = run.state[target];
+    if (!unlocked.includes(target) || tension <= 0 || run.light < cost) return null;
+    const state = { ...run.state, [target]: { tension: Math.max(0, tension - RESTORE_HEALTH) } };
+    return { ...visit, run: { ...run, state, light: run.light - cost } };
   }
 
   const { planet, stat } = action;
-  if (visit.relinquished.includes(planet) || run.gains[planet][stat] < RELINQUISH_STEP) return null;
+  const earned = run.gains[planet];
+  if (!unlocked.includes(planet) || visit.relinquished.includes(planet) || earned[stat] < RELINQUISH_STEP) return null;
   // A normal release must leave the planet lit, even when reducing max Health.
-  const health = remainingResolve(context.placements[planet], run.state[planet]);
+  const health = remainingResolve(runChart(prince.chart, run).planets[planet], run.state[planet]);
   if (health <= (stat === "resolve" ? RELINQUISH_STEP : 0)) return null;
-  const result = previewOption(run, context, {
-    id: "relinquish", target: "chosen", effects: [{ kind: "gain", stat, amount: -RELINQUISH_STEP }],
-  }, { chosen: planet });
-  if (!result.ok) return null;
+  const gains = { ...run.gains, [planet]: { ...earned, [stat]: earned[stat] - RELINQUISH_STEP } };
   return {
     ...visit,
-    run: { ...result.success, light: run.light + RELINQUISH_PRICE },
+    run: { ...run, gains, light: run.light + RELINQUISH_PRICE },
     relinquished: [...visit.relinquished, planet],
   };
 }

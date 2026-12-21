@@ -1046,12 +1046,14 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--narrative-gap);
   align-items: center;
-  justify-self: center;
+  /* A full set of dignity lines can extend past the wheel on both sides. */
+  place-self: center;
   width: 100%;
   min-width: 0;
   max-width: 720px;
-  max-height: calc(100svh - 2 * var(--chart-pad-block));
-  padding-inline: var(--narrative-inset);
+  max-height: calc(100svh - 2 * var(--narrative-inset));
+  /* Leave can sit alongside the central Light readout. */
+  padding-inline: calc(var(--narrative-inset) + var(--chart-gap) / 2) calc(var(--narrative-inset) - var(--chart-gap) / 2);
   overflow-y: auto;
   scrollbar-width: thin;
 }
@@ -1083,10 +1085,6 @@
   text-wrap: pretty;
 }
 .narrative-body p { margin: 0; }
-.narrative-body .narrative-occupants {
-  color: var(--mist);
-  font-size: 20px;
-}
 .narrative-house {
   font-family: var(--serif);
   font-size: 26px;
@@ -1162,6 +1160,7 @@
   margin-top: 5px;
   color: var(--mist);
   font-size: 20px;
+  text-wrap: pretty;
 }
 
 .narrative-option .option { width: 100%; }
@@ -1172,23 +1171,16 @@
   box-shadow: none;
 }
 
-.has-exchange .option-aside { text-wrap: pretty; }
 .exchange-instruction { font-size: 20px; }
 .exchange-terms { font-size: 18px; color: var(--mist); }
 .exchange-terms[aria-hidden="true"] { visibility: hidden; }
-/* Leave can sit alongside the central Light readout. */
-@media (min-width: 900px) {
-  .narrative-column.has-exchange {
-    padding-inline: calc(var(--narrative-inset) + var(--chart-gap) / 2) calc(var(--narrative-inset) - var(--chart-gap) / 2);
-  }
-}
 @media (min-width: 900px) and (max-height: 800px) {
-  .narrative-column.has-exchange {
+  .narrative-column {
     --narrative-gap: 10px;
     --narrative-option-pad-block: 4px;
   }
-  .has-exchange .narrative-body { line-height: 1.4; }
-  .has-exchange .option-aside { font-size: 18px; }
+  .narrative-body { line-height: 1.4; }
+  .option-aside { margin-top: 3px; font-size: 18px; }
 }
 
 @media (max-width: 899px) {

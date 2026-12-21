@@ -63,10 +63,10 @@ describe("run gains", () => {
   });
 
   it("last from a narrative choice through later encounters and maps, and reset at a new run", () => {
-    const scenario = getScenario("house-12-gemini");
+    const scenario = getScenario("house-02-gemini");
     let run = beginRun(3);
-    run = { ...run, encounter: beginNarrativeEncounter({ run, house: 12, scenarioId: scenario.scenarioId }) };
-    const next = resolveNarrative(run, prince, scenario, "take", { chosen: "Sun" })!;
+    run = { ...run, encounter: beginNarrativeEncounter({ run, house: scenario.house, scenarioId: scenario.scenarioId }) };
+    const next = resolveNarrative(run, prince, scenario, "first", { chosen: "Sun" })!;
     expect(next.gains.Sun.resolve).toBe(12);
     const relational = { ...next, encounter: beginRelationalEncounter({ run: next, opponentSeed: 5, lifetimeRelationalEncounterCount: 64 }) };
     const turn = resolveTurn(relational, prince.chart, "Sun", "Testimony", mulberry32(1))!;

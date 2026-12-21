@@ -5,8 +5,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GameTest } from "./game-layout";
 import { createStubPrince } from "./fixtures";
 import { beginRun, enterNode, isOver } from "@/game/run";
-import { getScenario } from "@/data/narrative-scenarios";
-import { catalogueState } from "./narrative-catalogue-fixtures";
 import { eligibleNext } from "@/game/map-gen";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { randomSeed } from "@/game/rng";
@@ -222,47 +220,31 @@ describe("chorus entry", () => {
     expect(randomSeed).not.toHaveBeenCalled();
   });
 
-  it("keeps a fatal house choice's gain through the chorus and normal run-ended map flow", () => {
-    const scene = getScenario("house-12-cancer");
-    const { prince, run } = catalogueState(scene, {
-      name: "first-near-combustion-penniless", tier: 0, condition: "near combustion", light: 0, occupancy: "empty",
-    });
-    const nodeId = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
-    run.encounter = null;
+  it("keeps the Twelfth House gain and dark planet after returning to the map and reloading", () => {
+    const { prince, run, nodeId } = setup("narrative", createStubPrince({ numRelationalEncounters: 1 }));
     run.mapsCompleted = 1;
     run.map.rolledNodes[nodeId] = { kind: "narrative", house: 12 };
-    prince.runs = [run];
+    const max = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve;
+    run.state.Moon.tension = max - 1;
     mount(prince);
     enter(nodeId);
-    expect(current().encounter).toMatchObject({ scenarioId: scene.scenarioId, resolved: false });
-    expect(current().state).toEqual(run.state);
     click(".chorus-continue");
-    const row = [...document.querySelectorAll(".option")].find((el) => el.textContent?.includes(scene.lines.take!))!;
-    act(() => row.dispatchEvent(new MouseEvent("click", { bubbles: true })));
-    act(() => document.querySelector('[data-guide="planet-self-moon"]')!
-      .dispatchEvent(new MouseEvent("mouseover", { bubbles: true })));
-    // Health grows by 12 before the tension lands, so the Moon takes 13.
-    expect(document.querySelector(".ps-effect")!.textContent).toBe("Damage 13");
-    expect(current().light).toBe(0);
+    click('[data-guide="option-1"]');
     click('[data-guide="planet-self-moon"]');
-    expect(current()).toMatchObject({ light: 0, encounter: { resolved: true } });
-    expect(current().gains.Moon.resolve).toBe(12);
-    expect(current().map.outcomes[nodeId]).toMatchObject({ lightDelta: 0, combusts: ["Moon"] });
-    expect(isOver(current(), prince.chart, 0)).toBe(true);
-    act(() => vi.advanceTimersByTime(TIMINGS.house.combust - 1));
-    expect(document.querySelector(".narrative-continue")).toBeNull();
-    act(() => vi.advanceTimersByTime(1));
+    expect(current().state).toEqual(run.state);
     click(".narrative-continue");
+    expect(current().map.outcomes[nodeId]).toMatchObject({ lightDelta: 0, combusts: ["Moon"] });
+    act(() => vi.advanceTimersByTime(TIMINGS.house.combust - 1));
+    expect(current().encounter).toMatchObject({ resolved: true });
+    act(() => vi.advanceTimersByTime(1));
     expect(current().encounter).toBeNull();
-    expect(current().gains.Moon.resolve).toBe(12);
-    expect(loadPrince()!.numRelationalEncounters).toBe(0);
-    expect(document.querySelector(".begin-btn")).toBeNull();
-    act(() => vi.advanceTimersByTime(TIMINGS.arrival.card));
-    click(".prince-modal .info-card-close");
-    expect(document.querySelector(".begin-btn")!.textContent).toBe("New Run");
     reload();
-    expect(current().encounter).toBeNull();
-    expect(current().gains.Moon.resolve).toBe(12);
+    const saved = current();
+    expect(saved.encounter).toBeNull();
+    expect(saved.gains.Moon.resolve).toBe(24);
+    expect(saved.state.Moon.tension).toBe(max + 24);
+    expect(isOver(saved, prince.chart, 1)).toBe(false);
     expect(document.querySelector(".chorus-modal")).toBeNull();
+    expect(document.querySelector(".map-content")).not.toBeNull();
   });
 });

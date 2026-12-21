@@ -5,7 +5,6 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { describeOptionParts } from "@/copy/narrative";
 import { HOUSE_OPTIONS, HOUSES } from "@/data/houses";
 import { NARRATIVE_SCENARIOS } from "@/data/narrative-scenarios";
 import { aggregate, BOOTSTRAP_RESAMPLES, quantile } from "@/eval/aggregate";
@@ -57,8 +56,8 @@ const menus = CATALOGUE_STATES.flatMap((sample) => NARRATIVE_SCENARIOS.map((scen
   return {
     state: sample.name, scenarioId: scene.scenarioId, house: scene.house, sign: scene.sign, before,
     occupants: ctx.occupants, joy: joyPresent(ctx),
-    choices: outcomes.map(({ option, selection, after }) => ({
-      optionId: option.id, selection, joy: !!option.joy, cost: option.cost ?? 0, effects: option.effects, exchange: option.exchange,
+    choices: outcomes.map(({ option, selection, joy, after }) => ({
+      optionId: option.id, selection, joy, cost: option.cost ?? 0, exchange: option.exchange,
       after, lightDelta: after.light - before.light, capacityDelta: after.capacity - before.capacity,
     })),
   };
@@ -70,8 +69,8 @@ for (const scene of NARRATIVE_SCENARIOS) {
   for (const option of HOUSE_OPTIONS[scene.house - 1]!) {
     const effects = option.exchange
       ? `\`${JSON.stringify({ cost: option.cost, ...option.exchange })}\``
-      : describeOptionParts(option).map((part) => part.text).join("");
-    menuLines.push(`| ${option.joy ? "Joy: " : ""}${scene.lines[option.id] ?? "Leave"} | ${effects} |`);
+      : "Everything stays as-is";
+    menuLines.push(`| ${scene.lines[option.id] ?? "Leave"} | ${effects} |`);
   }
   menuLines.push("");
 }

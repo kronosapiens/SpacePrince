@@ -4,7 +4,11 @@ import {
 } from "@/game/narrative";
 import type { PlanetName } from "@/game/types";
 import { STAT_LABEL } from "@/game/relational";
-import type { EffectTextPart } from "./narrative";
+
+interface EffectTextPart {
+  text: string;
+  kind?: "Affliction" | "Light";
+}
 
 export const EXCHANGE = {
   light: (amount: number) => `${amount} Light`,
@@ -81,13 +85,12 @@ export function exchangePrompt(
     if (first.requires === "leastHealth") return "Select a lit planet with the least Health.";
     return second?.resolve ? `Select the first of two planets for ${gain} each.` : `Select a planet for ${gain}.`;
   }
-  if (second?.dark) {
-    const damage = Math.abs(second.affliction!);
-    return partner ? `${chosen} ${gain} · ${partner} −${damage} Damage`
-      : `Select a dark planet to give up ${damage} Damage for ${chosen}.`;
-  }
   if (!second) return `${chosen} ${gain}`;
-  return partner ? `${chosen} and ${partner} ${gain} each` : `Select a second planet to share with ${chosen}.`;
+  if (second.dark) {
+    return partner ? `${chosen} ${gain} · ${partner} −${Math.abs(second.affliction!)} Damage`
+      : `${chosen} ${gain} · Select a dark planet.`;
+  }
+  return partner ? `${chosen} and ${partner} ${gain} each` : `Select a second planet to join ${chosen} · ${gain} each`;
 }
 
 /** The prompt names the gains. Each response tells the player who pays. */

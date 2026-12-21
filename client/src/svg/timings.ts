@@ -41,7 +41,7 @@ export const TIMINGS = {
     /** The line naming the Other's move fades in each time it shows a new turn's move. */
     announceFade: 250,
   },
-  /** After a house choice, the wait before Continue shows, so the choice lands first. */
+  /** Time to show a confirmed house choice before returning to the map. */
   house: {
     choice: 500,
     /** The combust ripple's length. */

@@ -5,12 +5,13 @@ import { romanHouse } from "@/components/HouseCoin";
 import { PlayerChartLayout } from "@/components/PlayerChartLayout";
 import { HOUSE_PREVIEW as copy } from "@/copy/house-preview";
 import { HOUSES } from "@/data/houses";
-import { HOUSE_PREVIEW_SCENES } from "@/data/narrative/house-preview";
-import { runChart, seededChart } from "@/game/chart";
+import { pickScenario } from "@/data/narrative-scenarios";
+import { houseSign, runChart, seededChart } from "@/game/chart";
 import { PLANETS, UNLOCK_THRESHOLDS } from "@/game/data";
 import { beginNarrativeEncounter } from "@/game/encounter";
 import { rollFortune } from "@/game/fortune";
 import { getEffectiveStats } from "@/game/relational";
+import { mulberry32 } from "@/game/rng";
 import { beginRun } from "@/game/run";
 import type { Prince, Run } from "@/game/types";
 import { ROUTES } from "@/routes";
@@ -37,7 +38,7 @@ function visit(house: number, injured: boolean, light: number) {
       run.state[p].tension = getEffectiveStats(prince.chart, p).resolve - health;
     }
   }
-  const { scenarioId } = HOUSE_PREVIEW_SCENES[house - 1]!;
+  const { scenarioId } = pickScenario(house, houseSign(prince.chart, house), [], mulberry32(run.seed));
   run.encounter = beginNarrativeEncounter({ run, house, scenarioId });
   run.encounter.fortunate = rollFortune(prince.chart, run.state, PLANETS, run.seed);
   return { run, injured, light };
@@ -89,8 +90,8 @@ export default function HousePreview() {
         </span>
       </nav>
       <PlayerChartLayout className="narrative" chart={runChart(prince.chart, run)} state={run.state} unlockedPlanets={PLANETS} disabled>
-        <EncounterNarrativeScreen key={encounter.id} run={run} prince={prince} encounter={encounter}
-          previewScenario={HOUSE_PREVIEW_SCENES[house - 1]} onCommit={(next: Run) => setSample({ ...sample, run: next })}
+        <EncounterNarrativeScreen key={encounter.id} run={run} prince={prince} encounter={encounter} hideGuide
+          onCommit={(next: Run) => setSample({ ...sample, run: next })}
           onClearEncounter={() => start(house % HOUSES.length + 1)} />
       </PlayerChartLayout>
     </main>

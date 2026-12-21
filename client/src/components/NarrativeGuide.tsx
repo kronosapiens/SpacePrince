@@ -2,12 +2,10 @@ import { GUIDE_COPY } from "@/copy/guide";
 import { INSTRUCTION } from "@/copy/instruction";
 import type { PlanetName } from "@/game/types";
 import { TermText } from "@/components/TermText";
-import { chartGlyphs, chartShape, planetAnchor, PLANET_REACH, wheelOf } from "@/components/chart-guide";
+import { chartShape, planetAnchor, PLANET_REACH } from "@/components/chart-guide";
 import {
-  boxShape,
   center,
   GuideOverlay,
-  type GuideNote,
   type GuideOverview,
   type GuidePoint,
   type GuideRects,
@@ -17,6 +15,7 @@ import {
 
 interface NarrativeGuideProps {
   open: boolean;
+  house: number;
   step: keyof typeof INSTRUCTION.narrative;
   targets: PlanetName[];
   onOpen: () => void;
@@ -44,69 +43,32 @@ function placeOverview(rects: GuideRects, size: GuideSize): GuidePoint | undefin
   return { x: (a * a - c.x * c.x - dy * dy) / (2 * (a - c.x)), y };
 }
 
-/** What a house scene is, on both pages. */
-const OVERVIEW: GuideOverview = {
-  place: placeOverview,
-  label: COPY.overview.label,
-  body: <TermText text={COPY.overview.body} />,
-};
-
-const OPTION_NOTES: GuideNote[] = [
-  {
-    // Hovering an option previews it on the chart, so the planets stay clear.
-    key: "choose",
-    anchor: "narrative-options",
-    spotlights: ["narrative-scene", "narrative-options", "wheel-self"],
-    placement: "left",
-    label: COPY.option.choose.label,
-    body: <TermText text={COPY.option.choose.body} />,
-  },
-];
-
 const SHAPES: GuideShapes = {
-  measure: ["wheel-self", ...chartGlyphs("self"), "narrative-coin", "narrative-text"],
-  shape: (id, rects) => {
-    const chart = chartShape(id, rects, () => PLANET_REACH);
-    if (chart) return chart;
-    // The scene is what the choice turns on: no outline of its own, and the
-    // note keeps off it.
-    const scene = id === "narrative-scene" ? rects[id] : undefined;
-    return scene ? { ...boxShape(scene), lift: true, obstacles: [scene] } : undefined;
-  },
-  // The note leaves the wheel by the planet's own side rather than crossing it.
-  outwardFrom: (anchor, rects) => {
-    const wheel = rects[wheelOf(anchor)];
-    return wheel ? center(wheel) : undefined;
-  },
+  measure: ["wheel-self", "narrative-coin", "narrative-text"],
+  shape: (id, rects) => chartShape(id, rects, () => PLANET_REACH),
 };
 
-export function NarrativeGuide({ open, step, targets, onOpen, onClose }: NarrativeGuideProps) {
-  const planets = targets.map((p) => planetAnchor("self", p));
-  // Keep exchange guidance above the scene, clear of both planets and their terms.
-  const overview: GuideOverview = step === "option" || step === "target" ? OVERVIEW : {
+export function NarrativeGuide({ open, step, house, targets, onOpen, onClose }: NarrativeGuideProps) {
+  const pair = house === 3 ? COPY.communication : house === 4 ? COPY.home
+    : house === 7 ? COPY.relationships : COPY.transformation;
+  const note = step === "first" || step === "second" ? pair[step] : COPY[step];
+  // Keep guidance above the scene, clear of both planets and their terms.
+  const overview: GuideOverview = {
     place: placeOverview,
-    label: COPY[step].label,
-    body: <TermText text={COPY[step].body} />,
-    spotlights: step === "exchange" ? ["narrative-options"] : step === "ready" ? ["narrative-continue"] : planets,
+    label: note.label,
+    body: <TermText text={note.body} />,
+    spotlights: step === "exchange" ? ["narrative-options"] : step === "ready" ? ["narrative-continue"]
+      : targets.map((p) => planetAnchor("self", p)),
   };
-  const notes: GuideNote[] = step === "option" ? OPTION_NOTES : step === "target" && planets[0] ? [{
-    key: "planet",
-    anchor: planets[0],
-    spotlights: planets,
-    placement: "outward",
-    label: COPY.target.planet.label,
-    body: <TermText text={COPY.target.planet.body} />,
-  }] : [];
 
   return (
     <GuideOverlay
       open={open}
       page={step}
       label={INSTRUCTION.narrative[step]}
-      notes={notes}
+      notes={[]}
       overview={overview}
-      // An exchange keeps the gains and costs in view as the pair is chosen.
-      dimmed={step === "target"}
+      dimmed={false}
       shapes={SHAPES}
       openLabel={COPY.open}
       closeLabel={COPY.close}

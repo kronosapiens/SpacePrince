@@ -63,7 +63,7 @@ Relational {
 Narrative {
   fortunate: u7,                 -- one bit per player planet for this visit
   house:    u4,                  -- 1 of 12 houses
-  storyIdx: u3,                  -- which of the scenes written for this house and the Prince's sign on it, one today (the sign is derived from the chart, ENCOUNTERS §8); one decision among the house's options; the contract validates the option and targets
+  storyIdx: u3,                  -- which of the scenes written for this house and the Prince's sign on it, one today (the sign is derived from the chart, ENCOUNTERS §7); one decision among the house's options; the contract validates the option and targets
 }
 ```
 
@@ -128,7 +128,7 @@ The prototype uses the same `numRelationalEncounters` counter and excludes narra
 
 The Prince's `achievements` bitmap only gains bits.
 The active run keeps the progress needed to award them after a reload, since past maps cannot be read from events during play.
-It tracks houses visited, joy options taken, rulers that yielded Light, stats grown per planet, Others fully combusted, house spending, action choices and the sequence of lit planets for The Last Ember.
+It tracks houses visited, houses where Joy granted Fortune, rulers that yielded Light, stats grown per planet, Others fully combusted, house spending, action choices and the sequence of lit planets for The Last Ember.
 At each crossing the run records whether the map just completed was house-free.
 The sets of planets that acted and that generated Light on the current map reset at the crossing.
 The prototype also keeps a pending bitmap for the next inscription on the Prince artwork.
@@ -138,7 +138,7 @@ Only the tail run carries live state; earlier runs are inert apart from `light`.
 Whether to physically prune a finished run's other fields or keep the full struct is an implementation choice — conceptually the array's payload is the Light values.
 
 Narrative gating, target eligibility, and the Light an option expends must live in the contract so it can validate a submitted option and selected planet ids.
-Whether the joy option can be taken, the planets in the house, and valid targets derive from the chart and current run state.
+The Joy bonus, each occupant’s dignity adjustment and the eligible planets derive from the chart and current run state.
 There is no narrative traversal state or continuing effect to store.
 The prototype encounter stores `scenarioId` and `resolved`, alongside its id and house.
 Target selection is transient UI state; a committed consequence persists through reloads and cannot be applied twice.

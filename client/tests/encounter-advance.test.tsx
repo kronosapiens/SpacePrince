@@ -82,7 +82,6 @@ const get = (selector: string) => {
 const dots = () => [...container.querySelectorAll(".turn-dot")].map((dot) =>
   dot.classList.contains("is-taken") ? "filled" : dot.classList.contains("is-current") ? "ringed" : "faint");
 const { planet: planetPage, verb: verbPage } = GUIDE_COPY.encounter;
-const optionPage = GUIDE_COPY.narrative.option;
 // The page's notes: the encounter's overview box is not one of them.
 const noteLabels = () =>
   [...document.querySelectorAll(".guide-note:not(.guide-overview) .guide-note-label")].map((el) => el.textContent);
@@ -270,16 +269,22 @@ describe("encounter advancement", () => {
     expect(loadPrince()!.numRelationalEncounters).toBe(65);
   });
 
-  it("takes a house choice with the guide open and drops the guide once it is made", () => {
-    const prince = createStubPrince();
+  it("guides the teacher and student separately in the Third House", () => {
+    const prince = createStubPrince({ seed: 760 });
     const run = beginRun(42);
-    run.encounter = beginNarrativeEncounter({ run, house: 5, scenarioId: "house-05-scorpio" });
+    run.encounter = beginNarrativeEncounter({ run, house: 3, scenarioId: "house-03-leo" });
     run.mapsCompleted = 1;
     prince.runs = [run];
     mount(prince);
+    vi.spyOn(get('[data-guide="wheel-self"]'), "getBoundingClientRect").mockReturnValue(new DOMRect(60, 128, 644, 644));
     click(get('[aria-label="Study this scene"]'));
-    expect(noteLabels()).toEqual([optionPage.choose.label]);
-    click(get('[data-guide="option-3"]'));
+    const hint = () => document.querySelector(".guide-overview .guide-note-label")?.textContent;
+    click(get('[data-guide="option-1"]'));
+    expect(hint()).toBe(GUIDE_COPY.narrative.communication.first.label);
+    click(get('[data-guide="planet-self-mercury"]'));
+    expect(hint()).toBe(GUIDE_COPY.narrative.communication.second.label);
+    click(get('[data-guide="planet-self-mars"]'));
+    click(get(".narrative-continue"));
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(true);
     expect(document.querySelector(".guide-overlay")).toBeNull();
     expect(container.querySelector('[aria-label="Study this scene"]')).toBeNull();
@@ -298,10 +303,10 @@ describe("encounter advancement", () => {
     const hint = () => document.querySelector(".guide-overview .guide-note-label")?.textContent;
     expect(hint()).toBe(guide.exchange.label);
     click(get('[data-guide="option-2"]'));
-    expect(hint()).toBe(guide.first.label);
+    expect(hint()).toBe(guide.relationships.first.label);
     expect(document.querySelectorAll(".guide-ring")).toHaveLength(7);
     click(get('[data-guide="planet-self-mercury"]'));
-    expect(hint()).toBe(guide.second.label);
+    expect(hint()).toBe(guide.relationships.second.label);
     expect(document.querySelectorAll(".guide-ring")).toHaveLength(6);
     expect(get(".narrative-continue").hasAttribute("disabled")).toBe(true);
     click(get('[data-guide="planet-self-sun"]'));
@@ -318,7 +323,7 @@ describe("encounter advancement", () => {
     });
   });
 
-  it("keeps a house's scene after a choice and leaves on Continue once it has landed, without counting it", () => {
+  it("keeps the scene until Leave resolves, without counting a relational encounter", () => {
     const prince = createStubPrince({ numRelationalEncounters: 31 });
     const run = beginRun(42);
     run.encounter = beginNarrativeEncounter({ run, house: 5, scenarioId: "house-05-scorpio" });
@@ -326,19 +331,15 @@ describe("encounter advancement", () => {
     prince.runs = [run];
     mount(prince);
     const scene = get(".narrative-body p").textContent;
-    click(get('[data-guide="option-3"]'));
+    click(get('[data-guide="option-4"]'));
+    click(get(".narrative-continue"));
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(true);
     expect(get(".narrative-body p").textContent).toBe(scene);
-    expect(get('[data-guide="option-3"]').classList.contains("is-selected")).toBe(true);
+    expect(get('[data-guide="option-4"]').classList.contains("is-selected")).toBe(true);
     advanceTime(TIMINGS.house.choice - 1);
     expect(container.querySelector(".narrative-continue")).toBeNull();
-    advanceTime(1);
-    expect(document.activeElement).toBe(get(".narrative-continue"));
-    advanceTime(60_000);
-    click(get('[data-guide="option-3"]'));
-    click(get(".narrative"));
     expect(container.querySelector('[data-screen="map"]')).toBeNull();
-    click(get(".narrative-continue"));
+    advanceTime(1);
     expect(container.querySelector('[data-screen="map"]')).not.toBeNull();
     expect(loadPrince()!.runs[0]!.encounter).toBeNull();
     expect(loadPrince()!.runs[0]!.light).toBe(0);

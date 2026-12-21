@@ -59,31 +59,17 @@ describe("strategic policies", () => {
     expect(play.rng()).toBe(mulberry32(1)());
   });
 
-  it("ranks narrative choices by each strategy's criteria", () => {
-    const chooser = createStubPrince({ seed: 3 });
-    chooser.chart.ascendantSign = "Cancer";
-    for (const p of PLANETS) chooser.chart.planets[p].sign = "Aries";
-    // House VI, in Sagittarius here: take the tension for Damage, or expend Light to be spared it.
-    const scenario = getScenario("house-06-sagittarius");
-    const scene = (state: (r: Run) => void): Run => {
-      const r = { ...beginRun(1), light: 120 };
-      for (const p of PLANETS) r.state[p].tension = 0;
-      state(r);
-      return { ...r, encounter: beginNarrativeEncounter({ run: r, house: scenario.house, scenarioId: scenario.scenarioId }) };
-    };
-    const choose = (policy: Policy, r: Run) =>
-      policy.narrative(context(chooser, policy), r, narrativeOptions(r, chooser, scenario));
-
-    const fresh = scene(() => {});
-    expect(choose(survivalPolicy, fresh)).toMatchObject({ optionId: "spare" });
-    expect(choose(lightPolicy, fresh)).toMatchObject({ optionId: "take" });
-
-    // Saturn is the last lit planet, and taking the tension would combust it.
-    const lastLight = scene((r) => {
-      for (const p of PLANETS) r.state[p].tension = getEffectiveStatsFromPlacement(chooser.chart.planets[p]).resolve;
-      r.state.Saturn.tension -= 12;
-    });
-    expect(choose(lightPolicy, lastLight)).toEqual({ optionId: "spare", selection: {} });
+  it("values immediate Health over paid training, even when the training increases max Health", () => {
+    const chooser = createStubPrince();
+    for (const p of PLANETS) chooser.chart.planets[p].dignity = "Neutral";
+    const scenario = getScenario("house-02-sagittarius");
+    const r = { ...beginRun(1), light: 120 };
+    r.encounter = beginNarrativeEncounter({ run: r, house: scenario.house, scenarioId: scenario.scenarioId });
+    const offers = narrativeOptions(r, chooser, scenario);
+    expect(offers.map(({ option }) => option.id)).toEqual(["first", "second", "leave"]);
+    for (const policy of [survivalPolicy, lightPolicy]) {
+      expect(policy.narrative(context(chooser, policy), r, offers)).toEqual({ optionId: "leave", selection: {} });
+    }
   });
 
   it("ranks relational actions by each strategy's criteria", () => {
@@ -108,29 +94,26 @@ describe("strategic policies", () => {
     expect(["Mars", "Saturn"]).toContain(attack.planet);
   });
 
-  it("uses run gains when selecting planets and valuing narrative growth", () => {
+  it("uses run gains when selecting planets for relational and house encounters", () => {
     const chooser = createStubPrince();
-    chooser.chart.ascendantSign = "Aquarius"; // House XII holds Capricorn
-    for (const p of PLANETS) chooser.chart.planets[p].sign = "Aries";
-    Object.assign(chooser.chart.planets.Saturn, { sign: "Capricorn", dignity: "Domicile" });
+    chooser.chart.planets.Moon.dignity = "Neutral";
     const r = beginRun(1);
     for (const p of PLANETS) r.state[p].tension = getEffectiveStatsFromPlacement(chooser.chart.planets[p]).resolve;
     r.gains.Moon.resolve = 12;
     const relational = beginRelationalEncounter({ run: r, opponentSeed: 5, lifetimeRelationalEncounterCount: chooser.numRelationalEncounters });
     expect(relationalActions(r, chooser.chart, relational).map(a => a.planet)).toEqual(["Moon", "Moon"]);
 
-    // Saturn in the house eases its terms to 12 tension for 12 max Health, so the
-    // Moon keeps what it has; sparing it would cost the Light.
-    const scenario = getScenario("house-12-capricorn");
-    r.light = 48;
-    r.encounter = beginNarrativeEncounter({ run: r, house: 12, scenarioId: scenario.scenarioId });
-    const play = { ...context(chooser, survivalPolicy), rng: () => 0.99 };
-    expect(survivalPolicy.narrative(play, r, narrativeOptions(r, chooser, scenario))).toEqual({ optionId: "take", selection: { chosen: "Moon" } });
+    // Only the Moon is lit. Fortune makes the first offer free, tying it with Leave.
+    const scenario = getScenario("house-06-sagittarius");
+    r.encounter = beginNarrativeEncounter({ run: r, house: scenario.house, scenarioId: scenario.scenarioId });
+    r.encounter.fortunate = ["Moon"];
+    const play = { ...context(chooser, survivalPolicy), rng: () => 0 };
+    expect(survivalPolicy.narrative(play, r, narrativeOptions(r, chooser, scenario))).toEqual({ optionId: "first", selection: { chosen: "Moon" } });
     expect(snapshot(r).gains.Moon.resolve).toBe(12);
   });
 
   it("routes by forecasting each candidate's encounter", () => {
-    // Every house on the map is the Fourth and brings a planet back or lets you leave.
+    // Every house on this map is the Fourth, with the same training options.
     const useHome = (r: Run): Run => {
       for (const [id, content] of Object.entries(r.map.rolledNodes)) {
         if (content.kind === "narrative") r.map.rolledNodes[id] = { kind: "narrative", house: 4 };

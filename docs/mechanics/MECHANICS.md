@@ -195,11 +195,15 @@ The code calls the moment a planet goes dark combustion.
 Under Saturn, each of the Other's planets that goes dark awards its max Health in Light (§12).
 
 Health carries across encounters and maps.
-In houses that offer healing for Light, a purchase adds Health even from zero, up to the planet's maximum.
-Houses I, IV and X also allow a planet at zero to give up a stat and return at half Health ([ENCOUNTERS.md §3](ENCOUNTERS.md#3-how-an-option-resolves)).
+At The Crossing after each of the first six maps, an unlocked planet can recover up to 24 Health per purchase, even from zero.
+A restore costs 48 Light after map I and rises by 12 per map to 108 after VI.
+A lit planet can release one earned 12-point gain per visit for 12 Light if it stays lit.
+The last Crossing offers one release of all positive gains, including those on dark planets.
+Reset all undoes the current visit until Continue confirms it.
 
-**Dignity is not an input to relational encounters.** Essential dignity (a planet's strength by sign — domicile, exaltation, detriment, fall) is reserved for the **house-encounter** system ([HOUSES.md](HOUSES.md)), where a planet in the encounter's house makes the terms of its choices better or worse ([ENCOUNTERS.md §5](ENCOUNTERS.md#5-planets-in-the-house)).
-The chart still computes each planet's dignity; relational encounters simply do not read it.
+[House training](ENCOUNTERS.md#3-how-an-option-resolves) increases a planet’s capacity without filling it.
+A planet occupying a house can pay more or less Health there according to its [dignity](ENCOUNTERS.md#5-planets-in-the-house).
+Dignity has no effect on relational encounters.
 
 ## 11. Encounter / Map / Run Flow
 
@@ -291,6 +295,7 @@ Completing a map requires surviving its last encounter, and completing a run mea
 The Tree of Life checks the whole map's [canonical pattern](MAP.md#canonical-reference) on completion, whatever route the player took.
 
 The game and the balance planner evaluate the same resolved actions.
+A Festival counts [Joy bonuses](ENCOUNTERS.md#4-joy) earned in three different houses in one run.
 The Hermit requires completing two consecutive maps without entering a house, anywhere in the same run.
 The Pacifist checks the choice of Heal even if a hard aspect deals Damage.
 The Whole Choir counts distinct planets that generated Light under the ruler's rule (§12).
@@ -308,7 +313,7 @@ Only the player rolls, and a miss leaves the planet unchanged.
 
 The planet's symbol turns gold on a success, visible before the first choice.
 In a relational encounter the planet gains 12 Damage and 12 Healing on every turn.
-In a house it pays [12 less Health](ENCOUNTERS.md#3-how-an-option-resolves) on fixed Health costs.
+In a house it pays [12 less Health](ENCOUNTERS.md#5-planets-in-the-house) on fixed Health costs.
 The result stays the same through the encounter, including on reload.
 Leaving clears the bonus.
 The Crossing has no Fortune roll.

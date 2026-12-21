@@ -38,7 +38,7 @@ export function newlyCombusted(chart: Chart, before: SideState, after: SideState
   );
 }
 
-/** Trading a stat in a house returns a planet at half Health. */
+/** Half-Health revival in the economy calibration script. */
 export function uncombust(placement: PlanetPlacement, state: PlanetState): void {
   state.tension = getEffectiveStatsFromPlacement(placement).resolve / 2;
 }

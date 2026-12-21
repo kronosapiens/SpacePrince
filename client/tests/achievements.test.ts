@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { achievementBit, BRIGHTEST_STAR_LIGHT, MARK, type Achievement } from "@/data/achievements";
-import { getScenario } from "@/data/narrative-scenarios";
-import { blankSideState } from "@/game/chart";
+import { pickScenario } from "@/data/narrative-scenarios";
+import { blankSideState, houseSign } from "@/game/chart";
 import { previewCrossing, RELINQUISH_PRICE, type CrossingVisit } from "@/game/crossing";
 import { PLANETS } from "@/game/data";
 import { beginNarrativeEncounter, beginRelationalEncounter } from "@/game/encounter";
@@ -66,7 +66,7 @@ describe("earning marks", () => {
     expect(g.run().achievementProgress).toBeUndefined();
   });
 
-  it("awards The Last Ember when paid healing restores the chart after a crossing", () => {
+  it("awards The Last Ember when paid healing restores the chart at a later Crossing", () => {
     const g = game();
     const state = blankSideState();
     for (const p of PLANETS.slice(1)) {
@@ -77,9 +77,13 @@ describe("earning marks", () => {
     g.reload();
     g.cross();
     expect(g.earned(MARK.lastEmber)).toBe(false);
-    const scenario = getScenario("house-03-gemini");
-    g.commit({ light: 120, encounter: beginNarrativeEncounter({ run: g.run(), house: 3, scenarioId: scenario.scenarioId }) });
-    g.commit(resolveNarrative(g.run(), g.prince, scenario, "joy", {})!);
+    g.commit({ light: 360 });
+    g.arrive();
+    let visit: CrossingVisit = { run: g.run(), relinquished: [] };
+    for (const target of PLANETS.slice(1)) {
+      visit = previewCrossing(g.prince, visit, { kind: "restore", target })!;
+    }
+    g.cross(visit.run);
     expect(g.earned(MARK.lastEmber)).toBe(true);
   });
 
@@ -156,28 +160,25 @@ describe("earning marks", () => {
 
   it("tracks distinct house visits, joys and each stat grown even if exchanged later", () => {
     const g = game();
-    const visit = (house: number, stat?: keyof Run["gains"][PlanetName]) => {
-      const encounter = { kind: "narrative" as const, id: "house", scenarioId: "scene", house, resolved: false };
-      g.commit({ encounter });
-      const gains = structuredClone(g.run().gains);
-      if (stat) gains.Moon[stat] += 12;
-      if (house === 4) gains.Moon.testimony -= 12;
-      g.commit({ encounter: { ...encounter, resolved: true, joy: [1, 6, 12].includes(house) }, gains });
+    for (const p of PLANETS) g.chart.planets[p].dignity = "Neutral";
+    const visit = (house: number, option = "leave", chosen?: PlanetName) => {
+      const scene = pickScenario(house, houseSign(g.chart, house), [], () => 0);
+      g.commit({ encounter: beginNarrativeEncounter({ run: g.run(), house, scenarioId: scene.scenarioId }) });
+      g.commit(resolveNarrative(g.run(), g.prince, scene, option, { chosen })!);
       g.commit({ encounter: null });
     };
-    visit(1);
-    visit(1);
-    visit(2, "testimony");
-    visit(4);
-    visit(6, "affliction");
-    visit(8, "luck");
+    visit(1, "third", "Sun");
+    visit(1, "second", "Sun");
+    visit(8, "first", "Sun"); // Give up the Damage gained at Self.
+    expect(g.run().gains.Sun.affliction).toBe(0);
+    visit(6, "first", "Mercury");
     g.reload();
     expect(g.earned(MARK.festival)).toBe(false);
-    visit(12, "resolve");
+    visit(12, "first", "Sun");
     expect(g.earned(MARK.festival)).toBe(true);
     expect(g.earned(MARK.philosophersStone)).toBe(true);
     expect(g.earned(MARK.zodiac)).toBe(false);
-    for (const house of [3, 5, 7, 9, 10, 11]) visit(house);
+    for (const house of [2, 3, 4, 5, 7, 9, 10, 11]) visit(house);
     expect(g.earned(MARK.zodiac)).toBe(true);
   });
 

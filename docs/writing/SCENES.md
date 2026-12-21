@@ -3,9 +3,8 @@
 Start with [Writing Space Prince](README.md).
 The house supplies the human experience, the sign gives it particular expression, and the mechanics supply the decision.
 
-The examples below use the [new house offers](../../client/src/data/house-offers.ts).
-[House VII](../../client/src/data/narrative/house-07.ts) uses them in live runs.
-For the other houses, see the [gallery](../../client/src/data/narrative/house-preview.ts) for the proposed choices and [House Encounters](../mechanics/ENCOUNTERS.md) for the current ones.
+The [house offers](../../client/src/data/house-offers.ts) are shared by live runs and the gallery.
+[House Encounters](../mechanics/ENCOUNTERS.md) lists the costs, gains and eligible planets.
 
 ## One decision, two worlds
 

@@ -70,8 +70,8 @@ The two actions and what a planet has left each have one plain word, and never a
 
 | Word | Means |
 |---|---|
-| **Damage** | the action that wears down Health, and the stat behind it; also a house option taking Health |
-| **Heal** | the action that restores Health; also a house option restoring Health |
+| **Damage** | the action that wears down Health, and the stat behind it |
+| **Heal** | the action that restores Health |
 | **Healing** | the stat behind Heal |
 | **Health** | what a planet has left; a planet that runs out of Health goes dark |
 
@@ -84,8 +84,8 @@ The action and its stat share a family rather than one exact word.
    "Full Health" means nothing has been taken.
    "Remaining Health" is not used.
 2. **The same words in houses.**
-   A house option that takes Health can name the payment ("Both planets pay 12 Health") or the effect ("Damage 24 on a chosen planet").
-   One that restores it reads Heal ("Heal 24 on a chosen planet", "heal it in full").
+   A response names the payment ("Both planets pay 12 Health") and distinguishes current Health from a gain in max Health.
+   Healing increases the strength of a planet’s Heal action.
 3. **Zero Health.**
    A planet at zero Health goes dark and cannot act until it regains Health.
 4. **Color marks the term; capitals mark names.**
@@ -95,7 +95,7 @@ The action and its stat share a family rather than one exact word.
    Verb forms are lowercase ("intends to damage you", "a planet heals another", "healing the Other").
 5. **Each word only in its game sense.**
    On screen, damage, heal and health appear only in the senses above, and a plain-English use that would clash is reworded.
-   Press and ease are plain English, as in Venus's opening, "Pleasure, where tension finds ease", and the house guide's "Here you may seek ease, repair, or growth".
+   Press and ease are plain English, as in Venus’s opening, “Pleasure, where tension finds ease”.
 6. **Code names.**
    `affliction`, `testimony`, `resolve`, `tension` and the rest keep astrology's terms, and the screen uses the game's.
    Each code name maps to exactly one screen word.
@@ -168,21 +168,17 @@ The border, the overlap, and the height budget the wheel is sized from are decid
 
 ### 3.2 Narrative layout (asymmetric)
 
-- **Left half:** the player's chart, drawn per [STYLE.md §11](STYLE.md#11-the-charts-visual-treatment).
-- **Right half:** a column carrying the narrative encounter, top to bottom:
-  - **Heading:** the house's coin in its fixed game ruler's colour, the house name, and its one-line gloss — the steady presence of the encounter.
-  - **Prompt:** the scene's setting, which stays after commitment; the result shows on the chart, with no text of its own.
-  - **Occupants.** Where dignity changes the terms, the screen names the planets responsible.
-    In VII it shows each occupant’s own Health cost adjustment.
-  - **Options:** the single decision's options, each with its aside of Light expended and effects after occupant terms; an option that cannot be taken is shown disabled.
-    A joy option's aside opens with the joy planet's name and "Joy", the name in the planet's colour while that planet is at full Health.
-- **Bottom centre.** Light, the run's total, sits above the button row (§3.7).
-  In VII, **Continue** commits the choice and the game returns to the map after showing the result.
-  In other houses, **Continue** appears after the choice has landed and takes the player back to the map.
+The player’s chart occupies the left half.
+The right column shows the coin in the house ruler’s colour, the house name and gloss, and the [scene](../writing/SCENES.md).
+Below the scene, the prompt names the next step and the selected planets.
+It shows the Joy bonus when available and each occupant’s dignity adjustment for fixed Health costs.
+The options list keeps unavailable exchanges visible and disabled.
+Each option has a short response above its [terms](../../client/src/copy/exchange.ts).
+Leave is the last option.
 
-The heading stays put while the player selects targets and the decision resolves.
-The scene's setting and lines follow [SCENES.md](../writing/SCENES.md).
-The asides are worded in `client/src/copy/exchange.ts` for VII and `client/src/copy/narrative.ts` for the other houses.
+Light sits above **Continue** at the bottom centre (§3.7).
+Continue commits one choice.
+The chart shows the result before returning to the map.
 
 ### 3.3 Mobile portrait (deferred)
 
@@ -227,10 +223,10 @@ A turn's playback runs a little over two seconds with no propagation and half a 
 The per-motion durations live in `client/src/svg/timings.ts`.
 
 **Narrative.**
-During the **decision phase**, the player's chart is *gently active* — the house's joy planet, while at full Health ([ENCOUNTERS.md §4](../mechanics/ENCOUNTERS.md#4-the-joy-option)), carries a soft Field-layer halo so the player can see *why* the joy option is open.
-On **resolution**, affected planets receive plain state-change flashes (Health restored or worn down, combust applied).
-No propagation through aspect lines — propagation is specific to relational encounters.
-The heading does not animate during resolution; it remains the steady framing presence.
+A gold planet symbol marks Fortune.
+The prompt names the planet granting [Joy](../mechanics/ENCOUNTERS.md#4-joy) and the recipient.
+After confirmation, affected planets flash and a planet going dark plays its combustion effect.
+House effects stay on the selected planets.
 
 ### 3.5.1 The Health arc
 
@@ -292,26 +288,19 @@ The *offensive* read (the effect on the opponent's chart) appears while the acti
 The preview clears when neither indicates it; pointer exit preserves a preview still supplied by keyboard focus.
 Previews are exact — they model the full phase order of [MECHANICS.md §6](../mechanics/MECHANICS.md#6-direct-resolution), including preemption and the combustion propagation short-circuit (§9).
 
-In House VII choose one response, then select the planet gaining Healing followed by the planet gaining Damage.
-The prompt names the gains and the selected response shows who pays, including adjustments for dignity and Fortune.
+In a house, choose a response and select one or two planets as directed.
+For example, III asks for the teacher first and then a student with less of the chosen stat.
+VII asks for the planet gaining Healing followed by the planet gaining Damage.
+Only eligible planets invite selection.
+The prompt names the gains, and the selected response shows who pays, including adjustments for dignity and Fortune.
+The preview and commitment use the same resolver.
 Select the second planet again to change it, or the first to clear both.
 Leave needs no planets.
-The player can revise the choice until they press Continue.
-
-In other houses, hover or focus an option to preview its determined effects.
-An option without a requested target resolves on its first activation.
-Activate an option that needs a target to enter targeting; repeating that activation keeps targeting active.
-The encounter center mark invites eligible planets on the chart.
-Hover or focus a planet to preview its exact consequence in the shared readout, then activate the planet once to resolve the choice.
-The readout shows the actual effect amount, including clamped recovery, without a confirmation button.
-Previewing another option leaves the selected targeting option unchanged; returning to the chart restores that option's preview.
-Choosing another option replaces the selection; background click or Escape cancels targeting.
-Outside targeting, planet activation remains safe inspection.
-Only eligible targets invite selection.
-In a house a planet at zero Health can be selected for paid healing or a stat trade.
-Determined effects project on the chart through the same resolver used at commit.
-An option that cannot be taken remains visible, disabled.
-An open guide disables nothing: selections, previews, and commitments all go through it, and its page follows the step the screen is on.
+Changing the response clears the selected planets.
+A background click or Escape cancels the choice.
+The guide follows the current step and lets the player keep interacting.
+With the guide open, Escape closes it first.
+The choice remains editable until the player presses Continue.
 
 ### 3.6.1 Study annotations (the inspect "i")
 
@@ -556,8 +545,7 @@ Both were dropped: under a per-map VRF seed the fog reflected no real uncertaint
 
 **Roll parameters:**
 
-- **Relational-to-narrative ratio:** **50/50**.
-  Refine in playtesting — earlier drafts ran a φ:1 (62/38) relational-heavy split, but rebalanced to give narrative beats equal footing in a run.
+- Ordinary nodes have a 36 in 60 chance of a relational encounter and a 24 in 60 chance of a house.
 - **House assignment** (for narrative nodes): **uniform random over the 12 houses**.
   A "no immediate repeat" rule and position-derived house assignment (upper layers = elevated houses, lower = grounded) are deferred until they earn their weight in playtesting.
 - **Relational opponent assignment:** intended, a real other-player Prince per §3.4; in the prototype, a seeded chart whose Ascendant the encounter's ruler rules, found when the encounter starts ([MECHANICS.md §11.1](../mechanics/MECHANICS.md#111-planet-unlock-schedule)).
@@ -573,7 +561,7 @@ The [house correspondence table](../writing/HOUSE_MATRIX.md#game-correspondences
 This presentation convention uses the traditional ruler of the sign assigned by house number: Aries for I, Taurus for II, and so on.
 It gives every VI node Mercury's color, regardless of the natal sign occupying VI.
 
-The fixed game ruler and joy assignment are both House attributes with different uses: the ruler supplies the color, while the joyful planet's current condition enables additional options.
+The fixed ruler supplies the color, while the joy planet at full Health adds Fortune to the training gain.
 The [houses reference](../mechanics/HOUSES.md#1-what-a-house-fixes) distinguishes both from occupants and the natal sign ruler.
 
 ### 4.6 Map ambient tint

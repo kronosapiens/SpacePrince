@@ -2,87 +2,87 @@ import type { HouseScenes } from "./shared";
 
 export const HOUSE_04_SCENES: HouseScenes = {
   Aries: {
-    text: "Hail rattles on the shepherd's roof in lambing season, and the weak lambs sleep in a crate by the stove. His mother wraps you in their blanket and takes your boots away.",
+    text: "The storm has blown the roof off the little fort you built with your cousin. You both fit inside it once.",
     lines: {
-      revive: "Send her dog out for the one lost in the hail.",
-      restore: "Let her keep your boots and sleep among the lambs.",
+      first: "Rebuild it just tall enough for you.",
+      second: "Work together to make room for two.",
     },
   },
   Taurus: {
-    text: "Planting has begun, and the gardener's wife will not let you near a spade. She sets you in the doorway with a cushion and new bread, and names every flower going in.",
+    text: "The fig tree outside your old room has put out a second sturdy branch. Your brother turns up with the very rope you used for a swing.",
     lines: {
-      revive: "Ask her to set a cushion for the one still away.",
-      restore: "Stay in the doorway and learn every flower's name.",
+      first: "Make one wide seat you can lie in.",
+      second: "Each make a swing on a separate branch.",
     },
   },
   Gemini: {
-    text: "The cousins in the tall house agree about nothing except that you are not to get up. One reads aloud, another fiddles, and the youngest sits on your feet.",
+    text: "Your twin has kept the room you shared just as you left it. Even the argument over the two sunny windows is waiting for you.",
     lines: {
-      revive: "Send the cousins out for the one who strayed.",
-      restore: "Rest among them until they agree you are well.",
+      first: "Move your bed under both windows.",
+      second: "Set a bed beneath each window together.",
     },
   },
   Cancer: {
-    text: "While the household cuts hay, the grandmother keeps you in with the cradles. She sits you among the babies with a cup of milk and calls it your share of the work.",
+    text: "Your grandmother’s blanket has come to you full of holes. A cousin remembers curling up under it with you to listen to the rain.",
     lines: {
-      revive: "Ask her to bring in the one who wandered off.",
-      restore: "Drink your milk among the cradles.",
+      first: "Mend it all and keep it on your bed.",
+      second: "Cut it in two and each mend a half.",
     },
   },
   Leo: {
-    text: "The goldsmith's mother seats you in the gilt chair and fans you herself through the harvest heat. \"A guest who stands up in my house insults me,\" she says.",
+    text: "In your family the one who stays up latest gets the best chair by the fire. Your little sister has wedged her eyes open with her fingers.",
     lines: {
-      revive: "Give the gilt chair to the one left out in the wheat.",
-      restore: "Sit in the gilt chair and be fanned.",
+      first: "Outlast her and stretch out in the chair.",
+      second: "Squeeze in together and keep each other awake.",
     },
   },
   Virgo: {
-    text: "The dairy farm's housekeeper chalks you in on her slate under \"resting,\" which in threshing week means no hand in the work, broth at noon and a clean shirt at dusk.",
+    text: "Someone has added a little line below your childhood height marks. The new occupant of your room would like somewhere to keep a collection of stones.",
     lines: {
-      revive: "Have her chalk in the name of one who is missing.",
-      restore: "Stay on her slate until she rubs you off.",
+      first: "Clear the whole shelf for the child.",
+      second: "Make space for both your collections together.",
     },
   },
   Libra: {
-    text: "On quarter day the aunt who keeps the peace gives you the warm inner room. \"Everyone takes a turn in the cold rooms but the tired,\" she says, \"and today that is you.\"",
+    text: "Your oldest friend has come to live with you. There’s one big room to spare and you’ve always wanted a place to dance.",
     lines: {
-      revive: "Hold the inner room for the one still away.",
-      restore: "Take the inner room while the others sleep cold.",
+      first: "Clear the whole space for your friend.",
+      second: "Mark out half for a bed and half for dancing.",
     },
   },
   Scorpio: {
-    text: "Muddy from the autumn sowing, the eldest son of the house asks nothing about where you have been. He makes up a bed by the kitchen fire and keeps the key on his belt.",
+    text: "You and your cousin slip away from the family gathering to hide in the old apple tree. Somebody’s sawn off your favorite branch.",
     lines: {
-      revive: "Tell him where to find the one in hiding.",
-      restore: "Lie down by the fire while he keeps the key.",
+      first: "Claim the last good perch for yourself.",
+      second: "Make room for two among the leaves.",
     },
   },
   Sagittarius: {
-    text: "\"You look worse than the grey mare did,\" says the horse-breakers' daughter, and hangs your saddle out of reach. The loft above the stable is the warmest bed on the hill.",
+    text: "Your family is used to you coming home with a friend. This time the only empty room is the one under the stars.",
     lines: {
-      revive: "Ask her to ride out and fetch the one left behind.",
-      restore: "Sleep in the loft until she gives back your saddle.",
+      first: "Pitch your whole tent for your guest.",
+      second: "Rig a shelter for two together.",
     },
   },
   Capricorn: {
-    text: "At midwinter the father serves at table and anyone in from the cold counts among the sitters. \"Those are the rules,\" he says, reaching for your knife, \"and I wrote them.\"",
+    text: "The path to your father’s door is buried in snow. He’s halfway down the hill, carrying the spare shovel.",
     lines: {
-      revive: "Count the one not yet in from the cold among the sitters.",
-      restore: "Hand him your knife and let him carve.",
+      first: "Clear a broad path up to his door.",
+      second: "Each clear a narrow path to the other’s door.",
     },
   },
   Aquarius: {
-    text: "When the river floods, the sluice-keeper moves his family and their hens into the attic. He puts you in the dry corner and takes the ladder down with him to the gates.",
+    text: "The river is rising again. Your neighbor has carried a chair up to your roof, just as you once carried yours up to theirs.",
     lines: {
-      revive: "Wait while he goes down for the one the flood caught.",
-      restore: "Keep to the dry corner until the water goes down.",
+      first: "Clear the dry end of the roof for your guest.",
+      second: "Build a little platform for two together.",
     },
   },
   Pisces: {
-    text: "The willow-cutters by the fire wrap you in a coat that smells of the river while the snow goes to slush. \"Nobody weaves until they've thawed,\" says the grandmother.",
+    text: "In the room where you used to sleep, a dream still hangs from the ceiling. Your oldest friend remembers the sea in it.",
     lines: {
-      revive: "Beg them to row out for the one adrift.",
-      restore: "Doze by the fire in the coat while they weave.",
+      first: "Climb in and take the sea for yourself.",
+      second: "Divide it into two coves and swim together.",
     },
   },
 };

@@ -1,6 +1,5 @@
 import { expect, it } from "vitest";
-import { HOUSE_PREVIEW_SCENES } from "@/data/narrative/house-preview";
-import { getScenario } from "@/data/narrative-scenarios";
+import { getScenario, pickScenario } from "@/data/narrative-scenarios";
 import { houseSign, runChart } from "@/game/chart";
 import { remainingResolve } from "@/game/combust";
 import { previewCrossing, RELINQUISH_PRICE } from "@/game/crossing";
@@ -14,24 +13,20 @@ import { createStubPrince } from "./fixtures";
 function visit(house: number) {
   const prince = createStubPrince({ seed: 760 });
   for (const p of PLANETS) prince.chart.planets[p].dignity = "Neutral";
-  const scenario = HOUSE_PREVIEW_SCENES[house - 1]!;
+  const scenario = pickScenario(house, houseSign(prince.chart, house), [], () => 0);
   const run = beginRun(42);
   run.encounter = beginNarrativeEncounter({ run, house, scenarioId: scenario.scenarioId });
   return { prince, run, scenario };
 }
 
-it("gives every response a line and uses the live scene for Relationships", () => {
-  for (let house = 1; house <= 12; house++) {
-    const { run, prince, scenario } = visit(house);
-    expect(scenario.house).toBe(house);
-    expect(scenario.sign).toBe(houseSign(prince.chart, house));
-    const ctx = narrativeContext(prince, run, house);
-    const ids = (scene: typeof scenario) => visibleOptions(run, ctx, scene).map(({ option }) => option.id);
-    expect(ids(scenario)).toEqual([...Object.keys(scenario.lines), "leave"]);
-    const live = getScenario(scenario.scenarioId);
-    if (house === 7) expect(scenario).toBe(live);
-    else expect(ids(live)).not.toContain("first");
-  }
+it("records the choice once and rejects a missing, mismatched or resolved encounter", () => {
+  const { run, prince, scenario } = visit(5);
+  const next = resolveNarrative(run, prince, scenario, "leave", {})!;
+  expect(next.map.outcomes[run.map.currentNodeId]).toMatchObject({ summary: "Creativity · leave", lightDelta: 0 });
+  expect(resolveNarrative(next, prince, scenario, "leave", {})).toBeNull();
+  expect(resolveNarrative({ ...run, encounter: null }, prince, scenario, "leave", {})).toBeNull();
+  expect(resolveNarrative(run, prince, getScenario("house-05-aries"), "leave", {})).toBeNull();
+  expect(resolveNarrative(run, prince, scenario, "unknown", {})).toBeNull();
 });
 
 it("always offers Leave without charging or changing the chart", () => {

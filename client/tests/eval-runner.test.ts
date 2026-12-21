@@ -34,7 +34,7 @@ describe("seeded runner", () => {
   });
 
   it("keeps a mark earned before the last turn of an encounter", () => {
-    const { steps, summary } = runTrial(trial(1, 14));
+    const { steps, summary } = runTrial(trial(1, 12));
     const heal = steps.findIndex((s) =>
       s.kind === "turn" && s.verb === "Testimony" && s.opponentDelta > 0 && s.opponentCombusts.length > 0,
     );
@@ -56,11 +56,11 @@ describe("seeded runner", () => {
   });
 
   it("keeps the run alive when a new planet unlocks after the last lit planet falls", () => {
-    const { steps } = runTrial(trial(1, 142), undefined, { startingLifetimeRelationalEncounterCount: 1 });
+    const { steps } = runTrial(trial(1, 251), undefined, { startingLifetimeRelationalEncounterCount: 1 });
     const [house, entered, turn, unlocked, next] = steps.slice(2);
-    expect(house).toMatchObject({ kind: "narrative", combusts: ["Moon"] });
+    expect(house).toMatchObject({ kind: "narrative", combusts: ["Mercury"] });
     expect(entered).toMatchObject({ kind: "enter", encounter: "relational", lifetimeRelationalEncounterCount: 1 });
-    expect(turn).toMatchObject({ kind: "turn", combusts: ["Mercury"] });
+    expect(turn).toMatchObject({ kind: "turn", combusts: ["Moon"] });
     expect(unlocked).toMatchObject({ kind: "unlock", planet: "Venus", lifetimeRelationalEncounterCount: 2, rescuedByUnlock: true });
     expect(next).toMatchObject({ kind: "enter", lifetimeRelationalEncounterCount: 2 });
     expect(unlocked!.light).toBe(turn!.light);
@@ -136,7 +136,13 @@ describe("seeded runner", () => {
     const summaries = [...batch, completion].map((r) => r.summary);
     expect(batch.some((r) => r.steps.some((s) => s.kind === "narrative"))).toBe(true);
     expect(batch.some((r) => r.steps.some((s) => s.kind === "boundary" && s.map > 1))).toBe(true);
-    expect(summaries.some((s) => s.narrativeRevivals > 0)).toBe(true);
+    expect(summaries.every((s) => s.narrativeRevivals === 0)).toBe(true);
+    const crossedFromDark = batch.some(({ steps, trial }) => {
+      const chart = seededChart(trial.chartSeed);
+      return steps.some((s, i) => s.kind === "crossing" && PLANETS.some((p) =>
+        health(chart, steps[i - 1]!, p) === 0 && health(chart, s, p) > 0));
+    });
+    expect(crossedFromDark).toBe(true);
     expect(summaries.some((s) => s.endReason === "combustion")).toBe(true);
     expect(summaries.some((s) => s.endReason === "completion" && s.mapsCompleted === 7)).toBe(true);
     // Check each action against the actor's Health immediately before the turn.
