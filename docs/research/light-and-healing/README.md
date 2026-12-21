@@ -3,7 +3,8 @@
 [Issue #95](https://github.com/kronosapiens/SpacePrince/issues/95) asks how the game can teach a player who starts by attacking to follow each ruler, earn Light and spend enough of it to survive.
 The Light left at the end is the score.
 
-**Start with the [research report](report.md)** for the evidence behind [#101](https://github.com/kronosapiens/SpacePrince/issues/101), including what changed since [#100](https://github.com/kronosapiens/SpacePrince/issues/100).
+**Start with [Playing to the ruler and developing the chart](playing-to-the-ruler.md)** for the December 17–21 experiments, results with the merged rules and questions for playtesting.
+The [December 13–15 report](report.md) covers the evidence behind [#101](https://github.com/kronosapiens/SpacePrince/issues/101), including what changed since [#100](https://github.com/kronosapiens/SpacePrince/issues/100).
 The [replay instructions](replay/README.md) cover the December 15 route comparisons, including the proposed rules.
 The entries below preserve earlier experiments and the recommendations we made at the time.
 We keep the methods and conclusions here and generate individual outcomes locally when needed.

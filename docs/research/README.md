@@ -20,7 +20,8 @@ Observations keep the dates and qualifications they were written with; update th
 
 ## Balance
 
-- [Light, healing and survival](light-and-healing/report.md) traces the evidence behind [#101](https://github.com/kronosapiens/SpacePrince/issues/101) and the questions still open for playtesting.
+- [Playing to the ruler and developing the chart](light-and-healing/playing-to-the-ruler.md) compares strategies under the rules merged in [#103](https://github.com/kronosapiens/SpacePrince/pull/103) and identifies questions for playtesting.
+  [Light, healing and survival](light-and-healing/report.md) traces the evidence behind [#101](https://github.com/kronosapiens/SpacePrince/issues/101).
   The [experiment index](light-and-healing/README.md) keeps the earlier comparisons for [#95](https://github.com/kronosapiens/SpacePrince/issues/95).
 - The [combat-entry Necessity research summary](https://github.com/kronosapiens/SpacePrince/pull/18#issuecomment-6457613560) records the balancing experiments and their conclusions.
 - The [evaluation methods guide](../../client/src/eval/README.md) keeps the study design those experiments used, and the [client README](../../client/README.md#balance-evaluation) documents the evaluator commands.
