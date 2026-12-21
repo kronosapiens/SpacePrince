@@ -3,32 +3,33 @@
 Start with [Writing Space Prince](README.md).
 The house supplies the human experience, the sign gives it particular expression, and the mechanics supply the decision.
 
-These examples are drafts for the [new house offers](../../client/src/data/house-offers.ts) in the [gallery](../../client/src/data/narrative/house-preview.ts).
-The [live scenes](../../client/src/data/narrative) still use the [earlier exchanges](../mechanics/ENCOUNTERS.md).
+The examples below use the [new house offers](../../client/src/data/house-offers.ts).
+[House VII](../../client/src/data/narrative/house-07.ts) uses them in live runs.
+For the other houses, see the [gallery](../../client/src/data/narrative/house-preview.ts) for the proposed choices and [House Encounters](../mechanics/ENCOUNTERS.md) for the current ones.
 
 ## One decision, two worlds
 
 **VII · Relationships in Aries**
 
-> Your friend, who wanted to race you to the top of the hill, has stopped three times to admire the view.
-> You’re still in the trees.
+> Your friend has spent the whole climb daring you to jump into the lake.
+> Now that you’re at the edge, they’d like to enjoy the view.
 
-1. Carry her bag the rest of the way.
-2. Take half of what she’s carrying.
+1. Jump first.
+2. Take their hand and jump together.
 3. Leave.
 
 **VII · Relationships in Cancer**
 
 > On this little world the moon stays up as long as someone sings.
-> Your friend wants her daughter to see it when she wakes.
+> Your friend wants the baby to wake to moonlight.
 
-1. Sing until the child wakes.
+1. Sing until the baby wakes.
 2. Take turns singing.
 3. Leave.
 
 In both scenes the first planet gains Healing and the second gains Damage.
 The first planet can bear the Health cost alone or share it with the second.
-The race makes room for rivalry between friends.
+At the lake, a dare between friends can become an offer of reassurance.
 Keeping the moon up gives the same decision the tenderness of looking after a child.
 
 ## The house and the choice
@@ -70,8 +71,8 @@ Leave the Prince’s personality open.
 ### The planets
 
 Try a [planet’s concern in this house](HOUSE_PLANET_MATRIX.md) when looking for a motive.
-In VII, Mars might enjoy the challenge of an equal and Venus the pleasure of doing something together.
-The race can hold both possibilities.
+In VII, Mars might enjoy taking up a dare and Venus the pleasure of doing something together.
+The jump can hold both possibilities.
 It works with either planet in the house, with both, or with neither.
 
 The player chooses the planets after choosing a response.

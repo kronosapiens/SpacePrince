@@ -68,7 +68,7 @@ export const CODEX: CodexGroup[] = [
           "Houses divide a chart into twelve domains of life: self, resources, siblings, home, pleasure, labor, partners, death, far journeys, public standing, friends, and what is hidden. Where a planet falls is where it has its say.",
           "The first astrologers to use them, in the Hellenistic world, counted whole signs: the rising sign is the first house, the next sign the second, and so on around the wheel. Each of seven houses is also the joy of one planet — the place it rejoices in.",
         ],
-        inPlay: "Some stops on the map are houses. A house's place in the chart sets the choices it offers, and its joy planet adds one that reaches every planet, open only while that planet is at full Health.",
+        inPlay: "Some stops on the map are houses. Each house offers its own choices. In houses with a joy planet, an extra choice opens while that planet is at full Health.",
         see: ["ascendant", "rulership", "dignity"],
       },
       {
@@ -197,7 +197,7 @@ export const CODEX: CodexGroup[] = [
           "How well a planet can act from where it stands. In its own sign or its exaltation it is strong, like an official in their home jurisdiction; in the signs opposite those — detriment and fall — it is out of place, weakened or undermined.",
           "Medieval astrologers worked the idea into a full system of strengths and weaknesses.",
         ],
-        inPlay: "Dignity never changes the numbers in an encounter. In a house, your planets in its sign make the terms better or worse by their dignity: they move a Light cost, or the Damage a planet takes.",
+        inPlay: "In a house, the dignity of planets in its sign can raise or lower a cost in Light or Health. In the Seventh House, each planet’s dignity changes only its own Health cost.",
         see: ["domicile", "exaltation", "detriment", "fall"],
       },
       {

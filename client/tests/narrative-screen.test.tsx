@@ -103,7 +103,7 @@ const leaveOption = (index: number) => act(() => {
 });
 const texts = (selector: string) => [...document.querySelectorAll(selector)].map((el) => el.textContent);
 
-describe("gallery exchanges", () => {
+describe("house exchanges", () => {
   const canContinue = () => !element(".narrative-continue").hasAttribute("disabled");
   it("shows Mars's fall before selection and the adjusted price once Fortune makes it affordable", () => {
     const { run, render, onCommit } = mount(2, createStubPrince({ seed: 41889 }), () => {}, HOUSE_PREVIEW_SCENES[1]);
@@ -182,7 +182,7 @@ describe("gallery exchanges", () => {
   });
 
   it("names the first planet as payer and lets the player switch to Leave", () => {
-    const { run, onCommit } = mount(7, createStubPrince({ seed: 760 }), injure, HOUSE_PREVIEW_SCENES[6]);
+    const { run, onCommit } = mount(7, createStubPrince({ seed: 760 }));
     expect(element('[data-guide="option-3"] .option-text').firstChild?.textContent).toBe("Leave");
     expect(texts(".option-aside")).toEqual([
       "The first planet pays 24 Health.", "Both planets pay 12 Health.", "Everything stays as-is",
@@ -203,7 +203,7 @@ describe("gallery exchanges", () => {
   });
 
   it("shows the discounted prices of both planets as the pair is chosen", () => {
-    const { run, render, onCommit } = mount(7, createStubPrince({ seed: 760 }), () => {}, HOUSE_PREVIEW_SCENES[6]);
+    const { run, render, onCommit } = mount(7, createStubPrince({ seed: 760 }), () => {});
     render({ ...run, encounter: { ...run.encounter!, fortunate: ["Mercury", "Moon"] } });
     const terms = () => element(".is-selected .option-aside").textContent;
     click('[data-guide="option-1"]');

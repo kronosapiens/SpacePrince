@@ -1,9 +1,9 @@
+import { HOUSE_OFFERS, LEAVE } from "@/data/house-offers";
 import type { Option, Outcome } from "@/game/narrative";
 import type { PlanetName, PlanetStats } from "@/game/types";
 
-/** Where a house stands decides its exchange: an angle brings a planet back
- *  for one of its stats, a favorable place restores a planet for Light, an
- *  averse place grows a stat for tension. */
+export { LEAVE };
+
 export type HousePlace = "angle" | "favorable" | "averse";
 
 export interface HouseDef {
@@ -54,8 +54,6 @@ const restore = (amount: number, cost: number): Option =>
   ({ id: "restore", target: "chosen", cost, effects: [tension(-amount)] });
 const restoreEach = (amount: number, cost: number): Option =>
   ({ id: "joy", joy: true, target: "each", cost, effects: [tension(-amount)] });
-/** Changes nothing: a favorable house's own leave, and the leave any house adds when nothing else can be taken. */
-export const LEAVE: Option = { id: "leave", effects: [] };
 // Averse: the stat is gained before the tension lands.
 const take = (stat: Stat, amount: number, taken: number): Option =>
   ({ id: "take", target: "chosen", effects: [gain(stat, amount), tension(taken)] });
@@ -73,7 +71,7 @@ export const HOUSE_OPTIONS: Option[][] = [
   /* IV   */ [revive("testimony", 12), restoreInFull("testimony", 12)],
   /* V    */ [restore(24, 48), restoreEach(24, 96), LEAVE],
   /* VI   */ [take("affliction", 12, 24), takeEach("affliction", 12, 24), spare(48)],
-  /* VII  */ [revive("affliction", 12), restoreInFull("affliction", 12)],
+  /* VII  */ HOUSE_OFFERS[6]!,
   /* VIII */ [take("luck", 12, 24), spare(48)],
   /* IX   */ [restore(24, 48), restoreEach(24, 96), LEAVE],
   /* X    */ [revive("luck", 12), restoreInFull("luck", 12)],

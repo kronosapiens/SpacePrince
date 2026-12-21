@@ -285,6 +285,39 @@ describe("encounter advancement", () => {
     expect(container.querySelector('[aria-label="Study this scene"]')).toBeNull();
   });
 
+  it("guides the Seventh House in order and returns to the map after one Continue", () => {
+    const prince = createStubPrince({ seed: 760 });
+    const run = beginRun(42);
+    run.encounter = beginNarrativeEncounter({ run, house: 7, scenarioId: "house-07-taurus" });
+    prince.runs = [run];
+    mount(prince);
+    // The overview sits between the chart and the scene. jsdom has no layout.
+    vi.spyOn(get('[data-guide="wheel-self"]'), "getBoundingClientRect").mockReturnValue(new DOMRect(60, 128, 644, 644));
+    advanceTime(TIMINGS.arrival.guide);
+    const guide = GUIDE_COPY.narrative;
+    const hint = () => document.querySelector(".guide-overview .guide-note-label")?.textContent;
+    expect(hint()).toBe(guide.exchange.label);
+    click(get('[data-guide="option-2"]'));
+    expect(hint()).toBe(guide.first.label);
+    expect(document.querySelectorAll(".guide-ring")).toHaveLength(7);
+    click(get('[data-guide="planet-self-mercury"]'));
+    expect(hint()).toBe(guide.second.label);
+    expect(document.querySelectorAll(".guide-ring")).toHaveLength(6);
+    expect(get(".narrative-continue").hasAttribute("disabled")).toBe(true);
+    click(get('[data-guide="planet-self-sun"]'));
+    expect(hint()).toBe(guide.ready.label);
+    expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(false);
+    click(get(".narrative-continue"));
+    expect(document.querySelector(".guide-overlay")).toBeNull();
+    advanceTime(TIMINGS.house.choice);
+    expect(container.querySelector('[data-screen="map"]')).not.toBeNull();
+    expect(loadPrince()!.runs[0]).toMatchObject({
+      encounter: null,
+      gains: { Mercury: { testimony: 12 }, Sun: { affliction: 12 } },
+      state: { Mercury: { tension: 12 }, Sun: { tension: 12 } },
+    });
+  });
+
   it("keeps a house's scene after a choice and leaves on Continue once it has landed, without counting it", () => {
     const prince = createStubPrince({ numRelationalEncounters: 31 });
     const run = beginRun(42);

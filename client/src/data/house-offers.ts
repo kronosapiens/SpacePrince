@@ -1,5 +1,6 @@
-import { LEAVE } from "@/data/houses";
 import type { Exchange, Option } from "@/game/narrative";
+
+export const LEAVE: Option = { id: "leave", effects: [] };
 
 const exchange = (id: string, chosen: Exchange, partner?: Exchange): Option =>
   ({ id, target: "chosen", exchange: { chosen, partner }, effects: [] });

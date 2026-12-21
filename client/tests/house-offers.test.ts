@@ -20,7 +20,7 @@ function visit(house: number) {
   return { prince, run, scenario };
 }
 
-it("gives every proposed response a line in the matching scene and keeps the live offers separate", () => {
+it("gives every response a line and uses the live scene for Relationships", () => {
   for (let house = 1; house <= 12; house++) {
     const { run, prince, scenario } = visit(house);
     expect(scenario.house).toBe(house);
@@ -28,7 +28,9 @@ it("gives every proposed response a line in the matching scene and keeps the liv
     const ctx = narrativeContext(prince, run, house);
     const ids = (scene: typeof scenario) => visibleOptions(run, ctx, scene).map(({ option }) => option.id);
     expect(ids(scenario)).toEqual([...Object.keys(scenario.lines), "leave"]);
-    expect(ids(getScenario(scenario.scenarioId))).not.toContain("first");
+    const live = getScenario(scenario.scenarioId);
+    if (house === 7) expect(scenario).toBe(live);
+    else expect(ids(live)).not.toContain("first");
   }
 });
 

@@ -40,7 +40,7 @@ Take the intimate scale of *The Little Prince*.
 Even a wonder as large as the moon can matter for a very small reason.
 
 > On this little world the moon stays up as long as someone sings.
-> Your friend wants her daughter to see it when she wakes.
+> Your friend wants the baby to wake to moonlight.
 
 The people who live here take the wonder for granted, and the reader knows enough to offer a song.
 Use wonders sparingly, where they change what someone wants or what the Prince can do.
@@ -52,8 +52,8 @@ Give the Prince something worth wanting here.
 
 Imagine bringing someone the first ripe pear of the year.
 One response might be “Leave it on the step.”
-Perhaps you know she’s sleeping.
-Perhaps you hope she’ll guess who left it.
+Perhaps you know they’re sleeping.
+Perhaps you hope they’ll guess who left it.
 Perhaps you’re afraid to knock.
 
 When a scene feels thin, try a different drive.
@@ -68,18 +68,29 @@ An uncomplicated gift can stay a gift.
 Give the other people their own wishes too, including wishes that inconvenience the Prince.
 
 The player has reasons of their own.
-In [the race up the hill](SCENES.md#one-decision-two-worlds), a player might split the load to keep a planet alive.
+At [the edge of the lake](SCENES.md#one-decision-two-worlds), a player might choose to jump together to keep a planet alive.
 What the gesture means between two friends is still theirs to decide.
 
 ## Voice
 
 Write in the second person, in the present tense, in plain contemporary English.
 Let the narrator report what happens.
+
+**Let the game’s androgyny carry into the writing.**
+Leave gender open by default for the Prince and the people they meet.
+Often a relationship and a gesture tell us enough.
+
+> Your lover’s head rests in your lap beneath a pear tree.
+> “Could you move the sun just a little to the left?”
+
+Use “they” where it comes naturally.
+There’s room for “she” and “he” too, or for a particular mother, brother, or daughter when that relationship matters to the scene.
+
 For dialogue, borrow from *The Prophet* the way a person can say something quite precise about an ordinary thing.
 Give convictions to the people who hold them.
 
-> Your brother puts a stone in your palm and turns it to show you the white line that runs all the way round.
-> “I looked at half the beach,” he says.
+> A friend puts a stone in your palm and turns it to show you the white line that runs all the way round.
+> “I looked at half the beach.”
 
 Give a speaker a reason to speak just then.
 Let them ask directly, boast a little, make a joke, or risk saying something the listener might dispute.

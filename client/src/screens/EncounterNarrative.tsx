@@ -18,7 +18,7 @@ import { INSTRUCTION } from "@/copy/instruction";
 import { Instruction } from "@/components/Instruction";
 import { useFirstGuide } from "@/components/useFirstGuide";
 import { describeOptionParts, HOUSE_NAMES, occupantLine, optionLine } from "@/copy/narrative";
-import { exchangeAside, exchangePrompt, HOUSE_PREVIEW } from "@/copy/house-preview";
+import { EXCHANGE, exchangeAside, exchangePrompt } from "@/copy/exchange";
 import { remainingResolve } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { runChart } from "@/game/chart";
@@ -100,14 +100,19 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
     light: number;
   } | null>(null);
   const committedRef = useRef(false);
-  const exchange = scenario.options?.find((o) => o.exchange)?.exchange;
   const rows = useMemo(() => visibleOptions(offeredRun, ctx, scenario), [scenario, offeredRun, ctx]);
+  const exchange = rows.find(({ option }) => option.exchange)?.option.exchange;
   const occupants = exchange || house.place === "angle" ? null : occupantLine(ctx.occupants);
   const selectedRow = rows.find((row) => row.option.id === selectedOptionId);
   const selectedOption = selectedRow?.option;
   const targeting = selectedOption?.target === "chosen";
   const pairing = !!selectedOption?.exchange?.partner && !!selectedPlanet;
   const ready = exchange && selectedRow?.selections.some((s) => s.chosen === selection.chosen && s.partner === selection.partner);
+  const step = ready ? "ready"
+    : pairing ? "second"
+    : selectedOption?.exchange?.partner ? "first"
+    : targeting ? "target"
+    : exchange ? "exchange" : "option";
   const eligiblePlanets = new Set<PlanetName>(targeting || exchange ? [] : ctx.unlocked);
   for (const { chosen, partner } of selectedRow?.selections ?? []) {
     if (!pairing && chosen) eligiblePlanets.add(chosen);
@@ -227,7 +232,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
     onCommit(nextRun);
   };
 
-  // The gallery exchange already used Continue to commit the choice.
+  // Exchanges already used Continue to commit the choice.
   const [continueShown, setContinueShown] = useState(false);
   const combusted = !!flash?.combusting.size;
   const autoAdvance = !!exchange;
@@ -282,19 +287,17 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
 
   return (
     <>
-      {/* A chosen option leaves nothing to choose, so the scene has no guide. */}
       {showGuide && (
         <NarrativeGuide
           open={guideOpen}
-          targets={targeting ? [...eligiblePlanets] : null}
+          step={step}
+          targets={[...eligiblePlanets].filter((p) => p !== selectedPlanet)}
           onOpen={openGuide}
           onClose={() => setGuideOpen(false)}
         />
       )}
-      {showGuide && !guideOpen && (
-        <Instruction text={targeting ? INSTRUCTION.narrative.target : INSTRUCTION.narrative.option} />
-      )}
-      <div className="narrative-column anim-surface-in">
+      {showGuide && !guideOpen && <Instruction text={INSTRUCTION.narrative[step]} />}
+      <div className={`narrative-column anim-surface-in${exchange ? " has-exchange" : ""}`}>
         <div className="narrative-body" data-guide="narrative-scene">
           <div className="narrative-heading">
             <svg className="narrative-coin" data-guide="narrative-coin" viewBox="-28 -28 56 56" aria-hidden="true">
@@ -321,11 +324,11 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
             </p>
             <div className="exchange-terms" aria-hidden={selectedOptionId === LEAVE.id}>
               {joyPlanet && joyPresent(ctx) && (
-                <p className="exchange-joy"><TermText text={HOUSE_PREVIEW.joy(joyPlanet, selection, exchange)} /></p>
+                <p className="exchange-joy"><TermText text={EXCHANGE.joy(joyPlanet, selection, exchange)} /></p>
               )}
               {exchange.chosen.health !== "all" && exchange.chosen.health > 0 && ctx.occupants.map((occupant) =>
                 occupant.dignity !== "Neutral" && (
-                  <p key={occupant.planet}><TermText text={HOUSE_PREVIEW.dignity(occupant)} /></p>
+                  <p key={occupant.planet}><TermText text={EXCHANGE.dignity(occupant)} /></p>
                 )
               )}
             </div>
@@ -335,7 +338,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
         <div className={`narrative-options ${resolved ? "is-resolved" : ""} ${targeting ? "is-targeting" : ""}`} data-guide="narrative-options" style={{ "--vc": PLANET_PRIMARY[rulerPlanet] } as CSSProperties}>
           {rows.map(({ option: o, selections: assignments }, i) => {
             const isSelected = selectedOptionId === o.id;
-            const line = exchange && o.id === LEAVE.id ? HOUSE_PREVIEW.leave : optionLine(scenario, o);
+            const line = exchange && o.id === LEAVE.id ? EXCHANGE.leave : optionLine(scenario, o);
             const shown = isSelected ? (ready || resolved ? selection : previewSelection) : {};
             const parts = exchange ? exchangeAside(o, shown, ctx) : describeOptionParts(o, ctx, shown.chosen);
             const choose = () => {
@@ -396,7 +399,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
         pulse={flash?.light ? { epoch: flash.epoch, color: VALENCE_COLOR.Affliction } : null}
       >
         {exchange && !resolved && (
-          <BeginButton className="narrative-continue" disabled={!ready}
+          <BeginButton className="narrative-continue" data-guide="narrative-continue" disabled={!ready}
             onClick={(e) => { e.stopPropagation(); if (selectedOption) handleOption(selectedOption.id, selection); }}>
             {ENCOUNTER_COPY.continue}
           </BeginButton>

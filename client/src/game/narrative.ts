@@ -9,7 +9,7 @@ import type { Dignity, PlanetName, PlanetPlacement, PlanetStats, Prince, Run, Si
 
 export type Selection = { chosen?: PlanetName; partner?: PlanetName };
 
-/** One planet's part in a gallery exchange. Health is spent now, while the
+/** One planet's part in a house exchange. Health is spent now, while the
  *  signed stat changes last for the run. */
 export interface Exchange {
   health: number | "all";
@@ -68,7 +68,7 @@ export const DIGNITY_COST: Record<Dignity, number> = {
   Exaltation: -24, Domicile: -12, Neutral: 0, Detriment: 12, Fall: 24,
 };
 
-/** Only exchanges pass occupants. Live options already include the house-wide adjustment. */
+/** Only exchanges pass occupants. Other options already include the house-wide adjustment. */
 export function houseHealthCost(amount: number, payer?: PlanetPlacement, occupants?: readonly Occupant[]): number {
   if (amount <= 0 || !payer) return amount;
   const occupant = occupants?.find((p) => p.planet === payer.planet);

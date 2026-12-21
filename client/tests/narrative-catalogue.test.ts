@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HOUSE_OPTIONS, HOUSES } from "@/data/houses";
+import { HOUSE_OPTIONS, HOUSES, LEAVE } from "@/data/houses";
 import { NARRATIVE_SCENARIOS, pickScenario, SCENARIOS_BY_HOUSE } from "@/data/narrative-scenarios";
 import { SIGNS, UNLOCK_THRESHOLDS } from "@/game/data";
 import { narrativeContext, previewOption, resolveNarrative, visibleOptions } from "@/game/narrative";
@@ -18,20 +18,29 @@ describe("narrative catalogue", () => {
       expect(scene!.text.trim(), label).not.toBe("");
       // 172 characters stands in for three rendered lines on the house screen at 1440×900.
       expect(scene!.text.length, label).toBeLessThanOrEqual(172);
-      expect(Object.keys(scene!.lines).sort(), label).toEqual(HOUSE_OPTIONS[house.num - 1]!.map((o) => o.id).sort());
+      const row = HOUSE_OPTIONS[house.num - 1]!;
+      // The exchange screen supplies a shared Leave line.
+      const lines = row.some((o) => o.exchange) ? row.filter((o) => o !== LEAVE) : row;
+      expect(Object.keys(scene!.lines).sort(), label).toEqual(lines.map((o) => o.id).sort());
       for (const line of Object.values(scene!.lines)) expect(line.trim(), label).not.toBe("");
       expect(pickScenario(house.num, sign, [scene!.scenarioId], () => 0.5), label).toBe(scene);
     }
   });
 
-  it("gives each house its place's options, a joy option where it has a joy, and amounts on the lattice", () => {
+  it("gives each house its options in order and keeps amounts on the lattice", () => {
     const ordinary = { angle: ["revive", "restore"], favorable: ["restore", "leave"], averse: ["take", "spare"] };
     for (const house of HOUSES) {
       const row = HOUSE_OPTIONS[house.num - 1]!;
-      expect(row.filter((o) => !o.joy).map((o) => o.id), house.name).toEqual(ordinary[house.place]);
+      const expected = house.num === 7 ? ["first", "second", "leave"] : ordinary[house.place];
+      expect(row.filter((o) => !o.joy).map((o) => o.id), house.name).toEqual(expected);
       expect(row.filter((o) => o.joy), house.name).toHaveLength(house.joy ? 1 : 0);
       for (const option of row) {
         expect((option.cost ?? 0) % 12, house.name).toBe(0);
+        for (const terms of Object.values(option.exchange ?? {})) {
+          for (const amount of Object.values(terms ?? {})) {
+            if (typeof amount === "number") expect(Math.abs(amount) % 12, house.name).toBe(0);
+          }
+        }
         for (const effect of option.effects) {
           if (effect.kind === "tension") expect(Math.abs(effect.delta) % 12, house.name).toBe(0);
           if (effect.kind === "gain") expect(Math.abs(effect.amount) % 12, house.name).toBe(0);
@@ -57,7 +66,7 @@ describe("narrative catalogue", () => {
     }
   });
 
-  it("adds a leave in any house where nothing else can be taken; a favorable house has its own", () => {
+  it("keeps a house's own Leave or adds one when nothing else can be taken", () => {
     for (const house of HOUSES) {
       const scene = SCENARIOS_BY_HOUSE[house.num]![0]!;
       const prince = { ...BASE_PRINCE, chart: chartFor(scene, "empty") };
@@ -66,11 +75,11 @@ describe("narrative catalogue", () => {
         return visibleOptions(run, narrativeContext(prince, run, house.num), scene);
       };
       const leaves = (condition: Condition) => offered(condition).some(({ option }) => option.id === "leave");
-      // Something can be taken with tension to remove.
-      expect(leaves("injured"), house.name).toBe(house.place === "favorable");
-      // A clean chart gives an angle nothing to bring back; an averse house still has its tension to take.
-      expect(leaves("clean"), house.name).toBe(house.place !== "averse");
-      if (house.place === "angle") {
+      const row = HOUSE_OPTIONS[house.num - 1]!;
+      const revives = row.some((o) => o.id === "revive");
+      expect(leaves("injured"), house.name).toBe(row.includes(LEAVE));
+      expect(leaves("clean"), house.name).toBe(row.includes(LEAVE) || revives);
+      if (revives) {
         const clean = offered("clean");
         expect(clean.at(-1)!.option.id, house.name).toBe("leave");
         expect(clean.slice(0, -1).every(({ selections }) => !selections.length), house.name).toBe(true);
@@ -100,7 +109,7 @@ describe("narrative catalogue", () => {
         for (const { option, selections } of visibleOptions(run, ctx, scene)) {
           for (const selection of selections) {
             const label = `${scene.scenarioId}/${option.id}/${occupancy}/${selection.chosen ?? "all"}`;
-            expect(Object.keys(selection), label).toHaveLength(option.target === "chosen" ? 1 : 0);
+            expect(Object.keys(selection), label).toHaveLength(option.exchange?.partner ? 2 : option.target === "chosen" ? 1 : 0);
             const preview = previewOption(run, ctx, option, selection);
             if (!preview.ok) throw new Error(`${label}: refused`);
             const next = resolveNarrative(run, prince, scene, option.id, selection)!;

@@ -134,5 +134,21 @@ export const GUIDE_COPY = {
         body: "This choice affects one planet only. Choose a planet, or click away to go back.",
       },
     },
+    exchange: {
+      label: "Who pays?",
+      body: `Choose a response, then two planets. A planet with a gold symbol pays ${FORTUNE_BONUS} less Health.`,
+    },
+    first: {
+      label: "The first planet",
+      body: "It gains Healing and must stay lit. Hover to see what it pays.",
+    },
+    second: {
+      label: "The second planet",
+      body: "It gains Damage. Hover to preview both costs. Select the first planet again to change it.",
+    },
+    ready: {
+      label: "Review your choice",
+      body: "Press Continue to confirm, or click away to start over.",
+    },
   },
 } as const;

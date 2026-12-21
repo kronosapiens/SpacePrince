@@ -196,7 +196,7 @@ Under Saturn, each of the Other's planets that goes dark awards its max Health i
 
 Health carries across encounters and maps.
 In houses that offer healing for Light, a purchase adds Health even from zero, up to the planet's maximum.
-Houses I, IV, VII and X also allow a planet at zero to give up a stat and return at half Health ([ENCOUNTERS.md §3](ENCOUNTERS.md#3-how-an-option-resolves)).
+Houses I, IV and X also allow a planet at zero to give up a stat and return at half Health ([ENCOUNTERS.md §3](ENCOUNTERS.md#3-how-an-option-resolves)).
 
 **Dignity is not an input to relational encounters.** Essential dignity (a planet's strength by sign — domicile, exaltation, detriment, fall) is reserved for the **house-encounter** system ([HOUSES.md](HOUSES.md)), where a planet in the encounter's house makes the terms of its choices better or worse ([ENCOUNTERS.md §5](ENCOUNTERS.md#5-planets-in-the-house)).
 The chart still computes each planet's dignity; relational encounters simply do not read it.

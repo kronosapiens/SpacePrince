@@ -36,10 +36,7 @@ export const HOUSE_PREVIEW_SCENES: NarrativeScenario[] = [
     second: "Climb down and dig out the blockage.",
     third: "Clear the drain all the way to the river.",
   }),
-  scene("house-07-sagittarius", {
-    first: "Take the weight of the door and wave him in.",
-    second: "Brace the door together.",
-  }),
+  getScenario("house-07-sagittarius"),
   scene("house-08-capricorn", {
     first: "Leave his lamp burning and light your own.",
     second: "Carry his lamp down with the next shift.",

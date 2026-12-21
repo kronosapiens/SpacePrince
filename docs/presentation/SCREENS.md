@@ -84,7 +84,8 @@ The action and its stat share a family rather than one exact word.
    "Full Health" means nothing has been taken.
    "Remaining Health" is not used.
 2. **The same words in houses.**
-   A house option that takes Health reads Damage ("Damage 24 on a chosen planet"), and one that restores it reads Heal ("Heal 24 on a chosen planet", "heal it in full").
+   A house option that takes Health can name the payment ("Both planets pay 12 Health") or the effect ("Damage 24 on a chosen planet").
+   One that restores it reads Heal ("Heal 24 on a chosen planet", "heal it in full").
 3. **Zero Health.**
    A planet at zero Health goes dark and cannot act until it regains Health.
 4. **Color marks the term; capitals mark names.**
@@ -171,14 +172,17 @@ The border, the overlap, and the height budget the wheel is sized from are decid
 - **Right half:** a column carrying the narrative encounter, top to bottom:
   - **Heading:** the house's coin in its fixed game ruler's colour, the house name, and its one-line gloss — the steady presence of the encounter.
   - **Prompt:** the scene's setting, which stays after commitment; the result shows on the chart, with no text of its own.
-  - **Occupants:** one line naming the planets in the house and whether their dignity makes the terms better or worse; not shown when they leave the terms as they are, nor at an angle, where they change nothing.
+  - **Occupants.** Where dignity changes the terms, the screen names the planets responsible.
+    In VII it shows each occupant’s own Health cost adjustment.
   - **Options:** the single decision's options, each with its aside of Light expended and effects after occupant terms; an option that cannot be taken is shown disabled.
     A joy option's aside opens with the joy planet's name and "Joy", the name in the planet's colour while that planet is at full Health.
-- **Bottom centre:** Light, the run's total, where it stands on every screen (§3.7).
-  **Continue** appears in the row below it once the choice has landed; the scene leaves for the map when the player activates it.
+- **Bottom centre.** Light, the run's total, sits above the button row (§3.7).
+  In VII, **Continue** commits the choice and the game returns to the map after showing the result.
+  In other houses, **Continue** appears after the choice has landed and takes the player back to the map.
 
 The heading stays put while the player selects targets and the decision resolves.
-The scene's setting and lines follow [SCENES.md](../writing/SCENES.md); the asides are worded in `client/src/copy/narrative.ts`.
+The scene's setting and lines follow [SCENES.md](../writing/SCENES.md).
+The asides are worded in `client/src/copy/exchange.ts` for VII and `client/src/copy/narrative.ts` for the other houses.
 
 ### 3.3 Mobile portrait (deferred)
 
@@ -288,7 +292,13 @@ The *offensive* read (the effect on the opponent's chart) appears while the acti
 The preview clears when neither indicates it; pointer exit preserves a preview still supplied by keyboard focus.
 Previews are exact — they model the full phase order of [MECHANICS.md §6](../mechanics/MECHANICS.md#6-direct-resolution), including preemption and the combustion propagation short-circuit (§9).
 
-In narrative encounters, hover or focus an option to preview its determined effects.
+In House VII choose one response, then select the planet gaining Healing followed by the planet gaining Damage.
+The prompt names the gains and the selected response shows who pays, including adjustments for dignity and Fortune.
+Select the second planet again to change it, or the first to clear both.
+Leave needs no planets.
+The player can revise the choice until they press Continue.
+
+In other houses, hover or focus an option to preview its determined effects.
 An option without a requested target resolves on its first activation.
 Activate an option that needs a target to enter targeting; repeating that activation keeps targeting active.
 The encounter center mark invites eligible planets on the chart.

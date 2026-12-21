@@ -2,87 +2,87 @@ import type { HouseScenes } from "./shared";
 
 export const HOUSE_07_SCENES: HouseScenes = {
   Aries: {
-    text: "You and a builder with a hod of bricks reach the narrow gate of the walled village together, and neither of you gives way. \"Bricks go first,\" he says, \"they're heavier.\"",
+    text: "Your friend has spent the whole climb daring you to jump into the lake. Now that you’re at the edge, they’d like to enjoy the view.",
     lines: {
-      revive: "Give way for the one waiting outside the wall.",
-      restore: "Give way, and follow the bricks in.",
+      first: "Jump first.",
+      second: "Take their hand and jump together.",
     },
   },
   Taurus: {
-    text: "The farmer's ox ate the strap off your pack while you slept in his meadow. The farmer will share his supper, but he will not hear a word against the ox.",
+    text: "Your lover’s head rests in your lap beneath a pear tree. “Could you move the sun just a little to the left?”",
     lines: {
-      revive: "Forgive the ox, and fetch in the one beyond the hedge.",
-      restore: "Forgive the ox and sit down to supper.",
+      first: "Move the sun a little to the left.",
+      second: "Slide farther into the shade together.",
     },
   },
   Gemini: {
-    text: "Under the May trees young people play at rhymes in pairs, and your partner stops the game over your last. \"A rhyme you have to explain,\" she says, \"is a rhyme you lost.\"",
+    text: "The children want to hear how you and your twin got lost in the woods. So far the two of you agree there was a tree.",
     lines: {
-      revive: "Concede the point, and let the one left out play.",
-      restore: "Concede the point and play on.",
+      first: "Tell it your way.",
+      second: "Take turns, one sentence each.",
     },
   },
   Cancer: {
-    text: "An old woman comes sideways across the flats to say her grandmother's grandmother worked the cockle bed you found. The tide is turning, and hers is the only boat.",
+    text: "On this little world the moon stays up as long as someone sings. Your friend wants the baby to wake to moonlight.",
     lines: {
-      revive: "Call it hers, and pull aboard the one stranded on the flats.",
-      restore: "Call it hers, and climb into the boat.",
+      first: "Sing until the baby wakes.",
+      second: "Take turns singing.",
     },
   },
   Leo: {
-    text: "You and a reaper cut the last sheaf together, and she has it over her head before you straighten up. She offers you the seat beside hers at the head of tonight's table.",
+    text: "Your friend has told everyone how well the two of you dance. A circle opens around you, and the hand in yours is damp.",
     lines: {
-      revive: "Let it be hers, and seat the one missing from the table.",
-      restore: "Let it be hers, and take the seat beside her.",
+      first: "Dance for them on your own.",
+      second: "Step out hand in hand.",
     },
   },
   Virgo: {
-    text: "The guesthouse clerk has written your name in his book with one letter wrong, and the beds are only for names in the book. \"It's a better name this way,\" he says.",
+    text: "Your mother hands you the loose beads of the necklace you made her as a child. “The crooked one goes in the middle,” she reminds you.",
     lines: {
-      revive: "Answer to it, and have him add the one who never came.",
-      restore: "Answer to his spelling, and go up to bed.",
+      first: "Restring it for her.",
+      second: "Ask her to sort the beads as you string them.",
     },
   },
   Libra: {
-    text: "The pole you and a picker carried snapped halfway up the slope, and the grapes went downhill. \"It wasn't me who tripped,\" she says, holding out your end of a new one.",
+    text: "Your oldest friend calls to you from across the river. “Why am I always the one who gets wet?”",
     lines: {
-      revive: "Take the blame, and pass your end to the one left out.",
-      restore: "Take the blame, and pick up your end of the pole.",
+      first: "Wade all the way across.",
+      second: "Meet in the middle.",
     },
   },
   Scorpio: {
-    text: "Behind the vintner's household singing in the long kitchen, the cellarer tops up the new wine with rainwater. He sees you in the doorway and comes to hear what you saw.",
+    text: "Your father is telling the story of the cat who learned to open a birdcage. “We’ve let that cat take the blame long enough,” your brother whispers.",
     lines: {
-      revive: "See nothing, and let in the one locked out.",
-      restore: "See nothing, and join the singing.",
+      first: "Say you did it alone.",
+      second: "Confess together.",
     },
   },
   Sagittarius: {
-    text: "The guide has argued with you all the way up the hill, and at the lodge door he has forgotten what about. He holds it against the wind until he has had the last word.",
+    text: "Your companion has invited everyone you met on the road to supper. From the sound of the singing, they’ve brought friends.",
     lines: {
-      revive: "Let him have it, and shout down for the one left below.",
-      restore: "Let him have it, and step in out of the wind.",
+      first: "Do all the cooking yourself.",
+      second: "Chop the onions while your companion cooks.",
     },
   },
   Capricorn: {
-    text: "On the longest night the gatekeeper opens for anyone who hands her a grudge for her stove: a bent nail, a letter, half a ring. \"Yours looks dry,\" she says.",
+    text: "Your teacher has always tended the fire alone on the longest night of the year. Tonight there’s a second blanket beside the first.",
     lines: {
-      revive: "Hand it over for the one still out in the dark.",
-      restore: "Hand yours over and come in to the fire.",
+      first: "Tend the fire till dawn.",
+      second: "Split the night between you.",
     },
   },
   Aquarius: {
-    text: "While you were at the spring, someone rolled into your place among the household sleeping round the attic chimney. \"There are no places up here,\" he says, \"only room.\"",
+    text: "Your neighbor floats a cherry on a leaf in the stream by your door. “If we dug as far as my house, you could send me breakfast.”",
     lines: {
-      revive: "Give up the place to whoever is still knocking below.",
-      restore: "Give up the place and crawl in where there's room.",
+      first: "Dig a channel to their door.",
+      second: "Start digging from opposite ends.",
     },
   },
   Pisces: {
-    text: "The miller opened the sluice without looking and soaked everything you had laid out to dry on the bank. Now she holds the mill door open, crying harder than the rain.",
+    text: "You and a stranger wake from the same dream. “We left the dog out in the rain,” you both say at once.",
     lines: {
-      revive: "Tell her it's nothing, and wave in the one across the river.",
-      restore: "Tell her it's nothing, and go in to dry off.",
+      first: "Go back for the dog yourself.",
+      second: "Close your eyes and go back together.",
     },
   },
 };

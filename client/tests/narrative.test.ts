@@ -39,9 +39,9 @@ const aside = (id: string, house: number) =>
 
 describe("house options", () => {
   it("words each option's aside from the house's row", () => {
-    expect([aside("revive", 7), aside("restore", 7)]).toEqual([
-      "−12 Damage on a chosen planet · call it back at half Health",
-      "−12 Damage on a chosen planet · heal it in full",
+    expect([aside("revive", 4), aside("restore", 4)]).toEqual([
+      "−12 Healing on a chosen planet · call it back at half Health",
+      "−12 Healing on a chosen planet · heal it in full",
     ]);
     expect(aside("joy", 1)).toBe("−12 max Health each · call back or heal all");
     expect([aside("restore", 5), aside("joy", 5), aside("leave", 5)]).toEqual([

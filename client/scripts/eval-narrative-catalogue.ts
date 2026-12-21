@@ -58,7 +58,7 @@ const menus = CATALOGUE_STATES.flatMap((sample) => NARRATIVE_SCENARIOS.map((scen
     state: sample.name, scenarioId: scene.scenarioId, house: scene.house, sign: scene.sign, before,
     occupants: ctx.occupants, joy: joyPresent(ctx),
     choices: outcomes.map(({ option, selection, after }) => ({
-      optionId: option.id, selection, joy: !!option.joy, cost: option.cost ?? 0, effects: option.effects,
+      optionId: option.id, selection, joy: !!option.joy, cost: option.cost ?? 0, effects: option.effects, exchange: option.exchange,
       after, lightDelta: after.light - before.light, capacityDelta: after.capacity - before.capacity,
     })),
   };
@@ -67,7 +67,12 @@ writeFileSync(join(out, "menus.jsonl"), menus.map((row) => JSON.stringify(row)).
 const menuLines = ["# Complete narrative menus", "", "These are the house rows' base terms; `menus.jsonl` contains occupant-adjusted outcomes for every legal recipient in the named states.", ""];
 for (const scene of NARRATIVE_SCENARIOS) {
   menuLines.push(`## ${scene.scenarioId}`, "", scene.text.replace(/([.!?][”"]?)\s+/g, "$1\n"), "", "| Choice | Base effects |", "| --- | --- |");
-  for (const option of HOUSE_OPTIONS[scene.house - 1]!) menuLines.push(`| ${option.joy ? "Joy: " : ""}${scene.lines[option.id]} | ${describeOptionParts(option).map((part) => part.text).join("")} |`);
+  for (const option of HOUSE_OPTIONS[scene.house - 1]!) {
+    const effects = option.exchange
+      ? `\`${JSON.stringify({ cost: option.cost, ...option.exchange })}\``
+      : describeOptionParts(option).map((part) => part.text).join("");
+    menuLines.push(`| ${option.joy ? "Joy: " : ""}${scene.lines[option.id] ?? "Leave"} | ${effects} |`);
+  }
   menuLines.push("");
 }
 writeFileSync(join(out, "menus.md"), menuLines.join("\n"));

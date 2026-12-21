@@ -17,9 +17,8 @@ import {
 
 interface NarrativeGuideProps {
   open: boolean;
-  /** The planets the selected option can fall on; null while an option is
-   *  still to be chosen. */
-  targets: PlanetName[] | null;
+  step: keyof typeof INSTRUCTION.narrative;
+  targets: PlanetName[];
   onOpen: () => void;
   onClose: () => void;
 }
@@ -34,7 +33,7 @@ function placeOverview(rects: GuideRects, size: GuideSize): GuidePoint | undefin
   const wheel = rects["wheel-self"];
   const coin = rects["narrative-coin"];
   const text = rects["narrative-text"];
-  if (!wheel || !coin || !text) return undefined;
+  if (!wheel?.width || !coin || !text) return undefined;
   const y = (text.y - size.height) / 2;
   // The box's lower-left corner is its nearest point to the rim. With the
   // corner `dy` below the chart's centre, its gap to the rim equals the box's
@@ -81,14 +80,19 @@ const SHAPES: GuideShapes = {
   },
 };
 
-export function NarrativeGuide({ open, targets, onOpen, onClose }: NarrativeGuideProps) {
-  const step = targets ? "target" : "option";
-
-  // Every planet that can take the choice is lit; the note hangs from the first.
-  const notes: GuideNote[] = !targets ? OPTION_NOTES : targets[0] ? [{
+export function NarrativeGuide({ open, step, targets, onOpen, onClose }: NarrativeGuideProps) {
+  const planets = targets.map((p) => planetAnchor("self", p));
+  // Keep exchange guidance above the scene, clear of both planets and their terms.
+  const overview: GuideOverview = step === "option" || step === "target" ? OVERVIEW : {
+    place: placeOverview,
+    label: COPY[step].label,
+    body: <TermText text={COPY[step].body} />,
+    spotlights: step === "exchange" ? ["narrative-options"] : step === "ready" ? ["narrative-continue"] : planets,
+  };
+  const notes: GuideNote[] = step === "option" ? OPTION_NOTES : step === "target" && planets[0] ? [{
     key: "planet",
-    anchor: planetAnchor("self", targets[0]),
-    spotlights: targets.map((planet) => planetAnchor("self", planet)),
+    anchor: planets[0],
+    spotlights: planets,
     placement: "outward",
     label: COPY.target.planet.label,
     body: <TermText text={COPY.target.planet.body} />,
@@ -100,10 +104,9 @@ export function NarrativeGuide({ open, targets, onOpen, onClose }: NarrativeGuid
       page={step}
       label={INSTRUCTION.narrative[step]}
       notes={notes}
-      overview={OVERVIEW}
-      // Choosing an option takes the whole screen: the scene, the options and
-      // the chart they preview on. Only the planet page dims.
-      dimmed={!!targets}
+      overview={overview}
+      // An exchange keeps the gains and costs in view as the pair is chosen.
+      dimmed={step === "target"}
       shapes={SHAPES}
       openLabel={COPY.open}
       closeLabel={COPY.close}
