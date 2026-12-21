@@ -72,7 +72,7 @@ it("cancels sound on replay, another variant, control changes, stop, and unmount
   await play();
   await play();
   expect(audio.cancel).toHaveBeenCalledTimes(1);
-  await play("Necessity");
+  await play("Arch");
   expect(audio.cancel).toHaveBeenCalledTimes(2);
   select(0, "Moon");
   expect(audio.cancel).toHaveBeenCalledTimes(3);
@@ -100,7 +100,7 @@ it("does not start a phrase after a pending unlock is stopped or replaced", asyn
 
   vi.mocked(ensureAudio).mockImplementationOnce(() => new Promise<void>((resolve) => { finishUnlock = resolve; }));
   await play();
-  await play("Necessity");
+  await play("Arch");
   expect(playPropagationPreview).toHaveBeenCalledOnce();
   await act(async () => finishUnlock());
   expect(playPropagationPreview).toHaveBeenCalledOnce();
@@ -172,7 +172,7 @@ it("plays the phrase assigned to each action and keeps the current-order referen
     ["Current order", "Current order", [74, 78, 76, 69]],
     ["Heal", "Thirds", [74, 78, 81, 76]],
     ["Damage", "Falling thirds", [74, 64, 69, 66]],
-    ["Necessity", "Arch", [74, 76, 81, 78]],
+    ["Arch", "Arch", [74, 76, 81, 78]],
   ] as const;
   for (const [action, variant, pitches] of examples) {
     await play(action);

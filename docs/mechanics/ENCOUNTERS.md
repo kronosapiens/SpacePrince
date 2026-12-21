@@ -1,113 +1,99 @@
 # Space Prince — House Encounters
 
-A narrative encounter is one decision in one of the twelve houses of the Prince's own chart.
-The house fixes the options and their amounts; the scene, written for the house and the sign on it, supplies only the words.
-The houses are described in [HOUSES.md](HOUSES.md), how scenes are written in [SCENES.md](../writing/SCENES.md), and the screen in [SCREENS.md §3.2](../presentation/SCREENS.md#32-narrative-layout-asymmetric).
-In the client, the twelve rows are `HOUSE_OPTIONS` in [houses.ts](../../client/src/data/houses.ts), the resolver is [narrative.ts](../../client/src/game/narrative.ts), and the words beside each option are in [copy/narrative.ts](../../client/src/copy/narrative.ts).
+A house is a chance to train the planets of the Prince’s chart.
+The [house](HOUSES.md) fixes the offers and the [sign](../writing/SCENES.md#the-sign) supplies the story.
+Live runs and the gallery use the same [offers](../../client/src/data/house-offers.ts), [resolver](../../client/src/game/narrative.ts) and [screen](../presentation/SCREENS.md#32-narrative-layout-asymmetric).
 
-## 1. Places and exchanges
+## 1. Choosing an exchange
 
-A house's place decides its exchange.
+Choose one response and then select the indicated planet or pair of planets in order.
+The screen shows who pays and who gains.
+Every house also offers **Leave**, which needs no planets and changes nothing on the chart.
+**Continue** commits the decision.
 
-- **The angles** (I, IV, VII, X) bring a planet back for one of its stats.
-- **The favorable places** (III, V, IX, XI) restore a planet for Light.
-- **The averse places** (II, VI, VIII, XII) grow a stat for tension.
-
-Each angle and each averse place has one stat, so each stat is grown at one averse house and given up at the next angle in house order: Healing at II and IV, Damage at VI and VII, Fortune at VIII and X, Health at XII and I.
-No option in a house generates Light.
-Light is expended to restore a planet in a favorable place, or to be spared the tension in an averse place; it never buys a stat.
-The sign changes only the words: all twelve signs of a house share its options and amounts.
+Houses can cost Health, Light or Damage.
+They generate no Light.
+Raising max Health adds empty capacity.
+At [The Crossing](MECHANICS.md#10-health-and-recovery) the player can spend Light to fill it or release gains for Light.
 
 ## 2. The twelve houses
 
-| House | Place | Option 1 | Option 2 | Joy option |
-|---|---|---|---|---|
-| I Self | angle | A combusted planet returns and gives up 12 max Health | A lit planet is restored in full and gives up 12 max Health | Mercury: every planet that needs it, 12 max Health each |
-| II Livelihood | averse | A planet takes 24 tension and gains 12 Healing | Expend 48 Light and take nothing | |
-| III Communication | favorable | Expend 48 Light to restore 24 on a planet | Leave | Moon: expend 96 Light to restore 24 on every lit planet |
-| IV Home | angle | A combusted planet returns and gives up 12 Healing | A lit planet is restored in full and gives up 12 Healing | |
-| V Creativity | favorable | Expend 48 Light to restore 24 on a planet | Leave | Venus: expend 96 Light to restore 24 on every lit planet |
-| VI Labor | averse | A planet takes 24 tension and gains 12 Damage | Expend 48 Light and take nothing | Mars: every lit planet takes 24 tension and gains 12 Damage |
-| VII Relationships | angle | A combusted planet returns and gives up 12 Damage | A lit planet is restored in full and gives up 12 Damage | |
-| VIII Transformation | averse | A planet takes 24 tension and gains 6 Fortune | Expend 48 Light and take nothing | |
-| IX Pilgrimage | favorable | Expend 48 Light to restore 24 on a planet | Leave | Sun: expend 96 Light to restore 24 on every lit planet |
-| X Achievement | angle | A combusted planet returns and gives up 6 Fortune | A lit planet is restored in full and gives up 6 Fortune | |
-| XI Friendship | favorable | Expend 48 Light to restore 24 on a planet | Leave | Jupiter: expend 96 Light to restore 24 on every lit planet |
-| XII The Hidden | averse | A planet takes 24 tension and gains 12 max Health | Expend 48 Light and take nothing | Saturn: every lit planet takes 24 tension and gains 12 max Health |
+These are the base prices before Fortune and dignity.
+Each option affects one planet unless it names two.
 
-Amounts are as the screen shows them: one step of a stat is 12, which Fortune shows as 6.
-On screen a joy option comes before the leave or the option that expends Light, and after the other two in House I.
-The amounts are placeholders, to be retuned after playing.
+| House | First response | Second response | Third response |
+| --- | --- | --- | --- |
+| I · Self | 12 Health for +12 max Health | 12 Health for +12 Healing | 12 Health for +12 Damage |
+| II · Livelihood | 12 Health for +12 max Health | 12 Health and 36 Light for +24 max Health | |
+| III · Communication | Teacher pays 12 Health to give the student +12 Healing | Teacher pays 12 Health to give the student +12 Damage | |
+| IV · Home | 24 Health for +24 max Health | Two planets each pay 12 Health for +12 max Health each | |
+| V · Creativity | 24 Health for +12 max Health and +12 Healing | 24 Health for +12 max Health and +12 Damage | 24 Health for +12 Healing and +12 Damage |
+| VI · Labor | 12 Health for +12 Damage | 24 Health for +12 Damage and +12 max Health | 36 Health for +24 Damage and +12 max Health |
+| VII · Relationships | First pays 24 Health and gains 12 Healing, second gains 12 Damage | Same gains, both pay 12 Health | |
+| VIII · Transformation | 12 Health and 12 Damage for +24 max Health | First pays 12 Health for +24 max Health, a dark planet gives up 12 Damage | |
+| IX · Pilgrimage | 12 Health for +12 to the lowest stat | 24 Health for +24 to the lowest stat | |
+| X · Achievement | 12 Health for +12 max Health | 12 Health for +12 Healing | 12 Health for +12 Damage |
+| XI · Friendship | Free +12 max Health | Free +12 Healing | Free +12 Damage |
+| XII · The Hidden | Give up all current Health for +24 max Health | Spend 36 Light for +24 max Health on a dark planet | |
 
 ## 3. How an option resolves
 
-An option is taken whole or not at all: if its Light cannot be expended, or the chosen planet cannot take it, nothing in it applies.
-A planet's effects apply in order, each against the Health the earlier ones left.
-Tension stops at max Health, and a planet whose tension reaches it combusts ([MECHANICS.md §10](MECHANICS.md#10-combustion)).
+The resolver checks the whole exchange before applying it.
+If the player lacks the Light or any part of the exchange is unavailable, the response stays visible and disabled.
+Only unlocked planets participate, and a pair requires two different planets.
+A planet with a fixed Health payment must stay lit, even when its price falls to zero.
 
-- **At an angle** the player chooses one planet, and it gives up one step of the house's stat before anything else.
-  A stat given up stops at 12, which Fortune shows as 6: a planet whose stat is already there cannot be chosen.
-  A combusted planet returns at half Health, as revival at a map's opening does ([MECHANICS.md §11.3](MECHANICS.md#113-necessity-at-relational-openings-and-revival-at-map-openings)).
-  A lit planet has all its tension removed; one carrying no tension cannot be chosen.
-  Because the stat is given up first, in House I the planet comes back against its lowered max Health.
-- **In a favorable place** Light is expended to remove 24 tension from a chosen lit planet, no more than it carries; a planet with no tension cannot be chosen.
-- **In an averse place** the chosen lit planet gains the stat, then takes the tension, and may combust from it; it keeps the gain.
-  Because the stat is gained first, in House XII the tension lands against the raised max Health.
-  The option that expends Light changes nothing else, and it cannot be taken with less Light than it asks.
+A planet can hold up to 144 extra max Health, 24 extra Healing and 24 extra Damage from training.
+A gain must fit in full.
+Gains and sacrifices last for the run, subject to releases at The Crossing.
+For example, a planet paying 12 Health for 12 max Health goes from 36/48 to 24/60.
 
-The joy option is the every-planet form of the house's exchange.
-It reaches each planet that can take it and leaves out the rest, and it cannot be taken when no planet can.
-In House I every combusted planet returns and every lit planet carrying tension is restored in full, each giving up 12 max Health; a planet already at 12 is left out.
-In a favorable place the Light is expended once, and every lit planet carrying tension has 24 removed.
-In VI and XII every lit planet gains the stat and takes the tension.
+- **III** selects the teacher first, then a lit student with strictly less of the chosen stat.
+- **VII** allows a dark second planet to receive Damage when the first pays for both.
+- **VIII** requires the planet giving up Damage to keep at least 12 Damage after the exchange.
+- **IX** compares effective max Health, Healing and Damage, breaking ties in that order.
+- **X** requires a lit leader in the chosen stat, including ties.
+  The comparison includes all unlocked planets, even dark ones.
+- **XI** accepts any lit planet tied for the least current Health among lit planets.
+- **XII** lets a lit planet go dark only if another unlocked planet remains lit.
+  Spending Light on an already dark planet leaves it dark.
 
-A stat gained or given up lasts the rest of the run (`gains` in [STATE.md](STATE.md)).
-The stop at 12 (Fortune at 6) applies to the stat the planet panel shows: the planet's base, its sign's additions, and the run's changes together.
+## 4. Joy
 
-## 4. The joy option
-
-Seven houses have a joy planet ([HOUSES.md §1](HOUSES.md#1-what-a-house-fixes)).
-Its option is shown once that planet is unlocked, wherever it sits in the chart.
-It can be taken only while the planet is at full Health: lit and carrying no tension.
-Otherwise it stays on screen, disabled.
-A house whose joy planet is not yet unlocked offers its two options alone.
-The House I joy option is drafted, open to change after playing.
+Seven houses have a [joy planet](HOUSES.md#4-the-twelve-houses).
+If it is unlocked and at full Health on arrival, the planet that gains a stat also gains 12 Fortune.
+That bonus applies once per exchange, including at V where two stats improve.
+In III the student receives the bonus.
+The joy planet can sit out or take part.
+Leave awards no bonus.
 
 ## 5. Planets in the house
 
-The planets in the house are the unlocked planets whose natal sign is the house's sign, lit or not.
-Each counts +1 in domicile or exaltation and −1 in detriment or fall, and only the sign of the total applies.
-A favorable total makes the terms better and an unfavorable one worse: by 24 Light where the option expends Light, otherwise by 12 tension taken, never below zero.
-A stat given up never moves, so at an angle the planets in the house change nothing, and the screen does not name them there.
-Elsewhere, when they change the terms, the screen names each one in domicile, exaltation, detriment or fall, with its dignity, and says whether the terms are better or worse.
-Scenes do not mention them.
+A planet occupies the house if its natal sign matches the house’s sign.
+Its dignity adjusts only its own positive fixed Health payment.
 
-## 6. Leaving
+| Exaltation | Domicile | Neutral | Detriment | Fall |
+| --- | --- | --- | --- | --- |
+| −24 | −12 | 0 | +12 | +24 |
 
-A favorable place offers a leave of its own.
-That is drafted, open to change after playing: the favorable places are the kind ones, and nothing else there can be taken at zero Light.
-An angle or an averse place has no leave of its own, so its choice is forced, and some of its options are bad.
-In any house where no offered option can be taken, a leave is added so the game cannot lock; every house shares its line.
-It takes the place of the joy option, which is left out.
-Since a favorable place always has its own, this leave shows only at an angle where no planet can come back or be restored, or, in principle, in an averse place.
-An option that cannot be taken stays on screen, disabled: not enough Light, no planet that can take it, or a joy planet that is not at full Health.
+Each lit, unlocked planet rolls [Fortune](MECHANICS.md#113-fortune) on arrival.
+A fortunate payer saves another 12 Health, down to a price of zero.
+These adjustments leave Light prices, Damage sacrifices and all-Health payments unchanged.
 
-## 7. One decision
+## 6. Entry and resolution
 
-Choosing a house on the map commits entry before the scene is shown.
-The encounter is saved before the chorus, and a reload resumes the same scene.
-Each scene asks one decision, with no stages.
-Hovering or focusing an option previews its effects on the chart, computed by the resolver, without committing.
-An option for a chosen planet enters targeting: hovering a planet previews its exact result, activating it resolves the choice, and a background click or Escape cancels.
-Any other option resolves on one activation.
-A resolved encounter cannot resolve again, and house encounters do not advance the planet-unlock count.
-The run's stat changes are the only state a house leaves behind; lasting effects, wagers, and scenes of more than one stage are deferred.
+Choosing the node commits entry before the scene appears.
+The encounter is saved before the chorus.
+Reloading restores the scene and Fortune rolls.
+The player can change the response and selections until confirming.
+After the chart shows the result, play returns to the map.
+A resolved encounter cannot resolve again.
+House encounters do not advance the planet unlock count.
 
-## 8. Scene identity and selection
+## 7. Scene identity and selection
 
-There is one scene for each house–sign pair, 144 in all, in the [house modules](../../client/src/data/narrative).
-A scene holds a setting and one line for each option in its house's row, keyed by the option's id; it carries no effects or amounts.
-Its id, the `scenarioId` saved with the encounter, is derived from the house and the sign, as in `house-07-capricorn`.
-The house and the sign on it select the scene, so a Prince meets the same scene on every visit to a house.
-Selection keeps a no-repeat history for when a pair has more than one scene: it prefers one not yet seen this run, repeats once all are seen, and never uses a scene written for another sign.
-The prototype selects with a fresh entry seed; production will select through a VRF request after entry commitment.
+The [house modules](../../client/src/data/narrative) hold 144 scenes, one per house and sign.
+Each scene supplies an opening and one line per exchange, keyed by option id.
+The screen supplies Leave and the [terms](../../client/src/copy/exchange.ts).
+A Prince meets the same scene on every visit to a given house.
+The encounter stores its house and sign in the scene id, such as `house-07-capricorn`.

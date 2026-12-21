@@ -1,8 +1,8 @@
 import { getTuning } from "@/svg/tuning";
 
 /**
- * Pacing: how long each beat holds, in milliseconds. A turn's playback, the
- * Necessity opening, the wait before a house's Continue, the mint and title
+ * Pacing: how long each beat holds, in milliseconds. A turn's playback,
+ * the wait before a house's Continue, the mint and title
  * fades, the crossing to the next map, the run's star arriving when a run
  * ends, and the wait before a guide or card covers a newly arrived screen.
  * JS schedules read `timings()`; the CSS animations that must keep step
@@ -41,17 +41,7 @@ export const TIMINGS = {
     /** The line naming the Other's move fades in each time it shows a new turn's move. */
     announceFade: 250,
   },
-  /** Necessity plays once per chart: every planet's amount appears on its arc
-   *  and holds (`reveal`), then all land together as the segments fade
-   *  (`settle`). The planets' accent spans both. */
-  necessity: {
-    reveal: 1000,
-    settle: 250,
-    /** The hold for each returning planet. */
-    revival: 500,
-    revivalReveal: 250,
-  },
-  /** After a house choice, the wait before Continue shows, so the choice lands first. */
+  /** Time to show a confirmed house choice before returning to the map. */
   house: {
     choice: 500,
     /** The combust ripple's length. */
@@ -70,10 +60,9 @@ export const TIMINGS = {
     /** A queued card over the map, such as a planet's introduction. */
     card: 1000,
   },
-  /** Crossing to the next map: the finished map fades out, then the next fades in. */
+  /** The Crossing fades out, then the map fades in. */
   crossing: {
     close: 500,
-    /** Returning planets wait for it before they play. */
     arrive: 1000,
   },
   /** The card that opens when a run ends shows the artifact without that run's
@@ -99,7 +88,6 @@ export function timings(): Timings {
   const all = tuning.durationScale;
   return {
     turn: scaled(TIMINGS.turn, all * tuning.turnDurationScale),
-    necessity: scaled(TIMINGS.necessity, all * tuning.necessityDurationScale),
     house: scaled(TIMINGS.house, all),
     mint: scaled(TIMINGS.mint, all),
     arrival: scaled(TIMINGS.arrival, all),
@@ -110,7 +98,7 @@ export function timings(): Timings {
 
 /** Write the durations CSS reads onto :root. */
 export function applyTimings(): void {
-  const { turn, necessity, mint, crossing, runEnd } = timings();
+  const { turn, mint, crossing, runEnd } = timings();
   const durations = {
     "--m-prop-travel": turn.propagationTravel,
     "--m-effect-bloom": turn.effectBloom,
@@ -121,10 +109,6 @@ export function applyTimings(): void {
     "--m-planet-active": turn.actionGlow,
     "--m-combust": turn.combust,
     "--m-announce-fade": turn.announceFade,
-    "--m-necessity-accent": necessity.reveal + necessity.settle,
-    "--m-necessity-arc": necessity.reveal,
-    "--m-necessity-revival": necessity.revivalReveal,
-    "--m-necessity-settle": necessity.settle,
     "--m-framing-fade": mint.framingFade,
     "--m-title-fade": mint.titleFade,
     "--m-crossing-close": crossing.close,

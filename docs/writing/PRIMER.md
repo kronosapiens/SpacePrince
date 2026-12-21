@@ -18,7 +18,8 @@ The foothold principle holds ([intent](../intent.md), "Audience and exposition")
 Spare, confident, unhurried: Space Prince explaining itself, not a textbook.
 Assumes no astrology.
 Introduces every term on first use.
-The framing names Light and none of the actions or stats; Damage, Heal and Health, and combustion and fortune, are taught later, in play.
+The framing names Light.
+The player learns Damage, Heal, Health and Fortune later, in play.
 
 ---
 
@@ -73,14 +74,12 @@ This chart is your character, your save file, and the artifact you own — the s
 You play by choosing, each time you meet someone, which planet answers and how.
 That is the whole of the action: *who answers, and how.*
 
-There is no growing stronger.
-The chart you are given is the chart you keep.
-What changes across many runs is not your power but your reading of it — how well you come to know what you are, and how to carry it against what stands opposite.
-The game is about attention and balance, not conquest.
+Your planets can grow stronger in the course of a journey.
+When you set out again, you begin with their original strengths.
+Over many journeys you come to know your chart and how to read it against the one before you.
+The game is about attention and balance.
 
-And nothing resets.
-Every run is kept, permanently, written into the world.
-Each one leaves a single **star** in your sky — its size and brightness shaped by the Light you carried out.
+Each journey leaves a single **star** in your sky — its size and brightness shaped by the Light you carried out.
 Over time the sky fills: a record, in light, of how you paid attention.
 
 The chart is already complete.

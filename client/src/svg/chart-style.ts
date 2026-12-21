@@ -97,6 +97,7 @@ export const CHART_STYLE = {
     rimStrokeMin: STROKE_LIGHT,
     symbolRatio: 1.2,
   },
+  fortune: { stroke: STROKE_HEAVY, glow: 7, glowOpacity: 0.72 },
   /** Diagram — ghost (un-revealed) planet: dashed outline + faded glyph. */
   ghost: { outlineOpacity: 0.35, glyphOpacity: 0.4, dash: "2 4" },
 
@@ -139,11 +140,6 @@ export const CHART_STYLE = {
   corona: {
     Affliction: { rays: 12, reach: 78, flare: 0.55, stroke: STROKE_HEAVY, opacity: 0.85, cap: "butt", turn: "48s", spin: "normal" },
     Testimony: { rays: 24, reach: 54, flare: 1, stroke: STROKE_MEDIUM, opacity: 0.8, cap: "round", turn: "84s", spin: "reverse" },
-  },
-  /** Necessity's asterisk stops short of its enclosing circle. */
-  necessity: {
-    radius: 54, rimGap: 27, rays: 8,
-    stroke: STROKE_MEDIUM, opacity: 0.85, turn: "96s",
   },
   /** Diagram — the Resolve arc: a planet's Resolve at 1 point = 2°, drawn
    *  as a partial arc inside the interaction ring. Kind, not weight, keeps the

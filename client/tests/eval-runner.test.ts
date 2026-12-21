@@ -1,21 +1,25 @@
 import { describe, expect, it } from "vitest";
 import { achievementBit, MARK } from "@/data/achievements";
 import { runTrial } from "@/eval/runner";
-import type { Step, Trial } from "@/eval/play";
-import { POLICIES, type Strategy } from "@/eval/policies";
+import type { Snapshot, Step, Trial } from "@/eval/play";
+import type { Strategy } from "@/eval/policies";
 import { runChart, seededChart } from "@/game/chart";
-import { getEffectiveStatsFromPlacement } from "@/game/relational";
+import { RESTORE_HEALTH, restorePrice } from "@/game/crossing";
+import { TERMINAL_NODE_ID } from "@/game/map-gen";
+import { getEffectiveStats } from "@/game/relational";
 import { PLANETS } from "@/game/data";
-import { FIRST_MAP_SEED } from "@/game/run";
+import { FIRST_MAP_SEED, MAPS_PER_RUN } from "@/game/run";
 import { unlockedPlanets } from "@/game/unlocks";
-import type { PlanetName } from "@/game/types";
+import type { Chart, PlanetName } from "@/game/types";
 
+const health = (chart: Chart, { gains, tension }: Snapshot, planet: PlanetName) =>
+  getEffectiveStats(runChart(chart, { gains }), planet).resolve - tension[planet];
 const trial = (chartSeed: number, gameSeed: number, strategySeed = 0, strategy: Strategy = "random"): Trial =>
   ({ chartSeed, gameSeed, strategy, strategySeed });
 // Run before any other trial, so replaying them later shows nothing else leaks in.
 const strategic = (["survival", "light"] as const).map((s) => runTrial(trial(3, 7, 0, s)));
 const batch = [1, 2, 3, 4, 5].flatMap((c) => [1, 2, 3, 4, 5].map((g) => runTrial(trial(c, g))));
-const completion = runTrial(trial(1483857519, 2048098407, 0, "survival"));
+const completion = runTrial(trial(1, 2, 0, "survival"));
 const progression = runTrial(trial(1, 1), undefined, { startingLifetimeRelationalEncounterCount: 0 });
 
 describe("seeded runner", () => {
@@ -23,8 +27,14 @@ describe("seeded runner", () => {
     expect(progression.steps[0]).toMatchObject({ kind: "boundary", map: 1, seed: FIRST_MAP_SEED });
   });
 
+  it("records fortunate planets on arrival at both kinds of encounter", () => {
+    const entries = progression.steps.filter((s) => s.kind === "enter");
+    expect(entries[3]).toMatchObject({ encounter: "narrative", fortunate: ["Mercury"] });
+    expect(entries[4]).toMatchObject({ encounter: "relational", fortunate: ["Moon"] });
+  });
+
   it("keeps a mark earned before the last turn of an encounter", () => {
-    const { steps, summary } = runTrial(trial(1, 2));
+    const { steps, summary } = runTrial(trial(1, 12));
     const heal = steps.findIndex((s) =>
       s.kind === "turn" && s.verb === "Testimony" && s.opponentDelta > 0 && s.opponentCombusts.length > 0,
     );
@@ -45,32 +55,16 @@ describe("seeded runner", () => {
     expect(runTrial(progression.trial, undefined, { startingLifetimeRelationalEncounterCount: 0 })).toEqual(progression);
   });
 
-  it("clears a zero-turn wipe before checking the enlarged unlock roster", () => {
-    let first = true;
-    const policy = {
-      ...POLICIES.random,
-      route: (...args: Parameters<typeof POLICIES.random.route>) => {
-        const [play, run] = args;
-        const nodeId = POLICIES.random.route(...args);
-        if (first) {
-          first = false;
-          run.map.rolledNodes[nodeId] = { kind: "relational", opponentSeed: 99 };
-          for (const p of unlockedPlanets(15)) {
-            play.prince.chart.planets[p].base.luck = 0;
-            play.prince.chart.planets[p].buffs.luck = 0;
-            run.state[p].tension = getEffectiveStatsFromPlacement(play.prince.chart.planets[p]).resolve - 12;
-          }
-        }
-        return nodeId;
-      },
-    };
-    const { steps } = runTrial(trial(1, 1), policy, { startingLifetimeRelationalEncounterCount: 15 });
-    const [entered, unlocked, next] = steps.slice(1);
-    expect(entered).toMatchObject({ kind: "enter", encounter: "relational", lifetimeRelationalEncounterCount: 15, wipe: true });
-    expect(unlocked).toMatchObject({ kind: "unlock", planet: "Jupiter", lifetimeRelationalEncounterCount: 16, rescuedByUnlock: true, entryWipe: true });
-    expect(next).toMatchObject({ kind: "enter", lifetimeRelationalEncounterCount: 16 });
-    expect(unlocked!.light).toBe(entered!.light);
-    expect(unlocked!.tension.Jupiter).toBe(0);
+  it("keeps the run alive when a new planet unlocks after the last lit planet falls", () => {
+    const { steps } = runTrial(trial(1, 251), undefined, { startingLifetimeRelationalEncounterCount: 1 });
+    const [house, entered, turn, unlocked, next] = steps.slice(2);
+    expect(house).toMatchObject({ kind: "narrative", combusts: ["Mercury"] });
+    expect(entered).toMatchObject({ kind: "enter", encounter: "relational", lifetimeRelationalEncounterCount: 1 });
+    expect(turn).toMatchObject({ kind: "turn", combusts: ["Moon"] });
+    expect(unlocked).toMatchObject({ kind: "unlock", planet: "Venus", lifetimeRelationalEncounterCount: 2, rescuedByUnlock: true });
+    expect(next).toMatchObject({ kind: "enter", lifetimeRelationalEncounterCount: 2 });
+    expect(unlocked!.light).toBe(turn!.light);
+    expect(unlocked!.tension.Venus).toBe(0);
   });
 
   it("can start the next fresh run at the previous run's final lifetime count", () => {
@@ -82,17 +76,32 @@ describe("seeded runner", () => {
     expect(Object.values(next.steps[0]!.gains).flatMap(Object.values).every((gain) => gain === 0)).toBe(true);
   });
 
-  it("reconciles tension with fielded capacity across relational, entries, gains, revivals and unlocks", () => {
+  it("buys full Restores, keeps gains until the last Crossing and includes Release all in the score", () => {
+    const { steps, summary } = completion;
+    const crossings = steps.filter((s) => s.kind === "crossing");
+    expect(crossings).toHaveLength(MAPS_PER_RUN);
+    expect(crossings.some((s) => s.capacityDelta > 0)).toBe(true);
+    for (const visit of crossings.slice(0, -1)) {
+      expect(visit.lightDelta + (visit.capacityDelta / RESTORE_HEALTH) * restorePrice(visit.map - 1)).toBe(0);
+      expect(visit.gains).toEqual(steps[steps.indexOf(visit) - 1]!.gains);
+    }
+    const last = crossings.at(-1)!;
+    expect(last.lightDelta).toBeGreaterThan(0);
+    expect(Object.values(last.gains).flatMap(Object.values).every((gain) => gain <= 0)).toBe(true);
+    expect(summary).toMatchObject({ terminalKind: "crossing", terminalNodeId: TERMINAL_NODE_ID, light: last.light });
+  });
+
+  it("reconciles tension with fielded capacity across encounters, Crossings and unlocks", () => {
     for (const record of [...batch, completion, progression]) {
       const { tension: t, startingLifetimeRelationalEncounterCount: start, finalLifetimeRelationalEncounterCount: end } = record.summary;
       const chart = seededChart(record.trial.chartSeed);
       const capacity = (step: Step, count: number) => unlockedPlanets(count).reduce((sum, planet) =>
-        sum + Math.max(0, getEffectiveStatsFromPlacement(runChart(chart, step).planets[planet]).resolve - step.tension[planet]), 0);
+        sum + Math.max(0, health(chart, step, planet)), 0);
       expect(t.capacityStart).toBe(capacity(record.steps[0]!, start));
       expect(t.capacityEnd).toBe(capacity(record.steps.at(-1)!, end));
       expect(t.capacityEnd - t.capacityStart).toBe(
-        t.relational.eased - t.relational.created - t.entryTension + t.narrativeEased - t.narrativeCreated +
-        t.narrativeRevivalRecovery + t.boundaryRevivalRecovery + t.resolveGain + t.unlockCapacity,
+        t.relational.eased - t.relational.created + t.narrativeEased - t.narrativeCreated +
+        t.narrativeRevivalRecovery + t.resolveGain + t.crossingCapacity + t.unlockCapacity,
       );
     }
     expect([...batch, completion, progression].some((record) => record.summary.tension.resolveGain > 0)).toBe(true);
@@ -127,39 +136,46 @@ describe("seeded runner", () => {
     const summaries = [...batch, completion].map((r) => r.summary);
     expect(batch.some((r) => r.steps.some((s) => s.kind === "narrative"))).toBe(true);
     expect(batch.some((r) => r.steps.some((s) => s.kind === "boundary" && s.map > 1))).toBe(true);
-    expect(summaries.some((s) => s.boundaryRevivals > 0)).toBe(true);
+    expect(summaries.every((s) => s.narrativeRevivals === 0)).toBe(true);
+    const crossedFromDark = batch.some(({ steps, trial }) => {
+      const chart = seededChart(trial.chartSeed);
+      return steps.some((s, i) => s.kind === "crossing" && PLANETS.some((p) =>
+        health(chart, steps[i - 1]!, p) === 0 && health(chart, s, p) > 0));
+    });
+    expect(crossedFromDark).toBe(true);
     expect(summaries.some((s) => s.endReason === "combustion")).toBe(true);
     expect(summaries.some((s) => s.endReason === "completion" && s.mapsCompleted === 7)).toBe(true);
-    // `resolveTurn` silently zeroes a combusted planet, so only this shows every turn sent a lit one.
+    // Check each action against the actor's Health immediately before the turn.
     const sentDark = batch.flatMap((r) => {
       const chart = seededChart(r.trial.chartSeed);
       return r.steps.filter((s, i) => {
         if (s.kind !== "turn") return false;
         const prev = r.steps[i - 1]!;
-        return prev.tension[s.planet] >= getEffectiveStatsFromPlacement(runChart(chart, prev).planets[s.planet]).resolve;
+        return health(chart, prev, s.planet) <= 0;
       });
     });
     expect(sentDark).toEqual([]);
-    // Entry snapshots, rather than map boundaries, now record Self's Necessity.
-    for (const { steps: [first] } of batch) {
-      expect(first?.kind === "boundary" && first.necessity).toEqual([]);
-      expect(PLANETS.every((p) => first!.tension[p] === 0)).toBe(true);
+    for (const { steps } of batch) {
+      expect(Object.values(steps[0]!.tension)).toEqual(PLANETS.map(() => 0));
+      steps.forEach((step, i) => {
+        if (i && step.kind === "boundary") expect(step.tension).toEqual(steps[i - 1]!.tension);
+      });
     }
   });
 
   it("summarizes what the steps record", () => {
-    for (const { trial, steps, summary } of batch) {
+    for (const { trial, steps, summary } of [...batch, completion]) {
       const chart = seededChart(trial.chartSeed);
-      const dark = (s: Step, p: PlanetName) => s.tension[p] >= getEffectiveStatsFromPlacement(runChart(chart, s).planets[p]).resolve;
+      const dark = (s: Step, p: PlanetName) => health(chart, s, p) <= 0;
       let combustions = 0, revivals = 0, light = 0;
       steps.forEach((s, i) => {
         const prev = steps[i - 1];
-        if (prev) for (const p of PLANETS) {
+        if (prev && s.kind !== "crossing") for (const p of PLANETS) {
           if (!dark(prev, p) && dark(s, p)) combustions++;
           if (dark(prev, p) && !dark(s, p)) revivals++;
         }
         if (s.kind === "turn") light += s.lightGain;
-        if (s.kind === "narrative") light += s.lightDelta;
+        if (s.kind === "narrative" || s.kind === "crossing") light += s.lightDelta;
       });
       // An encounter counts once survived: a run that combusts leaves its last one out.
       const kinds = steps.flatMap((s) => (s.kind === "enter" ? [s.encounter] : []));
@@ -167,30 +183,12 @@ describe("seeded runner", () => {
       const survived = (kind: string) => kinds.filter((k) => k === kind).length - (kind === fatal ? 1 : 0);
       expect({ combustions, revivals, light, relational: survived("relational"), narrative: survived("narrative") }).toEqual({
         combustions: summary.combustions,
-        revivals: summary.boundaryRevivals + summary.narrativeRevivals,
+        revivals: summary.narrativeRevivals,
         light: summary.light,
         relational: summary.relationalEncounters,
         narrative: summary.narrativeEncounters,
       });
     }
-  });
-
-  it("counts entry deaths once and clears the terminal choice when an entry wipe ends the run", () => {
-    const record = batch.find((r) => r.steps.at(-1)!.kind === "enter");
-    expect(record).toBeDefined();
-    const { steps, summary } = record!;
-    expect(summary).toMatchObject({ endReason: "combustion", terminalKind: "relational", lastPlanet: null, lastVerb: null, lastOptionId: null });
-    expect(steps.at(-1)!.light).toBe(steps.at(-2)!.light);
-    expect(steps.some((step) => step.kind === "turn" || step.kind === "narrative")).toBe(true);
-    const chart = seededChart(record!.trial.chartSeed);
-    const entryDeaths = steps.reduce((sum, step, i) => step.kind === "enter" && step.encounter === "relational" ? sum + PLANETS.filter((p) => {
-      const resolve = getEffectiveStatsFromPlacement(runChart(chart, step).planets[p]).resolve;
-      return steps[i - 1]!.tension[p] < resolve && step.tension[p] >= resolve;
-    }).length : sum, 0);
-    const actionDeaths = steps.reduce((sum, step) => sum + (step.kind === "turn" || step.kind === "narrative" ? step.combusts.length : 0), 0);
-    expect(entryDeaths).toBeGreaterThan(0);
-    expect(summary.combustions).toBe(entryDeaths + actionDeaths);
-    expect(summary.relationalTurns).toBe(steps.filter((step) => step.kind === "turn").length);
   });
 
   it("ends a run whose planets all combust before the relational encounter's last turn", () => {
@@ -201,8 +199,8 @@ describe("seeded runner", () => {
     )!;
     const entry = lastEntry(record);
     const last = record.steps.at(-1)!;
-    const chart = runChart(seededChart(record.trial.chartSeed), last);
-    expect(PLANETS.every((p) => last.tension[p] >= getEffectiveStatsFromPlacement(chart.planets[p]).resolve)).toBe(true);
+    const chart = seededChart(record.trial.chartSeed);
+    expect(PLANETS.every((p) => health(chart, last, p) <= 0)).toBe(true);
     expect(record.summary.endReason).toBe("combustion");
     // The summary alone names the encounter and the choice the run ended on.
     const entered = record.steps[entry]!;

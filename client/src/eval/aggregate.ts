@@ -25,7 +25,7 @@ export interface StrategyStats {
   /** Means per run. Encounters count once survived. */
   perRun: {
     relationalSurvived: number; narrativeSurvived: number; relationalTurns: number; narrativeTurns: number;
-    combustions: number; boundaryRevivals: number; narrativeRevivals: number;
+    combustions: number; narrativeRevivals: number;
   };
   /** Encounters survived per completed run: whether completing means meeting fewer. */
   completedRuns: { runs: number; relationalSurvived: number; narrativeSurvived: number };
@@ -124,7 +124,7 @@ function encounterKey(s: RunSummary): string {
 function choiceKey(s: RunSummary): string {
   return s.terminalKind === "narrative"
     ? `${s.terminalScenarioId}/${s.lastOptionId}${s.lastPlanet ? ` on ${s.lastPlanet}` : ""}`
-    : s.lastPlanet === null ? "Necessity (no action)" : `${s.lastPlanet} ${s.lastVerb}`;
+    : `${s.lastPlanet} ${s.lastVerb}`;
 }
 
 function strategyStats(strategy: Strategy, rows: Row[], charts: number[], draws: number[][]): StrategyStats {
@@ -173,7 +173,6 @@ function strategyStats(strategy: Strategy, rows: Row[], charts: number[], draws:
       relationalTurns: per((s) => s.relationalTurns),
       narrativeTurns: per((s) => sum(Object.values(s.narrativeOptions))),
       combustions: per((s) => s.combustions),
-      boundaryRevivals: per((s) => s.boundaryRevivals),
       narrativeRevivals: per((s) => s.narrativeRevivals),
     },
     completedRuns: {

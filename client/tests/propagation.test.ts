@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { computeProjectedEffects, type ComputeProjectedEffectsInput } from "@/game/projections";
-import { getAspects } from "@/game/aspects";
+import { computeProjectedEffects } from "@/game/projections";
 import { PLANETS } from "@/game/data";
 import { seededChart, blankSideState } from "@/game/chart";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { beginRun } from "@/game/run";
 import { beginRelationalEncounter } from "@/game/encounter";
-import { resolveTurn } from "@/game/turn";
+import { resolveTurn, type ExchangeInput } from "@/game/turn";
 import { createStubPrince } from "./fixtures";
 import type { RelationalEncounter, PlanetName, Run } from "@/game/types";
 
@@ -26,8 +25,6 @@ describe("propagation projections", () => {
       opponentValence: "Affliction",
       playerState,
       opponentState: blankSideState(),
-      playerAspects: getAspects(chart),
-      opponentAspects: getAspects(opp),
       roster: PLANETS,
     });
     expect(projected.self).toEqual({});
@@ -52,8 +49,6 @@ describe("propagation projections", () => {
       opponentValence: "Affliction",
       playerState,
       opponentState: blankSideState(),
-      playerAspects: getAspects(chart),
-      opponentAspects: getAspects(opp),
       roster: PLANETS,
     });
     expect(Object.keys(projected.self)).toEqual(["Mars"]);
@@ -65,7 +60,7 @@ describe("propagation projections", () => {
   it("models phase order: the Other's Damage that combusts your actor preempts your action", () => {
     const chart = seededChart(42);
     const opp = seededChart(99);
-    const base: ComputeProjectedEffectsInput = {
+    const base: ExchangeInput = {
       playerChart: chart,
       opponentChart: opp,
       playerPlanet: "Sun",
@@ -74,8 +69,6 @@ describe("propagation projections", () => {
       opponentValence: "Affliction",
       playerState: blankSideState(),
       opponentState: blankSideState(),
-      playerAspects: getAspects(chart),
-      opponentAspects: getAspects(opp),
       roster: PLANETS,
     };
     // Untouched, your actor survives the Other's Damage and its action lands.
@@ -87,32 +80,27 @@ describe("propagation projections", () => {
     expect(computeProjectedEffects({ ...base, playerState }).other).toEqual({});
   });
 
-  it("a catcher combusted by the blow spares its neighbours the ripple", () => {
-    const chart = seededChart(7);
-    const opp = seededChart(11);
-    // Sun has a web and enough Resolve to survive the clean hit in these charts.
-    const catcher = "Sun";
-    const base: ComputeProjectedEffectsInput = {
-      playerChart: chart,
-      opponentChart: opp,
-      playerPlanet: catcher,
-      opponentPlanet: "Saturn",
-      playerValence: "Affliction",
-      opponentValence: "Affliction",
-      playerState: blankSideState(),
-      opponentState: blankSideState(),
-      playerAspects: getAspects(chart),
-      opponentAspects: getAspects(opp),
-      roster: PLANETS,
-    };
-    // Untouched, the blow ripples past the catcher into its web.
-    const rippling = computeProjectedEffects(base);
-    expect(Object.keys(rippling.self).length).toBeGreaterThan(1);
-    // At one point of remaining Resolve the catcher combusts on landing and conducts nothing.
+  it("projects the full incoming hit through a trine even when the actor loses its reply", () => {
+    const playerChart = seededChart(7);
+    const opponentChart = seededChart(11);
+    playerChart.planets.Sun.sign = "Aries";
+    playerChart.planets.Saturn.sign = "Leo";
     const playerState = blankSideState();
-    playerState[catcher].tension = getEffectiveStatsFromPlacement(chart.planets[catcher]).resolve - 1;
-    const combusting = computeProjectedEffects({ ...base, playerState });
-    expect(Object.keys(combusting.self)).toEqual([catcher]);
+    playerState.Sun.tension = getEffectiveStatsFromPlacement(playerChart.planets.Sun).resolve - 1;
+    const damage = getEffectiveStatsFromPlacement(opponentChart.planets.Saturn).affliction;
+
+    const projected = computeProjectedEffects({
+      playerChart, opponentChart,
+      playerPlanet: "Sun", opponentPlanet: "Saturn",
+      playerValence: "Testimony", opponentValence: "Affliction",
+      playerState, opponentState: blankSideState(),
+      roster: ["Sun", "Saturn"],
+    });
+
+    expect(projected.self.Sun?.delta).toBe(1);
+    expect(projected.self.Saturn?.delta).toBe(damage / 3);
+    expect(projected.other).toEqual({});
+    expect(playerState.Saturn.tension).toBe(0);
   });
 });
 
@@ -122,27 +110,25 @@ describe("propagation — only the fielded roster conducts", () => {
   it("the projection reaches no planet outside the roster", () => {
     const chart = seededChart(7);
     const opp = seededChart(11);
-    // Testimony keeps the other Moon lit so both sides send an effect.
+    // Only the player's Moon has room to heal. Both show the intent to heal.
     const projected = computeProjectedEffects({
       playerChart: chart,
       opponentChart: opp,
       playerPlanet: "Moon",
       opponentPlanet: "Moon",
       playerValence: "Testimony",
-      opponentValence: "Affliction",
-      playerState: blankSideState(),
-      opponentState: { ...blankSideState(), Moon: { tension: 12 } },
-      playerAspects: getAspects(chart),
-      opponentAspects: getAspects(opp),
+      opponentValence: "Testimony",
+      playerState: { ...blankSideState(), Moon: { tension: 12 } },
+      opponentState: blankSideState(),
       roster: ["Moon"],
     });
-    expect(Object.keys(projected.self)).toEqual(["Moon"]);
-    expect(Object.keys(projected.other)).toEqual(["Moon"]);
+    expect(projected.self).toEqual({ Moon: { delta: -12, polarity: "Testimony" } });
+    expect(projected.other).toEqual({ Moon: { delta: 0, polarity: "Testimony" } });
   });
 
   it("the resolver logs no hop into a ghost and leaves its tension alone", () => {
     const prince = createStubPrince({ seed: 7 });
-    const run = beginRun(prince.chart, 42);
+    const run = beginRun(42);
     const full = beginRelationalEncounter({ run, opponentSeed: 99, lifetimeRelationalEncounterCount: 64 });
     // Sun has a web on both charts, so the full roster has somewhere to
     // ripple; the same fight, that planet against itself, at the two rosters.

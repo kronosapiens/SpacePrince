@@ -34,12 +34,18 @@ export function houseSign(chart: Chart, house: number): SignName {
   return SIGNS[(SIGNS.indexOf(chart.ascendantSign) + house - 1) % 12]!;
 }
 
-/** The player's chart as a run sees it: the natal placements carrying the run's
- *  stat gains. Gains are set, never added, so a chart that already carries them
- *  cannot count them twice. */
-export function runChart(chart: Chart, run: Pick<Run, "gains">): Chart {
+/** Set both run gains and encounter Fortune from current state so reusing
+ *  a chart never stacks the bonus or carries it past the encounter. */
+export function runChart(chart: Chart, run: { gains: Run["gains"]; encounter?: Run["encounter"] }): Chart {
   const planets = {} as Chart["planets"];
-  for (const p of PLANETS) planets[p] = { ...chart.planets[p], gains: run.gains[p] };
+  const { gains, encounter } = run;
+  for (const p of PLANETS) {
+    planets[p] = {
+      ...chart.planets[p],
+      gains: gains[p],
+      fortunate: encounter?.fortunate?.includes(p) ? encounter.kind : undefined,
+    };
+  }
   return { ...chart, planets };
 }
 
@@ -85,15 +91,20 @@ function deriveBaseStats(planet: PlanetName): PlanetBaseStats {
 
 /** Rebuild cached stats from placements when loading saved charts.
  *  Sect luck depends on longitude, so retain its saved contribution. */
-export function refreshChartStats(chart: Chart): void {
+export function refreshChartStats(chart: Chart): Chart {
+  const planets = {} as Chart["planets"];
   for (const planet of PLANETS) {
     const placement = chart.planets[planet];
-    placement.base = deriveBaseStats(planet);
-    placement.buffs = {
-      ...addStats(ELEMENT_BUFFS[placement.element], MODALITY_BUFFS[placement.modality]),
-      luck: placement.buffs.luck,
+    planets[planet] = {
+      ...placement,
+      base: deriveBaseStats(planet),
+      buffs: {
+        ...addStats(ELEMENT_BUFFS[placement.element], MODALITY_BUFFS[placement.modality]),
+        luck: placement.buffs.luck,
+      },
     };
   }
+  return { ...chart, planets };
 }
 
 function normalizeLongitude(value: number): number {

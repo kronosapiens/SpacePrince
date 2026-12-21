@@ -2,6 +2,7 @@ import type { Chart, PlanetName } from "@/game/types";
 import { InfoCard } from "@/components/InfoCard";
 import { KandinskyComposition } from "@/components/KandinskyComposition";
 import { Starfield } from "@/components/Starfield";
+import { planetName } from "@/components/TermText";
 import { PLANET_INTRODUCTIONS } from "@/copy/planet-introductions";
 import { PLANET_ROLE } from "@/game/data";
 
@@ -29,7 +30,7 @@ export function PlanetIntroCard({ chart, planet, onClose }: PlanetIntroCardProps
         <div className="planet-intro-figure">
           <KandinskyComposition planet={planet} size={310} />
         </div>
-        <h1 className="planet-intro-name">{planet}</h1>
+        <h1 className="planet-intro-name">{planetName(planet)}</h1>
         <p className="planet-intro-placement">
           <span>in {placement.sign}</span>
           <span aria-hidden>·</span>

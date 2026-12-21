@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { achievementBit, BRIGHTEST_STAR_LIGHT, MARK, type Achievement } from "@/data/achievements";
-import { blankSideState } from "@/game/chart";
+import { pickScenario } from "@/data/narrative-scenarios";
+import { blankSideState, houseSign } from "@/game/chart";
+import { previewCrossing, RELINQUISH_PRICE, type CrossingVisit } from "@/game/crossing";
 import { PLANETS } from "@/game/data";
-import { beginRelationalEncounter } from "@/game/encounter";
+import { beginNarrativeEncounter, beginRelationalEncounter } from "@/game/encounter";
 import { buildMapGraph, TERMINAL_NODE_ID } from "@/game/map-gen";
+import { resolveNarrative } from "@/game/narrative";
 import { getEffectiveStats } from "@/game/relational";
-import { beginRun, rolloverMap } from "@/game/run";
+import { beginRun, enterNode, rolloverMap } from "@/game/run";
 import { resolveTurn } from "@/game/turn";
 import type { PlanetName, Run } from "@/game/types";
 import { princeReducer } from "@/state/prince-reducer";
@@ -16,7 +19,7 @@ function game(count = 64) {
   let prince = createStubPrince({ numRelationalEncounters: count });
   const { chart } = prince;
   const start = () => {
-    prince = princeReducer(prince, { kind: "startRun", run: beginRun(chart, 42, prince.numRelationalEncounters) })!;
+    prince = princeReducer(prince, { kind: "startRun", run: beginRun(42) })!;
   };
   start();
   const run = () => prince.runs.at(-1)!;
@@ -26,48 +29,61 @@ function game(count = 64) {
   const other = () => beginRelationalEncounter({ run: run(), opponentSeed: 8, lifetimeRelationalEncounterCount: count });
   const earned = (id: Achievement["id"]) => !!(prince.achievements & achievementBit(id));
   return { chart, run, commit, start, other, earned,
+    get prince() { return prince; },
     increment() { prince = princeReducer(prince, { kind: "incrementRelationalEncounters" })!; },
-    cross() { commit(rolloverMap(run(), chart, PLANETS, 7)); },
+    arrive() {
+      commit(enterNode({ run: run(), chart, nodeId: TERMINAL_NODE_ID, lifetimeRelationalEncounterCount: prince.numRelationalEncounters }));
+    },
+    cross(draft = run()) { commit(rolloverMap(draft, 7)); },
     dismiss() { prince = princeReducer(prince, { kind: "dismissAchievements" })!; },
     reload() { savePrince(prince); prince = loadPrince()!; },
   };
 }
 
 describe("earning marks", () => {
-  it("keeps a lifetime unlock and terminal awards together when clearing with a pre-unlock snapshot", () => {
+  it("keeps an unlock and The Long Way Home through The Crossing, awarding completion only on Continue", () => {
     const g = game(31);
     const encounter = g.other();
     const graph = buildMapGraph(0, { forced: [2, 2, 1, 2, 1] });
-    const map = { ...g.run().map, graph, currentNodeId: TERMINAL_NODE_ID, visitedNodeIds: graph.nodes.map((n) => n.id) };
+    const map = { ...g.run().map, graph, currentNodeId: "6C", visitedNodeIds: graph.nodes.slice(0, -1).map((n) => n.id) };
     g.commit({ map, encounter });
-    expect(g.earned(MARK.longWayHome)).toBe(true);
-    expect(g.earned(MARK.treeOfLife)).toBe(false);
     const cleared = { ...g.run(), encounter: null };
     g.increment();
     g.commit(cleared);
-    const marks = achievementBit(MARK.seven) | achievementBit(MARK.firstSteps) |
-      achievementBit(MARK.treeOfLife) | achievementBit(MARK.longWayHome);
-    expect(g.run().pendingAchievements).toBe(marks);
+    expect(g.run().pendingAchievements).toBe(achievementBit(MARK.seven));
+    g.arrive();
+    const arrival = achievementBit(MARK.seven) | achievementBit(MARK.longWayHome);
+    expect(g.run().pendingAchievements).toBe(arrival);
+    expect(g.prince.numRelationalEncounters).toBe(32);
     g.reload();
-    g.dismiss();
     g.cross();
+    expect(g.run().pendingAchievements).toBe(arrival | achievementBit(MARK.firstSteps) | achievementBit(MARK.treeOfLife));
+    g.dismiss();
+    g.commit({});
     expect(g.run().pendingAchievements).toBeUndefined();
     g.start();
     expect(g.earned(MARK.treeOfLife)).toBe(true);
     expect(g.run().achievementProgress).toBeUndefined();
   });
 
-  it("counts planets lost on entry and recovered at the map boundary in The Last Ember", () => {
+  it("awards The Last Ember when paid healing restores the chart at a later Crossing", () => {
     const g = game();
     const state = blankSideState();
     for (const p of PLANETS.slice(1)) {
       state[p].tension = getEffectiveStats(g.chart, p).resolve;
-      g.chart.planets[p].base.luck = 120;
     }
     g.commit({ state, encounter: g.other() });
     expect(g.earned(MARK.lastEmber)).toBe(false);
     g.reload();
     g.cross();
+    expect(g.earned(MARK.lastEmber)).toBe(false);
+    g.commit({ light: 360 });
+    g.arrive();
+    let visit: CrossingVisit = { run: g.run(), relinquished: [] };
+    for (const target of PLANETS.slice(1)) {
+      visit = previewCrossing(g.prince, visit, { kind: "restore", target })!;
+    }
+    g.cross(visit.run);
     expect(g.earned(MARK.lastEmber)).toBe(true);
   });
 
@@ -119,7 +135,7 @@ describe("earning marks", () => {
     g.commit({ encounter });
     for (const p of PLANETS) {
       expect(g.earned(MARK.perfectAccord)).toBe(false);
-      g.commit(resolveTurn(g.run(), g.chart, p, "Affliction", () => 0)!.run);
+      g.commit(resolveTurn(g.run(), g.chart, p, "Affliction", () => 0.999)!.run);
     }
     expect(g.earned(MARK.perfectAccord)).toBe(true);
     expect(g.earned(MARK.sevenVoices)).toBe(true);
@@ -144,28 +160,25 @@ describe("earning marks", () => {
 
   it("tracks distinct house visits, joys and each stat grown even if exchanged later", () => {
     const g = game();
-    const visit = (house: number, stat?: keyof Run["gains"][PlanetName]) => {
-      const encounter = { kind: "narrative" as const, id: "house", scenarioId: "scene", house, resolved: false };
-      g.commit({ encounter });
-      const gains = structuredClone(g.run().gains);
-      if (stat) gains.Moon[stat] += 12;
-      if (house === 4) gains.Moon.testimony -= 12;
-      g.commit({ encounter: { ...encounter, resolved: true, joy: [1, 6, 12].includes(house) }, gains });
+    for (const p of PLANETS) g.chart.planets[p].dignity = "Neutral";
+    const visit = (house: number, option = "leave", chosen?: PlanetName) => {
+      const scene = pickScenario(house, houseSign(g.chart, house), [], () => 0);
+      g.commit({ encounter: beginNarrativeEncounter({ run: g.run(), house, scenarioId: scene.scenarioId }) });
+      g.commit(resolveNarrative(g.run(), g.prince, scene, option, { chosen })!);
       g.commit({ encounter: null });
     };
-    visit(1);
-    visit(1);
-    visit(2, "testimony");
-    visit(4);
-    visit(6, "affliction");
-    visit(8, "luck");
+    visit(1, "third", "Sun");
+    visit(1, "second", "Sun");
+    visit(8, "first", "Sun"); // Give up the Damage gained at Self.
+    expect(g.run().gains.Sun.affliction).toBe(0);
+    visit(6, "first", "Mercury");
     g.reload();
     expect(g.earned(MARK.festival)).toBe(false);
-    visit(12, "resolve");
+    visit(12, "first", "Sun");
     expect(g.earned(MARK.festival)).toBe(true);
     expect(g.earned(MARK.philosophersStone)).toBe(true);
     expect(g.earned(MARK.zodiac)).toBe(false);
-    for (const house of [3, 5, 7, 9, 10, 11]) visit(house);
+    for (const house of [2, 3, 4, 5, 7, 9, 10, 11]) visit(house);
     expect(g.earned(MARK.zodiac)).toBe(true);
   });
 
@@ -202,9 +215,30 @@ describe("earning marks", () => {
     g.cross();
     g.reload();
     expect(g.earned(MARK.hermit)).toBe(false);
-    g.commit({ encounter: g.other(), map: { ...g.run().map, currentNodeId: TERMINAL_NODE_ID } });
-    g.commit({ encounter: null });
+    g.arrive();
+    expect(g.earned(MARK.hermit)).toBe(false);
+    g.cross();
     expect(g.earned(MARK.hermit)).toBe(true);
+  });
+
+  it("counts a restore against The Ascetic even when multiple releases leave more Light", () => {
+    const g = game();
+    const sellers = PLANETS.slice(0, 5);
+    g.run().state.Moon.tension = 12;
+    for (const planet of sellers) g.run().gains[planet].affliction = 12;
+    g.arrive();
+    let visit: CrossingVisit = { run: g.run(), relinquished: [] };
+    for (const planet of sellers) {
+      visit = previewCrossing(g.prince, visit, { kind: "relinquish", planet, stat: "affliction" })!;
+    }
+    visit = previewCrossing(g.prince, visit, { kind: "restore", target: "Moon" })!;
+    g.cross(visit.run);
+    g.reload();
+    expect(g.run().light).toBe(12);
+    expect(g.run().state.Moon.tension).toBe(0);
+    expect(g.run().gains.Moon.affliction).toBe(0);
+    for (let i = 0; i < 6; i++) g.cross();
+    expect(g.earned(MARK.ascetic)).toBe(false);
   });
 
   it("remembers Light spent in a house even after a reload and later gains", () => {
@@ -239,5 +273,20 @@ describe("earning marks", () => {
     for (const mark of [MARK.farShore, MARK.brightestStar, MARK.ascetic, MARK.shepherd]) {
       expect(g.earned(mark)).toBe(true);
     }
+  });
+
+  it("uses released Light for The Brightest Star and does not treat a reduced Health cap as a purchase", () => {
+    const g = game();
+    for (let i = 0; i < 6; i++) g.cross();
+    g.run().gains.Moon.resolve = 12;
+    g.run().state.Moon.tension = getEffectiveStats(g.chart, "Moon").resolve + 12;
+    g.run().light = BRIGHTEST_STAR_LIGHT - RELINQUISH_PRICE;
+    g.arrive();
+    const released = previewCrossing(g.prince, { run: g.run(), relinquished: [] }, { kind: "release" })!;
+    expect(g.earned(MARK.brightestStar)).toBe(false);
+    g.cross(released.run);
+    expect(g.run().light).toBe(BRIGHTEST_STAR_LIGHT);
+    expect(g.earned(MARK.brightestStar)).toBe(true);
+    expect(g.earned(MARK.ascetic)).toBe(true);
   });
 });

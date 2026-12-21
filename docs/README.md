@@ -13,7 +13,7 @@ New design decisions are recorded only with the user's agreement.
 | Premise, audience, desired experience, influences | [intent.md](intent.md) |
 | Current rules and the rationale that matters | [mechanics/](mechanics/) |
 | Visual, musical, interaction, and artifact guidance | [presentation/](presentation/) |
-| Authoring guidance and matrices | [writing/](writing/) |
+| Authoring guidance and matrices | [Writing Space Prince](writing/README.md) |
 | Sources, comparisons, reusable evaluation methods | [research/](research/README.md) |
 | Feature ideas, unresolved questions, experiments, implementation plans | GitHub issues |
 | What an implementation changed and why | PR description and discussion |
@@ -33,11 +33,11 @@ Start with [MECHANICS.md](mechanics/MECHANICS.md) for relational encounters (the
 Composition (where things go, how large, how fast) is decided in the running client and lives beside its tokens.
 
 **Writing.**
-[VOICE.md](writing/VOICE.md) keeps the narrator plain and gives convictions to speakers, with *The Little Prince* and *The Prophet* as references.
-[SETTING.md](writing/SETTING.md) guides the cosmic fable setting, its references, and encounters that remain meaningful in any order.
-[SCENES.md](writing/SCENES.md) for how house scenes are written and reviewed, then the matrices: [HOUSE_MATRIX.md](writing/HOUSE_MATRIX.md), [HOUSE_PLANET_MATRIX.md](writing/HOUSE_PLANET_MATRIX.md), and [PLANET_MATRIX.md](writing/PLANET_MATRIX.md).
-[DRIVES.md](writing/DRIVES.md) covers motive and emotional range, [PLANETS.md](writing/PLANETS.md) each planet's archetype and voice, and [PRIMER.md](writing/PRIMER.md) the game explaining itself.
-Player copy itself lives in `client/src/copy/`.
+Start with [Writing Space Prince](writing/README.md) for the timeless setting, the Prince’s possible motives, and the voice of the cosmic fable.
+[Writing a house encounter](writing/SCENES.md) applies that guidance to the twelve houses and their choices.
+Consult the [house](writing/HOUSE_MATRIX.md), [house and planet](writing/HOUSE_PLANET_MATRIX.md), and [planet and sign](writing/PLANET_MATRIX.md) references for particular meanings.
+[Planetary archetypes](writing/PLANETS.md) covers each planet’s voice and the [primer](writing/PRIMER.md) covers the game explaining itself.
+The client holds the [scenes](../client/src/data/narrative/) and [interface copy](../client/src/copy/).
 
 **Onchain.**
 [STATE.md](mechanics/STATE.md) for the intended contract storage against the prototype's shapes, [CHART.md](mechanics/CHART.md) for the Cairo-first chart derivation and the identity grid, and the determinism sections of [NFT.md](presentation/NFT.md) for the onchain renderer.

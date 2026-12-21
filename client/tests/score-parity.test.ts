@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { beginRun } from "@/game/run";
+import { runChart } from "@/game/chart";
 import { beginRelationalEncounter, encounterRuler } from "@/game/encounter";
-import { getAspects } from "@/game/aspects";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { computeProjectedEffects } from "@/game/projections";
 import { PLANETS } from "@/game/data";
@@ -12,14 +12,12 @@ import type { RelationalEncounter, PlanetName, Polarity, Run } from "@/game/type
 
 function setup(opponentSeed: number) {
   const prince = createStubPrince({ seed: 7 });
-  const base = beginRun(prince.chart, 42);
+  const base = beginRun(42);
   const enc = beginRelationalEncounter({
     run: base,
     opponentSeed,
     lifetimeRelationalEncounterCount: prince.numRelationalEncounters,
   });
-  // Give Testimony something to resolve even when opening Fortune blocks the draw.
-  enc.opponentState[enc.sequence[0]!].tension = 12;
   const run: Run = { ...base, encounter: enc };
   return { prince, run, enc };
 }
@@ -33,19 +31,19 @@ function compare(
   prepare?: (ctx: { run: Run; enc: RelationalEncounter; playerPlanet: PlanetName }) => void,
 ) {
   const { prince, run, enc } = setup(opponentSeed);
-  // A planet with a web, so the hops are exercised on the player's side too.
-  const playerPlanet = getAspects(prince.chart)[0]?.from ?? "Moon";
+  // This Saturn has a web and enough Health to answer a 48 Damage hit.
+  const playerPlanet = "Saturn";
   prepare?.({ run, enc, playerPlanet });
   const opponentPlanet = enc.sequence[enc.turnIndex]!;
   const opponentAction = enc.opponentActions[enc.turnIndex]!;
   // `resolveTurn` clones the player's state, so `run.state` stays the pre-turn read.
   const before = {
-    self: prince.chart, other: enc.opponentChart, selfState: run.state, roster: enc.roster,
+    self: runChart(prince.chart, run), other: enc.opponentChart, selfState: run.state, roster: enc.roster,
   };
   const turn: ScoreTurn = { ...before, playerPlanet, opponentAction };
 
   const projection = computeProjectedEffects({
-    playerChart: prince.chart,
+    playerChart: before.self,
     opponentChart: enc.opponentChart,
     playerPlanet,
     opponentPlanet,
@@ -53,8 +51,6 @@ function compare(
     opponentValence: opponentAction,
     playerState: run.state,
     opponentState: enc.opponentState,
-    playerAspects: getAspects(prince.chart),
-    opponentAspects: getAspects(enc.opponentChart),
     roster: enc.roster,
   });
   const result = resolveTurn(run, prince.chart, playerPlanet, playerValence, () => 0)!;
@@ -97,24 +93,44 @@ describe("preview and outcome score the same beats", () => {
     }
   }
 
-  it("a fatal blow pays only the remainder, in preview as in outcome", () => {
-    // Park the opponent's actor one point under its Resolve: the blow combusts
-    // it, and the projected magnitude must be that one point — not the
-    // planet's full swing.
-    const { projection, result, turn } = compare(99, "Affliction", ({ enc }) => {
-      const active = enc.sequence[enc.turnIndex]!;
-      enc.opponentState[active].tension =
-        getEffectiveStatsFromPlacement(enc.opponentChart.planets[active]).resolve - 1;
-      enc.opponentActions[enc.turnIndex] = "Affliction";
+  it("includes Fortune in the reply, propagation and the ruler's Light", () => {
+    const { projection, result } = compare(99, "Testimony", ({ enc, playerPlanet }) => {
+      enc.fortunate = [playerPlanet];
+      enc.roster = ["Sun", "Saturn"];
+      enc.opponentChart.ascendantSign = "Taurus"; // Venus rewards healing.
+      enc.sequence[0] = "Sun";
+      enc.opponentActions[0] = "Testimony";
+      enc.opponentChart.planets.Sun.sign = enc.opponentChart.planets.Saturn.sign;
+      enc.opponentState.Sun.tension = enc.opponentState.Saturn.tension = 36;
     });
-    const active = result.log.opponentPlanet;
+    const healing = getEffectiveStatsFromPlacement(createStubPrince().chart.planets.Saturn).testimony + 12;
+    expect(projection.other.Sun?.delta).toBe(-healing);
+    expect(projection.other.Saturn?.delta).toBe(-healing);
+    expect(result.log.lightGain).toBe(healing * 2);
+  });
+
+  it("a finishing hit conducts full Damage and scores what each planet takes", () => {
+    const { projection, result, turn } = compare(99, "Affliction", ({ enc }) => {
+      enc.roster = ["Sun", "Saturn"];
+      enc.sequence[enc.turnIndex] = "Sun";
+      enc.opponentActions[enc.turnIndex] = "Testimony";
+      const { Sun, Saturn } = enc.opponentChart.planets;
+      Sun.sign = Saturn.sign;
+      enc.opponentState.Sun.tension = getEffectiveStatsFromPlacement(Sun).resolve - 1;
+      enc.opponentState.Saturn.tension = getEffectiveStatsFromPlacement(Saturn).resolve - 24;
+    });
     expect(result.log.opponentCombust).toBe(true);
     expect(result.log.opponentDelta).toBe(1);
-    expect(projection.other[active]!.delta).toBe(1);
-    expect(projection.beats).toContainEqual({ kind: "combust", side: "other", target: active });
-    // Saturn counts the planet that went dark at its full Resolve, not the remainder.
+    expect(projection.other.Sun?.delta).toBe(1);
+    expect(projection.other.Saturn?.delta).toBe(24);
+    expect(scoreBeats("Mars", projection.beats, turn)).toBe(25);
+    expect(projection.beats.slice(-2)).toEqual([
+      { kind: "combust", side: "other", target: "Saturn" },
+      { kind: "combust", side: "other", target: "Sun" },
+    ]);
     expect(scoreBeats("Saturn", projection.beats, turn)).toBe(
-      getEffectiveStatsFromPlacement(turn.other.planets[active]).resolve,
+      getEffectiveStatsFromPlacement(turn.other.planets.Sun).resolve +
+      getEffectiveStatsFromPlacement(turn.other.planets.Saturn).resolve,
     );
   });
 
@@ -133,7 +149,7 @@ describe("preview and outcome score the same beats", () => {
   });
 
   it("the Sun reads the remaining Resolve before the turn, in outcome as in preview", () => {
-    // Your acting planet starts one point ahead of every other lit planet, with
+    // Your acting planet starts ahead of every other lit planet, with
     // enough left to survive the Other's Affliction, which drops it behind them
     // before it acts. It had the most before the turn, so its hits on the Other
     // still count.
@@ -142,12 +158,13 @@ describe("preview and outcome score the same beats", () => {
       enc.opponentActions[enc.turnIndex] = "Affliction";
       const chart = createStubPrince({ seed: 7 }).chart;
       for (const p of enc.roster) {
-        run.state[p].tension =
-          getEffectiveStatsFromPlacement(chart.planets[p]).resolve - (p === playerPlanet ? 48 : 47);
+        const max = getEffectiveStatsFromPlacement(chart.planets[p]).resolve;
+        run.state[p].tension = Math.max(0, max - (p === playerPlanet ? 60 : 59));
       }
     });
     expect(ruler).toBe("Sun");
     expect(result.log.playerDelta).toBeGreaterThan(1);
+    expect(result.log.lightGain).toBeGreaterThan(0);
     expect(result.log.lightGain).toBe(
       scoreBeats("Venus", projection.beats, turn) + scoreBeats("Mars", projection.beats, turn),
     );

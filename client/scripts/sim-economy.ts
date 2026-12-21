@@ -8,11 +8,9 @@
  *
  *   pnpm sim:economy [--charts N] [--roster 7] [--maps 1,3,5] [--seed 1] [--json out.json]
  *
- * The run lifecycle mirrors the client: `beginRun` (store-actions `useStartRun`),
- * node entry and `beginRelationalEncounter` (MapScreen `handleNodeSelect`), the turn
- * rng and `resolveTurn` (EncounterRelational `handleCommit`, store-actions
- * `useCommitTurn`), clearing the encounter (EncounterScreen `clearEncounter`),
- * and `rolloverMap` once the terminal node is cleared (MapScreen's effect).
+ * Node entry and turn resolution use the client's rules. This simulation
+ * skips house choices and Crossing trades to isolate the treatments, and
+ * keeps one roster throughout the run.
  */
 import { writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
@@ -20,11 +18,10 @@ import { cloneSideState, seededChart } from "@/game/chart";
 import { isCombusted, uncombust } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS, UNLOCK_THRESHOLDS } from "@/game/data";
-import { beginRelationalEncounter } from "@/game/encounter";
 import { eligibleNext, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { hashString, mulberry32, pickWeighted } from "@/game/rng";
-import { beginRun, isOver, MAPS_PER_RUN, rolloverMap } from "@/game/run";
-import { resolveTurn } from "@/game/turn";
+import { beginRun, enterNode, isOver, MAPS_PER_RUN, rolloverMap } from "@/game/run";
+import { relationalTurnRng, resolveTurn } from "@/game/turn";
 import { unlockedPlanets } from "@/game/unlocks";
 import type { Chart, PlanetName, PlanetStats, Polarity, Run } from "@/game/types";
 
@@ -89,25 +86,6 @@ function chooseAction(run: Run, chart: Chart): { planet: PlanetName; verb: Polar
   return best;
 }
 
-function playRelational(run: Run, chart: Chart, opponentSeed: number, watch?: Watch): Run {
-  const map = run.mapsCompleted + 1;
-  let r: Run = {
-    ...run,
-    encounter: beginRelationalEncounter({ run, opponentSeed, lifetimeRelationalEncounterCount: TIER }),
-  };
-  // A run whose fielded planets all combust mid-encounter is over: no lit
-  // planet is left to act, so the encounter cannot finish.
-  while (r.encounter?.kind === "relational" && !r.encounter.resolved && !isOver(r, chart, TIER)) {
-    const enc = r.encounter;
-    const { planet, verb } = chooseAction(r, chart);
-    // The client's per-turn rng (EncounterRelational `handleCommit`).
-    const rng = mulberry32((r.seed ^ enc.turnIndex ^ hashString(enc.id)) >>> 0);
-    r = resolveTurn(r, chart, planet, verb, rng)!.run;
-  }
-  watch?.relational(map, r.light - run.light, fieldedTension(r) - fieldedTension(run));
-  return { ...r, encounter: null };
-}
-
 /** Walks one map from its root to the terminal node, or until the run ends. */
 function playMap(run: Run, chart: Chart, pairSeed: number, watch?: Watch): Run {
   const pathRng = mulberry32(seedOf(pairSeed, "path", run.mapsCompleted + 1));
@@ -115,14 +93,16 @@ function playMap(run: Run, chart: Chart, pairSeed: number, watch?: Watch): Run {
   while (r.map.currentNodeId !== TERMINAL_NODE_ID) {
     const options = eligibleNext(r.map.graph, r.map.currentNodeId, r.map.visitedNodeIds);
     const nodeId = pickWeighted(options, pathRng); // uniform
-    r = {
-      ...r,
-      map: { ...r.map, currentNodeId: nodeId, visitedNodeIds: [...r.map.visitedNodeIds, nodeId] },
-    };
-    const content = r.map.rolledNodes[nodeId]!;
-    // Narrative nodes are a walk-away: no effects.
-    if (content.kind === "narrative") continue;
-    r = playRelational(r, chart, content.opponentSeed, watch);
+    const before = r;
+    r = enterNode({ run: r, chart, nodeId, lifetimeRelationalEncounterCount: TIER });
+    while (r.encounter?.kind === "relational" && !r.encounter.resolved) {
+      const { planet, verb } = chooseAction(r, chart);
+      r = resolveTurn(r, chart, planet, verb, relationalTurnRng(r, r.encounter))!.run;
+    }
+    if (r.encounter?.kind === "relational") {
+      watch?.relational(r.mapsCompleted + 1, r.light - before.light, fieldedTension(r) - fieldedTension(before));
+    }
+    r = { ...r, encounter: null };
     if (isOver(r, chart, TIER)) return r;
   }
   return r;
@@ -136,7 +116,7 @@ function playRun(run: Run, chart: Chart, pairSeed: number, watch?: Watch): Run {
     watch?.mapOpened(r);
     r = playMap(r, chart, pairSeed, watch);
     if (isOver(r, chart, TIER)) return r;
-    r = rolloverMap(r, chart, ROSTER, seedOf(pairSeed, "map", r.mapsCompleted + 2));
+    r = rolloverMap(r, seedOf(pairSeed, "map", r.mapsCompleted + 2));
   }
 }
 
@@ -169,7 +149,7 @@ function treat(
   const ps = state[planet];
   switch (treatment) {
     case "recover24": {
-      if (!lit) return null;
+      if (!ps.tension) return null;
       const moved = Math.min(24, ps.tension);
       ps.tension -= moved;
       return { run: { ...run, state }, chart, moved };
@@ -226,7 +206,7 @@ for (let i = 0; i < CHARTS; i++) {
   const pairSeed = seedOf(BASE_SEED, i);
   const chart = seededChart(pairSeed);
   const snapshots = new Map<number, Run>();
-  const baseline = playRun(beginRun(chart, seedOf(pairSeed, "run"), TIER), chart, pairSeed, {
+  const baseline = playRun(beginRun(seedOf(pairSeed, "run")), chart, pairSeed, {
     mapOpened(run) {
       const map = run.mapsCompleted + 1;
       snapshots.set(map, run);
@@ -357,13 +337,12 @@ const out: string[] = [];
 out.push(
   `Space Prince economy simulation — roster ${ROSTER.length} (${ROSTER.join(", ")}), ` +
     `${CHARTS} charts, treatments at maps ${TREAT_MAPS.join(",")}, seed ${BASE_SEED}`,
-  `Policy: greedy max Light per turn (ties: least own tension, then roster/verb order); ` +
-    `uniform random path; narrative nodes walked away from.`,
+  `The policy maximizes Light per turn, breaking ties by least own tension, then roster and verb order.`,
+  `It follows a uniform random path and skips house choices and Crossing trades.`,
   `Runtime: ${elapsed.toFixed(1)}s (${(elapsed / CHARTS).toFixed(2)}s per chart, ` +
     `${observations.length} treated runs)`,
   "",
-  "Baseline by map (Light and tension per relational encounter; tension is the net rise on the player's",
-  "fielded planets across the relational encounter, excluding map-opening Necessity)",
+  "Baseline by map (tension is the net rise on the player's fielded planets across each relational encounter)",
   table(
     ["map", "reached", "lit at open", "relational encounters", "Light/relational encounter", "tension/relational encounter", "Light/map"],
     baselineRows.map((r) => [
@@ -374,7 +353,7 @@ out.push(
   "",
   `Final Light: mean ${fmt(finalStats.mean)}, median ${fmt(finalStats.median)}, ` +
     `p10 ${fmt(finalStats.p10)}, p90 ${fmt(finalStats.p90)}`,
-  `Early end (every fielded planet combust): ${pct(earlyEndRate)}` +
+  `Early end (every fielded planet at zero Health): ${pct(earlyEndRate)}` +
     (earlyEndRate > 0
       ? ` — ended on ${earlyEnds.map((n, m) => (n ? `map ${m + 1}: ${pct(n / CHARTS)}` : "")).filter(Boolean).join(", ")}`
       : ""),

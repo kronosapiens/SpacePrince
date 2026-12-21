@@ -81,11 +81,11 @@ export interface GuideSize {
   height: number;
 }
 
-/** Words about the whole screen, which point at nothing: a box with no ring or
- *  leader. It sits centred beneath the `data-guide` element `anchor` names, or
+/** A box with no leader. It can highlight controls without a separate note.
+ *  It sits centred beneath the `data-guide` element `anchor` names, or
  *  where `place` puts its top-left corner, worked out from the measured
  *  elements (those `shapes.measure` lists) and the box's own size. */
-export type GuideOverview = { label: string; body: ReactNode } & (
+export type GuideOverview = { label: string; body: ReactNode; spotlights?: string[] } & (
   | { anchor: string }
   | { place: (rects: GuideRects, size: GuideSize) => GuidePoint | undefined }
 );
@@ -96,8 +96,7 @@ export interface GuideOverlayProps {
   page: string;
   /** The page's name: the overlay's accessible name and the phone card's heading. */
   label: string;
-  /** The page's notes; none while the screen waits on nothing, which leaves
-   *  only the close control. */
+  /** The page's notes, if any. */
   notes: GuideNote[];
   /** Stays while the pages turn and while a page has no notes; the notes keep
    *  clear of it. */
@@ -439,10 +438,10 @@ export function GuideOverlay({
 
   const overviewAnchor = overview && "anchor" in overview ? overview.anchor : undefined;
   const overviewPlace = overview && "place" in overview ? overview.place : undefined;
-  const litIds = useMemo(
-    () => Array.from(new Set(notes.flatMap((note) => note.spotlights ?? [note.anchor]))),
-    [notes],
-  );
+  const litIds = useMemo(() => Array.from(new Set([
+    ...(overview?.spotlights ?? []),
+    ...notes.flatMap((note) => note.spotlights ?? [note.anchor]),
+  ])), [notes, overview?.spotlights]);
   const ids = useMemo(
     () =>
       Array.from(
@@ -458,7 +457,7 @@ export function GuideOverlay({
 
   // Bring the first explained target above the phone's fixed note card.
   // Only a new page scrolls; reading or previewing a value must not jump.
-  const firstAnchor = notes[0]?.anchor.split("+")[0];
+  const firstAnchor = (notes[0]?.anchor ?? overview?.spotlights?.[0])?.split("+")[0];
   useEffect(() => {
     if (!open || !mobile || !firstAnchor) return;
     const frame = requestAnimationFrame(() => {
@@ -603,7 +602,7 @@ export function GuideOverlay({
     );
   }
 
-  const paged = notes.length > 0;
+  const paged = notes.length > 0 || litIds.length > 0;
   const rings = layout.spots.filter((spot) => !spot.lift).map((spot) => ({ id: spot.id, ...ringOf(spot) }));
 
   return createPortal(

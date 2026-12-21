@@ -1,18 +1,16 @@
-import { directAmount, getEffectiveStatsFromPlacement } from "./relational";
+import { computeDirectExchange, getEffectiveStats, getEffectiveStatsFromPlacement } from "./relational";
 import { getAspects, propagatedMagnitude } from "./aspects";
-import { isCombusted, newlyCombusted } from "./combust";
+import { isCombusted } from "./combust";
 import { cloneSideState, runChart } from "./chart";
 import { encounterRuler } from "./encounter";
 import { drawOpponentMove } from "./opponent-move";
-import { turnLight } from "./score";
+import { logToBeats, turnLight } from "./score";
 import { hashString, mulberry32 } from "./rng";
 import type {
   Chart,
   RelationalEncounter,
   NodeOutcome,
   PlanetName,
-  PlanetPlacement,
-  PlanetStats,
   PlanetState,
   Polarity,
   PropagationEntry,
@@ -21,7 +19,58 @@ import type {
   TurnLogEntry,
 } from "./types";
 
-const ZERO_STATS = { affliction: 0, testimony: 0, resolve: 0, luck: 0 };
+export interface ExchangeInput {
+  playerChart: Chart;
+  opponentChart: Chart;
+  playerPlanet: PlanetName;
+  opponentPlanet: PlanetName;
+  playerValence: Polarity;
+  opponentValence: Polarity;
+  playerState: SideState;
+  opponentState: SideState;
+  roster: PlanetName[];
+}
+
+/** The deterministic part of a turn, shared by the preview and the committed
+ *  turn. Only the copies of the two sides receive the effects. */
+export function resolveExchange(input: ExchangeInput) {
+  const {
+    playerChart, opponentChart, playerPlanet, opponentPlanet,
+    playerValence, opponentValence, roster,
+  } = input;
+  const player = getEffectiveStats(playerChart, playerPlanet);
+  const opponent = getEffectiveStats(opponentChart, opponentPlanet);
+  if (
+    input.playerState[playerPlanet].tension >= player.resolve ||
+    input.opponentState[opponentPlanet].tension >= opponent.resolve
+  ) return null;
+
+  const playerState = cloneSideState(input.playerState);
+  const opponentState = cloneSideState(input.opponentState);
+  const { opponentToPlayer, playerToOpponent } = computeDirectExchange(
+    playerValence, opponentValence, player, opponent,
+  );
+  const incoming = resolveAction(
+    opponentToPlayer, opponentValence, playerState, playerChart, playerPlanet, player.resolve, "self", roster,
+  );
+  // The Other acts first. A planet taken to zero still conducts the hit but cannot reply.
+  const outgoing = resolveAction(
+    incoming.combust ? 0 : playerToOpponent, playerValence,
+    opponentState, opponentChart, opponentPlanet, opponent.resolve, "other", roster,
+  );
+  return {
+    playerState,
+    opponentState,
+    effects: {
+      playerPlanet, opponentPlanet, playerValence, opponentValence,
+      playerDelta: incoming.delta,
+      opponentDelta: outgoing.delta,
+      playerCombust: incoming.combust,
+      opponentCombust: outgoing.combust,
+      propagation: [...incoming.propagation, ...outgoing.propagation],
+    },
+  };
+}
 
 export interface TurnResult {
   run: Run;
@@ -49,57 +98,23 @@ export function resolveTurn(
   playerValence: Polarity,
   rng: () => number,
 ): TurnResult | null {
-  const playerChart = runChart(chart, run);
   const enc = run.encounter;
   if (!enc || enc.kind !== "relational" || enc.resolved) return null;
+  const playerChart = runChart(chart, run);
   const opponentPlanet = enc.sequence[enc.turnIndex];
   if (!opponentPlanet) return null;
-  const opponentValence = enc.opponentActions[enc.turnIndex] ?? "Affliction";
-
-  const playerStateMap = cloneSideState(run.state);
-  const opponentStateMap = cloneSideState(enc.opponentState);
-  const playerPlacement = playerChart.planets[playerPlanet];
-  const opponentPlacement = enc.opponentChart.planets[opponentPlanet];
-
-  // Sequential resolution (MECHANICS §6): the opponent's announced action lands
-  // on your chart first (phase 1), then yours lands on theirs (phase 2). Phase 2
-  // reads the post-phase-1 state, so a phase-1 blow that combusts your acting
-  // planet preempts — zeroes — your action.
-  const opponentEff = isCombusted(opponentPlacement, opponentStateMap[opponentPlanet])
-    ? ZERO_STATS
-    : getEffectiveStatsFromPlacement(opponentPlacement);
-  const phase1 = resolveAction(
-    opponentEff, opponentValence,
-    playerStateMap, playerChart, playerPlanet, playerPlacement, "self", enc.roster,
-  );
-
-  const playerEff = isCombusted(playerPlacement, playerStateMap[playerPlanet])
-    ? ZERO_STATS
-    : getEffectiveStatsFromPlacement(playerPlacement);
-  const phase2 = resolveAction(
-    playerEff, playerValence,
-    opponentStateMap, enc.opponentChart, opponentPlanet, opponentPlacement, "other", enc.roster,
-  );
-
-  const playerDelta = phase1.delta;
-  const opponentDelta = phase2.delta;
-  const playerCombust = phase1.combust;
-  const opponentCombust = phase2.combust;
-  // Your chart (phase 1) before the opponent's (phase 2) — the order the UI replays.
-  const propagation = [...phase1.propagation, ...phase2.propagation];
+  const exchange = resolveExchange({
+    playerChart, opponentChart: enc.opponentChart, playerPlanet, opponentPlanet,
+    playerValence, opponentValence: enc.opponentActions[enc.turnIndex] ?? "Affliction",
+    playerState: run.state, opponentState: enc.opponentState, roster: enc.roster,
+  });
+  if (!exchange) return null;
+  const { playerState: playerStateMap, opponentState: opponentStateMap, effects } = exchange;
 
   const log: TurnLogEntry = {
     id: `turn_${enc.id}_${enc.turnIndex}_${Date.now()}`,
     turnIndex: enc.turnIndex,
-    playerPlanet,
-    opponentPlanet,
-    playerValence,
-    opponentValence,
-    playerDelta,
-    opponentDelta,
-    playerCombust,
-    opponentCombust,
-    propagation,
+    ...effects,
     lightGain: 0,
   };
   // Scored after the log is built: the rule is keyed on the encounter's ruler
@@ -169,12 +184,9 @@ export function resolveTurn(
       kind: "relational",
       summary: `Encounter · ${enc.opponentChart.name}`,
       lightDelta: updatedEnc.log.reduce((sum, entry) => sum + entry.lightGain, 0),
-      // Necessity records every initially lit planet; none revive during relational.
-      // Keep final-turn losses too for older saves without a complete opening record.
-      combusts: [...new Set([
-        ...(enc.selfNecessity ?? []).filter(({ planet }) => isCombusted(playerChart.planets[planet], playerStateMap[planet])).map(({ planet }) => planet),
-        ...newlyCombusted(playerChart, run.state, playerStateMap),
-      ])],
+      combusts: updatedEnc.log.flatMap(logToBeats)
+        .filter((beat) => beat.side === "self" && beat.kind === "combust")
+        .map((beat) => beat.target),
     };
     updatedRun.map = { ...run.map, outcomes: { ...run.map.outcomes, [nodeId]: outcome } };
   }
@@ -182,36 +194,20 @@ export function resolveTurn(
   return { run: updatedRun, encounter: updatedEnc, log, encounterEnded, runEnded };
 }
 
-/**
- * Resolves one side's action against the other. Fully deterministic — no rolls
- * (MECHANICS §7). The acting planet's stats (`attackerEff`) set the magnitude;
- * the effect lands on `side`'s active planet and propagates through the fielded
- * planets of `chart` — one `roster` serves both charts, since the opponent's
- * mirrors the player's unlock tier (MECHANICS §11.1).
- * The same per-direction base stat the projection preview uses (relational.ts
- * `computeDirectExchange`), so they don't drift. Sequenced by the caller —
- * phase 1 (the opponent's action) before phase 2 (yours).
- */
 function resolveAction(
-  attackerEff: PlanetStats,
+  amount: number,
   valence: Polarity,
   side: SideState,
   chart: Chart,
   active: PlanetName,
-  placement: PlanetPlacement,
+  resolve: number,
   sideTag: "self" | "other",
   roster: PlanetName[],
 ) {
-  const amount = directAmount(attackerEff, valence);
-  const wasCombusted = isCombusted(placement, side[active]);
-  const delta = wasCombusted
-    ? 0
-    : applyEffect(side[active], valence, amount, getEffectiveStatsFromPlacement(placement).resolve);
-  // Combustion is resolved before propagation: a planet destroyed by the blow
-  // can't conduct it onward, so `propagate`'s combusted guard short-circuits.
-  const combust = !wasCombusted && isCombusted(placement, side[active]);
+  const delta = applyEffect(side[active], valence, amount, resolve);
+  // Each aspect carries its share of the original amount, even on a finishing hit.
   const propagation = propagate(side, chart, active, valence, amount, sideTag, roster);
-  return { amount, delta, combust, propagation };
+  return { delta, combust: side[active].tension >= resolve, propagation };
 }
 
 /** Tension is bounded on both sides (MECHANICS §8, §10): testimony clamps
@@ -241,7 +237,6 @@ function propagate(
   roster: PlanetName[],
 ): PropagationEntry[] {
   if (amount <= 0) return [];
-  if (isCombusted(chart.planets[active], side[active])) return [];
   const aspects = getAspects(chart).filter((a) => a.from === active);
   if (aspects.length === 0) return [];
   const out: PropagationEntry[] = [];

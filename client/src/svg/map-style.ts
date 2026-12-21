@@ -45,8 +45,10 @@ export const HOUSE_COIN_GLOW = {
   mid: 0.32,
 } as const;
 
-export const FORTUNE_STYLE = {
-  stroke: HOUSE_BORDER.stroke,
+export const LOT_STYLE = {
+  stroke: 2.5,
+  goldBand: 3.75,
+  spiritRadius: 13,
 } as const;
 
 // The card beside a reachable node (MapNodeCard). It wears the planet panel's
@@ -61,5 +63,5 @@ export const NODE_CARD = {
   scale: 0.88,
   width: 276,
   gap: 20,
-  height: { relational: 180, narrative: 198 },
+  height: { relational: 180, narrative: 198, crossing: 144 },
 } as const;

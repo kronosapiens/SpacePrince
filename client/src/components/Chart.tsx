@@ -5,13 +5,14 @@ import { houseSign } from "@/game/chart";
 import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { HOUSES } from "@/data/houses";
+import { FORTUNE_EFFECT } from "@/copy/stats";
 import {
   PlanetStatsPanel,
   PLANET_STATS_PANEL_W,
   panelHeightFor,
   type PlanetStatsActions,
+  type PlanetStatsEffect,
 } from "@/components/PlanetStatsPanel";
-import type { NecessityAnimationPresentation } from "@/components/useNecessityAnimation";
 import { PropagationLine } from "@/components/PropagationLine";
 import { useMobileLayout } from "@/components/useMobileLayout";
 import { SvgRotation } from "@/components/SvgRotation";
@@ -19,7 +20,7 @@ import { playFocusSound, playHoverSound } from "@/audio/interaction";
 import {
   RESOLVE_ARC_ANCHOR_DEG, RESOLVE_ARC_R,
   CHART_CENTER, CHART_VIEWBOX,
-  ACTIVE_HALO_R, CORONA_INNER_R, INCOMING_RING_PITCH,
+  ACTIVE_HALO_R, CORONA_INNER_R, INCOMING_RING_SLOTS,
   INNER_RING_R, INTERACTION_RING_R, INVITE_HALO_R, OUTER_RING_R,
   PLANET_R_ACTIVE, PLANET_R_REST, MOBILE_PLANET_HIT_R, MOBILE_PLANET_HIT_GAP,
   SIGN_LABEL_R, TICK_INNER_R, TICK_OUTER_R,
@@ -32,7 +33,6 @@ import { timings } from "@/svg/timings";
 import { useTuning, type ChartTuning } from "@/svg/tuning";
 import type {
   AspectConnection,
-  NecessityEntry,
   Chart as ChartType,
   PlanetName,
   PlanetPlacement,
@@ -121,12 +121,13 @@ export interface ProjectionChips {
 
 export interface ChartProps {
   chart: ChartType;
-  opening?: NecessityAnimationPresentation;
   state?: Partial<Record<PlanetName, PlanetStatus>>;
   /** Planets the player has not yet revealed. Render as ghost (dashed outline, faded glyph). */
   unlockedPlanets?: PlanetName[];
   /** Inspected planet. Holds its ring and aspect emphasis. */
   selectedPlanet?: PlanetName | null;
+  /** A second selection on the same chart. Null while inviting a partner. */
+  partnerPlanet?: PlanetName | null;
   /** Always-active planet (e.g. opponent-of-the-turn). Pulses with full halo. */
   activePlanet?: PlanetName | null;
   /** Encountered house: its sign glows steadily in the house ruler's color. */
@@ -158,9 +159,7 @@ export interface ChartProps {
   interactionPlanets?: ReadonlySet<PlanetName>;
   /** The verb determined for whichever planet is wearing the ring — the
    *  opponent's precommit, or the player's indicated choice. Colours the
-   *  ring; without one it stays neutral. Only ever one planet at a time wears a
-   *  steady ring, and an inviting planet has no verb yet, so a single value
-   *  covers the chart. */
+   *  ring; without one it stays neutral. Paired selections have no verb. */
   ringVerb?: Polarity | null;
   style?: CSSProperties;
   className?: string;
@@ -194,7 +193,7 @@ export interface ChartProps {
   statsPanelPlanet?: PlanetName | null;
   /** When set, render the relational action fan-out under the stats panel. */
   statsPanelActions?: PlanetStatsActions;
-  statsPanelEffect?: { verb: Polarity; value: number };
+  statsPanelEffect?: PlanetStatsEffect;
   /** Reserve the taller (action-row) panel height when placing, so the panel
    *  doesn't shift between hover (stats only) and select (stats + actions). */
   statsPanelReserveActions?: boolean;
@@ -208,10 +207,10 @@ export interface ChartProps {
 export function Chart(props: ChartProps) {
   const {
     chart,
-    opening,
     state,
     unlockedPlanets,
     selectedPlanet,
+    partnerPlanet,
     activePlanet,
     activeHouse,
     allActive = false,
@@ -248,7 +247,7 @@ export function Chart(props: ChartProps) {
   const mobile = useMobileLayout();
   const pointerPlanet = useRef<PlanetName | null>(null);
   const focusPlanet = useRef<PlanetName | null>(null);
-  const canPreview = !!onPlanetHover && !passive && !opening;
+  const canPreview = !!onPlanetHover && !passive;
   useEffect(() => {
     pointerPlanet.current = null;
     focusPlanet.current = null;
@@ -279,7 +278,7 @@ export function Chart(props: ChartProps) {
   // Placement reserves the *closed* height only — study mode anchors this box's
   // top and grows downward, so the location stays put when it opens.
   const panelHeight = panelHeightFor({ actions: !!statsPanelReserveActions });
-  const reserveCenter = !!incoming || !!opening;
+  const reserveCenter = !!incoming;
   const panelPlacement = useMemo(
     () => computePanelPlacement(points, panelHeight, reserveCenter),
     [points, panelHeight, reserveCenter],
@@ -325,13 +324,14 @@ export function Chart(props: ChartProps) {
         if (!from || !to) return null;
         // Aspect highlights only follow hover/select/active. Dimmed by default
         // even when allActive is true — keeps the resting Title chart calm.
-        const isPropagating = !opening && (
+        const isPropagating =
           activePropagationKeys?.has(aspectKey(a.from, a.to)) ||
-          activePropagationKeys?.has(aspectKey(a.to, a.from)));
-        const isActive = !opening && (isPropagating ||
+          activePropagationKeys?.has(aspectKey(a.to, a.from));
+        const isActive = isPropagating ||
                          activePlanet === a.from || activePlanet === a.to ||
                          hoveredPlanet === a.from || hoveredPlanet === a.to ||
-                         selectedPlanet === a.from || selectedPlanet === a.to);
+                         selectedPlanet === a.from || selectedPlanet === a.to ||
+                         partnerPlanet === a.from || partnerPlanet === a.to;
         // Two orthogonal signals: aspect mood (harmony/tension) and effect
         // polarity (heal/harm). Aspects use the red/green of astrological
         // convention; polarity uses amber/violet — different hue families, so
@@ -359,7 +359,7 @@ export function Chart(props: ChartProps) {
       })
     : null;
 
-  const propagationLines = !opening && activePropagationKeys
+  const propagationLines = activePropagationKeys
     ? aspects.map((a) => {
         const key = aspectKey(a.from, a.to);
         if (!activePropagationKeys.has(key)) return null;
@@ -383,7 +383,7 @@ export function Chart(props: ChartProps) {
       })
     : null;
 
-  const handleClick = onPlanetClick && !passive && !opening ? onPlanetClick : undefined;
+  const handleClick = passive ? undefined : onPlanetClick;
   // A new hover or focus supplies the preview; leaving restores the other input.
   const handleHover = canPreview ? (planet: PlanetName | null) => {
     pointerPlanet.current = planet;
@@ -397,7 +397,7 @@ export function Chart(props: ChartProps) {
   // Sacred-geometry ground (static hexagram + vesica), shown by default.
   const substrate = showSubstrate ? renderSubstrate() : null;
 
-  const panel = !opening && statsPanelPlanet ? (
+  const panel = statsPanelPlanet ? (
     <PlanetStatsPanel
       mobile={mobile}
       chart={chart}
@@ -423,7 +423,7 @@ export function Chart(props: ChartProps) {
       className={["chart-svg", tuning.showGlow ? "" : "no-glow", className ?? ""].filter(Boolean).join(" ")}
       style={style}
       data-guide={side ? `wheel-${side}` : undefined}
-      role="img"
+      role={handleClick ? "group" : "img"}
       aria-label={`${chart.name} natal chart${side === "other" ? " (other)" : ""}`}
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -438,8 +438,8 @@ export function Chart(props: ChartProps) {
             </radialGradient>
           );
         })}
-        {PLANETS.map((p) => {
-          const c = PLANET_PRIMARY[p];
+        {[...PLANETS, "Fortune" as const].map((p) => {
+          const c = p === "Fortune" ? NEUTRAL.gold : PLANET_PRIMARY[p];
           return (
             <radialGradient key={`h-${p}`} id={`v2-halo-${p}`}>
               <stop offset="0%" stopColor={c} stopOpacity={CHART_STYLE.glow.halo.core} />
@@ -484,12 +484,12 @@ export function Chart(props: ChartProps) {
       {points.map((p) => {
         const combusted = planetCombusted(p.planet);
         const unlocked = isUnlocked(p.planet);
-        const isSelected = !opening && selectedPlanet === p.planet;
-        const isActive = !opening && ((allActive && !combusted) || activePlanet === p.planet);
-        const isHovered = !opening && hoveredPlanet === p.planet;
-        const isActionPulse = !opening && actionPulsePlanet === p.planet;
+        const isSelected = selectedPlanet === p.planet || partnerPlanet === p.planet;
+        const isActive = (allActive && !combusted) || activePlanet === p.planet;
+        const isHovered = hoveredPlanet === p.planet;
+        const isActionPulse = actionPulsePlanet === p.planet;
         const isCombusting = combustingPlanets?.has(p.planet) ?? false;
-        const effectPolarity = opening ? undefined : effectPlanets?.get(p.planet);
+        const effectPolarity = effectPlanets?.get(p.planet);
         return (
           <PlanetGlyph
             key={p.planet}
@@ -499,6 +499,7 @@ export function Chart(props: ChartProps) {
               .filter((other) => other !== p)
               .map((other) => (Math.hypot(p.cx - other.cx, p.cy - other.cy) - MOBILE_PLANET_HIT_GAP) / 2)) : undefined}
             combusted={combusted}
+            fortunate={combusted || isCombusting ? undefined : chart.planets[p.planet].fortunate}
             ghost={!unlocked}
             selected={isSelected}
             active={isActive}
@@ -506,12 +507,11 @@ export function Chart(props: ChartProps) {
             onClick={handleClick}
             onHover={handleHover}
             onFocus={handleFocus}
-            passive={passive || !!opening}
+            passive={passive}
             eligible={interactionPlanets ? interactionPlanets.has(p.planet) : !combusted}
-            invite={inviteInteraction && !opening && !selectedPlanet}
+            invite={inviteInteraction && (!selectedPlanet || partnerPlanet === null)}
             ringVerb={ringVerb}
             actionPulse={isActionPulse}
-            necessityAccent={opening?.entries.some((entry) => entry.planet === p.planet)}
             combusting={isCombusting}
             effectPolarity={effectPolarity}
             animationEpoch={animationEpoch}
@@ -520,13 +520,6 @@ export function Chart(props: ChartProps) {
         );
       })}
 
-      {opening?.phase === "revival" && points.map((p) =>
-        isUnlocked(p.planet) && opening.revived?.includes(p.planet) ? (
-          <circle key={`revival-${p.planet}`} cx={p.cx} cy={p.cy} r={p.glyphR + 9}
-            fill={`url(#v2-halo-${p.planet})`} className="necessity-revival" pointerEvents="none" />
-        ) : null,
-      )}
-
       {/* Arc layer: above every planet's halo — the arc is
           the primary read of how much a planet can still absorb, so a
           neighbour's bloom must not sit on top of it. A combusted planet has
@@ -534,7 +527,7 @@ export function Chart(props: ChartProps) {
           showing a spent track. */}
       {!hideResolveArc && points.map((p) => {
         if (!isUnlocked(p.planet)) return null;
-        const projected = opening ? undefined : projection?.deltas[p.planet];
+        const projected = projection?.deltas[p.planet];
         if (planetCombusted(p.planet) && !(projected?.polarity === "Testimony" && projected.delta > 0)) return null;
         return (
           <PlanetArc
@@ -542,9 +535,7 @@ export function Chart(props: ChartProps) {
             point={p}
             placement={chart.planets[p.planet]}
             tension={state?.[p.planet]?.tension ?? 0}
-            projection={opening ? undefined : projection?.deltas[p.planet]}
-            openingPhase={opening?.phase}
-            necessity={opening?.entries.find((entry) => entry.planet === p.planet)}
+            projection={projected}
             guideId={side ? `arc-${side}-${p.planet.toLowerCase()}` : undefined}
           />
         );
@@ -560,14 +551,7 @@ export function Chart(props: ChartProps) {
       </g>
 
       {/* What is arriving here stays at the centre; the readout leaves it clear. */}
-      {!opening && incoming && <IncomingMark verb={incoming.verb} amount={incoming.amount} />}
-
-      {opening && (
-        <g className="necessity-opening"
-          role="status" aria-label="Chart opening.">
-          {opening.phase !== "revival" && <NecessityMark />}
-        </g>
-      )}
+      {incoming && <IncomingMark verb={incoming.verb} amount={incoming.amount} />}
 
       {/* Where the panel opens, marked for the guide, which keeps its notes off it. */}
       {side && statsPanelReserveActions && (
@@ -594,10 +578,10 @@ export function aspectKey(from: PlanetName, to: PlanetName): string {
 
 function PlanetGlyph({
   tuning,
-  point, hitRadius, combusted, ghost,
+  point, hitRadius, combusted, fortunate, ghost,
   selected, active, hovered,
   onClick, onHover, onFocus, passive, eligible, invite, ringVerb,
-  actionPulse, necessityAccent, combusting,
+  actionPulse, combusting,
   effectPolarity,
   animationEpoch,
   guideId,
@@ -606,6 +590,7 @@ function PlanetGlyph({
   point: PlanetPoint;
   hitRadius?: number;
   combusted: boolean;
+  fortunate?: PlanetPlacement["fortunate"];
   ghost: boolean;
   selected: boolean;
   active: boolean;
@@ -618,14 +603,12 @@ function PlanetGlyph({
   invite: boolean;
   ringVerb?: Polarity | null;
   actionPulse: boolean;
-  necessityAccent?: boolean;
   combusting: boolean;
   effectPolarity?: Polarity;
   animationEpoch?: number;
   guideId?: string;
 }) {
   const c = PLANET_PRIMARY[point.planet];
-  const sec = PLANET_SECONDARY[point.planet];
   // Active state is carried by the ring, not glyph size.
   const r = point.glyphR;
   const interactive = !passive && (!!onClick || !!onHover) && eligible && !ghost;
@@ -658,16 +641,19 @@ function PlanetGlyph({
 
   const fill = combusted ? NEUTRAL.char : c;
   const fillOpacity = combusted ? CHART_STYLE.planet.discCombustedOpacity : CHART_STYLE.planet.discOpacity;
-  // Glyph in a deep shade of the planet's own color: colored and high-contrast
-  // (via value), but on-palette — same hue family, so no complementary clash
-  // and the rainbow corona stays coherent.
-  const glyphFill = combusted ? NEUTRAL.mist : deepShade(c);
+  const rim = fortunate ? NEUTRAL.gold : PLANET_SECONDARY[point.planet];
+  const halo = `url(#v2-halo-${fortunate ? "Fortune" : point.planet})`;
+  const { glow, glowOpacity } = CHART_STYLE.fortune;
+  const rimGlow = fortunate && tuning.showGlow
+    ? `drop-shadow(0 0 ${glow}px color-mix(in srgb, ${rim} ${glowOpacity * 100}%, transparent))`
+    : undefined;
+  const glyphFill = fortunate ? NEUTRAL.gold : combusted ? NEUTRAL.mist : deepShade(c);
 
   // Outer wrapper carries the optional action-glow pulse. The desaturation
   // envelope (.anim-combust) lives on the inner glyph wrapper so the burst /
   // ripple overlays don't desaturate with it.
   const epoch = animationEpoch ?? 0;
-  const outerClass = necessityAccent ? "necessity-accent" : actionPulse ? "anim-action-glow" : undefined;
+  const outerClass = actionPulse ? "anim-action-glow" : undefined;
   const glyphClass = combusted || combusting ? "anim-combust" : undefined;
 
   const ringShown = active || selected || ((invite || focused) && interactive);
@@ -695,6 +681,7 @@ function PlanetGlyph({
       role={handleClick ? "button" : undefined}
       tabIndex={handleClick ? 0 : undefined}
       aria-label={handleClick ? point.planet : undefined}
+      aria-description={fortunate && FORTUNE_EFFECT[fortunate]}
       aria-pressed={handleClick ? selected : undefined}
       onKeyDown={handleClick ? (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -725,7 +712,7 @@ function PlanetGlyph({
         <circle
           className="anim-active-halo"
           r={ACTIVE_HALO_R}
-          fill={`url(#v2-halo-${point.planet})`}
+          fill={halo}
           style={{ pointerEvents: "none" }}
         />
       )}
@@ -739,7 +726,7 @@ function PlanetGlyph({
           with it, so a committed choice can't read dimmer than a hovered one. */}
       {ringShown && !active && tuning.showGlow && (
         <circle r={INVITE_HALO_R}
-          fill={`url(#v2-halo-${point.planet})`}
+          fill={halo}
           className={ringSteady ? undefined : "anim-invite-glow"}
           style={{ opacity: ringSteady ? CHART_STYLE.invite.halo.steady : undefined, pointerEvents: "none" }} />
       )}
@@ -773,8 +760,9 @@ function PlanetGlyph({
             around it breathe, and a box that breathes moves the guide's ring. */}
         <circle r={r} data-guide={guideId}
           fill={fill} fillOpacity={fillOpacity}
-          stroke={sec} strokeOpacity={CHART_STYLE.planet.rimOpacity}
-          strokeWidth={Math.max(CHART_STYLE.planet.rimStrokeMin, r * CHART_STYLE.planet.rimStrokeRatio)} />
+          stroke={rim} strokeOpacity={fortunate ? 1 : CHART_STYLE.planet.rimOpacity}
+          strokeWidth={fortunate ? CHART_STYLE.fortune.stroke : Math.max(CHART_STYLE.planet.rimStrokeMin, r * CHART_STYLE.planet.rimStrokeRatio)}
+          style={{ filter: rimGlow }} />
         <text textAnchor="middle" dominantBaseline="central"
           fontSize={Math.round(r * CHART_STYLE.planet.symbolRatio)}
           fill={glyphFill}
@@ -833,14 +821,12 @@ function PlanetGlyph({
  * chart, since every undamaged planet would look identical.
  */
 function PlanetArc({
-  point, placement, tension, projection, guideId, openingPhase, necessity,
+  point, placement, tension, projection, guideId,
 }: {
   point: PlanetPoint;
   placement: PlanetPlacement;
   tension: number;
   projection?: ProjectionChip;
-  openingPhase?: NecessityAnimationPresentation["phase"];
-  necessity?: NecessityEntry;
   guideId?: string;
 }) {
   const resolve = getEffectiveStatsFromPlacement(placement).resolve;
@@ -863,12 +849,7 @@ function PlanetArc({
   // rather than a comparison of two lengths. The predicate is `wouldCombust`
   // itself, not a second reading of the same arithmetic.
   let diff: { from: number; to: number; color: string } | null = null;
-  if (necessity) {
-    // Before settlement the base arc still holds its pre-necessity state.
-    const from = openingPhase === "settle" ? Math.max(0, spent - necessity.amount) : spent;
-    const to = clamp(from + necessity.amount, from, resolve);
-    if (to > from) diff = { from, to, color: to >= resolve ? COMBUST_WARNING : VALENCE_COLOR.Affliction };
-  } else if (projection) {
+  if (projection) {
     const harm = projection.polarity !== "Testimony";
     const signed = harm ? Math.abs(projection.delta) : -Math.abs(projection.delta);
     const finalResolve = projection.resolve?.resolve ?? resolve;
@@ -903,8 +884,7 @@ function PlanetArc({
         // `color` feeds the class's currentColor drop-shadow, so the glow
         // follows the verb — and the ember, when the blow is fatal.
         <g
-          key={openingPhase ?? "projection"}
-          className={`arc-diff ${openingPhase ? `necessity-arc necessity-${openingPhase}` : ""}`}
+          className="arc-diff"
           style={{
             color: diff.color,
             "--arc-diff-glow": `${CHART_STYLE.resolveArc.diffGlow}px`,
@@ -984,23 +964,6 @@ function PlanetCorona({ verb }: { verb: Polarity }) {
   );
 }
 
-function NecessityMark() {
-  const spec = CHART_STYLE.necessity;
-  return (
-    <g transform={`translate(${CHART_CENTER}, ${CHART_CENTER})`}>
-      <g className="planet-corona" style={{ animationDuration: spec.turn }}
-        fill="none" stroke={NEUTRAL.gold} strokeWidth={spec.stroke} strokeOpacity={spec.opacity}>
-        <circle r={spec.radius} />
-        {Array.from({ length: spec.rays }, (_, i) => {
-          const deg = (360 / spec.rays) * i;
-          const end = polar(0, 0, spec.radius - spec.rimGap, deg);
-          return <line key={i} x1={0} y1={0} x2={end.x} y2={end.y} />;
-        })}
-      </g>
-    </g>
-  );
-}
-
 /**
  * The incoming mark — the corona again, at the wheel's centre, around the
  * magnitude rather than around a planet: the corona is the verb wherever it is,
@@ -1009,7 +972,7 @@ function NecessityMark() {
  * flight, and the nearest planets are at radius 95.
  *
  * The magnitude is a count of rings, one per 12 points, filling inward from
- * the interaction ring's radius: a 12 is the bare ring, a 72 fills the disc.
+ * the interaction ring's radius. Larger amounts fit by narrowing the pitch.
  * The outer ring is fixed, so the mark keeps one footprint and the corona one
  * seat whatever arrives — density is the magnitude, not size. Rejected: a
  * fixed pitch, rings growing outward with the corona riding the outermost. It
@@ -1024,6 +987,7 @@ function IncomingMark({ verb, amount }: { verb: Polarity; amount?: number }) {
   const c = VALENCE_COLOR[verb];
   // Revival has no fixed lattice magnitude; its corona still names the effect.
   const rings = (amount ?? 0) / 12;
+  const pitch = INTERACTION_RING_R / Math.max(INCOMING_RING_SLOTS, rings);
   return (
     <g data-guide="incoming" transform={`translate(${CHART_CENTER}, ${CHART_CENTER})`} style={{ pointerEvents: "none" }}>
       <PlanetCorona verb={verb} />
@@ -1033,7 +997,7 @@ function IncomingMark({ verb, amount }: { verb: Polarity; amount?: number }) {
         className="invite-ring"
         style={{ color: c, opacity: CHART_STYLE.interactionRing.steady }}>
         {Array.from({ length: rings }, (_, i) => (
-          <circle key={i} r={INTERACTION_RING_R - i * INCOMING_RING_PITCH} />
+          <circle key={i} r={INTERACTION_RING_R - i * pitch} />
         ))}
       </g>
     </g>

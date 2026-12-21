@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import type { GameLayoutContext } from "./GameLayout";
+import { Crossing } from "./Crossing";
 import { BeginButton } from "@/components/BeginButton";
 import { LightStack } from "@/components/LightStack";
 import { MapDiagram } from "@/components/MapDiagram";
@@ -11,7 +12,7 @@ import { Instruction } from "@/components/Instruction";
 import { useFirstGuide } from "@/components/useFirstGuide";
 import { usePrince, useActiveRun } from "@/state/PrinceStore";
 import { playUISound, setTheme } from "@/audio/engine";
-import { isOver, MAPS_PER_RUN, shouldRolloverMap } from "@/game/run";
+import { isOver, MAPS_PER_RUN } from "@/game/run";
 import { useEnterNode, useRolloverMap, useStartRun } from "@/state/store-actions";
 import { loadDevSettings } from "@/state/settings";
 import { useActivePlanet } from "@/state/ActivePlanetContext";
@@ -22,7 +23,7 @@ import { HOUSES } from "@/data/houses";
 import { chartRuler } from "@/game/chart";
 import { nodeRuler } from "@/game/map-content";
 import { timings } from "@/svg/timings";
-import type { MapState, PlanetName } from "@/game/types";
+import type { MapState, PlanetName, Run } from "@/game/types";
 
 /** Roman numerals for the current map. */
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
@@ -34,17 +35,14 @@ export function MapScreen() {
   const rolloverMap = useRolloverMap();
   const startRun = useStartRun();
   const { setActive } = useActivePlanet();
-  const { guideOpen, setGuideOpen, openingActive } = useOutletContext<GameLayoutContext>();
+  const { guideOpen, setGuideOpen, cardWaiting, atCrossing } = useOutletContext<GameLayoutContext>();
   const { current: card, enqueueCard } = useInfoCards();
-  const [crossing, setCrossing] = useState<"close" | "arrive" | null>(null);
+  const [crossing, setCrossing] = useState<Run | "arrive" | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
   const runOver = !!prince && !!run && isOver(run, prince.chart, prince.numRelationalEncounters);
-  const finished = !!prince && !!run && shouldRolloverMap(run, prince.chart, prince.numRelationalEncounters);
-  const lastMap = !!run && run.mapsCompleted >= MAPS_PER_RUN - 1;
-  // A finished map other than the seventh stays until the player crosses.
-  const waiting = finished && !lastMap;
+  const travelling = !runOver && !atCrossing && !cardWaiting;
   const openGuide = useCallback(() => setGuideOpen(true), [setGuideOpen]);
-  useFirstGuide("map", !openingActive, openGuide);
+  useFirstGuide("map", travelling, openGuide);
 
   const settings = loadDevSettings();
   const playerUnlocked = useMemo(
@@ -69,7 +67,6 @@ export function MapScreen() {
   }, [princeRuler]);
 
   // Travel waits on the player: a reachable node's card can be pinned and entered.
-  const travelling = !runOver && !openingActive;
   const pinnedNodeId = travelling ? pinned : null;
   const pinNode = useCallback((nodeId: string | null) => {
     playUISound(nodeId ? "select" : "dismiss");
@@ -101,57 +98,47 @@ export function MapScreen() {
 
   // Marks earned since the last return share one card with any arriving star.
   useEffect(() => {
-    if (run?.pendingAchievements) enqueueCard({ kind: "prince", runId: run.id });
-  }, [run?.id, run?.pendingAchievements, enqueueCard]);
+    if (!atCrossing && run?.pendingAchievements) enqueueCard({ kind: "prince", runId: run.id });
+  }, [atCrossing, run?.id, run?.pendingAchievements, enqueueCard]);
 
-  // The seventh map ends the run in place, and queues the card its star arrives on.
+  // Continue closes the visit with its chosen trades, including on map VII.
   useEffect(() => {
-    if (!run || !prince || !finished || !lastMap) return;
-    rolloverMap(run, prince.chart, playerUnlocked);
-    enqueueCard({ kind: "prince", runId: run.id });
-  }, [run, prince, finished, lastMap, playerUnlocked, rolloverMap, enqueueCard]);
-
-  useEffect(() => {
-    if (crossing !== "close" || !run || !prince) return;
+    if (!crossing || crossing === "arrive") return;
     const delay = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? 0 : timings().crossing.close;
     const timer = window.setTimeout(() => {
-      // The chart + fielded roster cross the map boundary (MECHANICS §11.3):
-      // uncombust rolls, seeded by the new map.
-      rolloverMap(run, prince.chart, playerUnlocked);
+      const next = rolloverMap(crossing);
+      if (next.mapsCompleted === MAPS_PER_RUN) enqueueCard({ kind: "prince", runId: next.id });
       setCrossing("arrive");
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [crossing, run, prince, playerUnlocked, rolloverMap]);
+  }, [crossing, rolloverMap, enqueueCard]);
 
   if (!prince || !run) return null;
+  if (atCrossing) {
+    return <Crossing prince={prince} arrival={run} planets={playerUnlocked}
+      closing={!!crossing && crossing !== "arrive"} onContinue={setCrossing} />;
+  }
 
   const mapIndex = Math.min(run.mapsCompleted, MAPS_PER_RUN - 1);
   const beginNew = () => {
     startRun();
     playUISound("commit");
   };
-  const cross = () => {
-    if (crossing) return;
-    setCrossing("close");
-    playUISound("commit");
-  };
-  const motion = crossing === "close" ? "anim-crossing-close"
-    : crossing === "arrive" ? "anim-crossing-arrive" : "anim-surface-in";
+  const motion = crossing === "arrive" ? "anim-crossing-arrive" : "anim-surface-in";
 
   return (
     <>
-      {/* A finished map and a finished run leave nowhere to go, so no guide. */}
-      {!runOver && !waiting && (
+      {!runOver && (
         <MapGuide
           open={guideOpen}
-          choosing={!openingActive}
+          choosing={!cardWaiting}
           pinned={pinnedNodeId}
           map={run.map}
           onOpen={openGuide}
           onClose={() => setGuideOpen(false)}
         />
       )}
-      {!guideOpen && !openingActive && !runOver && !waiting && (
+      {!guideOpen && travelling && (
         <Instruction text={INSTRUCTION.map.node} />
       )}
       <div className={`map-content ${motion}`} onClick={pinnedNodeId ? () => pinNode(null) : undefined}>
@@ -168,13 +155,7 @@ export function MapScreen() {
           <span className="map-index-v">{ROMAN[mapIndex]}</span>
         </div>
       </div>
-      {/* Light holds still through a crossing; only Continue leaves with the map. */}
       <LightStack className="anim-surface-in" light={run.light}>
-        {waiting && (
-          <BeginButton className={crossing === "close" ? "anim-crossing-close" : ""} onClick={cross} disabled={openingActive}>
-            {MAP_COPY.continue}
-          </BeginButton>
-        )}
         {/* New Run waits until every queued card, the run's star among them, has closed. */}
         {runOver && !card && (
           <BeginButton className="anim-announce-in" onClick={beginNew}>{MAP_COPY.newRun}</BeginButton>
@@ -184,17 +165,10 @@ export function MapScreen() {
   );
 }
 
-/** Pick a planet for the active-planet tint of a map screen. Prefer the
- *  current node's ruler (where the player is standing); fall back to the
- *  terminal node's ruler (the destination) so freshly-entered maps still
- *  carry a color. Returns null if neither has been rolled yet. */
+/** Neither the entry nor The Crossing has a ruler, even on older saves. */
 function mapTintPlanet(map: MapState, playerUnlocked: PlanetName[]): PlanetName | null {
-  return rulerOf(map, map.currentNodeId, playerUnlocked) ?? rulerOf(map, TERMINAL_NODE_ID, playerUnlocked);
-}
-
-function rulerOf(map: MapState, nodeId: string | undefined, playerUnlocked: PlanetName[]): PlanetName | null {
-  if (!nodeId) return null;
-  const content = map.rolledNodes[nodeId];
+  if (map.currentNodeId === TERMINAL_NODE_ID) return null;
+  const content = map.rolledNodes[map.currentNodeId];
   if (!content) return null;
   if (content.kind === "narrative") return HOUSES[content.house - 1]!.ruler;
   return nodeRuler(content, playerUnlocked);

@@ -5,7 +5,6 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { describeOptionParts } from "@/copy/narrative";
 import { HOUSE_OPTIONS, HOUSES } from "@/data/houses";
 import { NARRATIVE_SCENARIOS } from "@/data/narrative-scenarios";
 import { aggregate, BOOTSTRAP_RESAMPLES, quantile } from "@/eval/aggregate";
@@ -57,8 +56,8 @@ const menus = CATALOGUE_STATES.flatMap((sample) => NARRATIVE_SCENARIOS.map((scen
   return {
     state: sample.name, scenarioId: scene.scenarioId, house: scene.house, sign: scene.sign, before,
     occupants: ctx.occupants, joy: joyPresent(ctx),
-    choices: outcomes.map(({ option, selection, after }) => ({
-      optionId: option.id, selection, joy: !!option.joy, cost: option.cost ?? 0, effects: option.effects,
+    choices: outcomes.map(({ option, selection, joy, after }) => ({
+      optionId: option.id, selection, joy, cost: option.cost ?? 0, exchange: option.exchange,
       after, lightDelta: after.light - before.light, capacityDelta: after.capacity - before.capacity,
     })),
   };
@@ -67,7 +66,12 @@ writeFileSync(join(out, "menus.jsonl"), menus.map((row) => JSON.stringify(row)).
 const menuLines = ["# Complete narrative menus", "", "These are the house rows' base terms; `menus.jsonl` contains occupant-adjusted outcomes for every legal recipient in the named states.", ""];
 for (const scene of NARRATIVE_SCENARIOS) {
   menuLines.push(`## ${scene.scenarioId}`, "", scene.text.replace(/([.!?][”"]?)\s+/g, "$1\n"), "", "| Choice | Base effects |", "| --- | --- |");
-  for (const option of HOUSE_OPTIONS[scene.house - 1]!) menuLines.push(`| ${option.joy ? "Joy: " : ""}${scene.lines[option.id]} | ${describeOptionParts(option).map((part) => part.text).join("")} |`);
+  for (const option of HOUSE_OPTIONS[scene.house - 1]!) {
+    const effects = option.exchange
+      ? `\`${JSON.stringify({ cost: option.cost, ...option.exchange })}\``
+      : "Everything stays as-is";
+    menuLines.push(`| ${scene.lines[option.id] ?? "Leave"} | ${effects} |`);
+  }
   menuLines.push("");
 }
 writeFileSync(join(out, "menus.md"), menuLines.join("\n"));
@@ -78,7 +82,7 @@ if (!args["menus-only"]) for (const starting of [0, 32]) {
     const record = runTrial(trial, { ...policy, route(play, run, nodeIds) {
       const chosen = policy.route(play, run, nodeIds);
       routes.push({ map: run.mapsCompleted + 1, from: run.map.currentNodeId, chosen,
-        offered: nodeIds.map((nodeId) => ({ nodeId, content: run.map.rolledNodes[nodeId] })), ...snapshot(run) });
+        offered: nodeIds.map((nodeId) => ({ nodeId, content: run.map.rolledNodes[nodeId] ?? { kind: "crossing" } })), ...snapshot(run) });
       return chosen;
     } }, { startingLifetimeRelationalEncounterCount: starting });
     if ((index + 1) % 30 === 0) process.stderr.write(`Starting ${starting}: ${index + 1}/${trials.length}\n`);

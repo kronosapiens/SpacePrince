@@ -139,7 +139,9 @@ export function scoreBeats(ruler: PlanetName, beats: ScoredBeat[], turn: ScoreTu
  * opponent's. Within a phase — the direct hit, the propagation hops with each
  * hop's combust marker, then the struck planet's own combust ripple.
  */
-export function logToBeats(entry: TurnLogEntry): ScoredBeat[] {
+export function logToBeats(
+  entry: Omit<TurnLogEntry, "id" | "turnIndex" | "lightGain">,
+): ScoredBeat[] {
   const beats: ScoredBeat[] = [];
   const phase = (
     side: "self" | "other",

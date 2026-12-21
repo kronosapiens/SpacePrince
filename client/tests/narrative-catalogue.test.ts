@@ -18,89 +18,70 @@ describe("narrative catalogue", () => {
       expect(scene!.text.trim(), label).not.toBe("");
       // 172 characters stands in for three rendered lines on the house screen at 1440×900.
       expect(scene!.text.length, label).toBeLessThanOrEqual(172);
-      expect(Object.keys(scene!.lines).sort(), label).toEqual(HOUSE_OPTIONS[house.num - 1]!.map((o) => o.id).sort());
+      const row = HOUSE_OPTIONS[house.num - 1]!;
+      // The exchange screen supplies a shared Leave line.
+      const lines = row.filter((o) => o.exchange);
+      expect(Object.keys(scene!.lines).sort(), label).toEqual(lines.map((o) => o.id).sort());
       for (const line of Object.values(scene!.lines)) expect(line.trim(), label).not.toBe("");
       expect(pickScenario(house.num, sign, [scene!.scenarioId], () => 0.5), label).toBe(scene);
     }
   });
 
-  it("gives each house its place's options, a joy option where it has a joy, and amounts on the lattice", () => {
-    const ordinary = { angle: ["revive", "restore"], favorable: ["restore", "leave"], averse: ["take", "spare"] };
+  it("gives each house its options in order and keeps amounts on the lattice", () => {
     for (const house of HOUSES) {
       const row = HOUSE_OPTIONS[house.num - 1]!;
-      expect(row.filter((o) => !o.joy).map((o) => o.id), house.name).toEqual(ordinary[house.place]);
-      expect(row.filter((o) => o.joy), house.name).toHaveLength(house.joy ? 1 : 0);
+      const expected = [1, 5, 6, 10, 11].includes(house.num) ? ["first", "second", "third"] : ["first", "second"];
+      expect(row.map((o) => o.id), house.name).toEqual([...expected, "leave"]);
       for (const option of row) {
         expect((option.cost ?? 0) % 12, house.name).toBe(0);
-        for (const effect of option.effects) {
-          if (effect.kind === "tension") expect(Math.abs(effect.delta) % 12, house.name).toBe(0);
-          if (effect.kind === "gain") expect(Math.abs(effect.amount) % 12, house.name).toBe(0); // Fortune's 6 is 12 raw.
-        }
-      }
-    }
-  });
-
-  it.each(HOUSES)("$name offers a selectable option at every unlock tier, at zero Light, in any tension state", (house) => {
-    for (const scene of SCENARIOS_BY_HOUSE[house.num]!) {
-      for (const occupancy of ["empty", "favorable", "adverse"] as const) {
-        const chart = chartFor(scene, occupancy);
-        for (const numRelationalEncounters of UNLOCK_THRESHOLDS) {
-          const prince = { ...BASE_PRINCE, chart, numRelationalEncounters };
-          for (const condition of CONDITIONS) for (const stopped of [false, true]) {
-            const run = stateFor(scene, prince, condition, 0, stopped);
-            const offered = visibleOptions(run, narrativeContext(prince, run, scene.house), scene);
-            const label = `${scene.scenarioId}/${numRelationalEncounters}/${occupancy}/${condition}/${stopped}`;
-            expect(offered.some(({ selections }) => selections.length), label).toBe(true);
+        for (const terms of Object.values(option.exchange ?? {})) {
+          for (const amount of Object.values(terms ?? {})) {
+            if (typeof amount === "number") expect(Math.abs(amount) % 12, house.name).toBe(0);
           }
         }
       }
     }
   });
 
-  it("adds a leave in any house where nothing else can be taken; a favorable house has its own", () => {
-    for (const house of HOUSES) {
-      const scene = SCENARIOS_BY_HOUSE[house.num]![0]!;
-      const prince = { ...BASE_PRINCE, chart: chartFor(scene, "empty") };
-      const offered = (condition: Condition) => {
-        const run = stateFor(scene, prince, condition, 0);
-        return visibleOptions(run, narrativeContext(prince, run, house.num), scene);
-      };
-      const leaves = (condition: Condition) => offered(condition).some(({ option }) => option.id === "leave");
-      // Something can be taken with tension to remove.
-      expect(leaves("injured"), house.name).toBe(house.place === "favorable");
-      // A clean chart gives an angle nothing to bring back; an averse house still has its tension to take.
-      expect(leaves("clean"), house.name).toBe(house.place !== "averse");
-      if (house.place === "angle") {
-        const clean = offered("clean");
-        expect(clean.at(-1)!.option.id, house.name).toBe("leave");
-        expect(clean.slice(0, -1).every(({ selections }) => !selections.length), house.name).toBe(true);
+  it.each(HOUSES)("$name allows Leave at every unlock tier, at zero Light, in any tension state", (house) => {
+    for (const scene of SCENARIOS_BY_HOUSE[house.num]!) {
+      for (const occupancy of ["empty", "favorable", "adverse"] as const) {
+        const chart = chartFor(scene, occupancy);
+        for (const numRelationalEncounters of UNLOCK_THRESHOLDS) {
+          const prince = { ...BASE_PRINCE, chart, numRelationalEncounters };
+          for (const condition of CONDITIONS) {
+            const run = stateFor(scene, prince, condition, 0);
+            const offered = visibleOptions(run, narrativeContext(prince, run, scene.house), scene);
+            const label = `${scene.scenarioId}/${numRelationalEncounters}/${occupancy}/${condition}`;
+            expect(offered.at(-1), label).toEqual({ option: { id: "leave" }, selections: [{}] });
+          }
+        }
       }
     }
   });
 
   it.each(HOUSES)("$name commits every offered selection as previewed", (house) => {
-    const cases: { occupancy: Occupancy; condition: Condition; light: number; stopped?: boolean; joyAtFullComposure?: boolean }[] = [
+    const cases: { occupancy: Occupancy; condition: Condition; light: number; withJoy?: boolean }[] = [
       { occupancy: "empty", condition: "clean", light: 360 },
       { occupancy: "neutral", condition: "injured", light: 24 },
       { occupancy: "favorable", condition: "injured", light: 48 },
       { occupancy: "adverse", condition: "injured", light: 360 },
+      { occupancy: "empty", condition: "one lit", light: 360 },
       { occupancy: "balanced", condition: "one lit", light: 360 },
-      { occupancy: "empty", condition: "one lit", light: 360, stopped: true },
-      // The joy planet at full Health among planets carrying tension, so every joy option can be taken.
-      { occupancy: "empty", condition: "injured", light: 360, joyAtFullComposure: true },
+      { occupancy: "empty", condition: "injured", light: 360, withJoy: true },
     ];
     for (const scene of SCENARIOS_BY_HOUSE[house.num]!) {
       const executable = new Set<string>();
-      for (const { occupancy, condition, light, stopped, joyAtFullComposure } of cases) {
+      for (const { occupancy, condition, light, withJoy } of cases) {
         const prince = { ...BASE_PRINCE, chart: chartFor(scene, occupancy) };
-        const run = stateFor(scene, prince, condition, light, stopped);
-        if (joyAtFullComposure && house.joy) run.state[house.joy].tension = 0;
+        const run = stateFor(scene, prince, condition, light);
+        if (withJoy && house.joy) run.state[house.joy].tension = 0;
         const ctx = narrativeContext(prince, run, scene.house);
         const before = JSON.stringify(run);
         for (const { option, selections } of visibleOptions(run, ctx, scene)) {
           for (const selection of selections) {
-            const label = `${scene.scenarioId}/${option.id}/${occupancy}/${selection.chosen ?? "all"}`;
-            expect(Object.keys(selection), label).toHaveLength(option.target === "chosen" ? 1 : 0);
+            const label = `${scene.scenarioId}/${option.id}/${occupancy}/${selection.chosen ?? "none"}`;
+            expect(Object.keys(selection), label).toHaveLength(option.exchange?.partner ? 2 : option.exchange ? 1 : 0);
             const preview = previewOption(run, ctx, option, selection);
             if (!preview.ok) throw new Error(`${label}: refused`);
             const next = resolveNarrative(run, prince, scene, option.id, selection)!;

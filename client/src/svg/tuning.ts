@@ -22,7 +22,7 @@ import { HOUSE_VESICA } from "@/svg/map-style";
  * What is left is the breath period, which may still speed up, the brightness
  * of the dimmed half of the screen, the house screen's block inset, how far
  * below the wheels Light and its button row sit, the vesica on the house coin,
- * and five multipliers on the pacing durations in `timings.ts`.
+ * and the pacing multipliers in `timings.ts`.
  *
  * CSS knobs use the stylesheet values as defaults and the console overrides
  * them as inline custom properties on :root (see `CSS_KNOBS`).
@@ -45,8 +45,6 @@ export interface ChartTuning {
   durationScale: number;
   /** Multiplies a turn's playback, on top of `durationScale`. */
   turnDurationScale: number;
-  /** Multiplies the Necessity opening, on top of `durationScale`. */
-  necessityDurationScale: number;
   /** Multiplies the crossing to the next map, on top of `durationScale`. */
   crossingDurationScale: number;
   /** Multiplies the run's star arriving when a run ends, on top of `durationScale`. */
@@ -69,7 +67,6 @@ export const TUNING_DEFAULTS: ChartTuning = {
   showChorus: import.meta.env.DEV,
   durationScale: 1,
   turnDurationScale: 1,
-  necessityDurationScale: 1,
   crossingDurationScale: 1,
   runEndDurationScale: 1,
   houseVesicaCircleCount: HOUSE_VESICA.circleCount,
@@ -89,7 +86,6 @@ export const TUNING_KNOBS: ReadonlyArray<{
 }> = [
   { key: "durationScale", label: "All durations ×", min: 0.25, max: 3, step: 0.05 },
   { key: "turnDurationScale", label: "Turn durations ×", min: 0.25, max: 3, step: 0.05 },
-  { key: "necessityDurationScale", label: "Necessity durations ×", min: 0.25, max: 3, step: 0.05 },
   { key: "crossingDurationScale", label: "Crossing durations ×", min: 0.25, max: 3, step: 0.05 },
   { key: "runEndDurationScale", label: "Run's end durations ×", min: 0.25, max: 3, step: 0.05 },
   { key: "houseVesicaCircleCount", label: "House coin circles", min: 0, max: 12, step: 1 },

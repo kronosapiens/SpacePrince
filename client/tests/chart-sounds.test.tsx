@@ -102,7 +102,7 @@ describe("chart feedback", () => {
 
   it("keeps a rejected first activation silent and leaves inspection available", () => {
     const prince = createStubPrince();
-    const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+    const run = beginRun(42);
     const encounter = beginRelationalEncounter({ run, opponentSeed: 99, lifetimeRelationalEncounterCount: prince.numRelationalEncounters });
     run.encounter = encounter;
     const onCommitTurn = vi.fn(() => null);
@@ -110,7 +110,6 @@ describe("chart feedback", () => {
       <EncounterRelationalScreen prince={prince} run={run} encounter={encounter}
       onCommitTurn={onCommitTurn} onClearEncounter={vi.fn()} devUnlockAll={false} />
     </PlayerChartLayout>));
-    if (container.querySelector(".necessity-opening")) act(() => vi.runOnlyPendingTimers());
     click(moon);
     click('[data-guide="action-testimony"]');
     expect(onCommitTurn).toHaveBeenCalledTimes(1);

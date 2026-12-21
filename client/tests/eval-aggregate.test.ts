@@ -12,7 +12,7 @@ function row(strategy: Strategy, chartSeed: number, gameSeed: number, maps: numb
     endReason: maps === 7 ? "completion" : "combustion", mapsCompleted: maps, terminalMap: Math.min(maps + 1, 7),
     terminalNodeId: "5C", terminalKind: "relational", terminalScenarioId: null, terminalRuler: "Moon",
     lastPlanet: "Moon", lastVerb: "Affliction", lastOptionId: null,
-    light, achievements: 0, relationalEncounters: 0, narrativeEncounters: 0, relationalTurns: 0, combustions: 0, boundaryRevivals: 0,
+    light, achievements: 0, relationalEncounters: 0, narrativeEncounters: 0, relationalTurns: 0, combustions: 0,
     narrativeRevivals: 0, verbs: { Affliction: 0, Testimony: 0 }, narrativeOptions: {},
     ...more,
   };
@@ -24,7 +24,7 @@ const rows = [
   // Combusted during a relational encounter against a Mars-ruled chart.
   row("random", 1, 11, 2, 100, {
     terminalNodeId: "3L", terminalRuler: "Mars", lastPlanet: "Sun", lastVerb: "Testimony",
-    relationalEncounters: 4, narrativeEncounters: 2, relationalTurns: 6, combustions: 7, boundaryRevivals: 1,
+    relationalEncounters: 4, narrativeEncounters: 2, relationalTurns: 6, combustions: 7,
     verbs: { Affliction: 4, Testimony: 2 }, narrativeOptions: { "song/finish": 1, "song/sleep": 1 },
   }),
   // Combusted by its own narrative choice, which is not counted as survived.
@@ -45,23 +45,18 @@ const rows = [
 describe("balance aggregation", () => {
   it("reports actual tension and unlock recovery with the run denominator", () => {
     const tension = emptyRunTension();
-    tension.entryTension = 12;
-    tension.entryDeaths = 1;
-    tension.entryWipes = 1;
-    tension.entryWipeRescues = 1;
     tension.relational = { created: 48, eased: 24, directAffliction: 24, propagatedAffliction: 12,
       invertedTestimonyCreated: 12, directTestimony: 12, propagatedTestimony: 6, invertedAfflictionEased: 6 };
     tension.resolveGain = 12;
     tension.unlockCapacity = 72;
     tension.capacityStart = 100;
-    tension.capacityEnd = 148;
+    tension.capacityEnd = 160;
     const agg = aggregate([
       row("random", 1, 1, 7, 0, { tension, startingLifetimeRelationalEncounterCount: 0, finalLifetimeRelationalEncounterCount: 32, unlocks: ["Mercury"], unlockRescues: 1 }),
       row("random", 1, 2, 1, 0),
     ], 1);
     const actual = agg.strategies[0]!;
-    expect(actual.tension).toMatchObject({ entryTension: 6, entryDeaths: .5, entryWipes: .5, entryWipeRescues: .5,
-      resolveGain: 6, unlockCapacity: 36, capacityStart: 50, capacityEnd: 74,
+    expect(actual.tension).toMatchObject({ resolveGain: 6, unlockCapacity: 36, capacityStart: 50, capacityEnd: 80,
       relational: { created: 24, eased: 12, invertedTestimonyCreated: 6, invertedAfflictionEased: 3 } });
     expect(actual.progression).toEqual({ unlocks: .5, unlockRescues: .5, finalLifetimeRelationalEncounterCount: 32 });
     const report = renderReport(agg, { revision: "fixture", dirty: false,
@@ -87,7 +82,7 @@ describe("balance aggregation", () => {
     // Sums over random's four runs, divided by four.
     expect(random!.perRun).toEqual({
       relationalSurvived: 6.5, narrativeSurvived: 3.75, relationalTurns: 2.25, narrativeTurns: 1.5,
-      combustions: 3.5, boundaryRevivals: 0.25, narrativeRevivals: 0.25,
+      combustions: 3.5, narrativeRevivals: 0.25,
     });
     expect(random!.verbs).toEqual({ Affliction: 5, Testimony: 4 });
     expect(survival!.completedRuns).toEqual({ runs: 3, relationalSurvived: 18, narrativeSurvived: 12 });

@@ -3,14 +3,14 @@ import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS, SIGNS } from "@/game/data";
 import { beginNarrativeEncounter } from "@/game/encounter";
-import { narrativeContext, resolveNarrative, STAT_STOP, visibleOptions, type NarrativeScenario } from "@/game/narrative";
+import { narrativeContext, resolveNarrative, visibleOptions, type NarrativeScenario } from "@/game/narrative";
 import { beginRun } from "@/game/run";
-import type { PlanetName, PlanetStats, Prince, Run } from "@/game/types";
+import type { PlanetName, Prince, Run } from "@/game/types";
 import { unlockedPlanets } from "@/game/unlocks";
 import { createStubPrince } from "./fixtures";
 
 export const BASE_PRINCE = createStubPrince();
-const BASE_RUN = beginRun(BASE_PRINCE.chart, 42, 64);
+const BASE_RUN = beginRun(42);
 export type Occupancy = "empty" | "favorable" | "adverse" | "neutral" | "balanced";
 export type Condition = "clean" | "injured" | "near combustion" | "one lit";
 
@@ -44,17 +44,11 @@ export function chartFor(scene: NarrativeScenario, occupancy: Occupancy) {
   };
 }
 
-/** `stopped` puts every stat of every planet at the stop, so no angle can take one. */
-export function stateFor(scene: NarrativeScenario, prince: Prince, condition: Condition, light: number, stopped = false) {
+export function stateFor(scene: NarrativeScenario, prince: Prince, condition: Condition, light: number) {
   const run: Run = { ...BASE_RUN, light, state: blankSideState(), gains: blankGains() };
-  if (stopped) for (const p of PLANETS) {
-    const stats = getEffectiveStatsFromPlacement(prince.chart.planets[p]);
-    for (const stat of Object.keys(stats) as (keyof PlanetStats)[]) run.gains[p][stat] = STAT_STOP - stats[stat];
-  }
-  const chart = runChart(prince.chart, run);
   const roster = unlockedPlanets(prince.numRelationalEncounters);
   for (const [i, p] of roster.entries()) {
-    const resolve = getEffectiveStatsFromPlacement(chart.planets[p]).resolve;
+    const resolve = getEffectiveStatsFromPlacement(prince.chart.planets[p]).resolve;
     run.state[p].tension = condition === "clean" ? 0
       : condition === "near combustion" ? resolve - 1
       : condition === "one lit" && i > 0 ? resolve
@@ -88,6 +82,6 @@ export function narrativeOutcomes(prince: Prince, run: Run, scene: NarrativeScen
   return visibleOptions(run, ctx, scene).flatMap(({ option, selections }) => selections.map((selection) => {
     const next = resolveNarrative(run, prince, scene, option.id, selection);
     if (!next) throw new Error(`Invalid narrative choice: ${scene.scenarioId}/${option.id}`);
-    return { option, selection, after: narrativeMeasures(prince, next) };
+    return { option, selection, joy: next.encounter?.kind === "narrative" && !!next.encounter.joy, after: narrativeMeasures(prince, next) };
   }));
 }

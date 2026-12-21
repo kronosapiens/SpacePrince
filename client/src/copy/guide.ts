@@ -1,4 +1,6 @@
+import { FORTUNE_BONUS } from "@/game/fortune";
 import type { PlanetName } from "@/game/types";
+import { CROSSING } from "./crossing";
 
 /** Guide copy — every player-facing word in the three guides
  *  (`RelationalGuide`, `MapGuide`, `NarrativeGuide`), gathered so the wording
@@ -10,19 +12,18 @@ import type { PlanetName } from "@/game/types";
  *  they are doing, and what the player's choice means. Say the plain thing
  *  first and attach the game's term to it second; never explain a term with
  *  another term of the game. The note on the Other's action states the
- *  amount of their move; no other note states an amount, since the screen
- *  shows its own numbers.
+ *  amount of their move. The note on the gold symbol explains the Fortune bonus.
  *  A chart is a person, and each planet on it is a part of that person. An
  *  encounter's ruler sets what generates Light there; the wording never says
  *  the Other wants something.
  *  One plain word per term (SCREENS.md §1.2): Damage wears down Health,
  *  what a planet has left; Heal restores it; a planet that runs out of
- *  Health combusts and goes dark.
+ *  Health goes dark.
  *  Casing per SCREENS.md §1.2: names capped — the actions Damage and Heal,
  *  the stats Damage and Healing, Health, Fortune, Light; verb forms (damage
  *  you, heals, healing the Other), substances and processes lowercase in prose.
  *  TermText accents Health, Fortune and Light, and in any case every form of
- *  damage and heal, aspect/aspects and combust/combusted.
+ *  damage and heal, plus aspect and aspects.
  *  A note runs two beats: the label names the thing, the body says what it is
  *  and what turns on it. A note is at most 30 words, label included
  *  (`tests/guide-copy.test.ts`).
@@ -53,7 +54,7 @@ export const GUIDE_COPY = {
     planet: {
       movePress: {
         label: "The other's action",
-        body: "Their {planet} intends to damage you, wearing down your Health. A planet that runs out of Health will Combust.",
+        body: "Their {planet} intends to damage you. At zero Health, your planet goes dark and cannot respond.",
       },
       moveEase: {
         label: "The other's action",
@@ -61,7 +62,7 @@ export const GUIDE_COPY = {
       },
       choose: {
         label: "Choose a planet to respond",
-        body: "Choose which planet receives their action and sends a response. The gray arc shows the planet's Health.",
+        body: `Your planet receives their action before responding. The gray arc shows Health. A planet with a gold symbol gains ${FORTUNE_BONUS} Damage and Healing.`,
       },
     },
     verb: {
@@ -71,7 +72,7 @@ export const GUIDE_COPY = {
       },
       aspects: {
         label: "The lines between planets",
-        body: "The lines are Aspects, which carry effects between planets. Green keeps the effect, red inverts, and angle dissipates.",
+        body: "Aspects carry effects between planets. Green keeps the effect and red reverses it. Planets in the same sign share the full effect.",
       },
       ruler: {
         label: "The ruling planet",
@@ -84,7 +85,7 @@ export const GUIDE_COPY = {
         Venus: "This encounter, Heal does, from any planet.",
         Mars: "This encounter, Damage does, from any planet.",
         Jupiter: "This turn, {yours} does, from any planet.",
-        Saturn: "This encounter, combusting any of their planets does.",
+        Saturn: "This encounter, you gain Light each time one of their planets goes dark.",
       } satisfies Record<PlanetName, string>,
     },
   },
@@ -95,14 +96,18 @@ export const GUIDE_COPY = {
     node: {
       here: {
         label: "You are here",
-        body: "You travel a map gathering Light.",
+        body: "Gather Light as you travel. Between maps, spend it at The Crossing to restore your planets’ Health.",
       },
       reachable: {
-        label: "Choose your next encounter",
+        label: "Choose your next stop",
         body: "The glowing circles are where you can go next. Choose one to see what it holds.",
       },
     },
     card: {
+      crossing: {
+        label: CROSSING.title,
+        body: "Spend Light to restore Health. You can also release one stat gain per planet for Light. At the last Crossing, release all gains.",
+      },
       kind: {
         label: "This encounter",
         body: "Relational encounters put you face-to-face with another, while narrative encounters put you inside a story.",
@@ -113,21 +118,57 @@ export const GUIDE_COPY = {
   narrative: {
     open: "Study this scene",
     close: "Close scene guide",
-    overview: {
-      label: "A narrative encounter",
-      body: "A scene in one of the twelve houses, the domains of a life. Here you may seek ease, repair, or growth.",
-    },
-    option: {
-      choose: {
-        label: "Choose your response",
-        body: "Choices may heal or revive planets, or increase their stats, in exchange for Light or Health.",
-      },
+    exchange: {
+      label: "Train your planets",
+      body: `Choose a response. Gold symbols save up to ${FORTUNE_BONUS} Health on fixed costs.`,
     },
     target: {
-      planet: {
-        label: "Choose a planet",
-        body: "This choice affects one planet only. Choose a planet, or click away to go back.",
+      label: "Choose a planet",
+      body: "Hover to preview the change. Gains last until you release them or the run ends.",
+    },
+    communication: {
+      first: {
+        label: "Choose a teacher",
+        body: "The teacher pays Health. It needs a higher stat than the planet it teaches.",
       },
+      second: {
+        label: "Choose a student",
+        body: "This planet gains the stat. Select the teacher again to change it.",
+      },
+    },
+    home: {
+      first: {
+        label: "The first planet",
+        body: "Both planets pay Health and gain max Health. Hover to see the first planet’s cost.",
+      },
+      second: {
+        label: "The second planet",
+        body: "Hover to compare both costs. Select the first planet again to change it.",
+      },
+    },
+    relationships: {
+      first: {
+        label: "The first planet",
+        body: "It gains Healing and must stay lit. Hover to see what it pays.",
+      },
+      second: {
+        label: "The second planet",
+        body: "It gains Damage. Hover to preview both costs. Select the first planet again to change it.",
+      },
+    },
+    transformation: {
+      first: {
+        label: "Choose a lit planet",
+        body: "It pays Health and gains max Health. A dark planet will give up Damage for it.",
+      },
+      second: {
+        label: "Choose a dark planet",
+        body: "It gives up Damage and stays dark. Select the first planet again to change it.",
+      },
+    },
+    ready: {
+      label: "Review your choice",
+      body: "Press Continue to confirm, or click away to start over.",
     },
   },
 } as const;

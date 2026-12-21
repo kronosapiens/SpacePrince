@@ -1,9 +1,13 @@
+import { IN_SECT_LUCK_BONUS } from "@/game/data";
+import { FORTUNE_BONUS, FORTUNE_SCALE } from "@/game/fortune";
+import { JOY_FORTUNE } from "@/game/narrative";
+
 /** Astral Codex copy — the glossary summoned from settings. One entry per
  *  term of art the player meets in play, grouped as the index shows them.
  *  Register: PRIMER.md "Voice" — spare, confident, unhurried; assumes no
  *  astrology; not a textbook. `paragraphs` give the traditional meaning,
  *  drawn from docs/research/ASTROLOGY.md (eras and attributions as it gives
- *  them) and, for affliction, testimony and combustion, from the common
+ *  them) and, for affliction and testimony, from the common
  *  traditional usage; `inPlay` appears only where the game really uses the
  *  concept, accurate to MECHANICS.md and client/src/game. Vocabulary per the
  *  copy/help.ts header: encounter / self / other; the names Damage, Heal,
@@ -45,7 +49,7 @@ export const CODEX: CodexGroup[] = [
           "To the ancients a planet was a wandering star — any light that moves against the fixed stars. Seven can be followed with the naked eye: the Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn. Babylon named them.",
           "Each is a way of acting — a will, a mood, a kind of force.",
         ],
-        inPlay: "Your planets are what you send. Each has its own Damage, Healing, Health and luck, set by its nature and lifted by its sign. They unlock one at a time, the Moon first.",
+        inPlay: `Your planets unlock one at a time, the Moon first. At each encounter, every lit planet you have unlocked rolls its Fortune out of ${FORTUNE_SCALE}. On a success its symbol turns gold. For this encounter it gains ${FORTUNE_BONUS} Damage and Healing, or saves up to ${FORTUNE_BONUS} on fixed Health costs in a house.`,
         see: ["natal-chart", "rulership", "sect"],
       },
       {
@@ -55,7 +59,7 @@ export const CODEX: CodexGroup[] = [
           "The band of sky the Sun, Moon and planets travel through, divided into twelve signs of 30° each, from Aries to Pisces. The 360° circle and the twelve signs come from Babylon.",
           "Its arithmetic is base sixty, which divides by 2, 3, 4, 5, 6, 10 and 12 — so halves, thirds and quarters of the sky come out whole. Western astrology fixes the zodiac to the seasons: 0° Aries is the spring equinox.",
         ],
-        inPlay: "The game's numbers use the same arithmetic. Stats are multiples of 12, aspects carry fractions of the circle, and odds are counted in sixtieths.",
+        inPlay: "The game's numbers use the same arithmetic. Stats are multiples of 12, aspects carry fractions of the circle, and Fortune measures a planet's chances against the whole circle.",
         see: ["element", "modality", "aspect"],
       },
       {
@@ -65,7 +69,7 @@ export const CODEX: CodexGroup[] = [
           "Houses divide a chart into twelve domains of life: self, resources, siblings, home, pleasure, labor, partners, death, far journeys, public standing, friends, and what is hidden. Where a planet falls is where it has its say.",
           "The first astrologers to use them, in the Hellenistic world, counted whole signs: the rising sign is the first house, the next sign the second, and so on around the wheel. Each of seven houses is also the joy of one planet — the place it rejoices in.",
         ],
-        inPlay: "Some stops on the map are houses. A house's place in the chart sets the choices it offers, and its joy planet adds one that reaches every planet, open only while that planet is at full Health.",
+        inPlay: `Each house offers a way to train your planets. Raising max Health makes room to heal at The Crossing. If the house’s joy planet is unlocked and at full Health on arrival, the planet you train also gains ${JOY_FORTUNE} Fortune.`,
         see: ["ascendant", "rulership", "dignity"],
       },
       {
@@ -90,7 +94,7 @@ export const CODEX: CodexGroup[] = [
           "Each sign belongs to one of four elements, three signs apiece, spaced evenly around the circle. Fire: Aries, Leo, Sagittarius. Earth: Taurus, Virgo, Capricorn. Air: Gemini, Libra, Aquarius. Water: Cancer, Scorpio, Pisces.",
           "The signs are older than the scheme laid over them. It became systematic in the 2nd century, when Ptolemy fitted astrology to Aristotle's physics of hot and cold, wet and dry.",
         ],
-        inPlay: "A planet's element lifts one stat: fire its Damage, water its Healing, earth its Health, air its luck.",
+        inPlay: "Fire adds 12 Damage, water adds 12 Healing, earth adds 12 Health and air adds 12 Fortune.",
         see: ["modality", "trine", "sextile"],
       },
       {
@@ -100,7 +104,7 @@ export const CODEX: CodexGroup[] = [
           "Each season holds three signs. Cardinal signs open it and begin things: Aries, Cancer, Libra, Capricorn. Fixed signs hold its middle and sustain: Taurus, Leo, Scorpio, Aquarius. Mutable signs close it and turn toward what comes next: Gemini, Virgo, Sagittarius, Pisces.",
           "A Greek innovation. The Babylonians had the twelve signs but not this seasonal logic, which works only because the zodiac is fixed to the solstices and equinoxes.",
         ],
-        inPlay: "A planet's modality lifts one stat: cardinal its Damage, mutable its Healing, fixed its Health. Modality never touches luck.",
+        inPlay: "Cardinal signs lift Damage, mutable signs lift Healing and fixed signs lift Health. Modality leaves Fortune unchanged.",
         see: ["element", "square"],
       },
     ],
@@ -124,7 +128,7 @@ export const CODEX: CodexGroup[] = [
         paragraphs: [
           "Two planets in one sign are conjunct. The tradition did not count this as an aspect: the planets do not behold each other across distance, they share a place. It called this co-presence — a fusion of their meanings, and the most powerful configuration of all.",
         ],
-        inPlay: "What lands on one conjunct planet reaches the other in full.",
+        inPlay: "What lands on one conjunct planet reaches the other in full, even if the first goes dark. One hit can take both to zero Health.",
         see: ["aspect"],
       },
       {
@@ -194,7 +198,7 @@ export const CODEX: CodexGroup[] = [
           "How well a planet can act from where it stands. In its own sign or its exaltation it is strong, like an official in their home jurisdiction; in the signs opposite those — detriment and fall — it is out of place, weakened or undermined.",
           "Medieval astrologers worked the idea into a full system of strengths and weaknesses.",
         ],
-        inPlay: "Dignity never changes the numbers in an encounter. In a house, your planets in its sign make the terms better or worse by their dignity: they move a Light cost, or the Damage a planet takes.",
+        inPlay: "In a house, a planet in that sign pays less Health in domicile or exaltation, and more in detriment or fall. This changes only that planet’s fixed Health costs.",
         see: ["domicile", "exaltation", "detriment", "fall"],
       },
       {
@@ -236,7 +240,7 @@ export const CODEX: CodexGroup[] = [
           "Charts divide into day and night, by whether the Sun was above the horizon at birth. The Sun, Jupiter and Saturn belong to the day; the Moon, Venus and Mars to the night; Mercury joins the day as a morning star and the night as an evening star. A planet of the chart's own sect acts more easily.",
           "Sect fell out of use for centuries, and was recovered by the traditional revival that began in the 1990s.",
         ],
-        inPlay: "A planet whose sect matches its chart's gains luck.",
+        inPlay: `A planet gains ${IN_SECT_LUCK_BONUS} Fortune when its sect matches its chart's.`,
         see: ["planet"],
       },
     ],
@@ -250,8 +254,8 @@ export const CODEX: CodexGroup[] = [
         paragraphs: [
           "A planet is afflicted when something harms it — the malefics Mars and Saturn, a hard aspect from them, or standing too near the Sun. An afflicted planet struggles to deliver what it signifies.",
         ],
-        inPlay: "Damage is drawn from this: a planet damages another, wearing down its Health. The arc around each planet shows its Health.",
-        see: ["testimony", "combustion"],
+        inPlay: "Damage wears down the Health shown by a planet’s arc. At zero Health the planet goes dark and cannot act.",
+        see: ["testimony"],
       },
       {
         id: "testimony",
@@ -259,17 +263,8 @@ export const CODEX: CodexGroup[] = [
         paragraphs: [
           "A planet testifies to a matter when it bears witness to it — aspecting it, ruling it, lending it strength. The more testimony a matter gathers, the surer its outcome.",
         ],
-        inPlay: "Heal is drawn from this: a planet heals another, restoring its Health. It defends a planet, but never brings back one that has combusted.",
-        see: ["affliction", "combustion"],
-      },
-      {
-        id: "combustion",
-        term: "Combustion",
-        paragraphs: [
-          "A planet too close to the Sun is combust — its light overwhelmed, unable to show itself or act. The tradition counted it among the worst conditions a planet could suffer.",
-        ],
-        inPlay: "A planet combusts when it runs out of Health, and goes dark. It can return between maps on a roll of its Fortune, or be called back in a house — at half Health.",
-        see: ["affliction", "testimony"],
+        inPlay: "In a relational encounter, Heal restores Health to a lit planet. Between maps, spend Light at The Crossing to restore a planet even from zero Health.",
+        see: ["affliction"],
       },
     ],
   },

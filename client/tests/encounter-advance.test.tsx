@@ -5,10 +5,8 @@ import { GameTest } from "./game-layout";
 import { useInfoCards } from "@/state/InfoCardContext";
 import { loadPrince, savePrince } from "@/state/prince";
 import { beginRelationalEncounter, beginNarrativeEncounter, encounterRuler } from "@/game/encounter";
-import { beginRun, enterNode, isOver } from "@/game/run";
+import { beginRun, isOver } from "@/game/run";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
-import { eligibleNext } from "@/game/map-gen";
-import { unlockedPlanets } from "@/game/unlocks";
 import { TIMINGS } from "@/svg/timings";
 import { playUISound } from "@/audio/engine";
 import { createStubPrince } from "./fixtures";
@@ -24,7 +22,6 @@ vi.mock("@/components/InfoCardHost", () => ({
   },
 }));
 
-const openingTiming = TIMINGS.necessity;
 let root: Root | null;
 let container: HTMLDivElement;
 beforeEach(() => {
@@ -50,7 +47,7 @@ afterEach(() => {
 
 function relational(turns = 1, count = 64) {
   const prince = createStubPrince({ numRelationalEncounters: count });
-  const run = beginRun(prince.chart, 42, count);
+  const run = beginRun(42);
   const encounter = beginRelationalEncounter({ run, opponentSeed: 99, lifetimeRelationalEncounterCount: count });
   encounter.sequence = Array.from({ length: turns }, () => "Moon");
   encounter.opponentActions = Array.from({ length: turns }, () => "Testimony");
@@ -60,34 +57,20 @@ function relational(turns = 1, count = 64) {
   prince.runs = [run];
   return { prince, run, encounter };
 }
-function entryWipe(count: number) {
-  const prince = createStubPrince({ numRelationalEncounters: count });
-  prince.chart.planets.Moon.base.luck = 0;
-  prince.chart.planets.Moon.buffs.luck = 0;
-  let run = beginRun(prince.chart, 42, count);
-  for (const planet of unlockedPlanets(count)) {
+function lastPlanet(count: number) {
+  const { prince, run, encounter } = relational(1, count);
+  for (const planet of encounter.roster) {
     run.state[planet].tension = getEffectiveStatsFromPlacement(prince.chart.planets[planet]).resolve;
   }
-  run.state.Moon.tension -= 6;
+  run.state.Moon.tension -= 1;
   run.light = 96;
-  const nodeId = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
-  run.map.rolledNodes[nodeId] = { kind: "relational", opponentSeed: 99 };
-  run = enterNode({ run, chart: prince.chart, nodeId, lifetimeRelationalEncounterCount: count });
-  const encounter = run.encounter!;
-  if (encounter.kind !== "relational") throw new Error("Expected a chart encounter");
-  expect(encounter).toMatchObject({ resolved: true, turnIndex: 0, log: [] });
-  expect(isOver(run, prince.chart, count)).toBe(true);
-  prince.runs = [run];
-  return { prince, run, encounter };
+  encounter.opponentActions[0] = "Affliction";
+  return prince;
 }
-function mount(prince: ReturnType<typeof createStubPrince>, settleOpening = true) {
+function mount(prince: ReturnType<typeof createStubPrince>) {
   savePrince(prince);
   act(() => root!.render(<GameTest path="/play" />));
   click(document.querySelector(".chorus-continue")!);
-  if (settleOpening && container.querySelector(".necessity-opening")) {
-    act(() => vi.runOnlyPendingTimers());
-    expect(container.querySelector(".necessity-opening")).toBeNull();
-  }
 }
 const get = (selector: string) => {
   const el = container.querySelector(selector);
@@ -99,7 +82,6 @@ const get = (selector: string) => {
 const dots = () => [...container.querySelectorAll(".turn-dot")].map((dot) =>
   dot.classList.contains("is-taken") ? "filled" : dot.classList.contains("is-current") ? "ringed" : "faint");
 const { planet: planetPage, verb: verbPage } = GUIDE_COPY.encounter;
-const optionPage = GUIDE_COPY.narrative.option;
 // The page's notes: the encounter's overview box is not one of them.
 const noteLabels = () =>
   [...document.querySelectorAll(".guide-note:not(.guide-overview) .guide-note-label")].map((el) => el.textContent);
@@ -121,32 +103,11 @@ function settle() {
 }
 
 describe("encounter advancement", () => {
-  it("plays both entry-wipe openings before clearing and lets an unlock rescue the run", () => {
-    const { prince, run, encounter } = entryWipe(31);
-    mount(prince, false);
-    const committed = structuredClone(run);
-    expect(container.querySelectorAll(".necessity-opening")).toHaveLength(2);
-    expect(dots()).toEqual(encounter.sequence.map(() => "faint"));
-    expect(container.querySelector(".relational-continue")).toBeNull();
-    expect(container.querySelector(".ps-action")).toBeNull();
-    expect(container.querySelector('[data-guide="incoming"]')).toBeNull();
-    click(get(".relational"));
-    expect(loadPrince()!.numRelationalEncounters).toBe(31);
-
-    // The Moon combusts as its amount lands, and its opening lasts until the rings clear.
-    const otherOpening = openingTiming.reveal + openingTiming.settle;
-    advanceTime(otherOpening);
-    expect(container.querySelector('[data-guide="chart-other"] .necessity-opening')).toBeNull();
-    expect(container.querySelector('[data-guide="chart-self"] .necessity-opening')).not.toBeNull();
-    act(() => root!.render(<GameTest path="/play" />));
-    expect(container.querySelector('[data-guide="chart-other"] .necessity-opening')).toBeNull();
-    click(get(".relational"));
-    advanceTime(openingTiming.reveal + TIMINGS.turn.combustRippleDuration - otherOpening - 1);
-    expect(container.querySelector(".relational-continue")).toBeNull();
-    expect(loadPrince()!.runs[0]).toEqual(committed);
-    advanceTime(1);
-    expect(container.querySelector(".necessity-opening")).toBeNull();
-    expect(dots()).toEqual(encounter.sequence.map(() => "faint"));
+  it("lets a newly unlocked planet rescue the run after the last planet goes dark", () => {
+    mount(lastPlanet(31));
+    commit();
+    settle();
+    expect(dots()).toEqual(["filled"]);
     expect(loadPrince()!.numRelationalEncounters).toBe(31);
     expect(container.querySelector("[data-card]")).toBeNull();
     advanceTime(TIMINGS.arrival.guide);
@@ -166,12 +127,10 @@ describe("encounter advancement", () => {
     expect(loadPrince()!.numRelationalEncounters).toBe(32);
   });
 
-  it("settles a fatal entry wipe immediately with reduced motion, clears it only once, and queues the run's star", () => {
-    vi.stubGlobal("matchMedia", () => ({ matches: true }));
-    const { prince, encounter } = entryWipe(64);
-    mount(prince, false);
-    expect(container.querySelector(".necessity-opening")).toBeNull();
-    expect(dots()).toEqual(encounter.sequence.map(() => "faint"));
+  it("clears a fatal turn only once and queues the run's star", () => {
+    mount(lastPlanet(64));
+    commit();
+    settle();
     expect(container.querySelector(".ps-action")).toBeNull();
     const leave = get(".relational-continue");
     act(() => {
@@ -191,18 +150,11 @@ describe("encounter advancement", () => {
     expect(loadPrince()!.numRelationalEncounters).toBe(65);
   });
 
-  it("opens a first encounter's guide a moment after its opening finishes, never during it", () => {
+  it("opens a first encounter's guide a moment after the chorus", () => {
     const { prince, run } = relational(2);
     run.mapsCompleted = 0;
-    mount(prince, false);
+    mount(prince);
     const guide = () => document.querySelector(".guide-overlay");
-    const opening = openingTiming.reveal + openingTiming.settle;
-    expect(opening).toBeGreaterThan(TIMINGS.arrival.guide);
-    advanceTime(opening - 1);
-    expect(container.querySelector(".necessity-opening")).not.toBeNull();
-    expect(guide()).toBeNull();
-    advanceTime(1);
-    expect(container.querySelector(".necessity-opening")).toBeNull();
     advanceTime(TIMINGS.arrival.guide - 1);
     expect(guide()).toBeNull();
     advanceTime(1);
@@ -297,8 +249,6 @@ describe("encounter advancement", () => {
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(false);
     expect(container.querySelector(".relational")).not.toBeNull();
     expect(container.querySelector(".relational-continue")).toBeNull();
-    expect(container.querySelector(".necessity-opening")).toBeNull();
-    expect(container.querySelector(".necessity-arc")).toBeNull();
     expect(loadPrince()!.runs[0]!.encounter).toMatchObject({ turnIndex: 1 });
     expect(dots()).toEqual(["filled", "ringed"]);
     expect(loadPrince()!.numRelationalEncounters).toBe(64);
@@ -319,42 +269,77 @@ describe("encounter advancement", () => {
     expect(loadPrince()!.numRelationalEncounters).toBe(65);
   });
 
-  it("takes a house choice with the guide open and drops the guide once it is made", () => {
-    const prince = createStubPrince();
-    const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
-    run.encounter = beginNarrativeEncounter({ run, house: 5, scenarioId: "house-05-scorpio" });
+  it("guides the teacher and student separately in the Third House", () => {
+    const prince = createStubPrince({ seed: 760 });
+    const run = beginRun(42);
+    run.encounter = beginNarrativeEncounter({ run, house: 3, scenarioId: "house-03-leo" });
     run.mapsCompleted = 1;
     prince.runs = [run];
     mount(prince);
+    vi.spyOn(get('[data-guide="wheel-self"]'), "getBoundingClientRect").mockReturnValue(new DOMRect(60, 128, 644, 644));
     click(get('[aria-label="Study this scene"]'));
-    expect(noteLabels()).toEqual([optionPage.choose.label]);
-    click(get('[data-guide="option-3"]'));
+    const hint = () => document.querySelector(".guide-overview .guide-note-label")?.textContent;
+    click(get('[data-guide="option-1"]'));
+    expect(hint()).toBe(GUIDE_COPY.narrative.communication.first.label);
+    click(get('[data-guide="planet-self-mercury"]'));
+    expect(hint()).toBe(GUIDE_COPY.narrative.communication.second.label);
+    click(get('[data-guide="planet-self-mars"]'));
+    click(get(".narrative-continue"));
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(true);
     expect(document.querySelector(".guide-overlay")).toBeNull();
     expect(container.querySelector('[aria-label="Study this scene"]')).toBeNull();
   });
 
-  it("keeps a house's scene after a choice and leaves on Continue once it has landed, without counting it", () => {
+  it("guides the Seventh House in order and returns to the map after one Continue", () => {
+    const prince = createStubPrince({ seed: 760 });
+    const run = beginRun(42);
+    run.encounter = beginNarrativeEncounter({ run, house: 7, scenarioId: "house-07-taurus" });
+    prince.runs = [run];
+    mount(prince);
+    // The overview sits between the chart and the scene. jsdom has no layout.
+    vi.spyOn(get('[data-guide="wheel-self"]'), "getBoundingClientRect").mockReturnValue(new DOMRect(60, 128, 644, 644));
+    advanceTime(TIMINGS.arrival.guide);
+    const guide = GUIDE_COPY.narrative;
+    const hint = () => document.querySelector(".guide-overview .guide-note-label")?.textContent;
+    expect(hint()).toBe(guide.exchange.label);
+    click(get('[data-guide="option-2"]'));
+    expect(hint()).toBe(guide.relationships.first.label);
+    expect(document.querySelectorAll(".guide-ring")).toHaveLength(7);
+    click(get('[data-guide="planet-self-mercury"]'));
+    expect(hint()).toBe(guide.relationships.second.label);
+    expect(document.querySelectorAll(".guide-ring")).toHaveLength(6);
+    expect(get(".narrative-continue").hasAttribute("disabled")).toBe(true);
+    click(get('[data-guide="planet-self-sun"]'));
+    expect(hint()).toBe(guide.ready.label);
+    expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(false);
+    click(get(".narrative-continue"));
+    expect(document.querySelector(".guide-overlay")).toBeNull();
+    advanceTime(TIMINGS.house.choice);
+    expect(container.querySelector('[data-screen="map"]')).not.toBeNull();
+    expect(loadPrince()!.runs[0]).toMatchObject({
+      encounter: null,
+      gains: { Mercury: { testimony: 12 }, Sun: { affliction: 12 } },
+      state: { Mercury: { tension: 12 }, Sun: { tension: 12 } },
+    });
+  });
+
+  it("keeps the scene until Leave resolves, without counting a relational encounter", () => {
     const prince = createStubPrince({ numRelationalEncounters: 31 });
-    const run = beginRun(prince.chart, 42, prince.numRelationalEncounters);
+    const run = beginRun(42);
     run.encounter = beginNarrativeEncounter({ run, house: 5, scenarioId: "house-05-scorpio" });
     run.mapsCompleted = 1;
     prince.runs = [run];
     mount(prince);
     const scene = get(".narrative-body p").textContent;
-    click(get('[data-guide="option-3"]'));
+    click(get('[data-guide="option-4"]'));
+    click(get(".narrative-continue"));
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(true);
     expect(get(".narrative-body p").textContent).toBe(scene);
-    expect(get('[data-guide="option-3"]').classList.contains("is-selected")).toBe(true);
+    expect(get('[data-guide="option-4"]').classList.contains("is-selected")).toBe(true);
     advanceTime(TIMINGS.house.choice - 1);
     expect(container.querySelector(".narrative-continue")).toBeNull();
-    advanceTime(1);
-    expect(document.activeElement).toBe(get(".narrative-continue"));
-    advanceTime(60_000);
-    click(get('[data-guide="option-3"]'));
-    click(get(".narrative"));
     expect(container.querySelector('[data-screen="map"]')).toBeNull();
-    click(get(".narrative-continue"));
+    advanceTime(1);
     expect(container.querySelector('[data-screen="map"]')).not.toBeNull();
     expect(loadPrince()!.runs[0]!.encounter).toBeNull();
     expect(loadPrince()!.runs[0]!.light).toBe(0);

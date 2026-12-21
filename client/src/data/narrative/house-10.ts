@@ -2,87 +2,99 @@ import type { HouseScenes } from "./shared";
 
 export const HOUSE_10_SCENES: HouseScenes = {
   Aries: {
-    text: "The first brick of the burned town's new hall has no name cut in it yet. \"Whoever lays it is first here and never first anywhere else,\" says the brickmaker.",
+    text: "There’s a crack in the ice, and half the runners are on the wrong side of it. Everyone turns to last year’s winner.",
     lines: {
-      revive: "Lay it, and send the builders for the one burned out.",
-      restore: "Lay the first brick and have your name cut in it.",
+      first: "Run the long way round with the news.",
+      second: "Rub the feeling back into frozen feet.",
+      third: "Break up the ice blocking the shallows.",
     },
   },
   Taurus: {
-    text: "The common has no warden, and the cattle are in the April sowing. A farmer holds out the staff: the warden keeps the common for life and may fence no field of their own.",
+    text: "The bull has come home with a thorn in his hoof. The others are happy to tell you how fond he is of you, from a distance.",
     lines: {
-      revive: "Take the staff, and lift the one the cattle knocked down.",
-      restore: "Accept the staff and drive the cattle out of the sowing.",
+      first: "Hold him steady for as long as it takes.",
+      second: "Dress the sore place on his hoof.",
+      third: "Tear out the thornbush by the roots.",
     },
   },
   Gemini: {
-    text: "Both mayors of the towns that share this bridge hold out the ribbon of their interpreter's post. Its wearer carries every word across and may never again take a side.",
+    text: "In this family you’re the one they ask to speak at a farewell. Today you have to say goodbye to your twin.",
     lines: {
-      revive: "Pin it on, and speak for the one nobody understands.",
-      restore: "Pin on the ribbon of the post.",
+      first: "Speak for as long as you can bear.",
+      second: "Tell the story that always comforts you both.",
+      third: "Say the words you know will break their heart.",
     },
   },
   Cancer: {
-    text: "The old woman who signals the bay's midsummer sailing has lost her voice. She holds out the brass whistle, whose bearer never leaves the quay with the boats again.",
+    text: "You’re the strongest swimmer here. The tide has left a young whale in a pool just a few strokes from the sea.",
     lines: {
-      revive: "Blow it, and send the boats for the one gone overboard.",
-      restore: "Blow the whistle from the end of the quay.",
+      first: "Stay in the water and hold it upright.",
+      second: "Soothe the scrapes along its side.",
+      third: "Break through the bank of sand.",
     },
   },
   Leo: {
-    text: "The reapers' harvest lord has run off to be married, and they hold out his straw crown. Whoever wears it sets the pace and stays in the field until the last sheaf is in.",
+    text: "The sun has asked you to take its place for a day. By noon you understand why it goes to bed so early in winter.",
     lines: {
-      revive: "Wear it so the reapers lift the one lying in the stubble.",
-      restore: "Wear the straw crown at the head of the line.",
+      first: "Keep shining till the last guest goes home.",
+      second: "Warm the ones who are shivering.",
+      third: "Burn through the storm clouds.",
     },
   },
   Virgo: {
-    text: "Too old for night calls, the midwife holds out her bag at the harvest supper. Carrying it means answering every knock and never sleeping away from the village again.",
+    text: "Your neighbor has shown everyone the little tree you saved. This morning you wake to a line of people holding pots.",
     lines: {
-      revive: "Take the bag, and go first to the one who cannot rise.",
-      restore: "Take the midwife's bag.",
+      first: "Tend the trees until the line is gone.",
+      second: "Bind up the broken stems.",
+      third: "Cut out the rot.",
     },
   },
   Libra: {
-    text: "The vintage market's scales need a keeper, under oath to weigh true and never to play at dice again. \"People stand up straighter when you pass,\" the magistrate says.",
+    text: "The two sides have asked you to settle their quarrel. Neither will sit down while the other is standing.",
     lines: {
-      revive: "Swear it for the one who fell, so they stand straighter too.",
-      restore: "Swear to weigh true.",
+      first: "Stand between them through the night.",
+      second: "Help each side find words for an apology.",
+      third: "Tell them exactly who was wrong.",
     },
   },
   Scorpio: {
-    text: "The marsh town's watch keeps the north wall by night, and its captain holds out a black cloak. \"Wear it,\" he says, \"and you see no more daylight than the wall does.\"",
+    text: "People come to you when they can’t bear to keep a secret any longer. Tonight someone brings you one of your own.",
     lines: {
-      revive: "Wear it, and send the watch for the one in the mud.",
-      restore: "Put on the cloak and climb the north wall.",
+      first: "Hear it through to the end.",
+      second: "Put the teller at ease.",
+      third: "Tear the story apart.",
     },
   },
   Sagittarius: {
-    text: "The village school has a new roof after the autumn gales, and a bell by the door. The first to ring it is the teacher until a village child can take over.",
+    text: "A kite is caught high in the thorn trees on the hill. The children have sent for you again.",
     lines: {
-      revive: "Ring it, and send the children for the one still missing.",
-      restore: "Ring the bell and call the children in.",
+      first: "Climb to the very top to fetch it.",
+      second: "Mend the scratches on the little climbers.",
+      third: "Shoot down the branch that holds it.",
     },
   },
   Capricorn: {
-    text: "The old woman who walks the boundary stones holds out her ash stick. \"Carry this and you live inside the stones for good,\" she says, \"and mind the one in the ditch.\"",
+    text: "When the path disappears under the snow, everyone falls in behind you. Even the one who taught you the way.",
     lines: {
-      revive: "Lead the walk, and stop first for the one in the ditch.",
-      restore: "Lead the walk with her stick in your hand.",
+      first: "Lead the climb without a rest.",
+      second: "Bind the blisters of those who follow.",
+      third: "Hack steps into the frozen slope.",
     },
   },
   Aquarius: {
-    text: "The council of a cold river town keeps one chair, empty since the new year, for whoever will oppose every decision for life. \"Somebody has to,\" the councillor says.",
+    text: "The fountain you built has frozen into a single, splendid tree. The neighbors would like a drink.",
     lines: {
-      revive: "Take the chair, and argue first for the one shouted down.",
-      restore: "Sit in the empty chair and disagree.",
+      first: "Carry water from the spring all day.",
+      second: "Thaw the roots with your hands.",
+      third: "Knock a hole in the trunk.",
     },
   },
   Pisces: {
-    text: "At winter's end the sanctuary by the fishpond takes a novice, who ties on the grey cord before the town. The cord means never again turning anyone away from the door.",
+    text: "You sing a child to sleep. When you turn around, a dozen parents are waiting.",
     lines: {
-      revive: "Tie it on for the one who fell, and open the door.",
-      restore: "Tie on the grey cord and keep the door.",
+      first: "Sing till the last pair of eyes closes.",
+      second: "Soothe the child with the aching ear.",
+      third: "Scare the monsters out from under the beds.",
     },
   },
 };

@@ -1,21 +1,20 @@
 # House matrix
 
-A reference for writing Space Prince's narrative encounters across all twelve houses.
-Topical sources consulted on 2026-09-07; house geometry added on 2026-10-07.
-Use alongside the [planet and sign matrix](PLANET_MATRIX.md), the [scene guide](SCENES.md), and the [house rules](../mechanics/ENCOUNTERS.md).
-The [house and planet matrix](HOUSE_PLANET_MATRIX.md) develops all 84 placements into wants and possible expressions.
+Use this reference to find a human experience for a [house encounter](SCENES.md).
+[Writing Space Prince](README.md) guides the setting, motives, and voice.
 
 ## Using this reference
 
-**Source notes** summarize the linked readings; **editorial direction, stakes, and game fit** are original writing material.
-The current scenes live in the [house modules](../../client/src/data/narrative).
-Choose a house's human situation first, then use the planetary reference to shape the voice of a joy line.
-The house should remain recognizable when its heading is removed.
-The [houses reference](../mechanics/HOUSES.md) groups what each house fixes, what the chart supplies, and what the run supplies.
+The source notes summarize the linked readings on house topics (September 2026) and geometry (October 2026).
+The questions, stakes, and examples are our interpretations for the game.
 
-Houses, signs, and planets have distinct jobs in this reference: situation, manner, and agency.
-This is our authoring convention, informed by the distinction discussed in [The Astrology Podcast, episode 231, opening discussion of houses and signs](https://theastrologypodcast.com/transcripts/ep-231-transcript-significations-of-the-twelve-houses-part-1-houses-1-6/).
-Do not construct a house by simply transferring the corresponding sign's personality traits.
+Choose something that matters to someone in the scene.
+Try reading it without its house heading.
+A gift can be about having enough in II, the pleasure of making it in V, or knowing someone thought of you in XI.
+
+The [sign](../research/SIGN_NOTES.md) gives the situation a particular expression.
+The [house and planet matrix](HOUSE_PLANET_MATRIX.md) suggests motives to explore.
+Treat the house and the sign separately, following the [opening discussion of houses and signs in The Astrology Podcast, episode 231](https://theastrologypodcast.com/transcripts/ep-231-transcript-significations-of-the-twelve-houses-part-1-houses-1-6/).
 
 ## Sources used
 
@@ -40,27 +39,14 @@ These are astrological interpretations used as literary material, not claims abo
 
 ## House structure
 
-This reference is indexed by **House number**.
-Topics, diurnal position, angularity, relationship to the Ascendant, favorability, joy assignment, and fixed game ruler are all attributes of that House.
-Selecting VI therefore selects its cadency, aversion, Mars joy, and Mercury game ruler together; those attributes do not vary independently across charts.
-The chart determines which Sign and Planets are associated with VI, and run state determines their current condition.
+A house has a fixed relationship to the Ascendant.
+The Prince’s chart determines its sign and occupants.
+The table below gives the traditional geometry alongside the names and questions used in the game.
 
-**Historical basis:** angularity distinguishes angular, succedent, and cadent houses by their position relative to the four angles.
-It concerns potency, separately from favorability.
-Firmicus distinguishes the angles, the other favorable places III/V/IX/XI, and the averse places II/VI/VIII/XII; his treatment also allows qualifications and exceptions.
-The table below records the fixed whole-sign relationships, not aspects from planets elsewhere in an individual chart.
-
-**Game interpretation:** distinguish the uses of these House attributes when composing its situation:
-
-- **Angularity:** where authority lies, what the Prince can directly affect, and what conditions the Prince's agency.
-  It supplies narrative emphasis, with no automatic economic multiplier.
-- **Favorability:** the house's place among the angles, the favorable places, and the averse places, which decides its exchange ([house rules](../mechanics/ENCOUNTERS.md#1-places-and-exchanges)).
-  It does not assign an emotional mood.
-
-The applications below are revisable writing directions, not further historical claims.
-Every scene in a house is a version of one situation, set by its exchange ([scene guide](SCENES.md#the-house-fixes-the-situation)); the entries below inform how it is written.
-Dignity comes from the Planet–Sign pairing; joy availability combines the House's joy assignment with that Planet's current condition, as the [house rules](../mechanics/ENCOUNTERS.md#4-the-joy-option) describe.
-Additional aspects from planets elsewhere and precise distance from an angle are deferred.
+The historical sources distinguish a house’s potency from its favorability.
+[The astrology notes](../research/ASTROLOGY.md#favorable-and-unfavorable-houses) explain the classifications and exceptions.
+These can suggest who has a say in a situation.
+Let the people in it set the mood and the [house offers](SCENES.md#the-house-and-the-choice) guide the decision.
 
 ## Game correspondences
 
@@ -85,8 +71,7 @@ The First contains the Ascendant and is the origin of these relationships, rathe
 | [XI](#xi--friendship) | Friendship | Succedent | Sextile | Jupiter | Saturn | What becomes possible because others want it too? |
 | [XII](#xii--the-hidden) | The Hidden | Cadent | Aversion | Saturn | Jupiter | What remains of a life that others cannot see? |
 
-A joy planet's option applying its house's exchange to every planet is the game's adaptation, not a claim that all traditions interpret joy this way.
-Its conditions are in the [house rules](../mechanics/ENCOUNTERS.md#4-the-joy-option).
+The [scene guide](SCENES.md#the-planets) explains how to write for different planets in the same house.
 
 ## I — Self
 
@@ -96,12 +81,13 @@ Its conditions are in the [house rules](../mechanics/ENCOUNTERS.md#4-the-joy-opt
 - [Houlding, First House](https://www.skyscript.co.uk/1.html): bodily life and vitality, personal expression, and the person initiating an encounter; Mercury's joy.
 - [Cafe Astrology, First House](https://cafeastrology.com/houses.html): self-image and the first response to experience.
 
-**Editorial direction:** make the Prince present as a particular person, with a body and a manner of self-introduction.
-Let the Prince's own gesture establish the terms on which the Prince is met.
-**Stakes:** being recognized; choosing how to appear; admitting that a once-familiar image no longer fits.
+**For the scene**
 
-**Game fit:** An angle: a planet comes back, or is restored in full, by giving up max Health; with Mercury present, every planet that needs it can.
-Keep the attention on embodied identity; the Tenth concerns what an audience makes of it.
+What can someone tell about you before you speak?
+In I a gesture can introduce you.
+In X the same gesture might show what others have come to expect of you.
+
+A child puts a hand beside yours and tries to make the same shadow.
 
 ## II — Livelihood
 
@@ -111,12 +97,13 @@ Keep the attention on embodied identity; the Tenth concerns what an audience mak
 - [Houlding, Second House](https://www.skyscript.co.uk/2.html): income, goods, material support, and losses; movable possessions are distinguished from Fourth-house land and buildings.
 - [Cafe Astrology, Second House](https://cafeastrology.com/houses.html): security and value expressed through resources.
 
-**Editorial direction:** put a usable resource within reach and make the effort of securing it tangible.
-A seller's terms can constrain acquisition while leaving a meaningful choice about what to keep available.
-**Stakes:** enough for today; reserves for scarcity; accepting a smaller return that leaves strength intact.
+**For the scene**
 
-**Game fit:** An averse place: a planet takes tension and gains Healing, or Light is expended to be spared.
-The central question is sufficiency, not whether wanting money reveals a moral flaw.
+Put something useful within reach.
+What counts as enough today, and what might you want to have kept by morning?
+
+A friend offers you as many figs as you can carry.
+The ripe ones will hardly last the walk home.
 
 ## III — Communication
 
@@ -126,12 +113,14 @@ The central question is sufficiency, not whether wanting money reveals a moral f
 - [Houlding, Third House](https://www.skyscript.co.uk/3.html): relatives and neighbors, repeated short journeys, letters, messengers, and reports; the Moon's joy.
 - [Cafe Astrology, Third House](https://cafeastrology.com/houses.html): everyday learning and exchanges with nearby people.
 
-**Editorial direction:** give a familiar connection a small interruption that can be resolved here.
-Help can arrive through an exchange whose completion depends on another person.
-**Stakes:** being understood by someone close; preserving an ordinary exchange; discovering how much was carried by a daily habit.
+**For the scene**
 
-**Game fit:** A favorable place: Light is expended to restore a planet, or the Prince leaves; with the Moon present, every lit planet can be restored.
-Keep journeys close and relationships specific; the Ninth asks what distance changes.
+Let something pass between people who know one another.
+It might be a familiar signal, a word that somebody has been waiting for, or a skill shared in an afternoon.
+
+Keep the distance small enough for an answer.
+
+A brother is trying to teach his sister the call they used to hear from the other side of the river.
 
 ## IV — Home
 
@@ -144,12 +133,13 @@ Keep journeys close and relationships specific; the Ninth asks what distance cha
 **Difference to preserve:** Cafe Astrology associates the Fourth with the maternal parent, unlike Houlding's paternal emphasis.
 Write the actual household relationship without treating either assignment as universal.
 
-**Editorial direction:** make shelter carry a history, including histories the Prince did not choose.
-Establish who can set the household terms; the authority can be intimate and private.
-**Stakes:** belonging without explanation; accepting inherited care; deciding what remains when a household ends.
+**For the scene**
 
-**Game fit:** An angle: a planet comes back, or is restored in full, by giving up Healing.
-Coming back here is the game's fantasy of being welcomed home, not a sourced promise about this house.
+Give a place a history that matters to the people in it.
+Who belongs here, who knows where things go, and who makes room for someone else?
+
+The mark you made to show how tall you were is still there.
+Somebody smaller has added a line beneath it.
 
 ## V — Creativity
 
@@ -163,12 +153,13 @@ Coming back here is the game's fantasy of being welcomed home, not a sourced pro
 Coppock's discussion extends creative activity beyond making art.
 Our scenes should leave room for play, affection, and participation alongside craft.
 
-**Editorial direction:** let making or enjoying something matter before it becomes useful or impressive.
-Give the Prince room to sustain an occasion, join in, or enjoy what others have made.
-**Stakes:** showing an imperfect creation; making someone delighted; joining in without needing to excel.
+**For the scene**
 
-**Game fit:** A favorable place: Light is expended to restore a planet, or the Prince leaves; with Venus present, every lit planet can be restored.
-Keep public rank for the Tenth and shared civic aims for the Eleventh.
+Let making or enjoying something matter for its own sake.
+Leave room for someone to join in while still learning.
+
+A friend teaches you a dance.
+She keeps the step you got wrong.
 
 ## VI — Labor
 
@@ -181,11 +172,13 @@ Keep public rank for the Tenth and shared civic aims for the Eleventh.
 **Difference to preserve:** Houlding emphasizes hardship and dependency; Cafe Astrology also allows satisfaction in useful daily work.
 Service need not be humiliating, and illness need not become a lesson about character.
 
-**Editorial direction:** show the conditions of necessary work and who has the power to change them.
-A limited say over the task can still leave meaningful choices about method, effort, or care.
-**Stakes:** finishing without exhaustion; receiving care while work remains; refusing an unreasonable demand.
+**For the scene**
 
-**Game fit:** An averse place: a planet takes tension and gains Damage, or Light is expended to be spared; with Mars present, every lit planet can take on the work.
+Show who does the necessary work and how much of it remains.
+Someone might enjoy the effort, need a rest, or have good reason to refuse.
+
+After a night of rain, everyone is carrying wet blankets out into the sun.
+The children are bringing them back in.
 
 ## VII — Relationships
 
@@ -195,12 +188,13 @@ A limited say over the task can still leave meaningful choices about method, eff
 - [Houlding, Seventh House](https://www.skyscript.co.uk/7.html): spouses, business partners, contracts, negotiations, and openly opposed parties.
 - [Cafe Astrology, Seventh House](https://cafeastrology.com/houses.html): compromise and interdependence in one-to-one relationships.
 
-**Editorial direction:** place another person's stated needs across from the Prince's own.
-Make each party capable of changing the immediate agreement.
-**Stakes:** accepting help without surrendering agency; negotiating a fair share; remaining in relation through disagreement.
+**For the scene**
 
-**Game fit:** An angle: a planet comes back, or is restored in full, by giving up Damage.
-The other person's position should be intelligible even when it inconveniences the player.
+Give both people a say in what happens between them.
+The other person’s wishes should be understandable even when they inconvenience the Prince.
+
+Two friends who have always raced one another begin to run at different speeds.
+What happens to the pleasure of having an equal?
 
 ## VIII — Transformation
 
@@ -213,12 +207,13 @@ The other person's position should be intelligible even when it inconveniences t
 **Difference to preserve:** Houlding cautions against making death and loss automatically signify beneficial growth.
 Our title “Transformation” should leave space for a loss that remains a loss.
 
-**Editorial direction:** make the transfer or ending concrete before giving it a symbolic meaning.
-An ending can leave the Prince a choice about what to accept or relinquish even when the Prince cannot reverse it.
-**Stakes:** accepting what a death leaves behind; separating an inheritance from its burden; wanting a particular presence returned.
+**For the scene**
 
-**Game fit:** An averse place: a planet takes tension and gains Fortune, or Light is expended to be spared.
-Keep debts inside an immediate settlement; later obligations require mechanics the game does not have.
+Make clear what ended and what it left behind.
+Receiving something and wanting its owner back can be part of the same experience.
+
+Every spring your father would wake you before dawn to hear the first birds.
+This year you wake at the usual hour, quite on your own.
 
 ## IX — Pilgrimage
 
@@ -228,12 +223,13 @@ Keep debts inside an immediate settlement; later obligations require mechanics t
 - [Houlding, Ninth House](https://www.skyscript.co.uk/9.html): pilgrimage, foreign places, religious practice, study, books, dreams, and divination; the Sun's joy.
 - [Cafe Astrology, Ninth House](https://cafeastrology.com/houses.html): belief and meaning sought beyond familiar experience.
 
-**Editorial direction:** let a distant place or practice resist the Prince's existing account of the world.
-Guidance can be readily available while authority over the unfamiliar setting belongs to others.
-**Stakes:** being willing to learn; testing a conviction; taking part before fully understanding.
+**For the scene**
 
-**Game fit:** A favorable place: Light is expended to restore a planet, or the Prince leaves; with the Sun present, every lit planet can be restored.
-Give a teacher a subject and an observance an action; avoid interchangeable pronouncements of wisdom.
+Let distance change the terms of an ordinary experience.
+What is it like to be a beginner again?
+
+After a long journey you find a place where everyone knows the way by the sound of the water.
+You can hear only one stream.
 
 ## X — Achievement
 
@@ -246,12 +242,13 @@ Give a teacher a subject and an observance an action; avoid interchangeable pron
 **Difference to preserve:** Houlding associates the Tenth with the mother; Cafe Astrology gives it a paternal emphasis.
 Neither assignment is needed to write public responsibility.
 
-**Editorial direction:** show what becomes visible when work acquires a name, a title, or an audience.
-Establish whose decision has public force and how the Prince can exercise or answer it.
-**Stakes:** receiving deserved recognition; accepting scrutiny; choosing the scale of an undertaking.
+**For the scene**
 
-**Game fit:** An angle: a planet comes back, or is restored in full, by giving up Fortune.
-Honor can be welcome and deserved without requiring a warning about vanity.
+Show the moment when something you do well becomes something others count on you to do.
+Recognition can be welcome, embarrassing, or both.
+
+You sing a child to sleep.
+When you turn around, a dozen parents are waiting.
 
 ## XI — Friendship
 
@@ -261,12 +258,13 @@ Honor can be welcome and deserved without requiring a warning about vanity.
 - [Houlding, Eleventh House](https://www.skyscript.co.uk/11.html): friends, supporters, benefactors, encouragement, and hopes; Jupiter's joy.
 - [Cafe Astrology, Eleventh House](https://cafeastrology.com/houses.html): groups and the aims people hold in common.
 
-**Editorial direction:** allow support to arrive because someone remembers, welcomes, or shares a purpose with the Prince.
-Give that backing a concrete use in the present undertaking.
-**Stakes:** accepting generosity; having a place in an undertaking; discovering that help need not be purchased.
+**For the scene**
 
-**Game fit:** A favorable place: Light is expended to restore a planet, or the Prince leaves; with Jupiter present, every lit planet can be restored.
-Do not conceal a future debt inside generosity when the game records none.
+Make help useful to someone here and now.
+A gift can be freely given, and accepting it can still take some doing.
+
+On a windy ridge your friends walk close together with the weakest in the middle.
+They make a space there for you.
 
 ## XII — The Hidden
 
@@ -281,22 +279,10 @@ Surtees includes attending to others' suffering; Coppock compares monastic and p
 Brennan includes hidden enemies, while Coppock prefers locating enemies in the Sixth and emphasizing self-undoing here.
 These are attributed differences, not a combined universal definition.
 
-**Editorial direction:** put a particular life behind the concealment, and establish who controls access to it.
-The Prince can change a bounded part of the situation without acquiring power over the whole confinement.
-**Stakes:** being remembered after exclusion; keeping company with an absence; limiting how much sorrow one takes on.
+**For the scene**
 
-**Game fit:** An averse place: a planet takes tension and gains max Health, or Light is expended to be spared; with Saturn present, every lit planet can do the same.
-Tie burdens to the specific action or obstacle, leaving room for wanted solitude and relief.
+Give solitude a particular shape.
+Who chose it, who can interrupt it, and what would company mean?
 
-## Applying the matrix to a scene
-
-The [scene guide](SCENES.md) gives the format and the situation every scene in a house shares.
-A scene supplies only words; its options and amounts come from its house's row in the [house rules](../mechanics/ENCOUNTERS.md#2-the-twelve-houses).
-
-1. Read the house's source notes and choose one specific human stake that fits its situation.
-2. Establish it through a person, place, or object the player can picture.
-3. For a joy line, use [HOUSE_PLANET_MATRIX.md](HOUSE_PLANET_MATRIX.md) for the joy planet's want in the house and [PLANET_MATRIX.md](PLANET_MATRIX.md) for its voice.
-4. Read the setting without its house heading and check that its situation still carries the intended meaning.
-
-Avoid promises of future rewards, tracked relationships, persistent possessions, or random wagers.
-An encounter can end in delight, irritation, relief, or an unresolved feeling; it does not need to announce a lesson.
+Someone has come a long way to sit where no one can see them.
+From where you sit, you can just see their feet.

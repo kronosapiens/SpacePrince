@@ -2,87 +2,87 @@ import type { HouseScenes } from "./shared";
 
 export const HOUSE_02_SCENES: HouseScenes = {
   Aries: {
-    text: "On the new year's first morning the hens are laying again, and the boy who keeps them hands you an egg. His basket is nearly empty, and the line behind you is not.",
+    text: "Each spring the first thunder cracks the sky and a shower of sparks falls into the grass. You could keep a fire going for days.",
     lines: {
-      take: "Hand your egg to the last one in line.",
-      spare: "Keep your egg as he turns the late ones away.",
+      first: "Gather an armful of dry grass for kindling.",
+      second: "Trade your red scarf for a bundle of wood.",
     },
   },
   Taurus: {
-    text: "The dairywoman in the low cottage shares out what the new calf leaves, filling your cup to the brim. Her children each get a finger's depth, and watch yours.",
+    text: "A friend offers you as many figs as you can carry. The ripe ones will hardly last the walk home.",
     lines: {
-      take: "Pour your cup out among the children.",
-      spare: "Drink your full cup with the children looking on.",
+      first: "Fill your pockets with the firm ones.",
+      second: "Buy a basket and fill it to the brim.",
     },
   },
   Gemini: {
-    text: "\"Whoever asked first,\" says one twin at the crossroads inn, and the other, \"Whoever's legs are worse.\" They have promised the last bed to you and to an old tinker.",
+    text: "Your twin has sewn a pocket inside a pocket. “I can do yours too, if you have any cloth to spare.”",
     lines: {
-      take: "Give the tinker the bed and sleep in the hayloft.",
-      spare: "Go up to the bed and leave the tinker the hayloft.",
+      first: "Give up a cuff for a little pocket.",
+      second: "Give up both sleeves for a pair of deep ones.",
     },
   },
   Cancer: {
-    text: "A grandmother on the quay makes you a heap of the thin catch as big as the sailmaker's, and he has a houseful. \"Whoever eats with us is family,\" she says, \"for today.\"",
+    text: "The tide leaves a silver line of fish on the shore. The gulls have already started breakfast.",
     lines: {
-      take: "Push your heap over onto the sailmaker's.",
-      spare: "Carry your heap away past the sailmaker's door.",
+      first: "Take a few home for supper.",
+      second: "Buy salt and put away a week’s supply.",
     },
   },
   Leo: {
-    text: "In the noon heat the only rock for a day's walk shades half the caravan, and the master waves you into it. \"Guests in the shade,\" he declares, \"and drivers in the sun.\"",
+    text: "Here the sun shines so fiercely you can put some by for winter. Your host offers you an empty shell.",
     lines: {
-      take: "Send a driver into the shade in your place.",
-      spare: "Stay in the deep shade with the drivers in the sun.",
+      first: "Fill the shell with sunshine.",
+      second: "Trade your gold ring for a jar and fill it.",
     },
   },
   Virgo: {
-    text: "After a poor threshing the steward's book gives each name a measure of flour, yours too. She will not add the shepherd's family who came down from the hills too late.",
+    text: "The last plums are falling faster than you can eat them. A neighbor lets you use the sunny half of the roof.",
     lines: {
-      take: "Ask her to give your measure to the shepherd's family.",
-      spare: "Take your measure with the shepherds at the door.",
+      first: "Dry a row of plums along the edge.",
+      second: "Rent the other half and cover the roof.",
     },
   },
   Libra: {
-    text: "With the grapes in, the owner weighs the gleanings on a brass scale, the same for each picker and for you. A picker with her children at the gate watches the pans settle.",
+    text: "You help a stranger gather olives and come away with a small jar of oil. They look longingly at the honey in your bag.",
     lines: {
-      take: "Tip your share into the picker's basket.",
-      spare: "Fill your own basket and walk out past the gate.",
+      first: "Wrap the jar carefully for the journey.",
+      second: "Trade the honey for a second jar.",
     },
   },
   Scorpio: {
-    text: "In her cellar a woman in a heavy cloak fills your hands from a barrel of apples under sacking. The family upstairs, living on turnip tops, knows nothing of it.",
+    text: "A friend shows you where the blackberries grow behind a wall of thorns. You agree to keep the place a secret.",
     lines: {
-      take: "Leave the apples and go up hungry.",
-      spare: "Eat your fill and say nothing upstairs.",
+      first: "Pick a handful for the walk home.",
+      second: "Trade your scarf for gloves and fill a pail.",
     },
   },
   Sagittarius: {
-    text: "By midnight the drovers' fire, burned freely at dusk, warms only a tight ring of sleepers. The head drover keeps you a place in it, and the youngest gets the wind.",
+    text: "Beyond this hill the next spring is a long walk away. Your companion has a spare water bag and a weakness for sweet things.",
     lines: {
-      take: "Swap places with the youngest and sleep in the wind.",
-      spare: "Sleep in the ring and leave the youngest to the wind.",
+      first: "Go down and fill your own bag.",
+      second: "Trade your last dates for the spare bag.",
     },
   },
   Capricorn: {
-    text: "\"The road is colder than my workshop,\" the old cobbler says, and sets his last pair of boots before you. His apprentice has been barefoot since the first snow.",
+    text: "The first snow catches you with holes in both shoes. A neighbor offers you whatever you can use from a pile of scraps.",
     lines: {
-      take: "Set the boots by the apprentice's bare feet.",
-      spare: "Lace the boots on in front of the apprentice.",
+      first: "Cut a pair of thin soles for the road.",
+      second: "Pay for thick leather and cut two pairs.",
     },
   },
   Aquarius: {
-    text: "At the year's turning feast the cupbearer pours hot cider down the long table in order from the head, where you sit. The tilted urn will be dry well before the far end.",
+    text: "The sky promises rain tonight for the first time in months. You have a bowl and a very thirsty garden.",
     lines: {
-      take: "Pass your cup down to the far end.",
-      spare: "Empty your cup and let the urn run dry.",
+      first: "Set the bowl under the eaves.",
+      second: "Buy a deep tub to catch the runoff.",
     },
   },
   Pisces: {
-    text: "The thaw has flooded the meadow, and the ferryman's boat is full with you in it. A woman with a goose under each arm is still on the bank, and he waits to see who moves.",
+    text: "At dawn you can scoop dreams from the shallows. They keep well in salt water, and you have a long way to go.",
     lines: {
-      take: "Climb out and help the woman with the geese aboard.",
-      spare: "Keep your seat and let him push off.",
+      first: "Bottle one dream for a lonely night.",
+      second: "Spend your last pearl on a flask for two.",
     },
   },
 };

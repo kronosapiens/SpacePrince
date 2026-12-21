@@ -1,31 +1,26 @@
 # House and planet matrix
 
 A researched authoring reference for all 84 combinations of seven planets and twelve houses in Space Prince.
-Each entry gives the Prince a central want, two possible expressions, and a link to the source reasoning.
-The [house reference](HOUSE_MATRIX.md) supplies situations and their structural character; the [planet and sign reference](PLANET_MATRIX.md) supplies planetary domains and ways of expressing them.
+Each entry explores one possible want, two ways it could find expression, and the source reasoning behind it.
+Use it alongside [Writing Space Prince](README.md#what-the-prince-might-want).
 
 Houses: [I Self](#i-self) · [II Livelihood](#ii-livelihood) · [III Communication](#iii-communication) · [IV Home](#iv-home) · [V Creativity](#v-creativity) · [VI Labor](#vi-labor) · [VII Relationships](#vii-relationships) · [VIII Transformation](#viii-transformation) · [IX Pilgrimage](#ix-pilgrimage) · [X Achievement](#x-achievement) · [XI Friendship](#xi-friendship) · [XII The Hidden](#xii-the-hidden).
 
 ## Reading the entries
 
-The house supplies the situation; the planet supplies a concern or form of agency; the sign shapes its expression.
-This matrix is indexed by **House + Planet**; the Prince's natal chart determines which of its 84 pairings are occupied.
-Each house introduction includes its [fixed House attributes](HOUSE_MATRIX.md#house-structure), such as angularity and favorability, once for all seven entries.
-The occupant's Sign supplies expression through the separate Planet–Sign reference, and that pairing also determines dignity.
-The [houses reference](../mechanics/HOUSES.md#2-what-the-chart-supplies) describes how the chart puts planets in a house, and the [house rules](../mechanics/ENCOUNTERS.md#5-planets-in-the-house) how their dignity changes its terms; scenes do not mention them.
-The Prince takes the action and can want pleasure, company, power, possession, recognition, relief, or an answer without becoming an example of good conduct.
-The [drives guidance](DRIVES.md) distinguishes the Prince's motives from the player's experience.
-Its vocabulary remains provisional; the entries do not allocate each planet a single drive or require every scene to end in growth.
+Read “you want” as “what if you wanted?”
+**Dynamic** suggests what might matter to the Prince in this house.
+**Expressions** show how different impulses might grow from that concern.
+Both are writing exercises.
 
-[You are the Prince](../intent.md#the-prince), so the entries speak in the second person: the Prince is you in the fiction, and the player is you at the table.
-**Dynamic** states what matters to the Prince here.
-**Expressions** offer different possibilities, not fixed personalities or opposite moral outcomes.
-Both are original game adaptations.
-A scene can end with uncomplicated enjoyment, an unresolved feeling, or a refusal.
+For a [house scene](SCENES.md#the-planets), try two planets in the same house.
+Look for an action a player could take for either reason.
+Keep the motive open and the action specific.
+The scene has to work even when the house is empty.
 
-Occupancy refers to the Prince's own chart, separately from the house's fixed ruler and planetary joy.
-The fixed ruler supplies the encounter's color and musical identity; a joy is a separate affinity.
-Under whole-sign houses, planets sharing a house also share its sign.
+The [house reference](HOUSE_MATRIX.md) supplies the situation and the [planet and sign reference](PLANET_MATRIX.md) explores ways a planet can express itself.
+The [Prince’s chart](../mechanics/HOUSES.md#2-what-the-chart-supplies) determines which planets occupy each house.
+Occupancy, the fixed ruler, and planetary Joy play different roles in the game.
 
 ## Source basis
 
@@ -741,11 +736,3 @@ The observance permits hope; it does not reconcile modern protection claims with
 
 **Basis:** [Saturn research, XII](../research/HOUSE_PLANET_SATURN_NOTES.md#xii--the-hidden).
 This dynamic combines Houlding's house account with Saturnian restraint; it is an original synthesis, not a direct placement claim.
-
-## Using the research
-
-Use an entry for a joy line: the joy planet's want in its house, with the sign reference shaping its voice.
-The entries are starting points for new scenes, not a requirement to offer the same two responses.
-Compare neighboring entries when the planet or house could be swapped without changing the scene's reason for existing.
-
-The research informs the writing only; it does not change the [houses' options](../../client/src/data/houses.ts) or the [narrative resolver](../../client/src/game/narrative.ts).

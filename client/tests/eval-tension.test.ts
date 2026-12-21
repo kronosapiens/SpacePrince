@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getScenario } from "@/data/narrative-scenarios";
 import { playEncounter, snapshot, type PlayContext, type Policy, type Step } from "@/eval/play";
 import { runChart } from "@/game/chart";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
@@ -13,7 +12,7 @@ import { createStubPrince } from "./fixtures";
 const policy: Policy = {
   route: (_play, _run, ids) => ids[0]!,
   relational: () => ({ planet: "Moon", verb: "Testimony" }),
-  narrative: () => ({ optionId: "restore", selection: { chosen: "Venus" } }),
+  narrative: () => ({ optionId: "second", selection: { chosen: "Venus" } }),
 };
 const context = (prince: Prince): PlayContext => ({ prince, policy,
   trial: { chartSeed: 7, gameSeed: 2, strategy: "random", strategySeed: 0 }, rng: () => .5, turnRng: relationalTurnRng });
@@ -31,8 +30,8 @@ describe("evaluation tension ledger", () => {
     prince.chart.planets.Moon.sign = "Aries";
     prince.chart.planets.Mercury.sign = "Gemini";
     prince.chart.planets.Venus.sign = "Libra";
-    const run = beginRun(prince.chart, 2, prince.numRelationalEncounters);
-    run.gains.Moon.resolve = 12;
+    const run = beginRun(2);
+    run.gains.Moon.resolve = 24; // Keep the Moon lit so a 36-point hit propagates.
     const encounter = beginRelationalEncounter({ run, opponentSeed: 99, lifetimeRelationalEncounterCount: prince.numRelationalEncounters });
     encounter.sequence = ["Moon"];
     encounter.opponentActions = [verb];
@@ -63,25 +62,36 @@ describe("evaluation tension ledger", () => {
     if (verb === "Testimony") expect(step.combusts).toEqual(["Venus"]);
   });
 
-  it.each([{ revived: false, recovery: "ordinary easing" }, { revived: true, recovery: "revival recovery" }])("separates max Health given up from $recovery", ({ revived }) => {
+  it("separates the Light and Health paid from the new capacity at Livelihood", () => {
     const prince = createStubPrince();
-    prince.chart.ascendantSign = "Aries";
-    for (const p of PLANETS) prince.chart.planets[p].sign = "Taurus";
-    const run = beginRun(prince.chart, 2, prince.numRelationalEncounters);
-    run.gains.Venus.resolve = 24;
-    const resolve = getEffectiveStatsFromPlacement(runChart(prince.chart, run).planets.Venus).resolve;
-    run.state.Venus.tension = revived ? resolve : 12;
-    // House I, in Aries here: Venus gives up 12 max Health and comes back.
-    const scenario = getScenario("house-01-aries");
-    run.encounter = beginNarrativeEncounter({ run, house: 1, scenarioId: scenario.scenarioId });
-    const play = { ...context(prince), policy: { ...policy, narrative: () => ({ optionId: revived ? "revive" : "restore", selection: { chosen: "Venus" as const } }) } };
+    prince.chart.planets.Venus.dignity = "Neutral";
+    const run = beginRun(2);
+    run.light = 36;
+    run.encounter = beginNarrativeEncounter({ run, house: 2, scenarioId: "house-02-taurus" });
     const before = snapshot(run), steps: Step[] = [];
-    const next = playEncounter(play, run, (step) => steps.push(step));
-    const step = steps[0]!;
-    if (step.kind !== "narrative") throw new Error("Expected a narrative choice");
-    expect(step.tensionChange).toEqual({ created: 0, eased: revived ? 0 : 12, revivalRecovery: revived ? resolve - (resolve - 12) / 2 : 0, resolveGain: -12 });
-    expect(step.revivals).toEqual(revived ? ["Venus"] : []);
-    expect(capacity(prince, next) - capacity(prince, run)).toBe(step.tensionChange.eased + step.tensionChange.revivalRecovery + step.tensionChange.resolveGain);
+    const next = playEncounter(context(prince), run, (step) => steps.push(step));
+    expect(steps).toMatchObject([{
+      kind: "narrative", lightDelta: -36, revivals: [],
+      tensionChange: { created: 36, eased: 0, revivalRecovery: 0, resolveGain: 24 },
+    }]);
+    expect(capacity(prince, next) - capacity(prince, run)).toBe(-12);
     expect(snapshot(run)).toEqual(before);
+  });
+
+  it("records both planets and counts their combined payment at Home", () => {
+    const prince = createStubPrince();
+    for (const p of ["Venus", "Moon"] as const) prince.chart.planets[p].dignity = "Neutral";
+    const run = beginRun(2);
+    run.encounter = beginNarrativeEncounter({ run, house: 4, scenarioId: "house-04-cancer" });
+    const play: PlayContext = { ...context(prince), policy: {
+      ...policy, narrative: () => ({ optionId: "second", selection: { chosen: "Venus", partner: "Moon" } }),
+    } };
+    const steps: Step[] = [];
+    const next = playEncounter(play, run, (step) => steps.push(step));
+    expect(steps).toMatchObject([{
+      kind: "narrative", chosen: "Venus", partner: "Moon", lightDelta: 0,
+      tensionChange: { created: 48, resolveGain: 24 },
+    }]);
+    expect(capacity(prince, next) - capacity(prince, run)).toBe(-24);
   });
 });

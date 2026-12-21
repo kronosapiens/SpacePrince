@@ -1,7 +1,7 @@
 import { progressionMarks } from "@/game/achievements";
 import type { Chart, Prince, SideState } from "@/game/types";
 import { refreshChartStats, runChart } from "@/game/chart";
-import { getEffectiveStatsFromPlacement } from "@/game/relational";
+import { getEffectiveStats } from "@/game/relational";
 import { PLANETS } from "@/game/data";
 
 // v8: a house encounter names one of the 144 house–sign scenes.
@@ -9,9 +9,15 @@ const PRINCE_KEY = "sp:prince:v8";
 // Obsolete prototype shapes; cleared on first load (no migration).
 const LEGACY_KEYS = ["sp:profile:v1", "sp:run:v1", "sp:prince:v1", "sp:prince:v2", "sp:prince:v3", "sp:prince:v4", "sp:prince:v5", "sp:prince:v6", "sp:prince:v7"];
 
-function capSavedTension(chart: Chart, state: SideState): void {
+function restoreTension(saved: Chart, current: Chart, state: SideState): void {
   for (const planet of PLANETS) {
-    state[planet].tension = Math.min(state[planet].tension, getEffectiveStatsFromPlacement(chart.planets[planet]).resolve);
+    const max = getEffectiveStats(current, planet).resolve;
+    const { base, buffs } = saved.planets[planet];
+    const oldMax = base?.resolve === undefined || buffs.resolve === undefined
+      ? max : getEffectiveStats(saved, planet).resolve;
+    // A smaller maximum must leave a previously lit planet at least one point.
+    const { tension } = state[planet];
+    state[planet].tension = Math.min(max, oldMax > max ? Math.floor(tension * max / oldMax) : tension);
   }
 }
 
@@ -21,12 +27,14 @@ export function loadPrince(): Prince | null {
     const raw = localStorage.getItem(PRINCE_KEY);
     if (!raw) return null;
     const prince = JSON.parse(raw) as Prince;
-    refreshChartStats(prince.chart);
+    const saved = prince.chart;
+    prince.chart = refreshChartStats(saved);
     for (const run of prince.runs) {
-      capSavedTension(runChart(prince.chart, run), run.state);
+      restoreTension(runChart(saved, run), runChart(prince.chart, run), run.state);
       if (run.encounter?.kind === "relational") {
-        refreshChartStats(run.encounter.opponentChart);
-        capSavedTension(run.encounter.opponentChart, run.encounter.opponentState);
+        const { opponentChart, opponentState } = run.encounter;
+        run.encounter.opponentChart = refreshChartStats(opponentChart);
+        restoreTension(opponentChart, run.encounter.opponentChart, opponentState);
       }
     }
     const mostMaps = prince.runs.reduce((most, run) => Math.max(most, run.mapsCompleted), 0);

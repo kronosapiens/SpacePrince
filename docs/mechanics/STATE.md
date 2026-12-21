@@ -53,6 +53,7 @@ Map {
 Encounter = Relational | Narrative -- tagged union
 
 Relational {
+  fortunate:  u7,                -- one bit per player planet for this encounter
   placements: u32,               -- the other chart, copied from the minted Prince picked by a VRF request on arrival (same packing as Chart)
   state:      u64,               -- the other chart's per-planet state (same shape as Run.state)
   turn:       u3,                -- turn counter, 0..6 (turns per encounter = map number = mapsCompleted + 1, MECHANICS §11)
@@ -60,8 +61,9 @@ Relational {
 }
 
 Narrative {
+  fortunate: u7,                 -- one bit per player planet for this visit
   house:    u4,                  -- 1 of 12 houses
-  storyIdx: u3,                  -- which of the scenes written for this house and the Prince's sign on it, one today (the sign is derived from the chart, ENCOUNTERS §8); one decision among the house's options; the contract validates the option and targets
+  storyIdx: u3,                  -- which of the scenes written for this house and the Prince's sign on it, one today (the sign is derived from the chart, ENCOUNTERS §7); one decision among the house's options; the contract validates the option and targets
 }
 ```
 
@@ -80,13 +82,11 @@ For the onchain design, randomness is spent deliberately:
 
 - **Once per run** — `Run.seed`, set by a VRF request at run start; the first map derives from it, and the player's tension starts at zero.
   A Prince's first run opens on the fixed first map instead ([MAP.md §4](MAP.md#4-seeding)).
-- **Once per map rollover** — the next map's seed; from it derive node content and opening uncombust rolls (MECHANICS §11.3), shown on entry.
-  Revival uses a separate seeded stream from node content; map openings add no tension.
-- **At relational encounter arrival** — the minted Prince that supplies the other chart, independent Necessity rolls for both charts (MECHANICS §11.3), and the opponent's first precommit, drawn after its Necessity.
-  Each fielded planet on either chart rolls Fortune three times, and each miss adds a sixth of its max Health.
-  The player carries existing tension, capped at max Health; the other starts with fresh state.
-  Carried tension can cause combustion at entry; the Other's planets always arrive lit.
-  In the prototype, each chart's Necessity uses a separate seeded stream from the other's and from the other chart's turn sequence.
+- **Once per map rollover** — the next map's seed determines node content.
+  The player's Health carries over unchanged.
+- **On arrival at either encounter** — the same entry request supplies the house scene or the Other and its opening move, plus the player's Fortune rolls ([MECHANICS §11.3](MECHANICS.md#113-fortune)).
+  The client shows all fortunate planets before the first choice and keeps the results with the encounter.
+  Temporary bonuses leave the run's stat gains untouched.
 - **At turn resolution** — the opponent's *next* precommit (planet + verb), revealed behind the resolution animation.
   The ruler draws the move twice and keeps one (MECHANICS §11.4).
   It reads the other chart's stored placements and state and the action in the transaction being resolved, so it stores nothing.
@@ -110,9 +110,9 @@ Three tiers, separated by who needs to read the data.
 - The star-field derives from completed runs: Prince identity and original run index seed position, while final `light` determines radius and opacity ([NFT.md](../presentation/NFT.md), "The Star-Field").
   All earlier runs are finished; the tail contributes only after it ends.
   No separate star array or stored coordinates are needed.
-- A planet is **combusted** when `tension >= resolve` (MECHANICS §10): tension caps at max Health and combustion triggers there, so the tension lane carries the flag for free.
-  Rejected: a stored per-planet combust bit — it widened `state` lanes to 10 bits (u128) to duplicate what the cap already encodes.
-- A run is **over** when `mapsCompleted == 7` or all seven planets have combusted — a pure function of stored fields, so no status flag is stored.
+- A planet is at **zero Health** when `tension >= resolve` (MECHANICS §10).
+  Healing lowers tension, including from this cap.
+- A run is **over** when `mapsCompleted == 7` or every fielded planet is at zero Health.
   At most one run is not-over: the active one, always at the tail of `runs`.
 - Map `layout` and node types — `f(Run.seed, position)`.
 
@@ -128,7 +128,7 @@ The prototype uses the same `numRelationalEncounters` counter and excludes narra
 
 The Prince's `achievements` bitmap only gains bits.
 The active run keeps the progress needed to award them after a reload, since past maps cannot be read from events during play.
-It tracks houses visited, joy options taken, rulers that yielded Light, stats grown per planet, Others fully combusted, house spending, action choices and the sequence of lit planets for The Last Ember.
+It tracks houses visited, houses where Joy granted Fortune, rulers that yielded Light, stats grown per planet, Others fully combusted, house spending, action choices and the sequence of lit planets for The Last Ember.
 At each crossing the run records whether the map just completed was house-free.
 The sets of planets that acted and that generated Light on the current map reset at the crossing.
 The prototype also keeps a pending bitmap for the next inscription on the Prince artwork.
@@ -138,7 +138,7 @@ Only the tail run carries live state; earlier runs are inert apart from `light`.
 Whether to physically prune a finished run's other fields or keep the full struct is an implementation choice — conceptually the array's payload is the Light values.
 
 Narrative gating, target eligibility, and the Light an option expends must live in the contract so it can validate a submitted option and selected planet ids.
-Whether the joy option can be taken, the planets in the house, and valid targets derive from the chart and current run state.
+The Joy bonus, each occupant’s dignity adjustment and the eligible planets derive from the chart and current run state.
 There is no narrative traversal state or continuing effect to store.
 The prototype encounter stores `scenarioId` and `resolved`, alongside its id and house.
 Target selection is transient UI state; a committed consequence persists through reloads and cannot be applied twice.

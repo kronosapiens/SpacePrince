@@ -1,6 +1,8 @@
 import { achievementBit, MARK } from "@/data/achievements";
 import { beforeEach, describe, expect, it } from "vitest";
 import { beginRun, MAPS_PER_RUN } from "@/game/run";
+import { runChart } from "@/game/chart";
+import { resolveTurn } from "@/game/turn";
 import { loadPrince, savePrince } from "@/state/prince";
 import { getScenario } from "@/data/narrative-scenarios";
 import { beginRelationalEncounter, beginNarrativeEncounter } from "@/game/encounter";
@@ -44,7 +46,7 @@ describe("Prince storage", () => {
 
   it("restores an unresolved scene and keeps a resolved result from applying twice", () => {
     const prince = createStubPrince();
-    const run = beginRun(prince.chart, 7, prince.numRelationalEncounters);
+    const run = beginRun(7);
     const scenario = getScenario("house-02-leo");
     run.state.Moon.tension = 0;
     run.encounter = beginNarrativeEncounter({ run, house: 2, scenarioId: scenario.scenarioId });
@@ -52,18 +54,20 @@ describe("Prince storage", () => {
     savePrince(prince);
     const restored = loadPrince()!;
     expect(restored.runs[0]!.encounter).toEqual(run.encounter);
-    const resolved = resolveNarrative(restored.runs[0]!, restored, scenario, "take", { chosen: "Moon" })!;
+    const resolved = resolveNarrative(restored.runs[0]!, restored, scenario, "first", { chosen: "Moon" })!;
     savePrince({ ...restored, runs: [resolved] });
     const reloaded = loadPrince()!;
     expect(reloaded.runs[0]!.encounter).toEqual(resolved.encounter);
     expect(reloaded.runs[0]!.state.Moon.tension).toBe(24);
-    expect(reloaded.runs[0]!.gains.Moon.testimony).toBe(12);
-    expect(resolveNarrative(reloaded.runs[0]!, reloaded, scenario, "take", { chosen: "Moon" })).toBeNull();
+    expect(reloaded.runs[0]!.gains.Moon.resolve).toBe(12);
+    expect(resolveNarrative(reloaded.runs[0]!, reloaded, scenario, "first", { chosen: "Moon" })).toBeNull();
   });
 
-  it("rebuilds saved player and opponent stats without changing run progress", () => {
+  it("rebuilds saved stats while preserving the Other's map bonuses and run progress", () => {
     const prince = createStubPrince();
-    const run = beginRun(prince.chart, 7, prince.numRelationalEncounters);
+    prince.achievements |= achievementBit(MARK.firstSteps);
+    const run = beginRun(7);
+    run.mapsCompleted = 5;
     run.light = 72;
     run.state.Moon.tension = 24;
     run.encounter = beginRelationalEncounter({
@@ -86,7 +90,7 @@ describe("Prince storage", () => {
 
   it("caps saved tension at the current Resolve on both charts", () => {
     const prince = createStubPrince();
-    const run = beginRun(prince.chart, 7, prince.numRelationalEncounters);
+    const run = beginRun(7);
     run.light = 72;
     const encounter = beginRelationalEncounter({
       run, opponentSeed: 8, lifetimeRelationalEncounterCount: prince.numRelationalEncounters,
@@ -107,10 +111,35 @@ describe("Prince storage", () => {
     expect(savedRun.light).toBe(72);
   });
 
+  it("keeps an old encounter playable when both charts' maximum Health shrinks", () => {
+    const prince = createStubPrince({ numRelationalEncounters: 0 });
+    const run = beginRun(7);
+    const encounter = beginRelationalEncounter({ run, opponentSeed: 8, lifetimeRelationalEncounterCount: 0 });
+    run.encounter = encounter;
+    // Only the Moon is unlocked. The player has a Health gain and one point left.
+    prince.chart.planets.Moon.base.resolve = 48;
+    run.gains.Moon.resolve = 12;
+    run.state.Moon.tension = getEffectiveStatsFromPlacement(runChart(prince.chart, run).planets.Moon).resolve - 1;
+    const other = encounter.opponentChart.planets.Moon;
+    const halfHealth = encounter.opponentState.Moon.tension;
+    other.base.resolve = 48;
+    encounter.opponentState.Moon.tension = getEffectiveStatsFromPlacement(other).resolve / 2;
+    savePrince({ ...prince, runs: [run] });
+
+    const restored = loadPrince()!;
+    const active = restored.runs[0]!;
+    const player = runChart(restored.chart, active).planets.Moon;
+    expect(active.state.Moon.tension).toBe(getEffectiveStatsFromPlacement(player).resolve - 1);
+    expect(active.encounter).toMatchObject({ opponentState: { Moon: { tension: halfHealth } } });
+    expect(resolveTurn(active, restored.chart, "Moon", "Testimony", () => 0)).not.toBeNull();
+    savePrince(restored);
+    expect(loadPrince()).toEqual(restored);
+  });
+
   it("round-trips historical and active Light state", () => {
     const prince = createStubPrince();
-    const historical = { ...beginRun(prince.chart, 6), light: 36, mapsCompleted: MAPS_PER_RUN };
-    const active = { ...beginRun(prince.chart, 7), light: 72 };
+    const historical = { ...beginRun(6), light: 36, mapsCompleted: MAPS_PER_RUN };
+    const active = { ...beginRun(7), light: 72 };
     prince.runs = [historical, active];
     prince.achievements |= achievementBit(MARK.firstSteps) | achievementBit(MARK.farShore);
 

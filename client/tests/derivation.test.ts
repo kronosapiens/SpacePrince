@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deriveStatTable, fortuneChance, getEffectiveStatsFromPlacement } from "@/game/relational";
+import { deriveStatTable, getEffectiveStatsFromPlacement } from "@/game/relational";
 import { seededChart } from "@/game/chart";
 import { PLANETS } from "@/game/data";
 import type { PlanetStats } from "@/game/types";
@@ -19,8 +19,6 @@ describe("deriveStatTable", () => {
     }
   });
 
-  // Each column is already in the stat's display unit, so the headline number
-  // IS the row total — there is no transform left for the player to apply.
   it("every operational read-out is exactly its row total", () => {
     for (let seed = 0; seed < 20; seed++) {
       const chart = seededChart(seed);
@@ -43,27 +41,21 @@ describe("deriveStatTable", () => {
       for (const planet of PLANETS) {
         const placement = chart.planets[planet];
         const table = deriveStatTable(placement);
-        expect(table.resolve).toBe(getEffectiveStatsFromPlacement(placement).resolve);
-        // Fortune is the same roll as fortuneChance, stated in sixtieths.
-        expect(table.fortune / 60).toBeCloseTo(
-          fortuneChance(placement.base.luck + placement.buffs.luck),
-          10,
-        );
+        const stats = getEffectiveStatsFromPlacement(placement);
+        expect(table.resolve).toBe(stats.resolve);
+        expect(table.fortune).toBe(stats.luck);
       }
     }
   });
 
-  // The lattice forbids rounding anywhere (MECHANICS.md, "Number model"), and
-  // the display scaling introduces a ÷2 — stats are multiples of 12, so every
-  // scaled cell must still land whole.
-  it("every cell is a whole number", () => {
+  it("shows all four stats in steps of 12", () => {
     for (let seed = 0; seed < 40; seed++) {
       const chart = seededChart(seed);
       for (const planet of PLANETS) {
         for (const row of deriveStatTable(chart.planets[planet]).rows) {
-          expect(Number.isInteger(row.core)).toBe(true);
-          expect(Number.isInteger(row.placement)).toBe(true);
-          expect(Number.isInteger(row.total)).toBe(true);
+          expect(row.core % 12).toBe(0);
+          expect(row.placement % 12).toBe(0);
+          expect(row.total % 12).toBe(0);
         }
       }
     }

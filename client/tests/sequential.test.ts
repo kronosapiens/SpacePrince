@@ -9,7 +9,7 @@ import type { RelationalEncounter, Run } from "@/game/types";
 
 function setup(opponentSeed = 99) {
   const prince = createStubPrince({ seed: 7 });
-  const run = beginRun(prince.chart, 42);
+  const run = beginRun(42);
   const enc = beginRelationalEncounter({
     run,
     opponentSeed,
@@ -20,6 +20,12 @@ function setup(opponentSeed = 99) {
 }
 
 describe("sequential resolution — preemption", () => {
+  it("rejects a planet already at zero Health without spending a turn", () => {
+    const { prince, run } = setup();
+    run.state.Mars.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Mars).resolve;
+    expect(resolveTurn(run, prince.chart, "Mars", "Affliction", () => 0)).toBeNull();
+  });
+
   it("the Other's Damage that combusts your acting planet in phase 1 zeroes your phase-2 action", () => {
     const { prince, run } = setup();
     const enc = run.encounter as RelationalEncounter;
@@ -40,9 +46,6 @@ describe("sequential resolution — preemption", () => {
   it("without a phase-1 combust, your action still lands on the Other", () => {
     const { prince, run } = setup();
     const enc = run.encounter as RelationalEncounter;
-    const active = "Saturn";
-    enc.sequence[enc.turnIndex] = active;
-    enc.opponentState[active].tension = 0;
     enc.opponentActions[enc.turnIndex] = "Affliction";
 
     // A clean Mars withstands the Other's Damage and still acts.

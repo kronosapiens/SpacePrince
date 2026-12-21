@@ -188,7 +188,9 @@ They never compete.
 - **Solid fills** are the default.
   Most marks are solid.
 - **Radial gradients** are permitted on planet halos, star glows, and the ambient screen tint, and run from a single color at the center to transparent at the edge — never from one palette color to another.
-  That color is the planet's primary in the identity halo, and the valence amber or violet in the receive-pulse behind a planet taking a hit.
+  The halo uses the planet's primary color, turning gold for [Fortune](../mechanics/MECHANICS.md#113-fortune).
+  The rim, halo and glyph of a fortunate planet use the same gold as Light.
+  The pulse behind a planet taking a hit uses the valence amber or violet.
   NFT stars use bone for both their solid cores and fading glows ([NFT.md](NFT.md), "Radius and brightness").
 - **Linear gradients** are forbidden.
   They read as digital and break the painterly register.
@@ -342,7 +344,7 @@ Animation is part of the symbolic vocabulary.
 
 Every ambient pulse rides one shared breath (`--breath` in `client/src/style/motion.css`); there is never a second rhythm.
 The named motions — the encounter opening, propagation along an aspect, combustion, the tint shift, the invite breath — and their easings live in that file beside their keyframes, each with a line on what it is for.
-Durations that pace a turn, a Necessity opening and the mint live in `client/src/svg/timings.ts`, which writes the ones CSS needs; the rest stay beside their keyframes.
+Durations that pace a turn and the mint live in `client/src/svg/timings.ts`, which writes the ones CSS needs; the rest stay beside their keyframes.
 
 ### The next click is always legible
 
@@ -370,7 +372,7 @@ A turn's playback runs a little over two seconds with no propagation and half a 
 When an effect travels along an aspect line, the player should *see* it travel; when a hard aspect inverts it, the colour that arrives is the other valence.
 The chart is a living system, and the propagation is its heartbeat.
 
-Combustion is the loudest event on the chart, wherever it happens — a turn, a house outcome, or a Necessity opening.
+Combustion is the loudest event on the chart, whether it happens during a turn or in a house.
 An ember flash spreads from the planet over its wheel, the wheel shakes, two ember rings expand from the planet, and the planet falls to ash.
 It has its own sound ([MUSIC.md](MUSIC.md)).
 Only the wheel that owns the planet flashes and shakes, so in an encounter it is clear whose planet went.

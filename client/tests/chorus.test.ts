@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { CHORUS, chorusRuler, selectChorusPassage } from "@/copy/chorus";
 import { PLANETS } from "@/game/data";
 import { HOUSES } from "@/data/houses";
-import { seededChart, chartRuler } from "@/game/chart";
+import { chartRuler } from "@/game/chart";
 import { beginRelationalEncounter } from "@/game/encounter";
 import { beginRun } from "@/game/run";
 
@@ -30,8 +30,7 @@ describe("planetary chorus", () => {
   });
 
   it("uses the other's chart ruler and each house's fixed ruler", () => {
-    const chart = seededChart(7, "Self");
-    const encounter = beginRelationalEncounter({ run: beginRun(chart, 42, 64), opponentSeed: 99, lifetimeRelationalEncounterCount: 64 });
+    const encounter = beginRelationalEncounter({ run: beginRun(42), opponentSeed: 99, lifetimeRelationalEncounterCount: 64 });
     expect(chorusRuler(encounter)).toBe(chartRuler(encounter.opponentChart));
     HOUSES.forEach((house, i) => expect(chorusRuler({ kind: "narrative", id: "test", house: i + 1, scenarioId: "test", resolved: false })).toBe(house.ruler));
   });

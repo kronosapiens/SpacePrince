@@ -1,12 +1,14 @@
 import { runChart } from "@/game/chart";
 import { getScenario } from "@/data/narrative-scenarios";
 import { isCombusted, newlyCombusted } from "@/game/combust";
+import { previewCrossing, RESTORE_HEALTH, restorePrice, type CrossingVisit } from "@/game/crossing";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS } from "@/game/data";
 import { narrativeContext, resolveNarrative, visibleOptions, type NarrativeScenario, type Option, type Selection } from "@/game/narrative";
+import { MAPS_PER_RUN } from "@/game/run";
 import { resolveTurn } from "@/game/turn";
 import { unlockedPlanets } from "@/game/unlocks";
-import type { Chart, RelationalEncounter, MapBoundary, NecessityEntry, PlanetName, Polarity, Prince, Run, TurnLogEntry } from "@/game/types";
+import type { Chart, RelationalEncounter, PlanetName, Polarity, Prince, Run, TurnLogEntry } from "@/game/types";
 import type { Strategy } from "./policies";
 
 /** One evaluated run. Strategies share a chart/game-seed pair and choose their own path. */
@@ -83,7 +85,7 @@ export function relationalTension(log: TurnLogEntry): RelationalTension {
 export interface StateTension { created: number; eased: number; revivalRecovery: number; resolveGain: number }
 
 /** Tension changes and Resolve gains remain separate sources of capacity. */
-export function stateTension(chart: Chart, before: Snapshot, after: Snapshot, roster: readonly PlanetName[]): StateTension {
+function stateTension(chart: Chart, before: Snapshot, after: Snapshot, roster: readonly PlanetName[]): StateTension {
   const oldChart = runChart(chart, before), newChart = runChart(chart, after);
   const tension: StateTension = { created: 0, eased: 0, revivalRecovery: 0, resolveGain: 0 };
   for (const planet of roster) {
@@ -100,11 +102,13 @@ export function stateTension(chart: Chart, before: Snapshot, after: Snapshot, ro
 
 /** Every step carries the state it leaves, so replay shows each change. */
 export type Step = ReturnType<typeof snapshot> & (
-  | { kind: "boundary"; map: number; seed: number; uncombusts: MapBoundary["uncombusts"]; necessity: MapBoundary["necessity"] }
-  | { kind: "enter"; map: number; nodeId: string; lifetimeRelationalEncounterCount: number;
-      encounter: "relational"; opponentSeed: number; ruler: PlanetName; necessity: NecessityEntry[]; combusts: PlanetName[]; wipe: boolean }
-  | { kind: "enter"; map: number; nodeId: string; lifetimeRelationalEncounterCount: number; encounter: "narrative"; house: number; scenarioId: string }
-  | { kind: "unlock"; planet: PlanetName; lifetimeRelationalEncounterCount: number; rescuedByUnlock: boolean; entryWipe: boolean; capacity: number }
+  | { kind: "boundary"; map: number; seed: number }
+  | { kind: "crossing"; map: number; lightDelta: number; capacityDelta: number }
+  | ({ kind: "enter"; map: number; nodeId: string; lifetimeRelationalEncounterCount: number; fortunate: PlanetName[] } & (
+      | { encounter: "relational"; opponentSeed: number; ruler: PlanetName }
+      | { encounter: "narrative"; house: number; scenarioId: string }
+    ))
+  | { kind: "unlock"; planet: PlanetName; lifetimeRelationalEncounterCount: number; rescuedByUnlock: boolean; capacity: number }
   | {
       kind: "turn"; planet: PlanetName; verb: Polarity; opponentPlanet: PlanetName; opponentVerb: Polarity;
       playerDelta: number; opponentDelta: number; lightGain: number;
@@ -112,7 +116,7 @@ export type Step = ReturnType<typeof snapshot> & (
       tensionChange: RelationalTension;
     }
   | {
-      kind: "narrative"; optionId: string; chosen: PlanetName | null; lightDelta: number;
+      kind: "narrative"; optionId: string; chosen: PlanetName | null; partner: PlanetName | null; lightDelta: number;
       combusts: PlanetName[]; revivals: PlanetName[];
       tensionChange: StateTension;
     }
@@ -132,6 +136,24 @@ export function relationalActions(run: Run, chart: Chart, encounter: RelationalE
 export function narrativeOptions(run: Run, prince: Prince, scenario: NarrativeScenario): NarrativeOption[] {
   return visibleOptions(run, narrativeContext(prince, run, scenario.house), scenario)
     .filter(({ selections }) => selections.length > 0);
+}
+
+/** Shared by every strategy and its route forecasts. Buy full increments of
+ * Health for the planet missing the most, keeping all gains until VII. */
+export function playCrossing(prince: Prince, run: Run): Run {
+  let visit: CrossingVisit = { run, relinquished: [] };
+  if (run.mapsCompleted === MAPS_PER_RUN - 1) {
+    return previewCrossing(prince, visit, { kind: "release" })?.run ?? run;
+  }
+  const roster = unlockedPlanets(prince.numRelationalEncounters);
+  const price = restorePrice(run.mapsCompleted);
+  while (visit.run.light >= price) {
+    const { state } = visit.run;
+    const target = roster.reduce((a, b) => state[b].tension > state[a].tension ? b : a);
+    if (state[target].tension < RESTORE_HEALTH) break;
+    visit = previewCrossing(prince, visit, { kind: "restore", target })!;
+  }
+  return visit.run;
 }
 
 /** Commit each choice in a trial so the next decision sees the same progress
@@ -154,6 +176,7 @@ export function playEncounter(
       kind: "narrative",
       optionId,
       chosen: selection.chosen ?? null,
+      partner: selection.partner ?? null,
       lightDelta: next.light - run.light,
       combusts: roster.filter((p) => !combustedBefore(p) && combustedAfter(p)),
       revivals: roster.filter((p) => combustedBefore(p) && !combustedAfter(p)),

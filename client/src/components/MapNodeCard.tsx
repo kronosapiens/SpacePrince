@@ -9,7 +9,7 @@ import type { NodeContent, PlanetName } from "@/game/types";
 
 interface MapNodeCardProps {
   node: PositionedNode;
-  content: NodeContent;
+  content: NodeContent | { kind: "crossing" };
   /** A relational encounter's ruler as it stands. */
   ruler: PlanetName | null;
   /** The node's colour. */
@@ -20,7 +20,7 @@ interface MapNodeCardProps {
 
 /** Where a node's card sits: outward from a side pillar, and to the left of a
  *  centre node. `box` is the pinned card's, in the card's own units. */
-function cardFrame(node: PositionedNode, kind: NodeContent["kind"]) {
+function cardFrame(node: PositionedNode, kind: MapNodeCardProps["content"]["kind"]) {
   const side = node.pillar === "R" ? 1 : -1;
   const height = NODE_CARD.height[kind];
   return {
@@ -40,8 +40,7 @@ export function MapNodeCardSlot({ node, content }: Pick<MapNodeCardProps, "node"
   );
 }
 
-/** The card beside a reachable node: the kind of encounter, and its ruler or
- *  its house. An HTML card in a `<foreignObject>` wearing the planet panel's
+/** The card beside a reachable node. An HTML card in a `<foreignObject>` wearing the planet panel's
  *  classes (PlanetStatsPanel), so the two are one kind of thing. */
 export function MapNodeCard({ node, content, ruler, color, onEnter }: MapNodeCardProps) {
   const { transform, box } = cardFrame(node, content.kind);
@@ -61,8 +60,8 @@ export function MapNodeCard({ node, content, ruler, color, onEnter }: MapNodeCar
                   <div className="map-node-house">{HOUSE_NAMES[house.num - 1]}</div>
                   <div className="map-node-gloss">{house.gloss}</div>
                 </>
-              ) : (
-                <div className="ps-name" style={{ color }}>{ruler?.toUpperCase()}</div>
+              ) : ruler && (
+                <div className="ps-name" style={{ color }}>{ruler.toUpperCase()}</div>
               )}
             </div>
             {onEnter && (

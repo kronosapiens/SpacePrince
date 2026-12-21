@@ -32,8 +32,10 @@ export interface PlanetPlacement {
   dignity: Dignity;
   base: PlanetBaseStats;
   buffs: PlanetBaseStats;
-  /** The run's stat gains, set only by `runChart` (chart.ts); natal charts omit it. */
+  /** The player's run gains or the Other's map bonuses. Natal charts omit these. */
   gains?: PlanetStats;
+  /** Derived from the current encounter on the player's chart. */
+  fortunate?: EncounterState["kind"];
 }
 
 /** Per-planet mutable state. Combustion carries no flag — it is derived,
@@ -98,19 +100,15 @@ export type SideState = Record<PlanetName, PlanetState>;
 export interface RelationalEncounter {
   kind: "relational";
   id: string;
+  fortunate?: PlanetName[];
   opponentChart: Chart;
   opponentState: SideState;
-  /** Other's opening rolls; absent on encounters saved before necessity animation. */
-  necessity?: NecessityEntry[];
-  /** Self's relational-entry rolls; absent on older saves and manually spawned encounters. */
-  selfNecessity?: NecessityEntry[];
   /** Fielded planets — the roster both sides draw from, mirroring the player's
    *  unlock tier (MECHANICS §11.1). The opponent's chart still holds all seven
    *  placements; only these are sent and rendered solid. */
   roster: PlanetName[];
-  /** Opponent's planet per turn; the length is the encounter's turn count
-   *  (`relationalTurnCount`). Entries past the current turn are redrawn as
-   *  each turn resolves. */
+  /** The Other's planet per turn. The length equals the map number.
+   *  Entries past the current turn are redrawn as each turn resolves. */
   sequence: PlanetName[];
   /** Opponent's precommitted action per turn, parallel to `sequence`. Drawn
    *  with the planet by the ruler's rule (`drawOpponentMove`) and locked at
@@ -124,6 +122,7 @@ export interface RelationalEncounter {
 export interface NarrativeEncounter {
   kind: "narrative";
   id: string;
+  fortunate?: PlanetName[];
   house: number; // 1..12
   scenarioId: string;
   joy?: boolean;
@@ -172,30 +171,15 @@ export interface NodeOutcome {
   combusts: PlanetName[];
 }
 
-export interface NecessityEntry {
-  planet: PlanetName;
-  /** Tension added; zero when every roll succeeds, still recorded for a lit planet. */
-  amount: number;
-}
-
-/** The player's uncombust rolls, seeded at map creation and shown on entry. */
-export interface MapBoundary {
-  /** One entry per planet combusted at the crossing; failed rolls included. */
-  uncombusts: Array<{ planet: PlanetName; chance: number; success: boolean }>;
-  /** Legacy map Necessity records; empty on newly created maps. */
-  necessity: NecessityEntry[];
-}
-
 export interface MapState {
   id: string;
   seed: number;
   graph: MapGraph;
   currentNodeId: string;
   visitedNodeIds: string[];
+  /** Encounters between the entry and The Crossing. */
   rolledNodes: Record<string, NodeContent>;
   outcomes: Record<string, NodeOutcome>;
-  /** Absent on legacy maps created before boundary records. */
-  boundary?: MapBoundary;
 }
 
 // ── Run / Prince (STATE.md) ──────────────────────────────────────────────────

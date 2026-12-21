@@ -21,7 +21,7 @@ export const SCREEN_HELP: Record<HelpScreen, { title: string; paragraphs: string
     paragraphs: [
       "Your chart is the character sheet, the save file, and the artifact you keep — one object, and everything in the game reads from it.",
       "Tap a planet to read it: the panel names its sign, its dignity there, and its stats — the small i opens fuller study notes. The arc around each planet shows its Health. Planets drawn as faint outlines have not yet unlocked.",
-      "Twelve signs ring the wheel; your seven planets hold the places the sky gave them at minting, and those places never change. The lines between them are aspects, and effects travel along them — green lines are soft and carry part of what lands onward in kind, red lines are hard and carry it inverted. When a planet runs out of Health it combusts and goes dark, dropping out of the web until it returns.",
+      "Your planets keep their places in the twelve signs. The lines between them are aspects. Green lines carry the effect forward and red lines reverse it. A planet passes on even the hit that brings it to zero Health. It then goes dark and cannot act or pass on another effect until it regains Health.",
     ],
   },
 };

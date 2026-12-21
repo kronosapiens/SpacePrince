@@ -4,7 +4,7 @@ Preliminary research for Sun in Houses I–IX and XI–XII, plus an independent 
 The [full matrix](../writing/HOUSE_PLANET_MATRIX.md) contains the lead synthesis after review; proposals here preserve the independent research stage.
 Sources consulted 2026-10-04 without reading the house–planet matrix, pilot scenes, or other researchers' new notes.
 The Prince's own natal Sun occupies these houses; rulership and planetary joy are separate matters.
-The [house reference](../writing/HOUSE_MATRIX.md), [planet reference](../writing/PLANET_MATRIX.md), [Sun voice](../writing/PLANETS.md#3-sun), and [emotional-range guidance](../writing/DRIVES.md) supply the game framework.
+The [house reference](../writing/HOUSE_MATRIX.md), [planet reference](../writing/PLANET_MATRIX.md), [Sun voice](../writing/PLANETS.md#3-sun), and [emotional-range guidance](DRIVES.md) supply the game framework.
 Original dynamics and expressions below are writing proposals, not natal predictions or approved encounter copy.
 
 ## Source record

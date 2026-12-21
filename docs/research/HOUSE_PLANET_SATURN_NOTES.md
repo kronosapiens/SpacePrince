@@ -2,7 +2,7 @@
 
 Consulted 2026-10-04 for issue #9.
 These are literary readings, not causal claims about people or circumstances.
-Research began from [DRIVES](../writing/DRIVES.md), [HOUSE_MATRIX](../writing/HOUSE_MATRIX.md), Saturn's [planet framework](../writing/PLANET_MATRIX.md#planet-frameworks), and [voice](../writing/PLANETS.md#9-saturn), without consulting the existing house–planet matrix or another researcher's notes.
+Research began from [DRIVES](DRIVES.md), [HOUSE_MATRIX](../writing/HOUSE_MATRIX.md), Saturn's [planet framework](../writing/PLANET_MATRIX.md#planet-frameworks), and [voice](../writing/PLANETS.md#9-saturn), without consulting the existing house–planet matrix or another researcher's notes.
 The source record reports what was read; the proposed dynamics are original game adaptations, not approved copy or economic rules.
 
 ## Source record

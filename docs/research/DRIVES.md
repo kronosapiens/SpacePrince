@@ -1,7 +1,7 @@
-# Drives and emotional range
+# Drives and emotional range in the house and planet research
 
-Working authoring guidance for giving the Prince personal wants and the [house–planet mappings](HOUSE_PLANET_MATRIX.md) greater emotional range.
-The vocabulary and examples are proposals to develop through research and scene writing.
+These notes preserve the working vocabulary used to develop the [house and planet matrix](../writing/HOUSE_PLANET_MATRIX.md).
+For current guidance on giving the Prince room for different motives, see [Writing Space Prince](../writing/README.md#what-the-prince-might-want).
 
 ## The Prince and the player
 
@@ -63,7 +63,7 @@ It does not prescribe a biography or a sequence of moral advancement.
 
 ## Applying this to houses and planets
 
-Use the [house reference](HOUSE_MATRIX.md) for situations and stakes, the [planet reference](PLANET_MATRIX.md#planet-frameworks) for concerns and forms of agency, and signs for their expression.
+Use the [house reference](../writing/HOUSE_MATRIX.md) for situations and stakes, the [planet reference](../writing/PLANET_MATRIX.md#planet-frameworks) for concerns and forms of agency, and signs for their expression.
 Research the pairing before assigning it a drive; the vocabulary should help articulate what is found.
 Several planets can seek recognition, but the reason it matters and the means of seeking it should give each pairing character.
 Changing the house should change what is at stake, beyond exchanging the scene's objects.

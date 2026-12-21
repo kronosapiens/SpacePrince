@@ -15,19 +15,18 @@ Play is a journey of encounters, with other charts and with the houses of the pl
 In each encounter the player chooses which planet answers and how, and the chart's own structure, its signs and aspects, carries the consequences.
 The Prince generates **Light** by responding skillfully to each circumstance: energy gathered across the journey and expended to restore the chart, with what is left at a journey's end becoming one star in the Prince's sky.
 Health wears down, planets combust and return, and a run ends by completion or by every planet going dark.
-Nothing resets.
-A run ends in combustion as readily as in completion, and either way the world records the Light that remains.
+Either way the world records the Light that remains.
 
 The canonical definition of Light:
 
 > Light is the energy you generate by responding skillfully to your circumstance.
 > You can expend it to restore yourself, and what is left at a run's end becomes a star.
 
-Progress does not increase power.
-It increases specificity: over many runs the chart fills in, one planet at a time, and the player's reading of it deepens.
+Training strengthens planets within a journey.
+Over many journeys the chart fills in, one planet at a time, and the player’s reading of it deepens.
 
-The setting is a cosmic fable: many small worlds under a sky people come from and return to, with wonders that go unexplained.
-[SETTING.md](writing/SETTING.md) guides its atmosphere, limited exposition, and encounters that stand alone in any order.
+Space Prince is a cosmic fable set on many small worlds under a sky people come from and return to.
+The [writing guide](writing/README.md) grounds the journey in timeless human experiences, with room for wonders that go unexplained.
 
 ## Audience and exposition
 
@@ -106,22 +105,22 @@ The archived v1 action space, the Think / Wait / Fast postures ([archive](archiv
 
 The reference for what a person in a scene may believe and say: a precise claim about an ordinary thing, which the listener is free to dispute.
 Its chapters share the houses' subjects, among them houses, children, work, marriage, friendship, and death.
-[VOICE.md](writing/VOICE.md) gives such convictions to speakers and keeps the narrator plain.
+The [writing guide](writing/README.md#voice) gives such convictions to speakers and keeps the narrator plain.
 The Prince's feelings and interpretation remain the player's.
 
 ### The Little Prince (Antoine de Saint-Exupéry)
 
-The setting and prose reference.
-Its narrator is plain and its convictions sit with its speakers ([VOICE.md](writing/VOICE.md)).
-Small worlds, each with someone on it and one thing they care about; a traveller who arrives, asks a plain question, and goes on.
+[The Little Prince](https://en.wikipedia.org/wiki/The_Little_Prince) sets the scale of the fable.
+Each small world has someone on it and one thing they care about.
+A traveller arrives, asks a plain question, and goes on.
 The sky is a place people come from and return to, and nothing in it is explained by machinery.
 Its inhabitants are caricatures and its episodes carry morals; ours are people with understandable wants, and an encounter need not teach.
-[SETTING.md](writing/SETTING.md#the-little-prince) applies it to encounters.
+[Let the sky be a place](writing/README.md#let-the-sky-be-a-place) applies this to encounters.
 
 ### Hyperion (Dan Simmons)
 
-Travellers share a road and carry private reasons for it.
-An encounter shows one of those reasons and leaves the rest of that life unseen, which bears most on encounters with other Princes ([SETTING.md](writing/SETTING.md#hyperion)).
+In [Hyperion](https://www.penguinrandomhouse.com/books/167468/hyperion-by-dan-simmons/) travellers share a road and carry private reasons for it.
+An encounter with another Prince can show one of those reasons and leave the rest of that life unseen.
 
 ### FTL: Faster Than Light
 
@@ -144,7 +143,7 @@ Its events shape the house scenes: a deterministic decision among a few offers, 
 - **Into the Breach**: perfect information and weighty single actions, which became client honesty.
 - **Braid**: a core mechanic that embodies its theme; the astrological system is a metaphor for identity and fate.
 - **Outer Wilds** (progress as knowledge), **Cultist Simulator** (a symbolic system as mechanics), **Disco Elysium** (fixed identity as constraint, failure as the interesting outcome), **Wildermyth** (history written into the character), and the tabletop die (visible, ritualized, legible randomness) each lend one idea.
-- An ambient chorus of philosophical fragments, after David OReilly's *Everything*, was built and removed; its archetypes survive in [PLANETS.md](writing/PLANETS.md).
+- David OReilly’s *Everything* inspired the [planetary chorus](research/chorus/README.md) and its [seven voices](writing/PLANETS.md).
 
 ## Economics
 

@@ -52,13 +52,12 @@ export function useActiveRun(): Run | null {
   return prince?.runs.at(-1) ?? null;
 }
 
-/** The Prince's chart as the active run sees it (`runChart`), or the natal
- *  chart before any run. Recomputed only when the run's gains change. */
+/** The player's chart including run gains and the current encounter's Fortune. */
 export function useRunChart(): Chart | null {
-  const prince = usePrince();
-  const gains = useActiveRun()?.gains;
+  const chart = usePrince()?.chart;
+  const run = useActiveRun();
   return useMemo(
-    () => (prince && gains ? runChart(prince.chart, { gains }) : prince?.chart ?? null),
-    [prince?.chart, gains],
+    () => (chart && run ? runChart(chart, run) : chart ?? null),
+    [chart, run?.gains, run?.encounter?.kind, run?.encounter?.fortunate],
   );
 }

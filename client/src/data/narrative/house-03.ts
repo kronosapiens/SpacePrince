@@ -2,99 +2,87 @@ import type { HouseScenes } from "./shared";
 
 export const HOUSE_03_SCENES: HouseScenes = {
   Aries: {
-    text: "At the first firing of spring the brickyard works in silence. The brickmaker has forgotten snapping at her son over breakfast, and he is waiting for her to remember.",
+    text: "Your cousin has a wrestling throw that puts a shoulder out of joint. Thanks to your cousin, you know how to put it back.",
     lines: {
-      restore: "Remind the brickmaker, out loud, what she said.",
-      joy: "Stop the yard and ask what everyone is waiting for.",
-      leave: "Walk on past the brickyard.",
+      first: "Teach your cousin to set a shoulder.",
+      second: "Ask your cousin to teach you that throw.",
     },
   },
   Taurus: {
-    text: "An ox stands unyoked in the lane between two unplanted farms, because the neighbors who share it quarreled over a gate. \"He knows where I live,\" each of them says.",
+    text: "Your sister can sing a cracked cup whole. You can hit the note that cracked it.",
     lines: {
-      restore: "Tell each of them, at their own door, what the other said.",
-      joy: "Bring both households out to yoke the ox together.",
-      leave: "Step round the ox and keep walking.",
+      first: "Learn her song.",
+      second: "Teach her yours.",
     },
   },
   Gemini: {
-    text: "On the last morning of spring the twins rode to different woods for once, and each brought a flowering branch for the other's door. Neither will carry it down the lane.",
+    text: "Your little sister has learnt to whistle through her teeth. “Now teach me one that means something,” she says.",
     lines: {
-      restore: "Carry each branch down the lane and say who sent it.",
-      joy: "Cut branches for every door in the lane and hang them.",
-      leave: "Go on along the lane.",
+      first: "Teach her the call that brings the dogs home.",
+      second: "Teach her the one that scatters the crows.",
     },
   },
   Cancer: {
-    text: "At the ale-house by the river, two sisters an arm's length apart have spoken only through their niece for a month. The girl has begun making up the answers.",
+    text: "Two sisters sitting an arm’s length apart have spoken only through their niece for a month. The girl has begun making up the answers.",
     lines: {
-      restore: "Send the girl to play and speak to both sisters yourself.",
-      joy: "Sit the whole ale-house at one table and speak first.",
-      leave: "Leave by the river door.",
+      first: "Teach her an apology they’ll both believe.",
+      second: "Let her practice “Tell her yourself” on you.",
     },
   },
   Leo: {
-    text: "A man has bowled alone at the green's far end since his friend called his best throw lucky. \"He can come back,\" the friend says loudly, \"when somebody asks him properly.\"",
+    text: "The children are putting on a play about you. The one playing you wants to know what to do if people laugh.",
     lines: {
-      restore: "Cross the green and ask him back, as grandly as you can.",
-      joy: "Invite everyone on the green into one game.",
-      leave: "Go on past the green.",
+      first: "Show them how to win the crowd back.",
+      second: "Let them practice your most withering look.",
     },
   },
   Virgo: {
-    text: "The cook and the housekeeper have kept separate pantry lists since one of them moved the salt. Neither has said a cross word, and the harvest hands' supper is late again.",
+    text: "Your neighbor can save a rose with a single bud. You know how to cut away the dead wood without drawing a drop of sap.",
     lines: {
-      restore: "Ask them both, together, who moved the salt.",
-      joy: "Call the harvest hands in and read both lists aloud.",
-      leave: "Wish them good evening and leave.",
+      first: "Learn how to graft a bud onto a living stem.",
+      second: "Show your neighbor where to cut.",
     },
   },
   Libra: {
-    text: "Since a quarrel over a borrowed chair, the cousin in the inner room climbs out by the window, not through his cousin's room. That cousin leaves the door wide open.",
+    text: "Your friend can end a quarrel in three words. You once started one with a slight lift of your eyebrow.",
     lines: {
-      restore: "Climb in by the window and walk him out by the door.",
-      joy: "Settle whose chair it is in front of the whole house.",
-      leave: "Go back down to the street.",
+      first: "Ask for a lesson in making peace.",
+      second: "Show them how little the eyebrow has to move.",
     },
   },
   Scorpio: {
-    text: "A sheet has hung across the shared cellar since the summer. Both families are bringing the new wine down to their casks, each on their own side, and nobody mentions it.",
+    text: "Every morning your friend wakes with an old lover’s name under their tongue. “How did you get rid of yours?”",
     lines: {
-      restore: "Duck under the sheet and ask what it is for.",
-      joy: "Pull the sheet down while both families are in the cellar.",
-      leave: "Climb back up the cellar steps.",
+      first: "Show them how to let it melt like sugar.",
+      second: "Show them how to bite it in two.",
     },
   },
   Sagittarius: {
-    text: "In the oak wood the village knocks down acorns, and one young woman works alone: her brother told everyone her secret. \"I only want him to know he did it,\" she says.",
+    text: "Your cousin’s arrows can reach the next world. You know because the neighbors keep bringing them back.",
     lines: {
-      restore: "Find the brother under his tree and tell him what he did.",
-      joy: "Get every secret in the village said under one tree.",
-      leave: "Head on up through the oaks.",
+      first: "Show your cousin how to tie on an apology.",
+      second: "Ask for a lesson in shooting that far.",
     },
   },
   Capricorn: {
-    text: "On salting day in the barn the grandfather will not take a knife from the grandson who was out late. \"In this house,\" the old man says, \"whoever is late says so.\"",
+    text: "Your father used to carry you up this snowy hill. Now he’s learning to walk again, and he wants to start here.",
     lines: {
-      restore: "Stand beside the boy until he says it.",
-      joy: "Have the whole barn own up to something, you first.",
-      leave: "Leave the family to its salting.",
+      first: "Help him find his stride again.",
+      second: "Show him how to kick steps into the ice.",
     },
   },
   Aquarius: {
-    text: "Two old clockmakers above the frozen canal stopped speaking when one set the other's clock right without asking. Each now keeps his own hour at his own bench.",
+    text: "Your neighbor knows how to tear the sky open over a thirsty garden. About an hour later, someone usually comes to find you.",
     lines: {
-      restore: "Stand between the benches and ask them both the hour.",
-      joy: "Stop every clock they own and start them together.",
-      leave: "Go on along the frozen canal.",
+      first: "Teach your neighbor to stitch it shut.",
+      second: "Learn how to tear it open.",
     },
   },
   Pisces: {
-    text: "In the mill house the miller and his daughter warm their hands on either side of the fire. Above it stand the letters each wrote the other after their quarrel, unread.",
+    text: "Your friend has learned one word in the language of fish. Unfortunately it’s “water.”",
     lines: {
-      restore: "Hand each of them their letter and stay while they read.",
-      joy: "Bring the whole mill house to the fire for the reading.",
-      leave: "Warm your hands at the fire and go.",
+      first: "Teach them to say, “Swim with me.”",
+      second: "Teach them to say, “You swim like a stone.”",
     },
   },
 };

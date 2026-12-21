@@ -45,7 +45,7 @@ export function AchievementCard({ achievement, earned, run, onClose }: {
         {progress && (
           <div className="achievement-progress">
             <div className="eyebrow">{id === MARK.sevenVoices ? MARKS.map : MARKS.run}</div>
-            {progress}
+            <TermText text={progress} />
           </div>
         )}
       </article>
