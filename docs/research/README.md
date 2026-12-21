@@ -1,7 +1,7 @@
 # Research: evidence and history
 
 These records preserve sources, comparisons, and the reasoning behind earlier work.
-Current guidance lives in [intent](../intent.md), [mechanics](../mechanics/), [presentation](../presentation/), and [writing](../writing/); an experiment or recommendation recorded here is not an accepted rule because the research is complete.
+Current guidance lives in [intent](../intent.md), [mechanics](../mechanics/), [evaluation](../EVALUATION.md), [presentation](../presentation/), and [writing](../writing/).
 Proposals and open questions live in [GitHub issues](https://github.com/kronosapiens/SpacePrince/issues).
 Observations keep the dates and qualifications they were written with; update the navigation here rather than rewriting old findings as current results.
 
@@ -20,12 +20,11 @@ Observations keep the dates and qualifications they were written with; update th
 
 ## Balance
 
-- [Playing to the ruler and developing the chart](light-and-healing/playing-to-the-ruler.md) compares strategies under the rules merged in [#103](https://github.com/kronosapiens/SpacePrince/pull/103) and identifies questions for playtesting.
-  [Light, healing and survival](light-and-healing/report.md) traces the evidence behind [#101](https://github.com/kronosapiens/SpacePrince/issues/101).
-  The [experiment index](light-and-healing/README.md) keeps the earlier comparisons for [#95](https://github.com/kronosapiens/SpacePrince/issues/95).
-- The [combat-entry Necessity research summary](https://github.com/kronosapiens/SpacePrince/pull/18#issuecomment-6457613560) records the balancing experiments and their conclusions.
-- The [evaluation methods guide](../../client/src/eval/README.md) keeps the study design those experiments used, and the [client README](../../client/README.md#balance-evaluation) documents the evaluator commands.
-- [Issue #12](https://github.com/kronosapiens/SpacePrince/issues/12) holds the in-run economy findings that priced the narrative trades.
+Use [EVALUATION.md](../EVALUATION.md) for the current goals, comparisons and methodology.
+
+- [Playing to the ruler and developing the chart](light-and-healing/playing-to-the-ruler.md) compares strategies under the rules merged in [#103](https://github.com/kronosapiens/SpacePrince/pull/103).
+- [Light and healing research](light-and-healing/README.md) indexes earlier experiments and the rules each tested.
+- The [Necessity study](https://github.com/kronosapiens/SpacePrince/pull/18#issuecomment-6457613560) and [house economy study](https://github.com/kronosapiens/SpacePrince/issues/12) cover retired rules.
 
 ## The planetary chorus
 

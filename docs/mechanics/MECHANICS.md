@@ -45,7 +45,7 @@ Base values are authored as small integers and multiplied by `12` during chart g
 Buffs (§4) add `+12`, so every effective stat stays on the 12-lattice — every aspect fraction (§9) of every magnitude is an integer.
 
 **Balance (open).**
-These provisional values are being tuned through playtesting; the simulation findings are collected in [issue #12](https://github.com/kronosapiens/SpacePrince/issues/12).
+Use [EVALUATION.md](../EVALUATION.md) to compare changes to these provisional values across strategies and starting charts.
 
 ## 3. Chart Generation
 
@@ -407,5 +407,4 @@ Intentionally out of scope for the current prototype:
 
 - metaprogression and the economy around mints and runs ([#31](https://github.com/kronosapiens/SpacePrince/issues/31))
 - production persistence migrations (a schema change wipes the local save)
-- the final balance pass ([#12](https://github.com/kronosapiens/SpacePrince/issues/12))
 - onchain integration: the client computes charts with the JS `astronomy-engine`, and the Cairo port is tracked in [CHART.md](CHART.md)

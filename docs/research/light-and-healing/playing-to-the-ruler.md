@@ -1,6 +1,6 @@
 # Playing to the ruler and developing the chart
 
-December 17–21, 2026 · [Earlier research](report.md) · [Proposal #101](https://github.com/kronosapiens/SpacePrince/issues/101) · [Playable changes in #103](https://github.com/kronosapiens/SpacePrince/pull/103)
+December 17–21, 2026 · [Earlier research](historical/report.md) · [Proposal #101](https://github.com/kronosapiens/SpacePrince/issues/101) · [Playable changes in #103](https://github.com/kronosapiens/SpacePrince/pull/103)
 
 > A successful relational encounter is one in which you generate Light while preserving your ability to generate more Light in the future.
 

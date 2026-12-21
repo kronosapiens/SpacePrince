@@ -206,7 +206,7 @@ Keep those results separate from the standard comparison.
 ## Method history
 
 - **v1 · December 21, 2026.**
-  Combines the [earlier learning and recovery experiments](research/light-and-healing/report.md) with [final Light and chart development](research/light-and-healing/playing-to-the-ruler.md).
+  Combines the [earlier learning and recovery experiments](research/light-and-healing/historical/report.md) with [final Light and chart development](research/light-and-healing/playing-to-the-ruler.md).
   Restores early survival as a separate objective and introduces normalized distance for comparing trade-offs.
 
 Keep this guide as the reference for future changes.

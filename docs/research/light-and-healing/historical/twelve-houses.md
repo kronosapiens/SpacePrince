@@ -50,7 +50,7 @@ These simulations supply the strategy change and cannot establish whether a huma
 Roll a house on 23 of 60 nodes on average, then pick uniformly from I through XII.
 The fixed opening map retains its existing encounters.
 Prices are in Light before occupant adjustments, and healing stops at each planet's maximum.
-Each offer uses [existing effects](../../../client/src/data/houses.ts).
+Each offer uses [existing effects](https://github.com/kronosapiens/SpacePrince/blob/1df707e962d29801db949f62a50a7526dd003aca/client/src/data/houses.ts).
 
 | House | Ordinary choices | With the joy planet at full Health |
 | --- | --- | --- |
@@ -78,8 +78,8 @@ Those are good places to check whether a player can explain when each choice is 
 The simulator never chose the group stat trade at VI or XII in these runs.
 Its house policy favors immediate survival, which limits what it can tell us about long-term stat investments.
 
-The client already [looks up offers by house number](../../../client/src/game/narrative.ts).
-A playtest would also need scene lines for new options and [occupant information](../../../client/src/screens/EncounterNarrative.tsx) at IV and VII so players can see why the prices change.
+The client already [looks up offers by house number](https://github.com/kronosapiens/SpacePrince/blob/1df707e962d29801db949f62a50a7526dd003aca/client/src/game/narrative.ts).
+A playtest would also need scene lines for new options and [occupant information](https://github.com/kronosapiens/SpacePrince/blob/1df707e962d29801db949f62a50a7526dd003aca/client/src/screens/EncounterNarrative.tsx) at IV and VII so players can see why the prices change.
 The study changed only the simulation.
 
 ## Reproducing the comparisons

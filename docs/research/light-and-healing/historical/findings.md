@@ -115,8 +115,8 @@ On 240 additional charts, that result was 77.5% and menus alone reached 66.3%.
 **Venus already offers a Health benefit.**
 With menus alone, ruler play averaged 26.2 Light and 5.8 net Health lost per turn under Venus, versus 63.6 Light and 23.9 lost under Mars, excluding entry.
 Aggressive play also lost less Health under Venus (9.8 versus 24.6).
-The [Other's choice](../../../client/src/game/opponent-move.ts) favors higher Healing under Venus.
-Its announced action [lands first](../../../client/src/game/turn.ts), so choosing Heal affects the Other while the incoming action is already set.
+The [Other's choice](https://github.com/kronosapiens/SpacePrince/blob/1df707e962d29801db949f62a50a7526dd003aca/client/src/game/opponent-move.ts) favors higher Healing under Venus.
+Its announced action [lands first](https://github.com/kronosapiens/SpacePrince/blob/1df707e962d29801db949f62a50a7526dd003aca/client/src/game/turn.ts), so choosing Heal affects the Other while the incoming action is already set.
 The tested bonus doubled Light earned by choosing Heal under any ruler.
 
 ## What to watch in a playtest

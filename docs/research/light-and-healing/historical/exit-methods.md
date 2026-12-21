@@ -22,8 +22,8 @@ No game rules were changed in the working client.
 
 ## Rules
 
-Use [batchTrials](../../../client/src/eval/batch.ts), strategy seed zero and 32 lifetime encounters for a full chart.
-Use the [runner's](../../../client/src/eval/runner.ts) map seeds, unlock order and separate tie streams.
+Use [batchTrials](https://github.com/kronosapiens/SpacePrince/blob/1df707e962d29801db949f62a50a7526dd003aca/client/src/eval/batch.ts), strategy seed zero and 32 lifetime encounters for a full chart.
+Use the [runner's](https://github.com/kronosapiens/SpacePrince/blob/1df707e962d29801db949f62a50a7526dd003aca/client/src/eval/runner.ts) map seeds, unlock order and separate tie streams.
 Retain planetary stats, entry rolls, turn counts, the Other's choices and Light scoring.
 Each ordinary node keeps its existing first random draw for encounter kind and second for house or opponent.
 The entrance is unchanged.
@@ -48,7 +48,7 @@ Rushing still won 39.2% with all stories empty.
 Richer story rewards could change the value of detours.
 
 **Buying Health.**
-Use the [house resolver](../../../client/src/game/narrative.ts) to apply a fixed price without occupant or joy adjustments.
+Use the [house resolver](https://github.com/kronosapiens/SpacePrince/blob/1df707e962d29801db949f62a50a7526dd003aca/client/src/game/narrative.ts) to apply a fixed price without occupant or joy adjustments.
 Rank all legal choices by lit planets, remaining Health, then unspent Light.
 The fixed prices are 180 for 48 on one planet or 336 for 60 each.
 At exit number `m`, `Rising` offers 36 on one for `108 + 24 × (m − 1)` or 60 each for `180 + 48 × (m − 1)`.
@@ -59,7 +59,7 @@ The group-only control removes the 180 Light offer at every exit.
 
 ## Routes and replay checks
 
-Use `aggressive` and `light-encounters` with their common [survival policy](../../../client/src/eval/policies.ts) for houses and routes.
+Use `aggressive` and `light-encounters` with their common [survival policy](https://github.com/kronosapiens/SpacePrince/blob/1df707e962d29801db949f62a50a7526dd003aca/client/src/eval/policies.ts) for houses and routes.
 The usual route compares eight forecasts of the next encounter, prioritizing survival, lit planets, remaining Health, Light and then distance.
 When comparing immediate outcomes, an open exit preserves the current chart and Light.
 The simulator spends only after choosing the exit.

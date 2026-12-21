@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 base = Path(__file__).resolve().parent
-repo = base.parents[3]
+repo = base.parents[4]
 revision = '1df707e962d29801db949f62a50a7526dd003aca'
 batches = json.loads((base / 'batches.json').read_text())
 parser = argparse.ArgumentParser(description=__doc__)
