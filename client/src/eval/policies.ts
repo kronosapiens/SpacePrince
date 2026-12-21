@@ -81,7 +81,7 @@ function forecastContext(play: PlayContext, seed: number): PlayContext {
 }
 
 /** Criteria compared in order, never weighted; the strategy's rng picks among exact ties. */
-function best<T>(items: T[], key: (item: T) => number[], rng: () => number): T {
+export function best<T>(items: T[], key: (item: T) => number[], rng: () => number): T {
   let top: T[] = [];
   let topKey: number[] = [];
   for (const item of items) {

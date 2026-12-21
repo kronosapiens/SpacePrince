@@ -138,7 +138,7 @@ export function narrativeOptions(run: Run, prince: Prince, scenario: NarrativeSc
     .filter(({ selections }) => selections.length > 0);
 }
 
-/** Shared by every strategy and its route forecasts. Buy full increments of
+/** Default for the strategy batch and its route forecasts. Buy full increments of
  * Health for the planet missing the most, keeping all gains until VII. */
 export function playCrossing(prince: Prince, run: Run): Run {
   let visit: CrossingVisit = { run, relinquished: [] };
@@ -154,6 +154,56 @@ export function playCrossing(prince: Prince, run: Run): Run {
     visit = previewCrossing(prince, visit, { kind: "restore", target })!;
   }
   return visit.run;
+}
+
+export type Recovery = "buy" | "cover" | "skip";
+
+/** The research strategies prioritize dark planets and release upgrades only
+ * to fund a specific restore. All three variants release everything at VII. */
+export function referenceCrossing(prince: Prince, run: Run, recovery: Recovery = "buy"): Run {
+  if (run.mapsCompleted === MAPS_PER_RUN - 1) return playCrossing(prince, run);
+  if (recovery === "skip") return run;
+
+  const roster = unlockedPlanets(prince.numRelationalEncounters);
+  const price = restorePrice(run.mapsCompleted);
+  // Releasing Healing or Damage leaves maximum Health unchanged.
+  const { planets } = runChart(prince.chart, run);
+  function fund(visit: CrossingVisit): CrossingVisit | null {
+    if (visit.run.light >= price) return visit;
+    for (const stat of ["testimony", "affliction"] as const) {
+      for (const planet of roster) {
+        if (visit.run.gains[planet][stat] <= 0) continue;
+        const next = previewCrossing(prince, visit, { kind: "relinquish", planet, stat }, roster);
+        if (!next) continue;
+        visit = next;
+        if (visit.run.light >= price) return visit;
+      }
+    }
+    return null;
+  }
+
+  let visit: CrossingVisit = { run, relinquished: [] };
+  let covered = false;
+  while (true) {
+    let target: PlanetName | undefined, best = 0;
+    for (const planet of roster) {
+      const state = visit.run.state[planet];
+      const dark = isCombusted(planets[planet], state);
+      if (!dark && state.tension < RESTORE_HEALTH) continue;
+      const priority = state.tension + (dark ? 200 : 0);
+      if (priority > best) { best = priority; target = planet; }
+    }
+    if (!target) return visit.run;
+    let candidate = covered ? null : fund(visit);
+    if (!candidate) {
+      if (recovery !== "cover" || run.mapsCompleted >= 2) return visit.run;
+      // Cover missed restores after ordinary trading ends. A planet revived
+      // this way cannot fund further trades in the same visit.
+      covered = true;
+      candidate = { ...visit, run: { ...visit.run, light: visit.run.light + price } };
+    }
+    visit = previewCrossing(prince, candidate, { kind: "restore", target }, roster)!;
+  }
 }
 
 /** Commit each choice in a trial so the next decision sees the same progress

@@ -61,6 +61,9 @@ export function emptyRunTension(): RunTension {
 export interface RunTrialOptions {
   /** Defaults to the full roster. Only resolved relational encounters advance this count. */
   startingLifetimeRelationalEncounterCount?: number;
+  /** Matched experiments can share arrival draws and vary only recovery decisions. */
+  matchedArrivals?: boolean;
+  crossing?: typeof playCrossing;
 }
 
 export interface RunRecord {
@@ -110,9 +113,12 @@ export function runTrial(trial: Trial, policy: Policy = POLICIES[trial.strategy]
     const { graph, currentNodeId, visitedNodeIds } = run.map;
     const nodeId = play.policy.route(play, run, eligibleNext(graph, currentNodeId, visitedNodeIds));
     const lifetimeBefore = play.prince.numRelationalEncounters;
-    run = commit(enterNode({ run, chart, nodeId, lifetimeRelationalEncounterCount: lifetimeBefore }));
+    const encounterIdSeed = options.matchedArrivals
+      ? hashString(`arrival_${gameSeed}_${run.map.seed}_${nodeId}`)
+      : undefined;
+    run = commit(enterNode({ run, chart, nodeId, lifetimeRelationalEncounterCount: lifetimeBefore, encounterIdSeed }));
     if (isAtCrossing(run, chart, lifetimeBefore)) {
-      const draft = playCrossing(play.prince, run);
+      const draft = (options.crossing ?? playCrossing)(play.prince, run);
       const after = snapshot(draft);
       steps.push({ kind: "crossing", map: run.mapsCompleted + 1, lightDelta: draft.light - run.light,
         capacityDelta: capacity(chart, after, lifetimeBefore) - capacity(chart, snapshot(run), lifetimeBefore), ...after });

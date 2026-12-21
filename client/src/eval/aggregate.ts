@@ -98,13 +98,13 @@ export function ranked(counts: Record<string, number>): [string, number][] {
 }
 
 /** Chart resamples shared by every interval, drawn from the master seed. */
-function resamples(charts: number, seed: number): number[][] {
+export function resamples(charts: number, seed: number): number[][] {
   const rng = mulberry32(hashString(`${seed}_bootstrap`));
   return Array.from({ length: BOOTSTRAP_RESAMPLES }, () => Array.from({ length: charts }, () => Math.floor(rng() * charts)));
 }
 
 /** 95% percentile interval of a ratio of per-chart sums, resampling charts with replacement. */
-function clusterInterval(clusters: { sum: number; count: number }[], draws: number[][]): Interval {
+export function clusterInterval(clusters: { sum: number; count: number }[], draws: number[][]): Interval {
   const stats = draws.map((draw) => sum(draw.map((i) => clusters[i]!.sum)) / sum(draw.map((i) => clusters[i]!.count)));
   return { low: quantile(stats, 0.025), high: quantile(stats, 0.975) };
 }
