@@ -1,16 +1,15 @@
 import { MAPS_PER_RUN } from "@/game/run";
 import { chartSeed, gameSeed } from "./batch";
 import { referenceCrossing, type Recovery, type Trial } from "./play";
-import { referencePolicy } from "./reference";
+import { referencePolicy, simplePolicy } from "./reference";
 import { runTrial, type RunSummary } from "./runner";
 
-export const ROSTERS = ["full", "first"] as const;
-export type Roster = typeof ROSTERS[number];
-
 const ruler = referencePolicy();
-const attack = referencePolicy({ attack: true });
+const simpleRuler = simplePolicy();
+const simpleAttack = simplePolicy({ attack: true });
 const strategies = {
-  ruler, attack,
+  ruler,
+  attack: referencePolicy({ attack: true }),
   random: referencePolicy({ training: "random" }),
   skip: referencePolicy({ training: "skip" }),
   noRecovery: ruler,
@@ -18,8 +17,9 @@ const strategies = {
   healing: referencePolicy({ training: "healing" }),
   damage: referencePolicy({ training: "damage" }),
   rush: referencePolicy({ rush: true }),
-  coveredRuler: ruler,
-  coveredAttack: attack,
+  simpleRuler, simpleAttack,
+  coveredRuler: simpleRuler,
+  coveredAttack: simpleAttack,
 };
 export type StrategyName = keyof typeof strategies;
 export const STRATEGIES = Object.keys(strategies) as StrategyName[];
@@ -45,11 +45,11 @@ function simulate(t: Trial, strategy: StrategyName, startingLifetimeRelationalEn
 }
 
 /** All strategies see the same Prince and game seed. Keep no turn histories after measurement. */
-export function evaluateStart(seed: number, chart: number, game: number, roster: Roster, maps: MapTotals[]): Pair {
+export function evaluateStart(seed: number, chart: number, game: number, newPrince: boolean, maps: MapTotals[]): Pair {
   const t = trial(seed, chart, game);
   const pair = {} as Pair;
   for (const strategy of STRATEGIES) {
-    const { summary: { light, mapsCompleted, relationalTurns }, steps } = simulate(t, strategy, roster === "first" ? 0 : undefined);
+    const { summary: { light, mapsCompleted, relationalTurns }, steps } = simulate(t, strategy, newPrince ? 0 : undefined);
     pair[strategy] = { light, mapsCompleted, relationalTurns };
     if (strategy !== "ruler") continue;
     let map = maps[0]!;
@@ -72,8 +72,8 @@ export function improved(first: Outcome, next: Outcome): boolean {
 
 /** An identical first attempt, then two continuations with separate unlock histories. */
 export function evaluateSequence(seed: number, chart: number) {
-  const first = simulate(trial(seed, chart, 0), "attack", 0).summary;
-  function replay(strategy: "attack" | "ruler") {
+  const first = simulate(trial(seed, chart, 0), "simpleAttack", 0).summary;
+  function replay(strategy: "simpleAttack" | "simpleRuler") {
     let lifetime = first.finalLifetimeRelationalEncounterCount;
     for (const game of [1, 2]) {
       const next = simulate(trial(seed, chart, game), strategy, lifetime).summary;
@@ -82,28 +82,29 @@ export function evaluateSequence(seed: number, chart: number) {
     }
     return false;
   }
-  return { switched: replay("ruler"), continued: replay("attack") };
+  return { switched: replay("simpleRuler"), continued: replay("simpleAttack") };
 }
 
-export function studyOptions(quick: boolean, seed?: number) {
+export function studyOptions({ newPrince = false, quick = false, seed }: { newPrince?: boolean; quick?: boolean; seed?: number } = {}) {
   return {
+    newPrince,
     seeds: seed === undefined ? [145041, 145042] : [seed, seed + 1],
-    sequenceSeeds: seed === undefined ? [151401, 151402] : [seed + 2, seed + 3],
     charts: quick ? 10 : 120,
-    sequences: quick ? 10 : 300,
     games: 5,
+    // Only a new Prince has three runs of learning to follow.
+    sequenceSeeds: !newPrince ? [] : seed === undefined ? [151401, 151402] : [seed + 2, seed + 3],
+    sequences: quick ? 10 : 300,
   };
 }
+export type StudyOptions = ReturnType<typeof studyOptions>;
 
-export function runStudy(options: ReturnType<typeof studyOptions>, progress: (done: number) => void) {
-  const maps = { full: emptyMaps(), first: emptyMaps() };
+export function runStudy(options: StudyOptions, progress: (done: number) => void) {
+  const maps = emptyMaps();
   let done = 0;
   const starts = options.seeds.flatMap((seed) => Array.from({ length: options.charts }, (_, chart) => {
-    const play = (roster: Roster) => Array.from({ length: options.games }, (_, game) =>
-      evaluateStart(seed, chart, game, roster, maps[roster]));
-    const pair = { full: play("full"), first: play("first") };
+    const games = Array.from({ length: options.games }, (_, game) => evaluateStart(seed, chart, game, options.newPrince, maps));
     progress(++done);
-    return pair;
+    return games;
   }));
   const sequences = options.sequenceSeeds.flatMap((seed) => Array.from({ length: options.sequences }, (_, chart) => {
     const result = evaluateSequence(seed, chart);

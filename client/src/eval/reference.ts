@@ -26,6 +26,20 @@ interface ReferenceOptions {
   rush?: boolean;
 }
 
+/** Someone new to the game. Both players make the same random choices at the
+ *  same node, and neither thinks about their own Health. */
+export function simplePolicy({ attack }: Pick<ReferenceOptions, "attack"> = {}): Policy {
+  return {
+    route(play, run, nodes) {
+      const { chartSeed, gameSeed } = play.trial;
+      return pickWeighted(nodes, mulberry32(hashString(`simple_route_${chartSeed}_${gameSeed}_${run.mapsCompleted + 1}_${run.map.currentNodeId}`)));
+    },
+    relational: attack ? POLICIES.aggressive.relational : (play, run, actions) =>
+      best(actions, ({ planet, verb }) => [resolveTurn(run, play.prince.chart, planet, verb, () => 0)!.log.lightGain], play.rng),
+    narrative: referencePolicy({ training: "random" }).narrative,
+  };
+}
+
 /** Matched comparisons use identical decisions outside the part being studied. */
 export function referencePolicy({ attack, immediate, training = "planned", rush }: ReferenceOptions = {}): Policy {
   return {

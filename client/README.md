@@ -166,7 +166,8 @@ In short: Markdown one sentence per line, no wallet or contract calls here unles
 ## Balance evaluation
 
 Start with the [balance objectives and evaluation method](../docs/EVALUATION.md).
-Use `pnpm eval:goals` for the standard comparison or `pnpm eval:goals --quick` for a small sample.
+Use `pnpm eval:goals` to measure the current rules against the targets on full charts, and add `--new-prince` to measure them with new Princes instead.
+Add `--quick` for a small sample.
 
 ### Diagnostic batches and replays
 
@@ -189,7 +190,7 @@ Planning enumerates possible future announcements without inspecting live future
 `aggressive` always sends Damage to leave the Other with the most tension.
 `light-encounters` favors immediate Light among choices that keep the run going.
 Both use the house choices and route priorities of `survival`, forecasting encounters with their own actions.
-The standard `eval:goals` study uses different attack and ruler strategies, routing, training and recovery.
+The standard `eval:goals` study uses its own ruler strategies, routing, training and recovery, and its simple attacker sends Damage the same way as `aggressive`.
 
 Use `--starting-encounters 0` to evaluate a first run with actual planet unlocks, opening on the fixed first map as the game does.
 The count includes only resolved relational encounters.
