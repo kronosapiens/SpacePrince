@@ -104,7 +104,7 @@ export function resamples(charts: number, seed: number): number[][] {
 }
 
 /** 95% percentile interval of a ratio of per-chart sums, resampling charts with replacement. */
-export function clusterInterval(clusters: { sum: number; count: number }[], draws: number[][]): Interval {
+function clusterInterval(clusters: { sum: number; count: number }[], draws: number[][]): Interval {
   const stats = draws.map((draw) => sum(draw.map((i) => clusters[i]!.sum)) / sum(draw.map((i) => clusters[i]!.count)));
   return { low: quantile(stats, 0.025), high: quantile(stats, 0.975) };
 }

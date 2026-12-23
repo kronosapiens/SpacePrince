@@ -221,19 +221,11 @@ Open `eval-results/narrative-menus/menus.md` for the text and base terms of each
 
 Omit `--menus-only` to include 720 runs with the diagnostic strategies `random`, `survival` and `light`.
 Master seed `20261022` supplies two charts per rising sign and five games per chart at starting encounter counts 0 and 32.
-Compare only revisions with compatible house data, fixtures and evaluator records.
-Run the script from each revision with a separate output directory.
-
-```sh
-pnpm exec vite-node scripts/eval-narrative-catalogue.ts --out eval-results/houses-before
-# After changing the houses
-pnpm exec vite-node scripts/eval-narrative-catalogue.ts --compare eval-results/houses-before --out eval-results/houses-after
-```
+To compare two versions, run the script on each with a separate `--out` directory and read the results side by side.
 
 `config.json` records the sample and named states.
 `source.diff` captures uncommitted client changes.
 Each starting count has a run log with route alternatives, a report and house visits by strategy.
-`--compare` plays fresh runs and writes the paired changes in completion, Light and house visits to `paired.json`.
 
 ## Verification
 

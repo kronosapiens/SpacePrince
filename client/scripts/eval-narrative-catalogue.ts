@@ -1,14 +1,14 @@
-/** Inspect house choices in fixed states and compare runs across all rising signs. */
-import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+/** Inspect house choices in fixed states and play runs across all rising signs. */
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { HOUSE_OPTIONS, HOUSES } from "@/data/houses";
 import { NARRATIVE_SCENARIOS } from "@/data/narrative-scenarios";
-import { aggregate, BOOTSTRAP_RESAMPLES, clusterInterval, resamples } from "@/eval/aggregate";
+import { aggregate } from "@/eval/aggregate";
 import { batchTrials, chartSeed, SEED_DERIVATIONS } from "@/eval/batch";
 import { snapshot } from "@/eval/play";
 import { POLICIES, type Strategy } from "@/eval/policies";
-import { runTrial, type RunRecord } from "@/eval/runner";
+import { runTrial } from "@/eval/runner";
 import { seededChart } from "@/game/chart";
 import { SIGNS } from "@/game/data";
 import { joyPresent, narrativeContext } from "@/game/narrative";
@@ -18,25 +18,15 @@ import { sourceState } from "./eval-source";
 const { values: args } = parseArgs({ options: {
   out: { type: "string" },
   "menus-only": { type: "boolean", default: false },
-  compare: { type: "string" },
 } });
 const menusOnly = args["menus-only"];
 const out = resolve(args.out ?? (menusOnly ? "eval-results/narrative-menus" : "eval-results/narrative-catalogue"));
-const baseline = args.compare && resolve(args.compare);
-if (baseline && menusOnly) throw new Error("--compare requires full runs. Omit --menus-only.");
 const tiers = [0, 32];
 if (menusOnly && tiers.some((tier) => existsSync(join(out, `runs-${tier}.jsonl`)))) {
   throw new Error("Choose a separate --out directory for menus to preserve existing runs");
 }
-if (baseline && tiers.some((tier) => !existsSync(join(baseline, `runs-${tier}.jsonl`)))) {
-  throw new Error("--compare needs a full catalogue run at both starting encounter counts");
-}
 mkdirSync(out, { recursive: true });
-if (baseline && realpathSync(baseline) === realpathSync(out)) {
-  throw new Error("Choose a different --out directory to preserve the baseline");
-}
 const startingEncounters = menusOnly ? [] : tiers;
-if (!menusOnly) rmSync(join(out, "paired.json"), { force: true });
 for (const tier of startingEncounters) {
   for (const file of [`runs-${tier}.jsonl`, `visits-${tier}.json`, `report-${tier}.json`]) rmSync(join(out, file), { force: true });
 }
@@ -90,15 +80,7 @@ for (const scene of NARRATIVE_SCENARIOS) {
 }
 writeFileSync(join(out, "menus.md"), menuLines.join("\n"));
 
-const paired = [];
 for (const starting of startingEncounters) {
-  const previous: RunRecord[] = baseline
-    ? readFileSync(join(baseline, `runs-${starting}.jsonl`), "utf8").trim().split("\n").map((line) => JSON.parse(line))
-    : [];
-  if (baseline && (JSON.stringify(previous.map((record) => record.trial)) !== JSON.stringify(trials) ||
-      previous.some((record) => record.summary.startingLifetimeRelationalEncounterCount !== starting))) {
-    throw new Error("The paired comparison requires identical ordered trials and starting encounter counts");
-  }
   const records = trials.map((trial, index) => {
     const policy = POLICIES[trial.strategy], routes: unknown[] = [];
     const record = runTrial(trial, { ...policy, route(play, run, nodeIds) {
@@ -120,31 +102,5 @@ for (const starting of startingEncounters) {
       byHouse: Object.fromEntries(HOUSES.map(({ num }) => [num, entries.filter((step) =>
         step.kind === "enter" && step.encounter === "narrative" && step.house === num).length])) };
   }));
-
-  if (!baseline) continue;
-  const draws = resamples(cohort.length, options.seed);
-  for (const strategy of options.strategies) {
-    const before = previous.filter((record) => record.trial.strategy === strategy);
-    const after = records.filter((record) => record.trial.strategy === strategy);
-    const metrics = {
-      completion: (row: RunRecord) => Number(row.summary.endReason === "completion"),
-      light: (row: RunRecord) => row.summary.light,
-      narrativeVisits: (row: RunRecord) => row.steps.filter((step) => step.kind === "enter" && step.encounter === "narrative").length,
-    };
-    const differences = Object.fromEntries(Object.entries(metrics).map(([metric, measure]) => {
-      const clusters = cohort.map(({ chartSeed }) => {
-        const values = before.flatMap((record, index) =>
-          record.trial.chartSeed === chartSeed ? [measure(after[index]!) - measure(record)] : []);
-        return { sum: values.reduce((a, b) => a + b, 0), count: values.length };
-      });
-      const mean = clusters.reduce((total, c) => total + c.sum, 0) / before.length;
-      return [metric, { mean, ...clusterInterval(clusters, draws) }];
-    }));
-    paired.push({ tier: starting, strategy, pairs: before.length, charts: cohort.length, differences });
-  }
-}
-if (baseline) {
-  write("paired.json", { baseline, resamples: BOOTSTRAP_RESAMPLES,
-    method: "Current minus baseline for each chart, game and strategy. The 95% interval resamples whole charts with replacement.", rows: paired });
 }
 process.stderr.write(`Wrote ${out}\n`);
