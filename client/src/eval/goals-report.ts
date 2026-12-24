@@ -1,57 +1,105 @@
-import type { Interval } from "./aggregate";
-import { TARGETS, targetText, type summarizeStudy } from "./goals";
-import type { StrategyName, StudyOptions } from "./study";
+import { compareStudies, type Comparison, type Rules, type summarizeStudy } from "./goals";
+import type { Study, StudyOptions } from "./study";
 
-type Report = ReturnType<typeof summarizeStudy> & {
-  method: number; options: StudyOptions; revision: string; dirty: boolean;
-};
-
-const num = (value: number | null) => value === null ? "n/a" : value.toFixed(1);
-const whole = (value: number | null) => value === null ? "n/a" : Math.round(value).toLocaleString("en-US");
-const labels: Record<StrategyName, string> = {
-  ruler: "Skilled ruler player", attack: "Skilled attacker", random: "Random training", skip: "No training",
-  noRecovery: "No paid restores", immediate: "Immediate Light", healing: "Favor Healing", damage: "Favor Damage",
-  rush: "Rush from IV", simpleRuler: "Simple ruler player", simpleAttack: "Simple attacker",
-  coveredRuler: "Simple ruler player, missed restores covered", coveredAttack: "Simple attacker, missed restores covered",
-};
-
-function result({ value, ci }: { value: number | null; ci: Interval }, format: typeof num, unit = ""): string {
-  if (value === null) return "n/a";
-  return `${format(value)}${unit} (${format(ci.low)}${ci.low < 0 ? " to " : "–"}${format(ci.high)})`;
+export interface Report {
+  method: number;
+  options: StudyOptions;
+  revision: string;
+  dirty: boolean;
+  starts: Study;
+  summary: ReturnType<typeof summarizeStudy>;
 }
 
-export function renderEvaluation({ method, options, revision, dirty, rows, distance, detail }: Report) {
-  const { newPrince, seeds, sequenceSeeds, games } = options;
+const source = (r: Report) => r.revision.slice(0, 8) + (r.dirty ? " (working tree)" : "");
+const percent = (n: number) => n.toFixed(1) + "%";
+const ratio = (n: number | null) => n === null ? "n/a" : n.toFixed(2) + "×";
+const signed = (n: number) => (n > 0 ? "+" : "") + n.toFixed(1);
+
+function heading({ method, options }: Report) {
+  const { seeds, newPrince, games } = options;
   const charts = options.charts * seeds.length;
-  const lines = [
-    `# Space Prince evaluation v${method}: ${newPrince ? "new Princes" : "full charts"}`, "",
-    `${revision.slice(0, 8)}${dirty ? " (working tree)" : ""} · seeds ${[...seeds, ...sequenceSeeds].join(", ")}`, "",
-    `Each strategy plays ${whole(charts * games)} games (${charts} charts, ${games} games each).`
-      + (newPrince ? ` Learning follows ${options.sequences * sequenceSeeds.length} more Princes over three runs.` : ""),
-    `${newPrince ? "Light, Survival and Learning" : "Light and Survival"} use simple players, who pick routes and house exchanges at random.`,
-    "Training and mean final Light use the skilled ruler player.", "",
-    `Mean final Light: ${result(detail.light, whole)}`, "",
-    "| Category | Measure | Result (95% CI) | Target |", "| --- | --- | ---: | ---: |",
+  return [
+    `# Space Prince evaluation v${method} · ${newPrince ? "new Princes" : "full charts"}`, "",
+    `${charts * games} starts per combination · ${charts} charts × ${games} games · seeds ${seeds.join(", ")}`,
   ];
-  let shown = "";
-  for (const row of rows) {
-    const { group, label } = TARGETS[row.goal];
-    const value = row.goal === "lightRatio" ? result(row, num, "×") : result(row, whole, "%");
-    lines.push(`|${group === shown ? "" : ` **${group}**`} | ${label} | ${value} | ${targetText(row.goal)} |`);
-    shown = group;
-  }
-  if (rows.some((r) => r.value === null)) lines.push("", "n/a means the ruler players had no lead to explain, and it counts as a full miss.");
-  lines.push("", `**Distance from targets: ${result(distance, num)}**, lower is better · ${distance.parts.map((p) => p.group + " " + num(p.distance)).join(" · ")}`,
-    "", "## In detail", "",
-    `The simple ruler player's lead in reaching map IV is ${num(detail.gap)} points, or ${num(detail.coveredGap)} with missed restores covered.`,
-    `Buying restores earns the skilled ruler player ${num(detail.recoveryGain)}% more Light.`, "",
-    "| Strategy | Mean Light | Median | P90 | Median turns | Lost I (%) | Reach IV (%) | Reach VII (%) | Finish (%) |",
-    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |");
-  for (const s of detail.strategies) {
-    const light = [s.light, s.median, s.p90].map(whole), rates = [s.turns, s.openingLoss, s.reachIV, s.reachVII, s.completion].map(num);
-    lines.push(`| ${labels[s.name]} | ${[...light, ...rates].join(" | ")} |`);
-  }
-  lines.push("", "| Map | Skilled ruler encounters | Light per encounter | Net Health lost per encounter |", "| ---: | ---: | ---: | ---: |");
-  for (const m of detail.progression) lines.push(`| ${m.map} | ${whole(m.encounters)} | ${whole(m.light)} | ${num(m.healthLost)} |`);
-  return lines.join("\n") + "\n";
+}
+
+function comparison({ ratio: multiple, higher, tied, difference: { mean, ci } }: Comparison) {
+  return `${ratio(multiple)} | ${percent(higher)} | ${percent(tied)} | ${signed(mean)} (${signed(ci.low)} to ${signed(ci.high)})`;
+}
+
+const note = "Every start counts, including losses and ties.\nThe 95% intervals resample whole charts.\n";
+
+function contrast(a: string, b: string, fixed: string, rows: string[]) {
+  return [
+    `## ${a} vs ${b}`, "",
+    `| Encounter | ${fixed} | Mean ${a} | Mean ${b} | ${a} / ${b} | ${a} outscores ${b} | Tied | Mean ${a} − ${b} (95% CI) |`,
+    "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ...rows, "",
+  ];
+}
+
+const rules = ({ encounter, recovery, training, route }: Rules) =>
+  `${encounter} | ${recovery} | ${training} | ${route}`;
+
+export function renderEvaluation(report: Report) {
+  const { strategies, routes, trainings, recoveries, comparisons } = report.summary;
+  return [
+    ...heading(report), source(report), "",
+    ...contrast("Explore", "Rush", "Recovery | Training", routes.map((r) =>
+      `| ${r.encounter} | ${r.recovery} | ${r.training} | ${r.explore.toFixed(1)} | ${r.rush.toFixed(1)} | ${comparison(r)} |`)),
+    ...contrast("Train", "Skip", "Recovery | Route", trainings.map((t) =>
+      `| ${t.encounter} | ${t.recovery} | ${t.route} | ${t.train.toFixed(1)} | ${t.skip.toFixed(1)} | ${comparison(t)} |`)),
+    ...contrast("Restore", "Save", "Training | Route", recoveries.map((r) =>
+      `| ${r.encounter} | ${r.training} | ${r.route} | ${r.restore.toFixed(1)} | ${r.save.toFixed(1)} | ${comparison(r)} |`)),
+    "## Final Light and share of starts reaching each map", "",
+    "| Encounter | Recovery | Training | Route | Mean Light | I | II | III | IV | V | VI | VII | Finish |",
+    "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ...strategies.map((s) =>
+      `| ${rules(s)} | ${s.light.toFixed(1)} | ${[...s.reach, s.completion].map(percent).join(" | ")} |`),
+    "", "## Encounter strategies with the same recovery, training and route", "",
+    "| Recovery | Training | Route | A | B | Mean A / mean B | A outscores B | Tied | Mean A − B (95% CI) |",
+    "| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |",
+    ...comparisons.map((c) => `| ${c.recovery} | ${c.training} | ${c.route} | ${c.a} | ${c.b} | ${comparison(c)} |`),
+    "", note,
+  ].join("\n");
+}
+
+function relative(a: Comparison, b: Comparison) {
+  return [
+    `${ratio(a.ratio)} → ${ratio(b.ratio)}`,
+    `${percent(a.higher)} → ${percent(b.higher)}`,
+    `${percent(a.tied)} → ${percent(b.tied)}`,
+  ].join(" | ");
+}
+
+export function renderComparison(before: Report, after: Report) {
+  const rows = compareStudies(before.starts, after.starts, before.options);
+  const { routes, trainings, recoveries, comparisons } = before.summary;
+  return [
+    ...heading(before), `${source(before)} → ${source(after)}`, "",
+    "## Relative performance, before → after", "",
+    "| Encounter | Recovery | Training | Explore / Rush | Explore outscores Rush | Tied |",
+    "| --- | --- | --- | ---: | ---: | ---: |",
+    ...routes.map((r, i) => `| ${r.encounter} | ${r.recovery} | ${r.training} | ${relative(r, after.summary.routes[i]!)} |`),
+    "",
+    "| Encounter | Recovery | Route | Train / Skip | Train outscores Skip | Tied |",
+    "| --- | --- | --- | ---: | ---: | ---: |",
+    ...trainings.map((t, i) => `| ${t.encounter} | ${t.recovery} | ${t.route} | ${relative(t, after.summary.trainings[i]!)} |`),
+    "",
+    "| Encounter | Training | Route | Restore / Save | Restore outscores Save | Tied |",
+    "| --- | --- | --- | ---: | ---: | ---: |",
+    ...recoveries.map((r, i) => `| ${r.encounter} | ${r.training} | ${r.route} | ${relative(r, after.summary.recoveries[i]!)} |`),
+    "",
+    "| Recovery | Training | Route | A | B | Mean A / mean B | A outscores B | Tied |",
+    "| --- | --- | --- | --- | --- | ---: | ---: | ---: |",
+    ...comparisons.map((c, i) =>
+      `| ${c.recovery} | ${c.training} | ${c.route} | ${c.a} | ${c.b} | ${relative(c, after.summary.comparisons[i]!)} |`),
+    "",
+    "## Final Light on matched starts", "",
+    "| Encounter | Recovery | Training | Route | Mean before | Mean after | After / before | Higher after | Tied | Mean change (95% CI) |",
+    "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ...rows.map((r) => `| ${rules(r)} | ${r.before.toFixed(1)} | ${r.after.toFixed(1)} | ${comparison(r)} |`),
+    "", note,
+  ].join("\n");
 }

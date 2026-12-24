@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "eval:goals": "vite-node scripts/eval-goals.ts",
+    "eval:compare": "vite-node scripts/eval-compare.ts",
     "eval:balance": "vite-node scripts/eval-balance.ts"
   },
   "dependencies": {

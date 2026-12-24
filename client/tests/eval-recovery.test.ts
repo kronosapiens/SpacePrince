@@ -1,55 +1,45 @@
-import { describe, expect, it } from "vitest";
-import { referenceCrossing } from "@/eval/play";
+import { expect, it } from "vitest";
+import { chartSeed, gameSeed } from "@/eval/batch";
+import { playCrossing, type Trial } from "@/eval/play";
+import { player } from "@/eval/reference";
+import { runTrial } from "@/eval/runner";
+import { ENCOUNTERS, RECOVERIES, ROUTES, TRAININGS, runStudy, studyOptions } from "@/eval/study";
 import { RELINQUISH_PRICE, RESTORE_HEALTH, restorePrice } from "@/game/crossing";
-import { getEffectiveStats } from "@/game/relational";
 import { beginRun, MAPS_PER_RUN } from "@/game/run";
 import { createStubPrince } from "./fixtures";
 
-describe("reference Crossing decisions", () => {
+it("saves or buys full restores until the shared release at VII", () => {
   const prince = createStubPrince();
+  const run = beginRun(42);
+  run.light = 3 * restorePrice(0);
+  run.gains.Moon.testimony = 12;
+  run.state.Saturn.tension = 2 * RESTORE_HEALTH + 1;
+  expect(playCrossing(prince, run, "save")).toEqual(run);
+  const restored = playCrossing(prince, run, "restore");
+  expect(restored.light).toBe(restorePrice(0));
+  expect(restored.state.Saturn.tension).toBe(1);
+  run.mapsCompleted = MAPS_PER_RUN - 1;
+  for (const recovery of RECOVERIES) {
+    expect(playCrossing(prince, run, recovery).light).toBe(run.light + RELINQUISH_PRICE);
+  }
+});
 
-  it("funds a revival before a larger wound, releasing Healing before Damage", () => {
-    const run = beginRun(42);
-    run.light = restorePrice(0) - 2 * RELINQUISH_PRICE;
-    run.gains.Mercury.affliction = 12;
-    run.gains.Venus.testimony = 12;
-    run.gains.Sun.testimony = 12;
-    const moon = getEffectiveStats(prince.chart, "Moon").resolve;
-    run.state.Moon.tension = moon;
-    run.state.Saturn.tension = moon + 1;
-    const next = referenceCrossing(prince, run);
-    expect(next.light).toBe(0);
-    expect(next.state.Moon.tension).toBe(moon - RESTORE_HEALTH);
-    expect(next.state.Saturn.tension).toBe(moon + 1);
-    expect(next.gains.Mercury.affliction).toBe(12);
-    expect(next.gains.Venus.testimony + next.gains.Sun.testimony).toBe(0);
-  });
-
-  it("covers only the remaining useful restores on I and II, preserving normal spending and sales", () => {
-    for (const mapsCompleted of [0, 1, 2]) {
-      const run = { ...beginRun(42), mapsCompleted, light: restorePrice(mapsCompleted) - RELINQUISH_PRICE };
-      run.gains.Moon.testimony = 12;
-      run.gains.Venus.affliction = 12;
-      run.state.Saturn.tension = RESTORE_HEALTH * 2 + 1;
-      run.state.Jupiter.tension = RESTORE_HEALTH;
-      const paid = referenceCrossing(prince, run);
-      expect(paid.state.Saturn.tension).toBe(RESTORE_HEALTH + 1);
-      expect(paid.gains.Venus.affliction).toBe(12);
-      const covered = referenceCrossing(prince, run, "cover");
-      expect(covered.gains).toEqual(paid.gains);
-      expect(covered.light).toBe(paid.light);
-      expect(covered.state.Saturn.tension).toBe(mapsCompleted < 2 ? 1 : RESTORE_HEALTH + 1);
-      expect(covered.state.Jupiter.tension).toBe(mapsCompleted < 2 ? 0 : RESTORE_HEALTH);
+it("pairs every combination of encounter play, recovery, training and route on the same start", () => {
+  const seed = 145041;
+  const options = { ...studyOptions(), seeds: [seed], charts: 1, games: 1 };
+  const start = runStudy(options, () => {})[0]![0]!;
+  const trial: Trial = {
+    chartSeed: chartSeed(seed, 0), gameSeed: gameSeed(seed, 0, 0),
+    strategy: "light-encounters", strategySeed: 0,
+  };
+  for (const encounter of ENCOUNTERS) {
+    for (const recovery of RECOVERIES) {
+      for (const training of TRAININGS) {
+        for (const route of ROUTES) {
+          const { summary } = runTrial(trial, player(encounter, training, route), { recovery, matchedArrivals: true });
+          expect(start[encounter][recovery][training][route]).toEqual({ light: summary.light, mapsCompleted: summary.mapsCompleted });
+        }
+      }
     }
-  });
-
-  it("skips recovery and early trades while keeping the final release", () => {
-    const run = beginRun(42);
-    run.light = restorePrice(0) - RELINQUISH_PRICE;
-    run.gains.Moon.testimony = 12;
-    run.state.Venus.tension = RESTORE_HEALTH;
-    expect(referenceCrossing(prince, run, "skip")).toEqual(run);
-    run.mapsCompleted = MAPS_PER_RUN - 1;
-    expect(referenceCrossing(prince, run, "skip").light).toBe(run.light + RELINQUISH_PRICE);
-  });
+  }
 });

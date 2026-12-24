@@ -11,7 +11,7 @@ New design decisions are recorded only with the user's agreement.
 | Material | Home |
 |---|---|
 | Premise, audience, desired experience, influences | [intent.md](intent.md) |
-| Balance objectives, standard evaluation and method history | [EVALUATION.md](EVALUATION.md) |
+| Player heuristics, scoring and balance comparisons | [EVALUATION.md](EVALUATION.md) |
 | Current rules and the rationale that matters | [mechanics/](mechanics/) |
 | Visual, musical, interaction, and artifact guidance | [presentation/](presentation/) |
 | Authoring guidance and matrices | [Writing Space Prince](writing/README.md) |

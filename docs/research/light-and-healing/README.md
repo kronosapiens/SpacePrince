@@ -1,6 +1,6 @@
 # Light, healing and survival
 
-Use [Evaluating Space Prince](../../EVALUATION.md) for the current targets, comparison method and commands.
+Use [Evaluating Space Prince](../../EVALUATION.md) for the current player heuristics, scoring rules and comparisons.
 
 [Playing to the ruler and developing the chart](playing-to-the-ruler.md) reports the results under the rules merged in [#103](https://github.com/kronosapiens/SpacePrince/pull/103).
 On fully unlocked charts, following the ruler earned 3.04× as much final Light as always attacking.

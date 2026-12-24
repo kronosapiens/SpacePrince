@@ -1,88 +1,83 @@
 import { expect, it } from "vitest";
-import { measureStarts, METHOD, score, shortfall, summarizeStudy, TARGETS, targetText, type Goal, type Measurement } from "@/eval/goals";
-import { renderEvaluation } from "@/eval/goals-report";
-import { emptyMaps, improved, STRATEGIES, studyOptions, type Pair } from "@/eval/study";
-import guide from "../../docs/EVALUATION.md?raw";
+import { compareStudies, METHOD, summarizeStudy } from "@/eval/goals";
+import { renderComparison, renderEvaluation, type Report } from "@/eval/goals-report";
+import type { Start, Study } from "@/eval/study";
 
-it("keeps the guide's measures and targets aligned with the executable method", () => {
-  expect(guide).toContain(`**v${METHOD} ·`);
-  for (const goal of Object.keys(TARGETS) as Goal[]) {
-    const { group, label } = TARGETS[goal];
-    const rows = guide.split("\n").filter((line) => line.includes(`| ${label} |`));
-    expect(rows).toHaveLength(group === "Learning" ? 1 : 2);
-    for (const row of rows) expect(row.endsWith(`| ${targetText(goal)} |`)).toBe(true);
-  }
-});
-
-it("only penalizes shortfalls, including the complementary rate for ceilings", () => {
-  expect(shortfall("lightRatio", 2.7)).toBeCloseTo(.1);
-  expect(shortfall("lightRatio", 4)).toBe(0);
-  expect(shortfall("attackIV", 37)).toBeCloseTo(.1);
-  expect(shortfall("continued", 20)).toBe(0);
-  expect(shortfall("covered", null)).toBe(1);
-  expect(shortfall("planning", -20)).toBe(1);
-});
-
-it("accepts the worked trade-off with each objective weighted equally", () => {
-  const atGoal = (Object.keys(TARGETS) as Goal[]).map((goal): Measurement => {
-    const t = TARGETS[goal];
-    return { goal, value: "min" in t ? t.min : t.max };
+function game(aggressive: number, greedy: number, mapsCompleted: number): Start {
+  const routes = (light: number, cleared: number) => ({
+    rush: { light: 48, mapsCompleted: 7 }, explore: { light, mapsCompleted: cleared },
   });
-  function distance(changes: Partial<Record<Goal, number>>) {
-    return score(atGoal.map(({ goal, value }) => ({ goal, value: changes[goal] ?? value }))).distance;
-  }
-  expect(distance({})).toBe(0);
-  expect(distance({ rulerIV: 65, switched: 75, continued: 45 })).toBeCloseTo(4.22);
-  expect(distance({ outscore: 89 })).toBeCloseTo(.39);
-});
-
-const outcome = (light: number, mapsCompleted: number) => ({ light, mapsCompleted, relationalTurns: 1 });
-
-const same = Object.fromEntries(STRATEGIES.map((s) => [s, outcome(20, 3)])) as Pair;
-const different = { ...same, ruler: outcome(40, 3), simpleRuler: outcome(40, 3), simpleAttack: outcome(10, 2) };
-
-it("uses all starts, counts ties separately from wins and measures the lead that restores explain", () => {
-  expect(measureStarts([[same, different]], []).map((m) => [m.goal, m.value])).toEqual([
-    ["lightRatio", 2], ["outscore", 50], ["attackIV", 50], ["rulerIV", 100],
-    ["covered", 100], ["training", 50], ["planning", 50],
-  ]);
-  expect(measureStarts([[same]], []).find((m) => m.goal === "covered")!.value).toBeNull();
-});
-
-it("resamples whole charts for an interval, leaving out draws with no lead", () => {
-  const rows = measureStarts([[different, different], [same, same]], [[0, 0], [0, 1], [1, 1]]);
-  const ci = (goal: Goal) => rows.find((r) => r.goal === goal)!.ci;
-  // The draws give 100%, 50% and 0%.
-  expect(ci("outscore").low).toBeCloseTo(2.5);
-  expect(ci("outscore").high).toBeCloseTo(97.5);
-  expect(ci("covered")).toEqual({ low: 100, high: 100 });
-});
-
-function render(newPrince?: boolean) {
-  const options = studyOptions({ newPrince, quick: true });
-  const summary = summarizeStudy({ starts: [[same, different], [same, different]], maps: emptyMaps(),
-    sequences: [{ switched: true, continued: false }] }, options);
-  return renderEvaluation({ method: METHOD, options, revision: "abcdef123", dirty: false, ...summary });
+  const scores = (save: number, restore: number) => ({
+    save: { skip: routes(24, 0), train: routes(save, 0) },
+    restore: { skip: routes(36, 1), train: routes(restore, mapsCompleted) },
+  });
+  return {
+    aggressive: scores(24, aggressive),
+    greedy: scores(12, greedy),
+    cautious: scores(0, 24),
+    defensive: scores(12, 12),
+  };
 }
 
-it("reports each category once, with every result beside its target", () => {
-  expect(render()).toContain([
-    "| **Survival** | Attackers who reach map IV | 50% (50–50) | ≤ 30% |",
-    "| | Ruler players who reach map IV | 100% (100–100) | ≥ 70% |",
-    "| | Lead that comes from affording restores | 100% (100–100) | ≥ 50% |",
-    "| **Training** |",
-  ].join("\n"));
+function report(starts: Study): Report {
+  const options = { newPrince: false, seeds: [1, 2], charts: 1, games: 2 };
+  return { method: METHOD, options, revision: "fixture", dirty: false, starts, summary: summarizeStudy(starts, options) };
+}
+
+const after = report([[game(36, 48, 0), game(48, 48, 2)], [game(12, 12, 6), game(24, 72, 7)]]);
+
+it("counts losses in mean Light and distinguishes reaching the last map from finishing it", () => {
+  expect(after.summary.strategies).toHaveLength(32);
+  expect(after.summary.strategies).toContainEqual({
+    encounter: "greedy", recovery: "restore", training: "train", route: "explore", light: 45,
+    reach: [100, 75, 75, 50, 50, 50, 50], completion: 25,
+  });
 });
 
-it("reports full charts by default and adds Learning only for new Princes", () => {
-  expect(render()).toContain(": full charts");
-  expect(render()).not.toContain("Learning");
-  expect(render(true)).toContain(": new Princes");
-  expect(render(true)).toContain("| **Learning** | Improve after switching to the ruler | 100% (100–100) | ≥ 80% |");
+it("varies route, training and recovery one at a time", () => {
+  const { routes, trainings, recoveries } = after.summary;
+  expect(routes).toHaveLength(16);
+  expect(routes).toContainEqual({
+    encounter: "greedy", recovery: "restore", training: "train", explore: 45, rush: 48, ratio: 0.9375, higher: 25, tied: 50,
+    difference: { mean: -3, ci: { low: -6, high: 0 } },
+  });
+  expect(trainings).toHaveLength(16);
+  expect(trainings).toContainEqual({
+    encounter: "greedy", recovery: "restore", route: "explore", train: 45, skip: 36, ratio: 1.25, higher: 75, tied: 0,
+    difference: { mean: 9, ci: { low: 6, high: 12 } },
+  });
+  expect(recoveries).toHaveLength(16);
+  expect(recoveries).toContainEqual({
+    encounter: "greedy", training: "train", route: "explore", save: 12, restore: 45, ratio: 3.75, higher: 75, tied: 25,
+    difference: { mean: 33, ci: { low: 30, high: 36 } },
+  });
+  expect(renderEvaluation(after)).toContain("| cautious | train | explore | 24.0 | 0.0 | n/a | 100.0% |");
 });
 
-it("requires beating the first attempt on both measures in a single later run", () => {
-  const first = outcome(120, 2);
-  expect([outcome(144, 2), outcome(120, 3)].some((next) => improved(first, next))).toBe(false);
-  expect(improved(first, outcome(144, 3))).toBe(true);
+it("pairs encounters under the same rules and resamples whole charts", () => {
+  const { comparisons } = after.summary;
+  expect(comparisons).toHaveLength(48);
+  const keys = comparisons.map(({ recovery, training, route, a, b }) => [recovery, training, route, ...[a, b].sort()].join("/"));
+  expect(new Set(keys).size).toBe(48);
+  // With Restore, Train and Explore, Greedy gains 12 and 0 on one chart and 0 and 48 on the other.
+  expect(comparisons).toContainEqual({
+    recovery: "restore", training: "train", route: "explore", a: "greedy", b: "aggressive", ratio: 1.5, higher: 50, tied: 50,
+    difference: { mean: 15, ci: { low: 6, high: 24 } },
+  });
+});
+
+it("reports relative performance and each combination's paired change between versions", () => {
+  const before = report([[game(36, 36, 0), game(48, 84, 2)], [game(12, 0, 6), game(24, 0, 7)]]);
+  const changes = compareStudies(before.starts, after.starts, before.options);
+  expect(changes).toHaveLength(32);
+  expect(changes).toContainEqual({
+    encounter: "greedy", recovery: "restore", training: "train", route: "explore",
+    before: 30, after: 45, ratio: 1.5, higher: 75, tied: 0, difference: { mean: 15, ci: { low: -12, high: 42 } },
+  });
+  const markdown = renderComparison(before, after);
+  expect(markdown).toContain("| greedy | restore | train | 0.63× → 0.94× | 25.0% → 25.0% | 0.0% → 50.0% |");
+  expect(markdown).toContain("| greedy | restore | explore | 0.83× → 1.25× | 25.0% → 75.0% | 25.0% → 0.0% |");
+  expect(markdown).toContain("| greedy | train | explore | 2.50× → 3.75× | 50.0% → 75.0% | 0.0% → 25.0% |");
+  expect(markdown).toContain("| restore | train | explore | greedy | aggressive | 1.00× → 1.50× | 25.0% → 50.0% | 25.0% → 50.0% |");
+  expect(markdown).toContain("| greedy | restore | train | explore | 30.0 | 45.0 | 1.50× | 75.0% | 0.0% | +15.0 (-12.0 to +42.0) |");
 });
