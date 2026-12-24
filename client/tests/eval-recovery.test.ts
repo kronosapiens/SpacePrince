@@ -36,8 +36,15 @@ it("pairs every combination of encounter play, recovery, training and route on t
     for (const recovery of RECOVERIES) {
       for (const training of TRAININGS) {
         for (const route of ROUTES) {
-          const { summary } = runTrial(trial, player(encounter, training, route), { recovery, matchedArrivals: true });
-          expect(start[encounter][recovery][training][route]).toEqual({ light: summary.light, mapsCompleted: summary.mapsCompleted });
+          const { summary, steps } = runTrial(trial, player(encounter, training, route), { recovery, matchedArrivals: true });
+          const result = start[encounter][recovery][training][route];
+          expect(result).toMatchObject({ light: summary.light, terminalMap: Math.min(summary.mapsCompleted + 1, MAPS_PER_RUN) });
+          const { earnings, releases, fees, restores } = result;
+          const crossings = steps.filter((s) => s.kind === "crossing");
+          expect(releases).toBe(crossings.find((s) => s.map === MAPS_PER_RUN)?.lightDelta ?? 0);
+          expect(restores).toBe(crossings.filter((s) => s.map < MAPS_PER_RUN).reduce((sum, s) => sum - s.lightDelta, 0));
+          expect(earnings).toBe(steps.reduce((sum, s) => s.kind === "turn" ? sum + s.lightGain : sum, 0));
+          expect(earnings + releases - fees - restores).toBe(summary.light);
         }
       }
     }

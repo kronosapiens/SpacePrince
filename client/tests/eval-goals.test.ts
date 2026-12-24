@@ -1,15 +1,20 @@
 import { expect, it } from "vitest";
 import { compareStudies, METHOD, summarizeStudy } from "@/eval/goals";
 import { renderComparison, renderEvaluation, type Report } from "@/eval/goals-report";
-import type { Start, Study } from "@/eval/study";
+import type { Outcome, Start, Study } from "@/eval/study";
 
-function game(aggressive: number, greedy: number, mapsCompleted: number): Start {
-  const routes = (light: number, cleared: number) => ({
-    rush: { light: 48, mapsCompleted: 7 }, explore: { light, mapsCompleted: cleared },
-  });
-  const scores = (save: number, restore: number) => ({
-    save: { skip: routes(24, 0), train: routes(save, 0) },
-    restore: { skip: routes(36, 1), train: routes(restore, mapsCompleted) },
+function game(aggressive: number, greedy: number, lastMap: number, releases = 0): Start {
+  const outcome = (light: number, terminalMap: number): Outcome =>
+    ({ light, terminalMap, earnings: light, releases: 0, fees: 0, restores: 0 });
+  const routes = (explore: Outcome) => ({ rush: outcome(48, 7), explore });
+  const restores = lastMap > 1 ? 48 : 0;
+  const fees = 12;
+  const scores = (save: number, light: number) => ({
+    save: { skip: routes(outcome(24, 1)), train: routes(outcome(save, 1)) },
+    restore: {
+      skip: routes(outcome(36, 2)),
+      train: routes({ light, terminalMap: lastMap, earnings: light + fees + restores - releases, fees, restores, releases }),
+    },
   });
   return {
     aggressive: scores(24, aggressive),
@@ -24,14 +29,18 @@ function report(starts: Study): Report {
   return { method: METHOD, options, revision: "fixture", dirty: false, starts, summary: summarizeStudy(starts, options) };
 }
 
-const after = report([[game(36, 48, 0), game(48, 48, 2)], [game(12, 12, 6), game(24, 72, 7)]]);
+const after = report([[game(36, 48, 1), game(48, 48, 3)], [game(12, 12, 7), game(24, 72, 7, 12)]]);
 
-it("counts losses in mean Light and distinguishes reaching the last map from finishing it", () => {
+it("averages Light over all starts and counts each run on its last map, including both endings on VII", () => {
   expect(after.summary.strategies).toHaveLength(32);
   expect(after.summary.strategies).toContainEqual({
     encounter: "greedy", recovery: "restore", training: "train", route: "explore", light: 45,
-    reach: [100, 75, 75, 50, 50, 50, 50], completion: 25,
+    lastMap: 4.5, endings: [25, 0, 25, 0, 0, 0, 50], earnings: 90, releases: 3, fees: 12, restores: 36,
   });
+  const markdown = renderEvaluation(after);
+  expect(markdown).toContain("| restore | train | explore | 30.0 (4.50) | 45.0 (4.50) | 24.0 (4.50) | 12.0 (4.50) |");
+  expect(markdown).toContain("| greedy | restore | train | explore | 4.50 | 25.0% | 0.0% | 25.0% | 0.0% | 0.0% | 0.0% | 50.0% |");
+  expect(markdown).toContain("| greedy | restore | train | explore | 90.0 | 3.0 | 12.0 | 36.0 | 45.0 |");
 });
 
 it("varies route, training and recovery one at a time", () => {
@@ -67,7 +76,7 @@ it("pairs encounters under the same rules and resamples whole charts", () => {
 });
 
 it("reports relative performance and each combination's paired change between versions", () => {
-  const before = report([[game(36, 36, 0), game(48, 84, 2)], [game(12, 0, 6), game(24, 0, 7)]]);
+  const before = report([[game(36, 36, 1), game(48, 84, 2)], [game(12, 0, 5), game(24, 0, 6)]]);
   const changes = compareStudies(before.starts, after.starts, before.options);
   expect(changes).toHaveLength(32);
   expect(changes).toContainEqual({
@@ -79,5 +88,5 @@ it("reports relative performance and each combination's paired change between ve
   expect(markdown).toContain("| greedy | restore | explore | 0.83× → 1.25× | 25.0% → 75.0% | 25.0% → 0.0% |");
   expect(markdown).toContain("| greedy | train | explore | 2.50× → 3.75× | 50.0% → 75.0% | 0.0% → 25.0% |");
   expect(markdown).toContain("| restore | train | explore | greedy | aggressive | 1.00× → 1.50× | 25.0% → 50.0% | 25.0% → 50.0% |");
-  expect(markdown).toContain("| greedy | restore | train | explore | 30.0 | 45.0 | 1.50× | 75.0% | 0.0% | +15.0 (-12.0 to +42.0) |");
+  expect(markdown).toContain("| greedy | restore | train | explore | 3.50 → 4.50 | 30.0 | 45.0 | 1.50× | 75.0% | 0.0% | +15.0 (-12.0 to +42.0) |");
 });

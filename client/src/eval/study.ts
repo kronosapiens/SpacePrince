@@ -2,12 +2,14 @@ import { chartSeed, gameSeed } from "./batch";
 import { RECOVERIES, type Recovery, type Trial } from "./play";
 import { encounters, player, TRAININGS, type Training } from "./reference";
 import { ROUTES, type Route } from "./routes";
-import { runTrial, type RunSummary } from "./runner";
+import { runTrial, type RunRecord, type RunSummary } from "./runner";
 
 export { RECOVERIES, ROUTES, TRAININGS, type Recovery, type Route, type Training };
 export type Encounter = keyof typeof encounters;
 export const ENCOUNTERS = Object.keys(encounters) as Encounter[];
-export type Outcome = Pick<RunSummary, "light" | "mapsCompleted">;
+export type Outcome = Pick<RunSummary, "light" | "terminalMap"> & {
+  earnings: number; releases: number; fees: number; restores: number;
+};
 export type Start = Record<Encounter, Record<Recovery, Record<Training, Record<Route, Outcome>>>>;
 /** One row per chart, with matched games in seed order. */
 export type Study = Start[][];
@@ -16,6 +18,19 @@ export function studyOptions({ newPrince = false, quick = false, seed }: { newPr
   return { newPrince, seeds: seed === undefined ? [145041, 145042] : [seed, seed + 1], charts: quick ? 10 : 120, games: 5 };
 }
 export type StudyOptions = ReturnType<typeof studyOptions>;
+
+function outcome({ summary, steps }: RunRecord): Outcome {
+  let earnings = 0, releases = 0, fees = 0, restores = 0;
+  for (const step of steps) {
+    if (step.kind === "turn") earnings += step.lightGain;
+    if (step.kind === "narrative") fees -= step.lightDelta;
+    if (step.kind === "crossing") {
+      if (step.lightDelta > 0) releases += step.lightDelta;
+      else restores -= step.lightDelta;
+    }
+  }
+  return { light: summary.light, terminalMap: summary.terminalMap, earnings, releases, fees, restores };
+}
 
 function evaluateStart(seed: number, chart: number, game: number, newPrince: boolean): Start {
   // The runner uses the strategy name to seed tie breaks. Share that stream across players.
@@ -27,12 +42,12 @@ function evaluateStart(seed: number, chart: number, game: number, newPrince: boo
     each(RECOVERIES, (recovery) =>
       each(TRAININGS, (training) =>
         each(ROUTES, (route) => {
-          const { summary } = runTrial(trial, player(encounter, training, route), {
+          const record = runTrial(trial, player(encounter, training, route), {
             startingLifetimeRelationalEncounterCount: newPrince ? 0 : undefined,
             matchedArrivals: true,
             recovery,
           });
-          return { light: summary.light, mapsCompleted: summary.mapsCompleted };
+          return outcome(record);
         }))));
 }
 

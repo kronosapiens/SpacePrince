@@ -1,5 +1,5 @@
-import { compareStudies, type Comparison, type Rules, type summarizeStudy } from "./goals";
-import type { Study, StudyOptions } from "./study";
+import { compareStudies, controls, type Comparison, type Rules, type summarizeStudy } from "./goals";
+import { ENCOUNTERS, type Study, type StudyOptions } from "./study";
 
 export interface Report {
   method: number;
@@ -46,22 +46,38 @@ export function renderEvaluation(report: Report) {
   const { strategies, routes, trainings, recoveries, comparisons } = report.summary;
   return [
     ...heading(report), source(report), "",
+    "## Mean final Light (mean last map)", "",
+    "Each cell averages all starts.", "",
+    `| Recovery | Training | Route | ${ENCOUNTERS.join(" | ")} |`,
+    "| --- | --- | --- | ---: | ---: | ---: | ---: |",
+    ...controls.map(({ recovery, training, route }) => {
+      const cells = strategies.filter((s) => s.recovery === recovery && s.training === training && s.route === route)
+        .map((s) => `${s.light.toFixed(1)} (${s.lastMap.toFixed(2)})`);
+      return `| ${recovery} | ${training} | ${route} | ${cells.join(" | ")} |`;
+    }), "",
     ...contrast("Explore", "Rush", "Recovery | Training", routes.map((r) =>
       `| ${r.encounter} | ${r.recovery} | ${r.training} | ${r.explore.toFixed(1)} | ${r.rush.toFixed(1)} | ${comparison(r)} |`)),
     ...contrast("Train", "Skip", "Recovery | Route", trainings.map((t) =>
       `| ${t.encounter} | ${t.recovery} | ${t.route} | ${t.train.toFixed(1)} | ${t.skip.toFixed(1)} | ${comparison(t)} |`)),
     ...contrast("Restore", "Save", "Training | Route", recoveries.map((r) =>
       `| ${r.encounter} | ${r.training} | ${r.route} | ${r.restore.toFixed(1)} | ${r.save.toFixed(1)} | ${comparison(r)} |`)),
-    "## Final Light and share of starts reaching each map", "",
-    "| Encounter | Recovery | Training | Route | Mean Light | I | II | III | IV | V | VI | VII | Finish |",
-    "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
-    ...strategies.map((s) =>
-      `| ${rules(s)} | ${s.light.toFixed(1)} | ${[...s.reach, s.completion].map(percent).join(" | ")} |`),
-    "", "## Encounter strategies with the same recovery, training and route", "",
+    "## Encounter strategies with the same recovery, training and route", "",
     "| Recovery | Training | Route | A | B | Mean A / mean B | A outscores B | Tied | Mean A − B (95% CI) |",
     "| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |",
     ...comparisons.map((c) => `| ${c.recovery} | ${c.training} | ${c.route} | ${c.a} | ${c.b} | ${comparison(c)} |`),
     "", note,
+    "## Share of starts ending on each map", "",
+    "Each run counts once.",
+    "Map VII includes both losses there and completions.", "",
+    "| Encounter | Recovery | Training | Route | Mean last map | I | II | III | IV | V | VI | VII |",
+    "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ...strategies.map((s) => `| ${rules(s)} | ${s.lastMap.toFixed(2)} | ${s.endings.map(percent).join(" | ")} |`),
+    "", "## Mean Light per start", "",
+    "Final Light equals earnings plus releases minus house fees and restore costs.", "",
+    "| Encounter | Recovery | Training | Route | Earnings | Releases | House fees | Restore costs | Final Light |",
+    "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |",
+    ...strategies.map((s) => `| ${rules(s)} | ${[s.earnings, s.releases, s.fees, s.restores, s.light].map((n) => n.toFixed(1)).join(" | ")} |`),
+    "",
   ].join("\n");
 }
 
@@ -96,10 +112,13 @@ export function renderComparison(before: Report, after: Report) {
     ...comparisons.map((c, i) =>
       `| ${c.recovery} | ${c.training} | ${c.route} | ${c.a} | ${c.b} | ${relative(c, after.summary.comparisons[i]!)} |`),
     "",
-    "## Final Light on matched starts", "",
-    "| Encounter | Recovery | Training | Route | Mean before | Mean after | After / before | Higher after | Tied | Mean change (95% CI) |",
-    "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
-    ...rows.map((r) => `| ${rules(r)} | ${r.before.toFixed(1)} | ${r.after.toFixed(1)} | ${comparison(r)} |`),
+    "## Last map and final Light on matched starts", "",
+    "| Encounter | Recovery | Training | Route | Mean last map, before → after | Mean Light before | Mean Light after | After / before | Higher after | Tied | Mean change (95% CI) |",
+    "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ...rows.map((r, i) => {
+      const maps = `${before.summary.strategies[i]!.lastMap.toFixed(2)} → ${after.summary.strategies[i]!.lastMap.toFixed(2)}`;
+      return `| ${rules(r)} | ${maps} | ${r.before.toFixed(1)} | ${r.after.toFixed(1)} | ${comparison(r)} |`;
+    }),
     "", note,
   ].join("\n");
 }

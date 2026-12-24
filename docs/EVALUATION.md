@@ -91,6 +91,10 @@ The evaluator uses the game's [ruler rules](../client/src/game/score.ts) and rec
 
 **Final Light = encounter earnings + releases − house fees − restores.**
 
+All 32 combinations release any remaining gains for Light at Crossing VII, including gains on dark planets.
+That payout already counts toward final Light.
+The last map reached describes progress and carries no extra points.
+
 In a relational encounter, only effects on the Other score, including propagation.
 Except under Saturn, count the actual Health changed after limits and aspect inversions.
 The [scoring reference](mechanics/MECHANICS.md#12-scoring-light) gives the full rules.
@@ -105,34 +109,41 @@ The [scoring reference](mechanics/MECHANICS.md#12-scoring-light) gives the full 
 | Jupiter | Effects matching the Other's announced verb. |
 | Saturn | Each of the Other's planets that goes dark pays its maximum Health. |
 
-### Reading the report
+## Reading the report
 
 Every start counts, including a run ending with zero Light.
-Each [paired comparison](../client/src/eval/goals.ts) changes one decision rule at a time.
+The overview shows mean final Light for all 32 combinations, with the mean last map reached in parentheses.
+For example, runs ending on II, III and VII average 4.0 even though none ended on IV.
 
-1. Compare Explore with Rush, Train with Skip and Restore with Save, holding the other rules fixed.
-2. Check final Light and survival by map for all 32 combinations.
-3. Compare the six pairs of encounter strategies under each of the eight combinations of route, training and recovery.
+### Paired comparisons
 
-These comparisons measure the effect of following a rule over a whole run.
+Each [paired comparison](../client/src/eval/goals.ts) changes one decision rule over a whole run, holding the other three fixed.
+Compare Explore with Rush, Train with Skip, Restore with Save, and each pair of encounter strategies.
 Explore versus Rush shows what happens at the two extremes of route length.
 It cannot tell us when a wounded Prince should cut a particular map short.
-Train versus Skip includes both the costs of training and the Light gained by releasing upgrades at Crossing VII.
 
 | Measure | Calculation |
 | --- | --- |
 | Mean Light | Total final Light divided by starts. |
 | Mean A / mean B | Divide the two means, with `n/a` if B's mean is zero. |
 | A outscores B | Share of all matched starts where A ends with strictly more Light than B. |
-| Tied | Share of all matched starts where both finish with equal Light. |
+| Tied | Share of all matched starts where both end with equal Light. |
 | Mean A − B | Subtract B's Light from A's on each matched start, then average the differences. |
-| Reach each map | Share of all starts that clear every preceding map (three to reach IV). |
-| Finish | Share of all starts that clear map VII. |
 
 Suppose A earns 12, 48 and 84 Light on three starts while B earns 36, 48 and 12 on the same starts.
 A averages 48 Light to B's 32, a ratio of 1.5×, yet each player outscores the other once and they tie once.
 When a ratio grows, check both means to see which player gained or lost Light.
 A change that doubles everyone's Light leaves relative performance unchanged.
+
+### Last map and Light breakdown
+
+The last map table shows the share of all starts ending on each map.
+Each run counts once, from I through VII.
+Map VII includes every Prince who reaches it, whether the chart goes dark there or the Prince clears the map.
+
+The Light table breaks down final Light into mean encounter earnings, releases, house fees and restore costs per start.
+A run that buys no restores contributes zero to the mean restore cost.
+For example, when Train earns more than Skip, check how much of the difference came from encounters and how much came from releasing upgrades at Crossing VII.
 
 ## Running the evaluation
 
@@ -168,6 +179,7 @@ Keep these files local.
 It checks that both runs used the same method, starting roster, seeds and sample sizes.
 The relative comparisons show how the ratios, outscoring rates and ties changed for routes, training, recovery and encounters.
 The last table compares each combination with itself on the same starts, using the new rules as A and the old rules as B.
+It also shows the mean last map reached before and after the change.
 
 The 95% interval on a mean difference comes from resampling whole charts with replacement 1,000 times, keeping all five matched games together.
 It describes variation across sampled charts under these heuristics.
@@ -181,11 +193,11 @@ It cannot tell us how well the heuristics represent players.
 | Turn and house decisions | [player rules](../client/src/eval/reference.ts) and the [shared policies](../client/src/eval/policies.ts) |
 | Shortest and longest paths | [routeChoices](../client/src/eval/routes.ts) |
 | Restore and release decisions | [playCrossing](../client/src/eval/play.ts), shared with diagnostic batches |
-| Starting conditions and sample | [studyOptions and runStudy](../client/src/eval/study.ts) |
+| Starting conditions, sample and recorded outcomes | [study.ts](../client/src/eval/study.ts) |
 | Report measures and method version | [goals.ts](../client/src/eval/goals.ts) |
 | Report layout | [goals-report.ts](../client/src/eval/goals-report.ts) |
 
-This is **method v7**.
+This is **method v8**.
 When changing how the evaluation plays or measures a run, update this guide, increment `METHOD` and rerun the baseline with the revised method.
 Keep the method fixed when comparing game rules.
 

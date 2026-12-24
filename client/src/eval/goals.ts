@@ -1,10 +1,10 @@
 import { MAPS_PER_RUN } from "@/game/run";
 import { clusterInterval, mean, resamples, sum } from "./aggregate";
-import { ENCOUNTERS, RECOVERIES, ROUTES, TRAININGS, type Study, type StudyOptions } from "./study";
+import { ENCOUNTERS, RECOVERIES, ROUTES, TRAININGS, type Outcome, type Study, type StudyOptions } from "./study";
 
-export const METHOD = 7;
+export const METHOD = 8;
 
-const controls = RECOVERIES.flatMap((recovery) => TRAININGS.flatMap((training) =>
+export const controls = RECOVERIES.flatMap((recovery) => TRAININGS.flatMap((training) =>
   ROUTES.map((route) => ({ recovery, training, route }))));
 const combinations = ENCOUNTERS.flatMap((encounter) => controls.map((rules) => ({ encounter, ...rules })));
 const pairs = ENCOUNTERS.flatMap((a, i) => ENCOUNTERS.slice(0, i).map((b) => ({ a, b })));
@@ -36,10 +36,14 @@ export function summarizeStudy(starts: Study, options: StudyOptions) {
   const draws = resamples(starts.length, options.seeds[0]!);
   const strategies = combinations.map((rules) => {
     const { encounter, recovery, training, route } = rules;
-    const cleared = starts.flatMap((games) => games.map((start) => start[encounter][recovery][training][route].mapsCompleted));
-    const rate = (count: number) => 100 * cleared.filter((n) => n >= count).length / cleared.length;
-    return { ...rules, light: light(starts, rules).mean,
-      reach: Array.from({ length: MAPS_PER_RUN }, (_, i) => rate(i)), completion: rate(MAPS_PER_RUN) };
+    const runs = starts.flatMap((games) => games.map((start) => start[encounter][recovery][training][route]));
+    const average = (key: keyof Outcome) => mean(runs.map((run) => run[key]));
+    const endings = Array.from({ length: MAPS_PER_RUN }, (_, i) =>
+      100 * runs.filter((run) => run.terminalMap === i + 1).length / runs.length);
+    return {
+      ...rules, light: average("light"), lastMap: average("terminalMap"), endings,
+      earnings: average("earnings"), releases: average("releases"), fees: average("fees"), restores: average("restores"),
+    };
   });
 
   // Match each choice against its alternative, holding the other three rules fixed.
