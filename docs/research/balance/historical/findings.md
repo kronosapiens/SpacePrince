@@ -1,5 +1,8 @@
 # Make room to earn Light, buy healing and use it
 
+> In this December 13, 2026 study, “current game” means the local playtest with Necessity and healing at houses.
+> [Recovery now happens at the Crossing](../../../mechanics/MECHANICS.md#10-health-and-recovery).
+
 **Playtest a healing house between two relational encounters, with group healing available even when the house's joy planet is hurt.**
 Test this with and without a bonus for scoring with Heal.
 Keep the existing planetary stats, one Necessity roll, turn counts, map geometry and division of the twelve houses.

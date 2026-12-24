@@ -355,7 +355,8 @@ A card opens in three contexts:
 
 - **Summoned** — the player asks for it: **Inspect Prince**, the **Astral Codex**, and **About** from the settings menu (§9.5).
 - **Queued** — gameplay earns it (`InfoCardContext`): a queued card presents on returning to the map, one at a time, never over a running encounter.
-- **Encounter entry** — the planetary chorus presents after node entry is committed, before the encounter mounts.
+- **Encounter entry** — when enabled, the planetary chorus appears after node entry is committed, before the encounter mounts.
+  It defaults to off in production and on in development and tests.
   It reuses the planet introduction’s abstract composition with a complete curated passage and its author.
   Its opaque backdrop keeps the initialized chart concealed until the opening can play; the chart stays mounted and cannot be inspected while reading.
   Continue, backdrop, ✕, and ESC all reveal the committed encounter.
@@ -514,7 +515,7 @@ It wears the planet panel's card and type, and opens to the left of a left-pilla
 Activating the node pins the card, which gains an **Enter** button in the style of the panel's Damage and Heal.
 Activating the pinned node again, the background, or Escape unpins it; activating another eligible node moves the pin.
 While a card is pinned it stays where it is, and hover or focus elsewhere still highlights a node and its route.
-Enter commits node entry and presents the planetary chorus.
+Enter commits node entry and opens the encounter directly unless the planetary chorus is enabled.
 The chorus selects independently from the encounter ruler’s YAML corpus, with repeats permitted: the other chart’s ruler for relational encounters, the house’s fixed ruler for narratives.
 The full passage is ready immediately, and the player can read for as long as they wish.
 Continue reveals the initialized encounter with its Fortune results and first-time guide.

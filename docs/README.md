@@ -15,7 +15,7 @@ New design decisions are recorded only with the user's agreement.
 | Current rules and the rationale that matters | [mechanics/](mechanics/) |
 | Visual, musical, interaction, and artifact guidance | [presentation/](presentation/) |
 | Authoring guidance and matrices | [Writing Space Prince](writing/README.md) |
-| Sources, historical comparisons and replay materials | [research/](research/README.md) |
+| Sources, historical comparisons and replay materials | [Research by design question](research/README.md) |
 | Feature ideas, unresolved questions, experiments, implementation plans | GitHub issues |
 | What an implementation changed and why | PR description and discussion |
 | Exact constants, types, player copy, tuned presentation values | Code: `client/src/game`, `client/src/copy`, `client/src/svg`, `client/src/style` |
@@ -50,5 +50,5 @@ The derivation crate is `cairo/crates/star_chart`, consuming `engine_v6` from th
 
 ## Research and archive
 
-[research/](research/README.md) holds sources, comparisons, and historical findings, consulted as needed; a recommendation there is not a rule.
-[archive/](archive/README.md) holds the earlier v1 pass.
+[Research by design question](research/README.md) connects findings to the rules each study tested and the guidance that applies today.
+The [archive](archive/README.md) holds the earlier v1 design.

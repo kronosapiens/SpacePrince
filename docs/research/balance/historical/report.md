@@ -1,6 +1,9 @@
 # Light, healing and survival in Space Prince
 
-Research report · December 13–15, 2026 · [Original question #95](https://github.com/kronosapiens/SpacePrince/issues/95) · [Earlier proposal #100](https://github.com/kronosapiens/SpacePrince/issues/100) · [Current proposal #101](https://github.com/kronosapiens/SpacePrince/issues/101)
+Research report · December 13–15, 2026 · [Original question #95](https://github.com/kronosapiens/SpacePrince/issues/95) · [House proposal #100](https://github.com/kronosapiens/SpacePrince/issues/100) · [Exit shop proposal #101](https://github.com/kronosapiens/SpacePrince/issues/101)
+
+> The exit shops tested here sold group healing.
+> [The Crossing](../../../mechanics/MECHANICS.md#10-health-and-recovery) kept the timing and now restores up to 24 Health on one planet per purchase.
 
 **The strongest evidence is that spending Light on Health makes following the ruler pay off.**
 In the latest simulation, following the ruler won 23.25% of runs, always attacking won 3.75%, and following the ruler while declining paid healing won 2.17%.

@@ -1,5 +1,7 @@
 # Next experiments for Light and healing
 
+> This December 2026 plan predates the move from healing at houses to [recovery at the Crossing](../../../mechanics/MECHANICS.md#10-health-and-recovery).
+
 Use the [full-chart targets and baseline](README.md#targets-for-a-fully-unlocked-chart) for each comparison.
 Start at `d8e3f1f` with the [same 240 charts and five game seeds per chart](README.md#reproducing-the-baseline).
 Keep game changes in simulations until we review the results.

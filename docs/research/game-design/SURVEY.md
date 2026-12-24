@@ -1,8 +1,14 @@
 # Narrative encounters in FTL and Slay the Spire — what the corpora say
 
-A reading of every text event in FTL: Faster Than Light and every event in Slay the Spire, against Space Prince's narrative encounters as they stand on 2026-09-17.
-The inventories are [FTL.md](FTL.md) (289 events) and [STS.md](STS.md) (52 events); this document is the analysis.
-Space Prince's own rules are in `docs/mechanics/HOUSES.md` and `docs/mechanics/ENCOUNTERS.md`, and the twenty-four authored scenes in `client/src/data/narrative-scenarios.ts`.
+**September 17, 2026.**
+This survey compares [289 FTL events](FTL.md) and [52 Slay the Spire events](STS.md) with [24 Space Prince scenes](https://github.com/kronosapiens/SpacePrince/blob/c3801c1b82a3361ab9b532f647d79f05e896f952/client/src/data/narrative-scenarios.ts).
+“Today” and the section numbers below refer to September’s [houses](https://github.com/kronosapiens/SpacePrince/blob/c3801c1b82a3361ab9b532f647d79f05e896f952/spec/mechanics/HOUSES.md) and [encounter rules](https://github.com/kronosapiens/SpacePrince/blob/c3801c1b82a3361ab9b532f647d79f05e896f952/spec/mechanics/ENCOUNTERS.md).
+The [September 29 revision](https://github.com/kronosapiens/SpacePrince/commit/c3801c1b82a3361ab9b532f647d79f05e896f952) added recurring Necessity to the comparison.
+
+Under the [current house rules](../../mechanics/ENCOUNTERS.md), each house offers training and a free exit.
+There are [144 scenes](../../mechanics/ENCOUNTERS.md#7-scene-identity-and-selection), one per house and sign, and [Fortune](../../mechanics/MECHANICS.md#113-fortune) replaced Necessity.
+The estimates of repetition describe the old catalogue.
+The survey compared event designs without testing player preferences.
 
 ## 1. The three designs side by side
 

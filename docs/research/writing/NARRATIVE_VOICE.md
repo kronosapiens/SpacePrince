@@ -1,8 +1,9 @@
 # Narrative voice research
 
-Sources and comparisons for short narrative encounters.
-The game and horoscope research was consulted on 2026-10-08, asking how short scenes can carry a specific human situation while borrowing some of a newspaper horoscope's intimacy and confidence.
-The [Gibran reading and comparisons](#gibran-and-encounter-prose) record the later prose direction.
+How can a short scene describe a specific human situation with the intimacy and confidence of a newspaper horoscope?
+The game and horoscope comparisons date to 2026-10-08, when Space Prince had 24 scenes.
+The [Gibran comparisons](#gibran-and-encounter-prose) on 2026-11-08 drew on a [720-scene catalogue](https://github.com/kronosapiens/SpacePrince/pull/17).
+In December, [one scene per house and sign](https://github.com/kronosapiens/SpacePrince/pull/76) replaced that catalogue and [screen measurements](https://github.com/kronosapiens/SpacePrince/pull/88) set the 172-character limit.
 See [Writing Space Prince](../../writing/README.md) and [Writing a house encounter](../../writing/SCENES.md) for current guidance.
 
 ## Scope and source limits
@@ -53,7 +54,7 @@ Face Trader spreads its introduction across two panels; its total is not a singl
 The other rows count one opening passage.
 The transcriptions were read from accessible page content or full dialogue sections returned by search; these counts were not independently checked against a running game.
 
-On 2026-10-08, the 24 [client prompts](../../../client/src/data/narrative-scenarios.ts) ranged from 22 to 38 words, with a median of 30.
+On 2026-10-08, the 24 [client prompts](https://github.com/kronosapiens/SpacePrince/blob/410749a5b8f6667440ad560c10d1607363052931/client/src/data/narrative-scenarios.ts) ranged from 22 to 38 words, with a median of 30.
 The authoring guidance of the time already called for one or two concrete prompt sentences.
 
 ## What the walking simulator references offer
@@ -189,7 +190,7 @@ The passages are retained here as reviewed, with their original possible partici
 
 #### A gift from your sister
 
-[House IV, Taurus, handmade cup](../../../client/src/data/narrative/house-04.ts).
+[House IV, Taurus, handmade cup](https://github.com/kronosapiens/SpacePrince/blob/a82ed747505461ff57b1ce18d97b59dd5c72b2eb/client/src/data/narrative/house-04.ts#L97-L103).
 Participation: drink from the cup, buy bread to share with the pot on the hearth, or set the cup within reach; revival uses the second cup.
 
 **A**
@@ -211,7 +212,7 @@ Participation: drink from the cup, buy bread to share with the pot on the hearth
 
 #### The first ripe pear
 
-[House V, Taurus, ripe pears](../../../client/src/data/narrative/house-05.ts).
+[House V, Taurus, ripe pears](https://github.com/kronosapiens/SpacePrince/blob/a82ed747505461ff57b1ce18d97b59dd5c72b2eb/client/src/data/narrative/house-05.ts#L40-L46).
 Participation: enjoy the pear, divide it among others, or offer your companion the first bite; Venus's joy permits sharing it closely with her.
 
 **A**
@@ -233,7 +234,7 @@ Participation: enjoy the pear, divide it among others, or offer your companion t
 
 #### The funeral meal
 
-[House VIII, Taurus, feast](../../../client/src/data/narrative/house-08.ts).
+[House VIII, Taurus, feast](https://github.com/kronosapiens/SpacePrince/blob/a82ed747505461ff57b1ce18d97b59dd5c72b2eb/client/src/data/narrative/house-08.ts#L47-L52).
 Participation: eat the full portion, pass the dishes, or thank the cook without taking a plate.
 
 **A**

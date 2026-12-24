@@ -1,5 +1,8 @@
 # When is one more encounter worth it?
 
+> The December 15, 2026 routes assumed group healing and tested rising sale prices.
+> [The Crossing](../../../mechanics/MECHANICS.md#10-health-and-recovery) now restores one planet per purchase and pays 12 Light per released gain.
+
 The player can already give up a little Light during a turn to preserve a lot of Health.
 That makes an extra encounter worth considering when it could pay for a group heal, or when the chart can afford the risk of chasing a high score.
 I would playtest lower payouts for early sales, sharper choices at Creativity and Labor, and the existing damage and recovery rules.

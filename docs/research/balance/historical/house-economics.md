@@ -1,5 +1,8 @@
 # Tuning the twelve house menus
 
+> Labor and Transformation sold group healing in this December 14, 2026 experiment.
+> Both now [offer training](../../../mechanics/ENCOUNTERS.md#2-the-twelve-houses).
+
 **Playtest group healing at Labor and Transformation, keeping the other ten [earlier menus](twelve-houses.md#a-menu-to-playtest).**
 This lets players spend Light on recovery at nine of the twelve houses.
 The two new offers improved survival and kept the chance of taking unavoidable tension at the first house close to the earlier menus.

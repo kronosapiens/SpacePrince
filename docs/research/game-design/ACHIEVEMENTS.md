@@ -3,7 +3,10 @@
 An audit of [FTL's 51 named achievements](FTL_ACHIEVEMENTS.md) and [the original Slay the Spire's 46 achievements](STS_ACHIEVEMENTS.md), compiled 2026-09-18.
 It complements the [narrative-event survey](SURVEY.md).
 Game facts are sourced in the inventories; the comparisons and recommendations here are design interpretations.
-The twenty Space Prince candidates remain a discussion draft, with no rewards assigned and no implementation implied.
+The twenty Space Prince candidates were a discussion draft with no rewards assigned.
+In December, [#98](https://github.com/kronosapiens/SpacePrince/pull/98) introduced [24 permanent marks](../../mechanics/MECHANICS.md#112-achievements).
+The draft assumes the player acts first and can score from combustion on either chart under Saturn.
+Today [the Other acts first](../../mechanics/MECHANICS.md#6-direct-resolution) and [Saturn rewards combustion on the Other’s chart](../../mechanics/MECHANICS.md#12-scoring-light).
 
 ## 1. What the two catalogues do
 
@@ -118,7 +121,7 @@ The Saturn condition is possible because the player's action can combust a propa
 Its response can then combust a planet on the Prince's chart.
 Combusting the Other's acting planet directly would preempt that response instead.
 This condition asks the player to understand the cost of allowing the exchange.
-See [resolution, propagation, and scoring](../../mechanics/MECHANICS.md).
+See [September’s resolution, propagation, and scoring rules](https://github.com/kronosapiens/SpacePrince/blob/c1afaf873191d658f71636b73b4a16df9306cdfa/spec/mechanics/MECHANICS.md).
 
 ### Exploration
 
@@ -133,7 +136,7 @@ See [resolution, propagation, and scoring](../../mechanics/MECHANICS.md).
 For the house conditions, an enabled option must actually be chosen.
 Merely having an eligible chart does not count.
 The offers for #14 and #15 should be available through the joy-planet's current condition without requiring strong natal dignity.
-The existing [house offers](../../../client/src/data/narrative-scenarios.ts) already include such choices for Mars in Labor and Saturn in The Hidden.
+The [September house offers](https://github.com/kronosapiens/SpacePrince/blob/c1afaf873191d658f71636b73b4a16df9306cdfa/client/src/data/narrative-scenarios.ts) already include such choices for Mars in Labor and Saturn in The Hidden.
 
 ### Consequential choices
 

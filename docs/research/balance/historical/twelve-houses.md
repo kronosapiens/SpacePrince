@@ -1,5 +1,7 @@
 # Twelve equally likely houses
 
+> The December 14, 2026 menus distributed healing among houses that now [offer training](../../../mechanics/ENCOUNTERS.md#2-the-twelve-houses).
+
 Seven houses selling healing give a player a 58.3% chance of finding it on a randomly rolled house.
 The [weighted version](node-odds.md) gave four houses triple weight to reach 60%.
 This study moves the choice of what each house offers into its menu and keeps the map rolls independent.

@@ -83,7 +83,7 @@ These adjustments leave Light prices, Damage sacrifices and all-Health payments 
 ## 6. Entry and resolution
 
 Choosing the node commits entry before the scene appears.
-The encounter is saved before the chorus.
+If the chorus is enabled, it appears after the encounter is saved.
 Reloading restores the scene and Fortune rolls.
 The player can change the response and selections until confirming.
 After the chart shows the result, play returns to the map.

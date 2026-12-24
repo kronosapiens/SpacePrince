@@ -9,9 +9,10 @@ For sourced themes and symbols used in game writing, see the [planet and sign ma
 
 ### Earlier game terminology
 
-Earlier mechanical drafts called affliction strength **impact** and testimony strength **witness**.
+Earlier drafts called affliction strength **impact** and testimony strength **witness**.
 The witness metaphor treats planets as bearing witness to one another.
-These names remain here as reference material; current mechanics use affliction and testimony.
+As of December 2026, the [actions](../../mechanics/MECHANICS.md#5-action-and-valence) are Damage and Heal, and [max Health](../../mechanics/MECHANICS.md#10-health-and-recovery) includes base Resolve.
+The [house exchanges](../../mechanics/ENCOUNTERS.md#2-the-twelve-houses) now offer training, and [Joy](../../mechanics/ENCOUNTERS.md#4-joy) grants Fortune.
 
 ### A note on perspective
 
@@ -123,7 +124,8 @@ Individuals are treated as **agents entering a system**, not autonomous interior
   The usual assignments are **Mercury** in I, **Moon** in III, **Venus** in V, **Mars** in VI, **Sun** in IX, **Jupiter** in XI, and **Saturn** in XII.
   They align with **sect** (see §7): the diurnal planets' joys are above the horizon, the nocturnal planets' below, and Mercury's at the rising horizon.
   Contemporary historical interpretation connects this scheme with the development of house meanings; it should not be treated as a single proven origin for every topic. ([Brennan, Surtees, and Coppock, discussion of the joys](https://theastrologypodcast.com/transcripts/ep-231-transcript-significations-of-the-twelve-houses-part-1-houses-1-6/))
-  Space Prince's use of the malefic joys as **containment** is a game adaptation; the assignments alone do not establish that Mars or Saturn makes a difficult house safer.
+  An earlier version of Space Prince used the malefic joys as **containment**.
+  The assignments alone do not establish that Mars or Saturn makes a difficult house safer.
   The historical distinctions between favorable and unfavorable houses are discussed in §3 below.
 * Classification of signs by **modality** — a tripartite division based on each sign's position within its season. **Cardinal** signs (Aries, Cancer, Libra, Capricorn) begin each season and represent initiation; **fixed** signs (Taurus, Leo, Scorpio, Aquarius) fall mid-season and represent sustaining; **mutable** signs (Gemini, Virgo, Sagittarius, Pisces) close each season and represent transition. This framework depends on the tropical zodiac's alignment to the solstices and equinoxes, and is a Greek innovation — the Babylonians had the 12 signs but not this seasonal logic
 * The **lunar nodes** — the two points where the Moon's orbit crosses the ecliptic, called the **North Node** (ascending) and **South Node** (descending). Eclipses occur near the nodes, giving them an association with fate, disruption, and pivotal change. In Vedic astrology they are personified as **Rahu** (North) and **Ketu** (South) and treated as shadow planets with full interpretive weight
@@ -209,8 +211,8 @@ Valens also makes an exception for the waxing Moon in VIII within an otherwise u
 These qualifications caution against turning the historical categories into an unconditional ranking of difficulty.
 
 For Space Prince, this establishes historical background before further gameplay use.
-The [house encounter model](../../mechanics/HOUSES.md#1-what-a-house-fixes) describes how we adapt these distinctions and the joys into narrative conditions and economic opportunities.
-The current model uses fixed house categories, without additional calculations for planets aspecting the encounter house from elsewhere or for proximity to the exact angles.
+The [earlier house model](https://github.com/kronosapiens/SpacePrince/pull/76) grouped exchanges by place, without additional calculations for planets aspecting the encounter house from elsewhere or for proximity to the exact angles.
+The [current house model](../../mechanics/HOUSES.md#1-what-a-house-fixes) distinguishes each house’s place, exchange, joy and game ruler.
 
 ### A note on the elemental framework
 

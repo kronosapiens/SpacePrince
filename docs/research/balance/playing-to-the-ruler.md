@@ -2,6 +2,8 @@
 
 December 17–21, 2026 · [Earlier research](historical/report.md) · [Proposal #101](https://github.com/kronosapiens/SpacePrince/issues/101) · [Playable changes in #103](https://github.com/kronosapiens/SpacePrince/pull/103)
 
+This study used six temporary strategies predating the [current evaluator’s 32 combinations](../../EVALUATION.md#player-heuristics).
+
 > A successful relational encounter is one in which you generate Light while preserving your ability to generate more Light in the future.
 
 **On fully unlocked charts, playing to the ruler earned 3.04× as much final Light as always attacking.**
@@ -36,8 +38,8 @@ Randomizing the planets cost an estimated 69 Light, with an interval spanning ze
 
 ## How we compared strategies
 
-We used the [client evaluator](../../../client/src/eval/runner.ts) with the rules merged in [`36b44e3`](https://github.com/kronosapiens/SpacePrince/commit/36b44e3e459da6ac9e2594d28a9a8535f6764c2c) and temporary simulation strategies.
-[Master seeds](../../../client/src/eval/batch.ts) `145041` and `145042` supplied 120 charts each and five games per chart.
+We used the [client evaluator](https://github.com/kronosapiens/SpacePrince/blob/36b44e3e459da6ac9e2594d28a9a8535f6764c2c/client/src/eval/runner.ts) with the rules merged in [`36b44e3`](https://github.com/kronosapiens/SpacePrince/commit/36b44e3e459da6ac9e2594d28a9a8535f6764c2c) and temporary simulation strategies.
+[Master seeds](https://github.com/kronosapiens/SpacePrince/blob/36b44e3e459da6ac9e2594d28a9a8535f6764c2c/client/src/eval/batch.ts) `145041` and `145042` supplied 120 charts each and five games per chart.
 Each of six strategies played the same 1,200 starts twice, once fully unlocked and once starting with the Moon alone, for 14,400 runs.
 We matched encounter arrival seeds at shared nodes and estimated uncertainty from paired differences averaged within each chart.
 

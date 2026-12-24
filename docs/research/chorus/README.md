@@ -1,15 +1,20 @@
 # The planetary chorus: sourcing record
 
-The chorus presents one complete curated excerpt when the player enters a relational or narrative encounter.
+The [June 2026 selection](https://github.com/kronosapiens/SpacePrince/commit/c6552beeabd908aa38bbca9ef8ce978b08b2527a) kept 131 of 351 passages and reassigned some to planets whose voices fit them better.
+In September, the client [dropped the chorus and its fragment tracking](https://github.com/kronosapiens/SpacePrince/commit/386a87acd7b3bbf2f658deae49150a556939ec4e) but kept the quotations.
+The [November review](https://github.com/kronosapiens/SpacePrince/pull/43) retained all 131 and corrected wording, attribution and source references.
+
+Since [December 2026](https://github.com/kronosapiens/SpacePrince/pull/99), the chorus has been on by default in development and tests and off in production.
+When enabled, it presents one complete curated excerpt at the start of each relational or narrative encounter.
 It uses the encounter ruler's corpus, shows the passage's author beside the existing planetary composition, and waits for Continue before revealing the encounter.
-Selection is independent at each entry; repeats are acceptable.
+Each entry draws independently, so passages can repeat.
 The passage lives only in UI state until Continue.
 Reloading an encounter selects and shows a new passage, even after a previous dismissal.
 
 The seven YAML files beside this document are the runtime's single source of quoted content.
 The client imports them at build time through `client/src/copy/chorus.ts`.
 Each entry carries `text`, `author`, `source`, `source_url`, and optional `translation` and `moods`.
-The older fragment selection and tracking system, removed in commit `386a87a`, remains retired; the current chorus shows the whole stored excerpt without fragment history or mood filtering.
+The current chorus shows the whole stored excerpt without fragment history or mood filtering.
 See [issue #40](https://github.com/kronosapiens/SpacePrince/issues/40) for the implementation spec and [writing/PLANETS.md](../../writing/PLANETS.md) for planetary voices.
 Section numbers below continue that document's original numbering (§§10–12) so older references still resolve.
 
