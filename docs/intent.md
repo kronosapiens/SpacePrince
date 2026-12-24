@@ -89,7 +89,7 @@ Space Prince borrows pressure, not resemblance, from each of these, and diverges
 
 The dense symbolic language, cyclical balance, and non-hierarchical typology of Hellenistic astrology are the design substrate.
 The game asserts nothing about whether astrology is true, only that it is useful: a fixed but expressive identity space with meaningful asymmetry and no dominant build.
-[ASTROLOGY.md](research/ASTROLOGY.md) traces the tradition and its sources.
+[ASTROLOGY.md](research/astrology/ASTROLOGY.md) traces the tradition and its sources.
 
 ### Siddhartha (Hermann Hesse)
 

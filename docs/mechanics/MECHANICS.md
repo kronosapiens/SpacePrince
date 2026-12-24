@@ -164,7 +164,7 @@ The conjunction stands apart — union, not aspect:
 - Opposition (180°): `-1/2`
 
 An aspect is a transmission across distance — *aspectus*, beholding — so the multiplier is readable off the chart itself: the wider the arc, the stronger the effect; soft aspects transmit, hard aspects invert.
-The conjunction is classically not an aspect but **co-presence** ([ASTROLOGY.md](../research/ASTROLOGY.md)): planets in one sign do not behold each other across the circle — they share a place, so an action that lands on one lands on the household.
+The conjunction is classically not an aspect but **co-presence** ([ASTROLOGY.md](../research/astrology/ASTROLOGY.md)): planets in one sign do not behold each other across the circle — they share a place, so an action that lands on one lands on the household.
 Its `+1` is the absence of transmission, not its maximum; "wider arc, stronger effect" governs the four aspects, and the conjunction sits outside it.
 The angle→effect mapping is piecewise by design: separations of 30° and 150° transmit nothing — signs that cannot see each other are in **aversion**.
 This preserves the traditional strength ordering — trine over sextile, opposition over square, the conjunction most powerful of all.
@@ -266,7 +266,7 @@ Both sides may send the same planet on more than one turn, so a one-planet playe
 Only fielded planets conduct: propagation (§9) ripples through the roster's aspect web alone, so an unfielded planet takes nothing, passes nothing on, and scores nothing — the web the game resolves is the web the chart draws.
 Rejected: fixed 3-turn encounters — the final turn made damaging for setup dead and the initial tension was too deep to drain in three turns, so the first and last turns were near-forced and the build beat never became necessary; and three random draws could meet at most three planets of a seven-planet roster.
 
-Each unlock happens **between encounters**, on the Map screen: surfacing from the encounter that crossed a threshold presents the new planet's introduction card, and on dismissal the planet stands lit in its computed sign on the chart ([SCREENS.md §3.6.2](../presentation/SCREENS.md#362-the-info-card-summoned-and-queued)).
+Each unlock happens **between encounters**, on the Map screen: surfacing from the encounter that crossed a threshold presents the new planet's introduction card, and on dismissal the planet stands lit in its computed sign on the chart ([SCREENS.md §3.6.2](../presentation/SCREENS.md#362-the-info-card)).
 
 A planet enters the **relational-encounter ruler rotation** when it unlocks.
 Before that threshold, no relational encounter may be ruled by it; narrative encounters keep their house-derived rulers independently.

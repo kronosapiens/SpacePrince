@@ -11,7 +11,7 @@ From the repository root, install the client dependencies if needed and choose a
 
 ```sh
 pnpm --dir client install --frozen-lockfile
-python3 docs/research/light-and-healing/historical/replay/replay.py predictable /tmp/light-study.jsonl --charts 2 --setting "Two changes"
+python3 docs/research/balance/historical/replay/replay.py predictable /tmp/light-study.jsonl --charts 2 --setting "Two changes"
 ```
 
 This example plays the first two fully unlocked charts with five game seeds per strategy.

@@ -5,7 +5,7 @@
 This document traces the development of Western astrology through its major eras, with particular attention to **social context**, **scientific assumptions**, and **technical innovations**.
 The goal is not to defend astrology as true or dismiss it as superstition, but to enable **skillful discernment**: which components of astrological practice are structurally foundational, which are historically contingent, and which can be responsibly reinterpreted while remaining recognizably within the tradition.
 
-For sourced themes and symbols used in game writing, see the [planet and sign matrix](../writing/PLANET_MATRIX.md) and [house matrix](../writing/HOUSE_MATRIX.md).
+For sourced themes and symbols used in game writing, see the [planet and sign matrix](../../writing/PLANET_MATRIX.md) and [house matrix](../../writing/HOUSE_MATRIX.md).
 
 ### Earlier game terminology
 
@@ -209,7 +209,7 @@ Valens also makes an exception for the waxing Moon in VIII within an otherwise u
 These qualifications caution against turning the historical categories into an unconditional ranking of difficulty.
 
 For Space Prince, this establishes historical background before further gameplay use.
-The [house encounter model](../mechanics/HOUSES.md#1-what-a-house-fixes) describes how we adapt these distinctions and the joys into narrative conditions and economic opportunities.
+The [house encounter model](../../mechanics/HOUSES.md#1-what-a-house-fixes) describes how we adapt these distinctions and the joys into narrative conditions and economic opportunities.
 The current model uses fixed house categories, without additional calculations for planets aspecting the encounter house from elsewhere or for proximity to the exact angles.
 
 ### A note on the elemental framework

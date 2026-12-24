@@ -21,7 +21,7 @@ Read the planet's framework, the sign's matrix row, and its placement entry toge
 
 Element and modality are attributes of Sign; dignity belongs to the Planet–Sign pairing.
 For [house scenes](SCENES.md#the-sign), use the sign to imagine a situation that works with any planets in the house.
-The [sign notes](../research/SIGN_NOTES.md) explore the people, places, and seasons associated with each sign.
+The [sign notes](../research/astrology/SIGN_NOTES.md) explore the people, places, and seasons associated with each sign.
 
 **Correspondences** record the symbolic vocabulary; **source notes** paraphrase particular authors; **synthesis and copy seeds** are our original editorial interpretations.
 The seeds demonstrate possible writing directions and are not approved replacement copy.

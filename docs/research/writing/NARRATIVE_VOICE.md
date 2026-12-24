@@ -3,13 +3,13 @@
 Sources and comparisons for short narrative encounters.
 The game and horoscope research was consulted on 2026-10-08, asking how short scenes can carry a specific human situation while borrowing some of a newspaper horoscope's intimacy and confidence.
 The [Gibran reading and comparisons](#gibran-and-encounter-prose) record the later prose direction.
-See [Writing Space Prince](../writing/README.md) and [Writing a house encounter](../writing/SCENES.md) for current guidance.
+See [Writing Space Prince](../../writing/README.md) and [Writing a house encounter](../../writing/SCENES.md) for current guidance.
 
 ## Scope and source limits
 
-The existing [FTL](FTL.md) and [Slay the Spire](STS.md) inventories distinguish paraphrased setups from quoted game text.
+The existing [FTL](../game-design/FTL.md) and [Slay the Spire](../game-design/STS.md) inventories distinguish paraphrased setups from quoted game text.
 The selected entries below support analysis of situations, offers, and characterization; their setup sentences are not evidence of the games' original prose rhythm.
-The older [survey](SURVEY.md#5-surface-and-register) mainly compares choice presentation and economics.
+The older [survey](../game-design/SURVEY.md#5-surface-and-register) mainly compares choice presentation and economics.
 Its conclusions about legibility should not be treated as playtest findings about this proposed voice.
 
 The walking simulator discussion began with [Entalto's overview](https://entaltostudios.com/our-top-5-walking-simulator-games-you-shouldnt-miss/).
@@ -21,13 +21,13 @@ Both page images were inspected to check their dates and wording against OCR.
 
 | Example | What gives the situation substance | Application to Space Prince |
 | --- | --- | --- |
-| [FTL: Asteroid mining colony](FTL.md#asteroid-mining-colony) | The colony needs explosives; its rejection of a missile attack distinguishes its practical need from the captain's proposed solution. | Give other people a use for what they want and a point of view about receiving it. |
-| [FTL: Lanius trader with translator](FTL.md#lanius-trader-with-translator) | The apparent translation device turns out to be a person available to join the crew. | A surprising fact can change the meaning of an ordinary transaction. |
-| [FTL: Slaver](FTL.md#slaver-friendly) | The player's need for crew meets an intelligible, objectionable business. | A practical opportunity can carry an ethical interpretation without a separate morality score. |
-| [Slay the Spire: The Library](STS.md#the-library) | Books and a comfortable chair support different uses of the same refuge. | A scene can offer uncomplicated pleasure and relief without a hidden injury or interpersonal quarrel. |
-| [Slay the Spire: Face Trader](STS.md#face-trader) | The stranger's unusual body, fixation, and terse request make the exchange memorable. | Let a person have a particular appetite and a recognizable way of speaking. |
-| [Slay the Spire: The Cleric](STS.md#the-cleric) | His exuberant introduction gives an ordinary service a personality. | Functional clarity leaves room for humor and warmth. |
-| [Slay the Spire: Old Beggar](STS.md#old-beggar) | Refusal receives a personal rebuke. | Useful counterexample: the scene can pressure the player toward an approved moral reading. |
+| [FTL: Asteroid mining colony](../game-design/FTL.md#asteroid-mining-colony) | The colony needs explosives; its rejection of a missile attack distinguishes its practical need from the captain's proposed solution. | Give other people a use for what they want and a point of view about receiving it. |
+| [FTL: Lanius trader with translator](../game-design/FTL.md#lanius-trader-with-translator) | The apparent translation device turns out to be a person available to join the crew. | A surprising fact can change the meaning of an ordinary transaction. |
+| [FTL: Slaver](../game-design/FTL.md#slaver-friendly) | The player's need for crew meets an intelligible, objectionable business. | A practical opportunity can carry an ethical interpretation without a separate morality score. |
+| [Slay the Spire: The Library](../game-design/STS.md#the-library) | Books and a comfortable chair support different uses of the same refuge. | A scene can offer uncomplicated pleasure and relief without a hidden injury or interpersonal quarrel. |
+| [Slay the Spire: Face Trader](../game-design/STS.md#face-trader) | The stranger's unusual body, fixation, and terse request make the exchange memorable. | Let a person have a particular appetite and a recognizable way of speaking. |
+| [Slay the Spire: The Cleric](../game-design/STS.md#the-cleric) | His exuberant introduction gives an ordinary service a personality. | Functional clarity leaves room for humor and warmth. |
+| [Slay the Spire: Old Beggar](../game-design/STS.md#old-beggar) | Refusal receives a personal rebuke. | Useful counterexample: the scene can pressure the player toward an approved moral reading. |
 
 These are selected examples, not claims about how frequently each technique occurs across either corpus.
 Their common lesson for this exercise is that a reader can identify what is happening before interpreting its significance.
@@ -53,7 +53,7 @@ Face Trader spreads its introduction across two panels; its total is not a singl
 The other rows count one opening passage.
 The transcriptions were read from accessible page content or full dialogue sections returned by search; these counts were not independently checked against a running game.
 
-On 2026-10-08, the 24 [client prompts](../../client/src/data/narrative-scenarios.ts) ranged from 22 to 38 words, with a median of 30.
+On 2026-10-08, the 24 [client prompts](../../../client/src/data/narrative-scenarios.ts) ranged from 22 to 38 words, with a median of 30.
 The authoring guidance of the time already called for one or two concrete prompt sentences.
 
 ## What the walking simulator references offer
@@ -154,7 +154,7 @@ Whether that voice is enjoyable across repeated encounters remains a reading and
 
 ## Scene development feedback
 
-Reader feedback from the catalogue's development, retained separately from the [comparison method](../writing/SCENES.md#review-through-comparisons).
+Reader feedback from the catalogue's development, retained separately from the [comparison method](../../writing/SCENES.md#review-through-comparisons).
 
 | Comparison | Reader feedback | Working implication |
 | --- | --- | --- |
@@ -172,7 +172,7 @@ The earlier voice guide drew on three passages from the original English text of
 - In [“On Giving”](https://poets.org/poem/giving), the fear of thirst beside a full well gives the reader a way to follow a paradox.
 - In [“On Work”](https://poets.org/poem/work-4), imagining a beloved person living in the house gives the work of building it personal meaning.
 
-The [writing guide](../writing/README.md#voice) gives observations of this kind to individual speakers.
+The [writing guide](../../writing/README.md#voice) gives observations of this kind to individual speakers.
 
 | Exercise | Reader feedback | Editorial application |
 | --- | --- | --- |
@@ -189,7 +189,7 @@ The passages are retained here as reviewed, with their original possible partici
 
 #### A gift from your sister
 
-[House IV, Taurus, handmade cup](../../client/src/data/narrative/house-04.ts).
+[House IV, Taurus, handmade cup](../../../client/src/data/narrative/house-04.ts).
 Participation: drink from the cup, buy bread to share with the pot on the hearth, or set the cup within reach; revival uses the second cup.
 
 **A**
@@ -211,7 +211,7 @@ Participation: drink from the cup, buy bread to share with the pot on the hearth
 
 #### The first ripe pear
 
-[House V, Taurus, ripe pears](../../client/src/data/narrative/house-05.ts).
+[House V, Taurus, ripe pears](../../../client/src/data/narrative/house-05.ts).
 Participation: enjoy the pear, divide it among others, or offer your companion the first bite; Venus's joy permits sharing it closely with her.
 
 **A**
@@ -233,7 +233,7 @@ Participation: enjoy the pear, divide it among others, or offer your companion t
 
 #### The funeral meal
 
-[House VIII, Taurus, feast](../../client/src/data/narrative/house-08.ts).
+[House VIII, Taurus, feast](../../../client/src/data/narrative/house-08.ts).
 Participation: eat the full portion, pass the dishes, or thank the cook without taking a plate.
 
 **A**

@@ -5,7 +5,7 @@ This reference describes what each house fixes, what the chart and the run suppl
 The rules of an encounter are in [ENCOUNTERS.md](ENCOUNTERS.md), and how its scene is written in [SCENES.md](../writing/SCENES.md).
 Chart construction (whole-sign houses, the Ascendant) is in [CHART.md](CHART.md), and map topology in [MAP.md](MAP.md).
 The [house matrix](../writing/HOUSE_MATRIX.md) holds each house's sourced meanings, the [house and planet matrix](../writing/HOUSE_PLANET_MATRIX.md) each planet's wants in each house, and the [planet and sign matrix](../writing/PLANET_MATRIX.md) the planets in the signs.
-The historical concepts and their qualifications are in [ASTROLOGY.md](../research/ASTROLOGY.md#favorable-and-unfavorable-houses).
+The historical concepts and their qualifications are in [ASTROLOGY.md](../research/astrology/ASTROLOGY.md#favorable-and-unfavorable-houses).
 
 ## 1. What a house fixes
 

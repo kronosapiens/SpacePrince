@@ -60,7 +60,7 @@ A Prince meets the same sign in a house on every visit.
 Across all Princes there are twelve scenes per house, one for each sign.
 All twelve share the same offers.
 
-Use the [sign notes](../research/SIGN_NOTES.md#how-a-sign-qualifies-a-house) to change what brings people together, what they want, or how they ask.
+Use the [sign notes](../research/astrology/SIGN_NOTES.md#how-a-sign-qualifies-a-house) to change what brings people together, what they want, or how they ask.
 Draw on the season, the place, or a way of moving.
 A historical list of occupations can suggest what people do with their hands.
 A harvest can give you the first fruit someone has been waiting to taste.
@@ -114,4 +114,4 @@ Light stays in the interface.
    Ask which detail mattered, allowing both or neither.
    Try the lesson on a fresh scene with a different mood before applying it to the rest.
 
-[Earlier reader comparisons](../research/NARRATIVE_VOICE.md#scene-development-feedback) show how a change in the situation can matter more than a change in phrasing.
+[Earlier reader comparisons](../research/writing/NARRATIVE_VOICE.md#scene-development-feedback) show how a change in the situation can matter more than a change in phrasing.

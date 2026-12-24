@@ -12,7 +12,7 @@ Choose something that matters to someone in the scene.
 Try reading it without its house heading.
 A gift can be about having enough in II, the pleasure of making it in V, or knowing someone thought of you in XI.
 
-The [sign](../research/SIGN_NOTES.md) gives the situation a particular expression.
+The [sign](../research/astrology/SIGN_NOTES.md) gives the situation a particular expression.
 The [house and planet matrix](HOUSE_PLANET_MATRIX.md) suggests motives to explore.
 Treat the house and the sign separately, following the [opening discussion of houses and signs in The Astrology Podcast, episode 231](https://theastrologypodcast.com/transcripts/ep-231-transcript-significations-of-the-twelve-houses-part-1-houses-1-6/).
 
@@ -25,7 +25,7 @@ Treat the house and the sign separately, following the [opening discussion of ho
   These accessible extracts from the first edition of *The Houses: Temples of the Sky* supply traditional topics, concrete associations, and planetary joys.
   Her [Angular, Succedent and Cadent](https://www.skyscript.co.uk/horary1d.html) explains the separate question of potency.
 - **Firmicus Maternus:** [*Mathesis* II.15–19](https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Firmicus_Maternus/Mathesis/2%2A.html).
-  Direct historical basis for the house groups and their relationship to the Ascendant; see the qualifications in [ASTROLOGY.md](../research/ASTROLOGY.md#favorable-and-unfavorable-houses).
+  Direct historical basis for the house groups and their relationship to the Ascendant; see the qualifications in [ASTROLOGY.md](../research/astrology/ASTROLOGY.md#favorable-and-unfavorable-houses).
 - **Cafe Astrology:** [The Houses of the Horoscope](https://cafeastrology.com/houses.html), under the corresponding ordinal house headings.
   Used for contemporary psychological interpretations and differences in emphasis.
   Attribution is to the publisher.
@@ -44,7 +44,7 @@ The Prince’s chart determines its sign and occupants.
 The table below gives the traditional geometry alongside the names and questions used in the game.
 
 The historical sources distinguish a house’s potency from its favorability.
-[The astrology notes](../research/ASTROLOGY.md#favorable-and-unfavorable-houses) explain the classifications and exceptions.
+[The astrology notes](../research/astrology/ASTROLOGY.md#favorable-and-unfavorable-houses) explain the classifications and exceptions.
 These can suggest who has a say in a situation.
 Let the people in it set the mood and the [house offers](SCENES.md#the-house-and-the-choice) guide the decision.
 

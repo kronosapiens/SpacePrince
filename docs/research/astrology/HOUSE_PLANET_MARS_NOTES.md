@@ -1,9 +1,9 @@
 # Mars house research notes
 
 Preliminary research for Houses I–IX and XI–XII, with an independent Sun VI overlap.
-The [full matrix](../writing/HOUSE_PLANET_MATRIX.md) contains the lead synthesis after review; proposals here preserve the independent research stage.
+The [full matrix](../../writing/HOUSE_PLANET_MATRIX.md) contains the lead synthesis after review; proposals here preserve the independent research stage.
 Consulted 2026-10-04 without reading the current house–planet matrix, pilot scenes, or other Sun/Mars research notes.
-The [house reference](../writing/HOUSE_MATRIX.md), [planet framework and signs](../writing/PLANET_MATRIX.md), [Mars voice](../writing/PLANETS.md#7-mars), and [emotional guidance](DRIVES.md) supply game context.
+The [house reference](../../writing/HOUSE_MATRIX.md), [planet framework and signs](../../writing/PLANET_MATRIX.md), [Mars voice](../../writing/PLANETS.md#7-mars), and [emotional guidance](../writing/DRIVES.md) supply game context.
 Source notes concern natal occupants; adaptations are original proposals, not predictions or fixed character traits.
 Mars can want, enjoy, compete, abandon, or act without serving as a universal protector.
 

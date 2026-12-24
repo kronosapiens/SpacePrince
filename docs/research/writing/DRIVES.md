@@ -1,11 +1,11 @@
 # Drives and emotional range in the house and planet research
 
-These notes preserve the working vocabulary used to develop the [house and planet matrix](../writing/HOUSE_PLANET_MATRIX.md).
-For current guidance on giving the Prince room for different motives, see [Writing Space Prince](../writing/README.md#what-the-prince-might-want).
+These notes preserve the working vocabulary used to develop the [house and planet matrix](../../writing/HOUSE_PLANET_MATRIX.md).
+For current guidance on giving the Prince room for different motives, see [Writing Space Prince](../../writing/README.md#what-the-prince-might-want).
 
 ## The Prince and the player
 
-[You are the Prince](../intent.md#the-prince): the Prince is you in the fiction, and the player is you at the table.
+[You are the Prince](../../intent.md#the-prince): the Prince is you in the fiction, and the player is you at the table.
 The Prince's motives belong to the fiction; the player's motivations and emotional experience belong to playing the game.
 They can influence one another without matching.
 A Prince seeking recognition might act from envy while the player feels curiosity, sympathy, discomfort, or satisfaction at finding an effective choice.
@@ -63,7 +63,7 @@ It does not prescribe a biography or a sequence of moral advancement.
 
 ## Applying this to houses and planets
 
-Use the [house reference](../writing/HOUSE_MATRIX.md) for situations and stakes, the [planet reference](../writing/PLANET_MATRIX.md#planet-frameworks) for concerns and forms of agency, and signs for their expression.
+Use the [house reference](../../writing/HOUSE_MATRIX.md) for situations and stakes, the [planet reference](../../writing/PLANET_MATRIX.md#planet-frameworks) for concerns and forms of agency, and signs for their expression.
 Research the pairing before assigning it a drive; the vocabulary should help articulate what is found.
 Several planets can seek recognition, but the reason it matters and the means of seeking it should give each pairing character.
 Changing the house should change what is at stake, beyond exchanging the scene's objects.

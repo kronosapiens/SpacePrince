@@ -1,7 +1,7 @@
 # Sign research notes
 
 Consulted 2026-10-11 to develop the twelve signs as references for house encounters.
-The [sign matrix](../writing/PLANET_MATRIX.md#sign-matrix) records each sign's emblem, element, modality, and ruler; the matrix's placement entries describe planets in signs for the Prince's introductions.
+The [sign matrix](../../writing/PLANET_MATRIX.md#sign-matrix) records each sign's emblem, element, modality, and ruler; the matrix's placement entries describe planets in signs for the Prince's introductions.
 These notes ask a different question: what does a sign describe when it occupies a house — the people found there, the places, the season, and the manner of its matters?
 They paraphrase sources with locators; nothing here is game writing, a scene, or an accepted design rule.
 These are astrological interpretations used as literary material, not claims about what causes a person's character or circumstances.

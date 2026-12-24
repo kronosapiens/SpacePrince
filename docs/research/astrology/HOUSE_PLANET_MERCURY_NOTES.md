@@ -1,7 +1,7 @@
 # Mercury in the houses: research notes
 
 Preliminary literary research for eleven placements outside House X, plus an independent Jupiter VI comparison, consulted 2026-10-04.
-The [full matrix](../writing/HOUSE_PLANET_MATRIX.md) contains the lead synthesis after review; proposals here preserve the independent research stage.
+The [full matrix](../../writing/HOUSE_PLANET_MATRIX.md) contains the lead synthesis after review; proposals here preserve the independent research stage.
 Source summaries describe astrological interpretations; every dynamic and expression below is an original game proposal.
 The Prince's own Mercury occupies the house; rulership, joy, and house–sign equations supply no placement evidence here.
 Signs can vary manner after the house situation and planetary agency are established.

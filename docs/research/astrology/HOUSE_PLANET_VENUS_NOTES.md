@@ -1,9 +1,9 @@
 # Venus house research notes
 
 Preliminary research for Houses I–IX and XI–XII, with an independently developed Moon IV overlap.
-The [full matrix](../writing/HOUSE_PLANET_MATRIX.md) contains the lead synthesis after review; proposals here preserve the independent research stage.
+The [full matrix](../../writing/HOUSE_PLANET_MATRIX.md) contains the lead synthesis after review; proposals here preserve the independent research stage.
 Consulted 2026-10-04 without reading the house–planet matrix, pilot scenes, or other researchers' notes.
-The existing [house reference](../writing/HOUSE_MATRIX.md), [planet reference](../writing/PLANET_MATRIX.md), [Venus voice](../writing/PLANETS.md#6-venus), and [emotional guidance](DRIVES.md) provide the game context.
+The existing [house reference](../../writing/HOUSE_MATRIX.md), [planet reference](../../writing/PLANET_MATRIX.md), [Venus voice](../../writing/PLANETS.md#6-venus), and [emotional guidance](../writing/DRIVES.md) provide the game context.
 Sources below describe natal chart occupants; none establishes a personality, causal prediction, game benefit, or mandatory motive.
 Every paragraph marked **Original adaptation** is proposed game writing, not a source paraphrase.
 

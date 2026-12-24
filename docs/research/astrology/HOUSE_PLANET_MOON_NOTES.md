@@ -1,9 +1,9 @@
 # Moon house research notes
 
 Preliminary research for Moon in Houses I–IX and XI–XII, with an independent Venus VIII overlap.
-The [full matrix](../writing/HOUSE_PLANET_MATRIX.md) contains the lead synthesis after review; proposals here preserve the independent research stage.
+The [full matrix](../../writing/HOUSE_PLANET_MATRIX.md) contains the lead synthesis after review; proposals here preserve the independent research stage.
 Consulted 2026-10-04 before reading the house–planet matrix, pilot scenes, or another researcher's notes.
-The [house reference](../writing/HOUSE_MATRIX.md), [planet reference](../writing/PLANET_MATRIX.md), [Moon voice](../writing/PLANETS.md#4-moon), and [emotional-range guidance](DRIVES.md) provide the game framework.
+The [house reference](../../writing/HOUSE_MATRIX.md), [planet reference](../../writing/PLANET_MATRIX.md), [Moon voice](../../writing/PLANETS.md#4-moon), and [emotional-range guidance](../writing/DRIVES.md) provide the game framework.
 These concern the Prince's own natal Moon occupying a house, separately from house rulership or planetary joy.
 Source statements describe interpretive traditions; the original adaptations propose encounter possibilities, without natal predictions or fixed personalities.
 

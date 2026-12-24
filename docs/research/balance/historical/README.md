@@ -201,7 +201,7 @@ To reconstruct its client in a separate checkout, start from the repository root
 
 ```sh
 git worktree add --detach ../SpacePrince-study 1df707e962d29801db949f62a50a7526dd003aca
-git -C ../SpacePrince-study apply "$PWD/docs/research/light-and-healing/historical/replay/playtest.patch"
+git -C ../SpacePrince-study apply "$PWD/docs/research/balance/historical/replay/playtest.patch"
 cd ../SpacePrince-study
 pnpm --dir client install --frozen-lockfile
 ```

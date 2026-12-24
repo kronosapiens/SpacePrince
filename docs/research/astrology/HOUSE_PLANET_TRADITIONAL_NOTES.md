@@ -3,7 +3,7 @@
 Consulted 2026-10-04 for the all-84 house–planet research pass.
 These ten checks offer historical comparisons for Moon, Mercury, Venus, Sun, Mars, and Jupiter.
 They supplement the contemporary readings; they do not establish consensus or validate astrological predictions.
-Compare them with [Drives](DRIVES.md), the [house reference](../writing/HOUSE_MATRIX.md), and the [planet frameworks](../writing/PLANET_MATRIX.md#planet-frameworks).
+Compare them with [Drives](../writing/DRIVES.md), the [house reference](../../writing/HOUSE_MATRIX.md), and the [planet frameworks](../../writing/PLANET_MATRIX.md#planet-frameworks).
 
 **Passage** below is a deliberately short paraphrase of the historical text.
 **Authoring question** is original editorial analysis, not the historical author's account of a person's motives.

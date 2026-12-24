@@ -1,9 +1,9 @@
 # Jupiter house research notes
 
 Preliminary readings for Houses I–IX and XI–XII, with an independent Mercury IX overlap.
-The [full matrix](../writing/HOUSE_PLANET_MATRIX.md) contains the lead synthesis after review; proposals here preserve the independent research stage.
+The [full matrix](../../writing/HOUSE_PLANET_MATRIX.md) contains the lead synthesis after review; proposals here preserve the independent research stage.
 Consulted 2026-10-04 without reading the current house–planet matrix, continuation, pilot scenes, or new Mercury notes.
-The [house reference](../writing/HOUSE_MATRIX.md), [planet framework](../writing/PLANET_MATRIX.md), [Jupiter voice](../writing/PLANETS.md#8-jupiter), and [emotional guidance](DRIVES.md) supply game context.
+The [house reference](../../writing/HOUSE_MATRIX.md), [planet framework](../../writing/PLANET_MATRIX.md), [Jupiter voice](../../writing/PLANETS.md#8-jupiter), and [emotional guidance](../writing/DRIVES.md) supply game context.
 Modern readings were established before consulting the historical comparison notes and checking their cited passages.
 Adaptations below are original proposals; neither astrological optimism nor adversity guarantees a gameplay outcome.
 
