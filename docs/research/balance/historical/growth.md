@@ -1,7 +1,7 @@
 # Can building a chart help it survive stronger Others?
 
 > In this December 15, 2026 study, raising max Health also filled the new capacity.
-> [House training](../../../mechanics/ENCOUNTERS.md#3-how-an-option-resolves) now leaves it empty.
+> [House training](../../../mechanics/encounters.md#3-how-an-option-resolves) now leaves it empty.
 
 **Story upgrades reversed the incentive to rush.**
 Without upgrades, following the ruler and seeking stories won 9.2% of runs, compared with 10.9% for taking a shortest route.

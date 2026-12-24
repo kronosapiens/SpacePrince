@@ -2,7 +2,7 @@
 
 These studies describe the rules, targets and recommendations of December 13–15, 2026.
 Source links point to the published client at `1df707e`, before the [local playtest changes](replay/playtest.patch).
-See [Playing to the ruler and developing the chart](../playing-to-the-ruler.md) for the December 17–21 results and [Evaluating Space Prince](../../../EVALUATION.md) for the current method.
+See [Playing to the ruler and developing the chart](../playing-to-the-ruler.md) for the December 17–21 results and [Evaluating Space Prince](../../../evaluation.md) for the current method.
 
 [Issue #95](https://github.com/kronosapiens/SpacePrince/issues/95) asks how the game can teach a player who starts by attacking to follow each ruler, earn Light and spend enough of it to survive.
 The Light left at the end is the score.

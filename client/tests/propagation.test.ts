@@ -14,7 +14,7 @@ describe("propagation projections", () => {
     const chart = seededChart(42);
     const opp = seededChart(99);
     const playerState = blankSideState();
-    // At Resolve = combusted (derived, STATE.md).
+    // At Resolve = combusted (derived, state.md).
     playerState.Sun.tension = getEffectiveStatsFromPlacement(chart.planets.Sun).resolve;
     const projected = computeProjectedEffects({
       playerChart: chart,

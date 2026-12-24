@@ -2,7 +2,7 @@ import { evaluateAchievements, progressionMarks } from "@/game/achievements";
 import type { Prince, Run } from "@/game/types";
 
 /**
- * The single store: a Prince owns its runs (STATE.md). Run mutations land on the
+ * The single store: a Prince owns its runs (state.md). Run mutations land on the
  * tail run (`commitRun`); a new run is appended (`startRun`). Impure work
  * (RNG, time) happens in `store-actions.ts` thunks that pre-compute the next
  * run and dispatch the resolved state here.

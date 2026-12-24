@@ -4,12 +4,12 @@ import { JOY_FORTUNE } from "@/game/narrative";
 
 /** Astral Codex copy — the glossary summoned from settings. One entry per
  *  term of art the player meets in play, grouped as the index shows them.
- *  Register: PRIMER.md "Voice" — spare, confident, unhurried; assumes no
+ *  Register: primer.md "Voice" — spare, confident, unhurried; assumes no
  *  astrology; not a textbook. `paragraphs` give the traditional meaning,
- *  drawn from docs/research/astrology/ASTROLOGY.md (eras and attributions as it gives
+ *  drawn from docs/research/astrology/astrology.md (eras and attributions as it gives
  *  them) and, for affliction and testimony, from the common
  *  traditional usage; `inPlay` appears only where the game really uses the
- *  concept, accurate to MECHANICS.md and client/src/game. Vocabulary per the
+ *  concept, accurate to mechanics.md and client/src/game. Vocabulary per the
  *  copy/help.ts header: encounter / self / other; the names Damage, Heal,
  *  Healing, Health, Fortune and Light capped; verb forms, luck and processes
  *  lowercase. One string per paragraph, rendered through `TermText`. `see`

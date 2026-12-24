@@ -15,7 +15,7 @@ The seven YAML files beside this document are the runtime's single source of quo
 The client imports them at build time through `client/src/copy/chorus.ts`.
 Each entry carries `text`, `author`, `source`, `source_url`, and optional `translation` and `moods`.
 The current chorus shows the whole stored excerpt without fragment history or mood filtering.
-See [issue #40](https://github.com/kronosapiens/SpacePrince/issues/40) for the implementation spec and [writing/PLANETS.md](../../writing/PLANETS.md) for planetary voices.
+See [issue #40](https://github.com/kronosapiens/SpacePrince/issues/40) for the implementation spec and [writing/planets.md](../../writing/planets.md) for planetary voices.
 Section numbers below continue that document's original numbering (§§10–12) so older references still resolve.
 
 ---
@@ -163,19 +163,19 @@ The pilot settled the brief, the schema, and the verification cadence before the
 
 Sourcing ran in two modes:
 
-- **Planet-driven.** One pass takes one planet and works through its chorus (PLANETS.md §§3–9). Good for initial population. Used in the first sourcing sweep.
+- **Planet-driven.** One pass takes one planet and works through its chorus (planets.md §§3–9). Good for initial population. Used in the first sourcing sweep.
 - **Source-driven.** One pass takes one text (e.g. *Tao Te Ching*) and distributes fragments across whichever planet YAMLs the source's register serves. Good for expansion — a single source can yield material for several planets, and deep reading of one text tends to surface more resonant fragments than shallow sampling across many. See §12 for candidate sources.
 
-PLANETS.md §§3–9 and this record were the brief for both modes.
+planets.md §§3–9 and this record were the brief for both modes.
 
 ---
 
 ## 12. Extended Chorus Candidates
 
-The seven per-planet choruses (PLANETS.md §§3–9) were the core; the roster below records candidate sources for any future source-driven pass (§11 Workflow).
+The seven per-planet choruses (planets.md §§3–9) were the core; the roster below records candidate sources for any future source-driven pass (§11 Workflow).
 The list below is a roster of candidate sources worth exploring, with approximate planetary register.
 Not all candidates must be sourced; this is a backlog to draw from.
-Authors already in a core chorus (PLANETS.md §§3–9) appear here when their wider corpus reaches planets beyond the one they anchor.
+Authors already in a core chorus (planets.md §§3–9) appear here when their wider corpus reaches planets beyond the one they anchor.
 
 ### Classical and ancient
 
@@ -408,4 +408,4 @@ Per §11 Scope, Space Prince accepts **PD, CC0, and CC-BY** only. The following 
 - Other CC-BY-SA material on Sefaria and elsewhere. Reconsider case-by-case if a particular work becomes load-bearing and no CC-BY / PD alternative exists.
 
 Sources were added to this list as they surfaced during design conversations.
-A source that contributed meaningfully to a planet's voice was promoted into that planet's core chorus in PLANETS.md §§3–9.
+A source that contributed meaningfully to a planet's voice was promoted into that planet's core chorus in planets.md §§3–9.

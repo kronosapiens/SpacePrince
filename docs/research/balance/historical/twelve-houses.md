@@ -1,6 +1,6 @@
 # Twelve equally likely houses
 
-> The December 14, 2026 menus distributed healing among houses that now [offer training](../../../mechanics/ENCOUNTERS.md#2-the-twelve-houses).
+> The December 14, 2026 menus distributed healing among houses that now [offer training](../../../mechanics/encounters.md#2-the-twelve-houses).
 
 Seven houses selling healing give a player a 58.3% chance of finding it on a randomly rolled house.
 The [weighted version](node-odds.md) gave four houses triple weight to reach 60%.

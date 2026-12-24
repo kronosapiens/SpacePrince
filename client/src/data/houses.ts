@@ -17,8 +17,8 @@ export interface HouseDef {
 }
 
 /**
- * 12 houses per HOUSES.md §1 and §4.
- * Ruler column = natural-zodiac sign rulership per SCREENS.md §4.5.
+ * 12 houses per houses.md §1 and §4.
+ * Ruler column = natural-zodiac sign rulership per screens.md §4.5.
  */
 export const HOUSES: HouseDef[] = [
   { num: 1,  name: "Self",            gloss: "the body and vitality",   classicalName: "Horoskopos",      joy: "Mercury", ruler: "Mars",    theme: "Identity, the body, emergence — the chart's point of view.",                                          angular: "ASC" },

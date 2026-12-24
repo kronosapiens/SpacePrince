@@ -1,7 +1,7 @@
 # What makes a story worth a detour?
 
 > The December 15, 2026 preview uses preselected planets for each draft offer.
-> Players now [choose which planets to train](../../../mechanics/ENCOUNTERS.md#1-choosing-an-exchange).
+> Players now [choose which planets to train](../../../mechanics/encounters.md#1-choosing-an-exchange).
 
 Open the [twelve houses](2026-12-15/story-preview.html) in a browser and try Livelihood with a healthy chart and again with low Health.
 Each house has three independent visits drawn from 155 runs with Gemini rising.

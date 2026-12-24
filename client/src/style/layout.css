@@ -259,7 +259,7 @@
   text-align: center;
 }
 
-/* The framing — the mint's opening intent-and-stakes beat (SCREENS.md §9.6). */
+/* The framing — the mint's opening intent-and-stakes beat (screens.md §9.6). */
 .mint-framing {
   display: flex;
   flex-direction: column;
@@ -784,7 +784,7 @@
 .prince-light .eyebrow { color: var(--gold); }
 
 /* Stats panel — an HTML card inside an SVG <foreignObject> (client study chrome,
-   not the on-chain artifact, so HTML-in-SVG is fine; see STYLE.md). The browser
+   not the on-chain artifact, so HTML-in-SVG is fine; see style.md). The browser
    lays out the table, gridlines, spacing, and text wrapping; the card auto-sizes
    and the box height animates for the study drop-down. Sized in viewBox units
    so it scales with the chart. */
@@ -1549,7 +1549,7 @@
 .screen-help-p {
   margin: 0;
 }
-/* Named terms (SCREENS.md §1.2) — gold accent replaces bold in player prose.
+/* Named terms (screens.md §1.2) — gold accent replaces bold in player prose.
    Terms of art only, never free emphasis; wrapped mechanically by TermText,
    which gives Afflict and Testify their action colours inline. */
 .term {

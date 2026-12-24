@@ -1,7 +1,7 @@
 # How much placement does a map need?
 
 > The December 14, 2026 simulations made access to healing depend on the map layout.
-> [Every map now ends at the Crossing](../../../mechanics/MECHANICS.md#10-health-and-recovery).
+> [Every map now ends at the Crossing](../../../mechanics/mechanics.md#10-health-and-recovery).
 
 **I would playtest independent rolls with 11 chances in 30 of a house, and a 60% chance that a house sells healing.**
 This keeps every node independent of its neighbors and gives all twelve houses a role.

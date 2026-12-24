@@ -7,7 +7,7 @@ import { computeBirthChart } from "@/astronomy/compute";
 import { signFromLongitude } from "@/game/chart";
 
 describe("computeBirthChart — known dates", () => {
-  // Spec calls for sign-level tolerance only (CHART.md §4 — no degree precision in gameplay).
+  // Spec calls for sign-level tolerance only (chart.md §4 — no degree precision in gameplay).
   it("Sun on 2000-03-21 ~10:00 UTC is in Pisces or Aries (around equinox)", () => {
     const { longitudes } = computeBirthChart("2000-03-21T10:00:00Z", 40.0, -74.0);
     const sign = signFromLongitude(longitudes.Sun);

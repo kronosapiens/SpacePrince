@@ -1,6 +1,6 @@
 /** Primer copy — the framing shown at mint, the game's opening intent-and-
- *  stakes beat (SCREENS.md §9.6), and the line that opens the cast form after
- *  it. PRIMER.md holds the voice notes and the codex; the words themselves
+ *  stakes beat (screens.md §9.6), and the line that opens the cast form after
+ *  it. primer.md holds the voice notes and the codex; the words themselves
  *  live here. One string per paragraph, rendered through `TermText`: `**…**`
  *  marks emphasis, and the named terms take their accent on their own.
  *  Register: spare, confident, unhurried — assumes no astrology. It names

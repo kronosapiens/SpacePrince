@@ -1,7 +1,7 @@
 # Music sketches
 
 Tracked MIDI auditions from which the shipped themes in `client/src/audio/themes.ts` grew — reference material, not finished pieces.
-The direction they audition is described in [MUSIC.md](../MUSIC.md).
+The direction they audition is described in [music.md](../music.md).
 They made two ideas audible before any in-engine or DAW work:
 
 1. **Cohesion** — every file is rooted on the same home tonic, **D**.

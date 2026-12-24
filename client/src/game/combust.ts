@@ -3,7 +3,7 @@ import { getEffectiveStatsFromPlacement } from "./relational";
 import type { Chart, PlanetName, PlanetPlacement, PlanetState, SideState } from "./types";
 
 /**
- * Remaining Resolve (MECHANICS.md §10) — what a planet has left: its Resolve
+ * Remaining Resolve (mechanics.md §10) — what a planet has left: its Resolve
  * less the tension on it. Resolve is the effective stat, base plus placement
  * bonuses and the run's gains, in the same units as tension.
  */

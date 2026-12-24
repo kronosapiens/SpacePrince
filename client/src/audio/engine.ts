@@ -15,7 +15,7 @@ export type { ThemeSurface } from "./score";
 
 /**
  * The sound layer: ruler-relative effect and propagation tones, the combustion
- * sound, the star bell, and quiet UI cues (MUSIC.md, VIBES.md §Sound Design).
+ * sound, the star bell, and quiet UI cues (music.md, VIBES.md §Sound Design).
  *
  * Module singleton, gesture-gated: Tone.js is imported and the AudioContext
  * started on the first pointer/key gesture (`installAudioUnlock`). Every
@@ -214,7 +214,7 @@ export function playUISound(cue: UISound): void {
 }
 
 /**
- * A strike is audible (MUSIC.md, "The strike grid"): the struck planet rings
+ * A strike is audible (music.md, "The strike grid"): the struck planet rings
  * its degree in the ruler's mode, in the shared octave, so the
  * whole encounter sounds in one mode.
  */

@@ -57,7 +57,7 @@ Perhaps you hope they’ll guess who left it.
 Perhaps you’re afraid to knock.
 
 When a scene feels thin, try a different drive.
-The [earlier notes](../research/writing/DRIVES.md) explore recognition, security, belonging, autonomy, pleasure, possession, understanding, and purpose.
+The [earlier notes](../research/writing/drives.md) explore recognition, security, belonging, autonomy, pleasure, possession, understanding, and purpose.
 Bring each one down to something someone could want right now.
 Recognition might mean hearing your name in the song.
 Belonging might mean knowing the words well enough to join in.
@@ -68,7 +68,7 @@ An uncomplicated gift can stay a gift.
 Give the other people their own wishes too, including wishes that inconvenience the Prince.
 
 The player has reasons of their own.
-At [the edge of the lake](SCENES.md#one-decision-two-worlds), a player might choose to jump together to keep a planet alive.
+At [the edge of the lake](scenes.md#one-decision-two-worlds), a player might choose to jump together to keep a planet alive.
 What the gesture means between two friends is still theirs to decide.
 
 ## Voice
@@ -110,8 +110,8 @@ A moment of delight, a refusal, and a question left open are all places a scene 
 
 ## Writing for the game
 
-- [Writing a house encounter](SCENES.md) shows how a sign shapes the scene and how each response expresses a choice.
-- [Planetary archetypes](PLANETS.md) and the [planet and sign matrix](PLANET_MATRIX.md) guide the introductions and other writing in a planet’s voice.
-- The [primer](PRIMER.md), guides, and [interface copy](../presentation/SCREENS.md#12-player-facing-register-no-martial-language) explain what the player can do.
+- [Writing a house encounter](scenes.md) shows how a sign shapes the scene and how each response expresses a choice.
+- [Planetary archetypes](planets.md) and the [planet and sign matrix](planet-matrix.md) guide the introductions and other writing in a planet’s voice.
+- The [primer](primer.md), guides, and [interface copy](../presentation/screens.md#12-player-facing-register-no-martial-language) explain what the player can do.
   Keep that information beside the scene so the people in it can speak for themselves.
-- [Literary influences](../intent.md#influences) and [voice comparisons and reader feedback](../research/writing/NARRATIVE_VOICE.md) give the background to this guide.
+- [Literary influences](../intent.md#influences) and [voice comparisons and reader feedback](../research/writing/narrative-voice.md) give the background to this guide.

@@ -46,7 +46,7 @@ export function loadPrince(): Prince | null {
 }
 
 export function savePrince(prince: Prince): void {
-  // The run event log is in-memory only (STATE.md) — strip it from the persisted
+  // The run event log is in-memory only (state.md) — strip it from the persisted
   // copy so reloads start with an empty log.
   const persisted: Prince = {
     ...prince,

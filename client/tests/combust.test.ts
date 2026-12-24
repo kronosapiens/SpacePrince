@@ -31,7 +31,7 @@ describe("a planet's Resolve", () => {
 });
 
 describe("isCombusted", () => {
-  // Combustion is derived, never stored (STATE.md): tension caps at
+  // Combustion is derived, never stored (state.md): tension caps at
   // Resolve, so at Resolve *is* combusted.
   it("false at zero and below Resolve — remaining Resolve to recover", () => {
     expect(isCombusted(placement(48), state(0))).toBe(false);

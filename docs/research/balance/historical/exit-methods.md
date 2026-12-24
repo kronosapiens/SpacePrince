@@ -1,6 +1,6 @@
 # How the exit experiments were run
 
-> These December 15, 2026 comparisons used placeholder stories before the [twelve training menus](../../../mechanics/ENCOUNTERS.md#2-the-twelve-houses) were in play.
+> These December 15, 2026 comparisons used placeholder stories before the [twelve training menus](../../../mechanics/encounters.md#2-the-twelve-houses) were in play.
 
 The [findings](exit-healing.md) describe the proposed playtest.
 All experiments used isolated copies of the client at `d8e3f1f`.

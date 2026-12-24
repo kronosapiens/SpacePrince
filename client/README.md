@@ -6,7 +6,7 @@ There is no wallet, no RPC, and no contract calls; production will run on Starkn
 Right now everything is local: state lives in `localStorage`, other charts are seeded real-ephemeris charts, and the focus is relational flow and chart readability.
 
 The design references live in `docs/` (see [docs/README.md](../docs/README.md)).
-`docs/mechanics/MECHANICS.md` describes the relational rules the resolvers implement; `docs/presentation/SCREENS.md` and `STYLE.md` describe the surfaces and the vocabulary they are drawn with.
+`docs/mechanics/mechanics.md` describes the relational rules the resolvers implement; `docs/presentation/screens.md` and `style.md` describe the surfaces and the vocabulary they are drawn with.
 This file describes the *implementation*: how the client is wired together and why.
 
 ## Stack
@@ -46,7 +46,7 @@ client/src/
 ### One store: the Prince owns its runs
 
 There is one reducer at the app root, `princeReducer`, provided by `PrinceStoreProvider` (`state/PrinceStore.tsx`) and persisted under one `localStorage` key, `sp:prince:v7` (`state/prince.ts`).
-The `Prince` holds identity, chart, lifetime relational encounter count, the achievement bitmap, and every run it has played; the active run is the tail of `runs` if and only if it is not over (`docs/mechanics/STATE.md`).
+The `Prince` holds identity, chart, lifetime relational encounter count, the achievement bitmap, and every run it has played; the active run is the tail of `runs` if and only if it is not over (`docs/mechanics/state.md`).
 Keys from earlier prototype shapes (`sp:profile:v1`, `sp:run:v1`, `sp:prince:v1` through `v6`) are cleared on load; there is no migration, so a schema change wipes stored state until the game ships for real users.
 
 Reducer actions: `mint`, `clear`, `setRelationalEncounters`, `incrementRelationalEncounters`, `startRun`, `commitRun`.
@@ -169,7 +169,7 @@ In short: Markdown one sentence per line, no wallet or contract calls here unles
 
 ## Balance evaluation
 
-Start with the [balance objectives and evaluation method](../docs/EVALUATION.md).
+Start with the [balance objectives and evaluation method](../docs/evaluation.md).
 Use `pnpm eval:goals --out eval-results/before` for routine balance comparisons on full charts.
 Each of four encounter strategies plays all combinations of Rush or Explore, Save or Restore, and Skip or Train.
 Add `--quick` for a small sample.

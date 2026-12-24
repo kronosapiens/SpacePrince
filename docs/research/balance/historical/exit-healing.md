@@ -1,7 +1,7 @@
 # Should healing be at the end of each map?
 
 > This December 15, 2026 study allowed one purchase per exit, including a group heal.
-> [The Crossing](../../../mechanics/MECHANICS.md#10-health-and-recovery) now allows repeated restores of one planet at a time.
+> [The Crossing](../../../mechanics/mechanics.md#10-health-and-recovery) now allows repeated restores of one planet at a time.
 
 **Yes for a playtest, with one concern about rushing.**
 At a visible exit, a player with 240 Light can already heal one planet.

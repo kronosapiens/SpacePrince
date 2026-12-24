@@ -1,6 +1,6 @@
 # Light and healing study methods
 
-> These December 2026 comparisons measured wins and median Light before [mean final Light per start](../../../EVALUATION.md) became the main measure.
+> These December 2026 comparisons measured wins and median Light before [mean final Light per start](../../../evaluation.md) became the main measure.
 
 The [findings](findings.md) interpret these simulations.
 The [targets and baseline](README.md#targets-for-a-fully-unlocked-chart) define the outcomes and normal strategies.
