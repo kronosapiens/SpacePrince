@@ -13,7 +13,7 @@ import type { EncounterState } from "@/game/types";
 
 /**
  * The whole game lives at /play as one **state-derived surface**: the screen is
- * a function of the Prince's active run, not the URL (SCREENS.md). Map and
+ * a function of the Prince's active run, not the URL (screens.md). Map and
  * Encounter follow run state — no navigation between them; only `/` ↔ `/play`
  * is a route change. A run-ending encounter stays on screen until cleared,
  * then the map remains visible with the finished chart.

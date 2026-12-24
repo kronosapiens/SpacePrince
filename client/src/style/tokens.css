@@ -1,8 +1,8 @@
-/* Space Prince — visual contract per docs/presentation/STYLE.md
+/* Space Prince — visual contract per docs/presentation/style.md
    + Claude Design v2 (saturated, alchemical, Kandinsky-inflected). */
 
 :root {
-  /* Neutrals (STYLE.md §5) */
+  /* Neutrals (style.md §5) */
   --void: #0B0A0F;
   --smoke: #2A2730;
   --bone: #E8E2D4;
@@ -144,7 +144,7 @@
   --stroke-medium: 2.5;
   --stroke-heavy: 4;
 
-  /* Motion (STYLE.md §7). Pacing durations are not declared here: `applyTimings`
+  /* Motion (style.md §7). Pacing durations are not declared here: `applyTimings`
      (svg/timings.ts) writes them onto :root. */
   --m-encounter-open: 1200ms;
   --m-trine: 1000ms;
@@ -163,7 +163,7 @@
 
   --tint-opacity: 0.08; /* v2 is more chromatic than v1; halved with the chart's glow ramps */
   --starfield-opacity: 0.8;
-  --dim-brightness: 0.65; /* the half of the screen the awaited click is not in (STYLE.md §7) */
+  --dim-brightness: 0.65; /* the half of the screen the awaited click is not in (style.md §7) */
 
   --pad: 24px;
   --pad-tight: 12px;

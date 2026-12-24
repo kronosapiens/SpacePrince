@@ -60,7 +60,7 @@ export function MapScreen() {
   }, [tintPlanet, setActive]);
 
   // The score: on the map you hear yourself — the Prince's own chart ruler,
-  // at the down mix (MUSIC.md: theme by planet, variant by surface).
+  // at the down mix (music.md: theme by planet, variant by surface).
   const princeRuler = prince ? chartRuler(prince.chart) : null;
   useEffect(() => {
     if (princeRuler) setTheme(princeRuler, "map");

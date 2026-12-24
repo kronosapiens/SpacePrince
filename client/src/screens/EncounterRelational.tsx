@@ -150,7 +150,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
 
   // The encounter's ruler: the planet whose colour the node carried on the map,
   // and the one that says how you gain Light here (`score.ts` `RULER_RULES`).
-  // The score (MUSIC.md) and the screen tint follow it too — relational plays the
+  // The score (music.md) and the screen tint follow it too — relational plays the
   // ruler's theme at the up mix and glows the ruler's colour, both stable for
   // the whole fight. The per-turn actor is not repeated in the ambient layer:
   // the sentence, the corona and the resolution flashes already carry it.
@@ -223,7 +223,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
   // Mid-animation: the snapshot captured at commit, with each planet filtered
   // out as its effect pulse fires (see useRelationalAnimation).
   //
-  // Rejected: the precommit drawn on every candidate at rest (SCREENS.md
+  // Rejected: the precommit drawn on every candidate at rest (screens.md
   // §3.5.1). It is determined information and it made the seven-way comparison
   // parallel, but the resting menu and the focused preview were the same mark
   // answering different questions, so focusing read as six threats vanishing.

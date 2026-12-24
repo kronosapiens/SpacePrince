@@ -11,44 +11,44 @@ New design decisions are recorded only with the user's agreement.
 | Material | Home |
 |---|---|
 | Premise, audience, desired experience, influences | [intent.md](intent.md) |
-| Player heuristics, scoring and balance comparisons | [EVALUATION.md](EVALUATION.md) |
+| Player heuristics, scoring and balance comparisons | [evaluation.md](evaluation.md) |
 | Current rules and the rationale that matters | [mechanics/](mechanics/) |
 | Visual, musical, interaction, and artifact guidance | [presentation/](presentation/) |
 | Authoring guidance and matrices | [Writing Space Prince](writing/README.md) |
-| Sources, historical comparisons and replay materials | [research/](research/README.md) |
+| Sources, historical comparisons and replay materials | [Research by design question](research/README.md) |
 | Feature ideas, unresolved questions, experiments, implementation plans | GitHub issues |
 | What an implementation changed and why | PR description and discussion |
 | Exact constants, types, player copy, tuned presentation values | Code: `client/src/game`, `client/src/copy`, `client/src/svg`, `client/src/style` |
-| How the prototype is wired, diagnostic commands, DNS | [client/README.md](../client/README.md), [DNS.md](DNS.md) |
+| How the prototype is wired, diagnostic commands, DNS | [client/README.md](../client/README.md), [dns.md](dns.md) |
 | Deliberately retained design history | [archive/](archive/README.md) |
 
 ## Reading paths
 
 **Balance.**
-Use [EVALUATION.md](EVALUATION.md) to plan a change and compare it with the same strategies, charts and measures.
+Use [evaluation.md](evaluation.md) to plan a change and compare it with the same strategies, charts and measures.
 
 **Mechanics.**
-Start with [MECHANICS.md](mechanics/MECHANICS.md) for relational encounters, Fortune, recovery at the Crossing and scoring Light.
-See [STATE.md](mechanics/STATE.md) for what the game stores, derives and records as events.
-[ENCOUNTERS.md](mechanics/ENCOUNTERS.md) gives the rules of a house encounter (the places and their exchanges, each house's options, resolution) and [HOUSES.md](mechanics/HOUSES.md) what each house fixes and what the chart and run supply.
-[MAP.md](mechanics/MAP.md) is the map grammar and [CHART.md](mechanics/CHART.md) chart construction.
+Start with [mechanics.md](mechanics/mechanics.md) for relational encounters, Fortune, recovery at the Crossing and scoring Light.
+See [state.md](mechanics/state.md) for what the game stores, derives and records as events.
+[encounters.md](mechanics/encounters.md) gives the rules of a house encounter (the places and their exchanges, each house's options, resolution) and [houses.md](mechanics/houses.md) what each house fixes and what the chart and run supply.
+[map.md](mechanics/map.md) is the map grammar and [chart.md](mechanics/chart.md) chart construction.
 
 **Presentation.**
-[SCREENS.md](presentation/SCREENS.md) for the screen set and the rules that hold the surfaces together (register, client honesty, interaction grammar), [STYLE.md](presentation/STYLE.md) for the visual vocabulary (primitives, stroke scale, palette, faces, motion), [MUSIC.md](presentation/MUSIC.md) for the sonic one, and [NFT.md](presentation/NFT.md) for the artifact.
+[screens.md](presentation/screens.md) for the screen set and the rules that hold the surfaces together (register, client honesty, interaction grammar), [style.md](presentation/style.md) for the visual vocabulary (primitives, stroke scale, palette, faces, motion), [music.md](presentation/music.md) for the sonic one, and [nft.md](presentation/nft.md) for the artifact.
 Composition (where things go, how large, how fast) is decided in the running client and lives beside its tokens.
 
 **Writing.**
 Start with [Writing Space Prince](writing/README.md) for the timeless setting, the Prince’s possible motives, and the voice of the cosmic fable.
-[Writing a house encounter](writing/SCENES.md) applies that guidance to the twelve houses and their choices.
-Consult the [house](writing/HOUSE_MATRIX.md), [house and planet](writing/HOUSE_PLANET_MATRIX.md), and [planet and sign](writing/PLANET_MATRIX.md) references for particular meanings.
-[Planetary archetypes](writing/PLANETS.md) covers each planet’s voice and the [primer](writing/PRIMER.md) covers the game explaining itself.
+[Writing a house encounter](writing/scenes.md) applies that guidance to the twelve houses and their choices.
+Consult the [house](writing/house-matrix.md), [house and planet](writing/house-planet-matrix.md), and [planet and sign](writing/planet-matrix.md) references for particular meanings.
+[Planetary archetypes](writing/planets.md) covers each planet’s voice and the [primer](writing/primer.md) covers the game explaining itself.
 The client holds the [scenes](../client/src/data/narrative/) and [interface copy](../client/src/copy/).
 
 **Onchain.**
-[STATE.md](mechanics/STATE.md) for the intended contract storage against the prototype's shapes, [CHART.md](mechanics/CHART.md) for the Cairo-first chart derivation and the identity grid, and the determinism sections of [NFT.md](presentation/NFT.md) for the onchain renderer.
+[state.md](mechanics/state.md) for the intended contract storage against the prototype's shapes, [chart.md](mechanics/chart.md) for the Cairo-first chart derivation and the identity grid, and the determinism sections of [nft.md](presentation/nft.md) for the onchain renderer.
 The derivation crate is `cairo/crates/star_chart`, consuming `engine_v6` from the [`astronomy-cairo`](https://github.com/kronosapiens/astronomy-cairo) repository as a pinned git dependency.
 
 ## Research and archive
 
-[research/](research/README.md) holds sources, comparisons, and historical findings, consulted as needed; a recommendation there is not a rule.
-[archive/](archive/README.md) holds the earlier v1 pass.
+[Research by design question](research/README.md) connects findings to the rules each study tested and the guidance that applies today.
+The [archive](archive/README.md) holds the earlier v1 design.

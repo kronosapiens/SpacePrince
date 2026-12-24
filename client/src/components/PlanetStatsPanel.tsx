@@ -64,7 +64,7 @@ export function panelHeightFor({ actions }: { actions: boolean }): number {
 /** The stats panel — an HTML card inside a `<foreignObject>`, so the browser's
  *  layout engine handles columns, gridlines, spacing, and text wrapping (rather
  *  than hand-computed SVG coordinates). This is client study chrome, not the
- *  on-chain SVG artifact, so HTML-in-SVG is fine here (see STYLE.md). */
+ *  on-chain SVG artifact, so HTML-in-SVG is fine here (see style.md). */
 export function PlanetStatsPanel({
   chart,
   mobile = false,

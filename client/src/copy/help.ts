@@ -6,9 +6,9 @@
  *    2. two-three sentences — goals and affordances in one breath;
  *    3. a slightly longer close — the concepts that change decisions,
  *       never a systems manual (previews teach the numbers).
- *  Chrome register: plain second-person help, accurate to MECHANICS.md.
+ *  Chrome register: plain second-person help, accurate to mechanics.md.
  *  Player-facing vocabulary is encounter / self / other —
- *  Health worn down and restored; adversary is an internal dev term. Casing per SCREENS.md §1.2: names
+ *  Health worn down and restored; adversary is an internal dev term. Casing per screens.md §1.2: names
  *  capped (the actions Damage and Heal, the stats Damage and Healing, Health, Fortune, Light);
  *  verb forms (damages, healed), substances and processes lowercase in prose. TermText
  *  accents Health, Fortune, Light and every form of damage and heal. */

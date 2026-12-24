@@ -11,7 +11,7 @@ import type { Chart, PlanetName, Polarity, Run } from "@/game/types";
 /**
  * Cross-cutting thunk hooks. These wrap impure work (RNG, time, computed
  * `nextRun` shapes) and dispatch the resolved state to the pure Prince reducer.
- * A run lives inside the Prince (STATE.md); these mutate the tail run.
+ * A run lives inside the Prince (state.md); these mutate the tail run.
  */
 
 /** Append a fresh run to the Prince. Returns the run that was dispatched. */

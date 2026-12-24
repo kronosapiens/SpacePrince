@@ -24,7 +24,7 @@ export const PLANETS: PlanetName[] = [
 export const UNLOCK_THRESHOLDS = [0, 1, 2, 4, 8, 16, 32] as const;
 
 // Per-planet gameplay role — the one-word epithet that gives a player a quick
-// read on what the planet is for. See `docs/mechanics/MECHANICS.md §2`.
+// read on what the planet is for. See `docs/mechanics/mechanics.md §2`.
 export const PLANET_ROLE: Record<PlanetName, string> = {
   Sun:     "the sovereign",
   Moon:    "the healer",
@@ -92,7 +92,7 @@ export const PLANET_SECT: Record<PlanetName, "Day" | "Night" | "Flexible"> = {
 export const IN_SECT_LUCK_BONUS = 12;
 export const FORTUNE_BONUS = 12;
 
-// Circle fractions (MECHANICS.md §9): each aspect's share of the 360° circle,
+// Circle fractions (mechanics.md §9): each aspect's share of the 360° circle,
 // negative where the aspect inverts valence. Exact rationals — every `den`
 // divides every effective stat, so propagation magnitudes are integers.
 export const ASPECT_BASE: Record<Exclude<AspectType, "None">, { num: number; den: number }> = {

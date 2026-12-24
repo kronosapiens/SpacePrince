@@ -60,7 +60,7 @@ export function beginRelationalEncounter(input: BeginRelationalInput): Relationa
   // The node's seed names the ruler among the planets unlocked now; the Other
   // is then a chart whose Ascendant that planet rules.
   const acceptedSeed = opponentSeedForRuler(opponentSeed, seedRuler(opponentSeed, roster));
-  // Player-facing name: the self/other axis, never adversary (SCREENS.md).
+  // Player-facing name: the self/other axis, never adversary (screens.md).
   const opponentChart = seededChart(acceptedSeed, `Other ${acceptedSeed % 9999}`);
   const mapNumber = run.mapsCompleted + 1;
   const opponentState = blankSideState();

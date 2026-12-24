@@ -6,7 +6,7 @@ There is no wallet, no RPC, and no contract calls; production will run on Starkn
 Right now everything is local: state lives in `localStorage`, other charts are seeded real-ephemeris charts, and the focus is relational flow and chart readability.
 
 The design references live in `docs/` (see [docs/README.md](../docs/README.md)).
-`docs/mechanics/MECHANICS.md` describes the relational rules the resolvers implement; `docs/presentation/SCREENS.md` and `STYLE.md` describe the surfaces and the vocabulary they are drawn with.
+`docs/mechanics/mechanics.md` describes the relational rules the resolvers implement; `docs/presentation/screens.md` and `style.md` describe the surfaces and the vocabulary they are drawn with.
 This file describes the *implementation*: how the client is wired together and why.
 
 ## Stack
@@ -26,7 +26,7 @@ Layers are listed lowest-first; each layer imports only from layers above it.
 client/src/
   svg/                  Constants: palette, glyphs, viewBox geometry, stroke scale, chart/map/prince style tokens, the dev tuner
   game/                 Pure game logic: no React, no storage, no DOM
-  data/                 Static reference data: houses and their options, the 144 house scenes, achievement candidates
+  data/                 Static reference data: houses and their options, the 144 house scenes, achievement IDs and categories
   copy/                 Player-facing text, one file per surface (guides, help, primer, codex, openings, introductions)
   astronomy/            astronomy-engine wrapper for casting
   audio/                Tone.js engine, themes, strike pitches, UI cues
@@ -46,7 +46,7 @@ client/src/
 ### One store: the Prince owns its runs
 
 There is one reducer at the app root, `princeReducer`, provided by `PrinceStoreProvider` (`state/PrinceStore.tsx`) and persisted under one `localStorage` key, `sp:prince:v7` (`state/prince.ts`).
-The `Prince` holds identity, chart, lifetime relational encounter count, the achievement bitmap, and every run it has played; the active run is the tail of `runs` if and only if it is not over (`docs/mechanics/STATE.md`).
+The `Prince` holds identity, chart, lifetime relational encounter count, the achievement bitmap, and every run it has played; the active run is the tail of `runs` if and only if it is not over (`docs/mechanics/state.md`).
 Keys from earlier prototype shapes (`sp:profile:v1`, `sp:run:v1`, `sp:prince:v1` through `v6`) are cleared on load; there is no migration, so a schema change wipes stored state until the game ships for real users.
 
 Reducer actions: `mint`, `clear`, `setRelationalEncounters`, `incrementRelationalEncounters`, `startRun`, `commitRun`.
@@ -81,11 +81,15 @@ The player carries current Health into each encounter and the Other starts at ha
 Tests and forecasts can inject an entry seed, while seeded evaluation retains its deterministic default draws.
 The catalogue in `copy/chorus.ts` imports the seven canonical YAML files under `docs/research/chorus/` through `@rollup/plugin-yaml` in both Vite and Vitest.
 
-`PlaySurface` mounts an opening component keyed by encounter ID, which selects a random passage once and holds it in local UI state.
+The chorus is on by default in development and tests and off in production builds.
+`PlaySurface` mounts an opening component keyed by encounter ID that reads `showChorus` from [the tuner](src/svg/tuning.ts).
+With the chorus off, the encounter opens directly.
+With it on, the component selects a random passage once and holds it in local UI state.
 It renders `ChorusCard` before mounting `EncounterScreen`, so guides and automatic advancement wait for Continue.
 The shared chart stays mounted with inspection disabled behind an opaque backdrop.
 All dismissal paths discard the local passage without changing game state.
-Reloading an encounter, including an existing save or direct development spawn, shows a newly selected card; ordinary rerenders and turn updates do not reopen it.
+Reloading an encounter with the chorus enabled shows a newly selected card, including for an existing save or direct development spawn.
+Ordinary rerenders and turn updates do not reopen it.
 No passage or dismissal state is persisted, and no storage migration is needed.
 
 ### The game layer is framework-free
@@ -165,7 +169,7 @@ In short: Markdown one sentence per line, no wallet or contract calls here unles
 
 ## Balance evaluation
 
-Start with the [balance objectives and evaluation method](../docs/EVALUATION.md).
+Start with the [balance objectives and evaluation method](../docs/evaluation.md).
 Use `pnpm eval:goals --out eval-results/before` for routine balance comparisons on full charts.
 Each of four encounter strategies plays all combinations of Rush or Explore, Save or Restore, and Skip or Train.
 Add `--quick` for a small sample.

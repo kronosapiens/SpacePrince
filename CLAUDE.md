@@ -15,7 +15,7 @@ This file holds working instructions and pointers.
 - **Alpha.** Mechanics and screens are still settling; playtesting drives changes.
 - **Prioritize legibility of mechanics and debuggability over production polish.** Making game state readable beats making it pretty.
 - Visual tuning knobs are centralized in `client/src/svg/chart-style.ts` and `client/src/svg/palette.ts`; prefer turning knobs to restructuring.
-- Before changing game balance, read [EVALUATION.md](docs/EVALUATION.md) for the goals, method and trade-offs to check.
+- Before changing game balance, read [evaluation.md](docs/evaluation.md) for the goals, method and trade-offs to check.
   Run `pnpm eval:goals` in `client/` on the baseline and candidate with the same settings.
   Use `--quick` for screening and keep generated results local.
 
@@ -37,7 +37,7 @@ Space Prince is intended as a **fully onchain game** with a thin presentation cl
 
 - **Rendering medium.**
   Everything the player sees is SVG: the NFT, the chart, the map, the encounter, the chrome.
-  The artifact a player owns must be visually continuous with the world they play in (`docs/presentation/STYLE.md`).
+  The artifact a player owns must be visually continuous with the world they play in (`docs/presentation/style.md`).
 
 ## Repo layout
 
@@ -52,14 +52,14 @@ README.md     Design pitch
 ## Where things are
 
 - `docs/intent.md` holds premise, audience, experience, and influences.
-- `docs/mechanics/` holds the rules: `MECHANICS.md` (relational encounters), `ENCOUNTERS.md` and `HOUSES.md` (house scenes), `STATE.md` (data), `CHART.md`, `MAP.md`.
-- `docs/presentation/` holds `SCREENS.md`, `STYLE.md`, `MUSIC.md`, and `NFT.md`.
+- `docs/mechanics/` holds the rules: `mechanics.md` (relational encounters), `encounters.md` and `houses.md` (house scenes), `state.md` (data), `chart.md`, `map.md`.
+- `docs/presentation/` holds `screens.md`, `style.md`, `music.md`, and `nft.md`.
 - `docs/writing/` holds the authoring guide, the matrices, the planetary archetypes, and the primer.
 - `docs/research/` holds sources and historical findings; a recommendation there is not a rule.
 - GitHub issues hold proposals, experiments, and open questions.
 - Docs record intended behavior; code records implemented behavior.
   Investigate a disagreement rather than treating either as correct.
-- Presentation rules (register, client honesty, interaction grammar, the chart's channels, chrome placement) live in `docs/presentation/SCREENS.md` §1 and §3 and in `STYLE.md`; read them before UI work.
+- Presentation rules (register, client honesty, interaction grammar, the chart's channels, chrome placement) live in `docs/presentation/screens.md` §1 and §3 and in `style.md`; read them before UI work.
   Where a doc and the client disagree on a placement, size, or timing, the client is current; where they disagree on a stated rule, that is a discrepancy to resolve, not a rule the client has quietly changed.
 
 ## Conventions
@@ -70,8 +70,8 @@ README.md     Design pitch
 - **Tune via tokens.** Colors live in `client/src/svg/palette.ts`, chart stroke/opacity knobs in `client/src/svg/chart-style.ts`, the stroke schedule in `client/src/svg/viewbox.ts` (chart viewBox units only; the map and seam render at their own scales), pacing (how long each beat holds) in `client/src/svg/timings.ts`, other motion in `client/src/style/motion.css`. A hard-coded value moves to its token file the first time it gets tuned; new visual work starts there.
 - **One breath clock.** Every ambient pulse rides the shared `--breath` property (`client/src/style/motion.css`); never add a second rhythm.
 - **Previews share the resolver's code.** Derived displays (projections, warnings) call the resolution functions (`turn.ts`, `combust.ts`, `narrative.ts`), never a parallel implementation of the math.
-- **The sexagesimal lattice.** Stats are multiples of 12, probabilities in sixtieths; aspect multipliers are circle fractions (`docs/mechanics/MECHANICS.md`, "Number model" and §9). Never introduce a value that steps off the lattice.
-- **Judge layout at 1440×900.** Placement and balance are decided at that window size; 1280×720 is only a floor check that nothing the player needs is covered (`docs/presentation/STYLE.md` §13).
+- **The sexagesimal lattice.** Stats are multiples of 12, probabilities in sixtieths; aspect multipliers are circle fractions (`docs/mechanics/mechanics.md`, "Number model" and §9). Never introduce a value that steps off the lattice.
+- **Judge layout at 1440×900.** Placement and balance are decided at that window size; 1280×720 is only a floor check that nothing the player needs is covered (`docs/presentation/style.md` §13).
 - **Don't record decisions unprompted.** Most choices are just the process of arriving at an answer; writing each one into a doc or a comment turns the repo into a tar pit. If something reads as a principle worth recording, propose it as a separate edit and wait for explicit confirmation.
 - **Harvest upward, on request.** A settled rule may be worth writing into the relevant reference with a one-line pointer here; propose it, don't do it unasked. Code comments hold only what's local to the site.
 - **When a change alters guidance, update the affected reference.** Leave implementation history to git and PRs.

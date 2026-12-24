@@ -8,7 +8,7 @@ function offset(ruler: PlanetName, target: PlanetName): number {
   return strikeMidi(ruler, target) - PLANET_REGISTER;
 }
 
-describe("current planet note assignments (MUSIC.md)", () => {
+describe("current planet note assignments (music.md)", () => {
   it("keeps Sun on the tonic under every ruler", () => {
     for (const ruler of PLANETS) expect(offset(ruler, "Sun"), `under ${ruler}`).toBe(0);
   });

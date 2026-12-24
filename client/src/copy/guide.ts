@@ -16,10 +16,10 @@ import { CROSSING } from "./crossing";
  *  A chart is a person, and each planet on it is a part of that person. An
  *  encounter's ruler sets what generates Light there; the wording never says
  *  the Other wants something.
- *  One plain word per term (SCREENS.md §1.2): Damage wears down Health,
+ *  One plain word per term (screens.md §1.2): Damage wears down Health,
  *  what a planet has left; Heal restores it; a planet that runs out of
  *  Health goes dark.
- *  Casing per SCREENS.md §1.2: names capped — the actions Damage and Heal,
+ *  Casing per screens.md §1.2: names capped — the actions Damage and Heal,
  *  the stats Damage and Healing, Health, Fortune, Light; verb forms (damage
  *  you, heals, healing the Other), substances and processes lowercase in prose.
  *  TermText accents Health, Fortune and Light, and in any case every form of

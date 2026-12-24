@@ -39,7 +39,7 @@ export interface PlanetPlacement {
 }
 
 /** Per-planet mutable state. Combustion carries no flag — it is derived,
- *  `tension >= Resolve` (combust.ts `isCombusted`; STATE.md). */
+ *  `tension >= Resolve` (combust.ts `isCombusted`; state.md). */
 export interface PlanetState {
   tension: number;
 }
@@ -182,11 +182,11 @@ export interface MapState {
   outcomes: Record<string, NodeOutcome>;
 }
 
-// ── Run / Prince (STATE.md) ──────────────────────────────────────────────────
+// ── Run / Prince (state.md) ──────────────────────────────────────────────────
 
 /** Append-only, in-memory log of finished maps (each carries its own per-node
  *  `outcomes`). Not persisted — a real client would read these from chain
- *  events. See `STATE.md`. */
+ *  events. See `state.md`. */
 export type RunEvent = { kind: "map-completed"; map: MapState };
 
 export interface AchievementProgress {
@@ -226,7 +226,7 @@ export interface Run {
   /** Maps finished this run (0..MAPS_PER_RUN); the run ends by completion at the cap. */
   mapsCompleted: number;
   encounter: EncounterState | null;
-  /** No-repeat bookkeeping — active-run-only (STATE.md). */
+  /** No-repeat bookkeeping — active-run-only (state.md). */
   seenScenarioIds: string[];
   /** In-memory history of finished maps; not persisted. */
   events: RunEvent[];
@@ -247,6 +247,6 @@ export interface Prince {
   /** Earned achievement bitmap, retained across runs. */
   achievements: number;
   /** Every run this Prince has played. The active run is the tail iff it is not
-   *  over (STATE.md). Historical runs (incl. their Light) are read off this. */
+   *  over (state.md). Historical runs (incl. their Light) are read off this. */
   runs: Run[];
 }

@@ -198,7 +198,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
       light: nextRun.light - run.light,
     });
     // Each planet the outcome touches rings its degree in the house ruler's
-    // mode (MUSIC.md, "The strike grid"), so an
+    // mode (music.md, "The strike grid"), so an
     // outcome that touches several sounds as a chord. A combusting planet
     // plays the combust sound instead, which carries its note cut short.
     for (const p of effect.keys()) {

@@ -39,7 +39,7 @@ A newcomer should arrive knowing why this matters and what they will do, enough 
 Exposition is generous in availability and invisible by default.
 It is delivered deepest-on-demand: a short framing at first arrival, each screen's guide the first time a Prince meets it, the inspect annotations and the glossary when summoned, and the long-form primer for whoever wants it.
 Offer a foothold; never force a lesson.
-The guides teach in the game's own words, one plain word per term ([SCREENS.md §1.2](presentation/SCREENS.md)).
+The guides teach in the game's own words, one plain word per term ([screens.md §1.2](presentation/screens.md)).
 
 ## The experience
 
@@ -53,7 +53,7 @@ The client holds to a few qualities in service of that:
 - **Never rush.** Transitions and text have pacing, and silence is a design tool.
 - **Never flatten the mystery.** Even at full progression the chart should feel partially opaque, not because information is hidden but because symbolic meaning is inexhaustible.
 - **Never generate text.** Every line the player reads is authored; composing a surface from authored lines (the 144 house scenes, the seven encounter openings) honors this.
-- **Client honesty.** Anything derivable from public state is shown, and nothing determined is framed as a gamble ([SCREENS.md §1.1](presentation/SCREENS.md#11-client-honesty)).
+- **Client honesty.** Anything derivable from public state is shown, and nothing determined is framed as a gamble ([screens.md §1.1](presentation/screens.md#11-client-honesty)).
 - **Failure is canonical.** Combusting out is acknowledgment, not punishment; the star is the same kind of mark either way.
 
 What the game is not: a hero collector, a loot treadmill, a competitive ladder, a belief-driven astrology simulator, or a free-to-play engagement machine.
@@ -67,7 +67,7 @@ Siddhartha guides the Prince's openness to lived experience: each encounter offe
 Enlightenment is the player's, not the game's: more stars and more marks point to mastery, but it is not something a run can complete or the artifact can represent.
 The Prince is addressed in the second person, in the scenes and in the house–planet entries.
 No two Princes occupy the same position; many may share a chart, and chart twins are siblings in nature, not duplicates.
-The Prince NFT is the Prince: if it exists the Prince exists, and if it changes the Prince has changed ([NFT.md](presentation/NFT.md)).
+The Prince NFT is the Prince: if it exists the Prince exists, and if it changes the Prince has changed ([nft.md](presentation/nft.md)).
 
 Lore, where it exists, is structural rather than expository: no omniscient narrator, no timeline, no villains; facts and state are canon, and interpretation belongs to the player.
 
@@ -89,7 +89,7 @@ Space Prince borrows pressure, not resemblance, from each of these, and diverges
 
 The dense symbolic language, cyclical balance, and non-hierarchical typology of Hellenistic astrology are the design substrate.
 The game asserts nothing about whether astrology is true, only that it is useful: a fixed but expressive identity space with meaningful asymmetry and no dominant build.
-[ASTROLOGY.md](research/ASTROLOGY.md) traces the tradition and its sources.
+[astrology.md](research/astrology/astrology.md) traces the tradition and its sources.
 
 ### Siddhartha (Hermann Hesse)
 
@@ -99,7 +99,7 @@ The planets are partial teachers, each giving something and none the whole.
 The cosmos is the river, a presence to listen to rather than an opponent to defeat.
 Other Princes are Govinda: different coordinates, different journeys, no judgment between them.
 Familiar kindness and difficult exchange can both generate Light; an encounter need not teach a lesson.
-The archived v1 action space, the Think / Wait / Fast postures ([archive](archive/v1/DESIGN.md)), came from Siddhartha's answer to Kamaswami; the postures did not survive, the sensibility did.
+The archived v1 action space, the Think / Wait / Fast postures ([archive](archive/design.md)), came from Siddhartha's answer to Kamaswami; the postures did not survive, the sensibility did.
 
 ### The Prophet (Kahlil Gibran)
 
@@ -127,7 +127,7 @@ An encounter with another Prince can show one of those reasons and leave the res
 The structural reference.
 The ship is always visible, so the chart is always present and narrative beats happen against the same anchor rather than on separate screens.
 Sectors become maps, nodes become encounters, and scarcity becomes constraint: a Prince is never out of anything, only no longer permitted to act in certain ways.
-Its soundtrack's explore and battle variants of one theme shape the music ([MUSIC.md](presentation/MUSIC.md)).
+Its soundtrack's explore and battle variants of one theme shape the music ([music.md](presentation/music.md)).
 
 ### Slay the Spire
 
@@ -143,7 +143,7 @@ Its events shape the house scenes: a deterministic decision among a few offers, 
 - **Into the Breach**: perfect information and weighty single actions, which became client honesty.
 - **Braid**: a core mechanic that embodies its theme; the astrological system is a metaphor for identity and fate.
 - **Outer Wilds** (progress as knowledge), **Cultist Simulator** (a symbolic system as mechanics), **Disco Elysium** (fixed identity as constraint, failure as the interesting outcome), **Wildermyth** (history written into the character), and the tabletop die (visible, ritualized, legible randomness) each lend one idea.
-- David OReilly’s *Everything* inspired the [planetary chorus](research/chorus/README.md) and its [seven voices](writing/PLANETS.md).
+- David OReilly’s *Everything* inspired the [planetary chorus](research/chorus/README.md) and its [seven voices](writing/planets.md).
 
 ## Economics
 
@@ -152,7 +152,7 @@ Money may acknowledge commitment; it may never improve outcomes, influence rando
 Inspecting the Prince, waiting, and returning are always free.
 
 The Prince is a standard ERC-721, freely transferable.
-Its value is as an artwork that records play: each run leaves a star and each earned mark a glyph, so a played Prince is a different object from a fresh one ([NFT.md](presentation/NFT.md)).
+Its value is as an artwork that records play: each run leaves a star and each earned mark a glyph, so a played Prince is a different object from a fresh one ([nft.md](presentation/nft.md)).
 The intended pricing is a flat mint fee of about $5 that includes five runs, then about $1 per run, with a paymaster covering the gas.
 The target is an average of about $0.50 of gas per run; a single long run may cost more.
 If gas runs over, the game gets harder or shorter; the price and the paymaster stay.

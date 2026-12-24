@@ -1,16 +1,21 @@
 # The planetary chorus: sourcing record
 
-The chorus presents one complete curated excerpt when the player enters a relational or narrative encounter.
+The [June 2026 selection](https://github.com/kronosapiens/SpacePrince/commit/c6552beeabd908aa38bbca9ef8ce978b08b2527a) kept 131 of 351 passages and reassigned some to planets whose voices fit them better.
+In September, the client [dropped the chorus and its fragment tracking](https://github.com/kronosapiens/SpacePrince/commit/386a87acd7b3bbf2f658deae49150a556939ec4e) but kept the quotations.
+The [November review](https://github.com/kronosapiens/SpacePrince/pull/43) retained all 131 and corrected wording, attribution and source references.
+
+Since [December 2026](https://github.com/kronosapiens/SpacePrince/pull/99), the chorus has been on by default in development and tests and off in production.
+When enabled, it presents one complete curated excerpt at the start of each relational or narrative encounter.
 It uses the encounter ruler's corpus, shows the passage's author beside the existing planetary composition, and waits for Continue before revealing the encounter.
-Selection is independent at each entry; repeats are acceptable.
+Each entry draws independently, so passages can repeat.
 The passage lives only in UI state until Continue.
 Reloading an encounter selects and shows a new passage, even after a previous dismissal.
 
 The seven YAML files beside this document are the runtime's single source of quoted content.
 The client imports them at build time through `client/src/copy/chorus.ts`.
 Each entry carries `text`, `author`, `source`, `source_url`, and optional `translation` and `moods`.
-The older fragment selection and tracking system, removed in commit `386a87a`, remains retired; the current chorus shows the whole stored excerpt without fragment history or mood filtering.
-See [issue #40](https://github.com/kronosapiens/SpacePrince/issues/40) for the implementation spec and [writing/PLANETS.md](../../writing/PLANETS.md) for planetary voices.
+The current chorus shows the whole stored excerpt without fragment history or mood filtering.
+See [issue #40](https://github.com/kronosapiens/SpacePrince/issues/40) for the implementation spec and [writing/planets.md](../../writing/planets.md) for planetary voices.
 Section numbers below continue that document's original numbering (§§10–12) so older references still resolve.
 
 ---
@@ -158,19 +163,19 @@ The pilot settled the brief, the schema, and the verification cadence before the
 
 Sourcing ran in two modes:
 
-- **Planet-driven.** One pass takes one planet and works through its chorus (PLANETS.md §§3–9). Good for initial population. Used in the first sourcing sweep.
+- **Planet-driven.** One pass takes one planet and works through its chorus (planets.md §§3–9). Good for initial population. Used in the first sourcing sweep.
 - **Source-driven.** One pass takes one text (e.g. *Tao Te Ching*) and distributes fragments across whichever planet YAMLs the source's register serves. Good for expansion — a single source can yield material for several planets, and deep reading of one text tends to surface more resonant fragments than shallow sampling across many. See §12 for candidate sources.
 
-PLANETS.md §§3–9 and this record were the brief for both modes.
+planets.md §§3–9 and this record were the brief for both modes.
 
 ---
 
 ## 12. Extended Chorus Candidates
 
-The seven per-planet choruses (PLANETS.md §§3–9) were the core; the roster below records candidate sources for any future source-driven pass (§11 Workflow).
+The seven per-planet choruses (planets.md §§3–9) were the core; the roster below records candidate sources for any future source-driven pass (§11 Workflow).
 The list below is a roster of candidate sources worth exploring, with approximate planetary register.
 Not all candidates must be sourced; this is a backlog to draw from.
-Authors already in a core chorus (PLANETS.md §§3–9) appear here when their wider corpus reaches planets beyond the one they anchor.
+Authors already in a core chorus (planets.md §§3–9) appear here when their wider corpus reaches planets beyond the one they anchor.
 
 ### Classical and ancient
 
@@ -403,4 +408,4 @@ Per §11 Scope, Space Prince accepts **PD, CC0, and CC-BY** only. The following 
 - Other CC-BY-SA material on Sefaria and elsewhere. Reconsider case-by-case if a particular work becomes load-bearing and no CC-BY / PD alternative exists.
 
 Sources were added to this list as they surfaced during design conversations.
-A source that contributed meaningfully to a planet's voice was promoted into that planet's core chorus in PLANETS.md §§3–9.
+A source that contributed meaningfully to a planet's voice was promoted into that planet's core chorus in planets.md §§3–9.

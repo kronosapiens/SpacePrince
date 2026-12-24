@@ -34,7 +34,7 @@ export function newMapState(seed: number): MapState {
   };
 }
 
-/** The seed of the map every Prince's first run opens on (MAP.md §4). Found by
+/** The seed of the map every Prince's first run opens on (map.md §4). Found by
  *  search, so it holds only for this generator: three relational encounters on
  *  the central nodes every route passes, narrative encounters on the two pairs between. */
 export const FIRST_MAP_SEED = 127977;
