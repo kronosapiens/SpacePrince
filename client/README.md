@@ -114,9 +114,10 @@ Key modules:
 - `relational.ts` computes effective stats, the valence draw and direct exchange
 - `projections.ts` converts the exchange into preview deltas and scoring beats
 - `score.ts`: Light by the encounter's ruler (`RULER_RULES`)
-- `combust.ts`: Health, planets going dark, and half-Health returns in houses
+- `combust.ts` tracks Health and planets going dark
+- `crossing.ts` previews Restores, relinquishing gains and Release all
 - `encounter.ts` initializes encounters and applies the Other's map bonuses
-- `narrative.ts`: scene context, targets, occupant terms (`withOccupants`), preview and resolve
+- `narrative.ts` determines legal selections, adjusts Health costs and resolves house exchanges
 - `run.ts`: `beginRun`, map rollover, `isOver`
 - `chart.ts` / `aspects.ts`: chart construction, the run chart with gains, aspect lookup
 - `map-gen.ts` / `map-content.ts`: the Sephirot graph and per-node content rolls
@@ -164,9 +165,21 @@ In short: Markdown one sentence per line, no wallet or contract calls here unles
 
 ## Balance evaluation
 
-The evaluator uses the game resolvers, seeded charts and runs, and a separate strategy RNG.
-Its default strategies remain `random`, `survival`, and `light`.
-Compare immediate defense with two-turn planning on relational-preferring routes:
+Start with the [balance objectives and evaluation method](../docs/EVALUATION.md).
+Use `pnpm eval:goals --out eval-results/before` for routine balance comparisons on full charts.
+Each of four encounter strategies plays all combinations of Rush or Explore, Save or Restore, and Skip or Train.
+Add `--quick` for a small sample.
+Reserve `--new-prince` for a separate study of the opening and planet unlocks.
+After a rule change, repeat with the same settings and `--out eval-results/after`.
+Run `pnpm eval:compare eval-results/before eval-results/after` to compare the saved results.
+
+### Diagnostic batches and replays
+
+Use `pnpm eval:balance` to investigate individual decisions with the game resolvers, seeded charts and runs, and separate randomness for strategy choices.
+The default strategies are `random`, `survival` and `light`.
+All strategies buy full Restores for the planet missing the most Health and keep their gains until Crossing VII.
+
+This example compares immediate defense with two-turn planning on routes that favor relational encounters.
 
 ```sh
 pnpm eval:balance --seed 20261028 --charts 5 --runs 2 --strategies relational-immediate,relational-two-turn --out eval-results/planning
@@ -174,54 +187,49 @@ pnpm eval:balance --seed 20261028 --charts 5 --runs 2 --strategies relational-im
 
 `narrative-immediate` provides a narrative-preferring control with the same immediate decisions.
 `capacity-12` and `two-turn-capacity-12` allow up to 12 less remaining capacity for additional Light while preserving the best available survival and lit-planet measures.
-They retain the original survival route forecasts; `two-turn-survival` uses those forecasts with no score allowance.
+They use the same route forecasts as `survival`.
+`two-turn-survival` uses those forecasts with no score allowance.
 Planning enumerates possible future announcements without inspecting live future draws.
-`aggressive` sends Damage every turn with the planet that leaves the Other the most tension, and `light-encounters` takes the `light` strategy's relational actions.
-Both route and choose house options as `survival` does, so a comparison between them measures what playing to the ruler is worth.
+
+`aggressive` always sends Damage to leave the Other with the most tension.
+`light-encounters` favors immediate Light among choices that keep the run going.
+Both use the house choices and route priorities of `survival`, forecasting encounters with their own actions.
+The standard `eval:goals` study shares the Damage rule of `aggressive` and tests shortest and longest paths to each Crossing.
 
 Use `--starting-encounters 0` to evaluate a first run with actual planet unlocks, opening on the fixed first map as the game does.
 The count includes only resolved relational encounters.
-Each trial starts at the selected lifetime count independently; omitting the option starts with all seven planets unlocked.
+Each trial starts independently at the selected lifetime count.
+Omit the option to start with all seven planets unlocked.
 Clearing a relational encounter advances lifetime progress before checking for failure, including a new planet rescuing an otherwise combusted roster.
 Programmatic callers can pass a run's final lifetime count into the next `runTrial` call.
 
 Outputs include configuration, source revision and working-tree patch, run summaries, and paired comparisons with intervals resampled by chart.
 The report tracks tension created and eased during turns, planet losses and unlocks.
-These fixed policies provide comparisons, not calibrated human win rates.
-Regenerate a full record with the replay ID from the report, supplying the same starting count when used:
+Regenerate a full record with the replay ID from the report, supplying the same starting count when used.
 
 ```sh
-pnpm -s eval:balance --replay <chartSeed>:<gameSeed>:<strategy>:<strategySeed> --starting-encounters 0
+pnpm -s eval:balance --replay 2055682650:434033617:aggressive:0 --starting-encounters 0
 ```
-
-### Evaluation methods
-
-For study design, measurements, and interpretation, see the [evaluation methods guide](src/eval/README.md).
-The [research summary on PR #18](https://github.com/kronosapiens/SpacePrince/pull/18#issuecomment-6457613560) records the earlier findings and their limitations.
 
 ### Narrative catalogue review
 
-The catalogue study resolves all 144 scenes in nine named chart and resource states, recording every legal choice and its outcome.
-Its whole-run cohort takes the first two real charts of each rising sign from master seed `20261022`, preserving their original chart and game seeds.
-Five game seeds and three policies run at starting encounter counts 0 and 32: 720 runs per revision.
+Inspect all 144 house scenes in nine fixed chart and resource states.
 
 ```sh
-pnpm exec vite-node scripts/eval-narrative-catalogue.ts --out eval-results/issue-41-catalogue
+pnpm exec vite-node scripts/eval-narrative-catalogue.ts --menus-only
 ```
 
-For a paired comparison, run the same script and `tests/narrative-catalogue-fixtures.ts` in the baseline checkout, retaining that checkout's game code and locked dependencies.
-The issue #41 foundation is `c472fe174c847db75d43a2e1e79670726c51391e`.
-Write its results to a separate directory, then compare against the current results:
+Open `eval-results/narrative-menus/menus.md` for the text and base terms of each exchange.
+`menus.jsonl` contains every legal selection and its outcome after applying the house rules.
+`scenes.json` and `rows.json` hold the scenes and the twelve sets of house offers.
 
-```sh
-pnpm exec vite-node scripts/eval-narrative-catalogue.ts --menus-only --out eval-results/issue-41-catalogue --compare /path/to/baseline-results
-```
+Omit `--menus-only` to include 720 runs with the diagnostic strategies `random`, `survival` and `light`.
+Master seed `20261022` supplies two charts per rising sign and five games per chart at starting encounter counts 0 and 32.
+To compare two versions, run the script on each with a separate `--out` directory and read the results side by side.
 
-`config.json` records exact cohorts and named states; `source.diff` captures uncommitted source changes.
-`scenes.json` and `rows.json` hold the scenes and the twelve rows of options.
-`menus.md` lists each scene's lines with its row's base effects, and `menus.jsonl` the outcomes after occupant terms for every legal recipient in each named state.
-`runs-0.jsonl` and `runs-32.jsonl` retain whole runs and route alternatives; the reports, `visits-0.json` and `visits-32.json` (house visits by strategy), and `paired.json` summarize them.
-The small fixed-policy cohort does not establish human win rates or equal balance across rising signs.
+`config.json` records the sample and named states.
+`source.diff` captures uncommitted client changes.
+Each starting count has a run log with route alternatives, a report and house visits by strategy.
 
 ## Verification
 

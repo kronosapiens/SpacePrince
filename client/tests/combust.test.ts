@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isCombusted, newlyCombusted, uncombust, wouldCombust } from "@/game/combust";
+import { isCombusted, newlyCombusted, wouldCombust } from "@/game/combust";
 import { derivePlacements, seededChart } from "@/game/chart";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import type { PlanetPlacement, PlanetState } from "@/game/types";
@@ -83,14 +83,5 @@ describe("newlyCombusted", () => {
     after.Moon = state(moonResolve);                     // already out
     after.Mars = state(getEffectiveStatsFromPlacement(chart.planets.Mars).resolve - 1); // wounded, live
     expect(newlyCombusted(chart, before as never, after as never)).toEqual(["Sun"]);
-  });
-});
-
-describe("uncombust", () => {
-  it("returns the planet at half its Resolve — back, but scarred (§10)", () => {
-    const s = state(48);
-    uncombust(placement(48), s);
-    expect(isCombusted(placement(48), s)).toBe(false);
-    expect(s.tension).toBe(24);
   });
 });

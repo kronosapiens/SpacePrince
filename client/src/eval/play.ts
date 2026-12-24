@@ -138,13 +138,16 @@ export function narrativeOptions(run: Run, prince: Prince, scenario: NarrativeSc
     .filter(({ selections }) => selections.length > 0);
 }
 
-/** Shared by every strategy and its route forecasts. Buy full increments of
- * Health for the planet missing the most, keeping all gains until VII. */
-export function playCrossing(prince: Prince, run: Run): Run {
+export const RECOVERIES = ["save", "restore"] as const;
+export type Recovery = typeof RECOVERIES[number];
+
+/** Save or buy full restores for the most wounded planet. Both release all at VII. */
+export function playCrossing(prince: Prince, run: Run, recovery: Recovery = "restore"): Run {
   let visit: CrossingVisit = { run, relinquished: [] };
   if (run.mapsCompleted === MAPS_PER_RUN - 1) {
     return previewCrossing(prince, visit, { kind: "release" })?.run ?? run;
   }
+  if (recovery === "save") return run;
   const roster = unlockedPlanets(prince.numRelationalEncounters);
   const price = restorePrice(run.mapsCompleted);
   while (visit.run.light >= price) {

@@ -30,7 +30,7 @@ Compare conditions within each sample.
 
 ## Matches and measurements
 
-Use [batchTrials](../../../client/src/eval/batch.ts) with strategy seed 0 and [runTrial](../../../client/src/eval/runner.ts) with 32 lifetime encounters.
+Use [batchTrials](https://github.com/kronosapiens/SpacePrince/blob/1df707e962d29801db949f62a50a7526dd003aca/client/src/eval/batch.ts) with strategy seed 0 and [runTrial](https://github.com/kronosapiens/SpacePrince/blob/1df707e962d29801db949f62a50a7526dd003aca/client/src/eval/runner.ts) with 32 lifetime encounters.
 Match the chart and game seeds across conditions.
 Use each original strategy's trial identity for alternative spending policies to keep its tie seed.
 Apply the same rules in live decisions and the eight route forecasts, letting choices and paths change.
@@ -90,7 +90,7 @@ Run the same settings for forecast and live encounters in the simulator.
 
 ## Map placement
 
-Keep [map geometry](../../../client/src/game/map-gen.ts) and initially roll all non-root nodes normally with the specified house frequency.
+Keep [map geometry](https://github.com/kronosapiens/SpacePrince/blob/1df707e962d29801db949f62a50a7526dd003aca/client/src/game/map-gen.ts) and initially roll all non-root nodes normally with the specified house frequency.
 List only the central nodes after the root in increasing layer order, including the exit.
 To force a relational encounter, keep the existing one or use the node's second random draw for the Other seed.
 To place a healing house, select uniformly from III, V, IX and XI with `mulberry32(hashString(seed + "_healing_" + nodeId))`.

@@ -15,7 +15,9 @@ This file holds working instructions and pointers.
 - **Alpha.** Mechanics and screens are still settling; playtesting drives changes.
 - **Prioritize legibility of mechanics and debuggability over production polish.** Making game state readable beats making it pretty.
 - Visual tuning knobs are centralized in `client/src/svg/chart-style.ts` and `client/src/svg/palette.ts`; prefer turning knobs to restructuring.
-- Base stats are being tuned through playtesting; final balance remains open (`docs/mechanics/MECHANICS.md §2`).
+- Before changing game balance, read [EVALUATION.md](docs/EVALUATION.md) for the goals, method and trade-offs to check.
+  Run `pnpm eval:goals` in `client/` on the baseline and candidate with the same settings.
+  Use `--quick` for screening and keep generated results local.
 
 ## Architecture
 

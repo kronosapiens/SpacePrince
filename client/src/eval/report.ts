@@ -16,8 +16,8 @@ const DEFINITIONS: Record<Strategy, string> = {
     `routes by ${FORECAST_SAMPLES} sampled plays of each next encounter, then the shorter way to the map's exit.`,
   light: "Most Light among choices that keep the run going (any, if none do), then lit planets and capacity; " +
     `routes by ${FORECAST_SAMPLES} sampled plays of each next encounter, survival first.`,
-  aggressive: "Damage every turn, with the planet that leaves the Other the most tension; survival's routes and narratives.",
-  "light-encounters": "The Light strategy's relational actions; survival's routes and narratives, which spend Light.",
+  aggressive: "Always send Damage to leave the Other with the most tension, using survival's route priorities and house choices.",
+  "light-encounters": "Use light's relational choices with survival's route priorities and house choices.",
   "relational-immediate": "Immediate defensive actions and narratives; prefer relational nodes, then the shorter route to the exit.",
   "relational-two-turn": "Two-turn defensive actions; immediate defensive narratives; prefer relational nodes, then the shorter route to the exit.",
   "narrative-immediate": "Immediate defensive actions and narratives; prefer narrative nodes, then the shorter route to the exit.",
@@ -38,7 +38,7 @@ function table(head: string[], rows: (string | number)[][]): string {
   return [head, head.map(() => "---"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
 }
 
-/** The batch's findings as tables, for the issue's report. */
+/** Diagnostic batches from eval:balance. */
 export function renderReport(agg: Aggregates, ctx: ReportContext): string {
   const { options, revision, dirty } = ctx;
   const ss = agg.strategies;
@@ -53,10 +53,11 @@ export function renderReport(agg: Aggregates, ctx: ReportContext): string {
   };
   const chartHead = ["Chart", ...ss.flatMap((s) => [`${s.strategy} completion`, `${s.strategy} maps`, `${s.strategy} Light`])];
   return [
-    "# Balance evaluation",
+    "# Balance diagnostics",
     "",
-    `Revision \`${revision}\`${dirty ? " plus the working-tree changes in `source.diff`" : ""}. ` +
-      `Master seed ${options.seed}; ${options.charts} charts × ${options.runs} game seeds; strategy seed ${options.strategySeed}.`,
+    "This `eval:balance` batch uses different strategies from the standard `eval:goals` study.",
+    `Revision \`${revision}\`${dirty ? " plus the working-tree changes in `source.diff`" : ""}.`,
+    `Master seed ${options.seed}, ${options.charts} charts × ${options.runs} game seeds, strategy seed ${options.strategySeed}.`,
     "",
     "Charts come from `seededChart`: birth day uniform over the 73,000 days from 1900-01-01, time of day uniform (UTC), " +
       "latitude uniform in ±66°, longitude uniform in ±180°. Figures describe that sample.",
@@ -98,10 +99,10 @@ export function renderReport(agg: Aggregates, ctx: ReportContext): string {
     "## Per run (means)",
     "",
     table(
-      ["Strategy", "Relational survived", "Narrative survived", "Relational turns", "Narrative turns", "Planets reaching zero Health in encounters", "Planets healed from zero in houses", "Afflict share"],
+      ["Strategy", "Relational survived", "Narrative survived", "Relational turns", "Narrative turns", "Planets reaching zero Health in encounters", "Damage share"],
       ss.map((s) => [
         s.strategy, two(s.perRun.relationalSurvived), two(s.perRun.narrativeSurvived), two(s.perRun.relationalTurns), two(s.perRun.narrativeTurns),
-        two(s.perRun.combustions), two(s.perRun.narrativeRevivals),
+        two(s.perRun.combustions),
         pct(s.verbs.Affliction / (s.verbs.Affliction + s.verbs.Testimony)),
       ]),
     ),
@@ -117,13 +118,13 @@ export function renderReport(agg: Aggregates, ctx: ReportContext): string {
     "",
     "## Recovery and unlocks (means per run)",
     "",
-    "House choices record the net change in tension for each planet, splitting healing by the planet's starting Health.",
-    "To calculate final capacity, subtract all tension created from starting capacity.",
-    "Add back all tension eased, Resolve gains, unlocked capacity and the net change from Restores and Release all.",
+    "Capacity is the total remaining Health of all unlocked planets.",
+    "Maximum Health gained at a house starts empty, so house tension includes both that gain and the Health spent.",
+    "Crossing capacity change includes Restores and Release all.",
     table(
-      ["Strategy", "House tension created", "House tension eased above zero Health", "House tension eased at zero Health", "Resolve gains", "Crossing capacity change", "Unlocked capacity", "Unlocks", "Unlock rescues", "Starting capacity", "Final capacity"],
-      ss.map(({ strategy, tension: t, progression: u }) => [strategy, two(t.narrativeCreated), two(t.narrativeEased),
-        two(t.narrativeRevivalRecovery), two(t.resolveGain), two(t.crossingCapacity), two(t.unlockCapacity),
+      ["Strategy", "House tension created", "Maximum Health gained", "Crossing capacity change", "Unlocked capacity", "Unlocks", "Unlock rescues", "Starting capacity", "Final capacity"],
+      ss.map(({ strategy, tension: t, progression: u }) => [strategy, two(t.narrativeCreated),
+        two(t.resolveGain), two(t.crossingCapacity), two(t.unlockCapacity),
         two(u.unlocks), two(u.unlockRescues), two(t.capacityStart), two(t.capacityEnd)]),
     ),
     "",

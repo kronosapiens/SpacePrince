@@ -37,8 +37,3 @@ export function newlyCombusted(chart: Chart, before: SideState, after: SideState
     (p) => isCombusted(chart.planets[p], after[p]) && !isCombusted(beforePlanets[p], before[p]),
   );
 }
-
-/** Half-Health revival in the economy calibration script. */
-export function uncombust(placement: PlanetPlacement, state: PlanetState): void {
-  state.tension = getEffectiveStatsFromPlacement(placement).resolve / 2;
-}

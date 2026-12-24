@@ -14,7 +14,7 @@ This time, replay all 1,200 starts under each of four conditions.
 | Play to the ruler | 197 wins | Measure first |
 | Always attack | 52 wins | Measure as a control |
 
-In the [evaluator](../../../client/src/eval/runner.ts), pass the original trial to `runTrial` with a policy that chooses Leave at Houses III, V, IX and XI in both route forecasts and actual play.
+In the [evaluator](https://github.com/kronosapiens/SpacePrince/blob/1df707e962d29801db949f62a50a7526dd003aca/client/src/eval/runner.ts), pass the original trial to `runTrial` with a policy that chooses Leave at Houses III, V, IX and XI in both route forecasts and actual play.
 Keep the Light and allow every other use of it, including avoiding damage at Houses II, VI, VIII and XII.
 Routes can adapt to the decision to skip healing.
 Verify that the normal runs reproduce the baseline and that neither strategy buys healing when instructed to skip it.

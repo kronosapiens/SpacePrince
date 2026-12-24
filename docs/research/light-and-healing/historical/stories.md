@@ -3,7 +3,7 @@
 Open the [twelve houses](2026-12-15/story-preview.html) in a browser and try Livelihood with a healthy chart and again with low Health.
 Each house has three independent visits drawn from 155 runs with Gemini rising.
 The first has all options available, the second has low Health, and the third was selected for contrasting endings.
-The scenes use the [existing openings](../../../client/src/data/narrative) and draft responses.
+The scenes use the [existing openings](https://github.com/kronosapiens/SpacePrince/tree/1df707e962d29801db949f62a50a7526dd003aca/client/src/data/narrative) and draft responses.
 Targets are fixed in each replay.
 The preview illustrates particular outcomes, including unusually large differences.
 

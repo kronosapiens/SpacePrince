@@ -11,20 +11,25 @@ New design decisions are recorded only with the user's agreement.
 | Material | Home |
 |---|---|
 | Premise, audience, desired experience, influences | [intent.md](intent.md) |
+| Player heuristics, scoring and balance comparisons | [EVALUATION.md](EVALUATION.md) |
 | Current rules and the rationale that matters | [mechanics/](mechanics/) |
 | Visual, musical, interaction, and artifact guidance | [presentation/](presentation/) |
 | Authoring guidance and matrices | [Writing Space Prince](writing/README.md) |
-| Sources, comparisons, reusable evaluation methods | [research/](research/README.md) |
+| Sources, historical comparisons and replay materials | [research/](research/README.md) |
 | Feature ideas, unresolved questions, experiments, implementation plans | GitHub issues |
 | What an implementation changed and why | PR description and discussion |
 | Exact constants, types, player copy, tuned presentation values | Code: `client/src/game`, `client/src/copy`, `client/src/svg`, `client/src/style` |
-| How the prototype is wired, evaluation methods, DNS | [client/README.md](../client/README.md), [client/src/eval/README.md](../client/src/eval/README.md), [DNS.md](DNS.md) |
+| How the prototype is wired, diagnostic commands, DNS | [client/README.md](../client/README.md), [DNS.md](DNS.md) |
 | Deliberately retained design history | [archive/](archive/README.md) |
 
 ## Reading paths
 
+**Balance.**
+Use [EVALUATION.md](EVALUATION.md) to plan a change and compare it with the same strategies, charts and measures.
+
 **Mechanics.**
-Start with [MECHANICS.md](mechanics/MECHANICS.md) for relational encounters (the number model, stats, resolution, aspects, combustion, Necessity, the run, and Light), then [STATE.md](mechanics/STATE.md) for the data shapes and what is stored, derived, or evented.
+Start with [MECHANICS.md](mechanics/MECHANICS.md) for relational encounters, Fortune, recovery at the Crossing and scoring Light.
+See [STATE.md](mechanics/STATE.md) for what the game stores, derives and records as events.
 [ENCOUNTERS.md](mechanics/ENCOUNTERS.md) gives the rules of a house encounter (the places and their exchanges, each house's options, resolution) and [HOUSES.md](mechanics/HOUSES.md) what each house fixes and what the chart and run supply.
 [MAP.md](mechanics/MAP.md) is the map grammar and [CHART.md](mechanics/CHART.md) chart construction.
 

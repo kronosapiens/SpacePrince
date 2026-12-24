@@ -9,7 +9,7 @@ import { relationalTurnRng } from "@/game/turn";
 import { thresholdCrossedBy, unlockedPlanets } from "@/game/unlocks";
 import { princeReducer } from "@/state/prince-reducer";
 import type { Chart, RelationalEncounter, NarrativeEncounter, PlanetName, Polarity, Prince, Run } from "@/game/types";
-import { emptyRelationalTension, playCrossing, playEncounter, snapshot, type RelationalTension, type PlayContext, type Policy, type Snapshot, type Step, type Trial } from "./play";
+import { emptyRelationalTension, playCrossing, playEncounter, snapshot, type Recovery, type RelationalTension, type PlayContext, type Policy, type Snapshot, type Step, type Trial } from "./play";
 import { POLICIES } from "./policies";
 
 export interface RunSummary {
@@ -61,6 +61,9 @@ export function emptyRunTension(): RunTension {
 export interface RunTrialOptions {
   /** Defaults to the full roster. Only resolved relational encounters advance this count. */
   startingLifetimeRelationalEncounterCount?: number;
+  /** Share arrival draws at common nodes across strategies. */
+  matchedArrivals?: boolean;
+  recovery?: Recovery;
 }
 
 export interface RunRecord {
@@ -110,9 +113,12 @@ export function runTrial(trial: Trial, policy: Policy = POLICIES[trial.strategy]
     const { graph, currentNodeId, visitedNodeIds } = run.map;
     const nodeId = play.policy.route(play, run, eligibleNext(graph, currentNodeId, visitedNodeIds));
     const lifetimeBefore = play.prince.numRelationalEncounters;
-    run = commit(enterNode({ run, chart, nodeId, lifetimeRelationalEncounterCount: lifetimeBefore }));
+    const encounterIdSeed = options.matchedArrivals
+      ? hashString(`arrival_${gameSeed}_${run.map.seed}_${nodeId}`)
+      : undefined;
+    run = commit(enterNode({ run, chart, nodeId, lifetimeRelationalEncounterCount: lifetimeBefore, encounterIdSeed }));
     if (isAtCrossing(run, chart, lifetimeBefore)) {
-      const draft = playCrossing(play.prince, run);
+      const draft = playCrossing(play.prince, run, options.recovery);
       const after = snapshot(draft);
       steps.push({ kind: "crossing", map: run.mapsCompleted + 1, lightDelta: draft.light - run.light,
         capacityDelta: capacity(chart, after, lifetimeBefore) - capacity(chart, snapshot(run), lifetimeBefore), ...after });

@@ -1,32 +1,37 @@
-/** Compare the complete catalogue on fixed states and a cohort covering every rising sign.
- * Run unchanged on both checkouts; see client/README.md for reproduction.
- */
-import { spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+/** Inspect house choices in fixed states and play runs across all rising signs. */
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { HOUSE_OPTIONS, HOUSES } from "@/data/houses";
 import { NARRATIVE_SCENARIOS } from "@/data/narrative-scenarios";
-import { aggregate, BOOTSTRAP_RESAMPLES, quantile } from "@/eval/aggregate";
+import { aggregate } from "@/eval/aggregate";
 import { batchTrials, chartSeed, SEED_DERIVATIONS } from "@/eval/batch";
 import { snapshot } from "@/eval/play";
 import { POLICIES, type Strategy } from "@/eval/policies";
-import { runTrial, type RunRecord } from "@/eval/runner";
+import { runTrial } from "@/eval/runner";
 import { seededChart } from "@/game/chart";
 import { SIGNS } from "@/game/data";
 import { joyPresent, narrativeContext } from "@/game/narrative";
-import { hashString, mulberry32 } from "@/game/rng";
 import { CATALOGUE_STATES, catalogueState, narrativeMeasures, narrativeOutcomes } from "../tests/narrative-catalogue-fixtures";
+import { sourceState } from "./eval-source";
 
 const { values: args } = parseArgs({ options: {
-  out: { type: "string", default: "eval-results/issue-41-catalogue" },
+  out: { type: "string" },
   "menus-only": { type: "boolean", default: false },
-  compare: { type: "string" },
 } });
-const out = resolve(args.out!);
+const menusOnly = args["menus-only"];
+const out = resolve(args.out ?? (menusOnly ? "eval-results/narrative-menus" : "eval-results/narrative-catalogue"));
+const tiers = [0, 32];
+if (menusOnly && tiers.some((tier) => existsSync(join(out, `runs-${tier}.jsonl`)))) {
+  throw new Error("Choose a separate --out directory for menus to preserve existing runs");
+}
 mkdirSync(out, { recursive: true });
+const startingEncounters = menusOnly ? [] : tiers;
+for (const tier of startingEncounters) {
+  for (const file of [`runs-${tier}.jsonl`, `visits-${tier}.json`, `report-${tier}.json`]) rmSync(join(out, file), { force: true });
+}
 const write = (name: string, value: unknown) => writeFileSync(join(out, name), `${JSON.stringify(value, null, 2)}\n`);
-const git = (...argv: string[]) => spawnSync("git", argv, { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }).stdout.trim();
+const { revision, diff } = sourceState();
 const options = { seed: 20261022, chartsPerSign: 2, runs: 5, strategies: ["random", "survival", "light"] as Strategy[], strategySeed: 0 };
 const counts = new Map(SIGNS.map((sign) => [sign, 0]));
 const cohort = [];
@@ -39,13 +44,11 @@ for (let index = 0; cohort.length < SIGNS.length * options.chartsPerSign; index+
 const seeds = new Set(cohort.map((row) => row.chartSeed));
 const trials = batchTrials({ ...options, charts: cohort.at(-1)!.index + 1 }).filter((trial) => seeds.has(trial.chartSeed));
 write("config.json", {
-  options, startingEncounters: [0, 32], revision: git("rev-parse", "HEAD"),
+  options, startingEncounters, revision,
   selection: "First two charts of each rising sign in the seededChart batch sequence, preserving original chart and game seeds.",
   cohort, seedDerivations: SEED_DERIVATIONS, states: CATALOGUE_STATES, nodeVersion: process.version,
 });
-const untracked = git("ls-files", "--others", "--exclude-standard", "--", "tests", "scripts").split("\n").filter(Boolean);
-writeFileSync(join(out, "source.diff"), git("diff", "HEAD", "--", "src", "tests", "scripts") + "\n" +
-  untracked.map((file) => git("diff", "--no-index", "--", "/dev/null", file)).join("\n") + "\n");
+writeFileSync(join(out, "source.diff"), diff);
 write("scenes.json", NARRATIVE_SCENARIOS);
 write("rows.json", HOUSE_OPTIONS);
 
@@ -63,7 +66,8 @@ const menus = CATALOGUE_STATES.flatMap((sample) => NARRATIVE_SCENARIOS.map((scen
   };
 }));
 writeFileSync(join(out, "menus.jsonl"), menus.map((row) => JSON.stringify(row)).join("\n") + "\n");
-const menuLines = ["# Complete narrative menus", "", "These are the house rows' base terms; `menus.jsonl` contains occupant-adjusted outcomes for every legal recipient in the named states.", ""];
+const menuLines = ["# Complete narrative menus", "", "Each scene lists the base terms of its house exchanges.",
+  "`menus.jsonl` shows the outcome of every legal selection in each named state.", ""];
 for (const scene of NARRATIVE_SCENARIOS) {
   menuLines.push(`## ${scene.scenarioId}`, "", scene.text.replace(/([.!?][”"]?)\s+/g, "$1\n"), "", "| Choice | Base effects |", "| --- | --- |");
   for (const option of HOUSE_OPTIONS[scene.house - 1]!) {
@@ -76,7 +80,7 @@ for (const scene of NARRATIVE_SCENARIOS) {
 }
 writeFileSync(join(out, "menus.md"), menuLines.join("\n"));
 
-if (!args["menus-only"]) for (const starting of [0, 32]) {
+for (const starting of startingEncounters) {
   const records = trials.map((trial, index) => {
     const policy = POLICIES[trial.strategy], routes: unknown[] = [];
     const record = runTrial(trial, { ...policy, route(play, run, nodeIds) {
@@ -96,38 +100,7 @@ if (!args["menus-only"]) for (const starting of [0, 32]) {
     return { strategy, runs: rows.length, completed: rows.filter((row) => row.summary.endReason === "completion").length,
       meanLight: rows.reduce((sum, row) => sum + row.summary.light, 0) / rows.length, narrativeVisits: entries.length,
       byHouse: Object.fromEntries(HOUSES.map(({ num }) => [num, entries.filter((step) =>
-        step.kind === "enter" && step.encounter === "narrative" && NARRATIVE_SCENARIOS.find((scene) => scene.scenarioId === step.scenarioId)?.house === num).length])) };
+        step.kind === "enter" && step.encounter === "narrative" && step.house === num).length])) };
   }));
-}
-if (args.compare) {
-  const readRecords = (directory: string, tier: number): RunRecord[] =>
-    readFileSync(join(directory, `runs-${tier}.jsonl`), "utf8").trim().split("\n").map((line) => JSON.parse(line));
-  const paired = [0, 32].flatMap((tier) => {
-    const baseline = readRecords(resolve(args.compare!), tier), current = readRecords(out, tier);
-    return options.strategies.map((strategy) => {
-      const before = baseline.filter((record) => record.trial.strategy === strategy);
-      const after = current.filter((record) => record.trial.strategy === strategy);
-      if (JSON.stringify(before.map((record) => record.trial)) !== JSON.stringify(after.map((record) => record.trial))) {
-        throw new Error("The paired comparison requires identical ordered trial identities");
-      }
-      const metrics = {
-        completion: (row: RunRecord) => Number(row.summary.endReason === "completion"),
-        light: (row: RunRecord) => row.summary.light,
-        narrativeVisits: (row: RunRecord) => row.steps.filter((step) => step.kind === "enter" && step.encounter === "narrative").length,
-      };
-      const differences = Object.fromEntries(Object.entries(metrics).map(([metric, measure]) => {
-        const clusters = cohort.map(({ chartSeed }) => before.flatMap((record, index) =>
-          record.trial.chartSeed === chartSeed ? [measure(after[index]!) - measure(record)] : []));
-        const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
-        const rng = mulberry32(hashString(`${options.seed}_bootstrap`));
-        const draws = Array.from({ length: BOOTSTRAP_RESAMPLES }, () =>
-          mean(Array.from({ length: cohort.length }, () => mean(clusters[Math.floor(rng() * cohort.length)]!))));
-        return [metric, { mean: mean(clusters.flat()), low: quantile(draws, 0.025), high: quantile(draws, 0.975) }];
-      }));
-      return { tier, strategy, pairs: before.length, charts: cohort.length, differences };
-    });
-  });
-  write("paired.json", { baseline: resolve(args.compare), resamples: BOOTSTRAP_RESAMPLES,
-    method: "Current minus baseline, paired by chart/game/strategy; percentile 95% interval resamples whole charts with replacement using the evaluator bootstrap seed.", rows: paired });
 }
 process.stderr.write(`Wrote ${out}\n`);

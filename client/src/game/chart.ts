@@ -172,6 +172,10 @@ export function derivePlacements({
 const SEED_EPOCH_MS = Date.UTC(1900, 0, 1);
 const SEED_SPAN_DAYS = 200 * 365;
 
+// Node evaluations replay each map with several strategies. Reuse only the
+// ephemeris result, since each encounter adds its own gains to the placements.
+const births = import.meta.env?.SSR ? new Map<number, DerivePlacementsInput>() : undefined;
+
 /**
  * Opponent NPC, dev, and preview charts. Same generator as a player's Prince
  * (`computeBirthChart`) — a real chart for a deterministic-random birth, not
@@ -185,7 +189,12 @@ export function seededChart(seed = randomSeed(), name = "Prince"): Chart {
   const latitude = (rng() * 2 - 1) * 66;
   const longitude = (rng() * 2 - 1) * 180;
 
-  const birth = computeBirthChart(iso, latitude, longitude);
+  let birth = births?.get(seed);
+  if (!birth) {
+    birth = computeBirthChart(iso, latitude, longitude);
+    if (births?.size === 1024) births.clear();
+    births?.set(seed, birth);
+  }
   const { planets, ascendantSign } = derivePlacements(birth);
   return {
     id: `chart_${seed}`,
