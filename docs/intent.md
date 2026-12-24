@@ -99,7 +99,7 @@ The planets are partial teachers, each giving something and none the whole.
 The cosmos is the river, a presence to listen to rather than an opponent to defeat.
 Other Princes are Govinda: different coordinates, different journeys, no judgment between them.
 Familiar kindness and difficult exchange can both generate Light; an encounter need not teach a lesson.
-The archived v1 action space, the Think / Wait / Fast postures ([archive](archive/v1/DESIGN.md)), came from Siddhartha's answer to Kamaswami; the postures did not survive, the sensibility did.
+The archived v1 action space, the Think / Wait / Fast postures ([archive](archive/DESIGN.md)), came from Siddhartha's answer to Kamaswami; the postures did not survive, the sensibility did.
 
 ### The Prophet (Kahlil Gibran)
 

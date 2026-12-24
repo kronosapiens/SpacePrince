@@ -6323,7 +6323,7 @@ Good morning! Can you generate some visual assets for the repo? Let's start with
 
 ## 31. ChatGPT
 
-![Space Prince banner](../../../img/banner.png)
+![Space Prince banner](../../img/banner.png)
 
 ## 32. User
 

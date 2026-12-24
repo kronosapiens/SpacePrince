@@ -749,7 +749,7 @@ Begin does not go straight to birth-data input.
 It first presents the **framing** (§9.6) — a few lines of intent and stakes — from which the player proceeds into Mint (§5).
 This is the game's one mandatory beat of explanation, and it is deliberately short; the long-form codex stays opt-in.
 
-The archived [v1 onboarding](../archive/v1/ONBOARD.md) opened instead on a bare line — *"A position has not yet been recognized."* — with a single **Recognize a Position** affordance; its ten-minute arc described an earlier game, but the recognition tone survives in the mint's constraints (§5.4).
+The archived [v1 onboarding](../archive/ONBOARD.md) opened instead on a bare line — *"A position has not yet been recognized."* — with a single **Recognize a Position** affordance; its ten-minute arc described an earlier game, but the recognition tone survives in the mint's constraints (§5.4).
 
 ### 9.5 Settings, account, wallet
 
