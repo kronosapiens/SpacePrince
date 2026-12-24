@@ -7,7 +7,7 @@ import { runTrial, type RunRecord, type RunSummary } from "./runner";
 export { RECOVERIES, ROUTES, TRAININGS, type Recovery, type Route, type Training };
 export type Encounter = keyof typeof encounters;
 export const ENCOUNTERS = Object.keys(encounters) as Encounter[];
-export type Outcome = Pick<RunSummary, "light" | "terminalMap"> & {
+export type Outcome = Pick<RunSummary, "light" | "mapsCompleted"> & {
   earnings: number; releases: number; fees: number; restores: number;
 };
 export type Start = Record<Encounter, Record<Recovery, Record<Training, Record<Route, Outcome>>>>;
@@ -15,7 +15,7 @@ export type Start = Record<Encounter, Record<Recovery, Record<Training, Record<R
 export type Study = Start[][];
 
 export function studyOptions({ newPrince = false, quick = false, seed }: { newPrince?: boolean; quick?: boolean; seed?: number } = {}) {
-  return { newPrince, seeds: seed === undefined ? [145041, 145042] : [seed, seed + 1], charts: quick ? 10 : 120, games: 5 };
+  return { newPrince, seeds: seed === undefined ? [20261224, 20261225] : [seed, seed + 1], charts: quick ? 10 : 120, games: 5 };
 }
 export type StudyOptions = ReturnType<typeof studyOptions>;
 
@@ -29,7 +29,7 @@ function outcome({ summary, steps }: RunRecord): Outcome {
       else restores -= step.lightDelta;
     }
   }
-  return { light: summary.light, terminalMap: summary.terminalMap, earnings, releases, fees, restores };
+  return { light: summary.light, mapsCompleted: summary.mapsCompleted, earnings, releases, fees, restores };
 }
 
 function evaluateStart(seed: number, chart: number, game: number, newPrince: boolean): Start {

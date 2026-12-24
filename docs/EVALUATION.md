@@ -4,7 +4,7 @@
 
 The [Light left at the end of a journey](intent.md#premise) becomes a star, whether the Prince finishes or every planet goes dark.
 **Mean final Light per start, including losses, measures how well a strategy performs.**
-To judge balance, compare how much more Light one strategy earns than another, how often it does so and how far each gets.
+To judge balance, compare how much more Light one strategy earns than another, how often it does so and how many maps each completes.
 The scale of Light can change as the game develops.
 
 ## What players should learn
@@ -93,7 +93,7 @@ The evaluator uses the game's [ruler rules](../client/src/game/score.ts) and rec
 
 All 32 combinations release any remaining gains for Light at Crossing VII, including gains on dark planets.
 That payout already counts toward final Light.
-The last map reached describes progress and carries no extra points.
+The number of maps completed describes progress and carries no extra points.
 
 In a relational encounter, only effects on the Other score, including propagation.
 Except under Saturn, count the actual Health changed after limits and aspect inversions.
@@ -112,8 +112,8 @@ The [scoring reference](mechanics/MECHANICS.md#12-scoring-light) gives the full 
 ## Reading the report
 
 Every start counts, including a run ending with zero Light.
-The overview shows mean final Light for all 32 combinations, with the mean last map reached in parentheses.
-For example, runs ending on II, III and VII average 4.0 even though none ended on IV.
+The overview shows mean final Light for all 32 combinations, with the mean number of maps completed in parentheses.
+A run that goes dark on map III has completed two.
 
 ### Paired comparisons
 
@@ -135,11 +135,11 @@ A averages 48 Light to B's 32, a ratio of 1.5×, yet each player outscores the o
 When a ratio grows, check both means to see which player gained or lost Light.
 A change that doubles everyone's Light leaves relative performance unchanged.
 
-### Last map and Light breakdown
+### Maps completed and Light breakdown
 
-The last map table shows the share of all starts ending on each map.
-Each run counts once, from I through VII.
-Map VII includes every Prince who reaches it, whether the chart goes dark there or the Prince clears the map.
+The maps completed table shows the share of all starts that completed each number of maps, from 0 through 7.
+Each run counts once.
+A Prince who goes dark on map VII counts under 6, and one who finishes the run counts under 7.
 
 The Light table breaks down final Light into mean encounter earnings, releases, house fees and restore costs per start.
 A run that buys no restores contributes zero to the mean restore cost.
@@ -159,11 +159,12 @@ pnpm eval:goals --out eval-results/after
 pnpm eval:compare eval-results/before eval-results/after
 ```
 
-- **Sample** — Each combination plays five games on each of 240 charts, 120 each from seeds `145041` and `145042`.
+- **Sample** — Each combination plays five games on each of 240 charts, 120 each from seeds `20261224` and `20261225`.
   That gives 1,200 matched starts and 38,400 runs.
   Use `--quick` for ten charts per seed (100 matched starts) when screening a change.
-  The default sample has been used for tuning.
-  For a fresh sample, choose an unused pair of consecutive seeds in advance and pass `--seed N` to both runs for N and N+1.
+- **Confirming a change** — Before accepting a change, repeat both runs on an unused pair of consecutive seeds, chosen in advance.
+  Pass `--seed N` to both runs for N and N+1.
+  All 32 combinations share the same starts, so an unlucky baseline can shift every mean in the same direction.
 - **First runs** — Once full-game balance settles, use `--new-prince` to study the opening separately.
   Each game starts with the Moon on the fixed opening map.
   Unlocks apply during that run and reset for the next start.
@@ -178,12 +179,14 @@ Keep these files local.
 `eval:compare` reads the two saved reports without replaying the game.
 It checks that both runs used the same method, starting roster, seeds and sample sizes.
 The relative comparisons show how the ratios, outscoring rates and ties changed for routes, training, recovery and encounters.
+Each change in a ratio has a 95% interval, or `n/a` if a mean it divides by is or could be zero.
+With 96 ratios, expect a few intervals to exclude zero by chance, and look for the same change across related rows.
 The last table compares each combination with itself on the same starts, using the new rules as A and the old rules as B.
-It also shows the mean last map reached before and after the change.
+It also shows the mean number of maps completed before and after the change.
 
-The 95% interval on a mean difference comes from resampling whole charts with replacement 1,000 times, keeping all five matched games together.
-It describes variation across sampled charts under these heuristics.
-It cannot tell us how well the heuristics represent players.
+The 95% intervals come from resampling whole charts with replacement 1,000 times, keeping all five matched games together.
+They describe variation across sampled charts under these heuristics.
+They cannot tell us how well the heuristics represent players.
 
 ## Inspecting and adjusting the method
 
@@ -197,7 +200,7 @@ It cannot tell us how well the heuristics represent players.
 | Report measures and method version | [goals.ts](../client/src/eval/goals.ts) |
 | Report layout | [goals-report.ts](../client/src/eval/goals-report.ts) |
 
-This is **method v8**.
+This is **method v9**.
 When changing how the evaluation plays or measures a run, update this guide, increment `METHOD` and rerun the baseline with the revised method.
 Keep the method fixed when comparing game rules.
 

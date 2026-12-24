@@ -25,8 +25,9 @@ it("saves or buys full restores until the shared release at VII", () => {
 });
 
 it("pairs every combination of encounter play, recovery, training and route on the same start", () => {
-  const seed = 145041;
-  const options = { ...studyOptions(), seeds: [seed], charts: 1, games: 1 };
+  const defaults = studyOptions();
+  const seed = defaults.seeds[0]!;
+  const options = { ...defaults, seeds: [seed], charts: 1, games: 1 };
   const start = runStudy(options, () => {})[0]![0]!;
   const trial: Trial = {
     chartSeed: chartSeed(seed, 0), gameSeed: gameSeed(seed, 0, 0),
@@ -38,7 +39,7 @@ it("pairs every combination of encounter play, recovery, training and route on t
         for (const route of ROUTES) {
           const { summary, steps } = runTrial(trial, player(encounter, training, route), { recovery, matchedArrivals: true });
           const result = start[encounter][recovery][training][route];
-          expect(result).toMatchObject({ light: summary.light, terminalMap: Math.min(summary.mapsCompleted + 1, MAPS_PER_RUN) });
+          expect(result).toMatchObject({ light: summary.light, mapsCompleted: summary.mapsCompleted });
           const { earnings, releases, fees, restores } = result;
           const crossings = steps.filter((s) => s.kind === "crossing");
           expect(releases).toBe(crossings.find((s) => s.map === MAPS_PER_RUN)?.lightDelta ?? 0);

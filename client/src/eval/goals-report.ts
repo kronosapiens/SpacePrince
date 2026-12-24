@@ -1,4 +1,4 @@
-import { compareStudies, controls, type Comparison, type Rules, type summarizeStudy } from "./goals";
+import { compareStudies, controls, type Comparison, type RatioChange, type Rules, type summarizeStudy } from "./goals";
 import { ENCOUNTERS, type Study, type StudyOptions } from "./study";
 
 export interface Report {
@@ -46,13 +46,13 @@ export function renderEvaluation(report: Report) {
   const { strategies, routes, trainings, recoveries, comparisons } = report.summary;
   return [
     ...heading(report), source(report), "",
-    "## Mean final Light (mean last map)", "",
+    "## Mean final Light (mean maps completed)", "",
     "Each cell averages all starts.", "",
     `| Recovery | Training | Route | ${ENCOUNTERS.join(" | ")} |`,
     "| --- | --- | --- | ---: | ---: | ---: | ---: |",
     ...controls.map(({ recovery, training, route }) => {
       const cells = strategies.filter((s) => s.recovery === recovery && s.training === training && s.route === route)
-        .map((s) => `${s.light.toFixed(1)} (${s.lastMap.toFixed(2)})`);
+        .map((s) => `${s.light.toFixed(1)} (${s.mapsCompleted.toFixed(2)})`);
       return `| ${recovery} | ${training} | ${route} | ${cells.join(" | ")} |`;
     }), "",
     ...contrast("Explore", "Rush", "Recovery | Training", routes.map((r) =>
@@ -66,12 +66,12 @@ export function renderEvaluation(report: Report) {
     "| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |",
     ...comparisons.map((c) => `| ${c.recovery} | ${c.training} | ${c.route} | ${c.a} | ${c.b} | ${comparison(c)} |`),
     "", note,
-    "## Share of starts ending on each map", "",
-    "Each run counts once.",
-    "Map VII includes both losses there and completions.", "",
-    "| Encounter | Recovery | Training | Route | Mean last map | I | II | III | IV | V | VI | VII |",
-    "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
-    ...strategies.map((s) => `| ${rules(s)} | ${s.lastMap.toFixed(2)} | ${s.endings.map(percent).join(" | ")} |`),
+    "## Share of starts by maps completed", "",
+    "Each run counts once, under the number of maps it completed.",
+    "Completing 7 finishes the run.", "",
+    "| Encounter | Recovery | Training | Route | Mean completed | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |",
+    "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ...strategies.map((s) => `| ${rules(s)} | ${s.mapsCompleted.toFixed(2)} | ${s.completed.map(percent).join(" | ")} |`),
     "", "## Mean Light per start", "",
     "Final Light equals earnings plus releases minus house fees and restore costs.", "",
     "| Encounter | Recovery | Training | Route | Earnings | Releases | House fees | Restore costs | Final Light |",
@@ -81,42 +81,44 @@ export function renderEvaluation(report: Report) {
   ].join("\n");
 }
 
-function relative(a: Comparison, b: Comparison) {
+function relative(a: Comparison, b: Comparison, change: RatioChange) {
+  const by = (n: number) => (n > 0 ? "+" : "") + n.toFixed(2);
   return [
     `${ratio(a.ratio)} → ${ratio(b.ratio)}`,
+    change ? `${by(change.mean)} (${by(change.ci.low)} to ${by(change.ci.high)})` : "n/a",
     `${percent(a.higher)} → ${percent(b.higher)}`,
     `${percent(a.tied)} → ${percent(b.tied)}`,
   ].join(" | ");
 }
 
 export function renderComparison(before: Report, after: Report) {
-  const rows = compareStudies(before.starts, after.starts, before.options);
+  const changes = compareStudies(before.starts, after.starts, before.options);
   const { routes, trainings, recoveries, comparisons } = before.summary;
   return [
     ...heading(before), `${source(before)} → ${source(after)}`, "",
     "## Relative performance, before → after", "",
-    "| Encounter | Recovery | Training | Explore / Rush | Explore outscores Rush | Tied |",
-    "| --- | --- | --- | ---: | ---: | ---: |",
-    ...routes.map((r, i) => `| ${r.encounter} | ${r.recovery} | ${r.training} | ${relative(r, after.summary.routes[i]!)} |`),
+    "| Encounter | Recovery | Training | Explore / Rush | Change in ratio (95% CI) | Explore outscores Rush | Tied |",
+    "| --- | --- | --- | ---: | ---: | ---: | ---: |",
+    ...routes.map((r, i) => `| ${r.encounter} | ${r.recovery} | ${r.training} | ${relative(r, after.summary.routes[i]!, changes.routes[i]!)} |`),
     "",
-    "| Encounter | Recovery | Route | Train / Skip | Train outscores Skip | Tied |",
-    "| --- | --- | --- | ---: | ---: | ---: |",
-    ...trainings.map((t, i) => `| ${t.encounter} | ${t.recovery} | ${t.route} | ${relative(t, after.summary.trainings[i]!)} |`),
+    "| Encounter | Recovery | Route | Train / Skip | Change in ratio (95% CI) | Train outscores Skip | Tied |",
+    "| --- | --- | --- | ---: | ---: | ---: | ---: |",
+    ...trainings.map((t, i) => `| ${t.encounter} | ${t.recovery} | ${t.route} | ${relative(t, after.summary.trainings[i]!, changes.trainings[i]!)} |`),
     "",
-    "| Encounter | Training | Route | Restore / Save | Restore outscores Save | Tied |",
-    "| --- | --- | --- | ---: | ---: | ---: |",
-    ...recoveries.map((r, i) => `| ${r.encounter} | ${r.training} | ${r.route} | ${relative(r, after.summary.recoveries[i]!)} |`),
+    "| Encounter | Training | Route | Restore / Save | Change in ratio (95% CI) | Restore outscores Save | Tied |",
+    "| --- | --- | --- | ---: | ---: | ---: | ---: |",
+    ...recoveries.map((r, i) => `| ${r.encounter} | ${r.training} | ${r.route} | ${relative(r, after.summary.recoveries[i]!, changes.recoveries[i]!)} |`),
     "",
-    "| Recovery | Training | Route | A | B | Mean A / mean B | A outscores B | Tied |",
-    "| --- | --- | --- | --- | --- | ---: | ---: | ---: |",
+    "| Recovery | Training | Route | A | B | Mean A / mean B | Change in ratio (95% CI) | A outscores B | Tied |",
+    "| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |",
     ...comparisons.map((c, i) =>
-      `| ${c.recovery} | ${c.training} | ${c.route} | ${c.a} | ${c.b} | ${relative(c, after.summary.comparisons[i]!)} |`),
+      `| ${c.recovery} | ${c.training} | ${c.route} | ${c.a} | ${c.b} | ${relative(c, after.summary.comparisons[i]!, changes.comparisons[i]!)} |`),
     "",
-    "## Last map and final Light on matched starts", "",
-    "| Encounter | Recovery | Training | Route | Mean last map, before → after | Mean Light before | Mean Light after | After / before | Higher after | Tied | Mean change (95% CI) |",
+    "## Maps completed and final Light on matched starts", "",
+    "| Encounter | Recovery | Training | Route | Mean maps completed, before → after | Mean Light before | Mean Light after | After / before | Higher after | Tied | Mean change (95% CI) |",
     "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
-    ...rows.map((r, i) => {
-      const maps = `${before.summary.strategies[i]!.lastMap.toFixed(2)} → ${after.summary.strategies[i]!.lastMap.toFixed(2)}`;
+    ...changes.strategies.map((r, i) => {
+      const maps = `${before.summary.strategies[i]!.mapsCompleted.toFixed(2)} → ${after.summary.strategies[i]!.mapsCompleted.toFixed(2)}`;
       return `| ${rules(r)} | ${maps} | ${r.before.toFixed(1)} | ${r.after.toFixed(1)} | ${comparison(r)} |`;
     }),
     "", note,

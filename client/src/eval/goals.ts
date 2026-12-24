@@ -1,8 +1,8 @@
 import { MAPS_PER_RUN } from "@/game/run";
-import { clusterInterval, mean, resamples, sum } from "./aggregate";
+import { clusterInterval, mean, quantile, resamples, sum } from "./aggregate";
 import { ENCOUNTERS, RECOVERIES, ROUTES, TRAININGS, type Outcome, type Study, type StudyOptions } from "./study";
 
-export const METHOD = 8;
+export const METHOD = 9;
 
 export const controls = RECOVERIES.flatMap((recovery) => TRAININGS.flatMap((training) =>
   ROUTES.map((route) => ({ recovery, training, route }))));
@@ -38,10 +38,10 @@ export function summarizeStudy(starts: Study, options: StudyOptions) {
     const { encounter, recovery, training, route } = rules;
     const runs = starts.flatMap((games) => games.map((start) => start[encounter][recovery][training][route]));
     const average = (key: keyof Outcome) => mean(runs.map((run) => run[key]));
-    const endings = Array.from({ length: MAPS_PER_RUN }, (_, i) =>
-      100 * runs.filter((run) => run.terminalMap === i + 1).length / runs.length);
+    const completed = Array.from({ length: MAPS_PER_RUN + 1 }, (_, maps) =>
+      100 * runs.filter((run) => run.mapsCompleted === maps).length / runs.length);
     return {
-      ...rules, light: average("light"), lastMap: average("terminalMap"), endings,
+      ...rules, light: average("light"), mapsCompleted: average("mapsCompleted"), completed,
       earnings: average("earnings"), releases: average("releases"), fees: average("fees"), restores: average("restores"),
     };
   });
@@ -68,10 +68,34 @@ export function summarizeStudy(starts: Study, options: StudyOptions) {
   return { strategies, routes, trainings, recoveries, comparisons };
 }
 
+/** The change in A / B between versions, resampling the same charts in all four samples.
+ *  Null when a mean of B is zero, or could be in a resample. */
+function ratioChange(before: Study, after: Study, a: Rules, b: Rules, draws: number[][]) {
+  const totals = (starts: Study, rules: Rules) => light(starts, rules).charts.map(sum);
+  const [a0, b0, a1, b1] = [totals(before, a), totals(before, b), totals(after, a), totals(after, b)];
+  const change = (charts: number[]) => {
+    const total = (values: number[]) => sum(charts.map((i) => values[i]!));
+    return total(a1) / total(b1) - total(a0) / total(b0);
+  };
+  const stats = draws.map(change);
+  if (!stats.every(Number.isFinite)) return null;
+  return { mean: change(before.map((_, i) => i)), ci: { low: quantile(stats, 0.025), high: quantile(stats, 0.975) } };
+}
+export type RatioChange = ReturnType<typeof ratioChange>;
+
 export function compareStudies(before: Study, after: Study, options: StudyOptions) {
   const draws = resamples(before.length, options.seeds[0]!);
-  return combinations.map((rules) => {
+  const change = (a: Rules, b: Rules) => ratioChange(before, after, a, b, draws);
+  const strategies = combinations.map((rules) => {
     const baseline = light(before, rules), candidate = light(after, rules);
     return { ...rules, before: baseline.mean, after: candidate.mean, ...compare(candidate, baseline, draws) };
   });
+  // Rows follow the order of the same tables in summarizeStudy.
+  return {
+    strategies,
+    routes: combinations.filter((r) => r.route === "explore").map((r) => change(r, { ...r, route: "rush" })),
+    trainings: combinations.filter((r) => r.training === "train").map((r) => change(r, { ...r, training: "skip" })),
+    recoveries: combinations.filter((r) => r.recovery === "restore").map((r) => change(r, { ...r, recovery: "save" })),
+    comparisons: controls.flatMap((rules) => pairs.map(({ a, b }) => change({ ...rules, encounter: a }, { ...rules, encounter: b }))),
+  };
 }
