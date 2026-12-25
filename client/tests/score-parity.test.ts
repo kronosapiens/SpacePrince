@@ -66,14 +66,11 @@ function compare(
   // same order, so no rule can key on something only one side produces.
   expect(projection.beats).toEqual(logToBeats(result.log));
 
-  // Non-vacuity: every turn the Other's action doesn't preempt lands a direct
-  // hit on their chart, and Venus and Mars between them admit every hit there —
-  // so the parity above is never 0 === 0 throughout.
-  if (!result.log.playerCombust) {
-    expect(
-      scoreBeats("Venus", projection.beats, turn) + scoreBeats("Mars", projection.beats, turn),
-    ).toBeGreaterThan(0);
-  }
+  // Compare the projected award to the actual change across the Other's chart.
+  const netDamage = enc.roster.reduce((sum, p) =>
+    sum + result.encounter.opponentState[p].tension - enc.opponentState[p].tension, 0);
+  expect(scoreBeats("Mars", projection.beats, turn)).toBe(Math.max(0, netDamage));
+  expect(scoreBeats("Venus", projection.beats, turn)).toBe(Math.max(0, -netDamage));
 
   const ruler = encounterRuler(enc);
   expect(result.log.lightGain).toBe(turnLight(result.log, ruler, before));
@@ -107,6 +104,23 @@ describe("preview and outcome score the same beats", () => {
     expect(projection.other.Sun?.delta).toBe(-healing);
     expect(projection.other.Saturn?.delta).toBe(-healing);
     expect(result.log.lightGain).toBe(healing * 2);
+  });
+
+  it("an opposition can turn a finishing hit into net Healing after both limits apply", () => {
+    const { projection, result } = compare(99, "Affliction", ({ enc }) => {
+      enc.roster = ["Sun", "Saturn"];
+      enc.opponentChart.ascendantSign = "Taurus";
+      enc.sequence[0] = "Sun";
+      enc.opponentActions[0] = "Testimony";
+      const { Sun, Saturn } = enc.opponentChart.planets;
+      Sun.sign = "Aries";
+      Saturn.sign = "Libra";
+      enc.opponentState.Sun.tension = getEffectiveStatsFromPlacement(Sun).resolve - 3;
+      enc.opponentState.Saturn.tension = 5;
+    });
+    expect(projection.other.Sun?.delta).toBe(3);
+    expect(projection.other.Saturn?.delta).toBe(-5);
+    expect(result.log.lightGain).toBe(2);
   });
 
   it("a finishing hit conducts full Damage and scores what each planet takes", () => {

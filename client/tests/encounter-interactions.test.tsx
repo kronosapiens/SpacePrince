@@ -10,8 +10,9 @@ import { beginRun } from "@/game/run";
 import { resolveTurn } from "@/game/turn";
 import { getEffectiveStats, getEffectiveStatsFromPlacement } from "@/game/relational";
 import { playUISound } from "@/audio/engine";
+import { timings } from "@/svg/timings";
 import { NEUTRAL, VALENCE_COLOR } from "@/svg/palette";
-import type { PlanetName, Polarity } from "@/game/types";
+import type { PlanetName, Polarity, SignName } from "@/game/types";
 import { createStubPrince } from "./fixtures";
 
 vi.hoisted(() => { HTMLCanvasElement.prototype.getContext = () => null; });
@@ -71,6 +72,25 @@ function setup(devAnimationControls = false) {
     </PlayerChartLayout>));
   render();
   return { prince, run, encounter, onCommitTurn, render };
+}
+
+// The Moon's 24 Damage darkens their Moon and heals their Mars for 6 through a square.
+function setupSquare(sign: SignName) {
+  const game = setup();
+  const { prince, encounter } = game;
+  const self = prince.chart.planets;
+  self.Moon.sign = "Aries";
+  self.Mars.sign = "Taurus";
+  self.Moon.base.affliction = 24;
+  self.Moon.buffs.affliction = 0;
+  encounter.roster = ["Moon", "Mars"];
+  encounter.opponentActions[0] = "Testimony";
+  encounter.opponentChart.ascendantSign = sign;
+  encounter.opponentChart.planets.Moon.sign = "Aries";
+  encounter.opponentChart.planets.Mars.sign = "Cancer";
+  encounter.opponentState.Mars.tension = 12;
+  game.render();
+  return game;
 }
 
 describe("encounter interactions", () => {
@@ -224,6 +244,20 @@ describe("encounter interactions", () => {
     expect(onCommitTurn).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ["Aries", "+18", "24 Damage · 6 Healing"],
+    ["Taurus", "+0", "24 Damage · 6 Healing"],
+    ["Capricorn", "+36", null],
+  ] as const)("previews the square's effect on Light (%s rising)", (sign, gain, effects) => {
+    setupSquare(sign);
+    click(moon);
+    hover(affliction);
+    expect(container.querySelector(".light-effects")?.textContent ?? null).toBe(effects);
+    expect(get(".light-readout-delta").textContent).toBe(gain);
+    leave(affliction);
+    expect(container.querySelector(".light-effects")).toBeNull();
+  });
+
   it("shows no amount on their chart from a planet their Damage combusts first", () => {
     const { prince, run, render } = setup();
     // Their Moon damages first, and your Moon is one point from combusting.
@@ -301,5 +335,23 @@ describe("encounter interactions", () => {
     expect(container.querySelector(".ps-action.is-previewed")).toBeNull();
     click(affliction);
     expect(onCommitTurn).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([["Aries", 18], ["Taurus", 0]] as const)("shows net Light when the square lands (%s rising)", (sign, gain) => {
+    const { run, render } = setupSquare(sign);
+    run.light = 36;
+    render();
+    click(moon);
+    click(affliction);
+
+    const t = timings().turn;
+    const otherStart = t.primaryDelay + t.primaryGlowClear + t.interPhasePause;
+    const square = otherStart + t.propagationStart + t.propagationApplyOffset;
+    act(() => vi.advanceTimersByTime(square - 1));
+    expect(get(".light-readout-n").textContent).toBe("36");
+    expect(container.querySelector(".light-readout-flash")).toBeNull();
+    act(() => vi.advanceTimersByTime(1));
+    expect(get(".light-readout-n").textContent).toBe(String(36 + gain));
+    expect(!!container.querySelector(".light-readout-flash")).toBe(gain > 0);
   });
 });

@@ -524,6 +524,11 @@
   display: flex;
   align-items: center;
 }
+.light-effects {
+  font: 500 var(--light-effects-size)/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--mist);
+}
 .light-readout {
   display: flex;
   align-items: baseline;
@@ -547,8 +552,7 @@
   margin-left: 0.34em;
   white-space: nowrap;
 }
-/* Pulse — a wash behind the number, replayed per beat in the colour the screen
-   passes. */
+/* The number pulses in the colour the screen passes when Light changes. */
 .light-readout-flash {
   position: absolute;
   top: 50%;

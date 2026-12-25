@@ -18,12 +18,12 @@ import { PLANETS } from "@/game/data";
 import { playUISound, setTheme } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
 import { encounterRuler } from "@/game/encounter";
-import { RULER_RULES, scoreBeats, scoringActors, scoringPolarity } from "@/game/score";
+import { RULER_RULES, scoreBreakdown, scoringActors, scoringPolarity } from "@/game/score";
 import { unlockedPlanets } from "@/game/unlocks";
 import { useActivePlanet } from "@/state/ActivePlanetContext";
 import { computeProjectedEffects, type ProjectedEffect } from "@/game/projections";
 import { getAspects } from "@/game/aspects";
-import { directAmount, getEffectiveStats } from "@/game/relational";
+import { directAmount, getEffectiveStats, STAT_LABEL } from "@/game/relational";
 import { isCombusted } from "@/game/combust";
 import { PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
 import type { PlanetStatsActions } from "@/components/PlanetStatsPanel";
@@ -99,12 +99,6 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
   const settled = encounter.resolved && !animation;
   const choosing = !encounter.resolved && !animation;
   const displayedRunLight = animation?.runningLight ?? run.light;
-  const lightFlashEpoch = animation?.lightFlashEpoch ?? 0;
-  // Tint each Light flash with the color of the planet resolving on that
-  // beat, so the number flashes through the wave's planets rather than one hue.
-  const lightFlashColor = animation?.lightFlashPlanet
-    ? PLANET_PRIMARY[animation.lightFlashPlanet]
-    : null;
   const displayPlayerState = animation?.selfState ?? run.state;
   const displayOpponentState = animation?.otherState ?? encounter.opponentState;
   // The planets their acting planet has a line to, by the chart's own drawing
@@ -162,15 +156,15 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
 
   // What the ruler's rule asks for this turn, from the scorer and on the
   // inputs the projected Light below is scored with: which of the player's
-  // planets generate Light under the Moon or the Sun, and which action on the
-  // Other does under the rest.
+  // planets earn Light under the Moon or Sun, and which net effect earns it
+  // under a ruler that favors Damage or Healing.
   const rulerTurn = useMemo(() => {
     const rule = RULER_RULES[ruler];
     return {
       planets: rule.actor
         ? scoringActors(rule.actor, { self: playerChart, selfState: run.state, roster: encounter.roster })
         : [],
-      action: scoringPolarity(rule.polarity, opponentAction),
+      effect: scoringPolarity(rule.polarity, opponentAction),
     };
   }, [ruler, playerChart, run.state, encounter.roster, opponentAction]);
 
@@ -203,19 +197,16 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
   // like the other verb-dependent previews — nothing until a verb is indicated
   // — and shown at zero too: that a planet cannot score on this node is
   // determined information, not a blank.
-  const projectedLight =
+  const score =
     !settled && previewAction && previewPlanet && projection
-      ? {
-          value: scoreBeats(ruler, projection.beats, {
-            self: playerChart,
-            other: encounter.opponentChart,
-            selfState: run.state,
-            roster: encounter.roster,
-            playerPlanet: previewPlanet,
-            opponentAction,
-          }),
-          color: VALENCE_COLOR[previewAction],
-        }
+      ? scoreBreakdown(ruler, projection.beats, {
+          self: playerChart,
+          other: encounter.opponentChart,
+          selfState: run.state,
+          roster: encounter.roster,
+          playerPlanet: previewPlanet,
+          opponentAction,
+        })
       : null;
 
   // Projection-deltas to actually display, per side. Pre-commit: the live
@@ -336,7 +327,6 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
         entry: committed.log,
         previousRun,
         previousEncounter,
-        playerChart,
         projectedDeltas: projectionSnapshot,
       });
       setSelected(null);
@@ -381,7 +371,6 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
         entry,
         previousRun: devRun,
         previousEncounter: devEncounter,
-        playerChart,
         projectedDeltas: null,
       });
     },
@@ -541,16 +530,18 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
       <LightStack
         guide="turn-bar"
         light={displayedRunLight}
-        gain={projectedLight}
-        pulse={lightFlashColor ? { epoch: lightFlashEpoch, color: lightFlashColor } : null}
-        // Position in the encounter's turn sequence, one dot per turn. Live, the
-        // ring is the turn being answered; settled, the filled dots are the turns
-        // actually taken, so an encounter that ended early (every opposing planet
-        // combust before the sequence ran out) leaves its unused turns faint.
-        // Dots rather than a fraction: an encounter runs one to seven turns by
-        // map, enough that spent, current and to come are worth telling apart,
-        // and the dots sit on a row of their own rather than beside type.
-        above={<TurnDots turns={encounter.sequence.length} taken={displayTurnIndex} answering={!settled} />}
+        gain={score && previewAction ? { value: score.light, color: VALENCE_COLOR[previewAction] } : null}
+        pulse={animation?.lightAwarded ? { epoch: animationEpoch, color: PLANET_PRIMARY[ruler] } : null}
+        above={<>
+          {score?.scoresNet && score.damage > 0 && score.healing > 0 && (
+            <div className="light-effects" data-guide-part>
+              <span style={{ color: VALENCE_COLOR.Affliction }}>{score.damage} {STAT_LABEL.affliction}</span>
+              {" · "}
+              <span style={{ color: VALENCE_COLOR.Testimony }}>{score.healing} {STAT_LABEL.testimony}</span>
+            </div>
+          )}
+          <TurnDots turns={encounter.sequence.length} taken={displayTurnIndex} answering={!settled} />
+        </>}
       >
         {/* The sentence is the caption that teaches the marks — the ring's
             colour and the bites on the candidates say the same thing wordlessly,

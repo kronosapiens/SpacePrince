@@ -349,45 +349,34 @@ The rule reads the two charts as they stand and the action just resolved, and ne
 
 UI label: `Light`.
 
-Light sums integer magnitudes from the turn log, or max Health, which is a multiple of `12`.
-What gathers it is decided by the encounter's **ruler** (§11): each ruler admits a different set of beats (`RULER_RULES` in `client/src/game/score.ts`).
-Only effects on the Other's chart generate Light, direct and propagated alike.
-As a general rule, each condition should offer roughly the same potential to generate Light.
+Each turn, total the Damage dealt and Health restored across the Other's chart.
+Count the direct hit and each effect that travels along an aspect, after inversion and Health limits.
+Changes on the Prince's chart earn no Light.
 
-| Ruler | Counts | Acting planet | Payout |
-|---|---|---|---|
-| Venus | Heal | Any | Applied magnitude |
-| Mars | Damage | Any | Applied magnitude |
-| Jupiter | Accord | Any | Applied magnitude |
-| Mercury | Contrary | Any | Applied magnitude |
-| Moon | Either | Least Health | Applied magnitude |
-| Sun | Either | Most Health | Applied magnitude |
-| Saturn | Planet goes dark | Any | Target's max Health |
+Damage and Healing cancel point for point across the whole chart.
+For example, a hit that deals 24 Damage and heals another planet for 6 through a square leaves 18 net Damage.
+Mars awards 18 Light for that turn and Venus awards zero.
+If the two totals are equal, neither direction earns Light.
+The turn cannot subtract Light earned earlier.
 
-`Accord` means that a resolved beat has the same polarity as the Other's announced action.
-`Contrary` means that it has the opposite polarity.
-Each beat is checked after any aspect inversion, so one action can produce both Accord and Contrary beats.
+| Ruler | What earns Light |
+|---|---|
+| Mars | Net Damage |
+| Venus | Net Healing |
+| Jupiter | Net change in the same direction as the Other's announced action (Accord) |
+| Mercury | Net change in the opposite direction (Contrary) |
+| Moon | Net change in either direction if the acting planet has the least Health |
+| Sun | Net change in either direction if the acting planet has the most Health |
+| Saturn | The maximum Health of each of the Other's planets that goes dark |
 
-Under the Moon and the Sun only one of the Prince's planets generates Light: the lit planet with the least Health under the Moon, and the one with the most under the Sun.
-Health is read before the turn resolves, and planets tied for least or most all count.
+The Moon and Sun compare the Prince's lit, fielded planets before the turn.
+All planets tied for the relevant extreme qualify.
+Saturn alone ignores the net change and counts each combustion once.
 
-Per turn, the resolution is read as **beats** — the direct hit and each propagation hop, with a combust marker wherever a hit combusts a planet — and `lightGain` is the sum of the beats the ruler admits.
-The projection preview produces the same beats, so a previewed Light and an awarded one are one function.
-The run's `light` accumulates `lightGain`.
-
-Applied-magnitude rules pay the actual magnitude after clamping, not the attempted magnitude.
-A hit that causes combustion remains an applied-effect beat and also emits a separate combust marker.
-Only Saturn admits the marker, and Saturn pays the target's max Health rather than the hit magnitude.
-
-Under Venus only real reductions count — healing a planet already at zero tension scores nothing — so each turn is a two-beat: Damage to set up, Heal to cash.
-Under Mars the two-beat inverts.
-Mercury and Jupiter instead ask whether each effect runs contrary to or in accord with the Other's announced action.
-The [encounter screen](../presentation/screens.md#37-chrome) shows the rule throughout the encounter.
+The [encounter screen](../presentation/screens.md#37-chrome) and the resolver use the same scorer in `client/src/game/score.ts`.
+The turn log records the award in `lightGain` and the run adds it to `light`.
 On return to the map, the visited node takes the ruler's colour.
 
-Venus and Mars partition effects on the Other's chart by absolute polarity.
-Mercury and Jupiter partition them by polarity relative to the Other's announced action.
-The Moon and the Sun divide them by which of the Prince's planets acts.
 Within the unlocked rotation every planet is equally likely to rule (§11.1).
 Before Mercury unlocks, every relational encounter is necessarily Moon-ruled.
 

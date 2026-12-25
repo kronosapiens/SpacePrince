@@ -30,11 +30,11 @@ function woundedChart(opponentSeed: number) {
 }
 
 it("distinguishes Damage, immediate Light and keeping planets lit", () => {
-  const choose = woundedChart(19);
-  // Venus keeps seven lit and earns 42 Light by healing or 30 by attacking.
-  // Mars earns 48 but costs one planet.
+  const choose = woundedChart(0);
+  // Venus keeps seven lit and earns 43 Light by healing or zero by attacking.
+  // Mercury earns 46 by healing but costs one planet.
   expect(choose("aggressive")).toEqual({ planet: "Venus", verb: "Affliction" });
-  expect(choose("greedy")).toEqual({ planet: "Mars", verb: "Affliction" });
+  expect(choose("greedy")).toEqual({ planet: "Mercury", verb: "Testimony" });
   expect(choose("cautious")).toEqual({ planet: "Venus", verb: "Testimony" });
 });
 

@@ -36,12 +36,15 @@ import { CROSSING } from "./crossing";
  *      planet; {amount} the amount of its move
  *    encounter.verb.actions — {own} the player's chosen planet; {planet}
  *    encounter.verb.rulerTurn — {planets} the player's planets that generate
- *      Light this turn (the Moon's and the Sun's sentences); {yours} the
- *      action that generates Light (the rest)
+ *      Light this turn (the Moon's and the Sun's sentences); {effect} the
+ *      effect that must outweigh the other (Mars, Venus, Mercury, Jupiter)
  *  `rulerTurn` is the sentence that follows the ruling planet's note, one per
  *  ruler: what its rule asks for this turn. The 30 words cover the note with
  *  any one of them.
  *  Variants are separate entries, never a conditional inside a string. */
+
+const NET_EFFECT = "Damage and Healing offset each other across their chart. Earn the difference if {effect} is greater this turn.";
+const EITHER_EFFECT = "Use {planets} to earn the difference between total Damage and Healing in either direction.";
 
 export const GUIDE_COPY = {
   encounter: {
@@ -76,16 +79,16 @@ export const GUIDE_COPY = {
       },
       ruler: {
         label: "The ruling planet",
-        body: "This planet rules the encounter and decides what generates Light.",
+        body: "Only changes to the Other's Health earn Light.",
       },
       rulerTurn: {
-        Moon: "This turn, {planets} does, with any action.",
-        Sun: "This turn, {planets} does, with any action.",
-        Mercury: "This turn, {yours} does, from any planet.",
-        Venus: "This encounter, Heal does, from any planet.",
-        Mars: "This encounter, Damage does, from any planet.",
-        Jupiter: "This turn, {yours} does, from any planet.",
-        Saturn: "This encounter, you gain Light each time one of their planets goes dark.",
+        Moon: EITHER_EFFECT,
+        Sun: EITHER_EFFECT,
+        Mercury: NET_EFFECT,
+        Venus: NET_EFFECT,
+        Mars: NET_EFFECT,
+        Jupiter: NET_EFFECT,
+        Saturn: "Each time one of their planets goes dark, you gain its max Health in Light.",
       } satisfies Record<PlanetName, string>,
     },
   },
