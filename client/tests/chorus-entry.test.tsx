@@ -9,7 +9,7 @@ import { eligibleNext } from "@/game/map-gen";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { randomSeed } from "@/game/rng";
 import { loadPrince, savePrince } from "@/state/prince";
-import { saveDevSettings } from "@/state/settings";
+import { loadDevSettings, saveDevSettings } from "@/state/settings";
 import { TIMINGS } from "@/svg/timings";
 import { resetTuning, setTuning } from "@/svg/tuning";
 import { CHORUS, chorusRuler } from "@/copy/chorus";
@@ -39,8 +39,8 @@ beforeEach(() => {
   root = createRoot(container);
 });
 afterEach(() => {
-  resetTuning();
   act(() => root.unmount());
+  resetTuning();
   container.remove();
   localStorage.clear();
   vi.clearAllTimers();
@@ -61,7 +61,7 @@ function current() { return loadPrince()!.runs.at(-1)!; }
 function setup(kind: "relational" | "narrative", prince = createStubPrince(), seed = 42) {
   const run = beginRun(seed);
   const nodeId = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
-  run.map.rolledNodes[nodeId] = kind === "relational" ? { kind, opponentSeed: 99 } : { kind, house: 4 };
+  run.map.rolledNodes[nodeId] = { kind };
   prince.runs = [run];
   return { prince, run, nodeId };
 }
@@ -223,7 +223,7 @@ describe("chorus entry", () => {
   it("keeps the Twelfth House gain and dark planet after returning to the map and reloading", () => {
     const { prince, run, nodeId } = setup("narrative", createStubPrince({ numRelationalEncounters: 1 }));
     run.mapsCompleted = 1;
-    run.map.rolledNodes[nodeId] = { kind: "narrative", house: 12 };
+    saveDevSettings({ ...loadDevSettings(), forceNarrativeHouse: 12 });
     const max = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve;
     run.state.Moon.tension = max - 1;
     mount(prince);

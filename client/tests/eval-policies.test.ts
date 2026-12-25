@@ -36,18 +36,18 @@ describe("strategic policies", () => {
       expect(estimates(hidden)).toEqual(estimates(run));
       expect(policy.route(context(prince, policy), hidden, nodeIds)).toBe(policy.route(context(prince, policy), run, nodeIds));
     }
-    // Other's live opening keys on the visible opponent seed, so only sampled arrivals vary it.
-    const openings = new Set<string>();
+    // Each forecast samples a fresh Other on arrival.
+    const others = new Set<string>();
     const recorder: Policy = {
       ...survivalPolicy,
       relational: (play, r, actions) => {
         const enc = r.encounter as RelationalEncounter;
-        if (enc.turnIndex === 0) openings.add(JSON.stringify([enc.sequence[0], enc.opponentActions[0]]));
+        if (enc.turnIndex === 0) others.add(enc.opponentChart.id);
         return survivalPolicy.relational(play, r, actions);
       },
     };
     forecast(context(prince, recorder), run, relationalId);
-    expect(openings.size).toBeGreaterThan(1);
+    expect(others.size).toBeGreaterThan(1);
   });
 
   it("forecasts without touching the live run or the strategy's own stream", () => {
@@ -113,18 +113,11 @@ describe("strategic policies", () => {
   });
 
   it("routes by forecasting each candidate's encounter", () => {
-    // Every house on this map is the Fourth, with the same training options.
-    const useHome = (r: Run): Run => {
-      for (const [id, content] of Object.entries(r.map.rolledNodes)) {
-        if (content.kind === "narrative") r.map.rolledNodes[id] = { kind: "narrative", house: 4 };
-      }
-      return r;
-    };
     const resolve = (p: PlanetName) => getEffectiveStatsFromPlacement(prince.chart.planets[p]).resolve;
     const at = (mapsCompleted: number, tension: (p: PlanetName) => number): Run => {
       const r = { ...beginRun(133), mapsCompleted };
       for (const p of PLANETS) r.state[p].tension = tension(p);
-      return useHome(r);
+      return r;
     };
     const clean = at(0, () => 0);
     const ids = eligibleNext(clean.map.graph, clean.map.currentNodeId, clean.map.visitedNodeIds);
@@ -136,14 +129,13 @@ describe("strategic policies", () => {
     const spent = at(2, (p) => resolve(p) - (p === "Moon" ? 1 : 0));
     expect(route(survivalPolicy, spent)).toBe("3C");
     expect(route(lightPolicy, spent)).toBe("3C");
-    // With no tension every candidate is survived. The house changes nothing,
-    // which survival prefers; it generates no Light, so Light takes the
-    // Venus-ruled encounter at 2L.
+    // A full chart survives every candidate. The house is safe, while
+    // the first relational node offers the most Light in the forecast.
     expect(route(survivalPolicy, clean)).toBe("3C");
     expect(route(lightPolicy, clean)).toBe("2L");
 
     // Two scenes forecast alike; survival takes the one nearer the map's exit.
-    const tied = useHome(beginRun(37));
+    const tied = beginRun(37);
     const estimate = (id: string) => forecast(context(prince, survivalPolicy), tied, id);
     expect(estimate("2R")).toEqual(estimate("3C"));
     expect(survivalPolicy.route(context(prince, survivalPolicy), tied, ["3C", "2R"])).toBe("3C");

@@ -157,10 +157,10 @@ export interface MapGraph {
   edges: MapEdge[];
 }
 
+/** The map fixes the kind. The house or Other is recorded on arrival. */
 export type NodeContent =
-  /** `ruler` is the ruler the encounter started under, absent until the node is entered. */
-  | { kind: "relational"; opponentSeed: number; ruler?: PlanetName }
-  | { kind: "narrative"; house: number };
+  | { kind: "relational"; opponentSeed?: number; ruler?: PlanetName }
+  | { kind: "narrative"; house?: number };
 
 export interface NodeOutcome {
   nodeId: string;

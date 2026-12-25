@@ -3,7 +3,8 @@ import { NEUTRAL } from "@/svg/palette";
 import { useTuning } from "@/svg/tuning";
 
 interface HouseCoinProps {
-  house: number;
+  /** The outline gains its colour and numeral on arrival. */
+  house?: number;
   color: string;
   opacity?: number;
   fillOpacity?: number;
@@ -17,10 +18,10 @@ export function HouseCoin({ house, color, opacity = 1, fillOpacity = opacity, st
   return (
     <>
       <circle r={NODE_R} data-guide={guideId}
-        fill={color} fillOpacity={fillOpacity}
+        fill={house ? color : NEUTRAL.void} fillOpacity={house ? fillOpacity : 1}
         stroke={color} strokeOpacity={opacity} strokeWidth={strokeWidth} />
       {/* The first circle sits straight up, so any count stays upright. */}
-      <g fill="none" stroke={NEUTRAL.void} strokeOpacity={opacity}
+      <g fill="none" stroke={house ? NEUTRAL.void : color} strokeOpacity={opacity}
         strokeWidth={houseVesicaStroke} style={{ pointerEvents: "none" }}>
         {Array.from({ length: count }, (_, i) => {
           const angle = (i / count) * 2 * Math.PI;
@@ -28,12 +29,12 @@ export function HouseCoin({ house, color, opacity = 1, fillOpacity = opacity, st
             cx={offset * Math.sin(angle)} cy={-offset * Math.cos(angle)} />;
         })}
       </g>
-      <text textAnchor="middle" dominantBaseline="central"
+      {house && <text textAnchor="middle" dominantBaseline="central"
         fontSize={HOUSE_NUMERAL.size} fill={NEUTRAL.void} fillOpacity={opacity}
         fontFamily="'Cormorant Garamond', Garamond, serif" fontWeight={700}
         style={{ pointerEvents: "none", userSelect: "none" }}>
         {romanHouse(house)}
-      </text>
+      </text>}
     </>
   );
 }

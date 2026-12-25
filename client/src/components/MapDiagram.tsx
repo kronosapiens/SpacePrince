@@ -1,10 +1,9 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
 import { layoutNodes, eligibleNext, ROOT_NODE_ID, TERMINAL_NODE_ID } from "@/game/map-gen";
-import { nodeRuler } from "@/game/map-content";
 import { MAP_COPY } from "@/copy/map";
 import { HOUSES } from "@/data/houses";
-import { HouseCoin, romanHouse } from "@/components/HouseCoin";
+import { HouseCoin } from "@/components/HouseCoin";
 import { MapNodeCard, MapNodeCardSlot } from "@/components/MapNodeCard";
 import { NEUTRAL, PLANET_PRIMARY } from "@/svg/palette";
 import { LOT_STYLE, MAP_PADDING, NODE_GLOW, NODE_R, NODE_RING } from "@/svg/map-style";
@@ -13,8 +12,6 @@ import type { MapState, PlanetName } from "@/game/types";
 
 interface MapDiagramProps {
   map: MapState;
-  /** The planets the Prince shown has unlocked; they set an unentered encounter's ruler. */
-  unlockedPlanets: PlanetName[];
   /** A reachable node was activated; its owner pins or unpins the node's card.
    *  Omitted on a passive map. */
   onSelectNode?: (nodeId: string) => void;
@@ -42,7 +39,15 @@ const TIER = {
   background: { opacity: 0.6,  stroke: 1.3 }, // distant — content visible but faint
 } as const;
 
-export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = null, onEnterNode, style, bottomUp = true }: MapDiagramProps) {
+/** Older maps may have identities stored even at unvisited nodes and The Crossing. */
+export function mapNodeRuler(map: MapState, id: string): PlanetName | null {
+  if (id === TERMINAL_NODE_ID || !map.visitedNodeIds.includes(id)) return null;
+  const node = map.rolledNodes[id];
+  if (node?.kind === "relational") return node.ruler ?? null;
+  return node?.house ? HOUSES[node.house - 1]!.ruler : null;
+}
+
+export function MapDiagram({ map, onSelectNode, pinnedNodeId = null, onEnterNode, style, bottomUp = true }: MapDiagramProps) {
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [focusedNodeId, setFocusedNodeId] = useState<string | null>(null);
   const indicatedNodeId = onSelectNode ? hoveredNodeId ?? focusedNodeId : null;
@@ -60,7 +65,6 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
     () => new Set(eligibleNext(map.graph, map.currentNodeId, map.visitedNodeIds)),
     [map.graph, map.currentNodeId, map.visitedNodeIds],
   );
-  const visited = useMemo(() => new Set(map.visitedNodeIds), [map.visitedNodeIds]);
   const traversedEdges = useMemo(() => {
     const edges = new Set<string>();
     for (let i = 0; i < map.visitedNodeIds.length - 1; i++) {
@@ -80,15 +84,10 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
 
   // The Crossing is fixed, even on maps saved with a roll at the last node.
   const contentAt = (id: string) => id === TERMINAL_NODE_ID ? { kind: "crossing" } as const : map.rolledNodes[id];
-  const ruler = (id: string): PlanetName | null => {
-    const c = contentAt(id);
-    if (!c || c.kind === "crossing") return null;
-    return c.kind === "narrative" ? HOUSES[c.house - 1]!.ruler : nodeRuler(c, unlockedPlanets);
-  };
 
   const nodeColor = (id: string) => {
     if (id === ROOT_NODE_ID || id === TERMINAL_NODE_ID) return NEUTRAL.gold;
-    const r = ruler(id);
+    const r = mapNodeRuler(map, id);
     return r ? PLANET_PRIMARY[r] : NEUTRAL.bone;
   };
 
@@ -154,15 +153,11 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
     const content = contentAt(n.id);
     const isCurrent = n.id === map.currentNodeId;
     const isEligible = eligible.has(n.id);
-    const isTraversed = visited.has(n.id) && !isCurrent;
+    const visited = map.visitedNodeIds.includes(n.id);
+    const isTraversed = visited && !isCurrent;
     const isDistant = !isCurrent && !isEligible && !isTraversed;
-    const r = ruler(n.id);
     const color = nodeColor(n.id);
-    const isNarrative = content?.kind === "narrative";
-    const isRelational = content?.kind === "relational";
     const isCrossing = content?.kind === "crossing";
-    const label = isCrossing ? MAP_COPY.kind.crossing
-      : isNarrative ? `House ${romanHouse(content.house)}` : `${r ?? "Planet"} encounter`;
     const selectNode = onSelectNode && isEligible
       ? () => onSelectNode(n.id)
       : undefined;
@@ -170,10 +165,6 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
     const isIndicated = isClickable &&
       (indicatedNodeId === n.id || focusedNodeId === n.id || pinnedId === n.id);
 
-    // Content opacity by temporal tier. The whole map's content renders from
-    // the start — a map's fate is fixed at creation (VRF seed onchain), so
-    // hiding it would misstate what the player can actually know. The tiers
-    // grade attention, not information: distance reads faint, not blank.
     // A reachable node comes up to full while it is hovered, focused or pinned.
     const op = isIndicated ? 1
       : isEligible ? TIER.eligible.opacity
@@ -204,7 +195,7 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
         transform={`translate(${n.x}, ${n.y})`}
         role={isClickable ? "button" : undefined}
         tabIndex={isClickable ? 0 : undefined}
-        aria-label={isClickable ? label : undefined}
+        aria-label={isClickable && content ? MAP_COPY.kind[content.kind] : undefined}
         aria-pressed={isClickable ? pinnedId === n.id : undefined}
         onClick={selectNode ? (e) => { e.stopPropagation(); selectNode(); } : undefined}
         onKeyDown={selectNode ? (e) => {
@@ -238,22 +229,20 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
             <circle r={NODE_GLOW.radius} fill={`url(#m2-halo-${n.id})`}
               className={isIndicated ? undefined : "anim-invite-glow"}
               style={{ opacity: isIndicated ? 1 : undefined, pointerEvents: "none" }} />
-            {/* Mist is affordance, as on a planet; the node and its glow carry
-                the ruler's colour. `color` sets the ring's own glow. */}
             <circle r={NODE_RING.r} fill="none" stroke={NEUTRAL.mist} strokeWidth={NODE_RING.stroke}
               className={isIndicated ? "invite-ring" : "invite-ring anim-invite-ring"}
               style={{ color: NEUTRAL.mist, opacity: isIndicated ? 1 : undefined, pointerEvents: "none" }} />
           </>
         )}
-        {isNarrative ? (
-          <HouseCoin house={content.house} color={color} opacity={op}
+        {content?.kind === "narrative" ? (
+          <HouseCoin house={visited ? content.house : undefined} color={color} opacity={op}
             fillOpacity={isCurrent ? 0.98 : op} strokeWidth={strokeWidth}
             guideId={`node-${n.id}`} />
         ) : (
           <circle r={NODE_R}
             data-guide={`node-${n.id}`}
-            fill={isLot ? color : "transparent"}
-            fillOpacity={op}
+            fill={isLot ? color : NEUTRAL.void}
+            fillOpacity={isLot ? op : 1}
             stroke={color}
             strokeOpacity={op}
             strokeWidth={strokeWidth} />
@@ -275,26 +264,19 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
             )}
           </g>
         )}
-        {isRelational && (() => {
-          const fillOp = isCurrent ? 0.85 : op * 0.78;
-          return (
-            <g style={{ pointerEvents: "none" }}>
-              {ENCOUNTER_TRIANGLES.map((points, i) => (
-                <polygon key={i} points={points}
-                  fill={color} fillOpacity={fillOp}
-                  stroke={color} strokeOpacity={op}
-                  strokeWidth={1} strokeLinejoin="round" />
-              ))}
-            </g>
-          );
-        })()}
+        {content?.kind === "relational" && (
+          <g pointerEvents="none" fill={visited ? color : "none"} fillOpacity={isCurrent ? 0.85 : op * 0.78}
+            stroke={color} strokeOpacity={op} strokeLinejoin="round">
+            {ENCOUNTER_TRIANGLES.map((points, i) => <polygon key={i} points={points} />)}
+          </g>
+        )}
       </g>
     );
   });
 
   // The card of the pinned node, or else of the one under the pointer or focus.
   const cardNode = positioned.find((n) => n.id === (pinnedId ?? indicatedNodeId) && eligible.has(n.id));
-  const cardContent = cardNode && contentAt(cardNode.id);
+  const cardKind = cardNode && contentAt(cardNode.id)?.kind;
 
   return (
     <svg
@@ -309,15 +291,12 @@ export function MapDiagram({ map, unlockedPlanets, onSelectNode, pinnedNodeId = 
       <defs>{edgeDefs}{haloDefs}</defs>
       {edgeEls}
       {nodeEls}
-      {onSelectNode && positioned.map((n) => {
-        const content = contentAt(n.id);
-        return eligible.has(n.id) && content ? <MapNodeCardSlot key={`slot-${n.id}`} node={n} content={content} /> : null;
-      })}
-      {cardNode && cardContent && (
+      {onSelectNode && positioned.map((n) =>
+        eligible.has(n.id) && <MapNodeCardSlot key={`slot-${n.id}`} node={n} />)}
+      {cardNode && cardKind && (
         <MapNodeCard
           node={cardNode}
-          content={cardContent}
-          ruler={ruler(cardNode.id)}
+          kind={cardKind}
           color={nodeColor(cardNode.id)}
           onEnter={onEnterNode && pinnedId === cardNode.id ? () => onEnterNode(cardNode.id) : undefined}
         />

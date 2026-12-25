@@ -8,6 +8,7 @@ import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { eligibleNext } from "@/game/map-gen";
 import { beginRun } from "@/game/run";
 import { loadPrince, savePrince } from "@/state/prince";
+import { loadDevSettings, saveDevSettings } from "@/state/settings";
 import { createStubPrince } from "./fixtures";
 import { GameTest } from "./game-layout";
 import { RESOLVE_ARC_R } from "@/svg/viewbox";
@@ -73,8 +74,8 @@ describe("shared player chart", () => {
     const run = beginRun(42);
     const relationalNode = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
     const narrativeNode = eligibleNext(run.map.graph, relationalNode, [...run.map.visitedNodeIds, relationalNode])[0]!;
-    run.map.rolledNodes[relationalNode] = { kind: "relational", opponentSeed: 99 };
-    run.map.rolledNodes[narrativeNode] = { kind: "narrative", house: 2 };
+    run.map.rolledNodes[relationalNode] = { kind: "relational" };
+    run.map.rolledNodes[narrativeNode] = { kind: "narrative" };
     prince.runs = [run];
     savePrince(prince);
     act(() => root.render(<GameTest path="/play" />));
@@ -120,6 +121,7 @@ describe("shared player chart", () => {
     expect(afterRelational.runs[0]!.map.outcomes[relationalNode]?.kind).toBe("relational");
     expect(afterRelational.numRelationalEncounters).toBe(prince.numRelationalEncounters + 1);
 
+    saveDevSettings({ ...loadDevSettings(), forceNarrativeHouse: 2 });
     click(`[data-guide="node-${narrativeNode}"]`);
     click(".map-node-card .ps-action");
     expectStableChart();
@@ -178,7 +180,7 @@ describe("map guide", () => {
     const prince = createStubPrince();
     const run = beginRun(42);
     const node = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
-    run.map.rolledNodes[node] = { kind: "narrative", house: 4 };
+    run.map.rolledNodes[node] = { kind: "narrative" };
     prince.runs = [run];
     savePrince(prince);
     act(() => root.render(<GameTest path="/play" />));

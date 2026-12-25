@@ -202,9 +202,9 @@ They never compete.
 The screen receives an ambient tint in one planet's primary color, a full-canvas radial gradient composited over `Void`, not under it.
 The tint is the place, not the event: it belongs to whichever planet owns the surface, and it does not follow the turn.
 
-- **Encounter, relational and narrative alike:** the encounter's **ruler** ([mechanics.md §11](../mechanics/mechanics.md#11-encounter--map--run-flow)) — the planet whose colour the node carried on the map and whose theme the score plays.
+- **Encounter, relational and narrative alike:** the encounter's **ruler** ([mechanics.md §11](../mechanics/mechanics.md#11-encounter--map--run-flow)) supplies the colour and the theme.
   The other's acting planet is not repeated here; the sentence, the corona and the resolution flashes already carry it ([screens.md §3.7](screens.md#37-chrome)).
-- **Map:** the ruler of the node the player stands on, so walking into an encounter continues the light.
+- **Map:** the ruler of the node the player stands on, so the encounter's tint carries back to the map.
 - **Title:** neutral.
 
 The opacity and the shift between tints live in `tokens.css` and `motion.css`; the shift is slow enough to feel like the light changing in a room.
@@ -461,7 +461,7 @@ Occasionally the generation produces something very close to the actual Sephirot
 
 - Nodes are circles at planet-glyph proportions, drawn at Regular weight.
 - Edges are Light weight at rest, Medium when traversed, Hairline when out of reach.
-- Node fills are the ruling planet's primary color at low saturation; rim is the same color at full saturation.
+- Encounter nodes start as bone outlines and take their ruler's primary color on arrival.
 - The map is centered and never fills its container — at least 15% of the container's width is margin on each side.
 - The pattern's symmetry (or asymmetry) is preserved by the rendering.
   We do not "compose" the layout post-generation.

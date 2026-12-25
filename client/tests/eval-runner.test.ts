@@ -20,21 +20,25 @@ const trial = (chartSeed: number, gameSeed: number, strategySeed = 0, strategy: 
 const strategic = (["survival", "light"] as const).map((s) => runTrial(trial(3, 7, 0, s)));
 const batch = [1, 2, 3, 4, 5].flatMap((c) => [1, 2, 3, 4, 5].map((g) => runTrial(trial(c, g))));
 const completion = runTrial(trial(1, 2, 0, "survival"));
-const progression = runTrial(trial(1, 1), undefined, { startingLifetimeRelationalEncounterCount: 0 });
+const progression = runTrial(trial(1, 2), undefined, { startingLifetimeRelationalEncounterCount: 0 });
 
 describe("seeded runner", () => {
-  it("opens a first run on the fixed first map", () => {
+  it("opens on the fixed first map and unlocks the Sun just before the first Crossing", () => {
     expect(progression.steps[0]).toMatchObject({ kind: "boundary", map: 1, seed: FIRST_MAP_SEED });
+    const crossing = progression.steps.findIndex((s) => s.kind === "crossing" && s.map === 1);
+    expect(progression.steps[crossing - 1]).toMatchObject({
+      kind: "unlock", planet: "Sun", lifetimeRelationalEncounterCount: 4,
+    });
   });
 
   it("records fortunate planets on arrival at both kinds of encounter", () => {
     const entries = progression.steps.filter((s) => s.kind === "enter");
-    expect(entries[3]).toMatchObject({ encounter: "narrative", fortunate: ["Mercury"] });
-    expect(entries[4]).toMatchObject({ encounter: "relational", fortunate: ["Moon"] });
+    expect(entries[1]).toMatchObject({ encounter: "relational", fortunate: ["Mercury"] });
+    expect(entries[2]).toMatchObject({ encounter: "narrative", fortunate: ["Moon", "Mercury"] });
   });
 
   it("keeps a mark earned before the last turn of an encounter", () => {
-    const { steps, summary } = runTrial(trial(1, 12));
+    const { steps, summary } = runTrial(trial(1, 2));
     const heal = steps.findIndex((s) =>
       s.kind === "turn" && s.verb === "Testimony" && s.opponentDelta > 0 && s.opponentCombusts.length > 0,
     );
@@ -56,7 +60,7 @@ describe("seeded runner", () => {
   });
 
   it("keeps the run alive when a new planet unlocks after the last lit planet falls", () => {
-    const { steps } = runTrial(trial(1, 251), undefined, { startingLifetimeRelationalEncounterCount: 1 });
+    const { steps } = runTrial(trial(1, 11), undefined, { startingLifetimeRelationalEncounterCount: 1 });
     const [house, entered, turn, unlocked, next] = steps.slice(2);
     expect(house).toMatchObject({ kind: "narrative", combusts: ["Mercury"] });
     expect(entered).toMatchObject({ kind: "enter", encounter: "relational", lifetimeRelationalEncounterCount: 1 });

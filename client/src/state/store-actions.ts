@@ -2,9 +2,8 @@ import { useCallback } from "react";
 import { useActiveRun, usePrince, usePrinceDispatch } from "./PrinceStore";
 import { resolveTurn, type TurnResult } from "@/game/turn";
 import { beginRun, enterNode, FIRST_MAP_SEED, isOver, rolloverMap as rolloverMapFn } from "@/game/run";
-import { hashString, mulberry32, randomSeed } from "@/game/rng";
+import { randomSeed } from "@/game/rng";
 import { loadDevSettings } from "./settings";
-import { rollNodeContent } from "@/game/map-content";
 import { TERMINAL_NODE_ID } from "@/game/map-gen";
 import type { Chart, PlanetName, Polarity, Run } from "@/game/types";
 
@@ -38,21 +37,14 @@ export function useEnterNode() {
     if (!prince || !run || run.encounter || isOver(run, prince.chart, prince.numRelationalEncounters)) return;
     const crossing = nodeId === TERMINAL_NODE_ID;
     const settings = loadDevSettings();
-    let nextRun = run;
-    if (!crossing && (settings.forceRelational || settings.forceNarrativeHouse)) {
-      const content = rollNodeContent({
-        rng: mulberry32(hashString(`${run.map.seed}_${nodeId}`)),
-        forceNarrativeHouse: settings.forceNarrativeHouse,
-        forceRelational: settings.forceRelational,
-      });
-      nextRun = { ...run, map: { ...run.map, rolledNodes: { ...run.map.rolledNodes, [nodeId]: content } } };
-    }
-    nextRun = enterNode({
-      run: nextRun,
+    const nextRun = enterNode({
+      run,
       chart: prince.chart,
       nodeId,
       lifetimeRelationalEncounterCount: prince.numRelationalEncounters,
       devUnlockAll: settings.unlockAll,
+      forceNarrativeHouse: settings.forceNarrativeHouse,
+      forceRelational: settings.forceRelational,
       encounterIdSeed: crossing ? undefined : randomSeed(),
     });
     dispatch({ kind: "commitRun", run: nextRun });

@@ -75,8 +75,9 @@ Dev settings (`state/settings.ts`, key `sp:settings:v1`) are small and toggle-sh
 ### Planetary chorus at encounter entry
 
 `useEnterNode` applies development overrides, samples a fresh entry seed, and commits the initialized encounter through `enterNode`.
-That seed selects the narrative scene or the Other's opening move.
-The map fixes the houses, rulers and assigned Other.
+The map seed fixes the layout and encounter types.
+The entry seed selects the house and scene or the ruler, Other and opening move, alongside the player's Fortune rolls.
+The map records each visit so its color survives a reload or a new planet unlocking.
 The player carries current Health into each encounter and the Other starts at half of its maximum Health after map bonuses.
 Tests and forecasts can inject an entry seed, while seeded evaluation retains its deterministic default draws.
 The catalogue in `copy/chorus.ts` imports the seven canonical YAML files under `docs/research/chorus/` through `@rollup/plugin-yaml` in both Vite and Vitest.
@@ -124,7 +125,7 @@ Key modules:
 - `narrative.ts` determines legal selections, adjusts Health costs and resolves house exchanges
 - `run.ts`: `beginRun`, map rollover, `isOver`
 - `chart.ts` / `aspects.ts`: chart construction, the run chart with gains, aspect lookup
-- `map-gen.ts` / `map-content.ts`: the Sephirot graph and per-node content rolls
+- `map-gen.ts` / `map-content.ts`: the Sephirot graph, encounter types and arrival draws
 - `unlocks.ts`: the Macrobian threshold ladder
 - `light-scale.ts`: star radius and opacity from Light
 

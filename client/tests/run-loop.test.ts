@@ -5,12 +5,12 @@ import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { relationalTurnRng, resolveTurn } from "@/game/turn";
 import { beginRelationalEncounter, encounterRuler, rollOpponentTurns } from "@/game/encounter";
-import { hashString, mulberry32 } from "@/game/rng";
+import { mulberry32 } from "@/game/rng";
 import { unlockedPlanets } from "@/game/unlocks";
-import { nodeRuler, rollNodeContent, seedRuler } from "@/game/map-content";
+import { rollNodeContent, seedRuler } from "@/game/map-content";
 import { eligibleNext, ROOT_NODE_ID, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { PLANETS } from "@/game/data";
-import { getScenario, pickScenario } from "@/data/narrative-scenarios";
+import { getScenario } from "@/data/narrative-scenarios";
 import type { RelationalEncounter, NarrativeEncounter, NodeContent, Run, PlanetName } from "@/game/types";
 import { createStubPrince } from "./fixtures";
 
@@ -39,76 +39,36 @@ describe("Run loop integration", () => {
   });
 
   it("gives ordinary nodes 24 chances in 60 of a house and 36 of a relational encounter", () => {
-    const draws = Array.from({ length: 60 }, (_, roll) => rollNodeContent({ rng: () => roll / 60 }));
+    const draws = Array.from({ length: 60 }, (_, roll) => rollNodeContent(() => roll / 60));
     expect(draws.filter((node) => node.kind === "narrative")).toHaveLength(24);
     expect(draws.filter((node) => node.kind === "relational")).toHaveLength(36);
   });
 
-  it("a new map pre-rolls encounters only between the entry and The Crossing", () => {
+  it("a new map rolls only the encounter kind between the entry and The Crossing", () => {
     const map = newMapState(123);
     for (const node of map.graph.nodes) {
       if (node.id === ROOT_NODE_ID || node.id === TERMINAL_NODE_ID) {
         expect(map.rolledNodes[node.id]).toBeUndefined();
       } else {
-        expect(map.rolledNodes[node.id]).toBeDefined();
+        expect(map.rolledNodes[node.id]).toEqual({ kind: expect.stringMatching(/^(narrative|relational)$/) });
       }
     }
     expect(newMapState(123).rolledNodes).toEqual(map.rolledNodes);
   });
 
-  it("the first map puts the Moon, Mercury and Venus on every route to The Crossing", () => {
+  it("opens on a fixed layout with four relational encounters and two optional houses", () => {
     const { graph, rolledNodes } = newMapState(FIRST_MAP_SEED);
-    expect(graph.pattern).toEqual([1, 1, 1, 2, 2, 1, 1]);
-    // Encounter n starts with n relational encounters completed; house scenes do not count.
-    expect(["2C", "3C", "6C"].map((id, completed) => {
-      const content = rolledNodes[id]!;
-      return content.kind === "relational" && seedRuler(content.opponentSeed, unlockedPlanets(completed));
-    })).toEqual(["Moon", "Mercury", "Venus"]);
-    expect(["4L", "4R", "5L", "5R"].map((id) => {
-      const content = rolledNodes[id]!;
-      return content.kind === "narrative" && content.house;
-    })).toEqual([3, 5, 10, 7]);
+    expect(graph.pattern).toEqual([1, 1, 1, 2, 1, 1, 1]);
+    for (const id of ["2C", "3C", "5C", "6C"]) expect(rolledNodes[id]).toEqual({ kind: "relational" });
+    for (const id of ["4L", "4R"]) expect(rolledNodes[id]).toEqual({ kind: "narrative" });
   });
 
-  it("gives every seed an unlocked ruler, which an unlock changes only to the newly unlocked planet", () => {
-    const ladder = [0, 1, 2, 4, 8, 16, 32].map((count) => unlockedPlanets(count));
-    for (let seed = 0; seed < 500; seed++) {
-      const rulers = ladder.map((unlocked) => seedRuler(seed, unlocked));
-      rulers.forEach((ruler, step) => {
-        expect(ladder[step]).toContain(ruler);
-        if (step > 0 && ruler !== rulers[step - 1]) expect(ruler).toBe(ladder[step]!.at(-1));
-      });
-    }
-  });
-
-  it("meets an Other whose ruler is the one the map showed for the node", () => {
+  it("draws rulers from the unlocked roster, including every planet in that roster", () => {
     for (const count of [0, 1, 2, 4, 8, 16, 32]) {
-      const prince = createStubPrince({ numRelationalEncounters: count });
-      const run = beginRun(1_000 + count);
-      const relationalNodes = Object.entries(run.map.rolledNodes).filter(([, content]) => content.kind === "relational");
-      expect(relationalNodes.length).toBeGreaterThan(0);
-      for (const [nodeId, content] of relationalNodes) {
-        if (content.kind !== "relational") continue;
-        const entered = enterNode({ run, chart: prince.chart, nodeId, lifetimeRelationalEncounterCount: count });
-        expect(encounterRuler(entered.encounter as RelationalEncounter)).toBe(nodeRuler(content, unlockedPlanets(count)));
-      }
+      const roster = unlockedPlanets(count);
+      const rulers = Array.from({ length: 100 }, (_, seed) => seedRuler(seed, roster));
+      expect(new Set(rulers)).toEqual(new Set(roster));
     }
-  });
-
-  it("keeps the ruler a node started under after a later unlock", () => {
-    const atEntry = unlockedPlanets(0);
-    // A seed whose ruler differs between the planets unlocked at entry and all seven.
-    const opponentSeed = Array.from({ length: 20 }, (_, seed) => seed).find(
-      (seed) => seedRuler(seed, atEntry) !== seedRuler(seed, PLANETS),
-    )!;
-    const prince = createStubPrince({ numRelationalEncounters: 0 });
-    const run = beginRun(42);
-    const nodeId = Object.keys(run.map.rolledNodes)[0]!;
-    run.map.rolledNodes[nodeId] = { kind: "relational", opponentSeed };
-    const entered = enterNode({ run, chart: prince.chart, nodeId, lifetimeRelationalEncounterCount: 0 });
-    const content = entered.map.rolledNodes[nodeId]!;
-    if (content.kind !== "relational") throw new Error("Expected relational");
-    expect(nodeRuler(content, PLANETS)).toBe(seedRuler(opponentSeed, atEntry));
   });
 
   it("eligibleNext returns 1-edge neighbors at layer ≥ current, never backward", () => {
@@ -231,72 +191,42 @@ describe("Shared run transitions", () => {
   const enter = (r: Run, nodeId: string, encounterIdSeed?: number) =>
     enterNode({ run: r, chart: prince.chart, nodeId, lifetimeRelationalEncounterCount: prince.numRelationalEncounters, encounterIdSeed });
 
-  it("entering a node marks it visited and retains deterministic default draws", () => {
-    const relationalId = nodeOf("relational");
-    const { opponentSeed } = run.map.rolledNodes[relationalId] as { opponentSeed: number };
-    const relational = enter(run, relationalId);
-    expect(relational.map.currentNodeId).toBe(relationalId);
-    expect(relational.map.visitedNodeIds).toEqual([...run.map.visitedNodeIds, relationalId]);
-    expect(relational.encounter).toEqual({
-      ...beginRelationalEncounter({ run, opponentSeed, lifetimeRelationalEncounterCount: prince.numRelationalEncounters }),
-      fortunate: ["Saturn"],
-    });
-
-    // Check every narrative node of a few runs against its actual house sign.
-    for (const r of [42, 43, 44].map((seed) => beginRun(seed))) {
-      for (const [nodeId, content] of Object.entries(r.map.rolledNodes)) {
-        if (content.kind !== "narrative") continue;
-        const { house } = content;
-        const { scenarioId } = pickScenario(house, houseSign(prince.chart, house), [], mulberry32(hashString(`${r.id}_${house}_${nodeId}`)));
-        const narrative = enter(r, nodeId);
-        expect(narrative.encounter).toMatchObject({ kind: "narrative", house, scenarioId });
-        expect(narrative.seenScenarioIds).toEqual([scenarioId]);
-      }
-    }
-  });
-
-  it("entry seeds vary openings independently of map content and later-turn draws", () => {
-    const before = structuredClone(run);
-    // Forecasts and deterministic callers can supply the same opening independently of run identity.
-    const other: Run = { ...run, id: "run_other", seed: run.seed + 1 };
-    const relationalId = nodeOf("relational");
-    const draws = Array.from({ length: 8 }, (_, seed) => enter(run, relationalId, seed));
-    const encounters = draws.map((draw) => draw.encounter as RelationalEncounter);
-    for (const draw of draws) {
-      // Entry leaves every node as rolled, except that the entered node records its ruler.
+  it("draws and records the Other on arrival, replaying the same seed exactly", () => {
+    const nodeId = nodeOf("relational");
+    const draws = [0, 1, 2].map((seed) => enter(run, nodeId, seed));
+    const rulers = draws.map((draw) => {
+      const encounter = draw.encounter as RelationalEncounter;
+      const ruler = encounterRuler(encounter);
+      expect(draw.map.currentNodeId).toBe(nodeId);
+      expect(draw.map.visitedNodeIds).toEqual([...run.map.visitedNodeIds, nodeId]);
       expect(draw.map.rolledNodes).toEqual({
         ...run.map.rolledNodes,
-        [relationalId]: { ...run.map.rolledNodes[relationalId], ruler: encounterRuler(encounters[0]!) },
+        [nodeId]: { kind: "relational", opponentSeed: expect.any(Number), ruler },
       });
-      expect(draw.map.graph).toEqual(run.map.graph);
-      expect(draw.map.seed).toBe(run.map.seed);
-      expect((draw.encounter as RelationalEncounter).opponentChart).toEqual(encounters[0]!.opponentChart);
-    }
-    expect(new Set(encounters.map((enc) => `${enc.sequence[0]}_${enc.opponentActions[0]}`)).size).toBeGreaterThan(1);
-    expect(enter(run, relationalId, 7)).toEqual(draws[7]);
-    expect({ ...enter(other, relationalId, 7).encounter, id: encounters[7]!.id }).toEqual(encounters[7]);
-    const laterDraws = encounters.map((enc) => {
-      const rng = relationalTurnRng(run, { ...enc, turnIndex: 1 });
-      return [rng(), rng(), rng()];
+      return ruler;
     });
-    expect(laterDraws.every((values) => JSON.stringify(values) === JSON.stringify(laterDraws[0]))).toBe(true);
+    expect(new Set(rulers).size).toBeGreaterThan(1);
+    expect(run.map.rolledNodes[nodeId]).toEqual({ kind: "relational" });
+    expect(enter(run, nodeId, 1)).toEqual(draws[1]);
+    expect(enter(run, nodeId)).toEqual(enter(run, nodeId));
+  });
 
-    // A house meets the one scene for its sign, whatever the entry seed or history.
-    const narrativeId = nodeOf("narrative");
-    const scenarios = (r: Run) => [0, 1, 2, 3].map(
-      (seed) => (enter(r, narrativeId, seed).encounter as NarrativeEncounter).scenarioId,
-    );
-    const [scenarioId] = scenarios(run);
-    expect(scenarios(run)).toEqual(Array(4).fill(scenarioId));
-    expect(scenarios({ ...other, seenScenarioIds: [scenarioId!] })).toEqual(scenarios(run));
-    const next = enter(run, narrativeId, 0);
-    const encounter = next.encounter as NarrativeEncounter;
-    expect(getScenario(encounter.scenarioId)).toMatchObject({
-      house: encounter.house, sign: houseSign(prince.chart, encounter.house),
+  it("draws a house on arrival and records the scene for its sign", () => {
+    const nodeId = nodeOf("narrative");
+    const houses = [0, 1, 2].map((seed) => {
+      const draw = enter(run, nodeId, seed);
+      const { house, scenarioId } = draw.encounter as NarrativeEncounter;
+      expect(getScenario(scenarioId)).toMatchObject({ house, sign: houseSign(prince.chart, house) });
+      expect(draw.seenScenarioIds).toEqual([scenarioId]);
+      expect(draw.map.rolledNodes).toEqual({
+        ...run.map.rolledNodes,
+        [nodeId]: { kind: "narrative", house },
+      });
+      return house;
     });
-    expect(next.state).toEqual(run.state);
-    expect(next.map.rolledNodes).toEqual(run.map.rolledNodes);
-    expect(run).toEqual(before);
+    expect(new Set(houses).size).toBeGreaterThan(1);
+    expect(run.map.rolledNodes[nodeId]).toEqual({ kind: "narrative" });
+    expect(enter(run, nodeId, 1).map.rolledNodes[nodeId]).toEqual({ kind: "narrative", house: houses[1] });
   });
 
   it("rolls Fortune at both kinds of encounter for lit, unlocked player planets with their current stats", () => {

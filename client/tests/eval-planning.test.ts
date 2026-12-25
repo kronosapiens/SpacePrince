@@ -143,8 +143,8 @@ describe("planning route controls", () => {
   it("prefers the named encounter kind before shortest distance and falls back when that kind is absent", () => {
     const { run, play } = fixture(61);
     const ids = ["2R", "3C"];
-    run.map.rolledNodes["2R"] = { kind: "relational", opponentSeed: 99 };
-    run.map.rolledNodes["3C"] = { kind: "narrative", house: 4 };
+    run.map.rolledNodes["2R"] = { kind: "relational" };
+    run.map.rolledNodes["3C"] = { kind: "narrative" };
     const noForecast = () => { throw new Error("Simple routes need no forecasts or strategy draws"); };
     const context = { ...play, rng: noForecast, turnRng: noForecast, policy: { route: noForecast, relational: noForecast, narrative: noForecast } };
     for (const name of ["relational-immediate", "relational-two-turn"] as const) {
@@ -152,7 +152,7 @@ describe("planning route controls", () => {
     }
     expect(POLICIES["narrative-immediate"].route(context, run, ids)).toBe("3C");
     expect(POLICIES["relational-immediate"].route(context, run, [TERMINAL_NODE_ID])).toBe(TERMINAL_NODE_ID);
-    run.map.rolledNodes["3C"] = { kind: "relational", opponentSeed: 99 };
+    run.map.rolledNodes["3C"] = { kind: "relational" };
     expect(POLICIES["relational-immediate"].route(context, run, ids)).toBe("3C");
     expect(POLICIES["narrative-immediate"].route(context, run, ids)).toBe("3C");
   });
@@ -160,7 +160,7 @@ describe("planning route controls", () => {
   it("uses the historical shared route tie stream independently of relational choices", () => {
     const { run, play } = fixture(61);
     const ids = ["2L", "2R"];
-    for (const id of ids) run.map.rolledNodes[id] = { kind: "relational", opponentSeed: 99 };
+    for (const id of ids) run.map.rolledNodes[id] = { kind: "relational" };
     const expected = pickWeighted(ids, mulberry32(hashString(`difficulty_route_7_61_3_${run.map.currentNodeId}`)));
     for (const name of ["relational-immediate", "relational-two-turn", "narrative-immediate"] as const) {
       const context = { ...play, trial: { ...play.trial, strategy: name, strategySeed: 99 }, rng: () => 0.999 };

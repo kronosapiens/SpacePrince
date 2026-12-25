@@ -45,7 +45,8 @@ Fake mystery loses to a block explorer, and a choice made against pretend-uncert
 Two boundaries keep the rule workable:
 
 - **Curation is not concealment.**
-  The client may foreground a summary and leave depth to other surfaces — a relational node shows the opponent's chart *ruler*, not the whole chart — so long as it never asserts that the rest is unknown.
+  The map shows each encounter type from the start.
+  The player can inspect the Other's chart once the arrival draw has selected it.
 - **Ceremonial pacing is not hiding.**
   The mint reveal dramatizes the arrival of knowledge; it withholds nothing from a choice.
   The rule bites only where the player is asked to *decide*.
@@ -420,7 +421,7 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
   Playtesters still found the game confusing with the invite rings alone, so the step is named outright.
 - **The rule and the ruler.**
   One line stating how you gain Light here (*Gain Light from healing the Other*), above the wheels between the SELF and OTHER labels: the rule in the ruler's colour, and Light in the gold the named terms share.
-  Under it, in the corner between the wheels, the encounter's ruler ([mechanics.md §11](../mechanics/mechanics.md#11-encounter--map--run-flow)), named in its own colour — the colour its node had on the map.
+  Under it, in the corner between the wheels, the encounter's ruler ([mechanics.md §11](../mechanics/mechanics.md#11-encounter--map--run-flow)), named in the colour its node takes on the map.
   One rule line per ruler lives in `client/src/copy/encounter-openings.ts`.
   The number's meaning changes per node, so the rule is stated for the whole encounter, in every state, rather than discovered, unchanged as turns and acting planets change, from entry through resolution.
 
@@ -469,19 +470,14 @@ Renders the Sephirot-pattern node graph from [map.md](../mechanics/map.md) again
 
 ### 4.2 Nodes
 
-Two content types, distinguished by shape and fill.
-Both share the same outer disc footprint so the diagram reads as one network of nodes; the *content inside* the disc tells you what kind of beat it is.
+The map shows every route, the kind of encounter at each node and The Crossing.
+Entry and The Crossing are gold.
+Unvisited encounters are outlined in bone.
 
-- **Relational node:** thin disc-ring outline plus a twelve-pointed star inside, filled with the color of the encounter's **ruler** (§4.3).
-  The star extends slightly past the disc rim.
-  Reads as *"another chart waits here, anchored by [planet]."*
-- **Narrative node:** filled disc in the color of the house's fixed game ruler (§4.5).
-  Reads as *"this is [planet]'s domain."*
-  The house Roman numeral appears at the node center.
-
-Each node's identifying planet supplies its color.
-Narrative nodes use the house's fixed game ruler (§4.5).
-Relational nodes use the encounter's ruler (§4.3): before the encounter starts, the ruler the node would have with the planets the player holds now; from then on, the ruler it started under.
+- A twelve-pointed star marks a relational encounter.
+  On arrival it takes the encounter ruler’s colour.
+- A coin marks a narrative encounter.
+  On arrival it takes the colour of the house’s game ruler (§4.5) and displays the house’s Roman numeral.
 
 Each node also has one of four **temporal states** relative to the player's current position.
 Together with content type, the state determines what's rendered:
@@ -491,26 +487,17 @@ Together with content type, the state determines what's rendered:
   There is exactly one current node per map.
 - **Eligible-next** — every node **one edge away** from current that the player hasn't already visited and isn't behind them in the topology.
   Includes forward-layer neighbors *and* same-layer (horizontal) siblings, so a "sidestep" along the current layer is allowed.
-  Rendered with full content at full saturation.
+  Hover, focus or a pin brings the outline to full opacity.
   The eligible set surfaces a soft pulse on entry (the map-node arrival motion, `client/src/style/motion.css`).
   Backtracking is still impossible — once visited, a node is locked out, so a sidestep is a one-way street.
 - **Traversed (past)** — nodes on the player's walk-path so far, excluding current.
   Full content at **full opacity** — the solid, committed past.
   What marks it as memory rather than action is stillness: no halo, no ring, no pulse.
 - **Distant** — every other node.
-  Full content — shape, glyph, ruler color — rendered at the faintest opacity tier.
-  The road ahead is fully legible; it is simply not yet near.
-
-The whole map renders its content from the start.
-A map's fate is fixed the moment it is created (§4.3), so hiding rolled content behind a fog of war would misstate the player's actual knowledge — **the map visual reflects exactly what is knowable**.
-This is the client-honesty rule (§1.1) applied to the map.
-The one thing not fixed at creation is a relational encounter's ruler, and the map shows it as it stands: an unlock can change the color of a relational node ahead (§4.3).
-The tiers grade *attention*, not information: meaning concentrates near the player while the distance stays faint but readable.
-
-The progression from faint (distant) through translucent (eligible) to full saturation + ring (current), with the walked path solid behind the player, reads as the map becoming real as it is walked.
+  The outline remains visible at the faintest opacity.
 
 Hover or keyboard focus highlights an eligible node and its incoming route, and opens a card beside the node.
-The card names the kind of encounter, then a relational encounter's ruler in the ruler's colour, or a narrative encounter's house and its gloss as the scene's heading gives them.
+The card names the encounter type or The Crossing.
 It wears the planet panel's card and type, and opens to the left of a left-pillar or centre node and to the right of a right-pillar node.
 Activating the node pins the card, which gains an **Enter** button in the style of the panel's Damage and Heal.
 Activating the pinned node again, the background, or Escape unpins it; activating another eligible node moves the pin.
@@ -524,32 +511,21 @@ The finished run's map remains noninteractive, without invitations to travel.
 
 ### 4.2.1 Determinism
 
-A map's full visual state — topology, content per node, walk-path so far, and current position — is **deterministically derived from a single seed** and the walk; the colors of relational nodes also depend on the planets the player holds (§4.3).
-Re-rendering the same seed always produces the same map and the same point along the walk.
-This lets dev tooling reproduce exact map states for screen-iteration work, and it is what would make a run state shareable by URL ([#32](https://github.com/kronosapiens/SpacePrince/issues/32)).
+The map seed and path reproduce the layout, encounter types and current position.
+Reproducing the colours and house numerals also requires the results of the arrival draws.
 
 ### 4.3 Node generation
 
-A map is determined the moment it is created, except for the rulers of its relational encounters:
+The [map seed](../mechanics/map.md#4-seeding) determines the graph and each node’s kind.
+Ordinary nodes have a 36 in 60 chance of a relational encounter and a 24 in 60 chance of a house.
+A new Prince starts with a fixed layout and encounter types.
 
-- The **map seed** comes from a VRF request at map creation ([map.md §4](../mechanics/map.md#4-seeding)) — one call per map, never per node.
-  The first map of a Prince's first run uses a fixed seed instead, so every Prince opens on the same map.
-- The **topology** derives from the seed (per [map.md](../mechanics/map.md)).
-- **Encounter content** (relational encounter, or narrative house) is rolled for every node at creation, each from its own RNG stream seeded on `(map seed, node id)`, so rolls are path-independent.
-- A relational encounter's **ruler** is set when the encounter starts: the node's roll fixes an order of the seven planets, and the ruler is the first planet in that order the player holds ([mechanics.md §11.1](../mechanics/mechanics.md#111-planet-unlock-schedule)).
-  Until then the map shows the ruler the node would have now, so an unlock can change a node ahead, and only ever to the newly unlocked planet.
-  Once set, the ruler does not change on a later unlock.
+Choosing **Enter** commits travel before the arrival draw.
 
-Before a map exists, nothing about it is knowable; once it exists, everything is except the rulers ahead, which the map shows as they stand (§4.2).
-An earlier draft rolled content lazily at the eligible frontier and hid distant nodes behind a fog of war.
-Both were dropped: under a per-map VRF seed the fog reflected no real uncertainty, and the map visual should reflect the actual knowledge available.
-
-**Roll parameters:**
-
-- Ordinary nodes have a 36 in 60 chance of a relational encounter and a 24 in 60 chance of a house.
-- **House assignment** (for narrative nodes): **uniform random over the 12 houses**.
-  A "no immediate repeat" rule and position-derived house assignment (upper layers = elevated houses, lower = grounded) are deferred until they earn their weight in playtesting.
-- **Relational opponent assignment:** intended, a real other-player Prince per §3.4; in the prototype, a seeded chart whose Ascendant the encounter's ruler rules, found when the encounter starts ([mechanics.md §11.1](../mechanics/mechanics.md#111-planet-unlock-schedule)).
+- A narrative encounter draws uniformly from the twelve houses.
+  The sign on the house selects the scene.
+- A relational encounter draws uniformly from the [unlocked planets](../mechanics/mechanics.md#111-planet-unlock-schedule) and finds an Other with that ruler.
+  Later unlocks leave the colours of visited nodes unchanged.
 
 ### 4.4 Mobile (deferred)
 
@@ -567,7 +543,7 @@ The [houses reference](../mechanics/houses.md#1-what-a-house-fixes) distinguishe
 
 ### 4.6 Map ambient tint
 
-The map takes the colour of the node the player stands on — its ruler, the planet the node itself is coloured by (§4.2) — so walking into an encounter continues the light rather than changing it ([style.md §5](style.md#5-color-rules)).
+On return from an encounter, the map keeps its [ambient tint](style.md#5-color-rules) while the player stands on that node.
 
 ### 4.7 Open questions
 

@@ -383,13 +383,13 @@ describe("entry screens", () => {
   });
 
   it("saves arrival at The Crossing and carries only confirmed trades onto the next map", () => {
-    const prince = createStubPrince({ numRelationalEncounters: 3 });
+    const prince = createStubPrince({ numRelationalEncounters: 4 });
     const run = beginRun(42, FIRST_MAP_SEED);
     run.light = 36;
     run.gains.Moon.affliction = 12;
     run.state.Moon.tension = 18;
     run.map.currentNodeId = "6C";
-    run.map.visitedNodeIds.push("2C", "3C", "6C");
+    run.map.visitedNodeIds.push("2C", "3C", "5C", "6C");
     prince.runs = [run];
     play(prince);
     const chart = element(".chart-svg");
@@ -418,7 +418,7 @@ describe("entry screens", () => {
     click(element(".begin-btn"));
     act(() => vi.advanceTimersByTime(TIMINGS.crossing.close));
     expect(loadPrince()).toMatchObject({
-      numRelationalEncounters: 3,
+      numRelationalEncounters: prince.numRelationalEncounters,
       runs: [{ mapsCompleted: 1, light: 0, gains: { Moon: { affliction: 0 } }, state: { Moon: { tension: 0 } } }],
     });
     expect(element(".map-index-v").textContent).toBe("II");

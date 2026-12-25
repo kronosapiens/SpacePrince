@@ -3,7 +3,7 @@ import { blankGains, blankSideState, houseSign, runChart } from "./chart";
 import { isCombusted } from "./combust";
 import { beginRelationalEncounter, beginNarrativeEncounter, encounterRuler } from "./encounter";
 import { rollFortune } from "./fortune";
-import { rollNodeContent } from "./map-content";
+import { rollArrival, rollNodeContent } from "./map-content";
 import { buildMapGraph, ROOT_NODE_ID, TERMINAL_NODE_ID } from "./map-gen";
 import { hashString, mulberry32, randomSeed } from "./rng";
 import { unlockedPlanets } from "./unlocks";
@@ -14,14 +14,10 @@ export const MAPS_PER_RUN = 7;
 
 export function newMapState(seed: number): MapState {
   const graph = buildMapGraph(seed);
-  // Every encounter's content is fixed at map creation, seeded on (map seed, node
-  // id). Onchain the map seed itself is a VRF draw at creation — a map is
-  // unknowable until it exists, then fully derivable, and the client renders
-  // all of it (no fog of war). The entry and The Crossing have fixed roles.
   const rolledNodes: Record<string, NodeContent> = {};
   for (const node of graph.nodes) {
     if (node.id === ROOT_NODE_ID || node.id === TERMINAL_NODE_ID) continue;
-    rolledNodes[node.id] = rollNodeContent({ rng: mulberry32(hashString(`${seed}_${node.id}`)) });
+    rolledNodes[node.id] = rollNodeContent(mulberry32(hashString(`${seed}_${node.id}`)));
   }
   return {
     id: `map_${seed}`,
@@ -34,10 +30,9 @@ export function newMapState(seed: number): MapState {
   };
 }
 
-/** The seed of the map every Prince's first run opens on (map.md §4). Found by
- *  search, so it holds only for this generator: three relational encounters on
- *  the central nodes every route passes, narrative encounters on the two pairs between. */
-export const FIRST_MAP_SEED = 127977;
+/** Four central relational encounters unlock the Sun before the first Crossing.
+ *  The pair between the second and third offers two optional houses (map.md §4). */
+export const FIRST_MAP_SEED = 607;
 
 export function beginRun(seed = randomSeed(), mapSeed = Math.floor(mulberry32(seed)() * 2 ** 31)): Run {
   return {
@@ -60,16 +55,13 @@ export interface EnterNodeInput {
   nodeId: string;
   lifetimeRelationalEncounterCount: number;
   devUnlockAll?: boolean;
-  /** Entry randomness for Fortune and the narrative scene or the Other's opening move.
-   *  Live entry samples this in the store; forecasts and tests inject a seed.
-   *  Omission retains deterministic evaluation. Map content does not depend on it. */
+  forceNarrativeHouse?: number | null;
+  forceRelational?: boolean;
+  /** Live entry samples a fresh seed. Tests and forecasts can supply one for replay. */
   encounterIdSeed?: number;
 }
 
-/** Visit a node. Only encounters draw randomness on entry.
- *  The node's kind, house and Other do not depend on that randomness, and a
- *  relational node records the ruler it starts under; narrative selection draws
- *  from the matching house/sign's unseen pool and joins the no-repeat history. */
+/** Draw and record the encounter once the player commits to travel. */
 export function enterNode(input: EnterNodeInput): Run {
   const { run, chart, nodeId, lifetimeRelationalEncounterCount, devUnlockAll, encounterIdSeed } = input;
   const entered: Run = {
@@ -79,28 +71,27 @@ export function enterNode(input: EnterNodeInput): Run {
   };
   // Older maps may have rolled an encounter at the exit.
   if (nodeId === TERMINAL_NODE_ID) return entered;
-  const content = run.map.rolledNodes[nodeId];
-  if (!content) throw new Error(`Node ${nodeId} has no content`);
-  const fortunate = rollFortune(
-    runChart(chart, entered), entered.state, unlockedPlanets(lifetimeRelationalEncounterCount, devUnlockAll),
-    encounterIdSeed ?? hashString(`${run.seed}_${run.map.seed}_${nodeId}`),
-  );
+  const node = run.map.rolledNodes[nodeId];
+  if (!node) throw new Error(`Node ${nodeId} has no content`);
+  const arrivalSeed = encounterIdSeed ?? hashString(`${run.seed}_${run.map.seed}_${nodeId}`);
+  const content = input.forceNarrativeHouse
+    ? { kind: "narrative" as const, house: input.forceNarrativeHouse }
+    : rollArrival(input.forceRelational ? "relational" : node.kind, arrivalSeed);
+  const roster = unlockedPlanets(lifetimeRelationalEncounterCount, devUnlockAll);
+  const fortunate = rollFortune(runChart(chart, entered), entered.state, roster, arrivalSeed);
+  entered.map.rolledNodes = { ...run.map.rolledNodes, [nodeId]: content };
   if (content.kind === "relational") {
     const encounter = beginRelationalEncounter({
       run: entered,
       opponentSeed: content.opponentSeed,
       lifetimeRelationalEncounterCount,
       devUnlockAll,
-      encounterIdSeed,
+      encounterIdSeed: arrivalSeed,
     });
-    return {
-      ...entered,
-      encounter: { ...encounter, fortunate },
-      // The node keeps the ruler its encounter started under; a later unlock does not change it.
-      map: { ...entered.map, rolledNodes: { ...entered.map.rolledNodes, [nodeId]: { ...content, ruler: encounterRuler(encounter) } } },
-    };
+    entered.map.rolledNodes[nodeId] = { ...content, ruler: encounterRuler(encounter) };
+    return { ...entered, encounter: { ...encounter, fortunate } };
   }
-  const rng = mulberry32(encounterIdSeed ?? hashString(`${run.id}_${content.house}_${nodeId}`));
+  const rng = mulberry32(arrivalSeed);
   const { scenarioId } = pickScenario(content.house, houseSign(chart, content.house), run.seenScenarioIds, rng);
   return {
     ...entered,

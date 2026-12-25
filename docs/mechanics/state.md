@@ -74,17 +74,16 @@ Narrative {
 A single RNG primitive supplies true randomness on demand (VRF-style).
 Relational and narrative resolution are deterministic.
 The intended onchain VRF requests are listed below.
-The current prototype instead derives the Other chart from the map's stored opponent seed, so that chart is already derivable at map creation (`client/src/game/run.ts`).
-Its arrival and future-turn streams are seeded stand-ins for future VRF requests; this tuning does not settle the eventual onchain source of that randomness.
+The prototype uses local seeds for these draws and records the house or the Other's seed and ruler on the visited node.
 Any information derivable from public state remains available to the player.
 
 For the onchain design, randomness is spent deliberately:
 
 - **Once per run** — `Run.seed`, set by a VRF request at run start; the first map derives from it, and the player's tension starts at zero.
   A Prince's first run opens on the fixed first map instead ([map.md §4](map.md#4-seeding)).
-- **Once per map rollover** — the next map's seed determines node content.
+- **Once per map rollover** — the next map's seed determines its layout and encounter types.
   The player's Health carries over unchanged.
-- **On arrival at either encounter** — the same entry request supplies the house scene or the Other and its opening move, plus the player's Fortune rolls ([MECHANICS §11.3](mechanics.md#113-fortune)).
+- **On arrival at either encounter** — the same entry request supplies the house and scene or the ruler, Other and opening move, plus the player's Fortune rolls ([MECHANICS §11.3](mechanics.md#113-fortune)).
   The client shows all fortunate planets before the first choice and keeps the results with the encounter.
   Temporary bonuses leave the run's stat gains untouched.
 - **At turn resolution** — the opponent's *next* precommit (planet + verb), revealed behind the resolution animation.
@@ -94,9 +93,7 @@ For the onchain design, randomness is spent deliberately:
 
 Everything else is **pseudorandom**: a deterministic function of committed state that the client computes to render and the contract re-derives to bind, storing nothing.
 Relational resolution itself is fully deterministic — no crits, no hidden rolls — so the client renders a committed turn instantly and the transaction confirms the identical result.
-The client shows the whole current map (node types, boundary results), so routing is informed (Slay-the-Spire-style).
-Under the intended design, the opposing chart and future precommits remain unknown until their VRF requests.
-The prototype's derivable opponent charts are an implementation difference, not information the client may conceal.
+The client shows the whole graph, every node's type and the results of past arrivals.
 
 ## Stored, derived, evented
 
@@ -114,7 +111,7 @@ Three tiers, separated by who needs to read the data.
   Healing lowers tension, including from this cap.
 - A run is **over** when `mapsCompleted == 7` or every fielded planet is at zero Health.
   At most one run is not-over: the active one, always at the tail of `runs`.
-- Map `layout` and node types — `f(Run.seed, position)`.
+- Map layout and node types derive from the current map seed.
 
 **Evented** — client/indexer-readable only, never contract-readable:
 past maps and run history, so the client can render a run's provenance.
