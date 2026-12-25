@@ -148,7 +148,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
     [playerUnlocked, playerChart, run.state],
   );
 
-  // The encounter's ruler: the planet whose colour the node carried on the map,
+  // The encounter's ruler: the planet whose colour the node takes on arrival,
   // and the one that says how you gain Light here (`score.ts` `RULER_RULES`).
   // The score (music.md) and the screen tint follow it too — relational plays the
   // ruler's theme at the up mix and glows the ruler's colour, both stable for

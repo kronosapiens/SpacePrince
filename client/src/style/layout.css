@@ -635,19 +635,6 @@
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
-/* The house as the scene's heading names it (`.narrative-house`). */
-.map-node-house {
-  font-size: 26px;
-  letter-spacing: 0.01em;
-  color: var(--bone);
-  white-space: nowrap;
-}
-.map-node-gloss {
-  font-size: 22px;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  color: var(--mist);
-}
 /* The panel fills an action while its effect is previewed; this button has
    nothing to preview, so the pointer or focus fills it. */
 .map-node-card .ps-action:is(:hover, :focus-visible) {

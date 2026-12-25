@@ -4,7 +4,7 @@ import type { GameLayoutContext } from "./GameLayout";
 import { Crossing } from "./Crossing";
 import { BeginButton } from "@/components/BeginButton";
 import { LightStack } from "@/components/LightStack";
-import { MapDiagram } from "@/components/MapDiagram";
+import { MapDiagram, mapNodeRuler } from "@/components/MapDiagram";
 import { MapGuide } from "@/components/MapGuide";
 import { INSTRUCTION } from "@/copy/instruction";
 import { MAP_COPY } from "@/copy/map";
@@ -18,12 +18,9 @@ import { loadDevSettings } from "@/state/settings";
 import { useActivePlanet } from "@/state/ActivePlanetContext";
 import { useInfoCards } from "@/state/InfoCardContext";
 import { unlockedPlanets } from "@/game/unlocks";
-import { TERMINAL_NODE_ID } from "@/game/map-gen";
-import { HOUSES } from "@/data/houses";
 import { chartRuler } from "@/game/chart";
-import { nodeRuler } from "@/game/map-content";
 import { timings } from "@/svg/timings";
-import type { MapState, PlanetName, Run } from "@/game/types";
+import type { Run } from "@/game/types";
 
 /** Roman numerals for the current map. */
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
@@ -50,10 +47,7 @@ export function MapScreen() {
     [prince, settings.unlockAll],
   );
 
-  const tintPlanet = useMemo<PlanetName | null>(() => {
-    if (!run) return null;
-    return mapTintPlanet(run.map, playerUnlocked);
-  }, [run, playerUnlocked]);
+  const tintPlanet = run ? mapNodeRuler(run.map, run.map.currentNodeId) : null;
 
   useEffect(() => {
     setActive(tintPlanet);
@@ -145,7 +139,6 @@ export function MapScreen() {
         <div className="map-diagram-wrap">
           <MapDiagram
             map={run.map}
-            unlockedPlanets={playerUnlocked}
             pinnedNodeId={pinnedNodeId}
             onSelectNode={travelling ? (nodeId) => pinNode(nodeId === pinnedNodeId ? null : nodeId) : undefined}
             onEnterNode={handleNodeEnter}
@@ -163,13 +156,4 @@ export function MapScreen() {
       </LightStack>
     </>
   );
-}
-
-/** Neither the entry nor The Crossing has a ruler, even on older saves. */
-function mapTintPlanet(map: MapState, playerUnlocked: PlanetName[]): PlanetName | null {
-  if (map.currentNodeId === TERMINAL_NODE_ID) return null;
-  const content = map.rolledNodes[map.currentNodeId];
-  if (!content) return null;
-  if (content.kind === "narrative") return HOUSES[content.house - 1]!.ruler;
-  return nodeRuler(content, playerUnlocked);
 }

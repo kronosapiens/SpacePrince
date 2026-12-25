@@ -100,7 +100,7 @@ export const GUIDE_COPY = {
       },
       reachable: {
         label: "Choose your next stop",
-        body: "The glowing circles are where you can go next. Choose one to see what it holds.",
+        body: "Choose a glowing circle. A star marks a relational encounter. A coin marks a narrative encounter.",
       },
     },
     card: {
@@ -110,7 +110,7 @@ export const GUIDE_COPY = {
       },
       kind: {
         label: "This encounter",
-        body: "Relational encounters put you face-to-face with another, while narrative encounters put you inside a story.",
+        body: "Meet another to earn Light or visit a house to train your planets. You discover the ruler or house when you arrive.",
       },
     },
   },

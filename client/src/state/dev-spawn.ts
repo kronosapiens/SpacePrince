@@ -4,7 +4,8 @@ import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { beginRun, newMapState, MAPS_PER_RUN } from "@/game/run";
 import { beginRelationalEncounter, beginNarrativeEncounter, rollOpponentTurns } from "@/game/encounter";
 import { rollFortune } from "@/game/fortune";
-import { eligibleNext, ROOT_NODE_ID, TERMINAL_NODE_ID } from "@/game/map-gen";
+import { eligibleNext, TERMINAL_NODE_ID } from "@/game/map-gen";
+import { rollArrival, seedRuler } from "@/game/map-content";
 import { mulberry32, hashString, randomSeed } from "@/game/rng";
 import { PLANETS } from "@/game/data";
 import { unlockedPlanets } from "@/game/unlocks";
@@ -67,7 +68,7 @@ export function spawnMap(opts: SpawnOpts = {}): Prince {
   const mapsCompleted = Math.floor(mulberry32(hashString(`${seed}_map`))() * MAPS_PER_RUN);
   const base = { ...beginRun(seed), mapsCompleted };
   // Park the player partway through a rolled map (never on the terminal).
-  const map = walkMap(seed, false);
+  const map = walkMap(seed, false, tier);
   const run: Run = {
     ...base,
     state: livedInState(seed, "self", devPlayerChart(seed), fielded),
@@ -143,9 +144,9 @@ export function spawnEnd(opts: SpawnOpts = {}): Prince {
   // walked with synthesized per-node outcomes (so the encounter count is real).
   const events = [];
   for (let i = 0; i < MAPS_PER_RUN - 1; i++) {
-    events.push({ kind: "map-completed" as const, map: walkMap(hashString(`${seed}_end_${i}`), true) });
+    events.push({ kind: "map-completed" as const, map: walkMap(hashString(`${seed}_end_${i}`), true, tier) });
   }
-  const finalMap = walkMap(hashString(`${seed}_end_${MAPS_PER_RUN - 1}`), true);
+  const finalMap = walkMap(hashString(`${seed}_end_${MAPS_PER_RUN - 1}`), true, tier);
   const light = [...events.map((e) => e.map), finalMap].reduce(
     (sum, m) => sum + Object.values(m.outcomes).reduce((total, o) => total + o.lightDelta, 0),
     0,
@@ -196,7 +197,7 @@ function devPrince(seed: number, tier = DEFAULT_TIER, run: Run): Prince {
     const pastSeed = hashString(`${seed}_history_${index}`);
     return {
       ...beginRun(pastSeed),
-      map: walkMap(pastSeed, true),
+      map: walkMap(pastSeed, true, tier),
       mapsCompleted: MAPS_PER_RUN,
       // Sample doublings to expose both faint and bright stars in the preview.
       light: Math.round(2 ** (rng() * 13) - 1),
@@ -246,14 +247,11 @@ function livedInLight(seed: number): number {
   return 20 + Math.floor(mulberry32(hashString(`${seed}_light`))() * 130);
 }
 
-/** A walk from the root over a real map (content comes pre-rolled from
- *  `newMapState`). `toTerminal` walks the whole way (completed map, for the
- *  End rainbow); otherwise stops partway so the player sits at a mid-map node.
- *  Visited non-root nodes get a synthesized outcome (drives the End counts +
- *  visited styling). */
-function walkMap(seed: number, toTerminal: boolean): MapState {
+/** Walk a real map, drawing identities for the visited nodes and synthesizing outcomes. */
+function walkMap(seed: number, toTerminal: boolean, tier: number): MapState {
   const base = newMapState(seed);
   const rolled = base.rolledNodes;
+  const unlocked = unlockedPlanets(tier);
   const walkRng = mulberry32(hashString(`${seed}_walk`));
   const path: string[] = [base.currentNodeId];
   let cur = base.currentNodeId;
@@ -276,9 +274,12 @@ function walkMap(seed: number, toTerminal: boolean): MapState {
   const outcomes: Record<string, NodeOutcome> = {};
   const outRng = mulberry32(hashString(`${seed}_outcomes`));
   for (const nodeId of path) {
-    if (nodeId === ROOT_NODE_ID || nodeId === cur) continue; // not the node you're on
-    const content = rolled[nodeId];
-    if (!content) continue;
+    const node = rolled[nodeId];
+    if (!node) continue;
+    const content = rollArrival(node.kind, hashString(`${seed}_entry_${nodeId}`));
+    rolled[nodeId] = content.kind === "relational"
+      ? { ...content, ruler: seedRuler(content.opponentSeed, unlocked) } : content;
+    if (nodeId === cur) continue;
     outcomes[nodeId] = {
       nodeId,
       kind: content.kind,

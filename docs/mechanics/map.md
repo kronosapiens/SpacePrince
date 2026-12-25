@@ -112,19 +112,24 @@ The canonical `[1, 2, 2, 1, 2, 1, 1]` pattern produces exactly 22 edges, matchin
 
 ## 4. Seeding
 
-The map seed comes from a **VRF request at map creation** — one call per map, never per node.
-A map is unknowable before it exists; once created, topology and per-node encounter content derive deterministically from the seed (content is seeded per-node on `(map seed, node id)`, so rolls are path-independent).
-The one exception is a relational encounter's ruler, which also depends on the planets the player holds when the encounter starts ([mechanics.md §11.1](mechanics.md#111-planet-unlock-schedule)).
-The run as a whole is therefore never solvable in advance: each map's fate is fixed only when the previous map completes.
+The map seed determines the graph and the kind of encounter at each ordinary node.
+Each node draws its kind from `(map seed, node id)`, so the route cannot change the kinds ahead.
+Entry and The Crossing have fixed roles.
 
-The first map of a Prince's first run is the exception: every Prince opens on the same map, from a fixed seed (`FIRST_MAP_SEED` in `client/src/game/run.ts`).
-Its pattern is `[1, 1, 1, 2, 2, 1, 1]`, with relational encounters on the four central nodes after the root and narrative encounters on the four paired nodes (houses 3, 5, 10 and 7).
-Every route therefore holds exactly four relational encounters, ruled in order by the Moon, Mercury, Venus and the Moon, and the player leaves the map holding four planets ([mechanics.md §11.1](mechanics.md#111-planet-unlock-schedule)).
-The seed was found by searching for that layout and holds only for the client's generator; onchain, the contract stores the seed that gives the layout under its own.
+The player commits to a node before the arrival draw selects a house or a relational encounter's ruler and Other.
+Houses are equally likely, as are the [unlocked rulers](mechanics.md#111-planet-unlock-schedule).
+The map records the result on arrival.
+
+Every Prince's first run opens on the same layout (`FIRST_MAP_SEED` in `client/src/game/run.ts`).
+Its pattern is `[1, 1, 1, 2, 1, 1, 1]`.
+After two relational encounters, the player can skip the houses, visit either one or visit both in either order.
+All five routes lead through two more relational encounters to The Crossing.
+The Moon rules the first meeting because it is the only unlocked planet.
+Later meetings draw from the growing roster.
 
 Whether the chart should additionally *bias* generation (e.g. per-layer probabilities) on top of the seed remains open — see §6.
 
-The client prototype stands in with local randomness for the VRF.
+The prototype uses local randomness for the [map and arrival requests](state.md#randomness).
 
 ---
 

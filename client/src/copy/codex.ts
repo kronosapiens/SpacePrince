@@ -188,7 +188,7 @@ export const CODEX: CodexGroup[] = [
           "Each sign has a planet that rules it, with authority over that part of the sky. The scheme is symmetric: the Sun rules Leo and the Moon Cancer, and the other five each rule two signs, outward in order of distance — Mercury Gemini and Virgo, Venus Taurus and Libra, Mars Aries and Scorpio, Jupiter Sagittarius and Pisces, Saturn Capricorn and Aquarius.",
           "Hellenistic astrologers formalized it from older Babylonian affinities, and taught it through the Thema Mundi, a mythical birth chart of the world.",
         ],
-        inPlay: "Every encounter has a ruler: the planet that rules the Other's Ascendant. It colours the stop on the map and decides what gathers Light.",
+        inPlay: "The ruler of the Other's Ascendant decides what gathers Light. Its colour marks your stop on the map once you arrive.",
         see: ["domicile", "dignity", "ascendant"],
       },
       {

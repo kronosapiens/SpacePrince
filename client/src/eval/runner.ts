@@ -161,8 +161,8 @@ function entryStep(run: Run, lifetimeRelationalEncounterCount: number): Extract<
     fortunate: run.encounter?.fortunate ?? [], ...snapshot(run),
   };
   return content.kind === "relational"
-    ? { ...entry, encounter: "relational", opponentSeed: content.opponentSeed, ruler: encounterRuler(run.encounter as RelationalEncounter) }
-    : { ...entry, encounter: "narrative", house: content.house, scenarioId: (run.encounter as NarrativeEncounter).scenarioId };
+    ? { ...entry, encounter: "relational", opponentSeed: content.opponentSeed!, ruler: encounterRuler(run.encounter as RelationalEncounter) }
+    : { ...entry, encounter: "narrative", house: content.house!, scenarioId: (run.encounter as NarrativeEncounter).scenarioId };
 }
 
 function summarize(steps: Step[], run: Run, prince: Prince, startingLifetimeRelationalEncounterCount: number): RunSummary {

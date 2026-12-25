@@ -139,8 +139,8 @@ There are no crits and no hidden rolls: anything derivable before commitment is 
 
 Fresh randomness enters only where the game is already pausing to reveal something new, and every reveal rides a transaction the player is already waiting on:
 
-- **Map creation.** The map seed comes from a VRF request and determines node content ([map.md](map.md)).
-- **Encounter arrival.** The entry draw supplies the player's Fortune rolls (§11.3) alongside the house scene or the Other's opening move.
+- **Map creation.** The map seed determines the [layout and encounter types](map.md#4-seeding).
+- **Encounter arrival.** The entry draw supplies the player's Fortune rolls (§11.3) alongside the house and scene or the ruler, Other and opening move.
   Fortune uses its own stream so it leaves the other draws unchanged.
 - **Turn boundaries.** The transaction that resolves turn N also draws the opponent's next precommit — planet and verb (§5, §11.4).
   By the time the resolution animation finishes, the next move has landed.
@@ -255,7 +255,8 @@ The Moon is present from the first encounter; each subsequent planet unlocks at 
 
 The first 32 relational encounters are effectively a tutorial — the chart fills in at exponentially spaced intervals, and the player's mechanical and symbolic literacy grow alongside the chart.
 Saturn arrives last as the final teacher.
-A Prince's first run opens on a fixed first map with four relational encounters on every route, so the player leaves it holding the Moon, Mercury, Venus and the Sun ([map.md §4](map.md#4-seeding)).
+Every route through the [opening map](map.md#4-seeding) includes four relational encounters.
+Mercury and Venus unlock after the first two, and the Sun unlocks after the fourth, just before The Crossing.
 
 **Encounter length and the mirrored opponent.** Relational encounter length is the **map number**: 1 turn on map 1, 2 on map 2, up to 7 on map 7.
 Difficulty therefore ramps on two axes.
@@ -270,9 +271,8 @@ Each unlock happens **between encounters**, on the Map screen: surfacing from th
 
 A planet enters the **relational-encounter ruler rotation** when it unlocks.
 Before that threshold, no relational encounter may be ruled by it; narrative encounters keep their house-derived rulers independently.
-Each relational node's roll fixes an order of the seven planets, and the encounter's ruler is the first planet in that order the player holds when the encounter starts.
-Every held planet is therefore equally likely to rule, and the ruler does not change on a later unlock.
-Before the encounter starts the map shows the ruler the node would have now, so an unlock can change a node ahead, and only ever to the newly unlocked planet ([screens.md §4.3](../presentation/screens.md#43-node-generation)).
+The [arrival draw](../presentation/screens.md#43-node-generation) gives each unlocked planet an equal chance to rule, including planets at zero Health.
+Later unlocks leave the rulers of visited nodes unchanged.
 The Other is then found to fit the ruler: the client prototype generates Other charts until one has an Ascendant that planet rules.
 Onchain, the Other is a minted Prince with that ruler, picked at arrival; how the contract finds one remains unspecified.
 
@@ -382,7 +382,8 @@ Only Saturn admits the marker, and Saturn pays the target's max Health rather th
 Under Venus only real reductions count — healing a planet already at zero tension scores nothing — so each turn is a two-beat: Damage to set up, Heal to cash.
 Under Mars the two-beat inverts.
 Mercury and Jupiter instead ask whether each effect runs contrary to or in accord with the Other's announced action.
-The rule is stated on the encounter screen for the whole encounter, beneath a sentence saying what the Other seeks from the exchange ([screens.md §3.7](../presentation/screens.md#37-chrome)), and the node's colour on the map is the same ruler, so a route is chosen with the rotation in view.
+The [encounter screen](../presentation/screens.md#37-chrome) shows the rule throughout the encounter.
+On return to the map, the visited node takes the ruler's colour.
 
 Venus and Mars partition effects on the Other's chart by absolute polarity.
 Mercury and Jupiter partition them by polarity relative to the Other's announced action.
