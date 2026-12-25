@@ -7,8 +7,11 @@ type Pair = `${Response}${Response}`;
 type PlanetEffect =
   | { target: "dark"; revive: number }
   | {
-      target: "lit" | "leastHealth";
-      healthCost?: number;
+      /** An unlocked recipient may be dark. A student needs another unlocked
+       *  planet with strictly more of the taught stat. At least one of the two
+       *  must be lit. Only the student changes, and a lesson cannot revive it. */
+      target: "lit" | "leastHealth" | "unlocked" | "student";
+      healthCost?: number | "all";
       restore?: number;
       constitution?: number;
       damage?: number;
@@ -37,6 +40,12 @@ export interface HouseDraft {
     lines: Record<Response, string> & { joy?: string };
   };
 }
+
+const lessonPairs: HouseDraft["pairs"] = {
+  unfavorable: ["AD", "AE", "AF"],
+  ordinary: ["AD", "AE", "AF", "BD", "BE", "BF"],
+  favorable: ["BD", "BE", "BF", "CD", "CE", "CF"],
+};
 
 /** Proposed choices for #111. Live encounters still use house-offers.ts. */
 export const HOUSE_DRAFTS: HouseDraft[] = [
@@ -117,11 +126,7 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       E: { planets: [{ target: "lit", healing: 12 }] },
       F: { planets: [{ target: "lit", damage: 12 }] },
     },
-    pairs: {
-      unfavorable: ["AD", "AE", "AF"],
-      ordinary: ["AD", "AE", "AF", "BD", "BE", "BF"],
-      favorable: ["BD", "BE", "BF", "CD", "CE", "CF"],
-    },
+    pairs: lessonPairs,
     joy: { planets: [{ target: "lit", fortune: 24 }] },
     example: {
       sign: "Cancer",
@@ -134,6 +139,102 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
         E: "Learn to soothe a sting.",
         F: "Learn the kick that breaks through a wave.",
         joy: "Ask how they always catch the wave that carries them home.",
+      },
+    },
+  },
+  { // VII · Relationships — bear the cost or share it
+    house: 7,
+    group: "angular",
+    sets: [["A", "B", "C"], ["D", "E", "F"]],
+    offers: {
+      A: { planets: [{ target: "lit", healthCost: 24, healing: 12 }, { target: "unlocked", damage: 12 }] },
+      B: { planets: [{ target: "lit", healthCost: 12 }, { target: "lit", restore: 24 }] },
+      C: { planets: [{ target: "lit", healing: 12 }] },
+      D: { planets: [
+        { target: "lit", healthCost: 12, healing: 12 },
+        { target: "lit", healthCost: 12, damage: 12 },
+      ] },
+      E: { planets: [
+        { target: "lit", healthCost: 12, damage: 12 },
+        { target: "lit", healthCost: 12, damage: 12 },
+      ] },
+      F: { planets: [{ target: "lit", restore: 12 }, { target: "lit", restore: 12 }] },
+    },
+    pairs: {
+      unfavorable: ["AD", "AE", "BD", "BE"],
+      ordinary: ["AF", "BF", "CD", "CE"],
+      favorable: ["CF"],
+    },
+    example: {
+      sign: "Libra",
+      text: "Your oldest friend calls to you from across the river. “Why am I always the one who gets wet?”",
+      lines: {
+        A: "Wade all the way across.",
+        B: "Carry your friend back on your shoulders.",
+        C: "Sit down on your bank and listen.",
+        D: "Meet in the middle.",
+        E: "Race each other upstream.",
+        F: "Dangle your feet in the water and talk until dusk.",
+      },
+    },
+  },
+  { // III · Communication — use a signal now or pass it on
+    house: 3,
+    group: "favorable",
+    sets: [["A", "B", "C"], ["D", "E", "F"]],
+    offers: {
+      A: { planets: [{ target: "lit", restore: 12 }] },
+      B: { planets: [{ target: "lit", restore: 12 }, { target: "lit", restore: 12 }] },
+      C: { planets: [{ target: "lit", restore: 24 }] },
+      D: { planets: [{ target: "student", constitution: 12 }] },
+      E: { planets: [{ target: "student", healing: 12 }] },
+      F: { planets: [{ target: "student", damage: 12 }] },
+    },
+    pairs: lessonPairs,
+    joy: { planets: [{ target: "dark", revive: 12 }] },
+    example: {
+      sign: "Gemini",
+      text: "Your little sister has learnt to whistle through her teeth. “Now teach me one that means something,” she says.",
+      lines: {
+        A: "Whistle for a rest.",
+        B: "Trade calls all the way home.",
+        C: "Give the long whistle that means you can sleep in.",
+        D: "Teach her to hold the note over the hill.",
+        E: "Teach her the call that brings the dogs home.",
+        F: "Teach her the one that scatters the crows.",
+        joy: "Whistle the tune your mother used to wake you.",
+      },
+    },
+  },
+  { // XII · The Hidden — withdraw or stay in reach
+    house: 12,
+    group: "averse",
+    sets: [["A", "B", "C"], ["D", "E", "F"]],
+    offers: {
+      A: { planets: [{ target: "lit", healthCost: 12 }] },
+      B: { planets: [{ target: "lit", healthCost: "all", constitution: 24 }] },
+      C: { planets: [{ target: "lit", healthCost: "all" }, { target: "dark", revive: 24 }] },
+      D: { planets: [], lightCost: 12 },
+      E: { planets: [] },
+      F: { planets: [{ target: "dark", revive: 24 }], lightCost: 24 },
+    },
+    pairs: {
+      unfavorable: ["AD", "BD", "BF"],
+      ordinary: ["BE"],
+      favorable: ["BE", "CE", "CF"], // BE remains possible with no dark planet.
+    },
+    joy: { planets: [{ target: "lit", constitution: 12 }] },
+    example: {
+      sign: "Cancer",
+      text: "At high tide the path to the little island vanishes. Someone on the far shore has hung a blanket out to dry.",
+      lines: {
+        A: "Wade back through the rising water.",
+        B: "Cross now and let the sea close behind you.",
+        C: "Take the island keeper’s place and send them home.",
+        D: "Hold back the tide until the path is clear.",
+        E: "Wait on the shore for low tide.",
+        F: "Set a lamp in your window to guide someone home.",
+        joy: "Sit with the keeper until morning.",
       },
     },
   },

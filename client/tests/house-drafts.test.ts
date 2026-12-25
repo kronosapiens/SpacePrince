@@ -45,18 +45,40 @@ for (const { house, sets, offers, pairs, joy, example } of HOUSE_DRAFTS) {
   });
 }
 
-it("Home grades each pair by how many responses cost Health", () => {
-  const { offers, pairs, sets } = HOUSE_DRAFTS.find((draft) => draft.house === 4)!;
+it("Home offers a choice between providing for one planet or two", () => {
+  const { offers, sets } = HOUSE_DRAFTS.find((draft) => draft.house === 4)!;
+  for (const id of sets[0]) expect(offers[id].planets).toHaveLength(1);
+  for (const id of sets[1]) expect(offers[id].planets).toHaveLength(2);
+});
+
+it.each([4, 7])("house %i grades each pair by how many responses cost Health", (house) => {
+  const { offers, pairs, sets } = HOUSE_DRAFTS.find((draft) => draft.house === house)!;
   expect(Object.values(pairs).flat()).toHaveLength(9);
   const costsHealth = (id: keyof typeof offers) =>
     offers[id].planets.some((effect) => "healthCost" in effect && !!effect.healthCost);
   for (const first of sets[0]) {
-    expect(offers[first].planets).toHaveLength(1);
     for (const second of sets[1]) {
-      expect(offers[second].planets).toHaveLength(2);
       const count = [first, second].filter(costsHealth).length;
       const arrival = (["favorable", "ordinary", "unfavorable"] as const)[count]!;
       expect(pairs[arrival]).toContain(`${first}${second}`);
     }
   }
+});
+
+it("Communication lessons give a single student one stat to learn from a stronger planet", () => {
+  const { offers, sets } = HOUSE_DRAFTS.find((draft) => draft.house === 3)!;
+  const stats = sets[1].map((id) => {
+    const { planets } = offers[id];
+    expect(planets).toHaveLength(1);
+    const { target, ...lesson } = planets[0]!;
+    expect(target).toBe("student");
+    expect(Object.keys(lesson)).toHaveLength(1);
+    return Object.keys(lesson)[0];
+  });
+  expect(stats.sort()).toEqual(["constitution", "damage", "healing"]);
+});
+
+it("The Hidden can exchange all of one planet’s Health for another’s return in a single response", () => {
+  const { offers } = HOUSE_DRAFTS.find((draft) => draft.house === 12)!;
+  expect(offers.C).toEqual({ planets: [{ target: "lit", healthCost: "all" }, { target: "dark", revive: 24 }] });
 });
