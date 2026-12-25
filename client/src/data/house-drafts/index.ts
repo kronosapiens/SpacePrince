@@ -4,14 +4,19 @@ type Response = "A" | "B" | "C" | "D" | "E" | "F";
 type Triple = [Response, Response, Response];
 type Pair = `${Response}${Response}`;
 
+/** A Damage sacrifice must leave the donor at least 12 Damage, even when dark. */
 type PlanetEffect =
-  | { target: "dark"; revive: number }
+  | { target: "dark"; revive: number; damageCost?: never }
+  | { target: "dark"; damageCost: number; revive?: never }
   | {
       /** An unlocked recipient may be dark. A student needs another unlocked
        *  planet with strictly more of the taught stat. At least one of the two
-       *  must be lit. Only the student changes, and a lesson cannot revive it. */
-      target: "lit" | "leastHealth" | "unlocked" | "student";
+       *  must be lit. Only the student changes, and a lesson cannot revive it.
+       *  For lowestStat, the offered stat must be the lit planet’s lowest
+       *  among Constitution, Healing and Damage. Ties count. */
+      target: "lit" | "leastHealth" | "unlocked" | "student" | "lowestStat";
       healthCost?: number | "all";
+      damageCost?: number;
       restore?: number;
       constitution?: number;
       damage?: number;
@@ -235,6 +240,96 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
         E: "Wait on the shore for low tide.",
         F: "Set a lamp in your window to guide someone home.",
         joy: "Sit with the keeper until morning.",
+      },
+    },
+  },
+  { // I · Self — put on a show or draw them close
+    house: 1,
+    group: "angular",
+    sets: [["A", "B", "C"], ["D", "E", "F"]],
+    offers: {
+      A: { planets: [{ target: "lit", constitution: 12 }] },
+      B: { planets: [{ target: "lit", healthCost: 12, damage: 24 }] },
+      C: { planets: [{ target: "lit", healthCost: 12, healing: 24 }] },
+      D: { planets: [{ target: "lit", healthCost: 12, constitution: 24 }] },
+      E: { planets: [{ target: "lit", healing: 12 }] },
+      F: { planets: [{ target: "lit", damage: 12 }] },
+    },
+    pairs: {
+      unfavorable: ["BD", "CD"],
+      ordinary: ["AD", "BE", "BF", "CE", "CF"],
+      favorable: ["AE", "AF"],
+    },
+    joy: { planets: [{ target: "lit", fortune: 12 }] },
+    example: {
+      sign: "Taurus",
+      text: "Someone you’ve been admiring asks if you can sing. The whole picnic goes quiet, down to the lambs in the grass.",
+      lines: {
+        A: "Sing a whole verse in one breath.",
+        B: "Sing every pear off the tree.",
+        C: "Sing until even the sore feet dance.",
+        D: "Take their hand and hum till sundown.",
+        E: "Sing a restless lamb to sleep.",
+        F: "Crack a walnut with a whisper.",
+        joy: "Answer in the voice of a lamb.",
+      },
+    },
+  },
+  { // IX · Pilgrimage — accept help or learn what comes least easily
+    house: 9,
+    group: "favorable",
+    sets: [["A", "B", "C"], ["D", "E", "F"]],
+    offers: {
+      A: { planets: [{ target: "lit", restore: 12 }] },
+      B: { planets: [{ target: "lit", restore: 24 }] },
+      C: { planets: [{ target: "dark", revive: 12 }] },
+      D: { planets: [{ target: "lowestStat", constitution: 12 }] },
+      E: { planets: [{ target: "lowestStat", healing: 12 }] },
+      F: { planets: [{ target: "lowestStat", damage: 12 }] },
+    },
+    pairs: lessonPairs,
+    joy: { planets: [{ target: "lit", constitution: 12, restore: 12 }] },
+    example: {
+      sign: "Capricorn",
+      text: "You reach the foot of the mountain everyone dreams of climbing. A goat watches you slide back down the first few feet.",
+      lines: {
+        A: "Sit beside the goat for a while.",
+        B: "Let it lead you to a sheltered place to sleep.",
+        C: "Send it back for the traveler who fell behind.",
+        D: "Learn to climb all day on a mouthful of grass.",
+        E: "Learn to tend a bruised hoof.",
+        F: "Learn to split the ice with a kick.",
+        joy: "Climb above the clouds and turn your face to the sun.",
+      },
+    },
+  },
+  { // VIII · Transformation — stake the tree or keep the bows
+    house: 8,
+    group: "averse",
+    sets: [["A", "B", "C"], ["D", "E", "F"]],
+    offers: {
+      A: { planets: [{ target: "lit", healthCost: 12 }] },
+      B: { planets: [{ target: "lit", damageCost: 12, constitution: 24 }] },
+      C: { planets: [{ target: "lit", constitution: 24 }, { target: "dark", damageCost: 12 }] },
+      D: { planets: [], lightCost: 12 },
+      E: { planets: [] },
+      F: { planets: [{ target: "lit", damage: 12 }] },
+    },
+    pairs: {
+      unfavorable: ["AD", "BD", "CD"],
+      ordinary: ["BE", "CE"],
+      favorable: ["BF", "CF"],
+    },
+    example: {
+      sign: "Sagittarius",
+      text: "Your friend has left you a bow just like yours. Outside their empty house the wind has bent the little pear tree to the ground.",
+      lines: {
+        A: "Hold the tree upright till dawn.",
+        B: "Unstring your bow and stake the tree with it.",
+        C: "Prop the tree up with your friend’s bow.",
+        D: "Still the wind till morning.",
+        E: "Leave the bows hanging side by side.",
+        F: "Sling your friend’s bow over your shoulder.",
       },
     },
   },

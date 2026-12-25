@@ -37,7 +37,7 @@ for (const { house, sets, offers, pairs, joy, example } of HOUSE_DRAFTS) {
       if (lightCost === undefined) continue;
       for (const effect of planets) {
         expect(effect.target === "dark" ? effect.revive : effect.restore).toBeGreaterThan(0);
-        for (const stat of ["constitution", "damage", "healing", "fortune"]) {
+        for (const stat of ["constitution", "damage", "damageCost", "healing", "fortune"]) {
           expect(effect).not.toHaveProperty(stat);
         }
       }
@@ -51,7 +51,15 @@ it("Home offers a choice between providing for one planet or two", () => {
   for (const id of sets[1]) expect(offers[id].planets).toHaveLength(2);
 });
 
-it.each([4, 7])("house %i grades each pair by how many responses cost Health", (house) => {
+it("Self offers each stat for free or twice as much for 12 Health", () => {
+  const { offers } = HOUSE_DRAFTS.find((draft) => draft.house === 1)!;
+  for (const stat of ["constitution", "damage", "healing"]) {
+    expect(Object.values(offers)).toContainEqual({ planets: [{ target: "lit", [stat]: 12 }] });
+    expect(Object.values(offers)).toContainEqual({ planets: [{ target: "lit", healthCost: 12, [stat]: 24 }] });
+  }
+});
+
+it.each([1, 4, 7])("house %i grades each pair by how many responses cost Health", (house) => {
   const { offers, pairs, sets } = HOUSE_DRAFTS.find((draft) => draft.house === house)!;
   expect(Object.values(pairs).flat()).toHaveLength(9);
   const costsHealth = (id: keyof typeof offers) =>
@@ -65,13 +73,16 @@ it.each([4, 7])("house %i grades each pair by how many responses cost Health", (
   }
 });
 
-it("Communication lessons give a single student one stat to learn from a stronger planet", () => {
-  const { offers, sets } = HOUSE_DRAFTS.find((draft) => draft.house === 3)!;
+it.each([
+  { house: 3, recipient: "student" },
+  { house: 9, recipient: "lowestStat" },
+])("house $house offers one lesson per stat to a single $recipient target", ({ house, recipient }) => {
+  const { offers, sets } = HOUSE_DRAFTS.find((draft) => draft.house === house)!;
   const stats = sets[1].map((id) => {
     const { planets } = offers[id];
     expect(planets).toHaveLength(1);
     const { target, ...lesson } = planets[0]!;
-    expect(target).toBe("student");
+    expect(target).toBe(recipient);
     expect(Object.keys(lesson)).toHaveLength(1);
     return Object.keys(lesson)[0];
   });
@@ -81,4 +92,11 @@ it("Communication lessons give a single student one stat to learn from a stronge
 it("The Hidden can exchange all of one planet’s Health for another’s return in a single response", () => {
   const { offers } = HOUSE_DRAFTS.find((draft) => draft.house === 12)!;
   expect(offers.C).toEqual({ planets: [{ target: "lit", healthCost: "all" }, { target: "dark", revive: 24 }] });
+});
+
+it("Transformation grants the same Constitution for Damage from the recipient or a dark donor", () => {
+  const { offers } = HOUSE_DRAFTS.find((draft) => draft.house === 8)!;
+  const recipient = { target: "lit", constitution: 24 };
+  expect(offers.B.planets).toEqual([{ ...recipient, damageCost: 12 }]);
+  expect(offers.C.planets).toEqual([recipient, { target: "dark", damageCost: 12 }]);
 });
