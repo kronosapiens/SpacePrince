@@ -1,0 +1,140 @@
+import type { SignName } from "@/game/types";
+
+type Response = "A" | "B" | "C" | "D" | "E" | "F";
+type Triple = [Response, Response, Response];
+type Pair = `${Response}${Response}`;
+
+type PlanetEffect =
+  | { target: "dark"; revive: number }
+  | {
+      target: "lit" | "leastHealth";
+      healthCost?: number;
+      restore?: number;
+      constitution?: number;
+      damage?: number;
+      healing?: number;
+      fortune?: number;
+    };
+
+interface Offer {
+  /** One effect per distinct planet. No planets and no cost means leave. */
+  planets: [] | [PlanetEffect] | [PlanetEffect, PlanetEffect];
+  lightCost?: number;
+}
+
+export interface HouseDraft {
+  house: number;
+  group: "angular" | "favorable" | "averse";
+  sets: [Triple, Triple];
+  offers: Record<Response, Offer>;
+  /** First letter from the first set, second from the second set. */
+  pairs: Record<"unfavorable" | "ordinary" | "favorable", Pair[]>;
+  /** Extra response when the house's joy planet is unlocked and at full Health. */
+  joy?: Offer;
+  example: {
+    sign: SignName;
+    text: string;
+    lines: Record<Response, string> & { joy?: string };
+  };
+}
+
+/** Proposed choices for #111. Live encounters still use house-offers.ts. */
+export const HOUSE_DRAFTS: HouseDraft[] = [
+  { // IV · Home — provide for one or two
+    house: 4,
+    group: "angular",
+    sets: [["A", "B", "C"], ["D", "E", "F"]],
+    offers: {
+      A: { planets: [{ target: "lit", restore: 24 }] },
+      B: { planets: [{ target: "lit", healthCost: 24, constitution: 24 }] },
+      C: { planets: [{ target: "lit", restore: 12, constitution: 12 }] },
+      D: { planets: [{ target: "lit", restore: 12 }, { target: "lit", restore: 12 }] },
+      E: { planets: [
+        { target: "lit", healthCost: 12, constitution: 12 },
+        { target: "lit", healthCost: 12, constitution: 12 },
+      ] },
+      F: { planets: [{ target: "lit", restore: 12 }, { target: "lit", constitution: 12 }] },
+    },
+    pairs: {
+      unfavorable: ["BE"],
+      ordinary: ["AE", "BD", "BF", "CE"],
+      favorable: ["AD", "AF", "CD", "CF"],
+    },
+    example: {
+      sign: "Cancer",
+      text: "Your grandmother’s blanket has come to you full of holes. A cousin remembers curling up under it with you to listen to the rain.",
+      lines: {
+        A: "Curl up under it, holes and all.",
+        B: "Spend the night quilting it into a winter coat.",
+        C: "Make yourself a shawl and wear it home.",
+        D: "Pull the blanket over both of you.",
+        E: "Cut it in two and each mend a half.",
+        F: "Tuck it around your sleeping cousin. Keep a square for your coat.",
+      },
+    },
+  },
+  { // VI · Labor — undertake the work or find relief
+    house: 6,
+    group: "averse",
+    sets: [["A", "C", "D"], ["B", "E", "F"]],
+    offers: {
+      A: { planets: [{ target: "lit", healthCost: 12 }] },
+      B: { planets: [], lightCost: 12 },
+      C: { planets: [{ target: "lit", healthCost: 24, constitution: 12 }] },
+      D: { planets: [{ target: "lit", healthCost: 12 }, { target: "lit", restore: 24 }] },
+      E: { planets: [{ target: "lit", restore: 12 }] },
+      F: { planets: [] },
+    },
+    pairs: {
+      unfavorable: ["AB", "CB", "DB"],
+      ordinary: ["CF", "DF"],
+      favorable: ["CE", "DE"],
+    },
+    joy: { planets: [{ target: "lit", damage: 12 }] },
+    example: {
+      sign: "Cancer",
+      text: "After a night of rain everyone is carrying wet blankets out into the sun. The children are bringing them back in.",
+      lines: {
+        A: "Carry the blankets back outside.",
+        B: "Give the blankets a little of your own warmth.",
+        C: "Wring out the heaviest blankets by hand.",
+        D: "Take over for the woman whose hands are shaking.",
+        E: "Crawl under the first dry blanket.",
+        F: "Leave the blankets to the wind.",
+        joy: "Challenge the children to a tug-of-war.",
+      },
+    },
+  },
+  { // XI · Friendship — immediate help or a lasting lesson
+    house: 11,
+    group: "favorable",
+    sets: [["A", "B", "C"], ["D", "E", "F"]],
+    offers: {
+      A: { planets: [{ target: "lit", restore: 12 }] },
+      B: { planets: [{ target: "leastHealth", restore: 24 }] },
+      C: { planets: [{ target: "dark", revive: 12 }] },
+      D: { planets: [{ target: "lit", constitution: 12 }] },
+      E: { planets: [{ target: "lit", healing: 12 }] },
+      F: { planets: [{ target: "lit", damage: 12 }] },
+    },
+    pairs: {
+      unfavorable: ["AD", "AE", "AF"],
+      ordinary: ["AD", "AE", "AF", "BD", "BE", "BF"],
+      favorable: ["BD", "BE", "BF", "CD", "CE", "CF"],
+    },
+    joy: { planets: [{ target: "lit", fortune: 24 }] },
+    example: {
+      sign: "Cancer",
+      text: "You’re the last one out of the sea and your knees are shaking. Your friends have brought one towel and a great deal of advice.",
+      lines: {
+        A: "Wrap yourself in the towel.",
+        B: "Let them carry you up the beach.",
+        C: "Wake the friend who slept through the swim.",
+        D: "Learn to float when you tire.",
+        E: "Learn to soothe a sting.",
+        F: "Learn the kick that breaks through a wave.",
+        joy: "Ask how they always catch the wave that carries them home.",
+      },
+    },
+  },
+];
