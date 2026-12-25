@@ -18,10 +18,10 @@ export const ENCOUNTER_OPENINGS: Record<PlanetName, string> = {
  *  with Light in the gold of a named term, and `rule` in the ruler's. */
 export const ENCOUNTER_RULES: Record<PlanetName, { lead: string; rule: string }> = {
   Moon:    { lead: "Gain Light through", rule: "your least healthy planet" },
-  Mercury: { lead: "Gain Light from",    rule: "contrary effects" },
-  Venus:   { lead: "Gain Light from",    rule: "healing the Other" },
+  Mercury: { lead: "Gain Light if",      rule: "net effects oppose their move" },
+  Venus:   { lead: "Gain Light from",    rule: "net Healing" },
   Sun:     { lead: "Gain Light through", rule: "your healthiest planet" },
-  Mars:    { lead: "Gain Light from",    rule: "damaging the Other" },
-  Jupiter: { lead: "Gain Light from",    rule: "aligned effects" },
+  Mars:    { lead: "Gain Light from",    rule: "net Damage" },
+  Jupiter: { lead: "Gain Light if",      rule: "net effects match their move" },
   Saturn:  { lead: "Gain Light when",    rule: "their planets go dark" },
 };

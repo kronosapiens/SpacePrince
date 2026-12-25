@@ -106,20 +106,24 @@ describe("earning marks", () => {
     expect(g.run().achievementProgress?.choseDamage).toBe(false);
   });
 
-  it.each([true, false])("requires all seven targets to actually score for the Choir (all scoring %s)", (all) => {
+  it.each(["healed", "full", "opposite"])("requires all seven targets to contribute to the Choir (Saturn %s)", (saturn) => {
     const g = game();
     const encounter = g.other();
-    encounter.opponentChart.ascendantSign = "Taurus";
+    encounter.opponentChart.ascendantSign = "Cancer"; // The Moon accepts either net direction.
+    const state = blankSideState();
+    state.Moon.tension = getEffectiveStats(g.chart, "Moon").resolve - 1;
     encounter.sequence = ["Moon"];
     encounter.opponentActions = ["Testimony"];
     for (const p of PLANETS) {
       encounter.opponentChart.planets[p].sign = "Aries";
       encounter.opponentState[p].tension = 12;
     }
-    if (!all) encounter.opponentState.Saturn.tension = 0;
-    g.commit({ encounter });
+    if (saturn === "full") encounter.opponentState.Saturn.tension = 0;
+    if (saturn === "opposite") encounter.opponentChart.planets.Saturn.sign = "Libra";
+    g.commit({ encounter, state });
     g.commit(resolveTurn(g.run(), g.chart, "Moon", "Testimony", () => 0)!.run);
-    expect(g.earned(MARK.wholeChoir)).toBe(all);
+    expect(g.run().light).toBeGreaterThan(0);
+    expect(g.earned(MARK.wholeChoir)).toBe(saturn === "healed");
   });
 
   it("waits for the final turn of Perfect Accord and resets voices at the crossing", () => {

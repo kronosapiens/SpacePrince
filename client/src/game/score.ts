@@ -2,19 +2,7 @@ import { isCombusted, remainingResolve } from "./combust";
 import { getEffectiveStatsFromPlacement } from "./relational";
 import type { Chart, PlanetName, Polarity, SideState, TurnLogEntry } from "./types";
 
-/**
- * Light is one additive number on the lattice (MECHANICS §12), and each
- * ruler counts what that planet values: the encounter's scoring rule is keyed
- * on the ruler of the opponent's chart. Only effects on the Other's chart
- * generate Light; nothing on your own chart counts under any ruler. The star
- * canon is unchanged — a run's final Light is still the permanent mark it
- * leaves on the NFT.
- *
- * Scoring runs over normalized beats, which both the resolver's turn log
- * (`logToBeats`) and the projection preview (`projections.ts`) produce, so a
- * previewed score and a resolved one can't drift.
- */
-
+/** Both the projection and the resolver use the changes that actually landed. */
 export type ScoredBeat =
   | {
       kind: "hit";
@@ -29,27 +17,24 @@ export type PolarityCondition = Polarity | "Either" | "Contrary" | "Accord";
 
 export interface ScoringRule {
   polarity: PolarityCondition;
-  /** `magnitude` counts hits at what applied; `resolve` counts combust markers
-   *  at the planet's full Resolve. */
-  payout: "magnitude" | "resolve";
+  payout: "net" | "resolve";
   /** Only your lit planet with the least (or most) remaining Resolve generates
    *  Light. */
   actor?: "least" | "most";
 }
 
 /**
- * Venus and Mars partition hits on the Other by absolute polarity; Jupiter and
- * Mercury partition them relative to the Other's announced action. The Moon
- * and the Sun count hits of either polarity, by which of your planets acts.
- * Saturn counts the Other's planets going dark.
+ * Venus and Mars favor a direction of net Health change. Jupiter and Mercury
+ * take that direction from the Other's move. The Moon and Sun accept either
+ * direction for an eligible actor. Saturn counts planets going dark.
  */
 export const RULER_RULES: Record<PlanetName, ScoringRule> = {
-  Moon:    { polarity: "Either",     payout: "magnitude", actor: "least" },
-  Mercury: { polarity: "Contrary",   payout: "magnitude" },
-  Venus:   { polarity: "Testimony",  payout: "magnitude" },
-  Sun:     { polarity: "Either",     payout: "magnitude", actor: "most" },
-  Mars:    { polarity: "Affliction", payout: "magnitude" },
-  Jupiter: { polarity: "Accord",     payout: "magnitude" },
+  Moon:    { polarity: "Either",     payout: "net", actor: "least" },
+  Mercury: { polarity: "Contrary",   payout: "net" },
+  Venus:   { polarity: "Testimony",  payout: "net" },
+  Sun:     { polarity: "Either",     payout: "net", actor: "most" },
+  Mars:    { polarity: "Affliction", payout: "net" },
+  Jupiter: { polarity: "Accord",     payout: "net" },
   Saturn:  { polarity: "Affliction", payout: "resolve" },
 };
 
@@ -68,23 +53,6 @@ export interface ScoreTurn {
   opponentAction: Polarity;
 }
 
-/**
- * What one beat generates under a ruler. Only beats on the Other's chart
- * count, each at the polarity it landed with. Accord and Contrary compare that
- * polarity with the Other's announced action.
- */
-export function beatScore(ruler: PlanetName, beat: ScoredBeat, turn: ScoreTurn): number {
-  if (beat.side !== "other") return 0;
-  const rule = RULER_RULES[ruler];
-  const beatPolarity = beat.kind === "combust" ? "Affliction" : beat.polarity;
-  if (!polarityMatches(rule.polarity, beatPolarity, turn.opponentAction)) return 0;
-  if (rule.payout === "resolve") {
-    return beat.kind === "combust" ? getEffectiveStatsFromPlacement(turn.other.planets[beat.target]).resolve : 0;
-  }
-  if (beat.kind !== "hit") return 0;
-  return !rule.actor || actorMatches(rule.actor, turn) ? beat.magnitude : 0;
-}
-
 /** The polarity on the Other that generates Light under a condition, given
  *  their announced action: the opposite of it under Contrary, the same under
  *  Accord. Null when either polarity does. */
@@ -95,42 +63,40 @@ export function scoringPolarity(condition: PolarityCondition, opponentAction: Po
   return condition;
 }
 
-function polarityMatches(
-  condition: PolarityCondition,
-  beatPolarity: Polarity,
-  opponentAction: Polarity,
-): boolean {
-  const scoring = scoringPolarity(condition, opponentAction);
-  return scoring === null || beatPolarity === scoring;
-}
-
 type ScoreSide = Pick<ScoreTurn, "self" | "selfState" | "roster">;
-
-/** The player's lit planets, and the least (or most) remaining Resolve among
- *  them. */
-function litBound(actor: "least" | "most", turn: ScoreSide) {
-  const remaining = (p: PlanetName) => remainingResolve(turn.self.planets[p], turn.selfState[p]);
-  const lit = turn.roster.filter((p) => !isCombusted(turn.self.planets[p], turn.selfState[p]));
-  return { remaining, lit, bound: (actor === "least" ? Math.min : Math.max)(...lit.map(remaining)) };
-}
 
 /** The player's lit planets with the least (or most) remaining Resolve: the
  *  ones that generate Light under the Moon (or the Sun). Planets tied for it
  *  are all returned. */
 export function scoringActors(actor: "least" | "most", turn: ScoreSide): PlanetName[] {
-  const { remaining, lit, bound } = litBound(actor, turn);
+  const remaining = (p: PlanetName) => remainingResolve(turn.self.planets[p], turn.selfState[p]);
+  const lit = turn.roster.filter((p) => !isCombusted(turn.self.planets[p], turn.selfState[p]));
+  const bound = (actor === "least" ? Math.min : Math.max)(...lit.map(remaining));
   return lit.filter((p) => remaining(p) === bound);
 }
 
-/** Whether the acting planet has the least (or most) remaining Resolve of the
- *  player's lit planets. Planets tied for it all match. */
-function actorMatches(actor: "least" | "most", turn: ScoreTurn): boolean {
-  const { remaining, bound } = litBound(actor, turn);
-  return remaining(turn.playerPlanet) === bound;
+/** Damage and Healing cancel across the Other's whole chart, once per turn. */
+export function scoreBreakdown(ruler: PlanetName, beats: ScoredBeat[], turn: ScoreTurn) {
+  const rule = RULER_RULES[ruler];
+  let damage = 0, healing = 0, light = 0;
+  for (const beat of beats) {
+    if (beat.side !== "other") continue;
+    if (beat.kind === "combust") {
+      if (rule.payout === "resolve") light += getEffectiveStatsFromPlacement(turn.other.planets[beat.target]).resolve;
+    } else if (beat.polarity === "Affliction") damage += beat.magnitude;
+    else healing += beat.magnitude;
+  }
+  const scoresNet = rule.payout === "net" && (!rule.actor || scoringActors(rule.actor, turn).includes(turn.playerPlanet));
+  if (scoresNet) {
+    const polarity = scoringPolarity(rule.polarity, turn.opponentAction);
+    const net = damage - healing;
+    light = polarity === null ? Math.abs(net) : Math.max(0, polarity === "Affliction" ? net : -net);
+  }
+  return { light, damage, healing, scoresNet };
 }
 
 export function scoreBeats(ruler: PlanetName, beats: ScoredBeat[], turn: ScoreTurn): number {
-  return beats.reduce((sum, beat) => sum + beatScore(ruler, beat, turn), 0);
+  return scoreBreakdown(ruler, beats, turn).light;
 }
 
 /**

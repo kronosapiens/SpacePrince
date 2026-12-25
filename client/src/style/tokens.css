@@ -105,6 +105,7 @@
      button row's height whether or not it holds a button, and the turn dots. */
   --light-stack-offset: 51px;
   --light-stack-gap: 9px;
+  --light-effects-size: 20px;
   --light-stack-row-height: 44px;
   --turn-dot-radius: 3.5px;
   --turn-dot-gap: 11px;
@@ -172,6 +173,7 @@
 @media (max-width: 1399px), (max-height: 850px) {
   :root {
     --mint-framing-gap: 16px;
+    --light-effects-size: 18px;
     --narrative-coin-size: 80px;
     --narrative-heading-gap: 24px;
   }

@@ -1,5 +1,5 @@
 import { Fragment, useMemo, type ReactNode } from "react";
-import { ACTION_NAME } from "@/copy/encounter";
+import { STAT_LABEL } from "@/game/relational";
 import { GUIDE_COPY } from "@/copy/guide";
 import { INSTRUCTION } from "@/copy/instruction";
 import type { PlanetName, Polarity } from "@/game/types";
@@ -44,10 +44,8 @@ interface RelationalGuideProps {
   /** The amount of their move, as the announce line states it. */
   opponentAmount: number | null;
   ruler: PlanetName;
-  /** What the ruler's rule asks for this turn: the player's planets that
-   *  generate Light (the Moon and the Sun), and the action on the Other that
-   *  does (the rest). */
-  rulerTurn: { planets: PlanetName[]; action: Polarity | null };
+  /** The eligible actors or the favored effect on the Other this turn. */
+  rulerTurn: { planets: PlanetName[]; effect: Polarity | null };
   onOpen: () => void;
   onClose: () => void;
 }
@@ -143,7 +141,9 @@ export function RelationalGuide({
                 text={COPY.verb.rulerTurn[ruler]}
                 vars={{
                   planets: anyOf(rulerTurn.planets),
-                  yours: rulerTurn.action && <TermText text={ACTION_NAME[rulerTurn.action]} />,
+                  effect: rulerTurn.effect && (
+                    <TermText text={rulerTurn.effect === "Affliction" ? STAT_LABEL.affliction : STAT_LABEL.testimony} />
+                  ),
                 }}
               />
             </>

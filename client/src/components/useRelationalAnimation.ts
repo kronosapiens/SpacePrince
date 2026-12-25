@@ -2,11 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { aspectKey } from "@/components/Chart";
 import { playCombust, playStrike } from "@/audio/engine";
 import { encounterRuler } from "@/game/encounter";
-import { beatScore, type ScoreTurn, type ScoredBeat } from "@/game/score";
 import type { ProjectedEffect } from "@/game/projections";
 import { timings } from "@/svg/timings";
 import type {
-  Chart,
   RelationalEncounter,
   PlanetName,
   Polarity,
@@ -39,15 +37,9 @@ export interface RelationalAnimationState {
    *  `encounter.opponentActions[turnIndex]` and that slot isn't overwritten. */
   playerValence: Polarity;
   turnIndex: number;
-  /** Light shown right now — starts at the pre-turn total and ticks up as
-   *  each planet's tension resolves, in step with the resolution beats. */
+  /** The pre-turn total until the last effect lands on the Other. */
   runningLight: number;
-  /** Bumps once per Light increase; used as a React key so the flash
-   *  behind the number re-triggers on every resolution. */
-  lightFlashEpoch: number;
-  /** The planet whose tension resolved on the latest beat — its color tints
-   *  that beat's flash, so the number flashes through the wave's planets. */
-  lightFlashPlanet: PlanetName | null;
+  lightAwarded: boolean;
   activePropagationKeys: FlagPair<string>;
   actionPulse: { player: PlanetName | null; opponent: PlanetName | null };
   effectPlanets: { self: EffectMap; other: EffectMap };
@@ -72,21 +64,19 @@ export const EMPTY_EFFECT_MAP: EffectMap = new Map();
 
 // ── Hook ────────────────────────────────────────────────────────────────
 
+interface Playback {
+  entry: TurnLogEntry;
+  previousRun: Run;
+  previousEncounter: RelationalEncounter;
+  projectedDeltas?: RelationalAnimationState["projectedDeltas"];
+}
+
 export interface RelationalAnimationApi {
   /** Snapshot of in-flight animation, or null when idle. */
   animation: RelationalAnimationState | null;
   /** Begin choreographing a turn — call after the turn is committed (so
    *  display falls back to the new committed state when animation ends). */
-  start(args: {
-    entry: TurnLogEntry;
-    previousRun: Run;
-    previousEncounter: RelationalEncounter;
-    /** The player's run chart — the scorer reads it for the Resolve your
-     *  planets had left before the turn, which the Moon's and the Sun's rules
-     *  compare (`score.ts`). */
-    playerChart: Chart;
-    projectedDeltas?: { self: ProjectionDeltas; other: ProjectionDeltas } | null;
-  }): void;
+  start(args: Playback): void;
   /** Snap to final state and clear all scheduled timeouts. */
   skip(): void;
 }
@@ -109,26 +99,9 @@ export function useRelationalAnimation(): RelationalAnimationApi {
     setAnimation(null);
   }, []);
 
-  const start = useCallback(
-    (args: {
-      entry: TurnLogEntry;
-      previousRun: Run;
-      previousEncounter: RelationalEncounter;
-      playerChart: Chart;
-      projectedDeltas?: { self: ProjectionDeltas; other: ProjectionDeltas } | null;
-    }) => {
-      runScheduler({
-        entry: args.entry,
-        previousRun: args.previousRun,
-        previousEncounter: args.previousEncounter,
-        playerChart: args.playerChart,
-        projectedDeltas: args.projectedDeltas ?? null,
-        setAnimation,
-        timeoutIds,
-      });
-    },
-    [],
-  );
+  const start = useCallback((args: Playback) => {
+    runScheduler({ ...args, setAnimation, timeoutIds });
+  }, []);
 
   return { animation, start, skip };
 }
@@ -184,12 +157,7 @@ function applyDelta(state: SideState, planet: PlanetName, delta: number) {
   state[planet].tension = Math.max(0, state[planet].tension + delta);
 }
 
-function runScheduler(args: {
-  entry: TurnLogEntry;
-  previousRun: Run;
-  previousEncounter: RelationalEncounter;
-  playerChart: Chart;
-  projectedDeltas: { self: ProjectionDeltas; other: ProjectionDeltas } | null;
+function runScheduler(args: Playback & {
   setAnimation: (
     update:
       | RelationalAnimationState
@@ -198,32 +166,12 @@ function runScheduler(args: {
   ) => void;
   timeoutIds: { current: number[] };
 }) {
-  const { entry, previousRun, previousEncounter, playerChart, projectedDeltas, setAnimation, timeoutIds } = args;
+  const { entry, previousRun, previousEncounter, projectedDeltas = null, setAnimation, timeoutIds } = args;
   timeoutIds.current.forEach((id) => window.clearTimeout(id));
   timeoutIds.current = [];
   const timing = timings().turn;
 
-  // Light ticks per beat under the encounter's ruler, so the running number
-  // climbs by exactly what the turn awards and never snaps at the end. The
-  // beats ticked below are the ones `logToBeats` walks — same fields, same
-  // order, which is the order of record — and they are scored beside the same
-  // pre-turn state the resolver read, so they sum to `entry.lightGain`.
   const ruler = encounterRuler(previousEncounter);
-  const turn: ScoreTurn = {
-    self: playerChart,
-    other: previousEncounter.opponentChart,
-    selfState: previousRun.state,
-    roster: previousEncounter.roster,
-    playerPlanet: entry.playerPlanet,
-    opponentAction: entry.opponentValence,
-  };
-  const tick = (state: RelationalAnimationState, beat: ScoredBeat) => {
-    const gain = beatScore(ruler, beat, turn);
-    if (gain <= 0) return;
-    state.runningLight += gain;
-    state.lightFlashEpoch += 1;
-    state.lightFlashPlanet = beat.target;
-  };
 
   const updateAnimation = (
     fn: (state: RelationalAnimationState) => RelationalAnimationState,
@@ -243,8 +191,7 @@ function runScheduler(args: {
     playerValence: entry.playerValence,
     turnIndex: previousEncounter.turnIndex,
     runningLight: previousRun.light,
-    lightFlashEpoch: 0,
-    lightFlashPlanet: null,
+    lightAwarded: false,
     activePropagationKeys: EMPTY_PROPAGATION_KEYS,
     actionPulse: { player: null, opponent: null },
     effectPlanets: { self: EMPTY_EFFECT_MAP, other: EMPTY_EFFECT_MAP },
@@ -288,13 +235,6 @@ function runScheduler(args: {
         const next = cloneAnimation(state);
         if (isSelf) applyDelta(next.selfState, actionPlanet, actionDelta * sign);
         else applyDelta(next.otherState, actionPlanet, actionDelta * sign);
-        tick(next, {
-          kind: "hit",
-          side,
-          target: actionPlanet,
-          polarity: receivedPolarity,
-          magnitude: actionDelta,
-        });
         next.actionPulse = isSelf
           ? { ...next.actionPulse, player: actionPlanet }
           : { ...next.actionPulse, opponent: actionPlanet };
@@ -368,16 +308,8 @@ function runScheduler(args: {
               ...next.combustingPlanets,
               [side]: addToFlag(next.combustingPlanets[side], step.target),
             };
-            tick(next, { kind: "combust", side, target: step.target });
           } else {
             applyDelta(targetState, step.target, step.delta);
-            tick(next, {
-              kind: "hit",
-              side,
-              target: step.target,
-              polarity: step.polarity,
-              magnitude: Math.abs(step.delta),
-            });
             // Bloom only on non-combust hits — a combusting planet gets the
             // ripple instead, not a heal/harm pulse.
             next.effectPlanets = {
@@ -438,7 +370,6 @@ function runScheduler(args: {
             ...next.combustingPlanets,
             [side]: addToFlag(next.combustingPlanets[side], actionPlanet),
           };
-          tick(next, { kind: "combust", side, target: actionPlanet });
           return next;
         });
       }, finalPropagationDelay);
@@ -454,6 +385,15 @@ function runScheduler(args: {
           },
         }));
       }, actionRippleClearAt);
+    }
+
+    // A later aspect can cancel an earlier hit. Show the committed award once.
+    if (!isSelf && entry.lightGain > 0) {
+      schedule(() => updateAnimation((state) => ({
+        ...state,
+        runningLight: previousRun.light + entry.lightGain,
+        lightAwarded: true,
+      })), finalPropagationDelay);
     }
 
     const propagationEnd = steps.length > 0

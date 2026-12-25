@@ -394,7 +394,9 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
   A numeral invents nothing: it has no denominator to imply and nothing to decode.
   It reads the same on every screen: centred at the bottom of the encounter, the house screen and the map, at one height, with the button row below it.
   While a verb is indicated for a previewed planet, the numeral carries the projected gain for that move in the verb's colour, computed by the same function that will award it — verb-dependent information, so it appears only once a verb is indicated (§3.6), and it shows `+0` plainly on a node the planet cannot score on.
-  A pulse behind the digits, tinted by whichever planet is resolving, is the only feedback that Light moved during a resolution wave.
+  When Damage and Healing offset each other, the preview shows both totals on the Other above the turn dots.
+  This breakdown appears only when the acting planet can earn Light from the net change.
+  Once the last effect lands on the Other, a positive award updates the total once and pulses in the ruler's colour.
 
   Rejected: a bar for the current doubling.
   It measured a span of *log* rather than a fraction of any maximum, but a partial bar reads as progress toward a maximum whatever it measures, which is the misread it was built to avoid.
@@ -420,7 +422,8 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
   It shows on each run's first map only, and is absent while nothing waits on the player or the guide is open.
   Playtesters still found the game confusing with the invite rings alone, so the step is named outright.
 - **The rule and the ruler.**
-  One line stating how you gain Light here (*Gain Light from healing the Other*), above the wheels between the SELF and OTHER labels: the rule in the ruler's colour, and Light in the gold the named terms share.
+  One line above the wheels between the SELF and OTHER labels states how you gain Light here, for example *Gain Light from net Healing*.
+  The rule takes the ruler's colour and Light takes the gold the named terms share.
   Under it, in the corner between the wheels, the encounter's ruler ([mechanics.md §11](../mechanics/mechanics.md#11-encounter--map--run-flow)), named in the colour its node takes on the map.
   One rule line per ruler lives in `client/src/copy/encounter-openings.ts`.
   The number's meaning changes per node, so the rule is stated for the whole encounter, in every state, rather than discovered, unchanged as turns and acting planets change, from entry through resolution.
