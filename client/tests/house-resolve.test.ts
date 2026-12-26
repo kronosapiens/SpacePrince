@@ -1,0 +1,116 @@
+import { expect, it } from "vitest";
+import type { Response } from "@/data/house-drafts";
+import { draftVisit } from "@/data/house-drafts/resolve";
+import { runChart } from "@/game/chart";
+import { remainingResolve } from "@/game/combust";
+import { getEffectiveStats } from "@/game/relational";
+import { beginRun, enterNode, FIRST_MAP_SEED, isOver } from "@/game/run";
+import type { PlanetName, Run } from "@/game/types";
+import { createStubPrince } from "./fixtures";
+
+const prince = createStubPrince({ seed: 760, numRelationalEncounters: 1 });
+const { chart, numRelationalEncounters } = prince;
+const health = (run: Run, p: PlanetName) => remainingResolve(runChart(chart, run).planets[p], run.state[p]);
+const darkMercury = (run: Run) => { run.state.Mercury.tension = getEffectiveStats(chart, "Mercury").resolve; };
+
+// Exercise a real draw without fixing the weights or the order of the offers.
+function visit(house: number, id: Response, prepare?: (run: Run) => void) {
+  for (let seed = 1; seed <= 100; seed++) {
+    const before = beginRun(seed, FIRST_MAP_SEED);
+    prepare?.(before);
+    const run = enterNode({
+      run: before, chart, nodeId: "2C", forceNarrativeHouse: house,
+      lifetimeRelationalEncounterCount: numRelationalEncounters,
+    });
+    const draft = draftVisit(run, prince)!;
+    const option = draft.options.find((o) => o.id === id);
+    if (option) return { ...draft, option, run };
+  }
+  throw new Error(`No draw of ${house} ${id}`);
+}
+
+it("at XII, spends the last lit planet's Health and restores its partner in one choice", () => {
+  const { run, option, resolve } = visit(12, "C", darkMercury);
+  const pair = { chosen: "Moon", partner: "Mercury" } as const;
+  expect(option.selections).toEqual([pair]);
+  expect(resolve("C", { chosen: "Mercury", partner: "Moon" })).toBeNull();
+  const next = resolve("C", pair)!;
+  expect(health(next, "Moon")).toBe(0);
+  expect(health(next, "Mercury")).toBe(24);
+  expect(next.map.outcomes[run.map.currentNodeId]!.combusts).toEqual(["Moon"]);
+  expect(isOver(next, chart, numRelationalEncounters)).toBe(false);
+  expect(draftVisit(next, prince)).toBeNull();
+});
+
+it("ends the run when a fixed cost exhausts the last planet, even if it gains Constitution", () => {
+  const { resolve } = visit(6, "C", (run) => {
+    darkMercury(run);
+    run.state.Moon.tension = getEffectiveStats(chart, "Moon").resolve - 12;
+  });
+  const next = resolve("C", { chosen: "Moon" })!;
+  expect(next.gains.Moon.resolve).toBe(12);
+  expect(health(next, "Moon")).toBe(0);
+  expect(isOver(next, chart, numRelationalEncounters)).toBe(true);
+});
+
+it("at II, spends earned Constitution before capping the restoration", () => {
+  const { run, resolve } = visit(2, "C", (run) => {
+    run.gains.Moon.resolve = 24;
+    run.state.Moon.tension = 24;
+  });
+  const next = resolve("C", { chosen: "Moon" })!;
+  expect(next.gains.Moon.resolve).toBe(12);
+  expect(health(next, "Moon")).toBe(health(run, "Moon") + 12);
+});
+
+it("keeps a Light price visible but disabled until it can be paid in full", () => {
+  const { run, option, resolve } = visit(6, "B");
+  expect(option.selections).toEqual([]);
+  expect(resolve("B")).toBeNull();
+  const paid = draftVisit({ ...run, light: 12 }, prince)!;
+  expect(paid.options.find((o) => o.id === "B")!.selections).toEqual([{}]);
+  expect(paid.resolve("B", { chosen: "Moon" })).toBeNull();
+  const next = paid.resolve("B")!;
+  expect(next.light).toBe(0);
+  expect(next.map.outcomes[run.map.currentNodeId]!.lightDelta).toBe(-12);
+});
+
+it("at VIII, takes Damage from the dark donor and leaves the recipient's new capacity empty", () => {
+  const { run, resolve } = visit(8, "C", darkMercury);
+  const next = resolve("C", { chosen: "Moon", partner: "Mercury" })!;
+  expect(next.gains.Mercury.affliction).toBe(-12);
+  expect(health(next, "Mercury")).toBe(0);
+  expect(next.gains.Moon.resolve).toBe(24);
+  expect(health(next, "Moon")).toBe(health(run, "Moon"));
+});
+
+it("at III, a dark student needs a stronger teacher, who gains Healing only through Joy", () => {
+  const { option, resolve } = visit(3, "E", darkMercury);
+  const lesson = { chosen: "Mercury", partner: "Moon" } as const;
+  expect(option.selections).toEqual([lesson]);
+  expect(resolve("E", { chosen: "Mercury" })).toBeNull();
+  const ordinary = resolve("E", lesson)!;
+  expect(ordinary.encounter).toMatchObject({ joy: false });
+  expect(ordinary.gains.Mercury).toMatchObject({ testimony: 12, luck: 0 });
+  expect(ordinary.gains.Moon.testimony).toBe(0);
+  expect(health(ordinary, "Mercury")).toBe(0);
+  const joy = resolve("joy", lesson)!;
+  expect(joy.gains.Moon.testimony).toBe(12);
+  expect(joy.gains.Mercury.testimony).toBe(12);
+  expect(joy.encounter).toMatchObject({ joy: true });
+});
+
+it("at I, previews only the drawn choices without changing the arrival", () => {
+  const { run, options, resolve } = visit(1, "A");
+  const undrawn = options.some((o) => o.id === "B") ? "C" : "B";
+  const target = { chosen: "Moon" } as const;
+  expect(resolve(undrawn, target)).toBeNull();
+  const before = structuredClone(run);
+  const preview = resolve("joy", target)!;
+  expect(preview.gains.Moon.luck).toBe(12);
+  const again = draftVisit(run, prince)!;
+  expect(again.options).toEqual(options);
+  expect(again.resolve("joy", target)).toEqual(preview);
+  expect(run).toEqual(before);
+  expect(draftVisit({ ...run, encounter: null }, prince)).toBeNull();
+});

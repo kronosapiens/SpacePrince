@@ -176,13 +176,21 @@ export function resolveNarrative(
   if (!option) return null;
   const preview = previewOption(run, ctx, option, selection);
   if (!preview.ok) return null;
-  const next = preview.success;
+  return finishNarrative(run, preview.success, prince, ctx, optionId, !!option.exchange && joyPresent(ctx));
+}
+
+/** Close a house after its effects are applied, comparing Health against each chart's own capacity. */
+export function finishNarrative(
+  run: Run, next: Run, prince: Prince, ctx: NarrativeContext, optionId: string, joy: boolean,
+): Run | null {
+  const encounter = run.encounter;
+  if (encounter?.kind !== "narrative" || encounter.resolved) return null;
   const nodeId = run.map.currentNodeId;
   const house = HOUSES[encounter.house - 1]!;
   const combusts = newlyCombusted(runChart(prince.chart, next), run.state, next.state, ctx.placements);
   return {
     ...next,
-    encounter: { ...encounter, resolved: true, joy: !!option.exchange && joyPresent(ctx) },
+    encounter: { ...encounter, resolved: true, joy },
     map: {
       ...run.map,
       outcomes: {

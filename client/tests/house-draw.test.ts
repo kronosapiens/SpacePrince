@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { HOUSE_DRAFTS } from "@/data/house-drafts";
-import { drawResponses, eligibleResponses, responseWeights } from "@/data/house-drafts/draw";
+import { drawResponses, eligibleResponses, offerSelections, responseWeights } from "@/data/house-drafts/draw";
 import { narrativeContext } from "@/game/narrative";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { beginRun } from "@/game/run";
@@ -70,6 +70,14 @@ it("uses the combined dignity of lit and dark occupants for both draws at Labor"
   expect(drawResponses(draft, ctx, roll, {}).responses).toEqual(["D", "E"]);
 });
 
+it("lists the payer before the recipient at Labor and needs no planet to spend Light", () => {
+  const { draft, ctx, setHealth } = visit(6, "Moon", "Sun");
+  setHealth("Sun", 0);
+  expect(offerSelections(ctx, draft.offers.B)).toEqual([{}]);
+  expect(offerSelections(ctx, draft.offers.E)).toEqual([{ chosen: "Sun" }]);
+  expect(offerSelections(ctx, draft.offers.D)).toEqual([{ chosen: "Moon", partner: "Sun" }]);
+});
+
 it("offers only the available responses when Relationships lacks a second planet", () => {
   const { draft, ctx } = visit(7, "Moon");
   expect(drawResponses(draft, ctx, () => 0).responses).toEqual(["C"]);
@@ -126,11 +134,11 @@ it("ranks Achievement leaders among lit planets even when the strongest is cappe
 });
 
 it("lets a dark student learn, but the Moon’s shared lesson needs room for both gains", () => {
-  const { eligible, ctx, setHealth } = visit(3, "Moon", "Sun");
+  const { draft, eligible, ctx, setHealth } = visit(3, "Moon", "Sun");
   setHealth("Sun", 0);
   expect(eligible().joy).toBe(true);
   ctx.placements.Moon.gains!.testimony = 24;
-  expect(eligible().responses).toContain("E");
+  expect(offerSelections(ctx, draft.offers.E)).toEqual([{ chosen: "Sun", partner: "Moon" }]);
   expect(eligible().joy).toBe(false);
 });
 

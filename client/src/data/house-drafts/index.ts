@@ -87,13 +87,13 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
     joy: { planets: [{ target: "lit", restore: 12, damage: 12 }] },
     example: {
       sign: "Cancer",
-      text: "Last night’s rain soaked the children’s blanket fort. Every time you hang a blanket out to dry, they put the roof back on.",
+      text: "You and the children have been hanging wet blankets out all morning. They’ve made a fort with the first two to dry. “We saved you a place.”",
       lines: {
-        A: "Hang the roof back on the line.",
+        A: "Carry another armful to the line.",
         B: "Give the blankets a little of your own warmth.",
         C: "Wring out the heaviest blankets by hand.",
-        D: "Take over for the woman whose hands are shaking.",
-        E: "Crawl under the first dry blanket.",
+        D: "Take over for the child rubbing her wrists.",
+        E: "Crawl in beside them.",
         F: "Leave the blankets to the wind.",
         joy: "Challenge the children to see who can wring out the most blankets.",
       },

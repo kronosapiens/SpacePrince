@@ -1,16 +1,19 @@
 import { remainingResolve } from "@/game/combust";
-import { joyPresent, STAT_STOP, TRAINING_STATS, type NarrativeContext } from "@/game/narrative";
+import { joyPresent, STAT_STOP, TRAINING_STATS, type NarrativeContext, type Selection } from "@/game/narrative";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import type { HouseDraft, Offer, PlanetEffect, Response } from "./index";
 
 const taughtStat = (effect: PlanetEffect) =>
   effect.healing ? "testimony" : effect.damage ? "affliction" : "resolve";
 
-/** Check targets on arrival. A price can still be unaffordable or cost the last lit planet. */
-export function eligibleResponses(draft: HouseDraft, ctx: NarrativeContext) {
+/** Selections follow effect order. A student always needs a teacher as partner. */
+export function offerSelections(ctx: NarrativeContext, offer: Offer): Selection[] {
+  const [first, second] = offer.planets;
+  if (!first) return [{}];
   const planets = ctx.unlocked.map((name) => {
     const placement = ctx.placements[name];
     return {
+      name,
       ...getEffectiveStatsFromPlacement(placement),
       health: remainingResolve(placement, ctx.perPlanetState[name]),
       gains: placement.gains,
@@ -36,19 +39,26 @@ export function eligibleResponses(draft: HouseDraft, ctx: NarrativeContext) {
     return true;
   }
 
-  function hasTargets({ planets: [first, second] }: Offer) {
-    if (!first) return true;
-    return planets.some((p) => {
-      if (!accepts(p, first)) return false;
-      if (first.target === "student") {
-        const stat = taughtStat(first);
-        return planets.some((teacher) => teacher[stat] > p[stat] && (teacher.health > 0 || p.health > 0)
-          && (!second || accepts(teacher, second)));
-      }
-      return !second || planets.some((q) => q !== p && accepts(q, second));
-    });
+  const lesson = first.target === "student" ? taughtStat(first) : undefined;
+  const selections: Selection[] = [];
+  for (const p of planets) {
+    if (!accepts(p, first)) continue;
+    if (!second && !lesson) {
+      selections.push({ chosen: p.name });
+      continue;
+    }
+    for (const q of planets) {
+      if (q === p || (second && !accepts(q, second))) continue;
+      if (lesson && (q[lesson] <= p[lesson] || (p.health <= 0 && q.health <= 0))) continue;
+      selections.push({ chosen: p.name, partner: q.name });
+    }
   }
+  return selections;
+}
 
+/** A price can still be unaffordable or cost the last lit planet. */
+export function eligibleResponses(draft: HouseDraft, ctx: NarrativeContext) {
+  const hasTargets = (offer: Offer) => offerSelections(ctx, offer).length > 0;
   const ids = Object.keys(draft.offers) as Response[];
   const responses = ids.filter((id) => hasTargets(draft.offers[id]));
   const joy = !!draft.joy && joyPresent(ctx) && hasTargets(draft.joy);
