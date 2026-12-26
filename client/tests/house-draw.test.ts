@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { HOUSE_DRAFTS } from "@/data/house-drafts";
-import { drawResponses, eligibleResponses } from "@/data/house-drafts/draw";
+import { drawResponses, eligibleResponses, responseWeights } from "@/data/house-drafts/draw";
 import { narrativeContext } from "@/game/narrative";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { beginRun } from "@/game/run";
@@ -21,11 +21,53 @@ function visit(house: number, ...unlocked: PlanetName[]) {
 
 it("draws two distinct responses from the whole pool, with Joy independent of the draw", () => {
   const { draft, ctx } = visit(1, "Moon", "Mercury");
+  ctx.occupants = [];
   const roll = () => 0.1;
   expect(drawResponses(draft, ctx, roll)).toEqual({ responses: ["A", "B"], joy: true });
   expect(drawResponses(draft, ctx, roll, { B: 7 }).responses).toEqual(["B", "A"]);
   ctx.perPlanetState.Mercury.tension = 1;
   expect(drawResponses(draft, ctx, roll)).toEqual({ responses: ["A", "B"], joy: false });
+});
+
+it("shifts Home between free and costly responses, counting a shared cost only once", () => {
+  const { draft, ctx } = visit(4, "Moon", "Mercury");
+  ctx.occupants = [{ planet: "Moon", dignity: "Exaltation" }];
+  expect(responseWeights(draft, ctx)).toEqual({ A: 14, B: 6, C: 14, D: 14, E: 6, F: 14 });
+  ctx.occupants = [{ planet: "Moon", dignity: "Fall" }];
+  expect(responseWeights(draft, ctx)).toEqual({ A: 6, B: 14, C: 6, D: 6, E: 14, F: 6 });
+});
+
+it.each([
+  { roll: 0.3, first: "B", other: "D", same: "A", uniform: "C" },
+  { roll: 0.7, first: "E", other: "C", same: "F", uniform: "D" },
+])("weights only the second choice after $first at Creativity", ({ roll, first, other, same, uniform }) => {
+  const { draft, ctx, setHealth } = visit(5, "Moon", "Venus");
+  setHealth("Moon", 1);
+  ctx.occupants = [{ planet: "Moon", dignity: "Exaltation" }];
+  expect(drawResponses(draft, ctx, () => roll)).toEqual({ responses: [first, other], joy: true });
+  ctx.occupants = [{ planet: "Moon", dignity: "Fall" }];
+  expect(drawResponses(draft, ctx, () => roll).responses).toEqual([first, same]);
+  expect(drawResponses(draft, ctx, () => roll, {}).responses).toEqual([first, uniform]);
+});
+
+it.each([
+  { house: 2, weights: { A: 162, B: 79, C: 79, D: 162, E: 119, F: 119 } },
+  { house: 6, weights: { A: 162, B: 162, C: 79, D: 79, E: 119, F: 119 } },
+  { house: 8, weights: { A: 162, B: 79, C: 79, D: 162, E: 119, F: 119 } },
+  { house: 12, weights: { A: 162, B: 79, C: 79, D: 79, E: 119, F: 79 } },
+])("house $house weights losses, exchanges and free choices by the terms of each offer", ({ house, weights }) => {
+  const { draft, ctx } = visit(house, "Moon");
+  ctx.occupants = [];
+  expect(responseWeights(draft, ctx)).toEqual(weights);
+});
+
+it("uses the combined dignity of lit and dark occupants for both draws at Labor", () => {
+  const { draft, ctx, setHealth } = visit(6, "Mercury", "Venus");
+  setHealth("Venus", 0);
+  ctx.occupants = [{ planet: "Mercury", dignity: "Detriment" }, { planet: "Venus", dignity: "Exaltation" }];
+  const roll = () => 0.6;
+  expect(drawResponses(draft, ctx, roll).responses).toEqual(["E", "C"]);
+  expect(drawResponses(draft, ctx, roll, {}).responses).toEqual(["D", "E"]);
 });
 
 it("offers only the available responses when Relationships lacks a second planet", () => {

@@ -55,15 +55,48 @@ export function eligibleResponses(draft: HouseDraft, ctx: NarrativeContext) {
   return { responses, joy };
 }
 
+const DIGNITY = { Exaltation: 2, Domicile: 1, Neutral: 0, Detriment: -1, Fall: -2 };
+
+export function responseWeights(draft: HouseDraft, ctx: NarrativeContext, first?: Response) {
+  const weights: Partial<Record<Response, number>> = {};
+  const dignity = ctx.occupants.reduce((sum, p) => sum + DIGNITY[p.dignity], 0);
+  const ids = Object.keys(draft.offers) as Response[];
+  if (draft.group === "favorable") {
+    if (!first) return weights;
+    const restores = (id: Response) => draft.offers[id].planets.some((p) => p.restore);
+    const firstRestores = restores(first);
+    for (const id of ids) weights[id] = restores(id) === firstRestores ? 10 - 2 * dignity : 10 + 2 * dignity;
+    return weights;
+  }
+  const angular = draft.group === "angular";
+  // With all six Labor responses eligible and zero combined dignity,
+  // about 60% of pairs include a free option and 13% contain two pure losses.
+  const free = angular ? 10 + 2 * dignity : 119 + 25 * dignity;
+  const exchange = angular ? 10 - 2 * dignity : 79 + 6 * dignity;
+  for (const id of ids) {
+    const { lightCost, planets } = draft.offers[id];
+    const cost = lightCost || planets.some((p) => p.healthCost || p.damageCost || p.earnedConstitutionCost);
+    if (!cost) weights[id] = free;
+    else if (angular || planets.some((p) => p.restore || p.constitution || p.healing || p.damage || p.fortune)) {
+      weights[id] = exchange;
+    } else weights[id] = 162 - 31 * dignity;
+  }
+  return weights;
+}
+
 /** Draw without replacement. The caller can supply weights when comparing chart rules. */
 export function drawResponses(
-  draft: HouseDraft, ctx: NarrativeContext, rng: () => number, weights: Partial<Record<Response, number>> = {},
+  draft: HouseDraft, ctx: NarrativeContext, rng: () => number, override?: Partial<Record<Response, number>>,
 ) {
   const eligible = eligibleResponses(draft, ctx);
+  let weights = override ?? responseWeights(draft, ctx);
   const weight = (id: Response) => weights[id] ?? 1;
   const pool = eligible.responses.filter((id) => weight(id) > 0);
   const responses: Response[] = [];
   while (pool.length && responses.length < 2) {
+    if (!override && draft.group === "favorable" && responses.length === 1) {
+      weights = responseWeights(draft, ctx, responses[0]);
+    }
     const total = pool.reduce((sum, id) => sum + weight(id), 0);
     let roll = rng() * total;
     const index = pool.findIndex((id) => (roll -= weight(id)) < 0);
