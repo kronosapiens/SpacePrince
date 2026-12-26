@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { achievementBit, MARK } from "@/data/achievements";
 import { runTrial } from "@/eval/runner";
 import type { Snapshot, Step, Trial } from "@/eval/play";
-import type { Strategy } from "@/eval/policies";
+import { randomPolicy, type Strategy } from "@/eval/policies";
 import { runChart, seededChart } from "@/game/chart";
 import { RESTORE_HEALTH, restorePrice } from "@/game/crossing";
 import { TERMINAL_NODE_ID } from "@/game/map-gen";
@@ -31,10 +31,14 @@ describe("seeded runner", () => {
     });
   });
 
-  it("records fortunate planets on arrival at both kinds of encounter", () => {
+  it("records Fortune on arrival except in draft houses", () => {
     const entries = progression.steps.filter((s) => s.kind === "enter");
     expect(entries[1]).toMatchObject({ encounter: "relational", fortunate: ["Mercury"] });
     expect(entries[2]).toMatchObject({ encounter: "narrative", fortunate: ["Moon", "Mercury"] });
+    const draft = runTrial(progression.trial, { ...randomPolicy, draftHouses: true }, { startingLifetimeRelationalEncounterCount: 0 });
+    const arrivals = draft.steps.filter((s) => s.kind === "enter");
+    expect(arrivals[1]).toEqual(entries[1]);
+    expect(arrivals[2]).toMatchObject({ encounter: "narrative", scenarioId: expect.stringMatching(/^draft_/), fortunate: [] });
   });
 
   it("keeps a mark earned before the last turn of an encounter", () => {

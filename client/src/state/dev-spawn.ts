@@ -1,7 +1,7 @@
 import { blankGains, houseSign, seededChart } from "@/game/chart";
 import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
-import { beginRun, newMapState, MAPS_PER_RUN } from "@/game/run";
+import { beginRun, enterDraftHouse, newMapState, MAPS_PER_RUN } from "@/game/run";
 import { beginRelationalEncounter, beginNarrativeEncounter, rollOpponentTurns } from "@/game/encounter";
 import { rollFortune } from "@/game/fortune";
 import { eligibleNext, TERMINAL_NODE_ID } from "@/game/map-gen";
@@ -42,6 +42,7 @@ export interface SpawnOpts {
   tier?: number;
   /** Pin a narrative house; null/undefined rolls a random one. */
   house?: number | null;
+  draftHouses?: boolean;
   /** With a pinned house, re-roll the Prince until that house holds this sign. */
   sign?: SignName;
 }
@@ -116,24 +117,16 @@ export function spawnNarrative(opts: SpawnOpts = {}): Prince {
   const tier = opts.tier ?? DEFAULT_TIER;
   const fielded = unlockedPlanets(tier);
   const chart = devPlayerChart(seed);
-  const base = beginRun(seed);
   const rng = mulberry32(seed);
   const house = opts.house ?? 1 + Math.floor(rng() * 12);
-  const scenario = pickScenario(house, houseSign(chart, house), [], rng);
-  // Narrative encounters open on one decision; the house and chart vary.
-  const encounter = beginNarrativeEncounter({
-    run: base,
-    house,
-    scenarioId: scenario.scenarioId,
-  });
-  const state = livedInState(seed, "self", chart, fielded);
-  const run: Run = {
-    ...base,
-    state,
-    light: livedInLight(seed),
-    encounter: { ...encounter, fortunate: rollFortune(chart, state, fielded, seed) },
-    seenScenarioIds: [scenario.scenarioId],
-  };
+  const run = beginRun(seed);
+  run.state = livedInState(seed, "self", chart, fielded);
+  run.light = livedInLight(seed);
+  if (opts.draftHouses) return devPrince(seed, tier, enterDraftHouse(run, house));
+  const { scenarioId } = pickScenario(house, houseSign(chart, house), [], rng);
+  run.encounter = beginNarrativeEncounter({ run, house, scenarioId });
+  run.encounter.fortunate = rollFortune(chart, run.state, fielded, seed);
+  run.seenScenarioIds = [scenarioId];
   return devPrince(seed, tier, run);
 }
 

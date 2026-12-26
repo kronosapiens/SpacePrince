@@ -1,5 +1,6 @@
 import { FORTUNE_BONUS } from "@/game/fortune";
 import type { PlanetName } from "@/game/types";
+import { DRAFT_HOUSES } from "@/routes";
 import { CROSSING } from "./crossing";
 
 /** Guide copy — every player-facing word in the three guides
@@ -113,7 +114,9 @@ export const GUIDE_COPY = {
       },
       kind: {
         label: "This encounter",
-        body: "Meet another to earn Light or visit a house to train your planets. You discover the ruler or house when you arrive.",
+        body: DRAFT_HOUSES
+          ? "Meet another to earn Light or enter a house to see what it offers. A house may cost you Health or Light."
+          : "Meet another to earn Light or visit a house to train your planets. You discover the ruler or house when you arrive.",
       },
     },
   },

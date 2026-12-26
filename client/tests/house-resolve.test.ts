@@ -4,7 +4,7 @@ import { draftVisit } from "@/data/house-drafts/resolve";
 import { runChart } from "@/game/chart";
 import { remainingResolve } from "@/game/combust";
 import { getEffectiveStats } from "@/game/relational";
-import { beginRun, enterNode, FIRST_MAP_SEED, isOver } from "@/game/run";
+import { beginRun, enterDraftHouse, enterNode, FIRST_MAP_SEED, isOver } from "@/game/run";
 import type { PlanetName, Run } from "@/game/types";
 import { createStubPrince } from "./fixtures";
 
@@ -19,7 +19,7 @@ function visit(house: number, id: Response, prepare?: (run: Run) => void) {
     const before = beginRun(seed, FIRST_MAP_SEED);
     prepare?.(before);
     const run = enterNode({
-      run: before, chart, nodeId: "2C", forceNarrativeHouse: house,
+      run: before, chart, nodeId: "2C", forceNarrativeHouse: house, draftHouses: true,
       lifetimeRelationalEncounterCount: numRelationalEncounters,
     });
     const draft = draftVisit(run, prince)!;
@@ -98,6 +98,19 @@ it("at III, a dark student needs a stronger teacher, who gains Healing only thro
   expect(joy.gains.Moon.testimony).toBe(12);
   expect(joy.gains.Mercury.testimony).toBe(12);
   expect(joy.encounter).toMatchObject({ joy: true });
+});
+
+it("at III, lets a full-health roster with identical stats leave when nobody can teach", () => {
+  const visitor = createStubPrince({ seed: 1683, numRelationalEncounters: 2 });
+  const run = enterDraftHouse(beginRun(4), 3);
+  // A gain in Creativity brings the Moon level with Mercury and Venus.
+  run.gains.Moon.affliction = 12;
+  run.gains.Moon.testimony = 12;
+  const { options, resolve } = draftVisit(run, visitor)!;
+  expect(options.map((o) => o.id)).toEqual(["leave"]);
+  expect(resolve("leave")).toMatchObject({
+    encounter: { resolved: true, joy: false }, state: run.state, gains: run.gains, light: run.light,
+  });
 });
 
 it("at I, previews only the drawn choices without changing the arrival", () => {

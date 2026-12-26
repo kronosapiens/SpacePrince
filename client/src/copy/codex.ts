@@ -1,6 +1,7 @@
 import { IN_SECT_LUCK_BONUS } from "@/game/data";
 import { FORTUNE_BONUS, FORTUNE_SCALE } from "@/game/fortune";
 import { JOY_FORTUNE } from "@/game/narrative";
+import { DRAFT_HOUSES } from "@/routes";
 
 /** Astral Codex copy — the glossary summoned from settings. One entry per
  *  term of art the player meets in play, grouped as the index shows them.
@@ -49,7 +50,9 @@ export const CODEX: CodexGroup[] = [
           "To the ancients a planet was a wandering star — any light that moves against the fixed stars. Seven can be followed with the naked eye: the Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn. Babylon named them.",
           "Each is a way of acting — a will, a mood, a kind of force.",
         ],
-        inPlay: `Your planets unlock one at a time, the Moon first. At each encounter, every lit planet you have unlocked rolls its Fortune out of ${FORTUNE_SCALE}. On a success its symbol turns gold. For this encounter it gains ${FORTUNE_BONUS} Damage and Healing, or saves up to ${FORTUNE_BONUS} on fixed Health costs in a house.`,
+        inPlay: DRAFT_HOUSES
+          ? `Your planets unlock one at a time, the Moon first. At the start of each relational encounter, every lit planet you have unlocked rolls its Fortune out of ${FORTUNE_SCALE}. On a success its symbol turns gold and it gains ${FORTUNE_BONUS} Damage and Healing for the encounter.`
+          : `Your planets unlock one at a time, the Moon first. At each encounter, every lit planet you have unlocked rolls its Fortune out of ${FORTUNE_SCALE}. On a success its symbol turns gold. For this encounter it gains ${FORTUNE_BONUS} Damage and Healing, or saves up to ${FORTUNE_BONUS} on fixed Health costs in a house.`,
         see: ["natal-chart", "rulership", "sect"],
       },
       {
@@ -69,7 +72,9 @@ export const CODEX: CodexGroup[] = [
           "Houses divide a chart into twelve domains of life: self, resources, siblings, home, pleasure, labor, partners, death, far journeys, public standing, friends, and what is hidden. Where a planet falls is where it has its say.",
           "The first astrologers to use them, in the Hellenistic world, counted whole signs: the rising sign is the first house, the next sign the second, and so on around the wheel. Each of seven houses is also the joy of one planet — the place it rejoices in.",
         ],
-        inPlay: `Each house offers a way to train your planets. Raising max Health makes room to heal at The Crossing. If the house’s joy planet is unlocked and at full Health on arrival, the planet you train also gains ${JOY_FORTUNE} Fortune.`,
+        inPlay: DRAFT_HOUSES
+          ? "A house may offer rest, a lasting gain, or a price you cannot avoid. Constitution sets how much Health a planet can hold. When the planet that rejoices here is unlocked and at full Health, it may open an extra response."
+          : `Each house offers a way to train your planets. Raising max Health makes room to heal at The Crossing. If the house’s joy planet is unlocked and at full Health on arrival, the planet you train also gains ${JOY_FORTUNE} Fortune.`,
         see: ["ascendant", "rulership", "dignity"],
       },
       {
@@ -198,7 +203,9 @@ export const CODEX: CodexGroup[] = [
           "How well a planet can act from where it stands. In its own sign or its exaltation it is strong, like an official in their home jurisdiction; in the signs opposite those — detriment and fall — it is out of place, weakened or undermined.",
           "Medieval astrologers worked the idea into a full system of strengths and weaknesses.",
         ],
-        inPlay: "In a house, a planet in that sign pays less Health in domicile or exaltation, and more in detriment or fall. This changes only that planet’s fixed Health costs.",
+        inPlay: DRAFT_HOUSES
+          ? "The dignities of your unlocked planets in the house shape which responses you draw. Even a dark planet has a say."
+          : "In a house, a planet in that sign pays less Health in domicile or exaltation, and more in detriment or fall. This changes only that planet’s fixed Health costs.",
         see: ["domicile", "exaltation", "detriment", "fall"],
       },
       {

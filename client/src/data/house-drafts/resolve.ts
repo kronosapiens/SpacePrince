@@ -1,19 +1,19 @@
 import { remainingResolve } from "@/game/combust";
-import { finishNarrative, narrativeContext, type Selection } from "@/game/narrative";
+import { finishNarrative, narrativeContext, type NarrativeContext, type Selection } from "@/game/narrative";
 import { hashString, mulberry32 } from "@/game/rng";
 import type { Prince, Run } from "@/game/types";
 import { drawResponses, offerSelections } from "./draw";
 import { HOUSE_DRAFTS, type Offer, type Response } from "./index";
 
-type Choice = Response | "joy";
+type Choice = Response | "joy" | "leave";
 
 /** Draw once for the visit. Every preview starts from the same arrival state. */
-export function draftVisit(run: Run, prince: Prince) {
+export function draftVisit(run: Run, prince: Prince, context?: NarrativeContext) {
   const encounter = run.encounter;
   if (encounter?.kind !== "narrative" || encounter.resolved) return null;
   const draft = HOUSE_DRAFTS.find((d) => d.house === encounter.house);
   if (!draft) return null;
-  const ctx = narrativeContext(prince, run, encounter.house);
+  const ctx = context ?? narrativeContext(prince, run, encounter.house);
   const rng = mulberry32(hashString(`house_${run.seed}_${run.map.seed}_${run.map.currentNodeId}`));
   const { responses, joy } = drawResponses(draft, ctx, rng);
 
@@ -23,6 +23,7 @@ export function draftVisit(run: Run, prince: Prince) {
   }
   const options = responses.map((id) => option(id, draft.offers[id]));
   if (joy && draft.joy) options.push(option("joy", draft.joy));
+  if (!options.length) options.push(option("leave", { planets: [] }));
 
   function resolve(id: Choice, { chosen, partner }: Selection = {}): Run | null {
     const row = options.find((o) => o.id === id);

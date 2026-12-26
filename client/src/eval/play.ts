@@ -135,8 +135,8 @@ export function relationalActions(run: Run, chart: Chart, encounter: RelationalE
 }
 
 /** Bind each legal choice to the same resolver used to commit it. */
-export function narrativeOptions(run: Run, prince: Prince, scenario: NarrativeScenario, draftHouses = false): NarrativeOption[] {
-  if (draftHouses) {
+export function narrativeOptions(run: Run, prince: Prince, scenario: NarrativeScenario | "draft"): NarrativeOption[] {
+  if (scenario === "draft") {
     const visit = draftVisit(run, prince)!;
     return visit.options.filter(({ selections }) => selections.length > 0)
       .map(({ id, selections }) => ({ option: { id }, selections, resolve: (s) => visit.resolve(id, s)! }));
@@ -176,8 +176,8 @@ export function playEncounter(
   const { chart } = prince;
   const encounter = run.encounter;
   if (encounter?.kind === "narrative") {
-    const scenario = getScenario(encounter.scenarioId);
-    const options = narrativeOptions(run, prince, scenario, policy.draftHouses);
+    const scenario = policy.draftHouses ? "draft" : getScenario(encounter.scenarioId);
+    const options = narrativeOptions(run, prince, scenario);
     const { optionId, selection, next = options.find((o) => o.option.id === optionId)!.resolve(selection) } =
       policy.narrative(play, run, options);
     const beforeChart = runChart(chart, run), afterChart = runChart(chart, next);

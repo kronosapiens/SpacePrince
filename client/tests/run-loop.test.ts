@@ -188,8 +188,11 @@ describe("Shared run transitions", () => {
   const run = beginRun(42);
   const nodeOf = (kind: NodeContent["kind"]) =>
     Object.keys(run.map.rolledNodes).find((id) => run.map.rolledNodes[id]!.kind === kind)!;
-  const enter = (r: Run, nodeId: string, encounterIdSeed?: number) =>
-    enterNode({ run: r, chart: prince.chart, nodeId, lifetimeRelationalEncounterCount: prince.numRelationalEncounters, encounterIdSeed });
+  const enter = (r: Run, nodeId: string, encounterIdSeed?: number, draftHouses?: boolean) =>
+    enterNode({
+      run: r, chart: prince.chart, nodeId, lifetimeRelationalEncounterCount: prince.numRelationalEncounters,
+      encounterIdSeed, draftHouses,
+    });
 
   it("draws and records the Other on arrival, replaying the same seed exactly", () => {
     const nodeId = nodeOf("relational");
@@ -208,6 +211,7 @@ describe("Shared run transitions", () => {
     expect(new Set(rulers).size).toBeGreaterThan(1);
     expect(run.map.rolledNodes[nodeId]).toEqual({ kind: "relational" });
     expect(enter(run, nodeId, 1)).toEqual(draws[1]);
+    expect(enter(run, nodeId, 1, true)).toEqual(draws[1]);
     expect(enter(run, nodeId)).toEqual(enter(run, nodeId));
   });
 
@@ -227,6 +231,17 @@ describe("Shared run transitions", () => {
     expect(new Set(houses).size).toBeGreaterThan(1);
     expect(run.map.rolledNodes[nodeId]).toEqual({ kind: "narrative" });
     expect(enter(run, nodeId, 1).map.rolledNodes[nodeId]).toEqual({ kind: "narrative", house: houses[1] });
+  });
+
+  it("keeps the rolled house in draft play and records its example without Fortune", () => {
+    const nodeId = nodeOf("narrative");
+    const live = enter(run, nodeId, 3);
+    const { house } = live.encounter as NarrativeEncounter;
+    const draft = enter(run, nodeId, 3, true);
+    expect(draft.map).toEqual(live.map);
+    expect(draft.encounter).toMatchObject({ kind: "narrative", house, scenarioId: `draft_${house}` });
+    expect(draft.seenScenarioIds).toEqual([`draft_${house}`]);
+    expect(draft.encounter).not.toHaveProperty("fortunate");
   });
 
   it("rolls Fortune at both kinds of encounter for lit, unlocked player planets with their current stats", () => {

@@ -116,7 +116,9 @@ export function runTrial(trial: Trial, policy: Policy = POLICIES[trial.strategy]
     const encounterIdSeed = options.matchedArrivals
       ? hashString(`arrival_${gameSeed}_${run.map.seed}_${nodeId}`)
       : undefined;
-    run = commit(enterNode({ run, chart, nodeId, lifetimeRelationalEncounterCount: lifetimeBefore, encounterIdSeed }));
+    run = commit(enterNode({
+      run, chart, nodeId, lifetimeRelationalEncounterCount: lifetimeBefore, encounterIdSeed, draftHouses: policy.draftHouses,
+    }));
     if (isAtCrossing(run, chart, lifetimeBefore)) {
       const draft = playCrossing(play.prince, run, options.recovery);
       const after = snapshot(draft);

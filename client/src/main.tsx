@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+import { DRAFT_BASE, DRAFT_HOUSES } from "@/routes";
 import { ActivePlanetProvider } from "@/state/ActivePlanetContext";
 import { InfoCardProvider } from "@/state/InfoCardContext";
 import { PrinceStoreProvider } from "@/state/PrinceStore";
@@ -20,7 +21,7 @@ subscribeTuning(applyTimings);
 
 ReactDOM.createRoot(rootEl).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={DRAFT_HOUSES ? DRAFT_BASE : undefined}>
       <PrinceStoreProvider>
         <InfoCardProvider>
           <ActivePlanetProvider>

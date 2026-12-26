@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { PlayerChartLayout } from "@/components/PlayerChartLayout";
 import { PlanetBands } from "@/components/PlanetBands";
 import { SettingsMenu } from "@/components/SettingsMenu";
+import { HOUSE_PREVIEW } from "@/copy/house-preview";
 import { PLANETS } from "@/game/data";
 import { seededChart } from "@/game/chart";
 import { randomSeed } from "@/game/rng";
@@ -12,7 +13,7 @@ import { usePrince, useActiveRun, useRunChart } from "@/state/PrinceStore";
 import { useInfoCards, type InfoCardRef } from "@/state/InfoCardContext";
 import { loadDevSettings } from "@/state/settings";
 import { timings } from "@/svg/timings";
-import { ROUTES } from "@/routes";
+import { DRAFT_HOUSES, ROUTES } from "@/routes";
 import { useCasting } from "./useCasting";
 
 export interface GameLayoutContext {
@@ -92,6 +93,7 @@ export function GameLayout() {
         <Outlet context={context} />
       </PlayerChartLayout>
       <SettingsMenu key={pathname} />
+      {DRAFT_HOUSES && <a className="dev-draft-exit" href={ROUTES.title}>{HOUSE_PREVIEW.exitDraft}</a>}
     </>
   );
 }

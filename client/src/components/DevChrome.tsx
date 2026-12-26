@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { ROUTES } from "@/routes";
+import { DRAFT_HOUSES, ROUTES } from "@/routes";
 import { usePrince, usePrinceDispatch, useActiveRun } from "@/state/PrinceStore";
 import { useInfoCards } from "@/state/InfoCardContext";
 import { isOver } from "@/game/run";
@@ -77,7 +77,7 @@ export function DevChrome() {
 
   // A finished run's spawn queues the card its star arrives on, so the run's end replays.
   const mintSpawn = (kind: SpawnKind, pinned = house) => {
-    const spawned = spawn(kind, { tier, house: pinned });
+    const spawned = spawn(kind, { tier, house: pinned, draftHouses: DRAFT_HOUSES });
     dispatch({ kind: "mint", prince: spawned });
     if (kind === "end") enqueueCard({ kind: "prince", runId: spawned.runs.at(-1)!.id });
   };

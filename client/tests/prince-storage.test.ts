@@ -1,5 +1,5 @@
 import { achievementBit, MARK } from "@/data/achievements";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { beginRun, MAPS_PER_RUN } from "@/game/run";
 import { runChart } from "@/game/chart";
 import { resolveTurn } from "@/game/turn";
@@ -12,6 +12,26 @@ import { createStubPrince } from "./fixtures";
 
 describe("Prince storage", () => {
   beforeEach(() => localStorage.clear());
+
+  it("keeps draft play and resets separate from the regular Prince and legacy saves", async () => {
+    const regular = createStubPrince();
+    savePrince(regular);
+    localStorage.setItem("sp:prince:v7", "legacy");
+
+    history.replaceState(null, "", "/draft/play");
+    vi.resetModules();
+    const draft = await import("@/state/prince");
+    history.replaceState(null, "", "/");
+
+    expect(draft.loadPrince()).toBeNull();
+    const prince = createStubPrince({ seed: 8, runs: [beginRun(8)] });
+    draft.savePrince(prince);
+    expect(draft.loadPrince()).toEqual(prince);
+    draft.clearPrince();
+    expect(draft.loadPrince()).toBeNull();
+    expect(localStorage.getItem("sp:prince:v7")).toBe("legacy");
+    expect(loadPrince()).toEqual(regular);
+  });
 
   it("discards pre-Light v2 state", () => {
     localStorage.setItem("sp:prince:v2", JSON.stringify({ runs: [{ distance: 42 }] }));

@@ -8,7 +8,7 @@ import { PLANETS } from "@/game/data";
 import { beginNarrativeEncounter, beginRelationalEncounter } from "@/game/encounter";
 import { eligibleNext, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { getEffectiveStats } from "@/game/relational";
-import { beginRun } from "@/game/run";
+import { beginRun, enterDraftHouse } from "@/game/run";
 import { relationalTurnRng } from "@/game/turn";
 import { createStubPrince } from "./fixtures";
 
@@ -95,8 +95,7 @@ it.each([false, true])("switches from preserving Health to developing above half
 
 it("breaks a Health tie with training, even when the chosen payer goes dark", () => {
   const prince = createStubPrince({ numRelationalEncounters: 2 });
-  const run = beginRun(8); // XII draws D and A. Both cost 12 Health, only D teaches Healing.
-  run.encounter = beginNarrativeEncounter({ run, house: 12, scenarioId: "house-12-sagittarius" });
+  const run = enterDraftHouse(beginRun(8), 12); // D and A both cost 12 Health, only D teaches Healing.
   run.state.Moon.tension = 12;
   run.state.Venus.tension = 48;
   for (const training of TRAININGS) {
@@ -109,10 +108,9 @@ it("breaks a Health tie with training, even when the chosen payer goes dark", ()
 
 it("keeps Light at Labor when Health and stat gains tie", () => {
   const prince = createStubPrince({ numRelationalEncounters: 1 });
-  const run = beginRun(1);
+  const run = enterDraftHouse(beginRun(1), 6);
   run.light = 12;
-  run.encounter = beginNarrativeEncounter({ run, house: 6, scenarioId: "house-06-sagittarius" });
-  const offers = narrativeOptions(run, prince, getScenario(run.encounter.scenarioId), true);
+  const offers = narrativeOptions(run, prince, "draft");
   // Without the Light tiebreaker this seed picks B.
   expect(offers.map(({ option, resolve }) => [option.id, resolve({}).light])).toEqual([["B", 0], ["F", 12]]);
   for (const training of TRAININGS) {

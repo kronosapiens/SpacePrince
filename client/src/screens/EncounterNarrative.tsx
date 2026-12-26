@@ -82,12 +82,14 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
     const ctx = narrativeContext(prince, offeredRun, encounter.house, devUnlockAll);
     if (draft) {
       const { example } = HOUSE_DRAFTS.find((d) => d.house === encounter.house)!;
-      const visit = draftVisit(offeredRun, prince)!;
+      const visit = draftVisit(offeredRun, prince, ctx);
+      // Reloading after commitment has no arrival state. Let the advance timer clear the scene.
+      if (!visit) return { ctx, text: example.text, intro: "", rows: [] };
       return {
         ctx, text: example.text,
         intro: draftPrompt(undefined, {}),
         rows: visit.options.map(({ id, offer, selections }) => ({
-          id, selections, line: example.lines[id],
+          id, selections, line: id === "leave" ? EXCHANGE.leave : example.lines[id],
           prompt: (s: Selection) => draftPrompt(offer, s),
           aside: (s: Selection, health: Partial<Record<PlanetName, number>>) =>
             draftAside(offer, s, id === "joy" ? ctx.joyPlanet : null, health),
@@ -121,7 +123,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
   const [hoveredPlanet, setHoveredPlanet] = useState<PlanetName | null>(null);
   const [guideOpen, setGuideOpen] = useState(false);
   const openGuide = useCallback(() => setGuideOpen(true), []);
-  const showGuide = !props.hideGuide && !resolved;
+  const showGuide = !draft && !props.hideGuide && !resolved;
   useFirstGuide("narrative", showGuide, openGuide);
   const [flash, setFlash] = useState<{
     epoch: number;

@@ -1982,6 +1982,16 @@
    One visual vocabulary for both: pill toggles, blurred near-black panels,
    uppercase micro-type, mist → bone on hover. */
 
+.dev-draft-exit {
+  position: fixed;
+  right: 18px;
+  bottom: 14px;
+  z-index: 100;
+  color: var(--gold);
+  font: 500 12px var(--dev-font);
+}
+.dev-draft-exit:is(:hover, :focus-visible) { color: var(--bone); }
+
 /* Dev chrome — four keys, spelled out small in the lower-left: `d` opens the
    console, `r` re-rolls the surface, `p` lists the pages, `g` outlines boxes. The words are
    buttons too. Hidden while a guide is open, and on phones, which have no

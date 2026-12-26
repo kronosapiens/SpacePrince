@@ -57,6 +57,7 @@ export interface EnterNodeInput {
   devUnlockAll?: boolean;
   forceNarrativeHouse?: number | null;
   forceRelational?: boolean;
+  draftHouses?: boolean;
   /** Live entry samples a fresh seed. Tests and forecasts can supply one for replay. */
   encounterIdSeed?: number;
 }
@@ -77,9 +78,10 @@ export function enterNode(input: EnterNodeInput): Run {
   const content = input.forceNarrativeHouse
     ? { kind: "narrative" as const, house: input.forceNarrativeHouse }
     : rollArrival(input.forceRelational ? "relational" : node.kind, arrivalSeed);
+  entered.map.rolledNodes = { ...run.map.rolledNodes, [nodeId]: content };
+  if (content.kind === "narrative" && input.draftHouses) return enterDraftHouse(entered, content.house);
   const roster = unlockedPlanets(lifetimeRelationalEncounterCount, devUnlockAll);
   const fortunate = rollFortune(runChart(chart, entered), entered.state, roster, arrivalSeed);
-  entered.map.rolledNodes = { ...run.map.rolledNodes, [nodeId]: content };
   if (content.kind === "relational") {
     const encounter = beginRelationalEncounter({
       run: entered,
@@ -96,6 +98,15 @@ export function enterNode(input: EnterNodeInput): Run {
   return {
     ...entered,
     encounter: { ...beginNarrativeEncounter({ run: entered, house: content.house, scenarioId }), fortunate },
+    seenScenarioIds: [...run.seenScenarioIds, scenarioId],
+  };
+}
+
+export function enterDraftHouse(run: Run, house: number): Run {
+  const scenarioId = `draft_${house}`;
+  return {
+    ...run,
+    encounter: beginNarrativeEncounter({ run, house, scenarioId }),
     seenScenarioIds: [...run.seenScenarioIds, scenarioId],
   };
 }

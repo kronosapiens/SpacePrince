@@ -4,6 +4,7 @@ import { useCommitTurn } from "@/state/store-actions";
 import { loadDevSettings } from "@/state/settings";
 import { thresholdCrossedBy } from "@/game/unlocks";
 import { isOver } from "@/game/run";
+import { DRAFT_HOUSES } from "@/routes";
 import { EncounterRelationalScreen } from "./EncounterRelational";
 import { EncounterNarrativeScreen } from "./EncounterNarrative";
 
@@ -60,6 +61,7 @@ export function EncounterScreen() {
       run={run}
       prince={prince}
       encounter={enc}
+      draft={DRAFT_HOUSES}
       onCommit={(nextRun) => dispatch({ kind: "commitRun", run: nextRun })}
       devUnlockAll={settings.unlockAll}
       onClearEncounter={clearEncounter}

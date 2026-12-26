@@ -12,7 +12,7 @@ import { beginNarrativeEncounter } from "@/game/encounter";
 import { rollFortune } from "@/game/fortune";
 import { getEffectiveStats } from "@/game/relational";
 import { mulberry32 } from "@/game/rng";
-import { beginRun } from "@/game/run";
+import { beginRun, enterDraftHouse } from "@/game/run";
 import type { Prince, Run } from "@/game/types";
 import { ROUTES } from "@/routes";
 import { useActivePlanet } from "@/state/ActivePlanetContext";
@@ -47,10 +47,10 @@ function visit(house: number, injured: boolean, light: number, draftSeed?: numbe
     if (!draft) run.state.Mars.tension -= 36;
     else if (house !== 12) run.state.Mars.tension = 0;
   }
-  const scenarioId = draft ? `draft_${house}`
-    : pickScenario(house, houseSign(prince.chart, house), [], mulberry32(run.seed)).scenarioId;
+  if (draft) return { run: enterDraftHouse(run, house), prince, draft, injured, light };
+  const { scenarioId } = pickScenario(house, houseSign(prince.chart, house), [], mulberry32(run.seed));
   run.encounter = beginNarrativeEncounter({ run, house, scenarioId });
-  if (!draft) run.encounter.fortunate = rollFortune(prince.chart, run.state, PLANETS, run.seed);
+  run.encounter.fortunate = rollFortune(prince.chart, run.state, PLANETS, run.seed);
   return { run, prince, draft, injured, light };
 }
 
