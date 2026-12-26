@@ -480,7 +480,7 @@ Unvisited encounters are outlined in bone.
 - A twelve-pointed star marks a relational encounter.
   On arrival it takes the encounter ruler’s colour.
 - A coin marks a narrative encounter.
-  On arrival it takes the colour of the house’s game ruler (§4.5) and displays the house’s Roman numeral.
+  On arrival it takes the colour of the Prince’s house ruler (§4.5) and displays the house’s Roman numeral.
 
 Each node also has one of four **temporal states** relative to the player's current position.
 Together with content type, the state determines what's rendered:
@@ -506,7 +506,8 @@ Activating the node pins the card, which gains an **Enter** button in the style 
 Activating the pinned node again, the background, or Escape unpins it; activating another eligible node moves the pin.
 While a card is pinned it stays where it is, and hover or focus elsewhere still highlights a node and its route.
 Enter commits node entry and opens the encounter directly unless the planetary chorus is enabled.
-The chorus selects independently from the encounter ruler’s YAML corpus, with repeats permitted: the other chart’s ruler for relational encounters, the house’s fixed ruler for narratives.
+The chorus draws independently from the passages for the Other’s chart ruler in a relational encounter or the Prince’s house ruler in a narrative encounter.
+Passages can repeat.
 The full passage is ready immediately, and the player can read for as long as they wish.
 Continue reveals the initialized encounter with its Fortune results and first-time guide.
 Travel goes through an open map guide, which ends with the map screen; while a card is pinned the guide turns to a page on that card.
@@ -515,7 +516,8 @@ The finished run's map remains noninteractive, without invitations to travel.
 ### 4.2.1 Determinism
 
 The map seed and path reproduce the layout, encounter types and current position.
-Reproducing the colours and house numerals also requires the results of the arrival draws.
+The arrival draws supply the relational rulers and house numbers.
+Reproducing house colours also requires the Prince’s rising sign.
 
 ### 4.3 Node generation
 
@@ -526,7 +528,7 @@ A new Prince starts with a fixed layout and encounter types.
 Choosing **Enter** commits travel before the arrival draw.
 
 - A narrative encounter draws uniformly from the twelve houses.
-  The sign on the house selects the scene.
+  The sign on the house selects the scene and determines the house ruler.
 - A relational encounter draws uniformly from the [unlocked planets](../mechanics/mechanics.md#111-planet-unlock-schedule) and finds an Other with that ruler.
   Later unlocks leave the colours of visited nodes unchanged.
 
@@ -537,12 +539,10 @@ Existing responsive layouts remain while desktop interactions take priority.
 
 ### 4.5 House → ruler mapping (color rule)
 
-The [house correspondence table](../writing/house-matrix.md#game-correspondences) records each house's **fixed game ruler**.
-This presentation convention uses the traditional ruler of the sign assigned by house number: Aries for I, Taurus for II, and so on.
-It gives every VI node Mercury's color, regardless of the natal sign occupying VI.
-
-The fixed ruler supplies the color, while the joy planet at full Health adds Fortune to the training gain.
-The [houses reference](../mechanics/houses.md#1-what-a-house-fixes) distinguishes both from occupants and the natal sign ruler.
+The [house ruler](../mechanics/houses.md#2-what-the-chart-supplies) supplies the colour of the revealed node, coin, highlighted sign and encounter tint.
+For example, with Aries rising, VI falls in Virgo and takes Mercury’s colour.
+With Aquarius rising, VI falls in Cancer and takes the Moon’s colour.
+The gallery uses its sample Prince’s chart.
 
 ### 4.6 Map ambient tint
 

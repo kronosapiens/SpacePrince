@@ -231,7 +231,7 @@ Per encounter:
 - Every relational encounter has a **ruler**, chosen when the encounter starts from the planets the player holds (§11.1).
   The Other is then a chart whose Ascendant that planet rules (`RULERSHIP` in `client/src/game/data.ts`, `chartRuler` in `chart.ts`).
   One planet drives three surfaces: the node's colour on the map, the relational theme ([music.md](../presentation/music.md)), and the encounter's scoring rule (§12).
-  Narrative encounters use their house's [fixed game ruler](houses.md#1-what-a-house-fixes) for presentation.
+- In a narrative encounter, the [ruler of the sign on the house](houses.md#2-what-the-chart-supplies) supplies the colour, chorus and music.
 - The player carries Health into each encounter and sees the Fortune results before choosing (§11.3).
   Each of the Other's planets arrives at half its maximum Health, including map bonuses.
 - Opponent planet is drawn randomly each turn from its non-combusted **fielded** planets (the roster mirrors the player's unlock tier, §11.1), at odds the ruler sets (§11.4).
@@ -277,11 +277,12 @@ Rejected: fixed 3-turn encounters — the final turn made damaging for setup dea
 Each unlock happens **between encounters**, on the Map screen: surfacing from the encounter that crossed a threshold presents the new planet's introduction card, and on dismissal the planet stands lit in its computed sign on the chart ([screens.md §3.6.2](../presentation/screens.md#362-the-info-card)).
 
 A planet enters the **relational-encounter ruler rotation** when it unlocks.
-Before that threshold, no relational encounter may be ruled by it; narrative encounters keep their house-derived rulers independently.
-The [arrival draw](../presentation/screens.md#43-node-generation) gives each unlocked planet an equal chance to rule, including planets at zero Health.
+The [arrival draw](../presentation/screens.md#43-node-generation) gives each unlocked planet an equal chance to rule a relational encounter, including planets at zero Health.
 Later unlocks leave the rulers of visited nodes unchanged.
 The Other is then found to fit the ruler: the client prototype generates Other charts until one has an Ascendant that planet rules.
 Onchain, the Other is a minted Prince with that ruler, picked at arrival; how the contract finds one remains unspecified.
+
+House rulers follow the Prince’s natal chart regardless of unlocks or current Health.
 
 The Prince NFT artifact reveals planets on the same schedule: an unrevealed planet renders as a **ghost** at hairline weight (per [style.md](../presentation/style.md)), present as potential but not yet awakened.
 See [nft.md](../presentation/nft.md).

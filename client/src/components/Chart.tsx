@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { PLANETS, SIGNS } from "@/game/data";
 import { getAspects } from "@/game/aspects";
-import { houseSign } from "@/game/chart";
+import { houseRuler, houseSign } from "@/game/chart";
 import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
-import { HOUSES } from "@/data/houses";
 import { FORTUNE_EFFECT } from "@/copy/stats";
 import {
   PlanetStatsPanel,
@@ -1022,7 +1021,7 @@ function SignTicks() {
 function SignLabels({ chart, activeHouse, showGlow }: Pick<ChartProps, "chart" | "activeHouse"> & { showGlow: boolean }) {
   const ascSignIdx = SIGNS.indexOf(chart.ascendantSign);
   const activeSign = activeHouse ? houseSign(chart, activeHouse) : undefined;
-  const activeColor = activeHouse ? PLANET_PRIMARY[HOUSES[activeHouse - 1]!.ruler] : undefined;
+  const activeColor = activeHouse ? PLANET_PRIMARY[houseRuler(chart, activeHouse)] : undefined;
   const out = [];
   for (let i = 0; i < 12; i++) {
     const sign = SIGNS[i]!;

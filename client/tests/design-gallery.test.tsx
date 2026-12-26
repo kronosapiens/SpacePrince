@@ -7,7 +7,9 @@ import GalleryScreen from "@/screens/GalleryScreen";
 import { PrinceStoreProvider } from "@/state/PrinceStore";
 import { loadPrince, savePrince } from "@/state/prince";
 import { PLANET_INTRODUCTIONS } from "@/copy/planet-introductions";
+import { houseRuler, seededChart } from "@/game/chart";
 import { PLANETS } from "@/game/data";
+import { PLANET_PRIMARY } from "@/svg/palette";
 import { createStubPrince } from "./fixtures";
 import { resetMusicParts, setTheme, setMusicVolume } from "@/audio/engine";
 import { ALL_MUSIC_PARTS } from "@/audio/music-parts";
@@ -99,6 +101,14 @@ it("opens locked planet previews from dev navigation without changing the saved 
   expect(container.querySelector("h1")?.textContent).toBe("Design gallery");
   key("r");
   expect(loadPrince()).toEqual(prince);
+});
+
+it("colours the house coins by the gallery Prince's chart", () => {
+  act(() => root.render(<MemoryRouter><GalleryScreen /></MemoryRouter>));
+  const chart = seededChart(42);
+  const coins = container.querySelectorAll("#symbols figure svg > circle");
+  expect(coins).toHaveLength(12);
+  coins.forEach((coin, i) => expect(coin.getAttribute("fill")).toBe(PLANET_PRIMARY[houseRuler(chart, i + 1)]));
 });
 
 it("selects each theme while preserving mute and can stop the selection", () => {

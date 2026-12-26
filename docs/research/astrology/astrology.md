@@ -212,7 +212,7 @@ These qualifications caution against turning the historical categories into an u
 
 For Space Prince, this establishes historical background before further gameplay use.
 The [earlier house model](https://github.com/kronosapiens/SpacePrince/pull/76) grouped exchanges by place, without additional calculations for planets aspecting the encounter house from elsewhere or for proximity to the exact angles.
-The [current house model](../../mechanics/houses.md#1-what-a-house-fixes) distinguishes each house’s place, exchange, joy and game ruler.
+In the [current house model](../../mechanics/houses.md#2-what-the-chart-supplies), the house determines the place, exchange and joy, while the Prince’s chart supplies the sign and its ruler.
 
 ### A note on the elemental framework
 

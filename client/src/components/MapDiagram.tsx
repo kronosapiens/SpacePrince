@@ -1,17 +1,18 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
+import { houseRuler } from "@/game/chart";
 import { layoutNodes, eligibleNext, ROOT_NODE_ID, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { MAP_COPY } from "@/copy/map";
-import { HOUSES } from "@/data/houses";
 import { HouseCoin } from "@/components/HouseCoin";
 import { MapNodeCard, MapNodeCardSlot } from "@/components/MapNodeCard";
 import { NEUTRAL, PLANET_PRIMARY } from "@/svg/palette";
 import { LOT_STYLE, MAP_PADDING, NODE_GLOW, NODE_R, NODE_RING } from "@/svg/map-style";
 import { hexagramPoints } from "@/svg/geometry";
-import type { MapState, PlanetName } from "@/game/types";
+import type { Chart, MapState, PlanetName } from "@/game/types";
 
 interface MapDiagramProps {
   map: MapState;
+  chart: Chart;
   /** A reachable node was activated; its owner pins or unpins the node's card.
    *  Omitted on a passive map. */
   onSelectNode?: (nodeId: string) => void;
@@ -40,14 +41,14 @@ const TIER = {
 } as const;
 
 /** Older maps may have identities stored even at unvisited nodes and The Crossing. */
-export function mapNodeRuler(map: MapState, id: string): PlanetName | null {
+export function mapNodeRuler(map: MapState, id: string, chart: Chart): PlanetName | null {
   if (id === TERMINAL_NODE_ID || !map.visitedNodeIds.includes(id)) return null;
   const node = map.rolledNodes[id];
   if (node?.kind === "relational") return node.ruler ?? null;
-  return node?.house ? HOUSES[node.house - 1]!.ruler : null;
+  return node?.house ? houseRuler(chart, node.house) : null;
 }
 
-export function MapDiagram({ map, onSelectNode, pinnedNodeId = null, onEnterNode, style, bottomUp = true }: MapDiagramProps) {
+export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEnterNode, style, bottomUp = true }: MapDiagramProps) {
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [focusedNodeId, setFocusedNodeId] = useState<string | null>(null);
   const indicatedNodeId = onSelectNode ? hoveredNodeId ?? focusedNodeId : null;
@@ -87,7 +88,7 @@ export function MapDiagram({ map, onSelectNode, pinnedNodeId = null, onEnterNode
 
   const nodeColor = (id: string) => {
     if (id === ROOT_NODE_ID || id === TERMINAL_NODE_ID) return NEUTRAL.gold;
-    const r = mapNodeRuler(map, id);
+    const r = mapNodeRuler(map, id, chart);
     return r ? PLANET_PRIMARY[r] : NEUTRAL.bone;
   };
 

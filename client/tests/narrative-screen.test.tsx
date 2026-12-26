@@ -11,7 +11,8 @@ import { NARRATIVE_SCENARIOS } from "@/data/narrative-scenarios";
 import { houseSign } from "@/game/chart";
 import type { Prince, Run, SignName } from "@/game/types";
 import { createStubPrince } from "./fixtures";
-import { playUISound } from "@/audio/engine";
+import { playStrike, playUISound, setTheme } from "@/audio/engine";
+import { PLANET_PRIMARY } from "@/svg/palette";
 
 vi.hoisted(() => {
   // Chart's optional numeric badges measure text through canvas.
@@ -104,6 +105,20 @@ const texts = (selector: string) => [...document.querySelectorAll(selector)].map
 
 describe("house exchanges", () => {
   const canContinue = () => !element(".narrative-continue").hasAttribute("disabled");
+  it("colors and scores the Sixth House in Cancer with the Moon even when dark", () => {
+    mount(6, princeFor(6, "Cancer"), (run, prince) => {
+      run.state.Moon.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve;
+    });
+    expect(setTheme).toHaveBeenCalledWith("Moon", "narrative");
+    expect(element(".narrative-coin stop").getAttribute("stop-color")).toBe(PLANET_PRIMARY.Moon);
+    const cancer = [...document.querySelectorAll(".chart-svg text")].find((el) => el.textContent === "CAN");
+    expect(cancer?.parentElement?.getAttribute("fill")).toBe(PLANET_PRIMARY.Moon);
+    click('[data-guide="option-1"]');
+    choose("sun");
+    click(".narrative-continue");
+    expect(playStrike).toHaveBeenCalledWith("Moon", "Sun");
+  });
+
   it("shows Mars's fall before selection and the adjusted price once Fortune makes it affordable", () => {
     const { run, render, onCommit } = mount(2, createStubPrince({ seed: 41889 }), () => {});
     expect(element(".exchange-terms").textContent).toBe("Mars in fall · Health cost +24");

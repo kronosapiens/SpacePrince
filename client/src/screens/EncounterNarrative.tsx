@@ -20,7 +20,7 @@ import { HOUSE_NAMES } from "@/copy/narrative";
 import { EXCHANGE, exchangeAside, exchangePrompt } from "@/copy/exchange";
 import { remainingResolve } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
-import { runChart } from "@/game/chart";
+import { houseRuler, runChart } from "@/game/chart";
 import { useActivePlanet } from "@/state/ActivePlanetContext";
 import { HOUSES } from "@/data/houses";
 import { getScenario } from "@/data/narrative-scenarios";
@@ -57,7 +57,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
 
   const house = HOUSES[encounter.house - 1]!;
   const scenario = getScenario(encounter.scenarioId);
-  const rulerPlanet: PlanetName = house.ruler;
+  const rulerPlanet = houseRuler(prince.chart, encounter.house);
   const joyPlanet: PlanetName | null = house.joy;
 
   useEffect(() => {
@@ -202,9 +202,9 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
     // outcome that touches several sounds as a chord. A combusting planet
     // plays the combust sound instead, which carries its note cut short.
     for (const p of effect.keys()) {
-      if (!combusting.has(p)) playStrike(house.ruler, p);
+      if (!combusting.has(p)) playStrike(rulerPlanet, p);
     }
-    for (const p of combusting) playCombust(house.ruler, p);
+    for (const p of combusting) playCombust(rulerPlanet, p);
 
     onCommit(nextRun);
   };

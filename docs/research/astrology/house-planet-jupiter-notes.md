@@ -28,7 +28,7 @@ Adaptations below are original proposals; neither astrological optimism nor adve
   Read both passages and their attribution context for the independent overlap.
 
 The historical sources challenge automatic benefit; their predictions do not establish a motive, deserved suffering, or a moral personality.
-No interpretation follows merely from a house's planetary joy or the game's fixed ruler.
+No interpretation follows merely from a house’s planetary joy or the ruler of its sign.
 
 ## I — Self
 

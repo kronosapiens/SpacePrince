@@ -117,7 +117,9 @@ Each node draws its kind from `(map seed, node id)`, so the route cannot change 
 Entry and The Crossing have fixed roles.
 
 The player commits to a node before the arrival draw selects a house or a relational encounter's ruler and Other.
-Houses are equally likely, as are the [unlocked rulers](mechanics.md#111-planet-unlock-schedule).
+Each house is equally likely.
+The Prince’s chart determines its [ruler](houses.md#2-what-the-chart-supplies).
+In a relational encounter, each [unlocked planet](mechanics.md#111-planet-unlock-schedule) is equally likely to rule.
 The map records the result on arrival.
 
 Every Prince's first run opens on the same layout (`FIRST_MAP_SEED` in `client/src/game/run.ts`).

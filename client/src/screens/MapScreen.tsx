@@ -47,7 +47,7 @@ export function MapScreen() {
     [prince, settings.unlockAll],
   );
 
-  const tintPlanet = run ? mapNodeRuler(run.map, run.map.currentNodeId) : null;
+  const tintPlanet = run && prince ? mapNodeRuler(run.map, run.map.currentNodeId, prince.chart) : null;
 
   useEffect(() => {
     setActive(tintPlanet);
@@ -139,6 +139,7 @@ export function MapScreen() {
         <div className="map-diagram-wrap">
           <MapDiagram
             map={run.map}
+            chart={prince.chart}
             pinnedNodeId={pinnedNodeId}
             onSelectNode={travelling ? (nodeId) => pinNode(nodeId === pinnedNodeId ? null : nodeId) : undefined}
             onEnterNode={handleNodeEnter}

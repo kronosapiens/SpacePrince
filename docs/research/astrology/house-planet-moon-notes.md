@@ -143,4 +143,4 @@ Alison Price's Starzology article timed out and Dana Gerhardt's Astro.com page b
 The source set establishes several authored readings, not historical consensus or evidence of natal causation.
 
 The adaptations remain preliminary: choice structure, cost, encounter length, and the player's resulting experience still require writing and testing.
-Moon's III joy and the game's fixed IV ruler supply no automatic permission to soften those encounters.
+The Moon’s joy in III and its rulership of Cancer give no automatic reason to soften a scene.

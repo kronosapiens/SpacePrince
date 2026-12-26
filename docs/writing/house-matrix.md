@@ -50,26 +50,26 @@ Let the people in it set the mood and the [house offers](scenes.md#the-house-and
 
 ## Game correspondences
 
-Names, joy assignments, and fixed game rulers below match [the house data](../../client/src/data/houses.ts).
+Names and joy assignments below match [the house data](../../client/src/data/houses.ts).
 The joy assignments are also documented in the linked Skyscript entries.
-The fixed game ruler column follows the game's natural-zodiac convention; it is separate from the chart's occupants, the joyful planet, and the natal sign ruler.
-The geometry columns record traditional classifications; names, fixed rulers, and questions serve the game.
-The First contains the Ascendant and is the origin of these relationships, rather than an aspect to itself.
+The [house ruler](../mechanics/houses.md#2-what-the-chart-supplies) depends on which [sign](planet-matrix.md#sign-matrix) the Prince’s chart places on the house.
+The geometry columns record traditional classifications.
+The First contains the Ascendant and is the origin of these relationships.
 
-| House | Game name | Angularity | Relation to Ascendant | Joy | Fixed game ruler | Authoring question |
-| --- | --- | --- | --- | --- | --- | --- |
-| [I](#i--self) | Self | Angular | Origin | Mercury | Mars | How do I arrive as myself? |
-| [II](#ii--livelihood) | Livelihood | Succedent | Aversion | — | Venus | What do I need to keep going? |
-| [III](#iii--communication) | Communication | Cadent | Sextile | Moon | Mercury | What passes between people who know each other? |
-| [IV](#iv--home) | Home | Angular | Square | — | Moon | Where can I set down what I carry? |
-| [V](#v--creativity) | Creativity | Succedent | Trine | Venus | Sun | What would I make or enjoy for its own sake? |
-| [VI](#vi--labor) | Labor | Cadent | Aversion | Mars | Mercury | Whose body pays for the necessary work? |
-| [VII](#vii--relationships) | Relationships | Angular | Opposition | — | Venus | What terms can two people live with? |
-| [VIII](#viii--transformation) | Transformation | Succedent | Aversion | — | Mars | What becomes mine when someone else is gone? |
-| [IX](#ix--pilgrimage) | Pilgrimage | Cadent | Trine | Sun | Jupiter | What changes when the familiar world is no longer the measure? |
-| [X](#x--achievement) | Achievement | Angular | Square | — | Saturn | What am I willing to answer for in public? |
-| [XI](#xi--friendship) | Friendship | Succedent | Sextile | Jupiter | Saturn | What becomes possible because others want it too? |
-| [XII](#xii--the-hidden) | The Hidden | Cadent | Aversion | Saturn | Jupiter | What remains of a life that others cannot see? |
+| House | Game name | Angularity | Relation to Ascendant | Joy | Authoring question |
+| --- | --- | --- | --- | --- | --- |
+| [I](#i--self) | Self | Angular | Origin | Mercury | How do I arrive as myself? |
+| [II](#ii--livelihood) | Livelihood | Succedent | Aversion | — | What do I need to keep going? |
+| [III](#iii--communication) | Communication | Cadent | Sextile | Moon | What passes between people who know each other? |
+| [IV](#iv--home) | Home | Angular | Square | — | Where can I set down what I carry? |
+| [V](#v--creativity) | Creativity | Succedent | Trine | Venus | What would I make or enjoy for its own sake? |
+| [VI](#vi--labor) | Labor | Cadent | Aversion | Mars | Whose body pays for the necessary work? |
+| [VII](#vii--relationships) | Relationships | Angular | Opposition | — | What terms can two people live with? |
+| [VIII](#viii--transformation) | Transformation | Succedent | Aversion | — | What becomes mine when someone else is gone? |
+| [IX](#ix--pilgrimage) | Pilgrimage | Cadent | Trine | Sun | What changes when the familiar world is no longer the measure? |
+| [X](#x--achievement) | Achievement | Angular | Square | — | What am I willing to answer for in public? |
+| [XI](#xi--friendship) | Friendship | Succedent | Sextile | Jupiter | What becomes possible because others want it too? |
+| [XII](#xii--the-hidden) | The Hidden | Cadent | Aversion | Saturn | What remains of a life that others cannot see? |
 
 The [scene guide](scenes.md#the-planets) explains how to write for different planets in the same house.
 
