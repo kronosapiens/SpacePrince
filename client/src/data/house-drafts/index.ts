@@ -13,10 +13,14 @@ type PlanetEffect =
        *  planet with strictly more of the taught stat. At least one of the two
        *  must be lit. Only the student changes, and a lesson cannot revive it.
        *  For lowestStat, the offered stat must be the lit planet’s lowest
-       *  among Constitution, Healing and Damage. Ties count. */
-      target: "lit" | "leastHealth" | "unlocked" | "student" | "lowestStat";
+       *  among Constitution, Healing and Damage. A leader ranks first among lit
+       *  planets in the offered stat. Both comparisons include ties. */
+      target: "lit" | "leastHealth" | "unlocked" | "student" | "lowestStat" | "leader";
       healthCost?: number | "all";
       damageCost?: number;
+      /** Give up only Constitution gained this run. Reduce capacity first.
+       *  The new cap must leave room to restore at least one Health. */
+      earnedConstitutionCost?: number;
       restore?: number;
       constitution?: number;
       damage?: number;
@@ -330,6 +334,97 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
         D: "Still the wind till morning.",
         E: "Leave the bows hanging side by side.",
         F: "Sling your friend’s bow over your shoulder.",
+      },
+    },
+  },
+  { // X · Achievement — preserve the ice tree or free the fountain
+    house: 10,
+    group: "angular",
+    sets: [["A", "B", "C"], ["D", "E", "F"]],
+    offers: {
+      A: { planets: [
+        { target: "leader", healthCost: 12, constitution: 12 },
+        { target: "unlocked", constitution: 12 },
+      ] },
+      B: { planets: [{ target: "leader", damage: 12 }] },
+      C: { planets: [{ target: "leader", healing: 12 }] },
+      D: { planets: [{ target: "leader", constitution: 12 }] },
+      E: { planets: [{ target: "leader", healthCost: 12, healing: 12 }, { target: "unlocked", healing: 12 }] },
+      F: { planets: [{ target: "leader", healthCost: 12, damage: 12 }, { target: "unlocked", damage: 12 }] },
+    },
+    pairs: {
+      unfavorable: ["AE", "AF"],
+      ordinary: ["AD", "BE", "BF", "CE", "CF"],
+      favorable: ["BD", "CD"],
+    },
+    example: {
+      sign: "Aquarius",
+      text: "The fountain you built has frozen into a single, splendid tree. The neighbors would like a drink.",
+      lines: {
+        A: "Carry water from the spring until the neighbors join in.",
+        B: "Snap off an icicle for each outstretched hand.",
+        C: "Warm a frozen leaf between your palms.",
+        D: "Wedge the spout open with a twig.",
+        E: "Show the neighbors how to thaw the roots by hand.",
+        F: "Take the first swing at the trunk and pass the axe.",
+      },
+    },
+  },
+  { // V · Creativity — play with the dragon or finish its tail
+    house: 5,
+    group: "favorable",
+    sets: [["A", "B", "C"], ["D", "E", "F"]],
+    offers: {
+      A: { planets: [{ target: "lit", restore: 12 }] },
+      B: { planets: [{ target: "lit", restore: 24 }] },
+      C: { planets: [{ target: "lit", restore: 24 }, { target: "lit", restore: 24 }] },
+      D: { planets: [{ target: "lit", constitution: 12, healing: 12 }] },
+      E: { planets: [{ target: "lit", constitution: 12, damage: 12 }] },
+      F: { planets: [{ target: "lit", healing: 12, damage: 12 }] },
+    },
+    pairs: lessonPairs,
+    joy: { planets: [{ target: "lit", fortune: 12 }, { target: "lit", fortune: 12 }] },
+    example: {
+      sign: "Virgo",
+      text: "A child has drawn a dragon on your sleeve in berry juice. You have a needle, plenty of thread and a suggestion for the tail.",
+      lines: {
+        A: "Let it curl up in your lap.",
+        B: "Let it warm you from collar to cuff.",
+        C: "Take the child flying on its back.",
+        D: "Stitch a long tail that binds up wounds.",
+        E: "Give it a thick tail that smashes rocks.",
+        F: "Make it pull out thorns and sew up cuts.",
+        joy: "Stitch a second dragon on the child’s sleeve.",
+      },
+    },
+  },
+  { // II · Livelihood — guard the grain or make do
+    house: 2,
+    group: "averse",
+    sets: [["A", "B", "C"], ["D", "E", "F"]],
+    offers: {
+      A: { planets: [{ target: "lit", healthCost: 12 }] },
+      B: { planets: [{ target: "lit", healthCost: 12, constitution: 24 }] },
+      C: { planets: [{ target: "lit", earnedConstitutionCost: 12, restore: 24 }] },
+      D: { planets: [], lightCost: 12 },
+      E: { planets: [] },
+      F: { planets: [{ target: "lit", constitution: 12 }] },
+    },
+    pairs: {
+      unfavorable: ["AD", "BD"],
+      ordinary: ["BE", "CE"],
+      favorable: ["BF", "CF"],
+    },
+    example: {
+      sign: "Gemini",
+      text: "You and your twin have two sacks of grain to last the winter. The mice have found them both.",
+      lines: {
+        A: "Sit up all night chasing mice.",
+        B: "Haul both sacks up into the rafters.",
+        C: "Open a sack and bake a loaf for supper.",
+        D: "Keep the pantry bright till dawn.",
+        E: "Let the mice have their share.",
+        F: "Hang one sack from a peg.",
       },
     },
   },

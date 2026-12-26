@@ -2,6 +2,14 @@ import { expect, it } from "vitest";
 import { HOUSE_DRAFTS } from "@/data/house-drafts";
 import { HOUSES } from "@/data/houses";
 
+it("covers each of the twelve houses once in its group", () => {
+  const numbers = (group: typeof HOUSE_DRAFTS[number]["group"]) =>
+    HOUSE_DRAFTS.filter((draft) => draft.group === group).map((draft) => draft.house).sort((a, b) => a - b);
+  expect(numbers("angular")).toEqual([1, 4, 7, 10]);
+  expect(numbers("favorable")).toEqual([3, 5, 9, 11]);
+  expect(numbers("averse")).toEqual([2, 6, 8, 12]);
+});
+
 for (const { house, sets, offers, pairs, joy, example } of HOUSE_DRAFTS) {
   it(`house ${house} can draw all six responses in pairs across the two sets`, () => {
     expect(sets.flat().sort()).toEqual(Object.keys(offers).sort());
@@ -37,7 +45,7 @@ for (const { house, sets, offers, pairs, joy, example } of HOUSE_DRAFTS) {
       if (lightCost === undefined) continue;
       for (const effect of planets) {
         expect(effect.target === "dark" ? effect.revive : effect.restore).toBeGreaterThan(0);
-        for (const stat of ["constitution", "damage", "damageCost", "healing", "fortune"]) {
+        for (const stat of ["constitution", "earnedConstitutionCost", "damage", "damageCost", "healing", "fortune"]) {
           expect(effect).not.toHaveProperty(stat);
         }
       }
@@ -59,8 +67,8 @@ it("Self offers each stat for free or twice as much for 12 Health", () => {
   }
 });
 
-it.each([1, 4, 7])("house %i grades each pair by how many responses cost Health", (house) => {
-  const { offers, pairs, sets } = HOUSE_DRAFTS.find((draft) => draft.house === house)!;
+const angular = HOUSE_DRAFTS.filter((draft) => draft.group === "angular");
+it.each(angular)("house $house grades each pair by how many responses cost Health", ({ offers, pairs, sets }) => {
   expect(Object.values(pairs).flat()).toHaveLength(9);
   const costsHealth = (id: keyof typeof offers) =>
     offers[id].planets.some((effect) => "healthCost" in effect && !!effect.healthCost);
@@ -99,4 +107,32 @@ it("Transformation grants the same Constitution for Damage from the recipient or
   const recipient = { target: "lit", constitution: 24 };
   expect(offers.B.planets).toEqual([{ ...recipient, damageCost: 12 }]);
   expect(offers.C.planets).toEqual([recipient, { target: "dark", damageCost: 12 }]);
+});
+
+it("Achievement leaders can train alone or spend Health to share the same gain", () => {
+  const { offers } = HOUSE_DRAFTS.find((draft) => draft.house === 10)!;
+  for (const stat of ["constitution", "damage", "healing"]) {
+    const leader = { target: "leader", [stat]: 12 };
+    expect(Object.values(offers)).toContainEqual({ planets: [leader] });
+    expect(Object.values(offers)).toContainEqual({
+      planets: [{ ...leader, healthCost: 12 }, { target: "unlocked", [stat]: 12 }],
+    });
+  }
+});
+
+it("Creativity combines two stats per lesson and shares Fortune in Joy", () => {
+  const { offers, sets, joy } = HOUSE_DRAFTS.find((draft) => draft.house === 5)!;
+  const lessons = sets[1].map((id) => offers[id].planets);
+  expect(lessons).toContainEqual([{ target: "lit", constitution: 12, healing: 12 }]);
+  expect(lessons).toContainEqual([{ target: "lit", constitution: 12, damage: 12 }]);
+  expect(lessons).toContainEqual([{ target: "lit", healing: 12, damage: 12 }]);
+  expect(joy?.planets).toEqual([{ target: "lit", fortune: 12 }, { target: "lit", fortune: 12 }]);
+});
+
+it("Livelihood pairs releasing earned Constitution with a free alternative", () => {
+  const { offers, pairs } = HOUSE_DRAFTS.find((draft) => draft.house === 2)!;
+  expect(offers.C.planets).toEqual([{ target: "lit", earnedConstitutionCost: 12, restore: 24 }]);
+  expect(Object.values(pairs).flat().filter((pair) => pair.includes("C"))).toEqual(["CE", "CF"]);
+  expect(offers.E).toEqual({ planets: [] });
+  expect(offers.F).toEqual({ planets: [{ target: "lit", constitution: 12 }] });
 });
