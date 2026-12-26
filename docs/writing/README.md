@@ -30,6 +30,27 @@ In [one scene about two sisters](../../client/src/data/narrative/house-03.ts), w
 > Two sisters sitting an arm’s length apart have spoken only through their niece for a month.
 > The girl has begun making up the answers.
 
+## Suggest a life in a gesture
+
+**Make the situation clear and leave room to wonder what it means to the people in it.**
+Think of something two people have done together a hundred times.
+What does one of them still do when the other is gone?
+
+> Your father sings the song he and your mother used to sing together.
+> When he comes to her part, he waits.
+
+- Sing her part.
+- Wait with him.
+
+The first sentence tells us what to listen for.
+The second stops where her voice should be.
+“Wait with him” gives the player a way to keep him company in the silence.
+Where she is and how long she’s been gone can stay open.
+
+Try cutting the explanation and reading the scene again.
+If the reader loses track of what people are doing, put back the missing detail.
+If the reader can still choose and has begun to imagine a life beyond the scene, stop there.
+
 ## Let the sky be a place
 
 People come from the sky and return to it.
@@ -42,7 +63,8 @@ Even a wonder as large as the moon can matter for a very small reason.
 > On this little world the moon stays up as long as someone sings.
 > Your friend wants the baby to wake to moonlight.
 
-The people who live here take the wonder for granted, and the reader knows enough to offer a song.
+The reader knows what singing will do and why someone wants the moon to stay up.
+How the moon came to listen can stay a mystery.
 Use wonders sparingly, where they change what someone wants or what the Prince can do.
 
 ## What the Prince might want
@@ -66,10 +88,40 @@ The same gesture can be tender and vain.
 The Prince can be jealous, curious, relieved, frightened, or simply having a good time.
 An uncomplicated gift can stay a gift.
 Give the other people their own wishes too, including wishes that inconvenience the Prince.
+If children keep pulling wet blankets off the line, give them a reason.
+They want the roof of their fort back.
 
 The player has reasons of their own.
 At [the edge of the lake](scenes.md#one-decision-two-worlds), a player might choose to jump together to keep a planet alive.
 What the gesture means between two friends is still theirs to decide.
+
+## Love and heartbreak
+
+Make room in any house for falling in love, doing something for love, or missing someone.
+Give the reader something to notice about the way two people behave together.
+
+> You’ve walked each other home three times.
+> The sun is coming up.
+
+One walk home could be a courtesy.
+“Each other” lets us see them taking turns.
+“Three times” gives us the pleasure of catching them at it.
+Leave them at the door with the whole day ahead of them.
+
+Borrow a question from Kvothe’s performance in [*The Name of the Wind*](../intent.md#the-name-of-the-wind-patrick-rothfuss).
+When everyone is watching, whose response matters most?
+
+> Someone you’ve been admiring asks if you can sing.
+> The whole picnic goes quiet, down to the lambs in the grass.
+
+In Self, “Answer in the voice of a lamb” might make the whole picnic laugh.
+Perhaps there’s only one laugh you’re listening for.
+Try [giving the Prince the other part](scenes.md#give-the-player-the-next-move), the chance to answer someone who has just taken a risk.
+
+In Home, let an absence show in a small freedom.
+
+> The last of their things is gone.
+> Tonight you can sleep on either side of the bed.
 
 ## Voice
 
@@ -97,11 +149,27 @@ Let them ask directly, boast a little, make a joke, or risk saying something the
 Sometimes a hand held out says enough.
 Read the lines aloud and listen for everyone starting to sound equally wise.
 
+### Listen to the sentence
+
+Take [Rothfuss’s care with the sound of ordinary words](../research/writing/narrative-voice.md#rothfuss-and-the-house-scene) into revision.
+Read the opening aloud with a pause where the player will see the choices.
+Try moving one word.
+
+> You’ve come to give back the key.
+> From upstairs they call, “Let yourself in, love.”
+
+Try “Love, let yourself in.”
+Now the invitation comes last.
+Leave “love” at the end and the player has a moment to wonder whether it slipped out by habit.
+“Slide the key under the door” and “Turn it in the lock” can carry the rest.
+
 ## A journey in any order
 
-Each encounter should make sense as the first one the player sees.
-A remembered kindness or an old disagreement can suggest a shared past in a few words.
-Supply what matters here without relying on a previous visit or promising a reunion, a debt, or a reward the game cannot remember.
+The player can visit the houses in any order.
+Write each scene as though it were the only glimpse the player will ever have of these people.
+Let them share a past through a familiar habit, a private joke or an old disagreement.
+Leave the history of the world and its institutions unwritten.
+Avoid promising a reunion, a debt or a reward the game cannot remember.
 
 Take from *Siddhartha* the freedom to change what matters to you.
 Over a journey the Prince might seek company, tire of it, and long for it again.

@@ -60,6 +60,8 @@ Restore stops when the Prince cannot afford another purchase or no planet is mis
 Break ties in unlock order.
 Both rules keep all upgrades until Crossing VII, then release them all for Light.
 
+The [evaluator](../client/src/eval/play.ts) records a “revival” for each planet that goes from [zero Health to positive Health](mechanics/mechanics.md#10-health-and-recovery) during a house exchange.
+
 ### Training
 
 | Rule | At each house |

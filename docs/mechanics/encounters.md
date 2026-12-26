@@ -56,7 +56,8 @@ For example, a planet paying 12 Health for 12 max Health goes from 36/48 to 24/6
   The comparison includes all unlocked planets, even dark ones.
 - **XI** accepts any lit planet tied for the least current Health among lit planets.
 - **XII** lets a lit planet go dark only if another unlocked planet remains lit.
-  Spending Light on an already dark planet leaves it dark.
+  Its second response buys 24 max Health for a dark planet, taking it from 0/48 to 0/72.
+  A [restore at The Crossing](mechanics.md#10-health-and-recovery) would then take it to 24/72.
 
 ## 4. Joy
 

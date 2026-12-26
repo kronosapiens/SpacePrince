@@ -108,6 +108,18 @@ Its chapters share the houses' subjects, among them houses, children, work, marr
 The [writing guide](writing/README.md#voice) gives such convictions to speakers and keeps the narrator plain.
 The Prince's feelings and interpretation remain the player's.
 
+### The Name of the Wind (Patrick Rothfuss)
+
+Kvothe sings for his pipes without knowing whether anyone will take up the other part of the duet.
+For a moment the performer is listening as intently as anyone in the room.
+Take from that performance the pleasure of doing something well and the vulnerability of needing an answer.
+Sometimes the [Prince risks being heard](writing/README.md#love-and-heartbreak).
+Sometimes [the player gets to answer](writing/scenes.md#give-the-player-the-next-move).
+
+Rothfuss can suggest a long history by showing what someone does in a moment.
+In the houses, keep that history on the scale of [an individual life](writing/README.md#suggest-a-life-in-a-gesture).
+A player can recognize a family habit on a first visit, wherever the journey takes them next.
+
 ### The Little Prince (Antoine de Saint-Exupéry)
 
 [The Little Prince](https://en.wikipedia.org/wiki/The_Little_Prince) sets the scale of the fable.

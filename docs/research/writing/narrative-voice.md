@@ -5,6 +5,7 @@ The game and horoscope comparisons date to 2026-10-08, when Space Prince had 24 
 The [Gibran comparisons](#gibran-and-encounter-prose) on 2026-11-08 drew on a [720-scene catalogue](https://github.com/kronosapiens/SpacePrince/pull/17).
 In December, [one scene per house and sign](https://github.com/kronosapiens/SpacePrince/pull/76) replaced that catalogue and [screen measurements](https://github.com/kronosapiens/SpacePrince/pull/88) set the 172-character limit.
 See [Writing Space Prince](../../writing/README.md) and [Writing a house encounter](../../writing/scenes.md) for current guidance.
+The [Rothfuss comparison](#rothfuss-and-the-house-scene) looks at what a reader can hear in two sentences.
 
 ## Scope and source limits
 
@@ -250,3 +251,39 @@ Participation: eat the full portion, pass the dishes, or thank the cook without 
 > “He would have asked for seconds.”
 > Farther down the table, full dishes stand untouched.
 > She knows how to feed the man who has died; she is still learning how to feed the people who miss him.
+
+## Rothfuss and the house scene
+
+In [Lightspeed](https://www.lightspeedmagazine.com/nonfiction/interview-patrick-rothfuss/), Patrick Rothfuss discusses how much of a character’s appeal can come from the way they put words together.
+On [Writing Excuses](https://writingexcuses.com/15-06-prose-and-cons-with-patrick-rothfuss/) he describes listening to the sound of prose and rereading the preceding chapter to recover the voice.
+
+In the [opening of *The Name of the Wind*](https://penguinrandomhouselibrary.com/book/?isbn=9780756404079), two long sentences let us hear the wind and the crowd that are missing from the inn.
+The next sentence begins the same way and breaks off at music.
+By then we can hear how the sentence might have gone on.
+The pause gives this particular absence a weight of its own.
+
+In [the Tarbean chapters](https://www.supersummary.com/the-name-of-the-wind/chapters-18-28/), Trapis and Skarpi tell different stories about Tehlu.
+The priests interrupt Skarpi and arrest him for heresy.
+We learn which story is dangerous to tell while the truth of either account remains open.
+
+The [father’s song](../../writing/README.md#suggest-a-life-in-a-gesture) brings these two observations together on the scale of a family.
+We hear the interruption and infer a shared past.
+The scene can stand alone even if the player never meets anyone in that family again.
+
+### Two versions of the walk home
+
+**A**
+
+> You’ve walked each other home three times.
+> The sun is coming up.
+
+**B**
+
+> You’ve walked each other home three times.
+> “It’s still dark,” they say, as the birds begin to sing.
+
+The reader preferred A.
+One possible reading is that the repeated walks already give away what the two people want.
+In A the reader gets to notice this before either walker has to make an excuse.
+The versions also signal dawn differently, so this comparison tells us little about dialogue in general.
+The [writing guide](../../writing/README.md#listen-to-the-sentence) tries a smaller change by moving a single word within a spoken invitation.

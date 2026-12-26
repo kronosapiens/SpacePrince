@@ -186,12 +186,19 @@ Rules:
 A planet's **max Health** is its base Resolve plus placement bonuses and gains from this run.
 The provisional maximum of 180 fills one Health arc at 2° per point.
 **Health** is max Health less tension.
-Tension ranges from zero to max Health, so the [stored tension](state.md) tells us when a planet has gone dark.
+[Stored tension](state.md#stored-derived-evented) ranges from zero to max Health.
+**Combustion** is the moment a planet's Health reaches zero.
+The planet is dark at zero Health and lit at any positive Health.
 
-At zero Health a planet cannot act, receive a relational action or pass effects along aspects.
+**A restore adds Health up to the planet's maximum, even from zero.**
+Any unlocked planet missing Health can receive a restore unless the offer narrows the choice.
+Restoring 12 Health takes a planet from 0/48 to 12/48 or from 6/48 to 18/48.
+
+In a relational encounter, only lit planets can act or receive an action, including Heal.
+Effects along aspects skip planets that are already dark.
+The hit that takes a planet to zero still propagates once (§9).
 If the Other's action leaves the player's planet at zero, it cannot respond (§6).
 The preview shows this before the player commits.
-The code calls the moment a planet goes dark combustion.
 Under Saturn, each of the Other's planets that goes dark awards its max Health in Light (§12).
 
 Health carries across encounters and maps.

@@ -31,6 +31,24 @@ The first planet can bear the Health cost alone or share it with the second.
 At the lake, a dare between friends can become an offer of reassurance.
 Keeping the moon up gives the same decision the tenderness of looking after a child.
 
+## Give the player the next move
+
+At the [picnic](README.md#love-and-heartbreak) the Prince has an audience.
+In [Relationships in Leo](../../client/src/data/narrative/house-07.ts) the Prince can share the attention or take it all.
+
+> Your friend has told everyone how well the two of you dance.
+> A circle opens around you, and the hand in yours is damp.
+
+1. Dance for them on your own.
+2. Step out hand in hand.
+
+Everyone sees the circle open.
+The Prince feels the damp hand.
+Dancing alone might spare your friend an ordeal or steal their moment.
+Taking them along might steady them or call their bluff.
+The player knows exactly who will dance and gets to decide what the gesture means.
+If the narrator has already told us how the friend feels and what they need, try ending at the damp hand.
+
 ## The house and the choice
 
 Read the [house’s meanings](house-matrix.md) and the offers together.
@@ -103,10 +121,14 @@ Light stays in the interface.
 
 ## Review through comparisons
 
-1. Read the opening and responses aloud without the heading, numbers, or explanation.
-   Can a reader tell what someone wants and what each action changes?
+1. Read the opening aloud with each response in turn, hiding the heading, numbers and other choices.
+   Can a reader tell what someone wants and what this action changes on a first visit?
+   A [gesture](README.md#suggest-a-life-in-a-gesture) can leave the motive open.
+   If the action needs a fact from another response or a previous scene, supply it in the opening or change the action.
 2. Put the terms back.
    Check that each choice still makes sense with different eligible planets and prices.
+   For [recovery](../mechanics/mechanics.md#10-health-and-recovery), check who qualifies and how much Health they regain.
+   “Wake a friend” could accompany “Restore 12 Health to a dark planet.”
    Check the text on screen at 1440×900 and for clipping at 1280×720.
 3. Read the twelve scenes in one house together, then the twelve for one sign.
    Look for repeated situations, an unintended historical setting, or a string of speakers all giving advice.

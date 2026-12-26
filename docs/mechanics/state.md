@@ -107,8 +107,9 @@ Three tiers, separated by who needs to read the data.
 - The star-field derives from completed runs: Prince identity and original run index seed position, while final `light` determines radius and opacity ([nft.md](../presentation/nft.md), "The Star-Field").
   All earlier runs are finished; the tail contributes only after it ends.
   No separate star array or stored coordinates are needed.
-- A planet is at **zero Health** when `tension >= resolve` (MECHANICS §10).
-  Healing lowers tension, including from this cap.
+- A planet is **dark** when `tension >= resolve`, using its effective Resolve.
+  [Restoring Health](mechanics.md#10-health-and-recovery) reduces tension, down to a minimum of zero.
+  Gaining max Health alone increases Resolve and tension equally, leaving current Health unchanged.
 - A run is **over** when `mapsCompleted == 7` or every fielded planet is at zero Health.
   At most one run is not-over: the active one, always at the tail of `runs`.
 - Map layout and node types derive from the current map seed.
