@@ -35,13 +35,20 @@ In [one scene about two sisters](../../client/src/data/narrative/house-03.ts), w
 Read the opening and one response.
 Can you sketch where everyone is and show what happens next?
 
-> You’re halfway across the causeway to a little island, and the tide is rising.
-> On the lighthouse porch, the keeper has set out two chairs again.
+> The last boat before winter is waiting below your father’s lighthouse.
+> He still cuts the crusts off your sandwiches.
 
-- Take the other chair.
+- Give your father your place on the boat.
 
-The reader can trace the rest of the walk to the porch and see how the tide could cut off the way back.
-Leave them to wonder who the keeper was expecting.
+We can see who boards the boat and who stays at the lighthouse.
+Whether your father wants to go can stay open.
+
+**Name the relationship when it gives a gesture meaning.**
+Leave its history to the reader.
+Try replacing “your father” with “the keeper.”
+Now we have to guess why the keeper knows how you like your sandwiches.
+With your father, “still” gives us a childhood.
+See how [the other responses use the same details](scenes.md#the-last-boat-before-winter).
 
 ## Suggest a life in a gesture
 

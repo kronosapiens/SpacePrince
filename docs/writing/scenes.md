@@ -94,7 +94,7 @@ It works with either planet in the house, with both, or with neither.
 
 The player chooses the planets after choosing a response.
 Keep planet names, eligibility, numerical costs, and gains in the interface.
-Fortune and dignity can change a fixed Health payment, even to zero.
+In live runs, Fortune and dignity can change a fixed Health payment, even to zero.
 Joy can add Fortune to the gain without adding a line of dialogue.
 
 ## Write the responses
@@ -110,7 +110,7 @@ Joy can add Fortune to the gain without adding a line of dialogue.
 
 Give the opening at most two sentences and 172 characters.
 Write one short line of action per exchange, in menu order.
-The screen supplies **Leave** and the terms beside each response.
+In live runs, the screen supplies **Leave** and the terms beside each response.
 Allow the Prince to walk away without a rebuke.
 
 Read each line with its effect.
@@ -118,6 +118,36 @@ In III the teacher pays and the student gains, so both lines make clear who lear
 A call can gather or scatter without the characters having to say “Healing” or “Damage.”
 If a choice costs Light, show what the Prince gives of themselves.
 Light stays in the interface.
+
+## The last boat before winter
+
+**XII · The Hidden in Cancer**
+
+> The last boat before winter is waiting below your father’s lighthouse.
+> He still cuts the crusts off your sandwiches.
+
+Here’s one possible draw from the [draft house offers](../../client/src/data/house-drafts/index.ts) with Saturn at full Health.
+
+| Response | Effect |
+| --- | --- |
+| Unpack your bag. | A lit planet spends all its Health and gains 24 Constitution. |
+| Give your father your place on the boat. | A lit planet spends all its Health to restore 24 Health to a dark planet. |
+| ♄ Sit on your bag and share the sandwiches. | A lit planet gains 12 Constitution. |
+
+**Let the player feel the size of the sacrifice.**
+Try replacing “the last boat before winter” with “the morning boat.”
+Unpacking might cost you an afternoon.
+Miss the last boat before winter and you’re staying for a season.
+
+**Suggest who benefits and what they gain.**
+In one response you settle in for the winter.
+In the other, your father gets to leave.
+The interface can explain the difference between gaining Constitution and restoring Health.
+
+**For Joy, look for a possibility the ordinary responses overlook.**
+The first two choices settle who spends the winter at the lighthouse.
+Saturn’s Joy gives you a little more time together before the boat leaves.
+The sandwiches [tell us something about your father](README.md#could-you-draw-the-scene) even when Joy is absent.
 
 ## Review through comparisons
 
