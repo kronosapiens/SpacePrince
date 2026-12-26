@@ -16,7 +16,7 @@ The scale of Light can change as the game develops.
 - **Spend to keep earning.**
   A restore should sometimes earn back its cost, depending on the state of the chart and the opportunities left in the run.
 - **Develop the chart.**
-  Training should help a chart keep up as the Other grows stronger.
+  Training should help a chart keep up as the Other grows stronger, but a wounded Prince may need the Health more.
 - **Choose risks.**
   A wounded Prince has a reason to hurry to the Crossing, and a healthy one has a reason to stay.
 
@@ -26,8 +26,8 @@ Look at where survival begins to diverge across strategies without prescribing a
 
 ## Player heuristics
 
-On each start, play all 32 combinations of four encounter strategies, two recovery rules, two training rules and two routes.
-This lets us see, for example, whether training pays off more on longer routes.
+On each start, play all 48 combinations of four encounter strategies, two recovery rules, three house strategies and two routes.
+This lets us see, for example, whether the value of training depends on access to recovery at the Crossing.
 We do not know how common these combinations are among players.
 
 ### Encounters
@@ -62,18 +62,24 @@ Both rules keep all upgrades until Crossing VII, then release them all for Light
 
 The [evaluator](../client/src/eval/play.ts) records a “revival” for each planet that goes from [zero Health to positive Health](mechanics/mechanics.md#10-health-and-recovery) during a house exchange.
 
-### Training
+### Houses
 
-| Rule | At each house |
-| --- | --- |
-| Skip | Always choose Leave, even when training is free. |
-| Train | Choose uniformly among legal exchanges, choosing Leave only when none is available. |
+Evaluate each legal response and choice of planets with the resolver for the rules under study.
+First avoid ending the run if any choice keeps it going.
+Then use the following priorities in order.
 
-After choosing an offer, Train chooses uniformly among its eligible planets or pairs.
-An offer with more eligible planets gets the same chance as any other offer.
-All [house exchanges](mechanics/encounters.md#2-the-twelve-houses) count as training, including those that cost Light or take a planet's remaining Health.
-Save only rules out paid restores at Crossings.
-A Prince who saves can still pay a house fee to train.
+| Strategy | First priority | Second priority |
+| --- | --- | --- |
+| Develop | Maximize net stat gains | Maximize total remaining Health |
+| Preserve | Maximize total remaining Health | Maximize net stat gains |
+
+**Adapt** uses Develop when the chart is above half Health on arrival and Preserve otherwise.
+Compare total current Health with half of total Constitution across all unlocked planets, including dark ones.
+
+Count each point of Constitution (maximum Health), Damage, Healing and Fortune equally, subtracting any sacrifices.
+For example, giving up 12 Damage for 24 Constitution counts as a gain of 12.
+If choices still tie after both priorities, keep the most Light, then choose uniformly among the tied combinations of response and targets.
+All three strategies can pay house fees, even when using Save at the Crossing.
 
 ### Route
 
@@ -85,7 +91,6 @@ A Prince who saves can still pay a house fee to train.
 Count the encounters before the Crossing, treating houses and relational encounters alike.
 Choose uniformly among complete paths tied for the preferred length, regardless of encounter type or the Prince's Health.
 If the map allows a direct move to the Crossing, Rush takes it.
-Skip still visits the houses on the chosen path.
 
 ## Scoring rules
 
@@ -93,7 +98,7 @@ The evaluator uses the game's [ruler rules](../client/src/game/score.ts) and rec
 
 **Final Light = encounter earnings + releases − house fees − restores.**
 
-All 32 combinations release any remaining gains for Light at Crossing VII, including gains on dark planets.
+All strategies release any remaining gains for Light at Crossing VII, including gains on dark planets.
 That payout already counts toward final Light.
 The number of maps completed describes progress and carries no extra points.
 
@@ -113,13 +118,14 @@ See the [scoring reference](mechanics/mechanics.md#12-scoring-light) for a worke
 ## Reading the report
 
 Every start counts, including a run ending with zero Light.
-The overview shows mean final Light for all 32 combinations, with the mean number of maps completed in parentheses.
+The overview shows mean final Light for all 48 combinations, with the mean number of maps completed in parentheses.
 A run that goes dark on map III has completed two.
 
 ### Paired comparisons
 
 Each [paired comparison](../client/src/eval/goals.ts) changes one decision rule over a whole run, holding the other three fixed.
-Compare Explore with Rush, Train with Skip, Restore with Save, and each pair of encounter strategies.
+Compare Explore with Rush, Restore with Save, each pair of house strategies and each pair of encounter strategies.
+To see whether responding to the chart's condition pays off, compare Adapt with both Develop and Preserve.
 Explore versus Rush shows what happens at the two extremes of route length.
 It cannot tell us when a wounded Prince should cut a particular map short.
 
@@ -144,7 +150,7 @@ A Prince who goes dark on map VII counts under 6, and one who finishes the run c
 
 The Light table breaks down final Light into mean encounter earnings, releases, house fees and restore costs per start.
 A run that buys no restores contributes zero to the mean restore cost.
-For example, when Train earns more than Skip, check how much of the difference came from encounters and how much came from releasing upgrades at Crossing VII.
+For example, when Develop earns more than Preserve, check how much of the difference came from encounters and how much came from releasing upgrades at Crossing VII.
 
 ## Running the evaluation
 
@@ -160,12 +166,21 @@ pnpm eval:goals --out eval-results/after
 pnpm eval:compare eval-results/before eval-results/after
 ```
 
+To compare the current houses with the [draft](../client/src/data/house-drafts/index.ts) in the same checkout, use `--draft-houses` for the second run.
+Both runs use the same strategies and the same sample.
+
+```sh
+pnpm eval:goals --out eval-results/live
+pnpm eval:goals --draft-houses --out eval-results/draft
+pnpm eval:compare eval-results/live eval-results/draft
+```
+
 - **Sample** — Each combination plays five games on each of 240 charts, 120 each from seeds `20261224` and `20261225`.
-  That gives 1,200 matched starts and 38,400 runs.
+  That gives 1,200 matched starts and 57,600 runs per version.
   Use `--quick` for ten charts per seed (100 matched starts) when screening a change.
 - **Confirming a change** — Before accepting a change, repeat both runs on an unused pair of consecutive seeds, chosen in advance.
   Pass `--seed N` to both runs for N and N+1.
-  All 32 combinations share the same starts, so an unlucky baseline can shift every mean in the same direction.
+  All 48 combinations share the same starts, so an unlucky baseline can shift every mean in the same direction.
 - **First runs** — Once full-game balance settles, use `--new-prince` to study the opening separately.
   Each game starts with the Moon on the fixed opening map.
   Unlocks apply during that run and reset for the next start.
@@ -179,9 +194,9 @@ Each directory holds a Markdown report, `report.json` with per-start results in 
 Keep these files local.
 `eval:compare` reads the two saved reports without replaying the game.
 It checks that both runs used the same method, starting roster, seeds and sample sizes.
-The relative comparisons show how the ratios, outscoring rates and ties changed for routes, training, recovery and encounters.
+The relative comparisons show how the ratios, outscoring rates and ties changed for routes, houses, recovery and encounters.
 Each change in a ratio has a 95% interval, or `n/a` if a mean it divides by is or could be zero.
-With 96 ratios, expect a few intervals to exclude zero by chance, and look for the same change across related rows.
+With 168 ratios, expect a few intervals to exclude zero by chance, and look for the same change across related rows.
 The last table compares each combination with itself on the same starts, using the new rules as A and the old rules as B.
 It also shows the mean number of maps completed before and after the change.
 
@@ -201,7 +216,7 @@ They cannot tell us how well the heuristics represent players.
 | Report measures and method version | [goals.ts](../client/src/eval/goals.ts) |
 | Report layout | [goals-report.ts](../client/src/eval/goals-report.ts) |
 
-This is **method v9**.
+This is **method v10**.
 When changing how the evaluation plays or measures a run, update this guide, increment `METHOD` and rerun the baseline with the revised method.
 Keep the method fixed when comparing game rules.
 

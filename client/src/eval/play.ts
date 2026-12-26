@@ -1,4 +1,5 @@
 import { runChart } from "@/game/chart";
+import { draftVisit } from "@/data/house-drafts/resolve";
 import { getScenario } from "@/data/narrative-scenarios";
 import { isCombusted, newlyCombusted } from "@/game/combust";
 import { previewCrossing, RESTORE_HEALTH, restorePrice, type CrossingVisit } from "@/game/crossing";
@@ -21,8 +22,8 @@ export interface Trial {
 
 export interface RelationalAction { planet: PlanetName; verb: Polarity }
 /** A legal narrative option with every selection that can carry it. */
-export interface NarrativeOption { option: Option; selections: Selection[] }
-export interface NarrativeChoice { optionId: string; selection: Selection }
+export interface NarrativeOption { option: Option; selections: Selection[]; resolve(selection: Selection): Run }
+export interface NarrativeChoice { optionId: string; selection: Selection; next?: Run }
 
 /** What a policy plays with. Live play passes the game's own randomness; a
  *  forecast passes sampled `rng` and `turnRng` so it never reads the live draws. */
@@ -39,6 +40,7 @@ export interface PlayContext {
 
 /** Each decision returns one of the legal choices it is given. */
 export interface Policy {
+  draftHouses?: boolean;
   route(play: PlayContext, run: Run, nodeIds: string[]): string;
   relational(play: PlayContext, run: Run, actions: RelationalAction[]): RelationalAction;
   narrative(play: PlayContext, run: Run, options: NarrativeOption[]): NarrativeChoice;
@@ -132,10 +134,16 @@ export function relationalActions(run: Run, chart: Chart, encounter: RelationalE
     .flatMap((planet) => VERBS.map((verb) => ({ planet, verb })));
 }
 
-/** The options the narrative screen lets this chart choose. */
-export function narrativeOptions(run: Run, prince: Prince, scenario: NarrativeScenario): NarrativeOption[] {
+/** Bind each legal choice to the same resolver used to commit it. */
+export function narrativeOptions(run: Run, prince: Prince, scenario: NarrativeScenario, draftHouses = false): NarrativeOption[] {
+  if (draftHouses) {
+    const visit = draftVisit(run, prince)!;
+    return visit.options.filter(({ selections }) => selections.length > 0)
+      .map(({ id, selections }) => ({ option: { id }, selections, resolve: (s) => visit.resolve(id, s)! }));
+  }
   return visibleOptions(run, narrativeContext(prince, run, scenario.house), scenario)
-    .filter(({ selections }) => selections.length > 0);
+    .filter(({ selections }) => selections.length > 0)
+    .map(({ option, selections }) => ({ option, selections, resolve: (s) => resolveNarrative(run, prince, scenario, option.id, s)! }));
 }
 
 export const RECOVERIES = ["save", "restore"] as const;
@@ -169,8 +177,9 @@ export function playEncounter(
   const encounter = run.encounter;
   if (encounter?.kind === "narrative") {
     const scenario = getScenario(encounter.scenarioId);
-    const { optionId, selection } = policy.narrative(play, run, narrativeOptions(run, prince, scenario));
-    const next = resolveNarrative(run, prince, scenario, optionId, selection)!;
+    const options = narrativeOptions(run, prince, scenario, policy.draftHouses);
+    const { optionId, selection, next = options.find((o) => o.option.id === optionId)!.resolve(selection) } =
+      policy.narrative(play, run, options);
     const beforeChart = runChart(chart, run), afterChart = runChart(chart, next);
     const roster = unlockedPlanets(prince.numRelationalEncounters);
     const combustedBefore = (p: PlanetName) => isCombusted(beforeChart.planets[p], run.state[p]);

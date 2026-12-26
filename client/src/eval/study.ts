@@ -32,7 +32,7 @@ function outcome({ summary, steps }: RunRecord): Outcome {
   return { light: summary.light, mapsCompleted: summary.mapsCompleted, earnings, releases, fees, restores };
 }
 
-function evaluateStart(seed: number, chart: number, game: number, newPrince: boolean): Start {
+function evaluateStart(seed: number, chart: number, game: number, newPrince: boolean, draftHouses: boolean): Start {
   // The runner uses the strategy name to seed tie breaks. Share that stream across players.
   const trial: Trial = {
     chartSeed: chartSeed(seed, chart), gameSeed: gameSeed(seed, chart, game),
@@ -42,7 +42,7 @@ function evaluateStart(seed: number, chart: number, game: number, newPrince: boo
     each(RECOVERIES, (recovery) =>
       each(TRAININGS, (training) =>
         each(ROUTES, (route) => {
-          const record = runTrial(trial, player(encounter, training, route), {
+          const record = runTrial(trial, player(encounter, training, route, draftHouses), {
             startingLifetimeRelationalEncounterCount: newPrince ? 0 : undefined,
             matchedArrivals: true,
             recovery,
@@ -55,10 +55,11 @@ function each<K extends string, T>(keys: readonly K[], value: (key: K) => T): Re
   return Object.fromEntries(keys.map((key) => [key, value(key)])) as Record<K, T>;
 }
 
-export function runStudy(options: StudyOptions, progress: (done: number) => void): Study {
+export function runStudy(options: StudyOptions, progress: (done: number) => void, draftHouses = false): Study {
   let done = 0;
   return options.seeds.flatMap((seed) => Array.from({ length: options.charts }, (_, chart) => {
-    const games = Array.from({ length: options.games }, (_, game) => evaluateStart(seed, chart, game, options.newPrince));
+    const games = Array.from({ length: options.games }, (_, game) =>
+      evaluateStart(seed, chart, game, options.newPrince, draftHouses));
     progress(++done);
     return games;
   }));

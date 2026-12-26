@@ -2,12 +2,19 @@ import { MAPS_PER_RUN } from "@/game/run";
 import { clusterInterval, mean, quantile, resamples, sum } from "./aggregate";
 import { ENCOUNTERS, RECOVERIES, ROUTES, TRAININGS, type Outcome, type Study, type StudyOptions } from "./study";
 
-export const METHOD = 9;
+export const METHOD = 10;
+
+function pairs<T>(rules: readonly T[]) {
+  return rules.flatMap((a, i) => rules.slice(0, i).map((b) => ({ a, b })));
+}
 
 export const controls = RECOVERIES.flatMap((recovery) => TRAININGS.flatMap((training) =>
   ROUTES.map((route) => ({ recovery, training, route }))));
 const combinations = ENCOUNTERS.flatMap((encounter) => controls.map((rules) => ({ encounter, ...rules })));
-const pairs = ENCOUNTERS.flatMap((a, i) => ENCOUNTERS.slice(0, i).map((b) => ({ a, b })));
+const encounterPairs = pairs(ENCOUNTERS);
+const trainingPairs = pairs(TRAININGS).reverse();
+const trainingMatches = ENCOUNTERS.flatMap((encounter) => RECOVERIES.flatMap((recovery) =>
+  ROUTES.flatMap((route) => trainingPairs.map(({ a, b }) => ({ encounter, recovery, route, a, b })))));
 export type Rules = typeof combinations[number];
 
 function light(starts: Study, { encounter, recovery, training, route }: Rules) {
@@ -52,17 +59,17 @@ export function summarizeStudy(starts: Study, options: StudyOptions) {
     const rush = light(starts, { ...fixed, route: "rush" });
     return { ...fixed, explore: explore.mean, rush: rush.mean, ...compare(explore, rush, draws) };
   });
-  const trainings = combinations.filter((r) => r.training === "train").map(({ training, ...fixed }) => {
-    const train = light(starts, { ...fixed, training });
-    const skip = light(starts, { ...fixed, training: "skip" });
-    return { ...fixed, train: train.mean, skip: skip.mean, ...compare(train, skip, draws) };
+  const trainings = trainingMatches.map(({ a, b, ...fixed }) => {
+    const first = light(starts, { ...fixed, training: a });
+    const second = light(starts, { ...fixed, training: b });
+    return { ...fixed, a, b, meanA: first.mean, meanB: second.mean, ...compare(first, second, draws) };
   });
   const recoveries = combinations.filter((r) => r.recovery === "restore").map(({ recovery, ...fixed }) => {
     const restore = light(starts, { ...fixed, recovery });
     const save = light(starts, { ...fixed, recovery: "save" });
     return { ...fixed, restore: restore.mean, save: save.mean, ...compare(restore, save, draws) };
   });
-  const comparisons = controls.flatMap((rules) => pairs.map(({ a, b }) => ({
+  const comparisons = controls.flatMap((rules) => encounterPairs.map(({ a, b }) => ({
     ...rules, a, b, ...compare(light(starts, { ...rules, encounter: a }), light(starts, { ...rules, encounter: b }), draws),
   })));
   return { strategies, routes, trainings, recoveries, comparisons };
@@ -94,8 +101,8 @@ export function compareStudies(before: Study, after: Study, options: StudyOption
   return {
     strategies,
     routes: combinations.filter((r) => r.route === "explore").map((r) => change(r, { ...r, route: "rush" })),
-    trainings: combinations.filter((r) => r.training === "train").map((r) => change(r, { ...r, training: "skip" })),
+    trainings: trainingMatches.map(({ a, b, ...fixed }) => change({ ...fixed, training: a }, { ...fixed, training: b })),
     recoveries: combinations.filter((r) => r.recovery === "restore").map((r) => change(r, { ...r, recovery: "save" })),
-    comparisons: controls.flatMap((rules) => pairs.map(({ a, b }) => change({ ...rules, encounter: a }, { ...rules, encounter: b }))),
+    comparisons: controls.flatMap((rules) => encounterPairs.map(({ a, b }) => change({ ...rules, encounter: a }, { ...rules, encounter: b }))),
   };
 }
