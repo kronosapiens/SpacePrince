@@ -1,35 +1,31 @@
 import type { SignName } from "@/game/types";
 
-type Response = "A" | "B" | "C" | "D" | "E" | "F";
-type Triple = [Response, Response, Response];
-type Pair = `${Response}${Response}`;
+export type Response = "A" | "B" | "C" | "D" | "E" | "F";
 
-/** A Damage sacrifice must leave the donor at least 12 Damage, even when dark. */
-type PlanetEffect =
-  | { target: "dark"; revive: number; damageCost?: never }
-  | { target: "dark"; damageCost: number; revive?: never }
-  | {
-      /** An unlocked recipient may be dark. A student and teacher are distinct
-       *  unlocked planets, at least one lit. The teacher has strictly more of
-       *  the taught stat and gains it only when listed alongside the student.
-       *  Lessons leave Health unchanged.
-       *  For lowestStat, the offered stat must be the lit planet’s lowest
-       *  among Constitution, Healing and Damage. A leader ranks first among lit
-       *  planets in the offered stat. Both comparisons include ties. */
-      target: "lit" | "leastHealth" | "unlocked" | "student" | "teacher" | "lowestStat" | "leader";
-      healthCost?: number | "all";
-      damageCost?: number;
-      /** Give up only Constitution gained this run. Reduce capacity first.
-       *  The new cap must leave room to restore at least one Health. */
-      earnedConstitutionCost?: number;
-      restore?: number;
-      constitution?: number;
-      damage?: number;
-      healing?: number;
-      fortune?: number;
-    };
+export interface PlanetEffect {
+  /** An unlocked recipient may be dark. A student and teacher are distinct
+   *  unlocked planets, at least one lit. The teacher has strictly more of
+   *  the taught stat and gains it only when listed alongside the student.
+   *  Lessons leave Health unchanged.
+   *  For lowestStat, the offered stat must be the lit planet’s lowest
+   *  among Constitution, Healing and Damage. A leader ranks first among lit
+   *  planets in the offered stat. Both comparisons include ties. */
+  target: "lit" | "dark" | "leastHealth" | "unlocked" | "student" | "teacher" | "lowestStat" | "leader";
+  healthCost?: number | "all";
+  /** A sacrifice must leave the donor at least 12 Damage, even when dark. */
+  damageCost?: number;
+  /** Give up only Constitution gained this run. Reduce capacity first.
+   *  The new cap must leave room to restore at least one Health. */
+  earnedConstitutionCost?: number;
+  /** Health restored up to capacity, including from zero when eligible. */
+  restore?: number;
+  constitution?: number;
+  damage?: number;
+  healing?: number;
+  fortune?: number;
+}
 
-interface Offer {
+export interface Offer {
   /** One effect per distinct planet. No planets and no cost means leave. */
   planets: [] | [PlanetEffect] | [PlanetEffect, PlanetEffect];
   lightCost?: number;
@@ -38,10 +34,7 @@ interface Offer {
 export interface HouseDraft {
   house: number;
   group: "angular" | "favorable" | "averse";
-  sets: [Triple, Triple];
   offers: Record<Response, Offer>;
-  /** First letter from the first set, second from the second set. */
-  pairs: Record<"unfavorable" | "ordinary" | "favorable", Pair[]>;
   /** Extra response when the house's joy planet is unlocked and at full Health. */
   joy?: Offer;
   example: {
@@ -51,33 +44,21 @@ export interface HouseDraft {
   };
 }
 
-const lessonPairs: HouseDraft["pairs"] = {
-  unfavorable: ["AD", "AE", "AF"],
-  ordinary: ["AD", "AE", "AF", "BD", "BE", "BF"],
-  favorable: ["BD", "BE", "BF", "CD", "CE", "CF"],
-};
-
 /** Proposed choices for #111. Live encounters still use house-offers.ts. */
 export const HOUSE_DRAFTS: HouseDraft[] = [
   { // IV · Home — provide for one or two
     house: 4,
     group: "angular",
-    sets: [["A", "B", "C"], ["D", "E", "F"]],
     offers: {
-      A: { planets: [{ target: "lit", restore: 24 }] },
+      A: { planets: [{ target: "unlocked", restore: 24 }] },
       B: { planets: [{ target: "lit", healthCost: 24, constitution: 24 }] },
-      C: { planets: [{ target: "lit", restore: 12, constitution: 12 }] },
-      D: { planets: [{ target: "lit", restore: 12 }, { target: "lit", restore: 12 }] },
+      C: { planets: [{ target: "unlocked", restore: 12, constitution: 12 }] },
+      D: { planets: [{ target: "unlocked", restore: 12 }, { target: "unlocked", restore: 12 }] },
       E: { planets: [
         { target: "lit", healthCost: 12, constitution: 12 },
         { target: "lit", healthCost: 12, constitution: 12 },
       ] },
-      F: { planets: [{ target: "lit", restore: 12 }, { target: "lit", constitution: 12 }] },
-    },
-    pairs: {
-      unfavorable: ["BE"],
-      ordinary: ["AE", "BD", "BF", "CE"],
-      favorable: ["AD", "AF", "CD", "CF"],
+      F: { planets: [{ target: "unlocked", restore: 12 }, { target: "lit", constitution: 12 }] },
     },
     example: {
       sign: "Cancer",
@@ -95,19 +76,13 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
   { // VI · Labor — undertake the work or find relief
     house: 6,
     group: "averse",
-    sets: [["A", "C", "D"], ["B", "E", "F"]],
     offers: {
       A: { planets: [{ target: "lit", healthCost: 12 }] },
       B: { planets: [], lightCost: 12 },
       C: { planets: [{ target: "lit", healthCost: 24, constitution: 12 }] },
-      D: { planets: [{ target: "lit", healthCost: 12 }, { target: "lit", restore: 24 }] },
-      E: { planets: [{ target: "lit", restore: 12 }] },
+      D: { planets: [{ target: "lit", healthCost: 12 }, { target: "unlocked", restore: 24 }] },
+      E: { planets: [{ target: "unlocked", restore: 12 }] },
       F: { planets: [] },
-    },
-    pairs: {
-      unfavorable: ["AB", "CB", "DB"],
-      ordinary: ["CF", "DF"],
-      favorable: ["CE", "DE"],
     },
     joy: { planets: [{ target: "lit", restore: 12, damage: 12 }] },
     example: {
@@ -127,16 +102,14 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
   { // XI · Friendship — immediate help or a lasting lesson
     house: 11,
     group: "favorable",
-    sets: [["A", "B", "C"], ["D", "E", "F"]],
     offers: {
-      A: { planets: [{ target: "lit", restore: 12 }] },
+      A: { planets: [{ target: "unlocked", restore: 12 }] },
       B: { planets: [{ target: "leastHealth", restore: 24 }] },
-      C: { planets: [{ target: "dark", revive: 12 }] },
+      C: { planets: [{ target: "dark", restore: 24 }] },
       D: { planets: [{ target: "lit", constitution: 12 }] },
       E: { planets: [{ target: "lit", healing: 12 }] },
       F: { planets: [{ target: "lit", damage: 12 }] },
     },
-    pairs: lessonPairs,
     joy: { planets: [{ target: "lit", fortune: 24 }] },
     example: {
       sign: "Cancer",
@@ -144,7 +117,7 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       lines: {
         A: "Wrap yourself in the towel.",
         B: "Let them carry you up the beach.",
-        C: "Wake the friend who slept through the swim.",
+        C: "Tuck the towel around the friend asleep on the sand.",
         D: "Learn to float when you tire.",
         E: "Learn to soothe a sting.",
         F: "Learn the kick that breaks through a wave.",
@@ -155,10 +128,9 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
   { // VII · Relationships — bear the cost or share it
     house: 7,
     group: "angular",
-    sets: [["A", "B", "C"], ["D", "E", "F"]],
     offers: {
       A: { planets: [{ target: "lit", healthCost: 24, healing: 12 }, { target: "unlocked", damage: 12 }] },
-      B: { planets: [{ target: "lit", healthCost: 12 }, { target: "lit", restore: 24 }] },
+      B: { planets: [{ target: "lit", healthCost: 12 }, { target: "unlocked", restore: 24 }] },
       C: { planets: [{ target: "lit", healing: 12 }] },
       D: { planets: [
         { target: "lit", healthCost: 12, healing: 12 },
@@ -168,12 +140,7 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
         { target: "lit", healthCost: 12, damage: 12 },
         { target: "lit", healthCost: 12, damage: 12 },
       ] },
-      F: { planets: [{ target: "lit", restore: 12 }, { target: "lit", restore: 12 }] },
-    },
-    pairs: {
-      unfavorable: ["AD", "AE", "BD", "BE"],
-      ordinary: ["AF", "BF", "CD", "CE"],
-      favorable: ["CF"],
+      F: { planets: [{ target: "unlocked", restore: 12 }, { target: "unlocked", restore: 12 }] },
     },
     example: {
       sign: "Libra",
@@ -191,16 +158,14 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
   { // III · Communication — use a signal now or pass it on
     house: 3,
     group: "favorable",
-    sets: [["A", "B", "C"], ["D", "E", "F"]],
     offers: {
-      A: { planets: [{ target: "lit", restore: 12 }] },
-      B: { planets: [{ target: "lit", restore: 12 }, { target: "lit", restore: 12 }] },
-      C: { planets: [{ target: "lit", restore: 24 }] },
+      A: { planets: [{ target: "unlocked", restore: 24 }] },
+      B: { planets: [{ target: "lit", restore: 12 }, { target: "unlocked", restore: 12 }] },
+      C: { planets: [{ target: "dark", restore: 12 }, { target: "dark", restore: 12 }] },
       D: { planets: [{ target: "student", constitution: 12 }] },
       E: { planets: [{ target: "student", healing: 12 }] },
       F: { planets: [{ target: "student", damage: 12 }] },
     },
-    pairs: lessonPairs,
     joy: { planets: [{ target: "student", healing: 12 }, { target: "teacher", healing: 12 }] },
     example: {
       sign: "Gemini",
@@ -208,7 +173,7 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       lines: {
         A: "Whistle for a rest.",
         B: "Trade calls all the way home.",
-        C: "Give the long whistle that means you can sleep in.",
+        C: "Whistle the twins out of bed.",
         D: "Teach her to hold the note over the hill.",
         E: "Teach her the call that brings the dogs home.",
         F: "Teach her the one that scatters the crows.",
@@ -219,19 +184,13 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
   { // XII · The Hidden — withdraw or stay in reach
     house: 12,
     group: "averse",
-    sets: [["A", "B", "C"], ["D", "E", "F"]],
     offers: {
       A: { planets: [{ target: "lit", healthCost: 12 }] },
       B: { planets: [{ target: "lit", healthCost: "all", constitution: 24 }] },
-      C: { planets: [{ target: "lit", healthCost: "all" }, { target: "dark", revive: 24 }] },
-      D: { planets: [], lightCost: 12 },
+      C: { planets: [{ target: "lit", healthCost: "all" }, { target: "dark", restore: 24 }] },
+      D: { planets: [{ target: "lit", healthCost: 12 }, { target: "dark", healing: 12 }] },
       E: { planets: [] },
-      F: { planets: [{ target: "dark", revive: 24 }], lightCost: 24 },
-    },
-    pairs: {
-      unfavorable: ["AD", "BD", "BF"],
-      ordinary: ["BE"],
-      favorable: ["BE", "CE", "CF"], // BE remains possible with no dark planet.
+      F: { planets: [{ target: "dark", restore: 24 }], lightCost: 24 },
     },
     joy: { planets: [{ target: "lit", constitution: 12 }] },
     example: {
@@ -241,7 +200,7 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
         A: "Wade back through the rising water.",
         B: "Cross now and let the sea close behind you.",
         C: "Take the keeper’s watch and send them ashore.",
-        D: "Hold back the tide until the path is clear.",
+        D: "Teach the keeper to tie a bandage with one hand.",
         E: "Turn back and wait on the shore for low tide.",
         F: "Light the keeper’s way back to the mainland.",
         joy: "Take the other chair.",
@@ -251,7 +210,6 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
   { // I · Self — put on a show or draw them close
     house: 1,
     group: "angular",
-    sets: [["A", "B", "C"], ["D", "E", "F"]],
     offers: {
       A: { planets: [{ target: "lit", constitution: 12 }] },
       B: { planets: [{ target: "lit", healthCost: 12, damage: 24 }] },
@@ -259,11 +217,6 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       D: { planets: [{ target: "lit", healthCost: 12, constitution: 24 }] },
       E: { planets: [{ target: "lit", healing: 12 }] },
       F: { planets: [{ target: "lit", damage: 12 }] },
-    },
-    pairs: {
-      unfavorable: ["BD", "CD"],
-      ordinary: ["AD", "BE", "BF", "CE", "CF"],
-      favorable: ["AE", "AF"],
     },
     joy: { planets: [{ target: "lit", fortune: 12 }] },
     example: {
@@ -283,24 +236,22 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
   { // IX · Pilgrimage — accept help or learn what comes least easily
     house: 9,
     group: "favorable",
-    sets: [["A", "B", "C"], ["D", "E", "F"]],
     offers: {
-      A: { planets: [{ target: "lit", restore: 12 }] },
+      A: { planets: [{ target: "unlocked", restore: 12 }, { target: "unlocked", restore: 12 }] },
       B: { planets: [{ target: "lit", restore: 24 }] },
-      C: { planets: [{ target: "dark", revive: 12 }] },
+      C: { planets: [{ target: "dark", restore: 24 }] },
       D: { planets: [{ target: "lowestStat", constitution: 12 }] },
       E: { planets: [{ target: "lowestStat", healing: 12 }] },
       F: { planets: [{ target: "lowestStat", damage: 12 }] },
     },
-    pairs: lessonPairs,
     joy: { planets: [{ target: "lit", constitution: 12, restore: 12 }] },
     example: {
       sign: "Capricorn",
       text: "You reach the foot of the mountain everyone dreams of climbing. A goat watches you slide back down the first few feet.",
       lines: {
-        A: "Sit beside the goat for a while.",
-        B: "Let it lead you to a sheltered place to sleep.",
-        C: "Send it back for the traveler who fell behind.",
+        A: "Share your lunch with the goat.",
+        B: "Follow the goat to a sheltered place to sleep.",
+        C: "Send the goat back for the traveler who fell behind.",
         D: "Learn to climb all day on a mouthful of grass.",
         E: "Learn to tend a bruised hoof.",
         F: "Learn to split the ice with a kick.",
@@ -311,7 +262,6 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
   { // VIII · Transformation — stake the tree or keep the bows
     house: 8,
     group: "averse",
-    sets: [["A", "B", "C"], ["D", "E", "F"]],
     offers: {
       A: { planets: [{ target: "lit", healthCost: 12 }] },
       B: { planets: [{ target: "lit", damageCost: 12, constitution: 24 }] },
@@ -319,11 +269,6 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       D: { planets: [], lightCost: 12 },
       E: { planets: [] },
       F: { planets: [{ target: "lit", damage: 12 }] },
-    },
-    pairs: {
-      unfavorable: ["AD", "BD", "CD"],
-      ordinary: ["BE", "CE"],
-      favorable: ["BF", "CF"],
     },
     example: {
       sign: "Sagittarius",
@@ -341,7 +286,6 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
   { // X · Achievement — preserve the ice tree or free the fountain
     house: 10,
     group: "angular",
-    sets: [["A", "B", "C"], ["D", "E", "F"]],
     offers: {
       A: { planets: [
         { target: "leader", healthCost: 12, constitution: 12 },
@@ -352,11 +296,6 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       D: { planets: [{ target: "leader", constitution: 12 }] },
       E: { planets: [{ target: "leader", healthCost: 12, healing: 12 }, { target: "unlocked", healing: 12 }] },
       F: { planets: [{ target: "leader", healthCost: 12, damage: 12 }, { target: "unlocked", damage: 12 }] },
-    },
-    pairs: {
-      unfavorable: ["AE", "AF"],
-      ordinary: ["AD", "BE", "BF", "CE", "CF"],
-      favorable: ["BD", "CD"],
     },
     example: {
       sign: "Aquarius",
@@ -374,24 +313,22 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
   { // V · Creativity — play with the dragon or finish its tail
     house: 5,
     group: "favorable",
-    sets: [["A", "B", "C"], ["D", "E", "F"]],
     offers: {
-      A: { planets: [{ target: "lit", restore: 12 }] },
-      B: { planets: [{ target: "lit", restore: 24 }] },
-      C: { planets: [{ target: "lit", restore: 24 }, { target: "lit", restore: 24 }] },
+      A: { planets: [{ target: "unlocked", restore: 12, constitution: 12 }] },
+      B: { planets: [{ target: "unlocked", restore: 12, healing: 12 }] },
+      C: { planets: [{ target: "unlocked", restore: 12, damage: 12 }] },
       D: { planets: [{ target: "lit", constitution: 12, healing: 12 }] },
       E: { planets: [{ target: "lit", constitution: 12, damage: 12 }] },
       F: { planets: [{ target: "lit", healing: 12, damage: 12 }] },
     },
-    pairs: lessonPairs,
     joy: { planets: [{ target: "lit", fortune: 12 }, { target: "lit", fortune: 12 }] },
     example: {
       sign: "Virgo",
       text: "A child has drawn a dragon on your sleeve in berry juice. You have a needle, plenty of thread and a suggestion for the tail.",
       lines: {
         A: "Let it curl up in your lap.",
-        B: "Let it warm you from collar to cuff.",
-        C: "Take the child flying on its back.",
+        B: "Let it lick the scratch on your wrist.",
+        C: "Take turns breathing fire.",
         D: "Stitch a long tail that binds up wounds.",
         E: "Give it a thick tail that smashes rocks.",
         F: "Make it pull out thorns and sew up cuts.",
@@ -402,7 +339,6 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
   { // II · Livelihood — guard the grain or make do
     house: 2,
     group: "averse",
-    sets: [["A", "B", "C"], ["D", "E", "F"]],
     offers: {
       A: { planets: [{ target: "lit", healthCost: 12 }] },
       B: { planets: [{ target: "lit", healthCost: 12, constitution: 24 }] },
@@ -410,11 +346,6 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       D: { planets: [], lightCost: 12 },
       E: { planets: [] },
       F: { planets: [{ target: "lit", constitution: 12 }] },
-    },
-    pairs: {
-      unfavorable: ["AD", "BD"],
-      ordinary: ["BE", "CE"],
-      favorable: ["BF", "CF"],
     },
     example: {
       sign: "Gemini",
