@@ -78,12 +78,27 @@ A Prince meets the same sign in a house on every visit.
 Across all Princes there are twelve scenes per house, one for each sign.
 All twelve share the same offers.
 
-Use the [sign notes](../research/astrology/sign-notes.md#how-a-sign-qualifies-a-house) to change what brings people together, what they want, or how they ask.
-Draw on the season, the place, or a way of moving.
-A historical list of occupations can suggest what people do with their hands.
-A harvest can give you the first fruit someone has been waiting to taste.
-The sign describes the situation.
+Let the sign shape what brings people together, what they want, or how they ask.
 Leave the Prince’s personality open.
+Each question takes one aspect of the sign’s temperament and imagines how it might show up in an ordinary moment.
+
+| Sign | A question for the writer | How the sign shapes the situation |
+| --- | --- | --- |
+| [Aries](../research/astrology/sign-notes.md#aries) | Who has already begun while everyone else is still deciding? | Initiative and impatience can move someone to act before the group agrees. |
+| [Taurus](../research/astrology/sign-notes.md#taurus) | What pleasure is someone willing to be late for? | A love of comfort can make another minute in the sun worth the trouble of arriving late. |
+| [Gemini](../research/astrology/sign-notes.md#gemini) | How much can a story change on the short walk between two houses? | A teller who sees several sides of a story can find a different one for each listener. |
+| [Cancer](../research/astrology/sign-notes.md#cancer) | What does someone still do for you long after you’ve outgrown it? | Family memory keeps a gesture of care alive long after the need has passed. |
+| [Leo](../research/astrology/sign-notes.md#leo) | Whose face do you look for when everyone applauds? | The wish for recognition becomes intimate when one person’s approval matters most. |
+| [Virgo](../research/astrology/sign-notes.md#virgo) | What small adjustment would let someone do something they love again? | A careful eye and a wish to help turn a small repair into an act of care. |
+| [Libra](../research/astrology/sign-notes.md#libra) | What seemed fair until the two of you traded places? | A concern for fairness invites each person to try living with the other’s share. |
+| [Scorpio](../research/astrology/sign-notes.md#scorpio) | What secret have two people kept for each other long after they stopped speaking? | Even in anger, loyalty can keep you from repeating what someone told you in confidence. |
+| [Sagittarius](../research/astrology/sign-notes.md#sagittarius) | How has a modest undertaking grown gloriously out of hand? | Generosity and enthusiasm can turn an invitation to supper into a feast for the whole town. |
+| [Capricorn](../research/astrology/sign-notes.md#capricorn) | What has become extraordinary through years of repetition? | With patience and discipline, someone can build a family tradition one verse at a time. |
+| [Aquarius](../research/astrology/sign-notes.md#aquarius) | Who has quietly reinvented a custom everyone else takes for granted? | An independent thinker might notice whom a custom leaves out and find a way to include them. |
+| [Pisces](../research/astrology/sign-notes.md#pisces) | When does someone else’s longing become your own? | Empathy can make it hard to tell where one person’s feelings end and another’s begin. |
+
+For another way into a scene, try the places, seasons and occupations in the [sign notes](../research/astrology/sign-notes.md#how-a-sign-qualifies-a-house).
+A harvest can give you the first fruit someone has been waiting to taste.
 
 ### The planets
 
