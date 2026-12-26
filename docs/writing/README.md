@@ -30,6 +30,19 @@ In [one scene about two sisters](../../client/src/data/narrative/house-03.ts), w
 > Two sisters sitting an arm’s length apart have spoken only through their niece for a month.
 > The girl has begun making up the answers.
 
+## Could you draw the scene?
+
+Read the opening and one response.
+Can you sketch where everyone is and show what happens next?
+
+> You’re halfway across the causeway to a little island, and the tide is rising.
+> On the lighthouse porch, the keeper has set out two chairs again.
+
+- Take the other chair.
+
+The reader can trace the rest of the walk to the porch and see how the tide could cut off the way back.
+Leave them to wonder who the keeper was expecting.
+
 ## Suggest a life in a gesture
 
 **Make the situation clear and leave room to wonder what it means to the people in it.**

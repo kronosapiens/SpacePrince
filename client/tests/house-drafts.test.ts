@@ -120,13 +120,27 @@ it("Achievement leaders can train alone or spend Health to share the same gain",
   }
 });
 
-it("Creativity combines two stats per lesson and shares Fortune in Joy", () => {
-  const { offers, sets, joy } = HOUSE_DRAFTS.find((draft) => draft.house === 5)!;
+it("Creativity combines two stats per lesson", () => {
+  const { offers, sets } = HOUSE_DRAFTS.find((draft) => draft.house === 5)!;
   const lessons = sets[1].map((id) => offers[id].planets);
   expect(lessons).toContainEqual([{ target: "lit", constitution: 12, healing: 12 }]);
   expect(lessons).toContainEqual([{ target: "lit", constitution: 12, damage: 12 }]);
   expect(lessons).toContainEqual([{ target: "lit", healing: 12, damage: 12 }]);
-  expect(joy?.planets).toEqual([{ target: "lit", fortune: 12 }, { target: "lit", fortune: 12 }]);
+});
+
+it("each Joy gives its benefit to the intended planets", () => {
+  const byPlanet = Object.fromEntries(HOUSE_DRAFTS
+    .filter(({ joy }) => joy)
+    .map(({ house, joy }) => [HOUSES[house - 1]!.joy, joy]));
+  expect(byPlanet).toEqual({
+    Mercury: { planets: [{ target: "lit", fortune: 12 }] },
+    Moon: { planets: [{ target: "student", healing: 12 }, { target: "teacher", healing: 12 }] },
+    Venus: { planets: [{ target: "lit", fortune: 12 }, { target: "lit", fortune: 12 }] },
+    Mars: { planets: [{ target: "lit", restore: 12, damage: 12 }] },
+    Sun: { planets: [{ target: "lit", constitution: 12, restore: 12 }] },
+    Jupiter: { planets: [{ target: "lit", fortune: 24 }] },
+    Saturn: { planets: [{ target: "lit", constitution: 12 }] },
+  });
 });
 
 it("Livelihood pairs releasing earned Constitution with a free alternative", () => {

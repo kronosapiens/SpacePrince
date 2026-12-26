@@ -122,6 +122,7 @@ Light stays in the interface.
 ## Review through comparisons
 
 1. Read the opening aloud with each response in turn, hiding the heading, numbers and other choices.
+   [Could you draw the scene?](README.md#could-you-draw-the-scene)
    Can a reader tell what someone wants and what this action changes on a first visit?
    A [gesture](README.md#suggest-a-life-in-a-gesture) can leave the motive open.
    If the action needs a fact from another response or a previous scene, supply it in the opening or change the action.

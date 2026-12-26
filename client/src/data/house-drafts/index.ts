@@ -9,13 +9,14 @@ type PlanetEffect =
   | { target: "dark"; revive: number; damageCost?: never }
   | { target: "dark"; damageCost: number; revive?: never }
   | {
-      /** An unlocked recipient may be dark. A student needs another unlocked
-       *  planet with strictly more of the taught stat. At least one of the two
-       *  must be lit. Only the student changes, and a lesson cannot revive it.
+      /** An unlocked recipient may be dark. A student and teacher are distinct
+       *  unlocked planets, at least one lit. The teacher has strictly more of
+       *  the taught stat and gains it only when listed alongside the student.
+       *  Lessons leave Health unchanged.
        *  For lowestStat, the offered stat must be the lit planet’s lowest
        *  among Constitution, Healing and Damage. A leader ranks first among lit
        *  planets in the offered stat. Both comparisons include ties. */
-      target: "lit" | "leastHealth" | "unlocked" | "student" | "lowestStat" | "leader";
+      target: "lit" | "leastHealth" | "unlocked" | "student" | "teacher" | "lowestStat" | "leader";
       healthCost?: number | "all";
       damageCost?: number;
       /** Give up only Constitution gained this run. Reduce capacity first.
@@ -108,18 +109,18 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       ordinary: ["CF", "DF"],
       favorable: ["CE", "DE"],
     },
-    joy: { planets: [{ target: "lit", damage: 12 }] },
+    joy: { planets: [{ target: "lit", restore: 12, damage: 12 }] },
     example: {
       sign: "Cancer",
-      text: "After a night of rain everyone is carrying wet blankets out into the sun. The children are bringing them back in.",
+      text: "Last night’s rain soaked the children’s blanket fort. Every time you hang a blanket out to dry, they put the roof back on.",
       lines: {
-        A: "Carry the blankets back outside.",
+        A: "Hang the roof back on the line.",
         B: "Give the blankets a little of your own warmth.",
         C: "Wring out the heaviest blankets by hand.",
         D: "Take over for the woman whose hands are shaking.",
         E: "Crawl under the first dry blanket.",
         F: "Leave the blankets to the wind.",
-        joy: "Challenge the children to a tug-of-war.",
+        joy: "Challenge the children to see who can wring out the most blankets.",
       },
     },
   },
@@ -139,7 +140,7 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
     joy: { planets: [{ target: "lit", fortune: 24 }] },
     example: {
       sign: "Cancer",
-      text: "You’re the last one out of the sea and your knees are shaking. Your friends have brought one towel and a great deal of advice.",
+      text: "You’re the last to swim back from the buoy. Your knees are shaking, and your friends have brought one towel and a great deal of advice.",
       lines: {
         A: "Wrap yourself in the towel.",
         B: "Let them carry you up the beach.",
@@ -147,7 +148,7 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
         D: "Learn to float when you tire.",
         E: "Learn to soothe a sting.",
         F: "Learn the kick that breaks through a wave.",
-        joy: "Ask how they always catch the wave that carries them home.",
+        joy: "Point to the island beyond the buoy. “Next summer?”",
       },
     },
   },
@@ -200,7 +201,7 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       F: { planets: [{ target: "student", damage: 12 }] },
     },
     pairs: lessonPairs,
-    joy: { planets: [{ target: "dark", revive: 12 }] },
+    joy: { planets: [{ target: "student", healing: 12 }, { target: "teacher", healing: 12 }] },
     example: {
       sign: "Gemini",
       text: "Your little sister has learnt to whistle through her teeth. “Now teach me one that means something,” she says.",
@@ -211,7 +212,7 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
         D: "Teach her to hold the note over the hill.",
         E: "Teach her the call that brings the dogs home.",
         F: "Teach her the one that scatters the crows.",
-        joy: "Whistle the tune your mother used to wake you.",
+        joy: "Whistle the first half of your mother’s tune. Let your sister finish it.",
       },
     },
   },
@@ -235,15 +236,15 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
     joy: { planets: [{ target: "lit", constitution: 12 }] },
     example: {
       sign: "Cancer",
-      text: "At high tide the path to the little island vanishes. Someone on the far shore has hung a blanket out to dry.",
+      text: "You’re halfway across the causeway to a little island, and the tide is rising. On the lighthouse porch, the keeper has set out two chairs again.",
       lines: {
         A: "Wade back through the rising water.",
         B: "Cross now and let the sea close behind you.",
-        C: "Take the island keeper’s place and send them home.",
+        C: "Take the keeper’s watch and send them ashore.",
         D: "Hold back the tide until the path is clear.",
-        E: "Wait on the shore for low tide.",
-        F: "Set a lamp in your window to guide someone home.",
-        joy: "Sit with the keeper until morning.",
+        E: "Turn back and wait on the shore for low tide.",
+        F: "Light the keeper’s way back to the mainland.",
+        joy: "Take the other chair.",
       },
     },
   },
@@ -303,7 +304,7 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
         D: "Learn to climb all day on a mouthful of grass.",
         E: "Learn to tend a bruised hoof.",
         F: "Learn to split the ice with a kick.",
-        joy: "Climb above the clouds and turn your face to the sun.",
+        joy: "Tell the goat, “I’ll see you at the top.”",
       },
     },
   },
