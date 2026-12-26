@@ -3,7 +3,7 @@ import type { PlanetName } from "@/game/types";
 import { PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
 
 /** Named quantities keep their capitals. Aspect takes gold in any case. */
-const NAMED_TERMS = new Set(["Health", "Fortune", "Light"]);
+const NAMED_TERMS = new Set(["Health", "Constitution", "Fortune", "Light"]);
 const ASPECT_RE = /^aspects?$/i;
 /** Every form of the two actions, in any case, takes its action colour, as on
  *  the action buttons, in place of the gold the other terms share. */

@@ -11,6 +11,7 @@ import { MusicVisualizer } from "@/components/MusicVisualizer";
 import { PlanetIntroCard } from "@/components/PlanetIntroCard";
 import { PrinceArtwork } from "@/components/PrinceArtwork";
 import { PropagationPhrases } from "@/components/PropagationPhrases";
+import { HOUSE_PREVIEW } from "@/copy/house-preview";
 import { ACHIEVEMENTS, achievementBit } from "@/data/achievements";
 import { HOUSES } from "@/data/houses";
 import { houseRuler, seededChart } from "@/game/chart";
@@ -72,6 +73,7 @@ export default function GalleryScreen() {
       <nav className="gallery-nav" aria-label="Gallery sections">
         {import.meta.env.DEV && <Link to={ROUTES.crossingPreview}>The Crossing ↗</Link>}
         {import.meta.env.DEV && <Link to={ROUTES.housePreview}>The twelve houses ↗</Link>}
+        {import.meta.env.DEV && <Link to={`${ROUTES.housePreview}?draft`}>{HOUSE_PREVIEW.draftLink}</Link>}
         <a href="#planets">Planets & reveals</a>
         <a href="#symbols">Symbols & houses</a>
         <a href="#compositions">Chart & map</a>
