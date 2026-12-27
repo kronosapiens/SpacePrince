@@ -174,13 +174,13 @@ describe("house exchanges", () => {
     expect(onCommit.mock.calls[0]![0]).toMatchObject({ state: run.state, gains: run.gains, light: run.light });
   });
 
-  function visit(house: number) {
+  function visit(house: number, seed?: number) {
     const prince = createStubPrince({ seed: 760, numRelationalEncounters: 1 });
     return mount(house, prince, (run) => {
       run.light = 0;
       run.state.Mercury.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Mercury).resolve;
       if (house !== 3) run.state.Moon.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve - 12;
-    });
+    }, seed);
   }
 
   it("shows the opening and drawn responses for the natal house sign", () => {
@@ -259,7 +259,7 @@ describe("house exchanges", () => {
   });
 
   it("distinguishes losing the last planet from exchanging it for a dark one", () => {
-    const { row, resolve, render, onCommit } = visit(12);
+    const { row, resolve, render, onCommit } = visit(12, 20);
     const lines = () => [...document.querySelectorAll(".option-text")].map(el => el.firstChild?.textContent);
     const before = lines();
     click(row("A"));

@@ -131,7 +131,7 @@ A response starts at 60, a sixth of the circle of 360, and every weight is a mul
 | --- | --- |
 | Angular | Free `60 + d`, paid `60 − d` |
 | Favorable | First draw uniform, then `60 + d` if exactly one of the pair restores Health and `60 − d` otherwise |
-| Averse | Free `60 + d`, exchange `36`, pure loss `84 − d` |
+| Averse | Free `60 + d`, exchange granting 24 Constitution `60`, other exchanges `36`, pure loss `84 − d` |
 
 Free responses include **No change**.
 An exchange has a cost and a benefit.

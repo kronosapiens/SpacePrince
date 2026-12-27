@@ -89,16 +89,15 @@ export function responseWeights(house: HouseOffers, ctx: NarrativeContext, first
     for (const id of RESPONSES) weights[id] = restores(id) === firstRestores ? 60 - dignity : 60 + dignity;
     return weights;
   }
-  const angular = house.group === "angular";
   // With all six Labor responses eligible and zero combined dignity,
   // about 61% of pairs include a free option and 14% contain two pure losses.
-  const exchange = angular ? 60 - dignity : 36;
   for (const id of RESPONSES) {
     const { lightCost, planets } = house.offers[id];
     const cost = lightCost || planets.some((p) => p.healthCost || p.damageCost || p.earnedConstitutionCost);
     if (!cost) weights[id] = 60 + dignity;
-    else if (angular || planets.some((p) => p.restore || p.constitution || p.healing || p.damage || p.fortune)) {
-      weights[id] = exchange;
+    else if (house.group === "angular") weights[id] = 60 - dignity;
+    else if (planets.some((p) => p.restore || p.constitution || p.healing || p.damage || p.fortune)) {
+      weights[id] = planets.some((p) => p.constitution === 24) ? 60 : 36;
     } else weights[id] = 84 - dignity;
   }
   return weights;

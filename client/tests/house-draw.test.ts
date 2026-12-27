@@ -56,10 +56,10 @@ it.each([
 });
 
 it.each([
-  { house: 2, weights: { A: 84, B: 36, C: 36, D: 84, E: 60, F: 60 } },
+  { house: 2, weights: { A: 84, B: 60, C: 36, D: 84, E: 60, F: 60 } },
   { house: 6, weights: { A: 84, B: 84, C: 36, D: 36, E: 60, F: 60 } },
-  { house: 8, weights: { A: 84, B: 36, C: 36, D: 84, E: 60, F: 60 } },
-  { house: 12, weights: { A: 84, B: 36, C: 36, D: 36, E: 60, F: 36 } },
+  { house: 8, weights: { A: 84, B: 60, C: 60, D: 84, E: 60, F: 60 } },
+  { house: 12, weights: { A: 84, B: 60, C: 36, D: 36, E: 60, F: 36 } },
 ])("house $house weights losses, exchanges and free choices by the terms of each offer", ({ house, weights }) => {
   const { row, ctx } = visit(house, "Moon");
   expect(responseWeights(row, ctx)).toEqual(weights);
