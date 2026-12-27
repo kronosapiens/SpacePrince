@@ -139,7 +139,7 @@ Light stays in the interface.
 **XII · The Hidden in Cancer**
 
 > The last boat before winter is waiting below your father’s lighthouse.
-> He still cuts the crusts off your sandwiches.
+> He packs you a lunch and still cuts the crusts off your sandwiches.
 
 Here’s one possible draw from the [draft house offers](../../client/src/data/house-drafts/index.ts) with Saturn at full Health.
 
@@ -165,6 +165,11 @@ Saturn’s Joy gives you a little more time together before the boat leaves.
 The sandwiches [tell us something about your father](README.md#could-you-draw-the-scene) even when Joy is absent.
 
 ## Review through comparisons
+
+The [Space Prince scenes skill](../../.agents/skills/space-prince-scenes/SKILL.md) walks a writer, a fresh reader and an editor through a draft.
+Give the reader the opening alone first.
+Ask what they had to assume to believe these people would be here, doing this, for this long.
+If the answer involves inventing a job or a custom, try changing the situation before adding an explanation.
 
 1. Read the opening aloud with each response in turn, hiding the heading, numbers and other choices.
    [Could you draw the scene?](README.md#could-you-draw-the-scene)

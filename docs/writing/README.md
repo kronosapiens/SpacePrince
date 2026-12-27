@@ -36,7 +36,7 @@ Read the opening and one response.
 Can you sketch where everyone is and show what happens next?
 
 > The last boat before winter is waiting below your father’s lighthouse.
-> He still cuts the crusts off your sandwiches.
+> He packs you a lunch and still cuts the crusts off your sandwiches.
 
 - Give your father your place on the boat.
 
@@ -86,6 +86,16 @@ Even a wonder as large as the moon can matter for a very small reason.
 The reader knows what singing will do and why someone wants the moon to stay up.
 How the moon came to listen can stay a mystery.
 Use wonders sparingly, where they change what someone wants or what the Prince can do.
+
+Sometimes the reader can decide whether anything magical happened at all.
+
+> Halfway across the desert, you go to wake your friend.
+> They’re dreaming of the sea, and you feel a wave break across your toes.
+
+- Take off your sandals for the next one.
+
+“You feel” leaves room for a daydream.
+Taking off your sandals makes sense either way.
 
 ## What the Prince might want
 
