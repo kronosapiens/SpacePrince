@@ -36,9 +36,9 @@ it("draws two distinct responses from the whole pool, with Joy independent of th
 it("shifts Home between free and costly responses, counting a shared cost only once", () => {
   const { row, ctx } = visit(4, "Moon", "Mercury");
   ctx.occupants = [{ planet: "Moon", dignity: "Exaltation" }];
-  expect(responseWeights(row, ctx)).toEqual({ A: 14, B: 6, C: 14, D: 14, E: 6, F: 14 });
+  expect(responseWeights(row, ctx)).toEqual({ A: 84, B: 36, C: 84, D: 84, E: 36, F: 84 });
   ctx.occupants = [{ planet: "Moon", dignity: "Fall" }];
-  expect(responseWeights(row, ctx)).toEqual({ A: 6, B: 14, C: 6, D: 6, E: 14, F: 6 });
+  expect(responseWeights(row, ctx)).toEqual({ A: 36, B: 84, C: 36, D: 36, E: 84, F: 36 });
 });
 
 it.each([
@@ -56,10 +56,10 @@ it.each([
 });
 
 it.each([
-  { house: 2, weights: { A: 162, B: 79, C: 79, D: 162, E: 119, F: 119 } },
-  { house: 6, weights: { A: 162, B: 162, C: 79, D: 79, E: 119, F: 119 } },
-  { house: 8, weights: { A: 162, B: 79, C: 79, D: 162, E: 119, F: 119 } },
-  { house: 12, weights: { A: 162, B: 79, C: 79, D: 79, E: 119, F: 79 } },
+  { house: 2, weights: { A: 84, B: 36, C: 36, D: 84, E: 60, F: 60 } },
+  { house: 6, weights: { A: 84, B: 84, C: 36, D: 36, E: 60, F: 60 } },
+  { house: 8, weights: { A: 84, B: 36, C: 36, D: 84, E: 60, F: 60 } },
+  { house: 12, weights: { A: 84, B: 36, C: 36, D: 36, E: 60, F: 36 } },
 ])("house $house weights losses, exchanges and free choices by the terms of each offer", ({ house, weights }) => {
   const { row, ctx } = visit(house, "Moon");
   expect(responseWeights(row, ctx)).toEqual(weights);
@@ -70,7 +70,7 @@ it("uses the combined dignity of lit and dark occupants for both draws at Labor"
   setHealth("Venus", 0);
   ctx.occupants = [{ planet: "Mercury", dignity: "Detriment" }, { planet: "Venus", dignity: "Exaltation" }];
   expect(draw(0.6)).toEqual(["E", "C"]);
-  expect(responseWeights(row, ctx)).toEqual({ A: 131, B: 131, C: 85, D: 85, E: 144, F: 144 });
+  expect(responseWeights(row, ctx)).toEqual({ A: 72, B: 72, C: 36, D: 36, E: 72, F: 72 });
 });
 
 it("lists the payer before the recipient at Labor and needs no planet to spend Light", () => {

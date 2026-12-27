@@ -120,17 +120,18 @@ An empty house has `d = 0`.
 
 | Exaltation | Domicile | Neutral | Detriment | Fall |
 | --- | --- | --- | --- | --- |
-| +2 | +1 | 0 | −1 | −2 |
+| +24 | +12 | 0 | −12 | −24 |
 
 Each [draw](../../client/src/game/house-draw.ts) gives a remaining response a chance proportional to its weight.
 Count each response once, regardless of how many selections qualify or how many planets pay.
 Dignity leaves the terms unchanged.
+A response starts at 60, a sixth of the circle of 360, and every weight is a multiple of 12.
 
 | Group | Weights |
 | --- | --- |
-| Angular | Free `10 + 2d`, paid `10 − 2d` |
-| Favorable | First draw uniform, then `10 + 2d` if exactly one of the pair restores Health and `10 − 2d` otherwise |
-| Averse | Free `119 + 25d`, exchange `79 + 6d`, pure loss `162 − 31d` |
+| Angular | Free `60 + d`, paid `60 − d` |
+| Favorable | First draw uniform, then `60 + d` if exactly one of the pair restores Health and `60 − d` otherwise |
+| Averse | Free `60 + d`, exchange `36`, pure loss `84 − d` |
 
 Free responses include **No change**.
 An exchange has a cost and a benefit.

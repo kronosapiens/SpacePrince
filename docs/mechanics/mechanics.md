@@ -9,7 +9,7 @@ Stat divisions in relational encounters produce whole numbers without rounding.
 Effective stats are multiples of `12` — the smallest number every aspect fraction (§9) divides — so halves, thirds, quarters, and sixths of any stat are integers.
 Constitution (maximum Health) is a multiple of `12` (§10).
 Fortune uses the full circle of 360 (§11.3).
-Each 12 points of Fortune adds 2 chances in 60.
+Each 12 points of Fortune adds 12 chances in 360, or 1 in 30.
 Lattice membership is an invariant: never introduce a buff, multiplier, or knob that steps off it.
 Exempt from the lattice: the planet-unlock schedule (`2^i` — temporal pacing, not an operand), the seven planets themselves, and economy numbers (Light totals, the Light a house option expends) — sums, never divided.
 

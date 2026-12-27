@@ -26,7 +26,7 @@ Each Prince keeps the same house signs and rulers across runs.
 
 With Aquarius rising, Cancer falls on VI (Labor).
 The Moon rules the scene and Mars can grant Joy.
-An unlocked Jupiter in Cancer adds two to the dignity sum through exaltation.
+An unlocked Jupiter in Cancer adds 24 to the dignity sum through exaltation.
 
 ## 3. What the run supplies
 

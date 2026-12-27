@@ -76,7 +76,8 @@ export function eligibleResponses(house: HouseOffers, ctx: NarrativeContext) {
   return { responses, joy };
 }
 
-const DIGNITY = { Exaltation: 2, Domicile: 1, Neutral: 0, Detriment: -1, Fall: -2 };
+// On the 12-lattice: a response starts at 60, a sixth of 360, and each step of dignity moves it by 12.
+const DIGNITY = { Exaltation: 24, Domicile: 12, Neutral: 0, Detriment: -12, Fall: -24 };
 
 export function responseWeights(house: HouseOffers, ctx: NarrativeContext, first?: Response) {
   const weights: Partial<Record<Response, number>> = {};
@@ -85,21 +86,20 @@ export function responseWeights(house: HouseOffers, ctx: NarrativeContext, first
     if (!first) return weights;
     const restores = (id: Response) => house.offers[id].planets.some((p) => p.restore);
     const firstRestores = restores(first);
-    for (const id of RESPONSES) weights[id] = restores(id) === firstRestores ? 10 - 2 * dignity : 10 + 2 * dignity;
+    for (const id of RESPONSES) weights[id] = restores(id) === firstRestores ? 60 - dignity : 60 + dignity;
     return weights;
   }
   const angular = house.group === "angular";
   // With all six Labor responses eligible and zero combined dignity,
-  // about 60% of pairs include a free option and 13% contain two pure losses.
-  const free = angular ? 10 + 2 * dignity : 119 + 25 * dignity;
-  const exchange = angular ? 10 - 2 * dignity : 79 + 6 * dignity;
+  // about 61% of pairs include a free option and 14% contain two pure losses.
+  const exchange = angular ? 60 - dignity : 36;
   for (const id of RESPONSES) {
     const { lightCost, planets } = house.offers[id];
     const cost = lightCost || planets.some((p) => p.healthCost || p.damageCost || p.earnedConstitutionCost);
-    if (!cost) weights[id] = free;
+    if (!cost) weights[id] = 60 + dignity;
     else if (angular || planets.some((p) => p.restore || p.constitution || p.healing || p.damage || p.fortune)) {
       weights[id] = exchange;
-    } else weights[id] = 162 - 31 * dignity;
+    } else weights[id] = 84 - dignity;
   }
   return weights;
 }
