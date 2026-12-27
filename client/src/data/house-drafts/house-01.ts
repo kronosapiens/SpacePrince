@@ -1,0 +1,148 @@
+import type { DraftScenes } from "./scenes";
+
+export const HOUSE_01_SCENES: DraftScenes = {
+  Aries: {
+    text: "You step outside to meet the children next door. A snowball hits you square in the face.",
+    lines: {
+      A: "Stand your ground for the next one.",
+      B: "Climb the fence and bury them in snow.",
+      C: "Warm each child’s hands inside your coat.",
+      D: "Build a fort big enough to stand up in.",
+      E: "Rub the snow out of your eyes.",
+      F: "Fire one back.",
+      joy: "Fall over very slowly.",
+    },
+  },
+  Taurus: {
+    text: "Someone you’ve been admiring asks if you can sing. The whole picnic goes quiet, down to the lambs in the grass.",
+    lines: {
+      A: "Sing a whole verse in one breath.",
+      B: "Sing so loud the whole flock runs for the hills.",
+      C: "Sing until even the sore feet dance.",
+      D: "Take their hand and hum till sundown.",
+      E: "Sing a restless lamb to sleep.",
+      F: "Startle a lamb with a high note.",
+      joy: "Answer in the voice of a lamb.",
+    },
+  },
+  Gemini: {
+    text: "By the light of a candle your little brother makes a rabbit’s shadow on the wall. The rabbit limps up to you.",
+    lines: {
+      A: "Make a sturdy little burrow with your hands.",
+      B: "Give it a wolf to outrun all the way around the room.",
+      C: "Hold two fingers to its paw like a splint till it heals.",
+      D: "Make a horse and carry it over a mountain.",
+      E: "Kiss its paw better.",
+      F: "Snap at its tail.",
+      joy: "Wiggle your nose.",
+    },
+  },
+  Cancer: {
+    text: "The first time you hold your baby sister, she grabs your nose with both hands. Your mother takes a step back.",
+    lines: {
+      A: "Keep a straight face.",
+      B: "Lift her high and roar till you’re out of breath.",
+      C: "Walk her to sleep even as your arms start to ache.",
+      D: "Carry her around the garden without once changing arms.",
+      E: "Kiss the tips of her fingers.",
+      F: "Blow a raspberry into her palms.",
+      joy: "Make your nose squeak.",
+    },
+  },
+  Leo: {
+    text: "You haven’t seen each other since the breakup. As you arrive at a friend’s wedding, your ex stands on tiptoe to see over the crowd.",
+    lines: {
+      A: "Hold their gaze.",
+      B: "Make a toast they’ll hear three streets away.",
+      C: "Work your way through the crowd to ask how they’ve been.",
+      D: "Stay to stack every last chair.",
+      E: "Give them a smile.",
+      F: "Turn your back on them.",
+      joy: "Stand on tiptoe too.",
+    },
+  },
+  Virgo: {
+    text: "At dinner with your new neighbors you catch your sleeve on a nail in your chair. In the sudden hush you can hear every thread give way.",
+    lines: {
+      A: "Sit very still for the rest of the meal.",
+      B: "Wrestle the nail out with your bare hands.",
+      C: "Spend the evening making sure nobody else gets snagged.",
+      D: "Reinforce every seam in your shirt before dessert.",
+      E: "Smooth the loose threads down.",
+      F: "Rip the sleeve off with a flourish.",
+      joy: "Ask the nail to let go.",
+    },
+  },
+  Libra: {
+    text: "You sit on one end of a seesaw and a stranger sits on the other. Your toes just brush the grass.",
+    lines: {
+      A: "Hold the plank level.",
+      B: "Throw your weight down and launch them into the trees.",
+      C: "Crawl across the plank to steady them.",
+      D: "Keep the seesaw going until your legs ache.",
+      E: "Ease them down to the grass.",
+      F: "Kick a clod of earth into the air.",
+      joy: "Introduce yourself each time you come up.",
+    },
+  },
+  Scorpio: {
+    text: "A stranger offers to read your palm. “Pick a mark and I’ll tell you how you got it.”",
+    lines: {
+      A: "Show the callus from rowing.",
+      B: "Show the glass still under your skin from breaking a window.",
+      C: "Show the raw burns from pulling a friend out of a fire.",
+      D: "Show where the rope cut deep on your longest climb.",
+      E: "Show the cut you stitched yourself.",
+      F: "Show the blister from swinging a bat.",
+      joy: "Turn their hand over and tell them a story.",
+    },
+  },
+  Sagittarius: {
+    text: "You’re the first visitor from another world these children have ever met. They’d like to see you fly.",
+    lines: {
+      A: "Balance on one leg with your arms out.",
+      B: "Punch a hole through a thundercloud.",
+      C: "Fly each child home in your arms.",
+      D: "Circle their world without touching down.",
+      E: "Flap your arms to cool them off.",
+      F: "Take a running leap over their heads.",
+      joy: "Ask one of them to show you how.",
+    },
+  },
+  Capricorn: {
+    text: "Every year your father marks your height on the kitchen doorframe. This year he hands you the pencil and stands with his back to the wall.",
+    lines: {
+      A: "Stand as tall as you can beside him.",
+      B: "Cut a notch in the frame deep enough to last forever.",
+      C: "Trace every fading mark in his handwriting.",
+      D: "Lift him until he’s taller than you again.",
+      E: "Give him an extra inch.",
+      F: "Draw the line an inch too low.",
+      joy: "Mark the height of his smile.",
+    },
+  },
+  Aquarius: {
+    text: "Everyone on this little moon skates to get around. Children race past as you step onto the ice in your boots.",
+    lines: {
+      A: "Find your balance on one foot.",
+      B: "Charge through the crowd on the heels of your boots.",
+      C: "Carry the smallest skater all the way home.",
+      D: "Walk around the moon on the tips of your toes.",
+      E: "Rub some warmth back into your toes.",
+      F: "Kick up a spray of ice.",
+      joy: "Slide past everyone on your seat.",
+    },
+  },
+  Pisces: {
+    text: "Your reflection has been trying to catch your eye all morning. You bend over a pool and see a tear slip down its cheek.",
+    lines: {
+      A: "Hold its gaze.",
+      B: "Dive straight through it to the bottom.",
+      C: "Wade in and hold your reflection until the crying stops.",
+      D: "Kneel at the water’s edge till the stars come out.",
+      E: "Wipe the tear away.",
+      F: "Slap the water and scatter it.",
+      joy: "Make the face that always gets you laughing.",
+    },
+  },
+};

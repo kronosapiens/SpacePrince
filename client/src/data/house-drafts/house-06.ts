@@ -1,0 +1,148 @@
+import type { DraftScenes } from "./scenes";
+
+export const HOUSE_06_SCENES: DraftScenes = {
+  Aries: {
+    text: "You find your neighbor digging holes for the new fruit trees. The dog is already filling them in.",
+    lines: {
+      A: "Dig the next hole.",
+      B: "Give the dog your lunch to bury.",
+      C: "Break up the rocky ground for a whole row.",
+      D: "Take the shovel and send your neighbor to the shade.",
+      E: "Stretch out on the warm dirt.",
+      F: "Leave them to it.",
+      joy: "Race the dog down the row, dirt flying.",
+    },
+  },
+  Taurus: {
+    text: "You’re helping a friend stuff pillows with feathers. You’ve finished three and they’re still testing the first one.",
+    lines: {
+      A: "Fill another pillow.",
+      B: "Give up your softest shirt for a pillowcase.",
+      C: "Stay up until the last seam is sewn.",
+      D: "Finish your friend’s share while they sleep.",
+      E: "Test the second one.",
+      F: "Watch a feather float to the floor.",
+      joy: "Start a pillow fight.",
+    },
+  },
+  Gemini: {
+    text: "You stop to help two kids haul a fallen tree off the path. One is pulling and the other is sitting on it, explaining how.",
+    lines: {
+      A: "Drag a branch off the path.",
+      B: "Give up your belt for a pulling strap.",
+      C: "Cut the tree into logs and roll them away.",
+      D: "Take the tired kid’s place at the front.",
+      E: "Sit down for the rest of the lesson.",
+      F: "Ask to see a demonstration.",
+      joy: "Challenge the expert to a tug of war.",
+    },
+  },
+  Cancer: {
+    text: "You’ve been hanging wet blankets out with the children all morning. From a fort made of the first two to dry, they call, “We saved you a place!”",
+    lines: {
+      A: "Carry another armful to the line.",
+      B: "Blow a warm wind down the line.",
+      C: "Wring out the heaviest blankets by hand.",
+      D: "Hang the rest yourself so the children can play.",
+      E: "Crawl in beside them.",
+      F: "Leave the blankets to the wind.",
+      joy: "Challenge the children to a blanket-wringing contest.",
+    },
+  },
+  Leo: {
+    text: "Your best friend is about to go onstage dressed as the sun. Half the rays have fallen off and the other half are poking them in the eye.",
+    lines: {
+      A: "Crawl around backstage gathering rays.",
+      B: "Tie the rays back with your only hair ribbon.",
+      C: "Race to sew every ray back on before the curtain goes up.",
+      D: "Take off the whole thing and rub their shoulders.",
+      E: "Put your feet up in the front row.",
+      F: "Wait for the curtain to go up.",
+      joy: "Burst onstage as a solar flare.",
+    },
+  },
+  Virgo: {
+    text: "You and your little brother have a mountain of nuts to shell for the cake. He’s sorting them into three piles by size and a fourth by how much they look like you.",
+    lines: {
+      A: "Crack a handful of nuts.",
+      B: "Give up your slice to get him cracking.",
+      C: "Shell every last nut and grind them into flour.",
+      D: "Take over the sorting so he can go out to play.",
+      E: "Eat a few of your doubles.",
+      F: "Leave the sorting to him.",
+      joy: "Crack two nuts at once and give him your best grin.",
+    },
+  },
+  Libra: {
+    text: "You wash and they dry, the last two awake after the party. With three plates to go they ask you to tell that story again.",
+    lines: {
+      A: "Tell the short version as you wash the last plates.",
+      B: "Give them the part you left out the first time.",
+      C: "Scrub every pot in the kitchen while you tell it.",
+      D: "Take the towel and send them to sit down.",
+      E: "Lean against them for a minute.",
+      F: "Leave the plates to soak.",
+      joy: "Give the story an ending that makes them drop a plate.",
+    },
+  },
+  Scorpio: {
+    text: "Your parents come home in an hour. You and your cousin are on your knees trying to get the last of the party out of the white rug.",
+    lines: {
+      A: "Scrub at the worst spot.",
+      B: "Cut up your favorite shirt for rags.",
+      C: "Haul the rug outside and wash it from end to end.",
+      D: "Scrub alone and let your cousin catch up on sleep.",
+      E: "Lie back on the clean half.",
+      F: "Turn the rug over.",
+      joy: "Tie brushes to your feet and dance last night’s dance.",
+    },
+  },
+  Sagittarius: {
+    text: "You offered to help a friend move. At the top of six flights of stairs, you get your first look at the piano.",
+    lines: {
+      A: "Carry down the bench.",
+      B: "Wrap the piano in your good blanket.",
+      C: "Take the heavy end all the way down.",
+      D: "Carry your friend’s boxes while they play one last song.",
+      E: "Put your feet up on the bench.",
+      F: "Measure the doorway.",
+      joy: "Bang out a march for the trip downstairs.",
+    },
+  },
+  Capricorn: {
+    text: "Every morning you and a neighbor walk the fence looking for gaps. Today the goats follow you along the wrong side.",
+    lines: {
+      A: "Chase the nearest goat.",
+      B: "Lure them back with your breakfast.",
+      C: "Walk the whole fence twice, tightening every wire.",
+      D: "Take the long stretch and send your neighbor home for coffee.",
+      E: "Stop in the grass with the goats.",
+      F: "Let them finish their walk.",
+      joy: "Challenge the goats to a jumping contest.",
+    },
+  },
+  Aquarius: {
+    text: "The paths between the stars are tangled like shoelaces. As you pull at the first knot, the same tired traveler passes you for the fourth time.",
+    lines: {
+      A: "Work a loop free.",
+      B: "Pull a thread from your coat to mark the way.",
+      C: "Untangle the long way home, knot by knot.",
+      D: "Carry the traveler past the knot.",
+      E: "Swing in a loose loop.",
+      F: "Let go of the paths.",
+      joy: "Snap the knot with one good kick.",
+    },
+  },
+  Pisces: {
+    text: "You’re helping a stranger mend a fishing net on the beach. A little seal has been following your hands from the other side.",
+    lines: {
+      A: "Close up a few holes.",
+      B: "Slip the seal a fish from your bag.",
+      C: "Reweave a whole section of the net by hand.",
+      D: "Take the stranger’s end and give their fingers a rest.",
+      E: "Let the waves wash over your feet.",
+      F: "Wave goodbye through the net.",
+      joy: "Slap the water and see who can splash harder.",
+    },
+  },
+};

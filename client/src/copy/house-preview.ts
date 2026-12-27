@@ -7,6 +7,7 @@ export const HOUSE_PREVIEW = {
   playDraft: "Play with draft houses ↗",
   exitDraft: "Draft houses · Back to game ↗",
   draftSeed: (seed: number) => `Draft · seed ${seed}`,
+  sign: "House sign",
   startingLight: "Starting Light",
   light: EXCHANGE.light,
   healthy: "Healthy",

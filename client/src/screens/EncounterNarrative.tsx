@@ -22,10 +22,10 @@ import { EXCHANGE, exchangeAside, exchangePrompt } from "@/copy/exchange";
 import { DRAFT_ENDS_RUN, draftAside, draftPrompt } from "@/copy/draft-exchange";
 import { remainingResolve } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
-import { houseRuler, runChart } from "@/game/chart";
+import { houseRuler, houseSign, runChart } from "@/game/chart";
 import { useActivePlanet } from "@/state/ActivePlanetContext";
 import { HOUSES } from "@/data/houses";
-import { HOUSE_DRAFTS } from "@/data/house-drafts";
+import { DRAFT_SCENES } from "@/data/house-drafts/scenes";
 import { draftVisit } from "@/data/house-drafts/resolve";
 import { getScenario } from "@/data/narrative-scenarios";
 import { playCombust, playStrike, playUISound, setTheme } from "@/audio/engine";
@@ -81,15 +81,15 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
   const { ctx, text, intro, rows, exchange } = useMemo(() => {
     const ctx = narrativeContext(prince, offeredRun, encounter.house, devUnlockAll);
     if (draft) {
-      const { example } = HOUSE_DRAFTS.find((d) => d.house === encounter.house)!;
+      const { text, lines } = DRAFT_SCENES[encounter.house - 1]![houseSign(prince.chart, encounter.house)];
       const visit = draftVisit(offeredRun, prince, ctx);
       // Reloading after commitment has no arrival state. Let the advance timer clear the scene.
-      if (!visit) return { ctx, text: example.text, intro: "", rows: [] };
+      if (!visit) return { ctx, text, intro: "", rows: [] };
       return {
-        ctx, text: example.text,
+        ctx, text,
         intro: draftPrompt(undefined, {}),
         rows: visit.options.map(({ id, offer, selections }) => ({
-          id, selections, line: id === "leave" ? EXCHANGE.leave : example.lines[id],
+          id, selections, line: id === "leave" ? EXCHANGE.leave : lines[id],
           prompt: (s: Selection) => draftPrompt(offer, s),
           aside: (s: Selection, health: Partial<Record<PlanetName, number>>) =>
             draftAside(offer, s, id === "joy" ? ctx.joyPlanet : null, health),

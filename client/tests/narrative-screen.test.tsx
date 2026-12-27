@@ -1,13 +1,16 @@
 import { PlayerChartLayout } from "@/components/PlayerChartLayout";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EncounterNarrativeScreen } from "@/screens/EncounterNarrative";
+import HousePreview from "@/screens/HousePreview";
 import { beginNarrativeEncounter } from "@/game/encounter";
 import { beginRun } from "@/game/run";
 import { PLANETS, SIGNS } from "@/game/data";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { NARRATIVE_SCENARIOS } from "@/data/narrative-scenarios";
+import { HOUSE_03_SCENES } from "@/data/house-drafts/house-03";
 import { draftVisit } from "@/data/house-drafts/resolve";
 import { DRAFT_ENDS_RUN } from "@/copy/draft-exchange";
 import { houseSign } from "@/game/chart";
@@ -250,6 +253,32 @@ describe("draft house previews", () => {
     const row = (id: string) => `[data-guide="option-${draft.options.findIndex(o => o.id === id) + 1}"]`;
     return { ...screen, row, resolve: draft.resolve };
   }
+
+  it("shows the opening and drawn responses for the natal house sign", () => {
+    const { prince, row } = visit(3);
+    const { text, lines } = HOUSE_03_SCENES[houseSign(prince.chart, 3)];
+    expect(element('[data-guide="narrative-text"]').textContent).toBe(text);
+    expect(element(`${row("D")} .option-text`).firstChild?.textContent).toBe(lines.D);
+    expect(element(`${row("joy")} .option-text`).firstChild?.textContent).toBe(lines.joy);
+  });
+
+  it("starts the gallery at the requested sign and clears the choice when the sign changes", () => {
+    act(() => root.render(
+      <MemoryRouter initialEntries={["/gallery/houses?draft&house=3&sign=Cancer"]}>
+        <HousePreview />
+      </MemoryRouter>,
+    ));
+    expect(element('[data-guide="narrative-text"]').textContent).toBe(HOUSE_03_SCENES.Cancer.text);
+    click('[data-guide="option-1"]');
+    expect(element(".option.is-selected")).toBeTruthy();
+    const sign = element('[aria-label="House sign"]') as HTMLSelectElement;
+    act(() => {
+      sign.value = "Aries";
+      sign.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(element('[data-guide="narrative-text"]').textContent).toBe(HOUSE_03_SCENES.Aries.text);
+    expect(document.querySelector(".option.is-selected")).toBeNull();
+  });
 
   it("asks for a student before the teacher and keeps the extra Joy lesson separate", () => {
     const { row, resolve, onCommit } = visit(3);

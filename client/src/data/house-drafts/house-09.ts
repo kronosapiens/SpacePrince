@@ -1,0 +1,148 @@
+import type { DraftScenes } from "./scenes";
+
+export const HOUSE_09_SCENES: DraftScenes = {
+  Aries: {
+    text: "At the end of your journey everyone leaps the spring fire. You land in the ashes beside a very old traveler who offers to teach you.",
+    lines: {
+      A: "Warm your hands together.",
+      B: "Lie back on the cool grass.",
+      C: "Help the last jumper out of the ashes.",
+      D: "Practice landing on steady feet.",
+      E: "Learn to soothe a singed heel.",
+      F: "Try the running start that clears the highest flames.",
+      joy: "Jump hand in hand with your teacher.",
+    },
+  },
+  Taurus: {
+    text: "You’ve crossed half the sky for another taste of the bread your mother learned to bake here. Her old teacher hands you the flour.",
+    lines: {
+      A: "Share the first warm loaf.",
+      B: "Eat till you can’t move.",
+      C: "Send a loaf back across the sky to your mother.",
+      D: "Practice kneading without tiring your wrists.",
+      E: "Learn to coax a flat loaf into rising again.",
+      F: "Punch the dough down with a single blow.",
+      joy: "Ask what your mother did with the leftover dough.",
+    },
+  },
+  Gemini: {
+    text: "Here the same word means both “welcome” and “get out,” depending on which way you tip your head. You’ve had a hard morning.",
+    lines: {
+      A: "Laugh it off with the next person you meet.",
+      B: "Get back into bed.",
+      C: "Wave the guest you sent away back inside.",
+      D: "Practice keeping your head perfectly still.",
+      E: "Learn the nod that gets you forgiven.",
+      F: "Try the tilt that empties a room.",
+      joy: "Say it standing on your head.",
+    },
+  },
+  Cancer: {
+    text: "In the fog on your grandmother’s island, everyone finds their way back to shore by ear. Your cousin stops rowing and all you hear is waves.",
+    lines: {
+      A: "Split the last orange with your cousin.",
+      B: "Let yourself be rowed back to shore.",
+      C: "Take the oars and give your cousin a rest.",
+      D: "Row with your eyes shut, keeping time with the waves.",
+      E: "Learn the sound of a sheltered cove.",
+      F: "Practice driving the bow through a breaking wave.",
+      joy: "Close your eyes and listen for your grandmother.",
+    },
+  },
+  Leo: {
+    text: "You’ve come all this way to see the eclipse and the trees are in the way. A stranger at the back of the crowd points to a hundred little suns on the ground.",
+    lines: {
+      A: "Count the little suns together.",
+      B: "Stretch out on the cool grass.",
+      C: "Call back the people who’ve given up.",
+      D: "Follow one little sun all the way across the grass.",
+      E: "Catch a little sun on a leaf for the smallest child.",
+      F: "Poke a hole in a leaf to make one more sun.",
+      joy: "Let the little suns turn to crescents on your arms.",
+    },
+  },
+  Virgo: {
+    text: "An old traveler tells you the name of every flower on the mountain. By the time you reach the top you remember one.",
+    lines: {
+      A: "Rest among the flowers together.",
+      B: "Lie down in the sweet grass and sleep.",
+      C: "Bring your guide a hatful of cold water.",
+      D: "Memorize the names of the flowers that survive the winter.",
+      E: "Ask which petals bring a fever down.",
+      F: "Dig for the roots that split the rocks.",
+      joy: "Find the one flower you know and call it by name.",
+    },
+  },
+  Libra: {
+    text: "Your first night abroad, two brothers want you to decide who gets the last slice of pie. Each makes an excellent case for the other.",
+    lines: {
+      A: "Split the slice between them.",
+      B: "Eat it yourself.",
+      C: "Give it to the one whose stomach growls.",
+      D: "Try standing your ground as politely as they do.",
+      E: "Learn to turn an argument into a compliment.",
+      F: "Practice getting in the last word.",
+      joy: "Ask for the recipe.",
+    },
+  },
+  Scorpio: {
+    text: "You’ve come to see the black lake at the bottom of a cave. At the first bend a child slips a hand into yours and blows out your candle.",
+    lines: {
+      A: "Sit down together till your eyes adjust.",
+      B: "Let the child lead you to the lake.",
+      C: "Light the way back for anyone afraid of the dark.",
+      D: "Feel your way along the wall without stopping.",
+      E: "Learn to steady someone in the dark.",
+      F: "Practice throwing your voice clear across the lake.",
+      joy: "Tell the child what you can see with your eyes closed.",
+    },
+  },
+  Sagittarius: {
+    text: "You’ve come a thousand miles to ride in the great race. At the starting line your horse lies down.",
+    lines: {
+      A: "Share an apple with your horse.",
+      B: "Stretch out in the grass beside her.",
+      C: "Bring her a bucket of cool water.",
+      D: "Train to run the course on foot.",
+      E: "Learn to ease a cramp in a hind leg.",
+      F: "Try the whistle that sends the other horses galloping.",
+      joy: "Watch the race from between her ears.",
+    },
+  },
+  Capricorn: {
+    text: "You reach the foot of the mountain everyone dreams of climbing. A goat watches you slide back down the first few feet.",
+    lines: {
+      A: "Share your lunch with the goat.",
+      B: "Follow the goat to a sheltered place to sleep.",
+      C: "Pour the goat a drink into your cupped hands.",
+      D: "Match the goat’s steady pace on the steepest slope.",
+      E: "Ask the goat how to tend a bruised hoof.",
+      F: "Practice kicking loose stones out of the way.",
+      joy: "Tell the goat, “I’ll see you at the top.”",
+    },
+  },
+  Aquarius: {
+    text: "At the lake where travelers come to bathe in winter, an old couple is chatting in a hole in the ice. You’ve managed one foot.",
+    lines: {
+      A: "Trade stories with the old couple from the edge.",
+      B: "Wrap yourself in a thick towel.",
+      C: "Help the colder of the two climb out.",
+      D: "Learn to slow your breathing in the cold.",
+      E: "Practice rubbing the sting out of frozen fingers.",
+      F: "Break the ice with your heel to make more room.",
+      joy: "Put the other foot in and ask how they met.",
+    },
+  },
+  Pisces: {
+    text: "On your lover’s world the dead come back in dreams. You’ve been trying to fall asleep since you got here.",
+    lines: {
+      A: "Share a pot of tea with another sleepless visitor.",
+      B: "Let someone sing you to sleep.",
+      C: "Sing the stranger in the next bed a lullaby.",
+      D: "Learn to hold a face in your mind till dawn.",
+      E: "Practice saying the words you came to say.",
+      F: "Rehearse the argument you never finished.",
+      joy: "Leave the other half of the bed free.",
+    },
+  },
+};

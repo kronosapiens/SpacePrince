@@ -1,0 +1,148 @@
+import type { DraftScenes } from "./scenes";
+
+export const HOUSE_03_SCENES: DraftScenes = {
+  Aries: {
+    text: "It’s your neighbor’s first game of hide-and-seek. He counts to ten so fast you’re still standing in front of him when he opens his eyes.",
+    lines: {
+      A: "Declare him the winner.",
+      B: "Cram into the same hiding place for the next round.",
+      C: "Call the others out of hiding for a break.",
+      D: "Show him how to fit a whole breath between the numbers.",
+      E: "Teach him the call that means it’s safe to come out.",
+      F: "Show him how to flush everyone out with a roar.",
+      joy: "Cover each other’s eyes and count to ten together.",
+    },
+  },
+  Taurus: {
+    text: "Your grandfather taps the ceiling below your kitchen with a broom when the cocoa’s ready. Today your son taps back with a spoon.",
+    lines: {
+      A: "Run downstairs for a mug of your own.",
+      B: "Help your son blow on his cocoa.",
+      C: "Tap the pipes to wake the neighbors for cocoa.",
+      D: "Teach him to keep a steady beat till the cocoa cools.",
+      E: "Teach him the taps for “Want some company?”",
+      F: "Show him how to rattle the dishes downstairs.",
+      joy: "Play a duet on the pots and pans for Grandpa.",
+    },
+  },
+  Gemini: {
+    text: "On the walk home your little sister learns to whistle through her teeth. “Now teach me one that means something,” she says.",
+    lines: {
+      A: "Whistle for a rest.",
+      B: "Trade calls all the way home.",
+      C: "Whistle the dogs out of their kennels.",
+      D: "Teach her to hold the note over the hill.",
+      E: "Teach her the call that brings a lost lamb home.",
+      F: "Teach her the one that scatters the crows.",
+      joy: "Whistle half your mother’s tune and let her finish it.",
+    },
+  },
+  Cancer: {
+    text: "Your aunts sit an arm’s length apart but have spoken only through your little cousin for a month. She’s begun making up the answers.",
+    lines: {
+      A: "Take over so your cousin can go play.",
+      B: "Duck under the table with her for a good laugh.",
+      C: "Tell each aunt the other misses her.",
+      D: "Help your cousin practice keeping a straight face.",
+      E: "Teach her an apology they’ll both believe.",
+      F: "Let her practice “Tell her yourself” on you.",
+      joy: "Ask her what she’d like to say for herself.",
+    },
+  },
+  Leo: {
+    text: "The children are putting on a play about you. The one playing you wants to know what to do if people laugh.",
+    lines: {
+      A: "Give your double a round of applause.",
+      B: "Take a bow together.",
+      C: "Get the shyest children laughing by playing yourself.",
+      D: "Show them how to stand still till the laughter dies down.",
+      E: "Teach them the smile that wins the crowd back.",
+      F: "Let them practice your most withering look.",
+      joy: "Ask them to teach you how you walk.",
+    },
+  },
+  Virgo: {
+    text: "You’re showing your neighbor how to read tracks in the garden. Two small pairs of bare feet have been to visit her strawberries.",
+    lines: {
+      A: "Lie back in the grass and let her lead the search.",
+      B: "Split the biggest berry with her.",
+      C: "Call the two in hiding back for seconds.",
+      D: "Show her how to follow a trail across dry ground.",
+      E: "Show her how to tell if someone’s hurt a foot.",
+      F: "Teach her to catch a thief by taking a shortcut.",
+      joy: "Go barefoot together and add two more sets of tracks.",
+    },
+  },
+  Libra: {
+    text: "Halfway through another argument between your parents, your brother leans over. “How do you make them stop with just one eyebrow?”",
+    lines: {
+      A: "Raise it and enjoy the silence.",
+      B: "Hide your faces in each other’s shoulders.",
+      C: "Get your parents laughing again with both eyebrows.",
+      D: "Time how long your brother can keep one raised.",
+      E: "Show him the little lift that means “Are you all right?”",
+      F: "Teach him to cut a sentence short with a look.",
+      joy: "Practice in the mirror till neither of you can look serious.",
+    },
+  },
+  Scorpio: {
+    text: "Your friend wants help answering a letter from an old love. On the table between you are eleven ways to say hello.",
+    lines: {
+      A: "Take the pen and send your friend out for a walk.",
+      B: "Read all eleven aloud over tea.",
+      C: "Get the two of them talking again with “Come over.”",
+      D: "Show your friend how to say a little and wait for an answer.",
+      E: "Help them find the words for “I’m sorry.”",
+      F: "Teach them how to say goodbye in one line.",
+      joy: "Write each other the letters you wish you’d got.",
+    },
+  },
+  Sagittarius: {
+    text: "Your cousin’s arrows can reach the next world. You know because the neighbors keep bringing them back.",
+    lines: {
+      A: "Take the bow out of your cousin’s tired hands.",
+      B: "Share a cold drink with your cousin in the shade.",
+      C: "Invite the weary neighbors in for a meal.",
+      D: "Teach your cousin to hold a bow steady in the wind.",
+      E: "Show them how to tie on an apology.",
+      F: "Ask them to teach you to shoot that far.",
+      joy: "Work out a warning whistle with your cousin.",
+    },
+  },
+  Capricorn: {
+    text: "Your oldest friend taught you to ski on this hill. Now he’s learning to walk again, and he wants to start here.",
+    lines: {
+      A: "Carry him to the top.",
+      B: "Sit together in the sun halfway up.",
+      C: "Call your old skiing friends out to join him.",
+      D: "Help him find a pace he can keep all the way up.",
+      E: "Show him how to rub some warmth back into his knees.",
+      F: "Show him how to kick steps into the snow.",
+      joy: "Trade places and follow his footprints for a while.",
+    },
+  },
+  Aquarius: {
+    text: "The twins next door have been in bed all week. An empty basket slides down the line between their window and yours.",
+    lines: {
+      A: "Send up your favorite book for a long afternoon in bed.",
+      B: "Trade a slice of cake for a joke.",
+      C: "Haul the basket back up with two bowls of hot soup.",
+      D: "Teach them a knot that will hold a heavier load.",
+      E: "Teach them how to ask for a hug with one tug.",
+      F: "Show them how to turn the line into a slingshot.",
+      joy: "Send up the first page of a story and a pencil.",
+    },
+  },
+  Pisces: {
+    text: "At the pond your friend tries out the first word you’ve taught them in the language of fish. “Water,” they tell a trout.",
+    lines: {
+      A: "Ask the trout where to find a cool place to swim.",
+      B: "Dangle your feet beside your friend’s.",
+      C: "Call the fish up from the mud for breakfast.",
+      D: "Show your friend how to hold a bubble of air in each cheek.",
+      E: "Teach them to say, “Swim with me.”",
+      F: "Teach them to say, “You swim like a stone.”",
+      joy: "Put your ears underwater and listen for the reply.",
+    },
+  },
+};

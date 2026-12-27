@@ -1,5 +1,3 @@
-import type { SignName } from "@/game/types";
-
 export type Response = "A" | "B" | "C" | "D" | "E" | "F";
 
 export interface PlanetEffect {
@@ -37,16 +35,11 @@ export interface HouseDraft {
   offers: Record<Response, Offer>;
   /** Extra response when the house's joy planet is unlocked and at full Health. */
   joy?: Offer;
-  example: {
-    sign: SignName;
-    text: string;
-    lines: Record<Response, string> & { joy?: string };
-  };
 }
 
 /** Proposed choices for #111. Live encounters still use house-offers.ts. */
 export const HOUSE_DRAFTS: HouseDraft[] = [
-  { // IV · Home — provide for one or two
+  { // IV · Home
     house: 4,
     group: "angular",
     offers: {
@@ -60,20 +53,8 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       ] },
       F: { planets: [{ target: "unlocked", restore: 12 }, { target: "lit", constitution: 12 }] },
     },
-    example: {
-      sign: "Cancer",
-      text: "Your grandmother’s blanket has come to you full of holes. A cousin remembers curling up under it with you to listen to the rain.",
-      lines: {
-        A: "Curl up under it, holes and all.",
-        B: "Spend the night quilting it into a winter coat.",
-        C: "Make yourself a shawl and wear it home.",
-        D: "Pull the blanket over both of you.",
-        E: "Cut it in two and each mend a half.",
-        F: "Tuck it around your sleeping cousin. Keep a square for your coat.",
-      },
-    },
   },
-  { // VI · Labor — undertake the work or find relief
+  { // VI · Labor
     house: 6,
     group: "averse",
     offers: {
@@ -85,21 +66,8 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       F: { planets: [] },
     },
     joy: { planets: [{ target: "lit", restore: 12, damage: 12 }] },
-    example: {
-      sign: "Cancer",
-      text: "You and the children have been hanging wet blankets out all morning. They’ve made a fort with the first two to dry. “We saved you a place.”",
-      lines: {
-        A: "Carry another armful to the line.",
-        B: "Give the blankets a little of your own warmth.",
-        C: "Wring out the heaviest blankets by hand.",
-        D: "Take over for the child rubbing her wrists.",
-        E: "Crawl in beside them.",
-        F: "Leave the blankets to the wind.",
-        joy: "Challenge the children to see who can wring out the most blankets.",
-      },
-    },
   },
-  { // XI · Friendship — immediate help or a lasting lesson
+  { // XI · Friendship
     house: 11,
     group: "favorable",
     offers: {
@@ -111,21 +79,8 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       F: { planets: [{ target: "lit", damage: 12 }] },
     },
     joy: { planets: [{ target: "lit", fortune: 24 }] },
-    example: {
-      sign: "Cancer",
-      text: "You’re the last to swim back from the buoy. Your knees are shaking, and your friends have brought one towel and a great deal of advice.",
-      lines: {
-        A: "Wrap yourself in the towel.",
-        B: "Let them carry you up the beach.",
-        C: "Tuck the towel around the friend asleep on the sand.",
-        D: "Learn to float when you tire.",
-        E: "Learn to soothe a sting.",
-        F: "Learn the kick that breaks through a wave.",
-        joy: "Point to the island beyond the buoy. “Next summer?”",
-      },
-    },
   },
-  { // VII · Relationships — bear the cost or share it
+  { // VII · Relationships
     house: 7,
     group: "angular",
     offers: {
@@ -142,20 +97,8 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       ] },
       F: { planets: [{ target: "unlocked", restore: 12 }, { target: "unlocked", restore: 12 }] },
     },
-    example: {
-      sign: "Libra",
-      text: "Your oldest friend calls to you from across the river. “Why am I always the one who gets wet?”",
-      lines: {
-        A: "Wade all the way across.",
-        B: "Carry your friend back on your shoulders.",
-        C: "Sit down on your bank and listen.",
-        D: "Meet in the middle.",
-        E: "Race each other upstream.",
-        F: "Dangle your feet in the water and talk until dusk.",
-      },
-    },
   },
-  { // III · Communication — use a signal now or pass it on
+  { // III · Communication
     house: 3,
     group: "favorable",
     offers: {
@@ -167,21 +110,8 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       F: { planets: [{ target: "student", damage: 12 }] },
     },
     joy: { planets: [{ target: "student", healing: 12 }, { target: "teacher", healing: 12 }] },
-    example: {
-      sign: "Gemini",
-      text: "Your little sister has learnt to whistle through her teeth. “Now teach me one that means something,” she says.",
-      lines: {
-        A: "Whistle for a rest.",
-        B: "Trade calls all the way home.",
-        C: "Whistle the twins out of bed.",
-        D: "Teach her to hold the note over the hill.",
-        E: "Teach her the call that brings the dogs home.",
-        F: "Teach her the one that scatters the crows.",
-        joy: "Whistle the first half of your mother’s tune. Let your sister finish it.",
-      },
-    },
   },
-  { // XII · The Hidden — withdraw or stay in reach
+  { // XII · The Hidden
     house: 12,
     group: "averse",
     offers: {
@@ -193,21 +123,8 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       F: { planets: [{ target: "dark", restore: 24 }], lightCost: 24 },
     },
     joy: { planets: [{ target: "lit", constitution: 12 }] },
-    example: {
-      sign: "Cancer",
-      text: "You’re halfway across the causeway to a little island, and the tide is rising. On the lighthouse porch, the keeper has set out two chairs again.",
-      lines: {
-        A: "Wade back through the rising water.",
-        B: "Cross now and let the sea close behind you.",
-        C: "Take the keeper’s watch and send them ashore.",
-        D: "Teach the keeper to tie a bandage with one hand.",
-        E: "Turn back and wait on the shore for low tide.",
-        F: "Light the keeper’s way back to the mainland.",
-        joy: "Take the other chair.",
-      },
-    },
   },
-  { // I · Self — put on a show or draw them close
+  { // I · Self
     house: 1,
     group: "angular",
     offers: {
@@ -219,21 +136,8 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       F: { planets: [{ target: "lit", damage: 12 }] },
     },
     joy: { planets: [{ target: "lit", fortune: 12 }] },
-    example: {
-      sign: "Taurus",
-      text: "Someone you’ve been admiring asks if you can sing. The whole picnic goes quiet, down to the lambs in the grass.",
-      lines: {
-        A: "Sing a whole verse in one breath.",
-        B: "Sing every pear off the tree.",
-        C: "Sing until even the sore feet dance.",
-        D: "Take their hand and hum till sundown.",
-        E: "Sing a restless lamb to sleep.",
-        F: "Crack a walnut with a whisper.",
-        joy: "Answer in the voice of a lamb.",
-      },
-    },
   },
-  { // IX · Pilgrimage — accept help or learn what comes least easily
+  { // IX · Pilgrimage
     house: 9,
     group: "favorable",
     offers: {
@@ -245,21 +149,8 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       F: { planets: [{ target: "lowestStat", damage: 12 }] },
     },
     joy: { planets: [{ target: "lit", constitution: 12, restore: 12 }] },
-    example: {
-      sign: "Capricorn",
-      text: "You reach the foot of the mountain everyone dreams of climbing. A goat watches you slide back down the first few feet.",
-      lines: {
-        A: "Share your lunch with the goat.",
-        B: "Follow the goat to a sheltered place to sleep.",
-        C: "Send the goat back for the traveler who fell behind.",
-        D: "Learn to climb all day on a mouthful of grass.",
-        E: "Learn to tend a bruised hoof.",
-        F: "Learn to split the ice with a kick.",
-        joy: "Tell the goat, “I’ll see you at the top.”",
-      },
-    },
   },
-  { // VIII · Transformation — stake the tree or keep the bows
+  { // VIII · Transformation
     house: 8,
     group: "averse",
     offers: {
@@ -270,20 +161,8 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       E: { planets: [] },
       F: { planets: [{ target: "lit", damage: 12 }] },
     },
-    example: {
-      sign: "Sagittarius",
-      text: "Your friend has left you a bow just like yours. Outside their empty house the wind has bent the little pear tree to the ground.",
-      lines: {
-        A: "Hold the tree upright till dawn.",
-        B: "Unstring your bow and stake the tree with it.",
-        C: "Prop the tree up with your friend’s bow.",
-        D: "Still the wind till morning.",
-        E: "Leave the bows hanging side by side.",
-        F: "Sling your friend’s bow over your shoulder.",
-      },
-    },
   },
-  { // X · Achievement — preserve the ice tree or free the fountain
+  { // X · Achievement
     house: 10,
     group: "angular",
     offers: {
@@ -297,20 +176,8 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       E: { planets: [{ target: "leader", healthCost: 12, healing: 12 }, { target: "unlocked", healing: 12 }] },
       F: { planets: [{ target: "leader", healthCost: 12, damage: 12 }, { target: "unlocked", damage: 12 }] },
     },
-    example: {
-      sign: "Aquarius",
-      text: "The fountain you built has frozen into a single, splendid tree. The neighbors would like a drink.",
-      lines: {
-        A: "Carry water from the spring until the neighbors join in.",
-        B: "Snap off an icicle for each outstretched hand.",
-        C: "Warm a frozen leaf between your palms.",
-        D: "Wedge the spout open with a twig.",
-        E: "Show the neighbors how to thaw the roots by hand.",
-        F: "Take the first swing at the trunk and pass the axe.",
-      },
-    },
   },
-  { // V · Creativity — play with the dragon or finish its tail
+  { // V · Creativity
     house: 5,
     group: "favorable",
     offers: {
@@ -322,21 +189,8 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       F: { planets: [{ target: "lit", healing: 12, damage: 12 }] },
     },
     joy: { planets: [{ target: "lit", fortune: 12 }, { target: "lit", fortune: 12 }] },
-    example: {
-      sign: "Virgo",
-      text: "A child has drawn a dragon on your sleeve in berry juice. You have a needle, plenty of thread and a suggestion for the tail.",
-      lines: {
-        A: "Let it curl up in your lap.",
-        B: "Let it lick the scratch on your wrist.",
-        C: "Take turns breathing fire.",
-        D: "Stitch a long tail that binds up wounds.",
-        E: "Give it a thick tail that smashes rocks.",
-        F: "Make it pull out thorns and sew up cuts.",
-        joy: "Stitch a second dragon on the child’s sleeve.",
-      },
-    },
   },
-  { // II · Livelihood — guard the grain or make do
+  { // II · Livelihood
     house: 2,
     group: "averse",
     offers: {
@@ -346,18 +200,6 @@ export const HOUSE_DRAFTS: HouseDraft[] = [
       D: { planets: [], lightCost: 12 },
       E: { planets: [] },
       F: { planets: [{ target: "lit", constitution: 12 }] },
-    },
-    example: {
-      sign: "Gemini",
-      text: "You and your twin have two sacks of grain to last the winter. The mice have found them both.",
-      lines: {
-        A: "Sit up all night chasing mice.",
-        B: "Haul both sacks up into the rafters.",
-        C: "Open a sack and bake a loaf for supper.",
-        D: "Keep the pantry bright till dawn.",
-        E: "Let the mice have their share.",
-        F: "Hang one sack from a peg.",
-      },
     },
   },
 ];

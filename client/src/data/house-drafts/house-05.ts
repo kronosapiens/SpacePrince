@@ -1,0 +1,148 @@
+import type { DraftScenes } from "./scenes";
+
+export const HOUSE_05_SCENES: DraftScenes = {
+  Aries: {
+    text: "At the first clap of thunder your little cousin dives under the kitchen table. At the second, he bangs two pans together and waits.",
+    lines: {
+      A: "Crawl in beside him and hold a long low rumble.",
+      B: "Rub his ears between claps.",
+      C: "Clap louder than the sky.",
+      D: "Keep a soft patter going till he comes out.",
+      E: "Roll out a drumbeat that rattles the windows all night.",
+      F: "Chase the thunder off with a crash and a lullaby.",
+      joy: "Take a pan each and wait for the lightning.",
+    },
+  },
+  Taurus: {
+    text: "Everyone is making wedding gifts out of soft red clay. The couple already have seventeen bowls.",
+    lines: {
+      A: "Plant your palms in clay for a pair of bookends.",
+      B: "Smooth a crack in one of the bowls.",
+      C: "Smash two lumps together for a double bowl.",
+      D: "Shape a deep bath for aching feet.",
+      E: "Make a drum big enough to shake the dance floor.",
+      F: "Make a pestle for crushing healing herbs.",
+      joy: "Guide their hands around the eighteenth bowl.",
+    },
+  },
+  Gemini: {
+    text: "You’re helping a friend write a love poem. Halfway through the second verse you recognize your own crooked tooth.",
+    lines: {
+      A: "Hold a smile while they get the description right.",
+      B: "Tell them which line made you smile.",
+      C: "Bite the end off your pencil.",
+      D: "Help them find a tender rhyme for every flaw.",
+      E: "Fit your friend’s boldest boast into a single line.",
+      F: "Cross out “crooked” and write “lovely.”",
+      joy: "Begin your reply with their left ear.",
+    },
+  },
+  Cancer: {
+    text: "Your family is acting out the time the sea came in through the front door. You get to play the sea.",
+    lines: {
+      A: "Lie down and fill the room.",
+      B: "Wash the mud off everyone’s feet.",
+      C: "Knock everybody over.",
+      D: "Cradle the whole family through the night.",
+      E: "Beat on the door till the hinges give way.",
+      F: "Burst in through the windows and wash the house clean.",
+      joy: "Let the smallest child part you with one finger.",
+    },
+  },
+  Leo: {
+    text: "The best dancer in town is teaching you a dance. She keeps the step you got wrong.",
+    lines: {
+      A: "Stay on one foot an extra beat.",
+      B: "Let her take your hand as you catch your breath.",
+      C: "Give the floor a good stamp.",
+      D: "Make the turn slow enough for a beginner to follow.",
+      E: "Work up to a leap that clears the whole room.",
+      F: "Catch her in the middle of a wild spin.",
+      joy: "Get another step wrong on purpose.",
+    },
+  },
+  Virgo: {
+    text: "A child has drawn a dragon on your sleeve in berry juice. As you thread a needle, it twitches its unfinished tail.",
+    lines: {
+      A: "Let it curl up in your lap.",
+      B: "Let it warm your fingers with its breath.",
+      C: "Try to outdo the dragon at breathing fire.",
+      D: "Stitch a long tail that binds up wounds.",
+      E: "Give it a thick tail that smashes rocks.",
+      F: "Make it pull out thorns and sew up cuts.",
+      joy: "Stitch a second dragon on the child’s sleeve.",
+    },
+  },
+  Libra: {
+    text: "Your little cousin draws a line along the water’s edge. “I’ll give you the whole sea if I can have all the sand.”",
+    lines: {
+      A: "Float on your back and admire your half.",
+      B: "Offer your cousin a foot bath for a handful of sand.",
+      C: "Lie on your belly and kick up a storm.",
+      D: "Keep filling the moat as your cousin digs it.",
+      E: "Dare your cousin to build a wall your waves can’t break.",
+      F: "Send a wave to carry a stranded crab home.",
+      joy: "Shake hands where the line used to be.",
+    },
+  },
+  Scorpio: {
+    text: "In the dark you take turns telling stories that make the others inch a little closer. Someone has already taken hold of your hand.",
+    lines: {
+      A: "Let the silence stretch.",
+      B: "Squeeze their hand back.",
+      C: "Scream.",
+      D: "Tell of a ghost who nurses you all night.",
+      E: "Tell of a knock that wears a door away.",
+      F: "Tell of a bite that cures a fever.",
+      joy: "Trace a story on their palm that’s just for them.",
+    },
+  },
+  Sagittarius: {
+    text: "The children are trying to reach the little moon over your garden. So far the highest anyone’s got is the top of the pear tree.",
+    lines: {
+      A: "Stretch out on a high branch.",
+      B: "Toss a ripe pear to the child at the bottom.",
+      C: "Take a running jump.",
+      D: "Make a hammock for anyone who gets tired halfway up.",
+      E: "Build a springboard on the highest branch.",
+      F: "Rig a net to catch the children and bounce them back up.",
+      joy: "Catch the moon in a bucket of water and pass it around.",
+    },
+  },
+  Capricorn: {
+    text: "Your grandfather adds a verse to your birthday song every year. Your mother has learned to wait until the last verse to light the candles.",
+    lines: {
+      A: "Take a deep breath and join in for the whole song.",
+      B: "Take over when his voice begins to crack.",
+      C: "Blow every candle out on the first try.",
+      D: "Teach everyone a chorus so he can rest between verses.",
+      E: "Sing a whole year of mischief at the top of your lungs.",
+      F: "Make your mother laugh by shouting the wrong age.",
+      joy: "Sing him the verse you wrote about him.",
+    },
+  },
+  Aquarius: {
+    text: "Your sister knows you can’t bear being sung to. A song in her handwriting slips under the door.",
+    lines: {
+      A: "Lie flat on the floor and read every word.",
+      B: "Press the paper to your cheek.",
+      C: "Whistle the loudest note through the keyhole.",
+      D: "Learn it by heart so you can sing it to her when she’s sad.",
+      E: "Stamp out a beat that shakes the house from start to finish.",
+      F: "Throw the door open and belt out a thank-you.",
+      joy: "Slide a second verse back under the door.",
+    },
+  },
+  Pisces: {
+    text: "You draw a whale on the fogged window. A finger beside yours gives it a baby.",
+    lines: {
+      A: "Breathe on the glass to give them more ocean.",
+      B: "Draw a smile on the mother.",
+      C: "Flick drops of water off the whale’s back.",
+      D: "Draw a sheltered bay for the baby to grow up in.",
+      E: "Give the mother a tail that can crack the thickest ice.",
+      F: "Sketch a wave that lifts a stranded whale off the beach.",
+      joy: "Follow the other finger down to the bottom of the sea.",
+    },
+  },
+};

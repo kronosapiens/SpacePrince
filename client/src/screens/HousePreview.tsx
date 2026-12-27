@@ -7,13 +7,13 @@ import { HOUSE_PREVIEW as copy } from "@/copy/house-preview";
 import { HOUSES } from "@/data/houses";
 import { pickScenario } from "@/data/narrative-scenarios";
 import { houseSign, runChart, seededChart } from "@/game/chart";
-import { PLANETS, UNLOCK_THRESHOLDS } from "@/game/data";
+import { PLANETS, SIGNS, UNLOCK_THRESHOLDS } from "@/game/data";
 import { beginNarrativeEncounter } from "@/game/encounter";
 import { rollFortune } from "@/game/fortune";
 import { getEffectiveStats } from "@/game/relational";
 import { mulberry32 } from "@/game/rng";
 import { beginRun, enterDraftHouse } from "@/game/run";
-import type { Prince, Run } from "@/game/types";
+import type { Prince, Run, SignName } from "@/game/types";
 import { ROUTES } from "@/routes";
 import { useActivePlanet } from "@/state/ActivePlanetContext";
 import { EncounterNarrativeScreen } from "./EncounterNarrative";
@@ -28,14 +28,15 @@ const livePrince: Prince = {
   runs: [],
 };
 
-// In house order, each chart places the draft's example sign in that house.
-const draftCharts = [78, 32, 474, 26, 368, 82, 230, 111, 380, 20, 86, 95];
+// One real chart per rising sign, Aries through Pisces.
+const draftCharts = [474, 78, 5, 6, 95, 86, 29, 8, 2, 19, 82, 37].map((seed) => seededChart(seed));
 const lightAmounts = [0, 24, 36, 48, 72, 96, 120, 144];
 
 /** Every visit starts independently of the saved Prince. */
-function visit(house: number, injured: boolean, light: number, draftSeed?: number) {
+function visit(house: number, injured: boolean, light: number, draftSeed?: number, sign?: string | null) {
   const draft = draftSeed !== undefined;
-  const prince = draft ? { ...livePrince, chart: seededChart(draftCharts[house - 1]!) } : livePrince;
+  const draftChart = draftCharts.find((chart) => houseSign(chart, house) === sign) ?? draftCharts[0]!;
+  const prince = draft ? { ...livePrince, chart: draftChart } : livePrince;
   const run = beginRun(draftSeed ?? 49); // In live previews the Moon and Mercury are fortunate when lit.
   run.light = light;
   if (injured) {
@@ -60,7 +61,7 @@ export default function HousePreview() {
     const initial = HOUSES.find((h) => h.num === Number(params.get("house")));
     const seed = params.has("draft") ? Number(params.get("seed") ?? 34) >>> 0 : undefined;
     const light = seed === undefined ? 144 : lightAmounts.find((n) => String(n) === params.get("light"));
-    return visit(initial?.num ?? 1, params.has("injured"), light ?? 144, seed);
+    return visit(initial?.num ?? 1, params.has("injured"), light ?? 144, seed, params.get("sign"));
   });
   const { run, prince, draft, injured, light } = sample;
   const { setActive } = useActivePlanet();
@@ -72,13 +73,16 @@ export default function HousePreview() {
   const encounter = run.encounter;
   if (encounter?.kind !== "narrative") return null;
   const { house } = encounter;
-  const start = ({ house = encounter.house, injured = sample.injured, light = sample.light, seed = run.seed } = {}) => {
+  const currentSign = houseSign(prince.chart, house);
+  const start = ({
+    house = encounter.house, injured = sample.injured, light = sample.light, seed = run.seed, sign = currentSign,
+  } = {}) => {
     setParams({
       house: String(house),
       ...(injured ? { injured: "1" } : {}),
-      ...(draft ? { draft: "1", seed: String(seed), light: String(light) } : {}),
+      ...(draft ? { draft: "1", sign, seed: String(seed), light: String(light) } : {}),
     }, { replace: true });
-    setSample(visit(house, injured, light, draft ? seed : undefined));
+    setSample(visit(house, injured, light, draft ? seed : undefined, sign));
   };
 
   return (
@@ -86,6 +90,12 @@ export default function HousePreview() {
       <nav className="preview-controls" aria-label={copy.title}>
         <span>
           <Link to={ROUTES.gallery}>{copy.gallery}</Link>
+          {draft && (
+            <select aria-label={copy.sign} value={currentSign}
+              onChange={(e) => start({ sign: e.target.value as SignName })}>
+              {SIGNS.map((sign) => <option key={sign}>{sign}</option>)}
+            </select>
+          )}
           <select aria-label={copy.startingLight} value={light}
             onChange={(e) => start({ light: Number(e.target.value) })}>
             {lightAmounts.map((amount) => (
@@ -108,7 +118,7 @@ export default function HousePreview() {
         </span>
       </nav>
       <PlayerChartLayout className="narrative" chart={runChart(prince.chart, run)} state={run.state} unlockedPlanets={PLANETS} disabled>
-        <EncounterNarrativeScreen key={encounter.id} run={run} prince={prince} encounter={encounter} hideGuide draft={draft}
+        <EncounterNarrativeScreen key={`${encounter.id}_${currentSign}`} run={run} prince={prince} encounter={encounter} hideGuide draft={draft}
           onCommit={(next: Run) => setSample({ ...sample, run: next })}
           onClearEncounter={() => start({ house: house % HOUSES.length + 1 })} />
       </PlayerChartLayout>

@@ -1,6 +1,8 @@
 import { expect, it } from "vitest";
 import { HOUSE_DRAFTS } from "@/data/house-drafts";
+import { DRAFT_SCENES } from "@/data/house-drafts/scenes";
 import { HOUSES } from "@/data/houses";
+import { SIGNS } from "@/game/data";
 
 it("covers each of the twelve houses once in its group", () => {
   const numbers = (group: typeof HOUSE_DRAFTS[number]["group"]) =>
@@ -10,15 +12,21 @@ it("covers each of the twelve houses once in its group", () => {
   expect(numbers("averse")).toEqual([2, 6, 8, 12]);
 });
 
-for (const { house, offers, joy, example } of HOUSE_DRAFTS) {
-  it(`house ${house} has six offers and a line for each, including its Joy when present`, () => {
+for (const { house, offers, joy } of HOUSE_DRAFTS) {
+  it(`house ${house} has a scene for each sign with six responses and its Joy when present`, () => {
     expect(!!joy).toBe(!!HOUSES[house - 1]!.joy);
     const keys = ["A", "B", "C", "D", "E", "F"];
     expect(Object.keys(offers).sort()).toEqual(keys);
     if (joy) keys.push("joy");
-    expect(Object.keys(example.lines).sort()).toEqual(keys.sort());
-    expect(example.text.length).toBeLessThanOrEqual(172);
-    for (const line of Object.values(example.lines)) expect(line.trim()).not.toBe("");
+    const scenes = DRAFT_SCENES[house - 1]!;
+    expect(Object.keys(scenes).sort()).toEqual([...SIGNS].sort());
+    for (const sign of SIGNS) {
+      const { text, lines } = scenes[sign];
+      expect(text.trim(), sign).not.toBe("");
+      expect(text.length, sign).toBeLessThanOrEqual(172);
+      expect(Object.keys(lines).sort(), sign).toEqual(keys);
+      for (const line of Object.values(lines)) expect(line.trim(), sign).not.toBe("");
+    }
   });
 
   it(`house ${house} uses positive 12-point steps and spends Light only to spare exertion or restore Health`, () => {
