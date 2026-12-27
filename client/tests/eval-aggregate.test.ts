@@ -48,11 +48,14 @@ describe("balance aggregation", () => {
     tension.relational = { created: 48, eased: 24, directAffliction: 24, propagatedAffliction: 12,
       invertedTestimonyCreated: 12, directTestimony: 12, propagatedTestimony: 6, invertedAfflictionEased: 6 };
     tension.resolveGain = 12;
+    tension.narrativeCreated = 36;
+    tension.narrativeEased = 12;
+    tension.narrativeRevivalRecovery = 24;
     tension.unlockCapacity = 72;
     tension.capacityStart = 100;
     tension.capacityEnd = 160;
     const agg = aggregate([
-      row("random", 1, 1, 7, 0, { tension, startingLifetimeRelationalEncounterCount: 0, finalLifetimeRelationalEncounterCount: 32, unlocks: ["Mercury"], unlockRescues: 1 }),
+      row("random", 1, 1, 7, 0, { tension, narrativeRevivals: 1, startingLifetimeRelationalEncounterCount: 0, finalLifetimeRelationalEncounterCount: 32, unlocks: ["Mercury"], unlockRescues: 1 }),
       row("random", 1, 2, 1, 0),
     ], 1);
     const actual = agg.strategies[0]!;
@@ -64,6 +67,7 @@ describe("balance aggregation", () => {
     expect(report).toContain("starts independently at 0 lifetime relational encounters");
     expect(report).toContain("--replay <id> --starting-encounters 0");
     expect(report).toContain("Tension created by inverted Testimony");
+    expect(report).toContain("| random | 18.00 | 18.00 | 0.50 | 6.00 |");
     expect(report).toContain("Unlock rescues");
   });
 

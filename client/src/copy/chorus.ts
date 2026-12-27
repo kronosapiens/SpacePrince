@@ -5,10 +5,10 @@ import venus from "../../../docs/research/chorus/venus.yaml";
 import mars from "../../../docs/research/chorus/mars.yaml";
 import jupiter from "../../../docs/research/chorus/jupiter.yaml";
 import saturn from "../../../docs/research/chorus/saturn.yaml";
-import { HOUSES } from "@/data/houses";
+import { houseRuler } from "@/game/chart";
 import { encounterRuler } from "@/game/encounter";
 import { pickWeighted } from "@/game/rng";
-import type { EncounterState, PlanetName } from "@/game/types";
+import type { Chart, EncounterState, PlanetName } from "@/game/types";
 
 export interface ChorusPassage {
   text: string;
@@ -27,8 +27,8 @@ export const CHORUS_COPY = {
   continue: "Continue",
 };
 
-export function chorusRuler(encounter: EncounterState): PlanetName {
-  return encounter.kind === "relational" ? encounterRuler(encounter) : HOUSES[encounter.house - 1]!.ruler;
+export function chorusRuler(encounter: EncounterState, chart: Chart): PlanetName {
+  return encounter.kind === "relational" ? encounterRuler(encounter) : houseRuler(chart, encounter.house);
 }
 
 /** Uniform independent selection; repeated passages are allowed. */

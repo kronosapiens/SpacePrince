@@ -38,7 +38,7 @@ Run {
   seed:          felt252,        -- one VRF request at run start; seeds all previewable map structure + gives between-run variety
   light:         u64,            -- cumulative Light; the run's permanent record (one star). Stays in storage — the onchain SVG reads it
   state:         u64,            -- per-planet run state: 7 × u9 tension = 63 bits; combustion is derived, not stored (MECHANICS §10)
-  gains:         u128,           -- per-planet stat changes from house choices, lasting the run, each a signed count of 12-point steps, negative where a stat was given up: 7 planets × 4 stats × 4 bits = 112 bits; zero at run start (ENCOUNTERS §3)
+  gains:         Gains,          -- per-planet changes to Constitution, Healing, Damage and Fortune in 12-point steps, zero at run start (ENCOUNTERS §3)
   map:           Map,            -- the current map only; past maps are emitted as events, not stored
   mapsCompleted: u3,             -- maps finished this run, 0..7; the run ends at 7 (completion, MECHANICS §11)
   achievementProgress: AchievementProgress,  -- active run only (see Notes)
@@ -61,9 +61,7 @@ Relational {
 }
 
 Narrative {
-  fortunate: u7,                 -- one bit per player planet for this visit
   house:    u4,                  -- 1 of 12 houses
-  storyIdx: u3,                  -- which of the scenes written for this house and the Prince's sign on it, one today (the sign is derived from the chart, ENCOUNTERS §7); one decision among the house's options; the contract validates the option and targets
 }
 ```
 
@@ -71,21 +69,25 @@ Narrative {
 
 ## Randomness
 
-A single RNG primitive supplies true randomness on demand (VRF-style).
 Relational and narrative resolution are deterministic.
-The intended onchain VRF requests are listed below.
-The prototype uses local seeds for these draws and records the house or the Other's seed and ruler on the visited node.
+
+The prototype uses local seeds and records the house or the Other’s seed and ruler on the visited node.
+For a house, the [response draw](encounters.md#5-planets-in-the-house) uses the run seed, map seed and node ID.
+The recorded house, chart and run state on arrival determine the eligible responses, weights and Joy.
+Reloading before commitment reproduces the choices.
 Any information derivable from public state remains available to the player.
 
-For the onchain design, randomness is spent deliberately:
+The onchain design calls for a single source of randomness (VRF) with requests at the following points.
 
 - **Once per run** — `Run.seed`, set by a VRF request at run start; the first map derives from it, and the player's tension starts at zero.
   A Prince's first run opens on the fixed first map instead ([map.md §4](map.md#4-seeding)).
 - **Once per map rollover** — the next map's seed determines its layout and encounter types.
   The player's Health carries over unchanged.
-- **On arrival at either encounter** — the same entry request supplies the house and scene or the ruler, Other and opening move, plus the player's Fortune rolls ([MECHANICS §11.3](mechanics.md#113-fortune)).
-  The client shows all fortunate planets before the first choice and keeps the results with the encounter.
-  Temporary bonuses leave the run's stat gains untouched.
+- **On arrival at a house** — draw the house.
+  Its sign and [scene](encounters.md#7-scene-identity-and-selection) follow from the Prince’s chart.
+  The contract needs to verify which responses were drawn for that visit.
+- **On arrival at a relational encounter** — draw the ruler, Other, opening move and player’s [Fortune rolls](mechanics.md#113-fortune).
+  The encounter keeps the temporary bonuses separate from the run’s stat gains.
 - **At turn resolution** — the opponent's *next* precommit (planet + verb), revealed behind the resolution animation.
   The ruler draws the move twice and keeps one (MECHANICS §11.4).
   It reads the other chart's stored placements and state and the action in the transaction being resolved, so it stores nothing.
@@ -107,8 +109,9 @@ Three tiers, separated by who needs to read the data.
 - The star-field derives from completed runs: Prince identity and original run index seed position, while final `light` determines radius and opacity ([nft.md](../presentation/nft.md), "The Star-Field").
   All earlier runs are finished; the tail contributes only after it ends.
   No separate star array or stored coordinates are needed.
-- A planet is at **zero Health** when `tension >= resolve` (MECHANICS §10).
-  Healing lowers tension, including from this cap.
+- A planet is **dark** when `tension >= resolve`, using its effective Resolve (Constitution).
+  [Restoring Health](mechanics.md#10-health-and-recovery) reduces tension, down to a minimum of zero.
+  In a house, a change in Constitution moves tension by the same amount before any Health payment or restoration.
 - A run is **over** when `mapsCompleted == 7` or every fielded planet is at zero Health.
   At most one run is not-over: the active one, always at the tail of `runs`.
 - Map layout and node types derive from the current map seed.
@@ -125,7 +128,7 @@ The prototype uses the same `numRelationalEncounters` counter and excludes narra
 
 The Prince's `achievements` bitmap only gains bits.
 The active run keeps the progress needed to award them after a reload, since past maps cannot be read from events during play.
-It tracks houses visited, houses where Joy granted Fortune, rulers that yielded Light, stats grown per planet, Others fully combusted, house spending, action choices and the sequence of lit planets for The Last Ember.
+It tracks houses visited, houses where the player chose Joy, rulers that yielded Light, stats grown per planet, Others fully combusted, house spending, action choices and the sequence of lit planets for The Last Ember.
 At each crossing the run records whether the map just completed was house-free.
 The sets of planets that acted and that generated Light on the current map reset at the crossing.
 The prototype also keeps a pending bitmap for the next inscription on the Prince artwork.
@@ -134,11 +137,13 @@ Dismissing the inscription leaves earned marks intact.
 Only the tail run carries live state; earlier runs are inert apart from `light`.
 Whether to physically prune a finished run's other fields or keep the full struct is an implementation choice — conceptually the array's payload is the Light values.
 
-Narrative gating, target eligibility, and the Light an option expends must live in the contract so it can validate a submitted option and selected planet ids.
-The Joy bonus, each occupant’s dignity adjustment and the eligible planets derive from the chart and current run state.
-There is no narrative traversal state or continuing effect to store.
-The prototype encounter stores `scenarioId` and `resolved`, alongside its id and house.
-Target selection is transient UI state; a committed consequence persists through reloads and cannot be applied twice.
+The packing of `Gains` remains open.
+Constitution can grow by twelve steps, Damage can fall below its starting value and [Joy](encounters.md#4-joy) can grant Fortune repeatedly.
+
+For a house, the contract validates the response, the ordered planet selection and any Light payment before applying the [effects](encounters.md#3-how-an-option-resolves) together.
+The prototype records the house and sign in `scenarioId` alongside the encounter ID and house number.
+The player’s selection is transient until commitment.
+The encounter then records `resolved` and whether the player chose `joy`, so reloading cannot apply the effects twice.
 
 The TypeScript prototype uses `Prince` and `Run`; its presentation and history fields are wider than the planned contract storage.
 The prototype persists one Prince in `localStorage` (`client/src/state/prince.ts`); a schema change clears the save rather than migrating it.

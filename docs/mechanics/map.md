@@ -117,7 +117,10 @@ Each node draws its kind from `(map seed, node id)`, so the route cannot change 
 Entry and The Crossing have fixed roles.
 
 The player commits to a node before the arrival draw selects a house or a relational encounter's ruler and Other.
-Houses are equally likely, as are the [unlocked rulers](mechanics.md#111-planet-unlock-schedule).
+Each house is equally likely.
+The Prince’s chart determines the house’s sign, [ruler and occupants](houses.md#2-what-the-chart-supplies).
+The [response draw](encounters.md#1-choosing-an-exchange) uses the occupants and the run state on arrival.
+In a relational encounter, each [unlocked planet](mechanics.md#111-planet-unlock-schedule) is equally likely to rule.
 The map records the result on arrival.
 
 Every Prince's first run opens on the same layout (`FIRST_MAP_SEED` in `client/src/game/run.ts`).
@@ -129,7 +132,7 @@ Later meetings draw from the growing roster.
 
 Whether the chart should additionally *bias* generation (e.g. per-layer probabilities) on top of the seed remains open — see §6.
 
-The prototype uses local randomness for the [map and arrival requests](state.md#randomness).
+The prototype uses [local seeds](state.md#randomness) to reproduce the responses after a reload.
 
 ---
 

@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { playEncounter, snapshot, type PlayContext, type Policy, type Step } from "@/eval/play";
 import { runChart } from "@/game/chart";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
-import { beginRelationalEncounter, beginNarrativeEncounter } from "@/game/encounter";
-import { beginRun } from "@/game/run";
+import { beginRelationalEncounter } from "@/game/encounter";
+import { beginRun, enterHouse } from "@/game/run";
 import { relationalTurnRng } from "@/game/turn";
 import { PLANETS } from "@/game/data";
 import type { Prince, Run } from "@/game/types";
@@ -12,7 +12,7 @@ import { createStubPrince } from "./fixtures";
 const policy: Policy = {
   route: (_play, _run, ids) => ids[0]!,
   relational: () => ({ planet: "Moon", verb: "Testimony" }),
-  narrative: () => ({ optionId: "second", selection: { chosen: "Venus" } }),
+  narrative: () => ({ optionId: "F", selection: { chosen: "Venus" } }),
 };
 const context = (prince: Prince): PlayContext => ({ prince, policy,
   trial: { chartSeed: 7, gameSeed: 2, strategy: "random", strategySeed: 0 }, rng: () => .5, turnRng: relationalTurnRng });
@@ -62,29 +62,26 @@ describe("evaluation tension ledger", () => {
     if (verb === "Testimony") expect(step.combusts).toEqual(["Venus"]);
   });
 
-  it("separates the Light and Health paid from the new capacity at Livelihood", () => {
+  it("records the Light spent to revive a planet at The Hidden", () => {
     const prince = createStubPrince();
-    prince.chart.planets.Venus.dignity = "Neutral";
-    const run = beginRun(2);
+    const run = enterHouse(beginRun(1), prince.chart, 12);
     run.light = 36;
-    run.encounter = beginNarrativeEncounter({ run, house: 2, scenarioId: "house-02-taurus" });
+    run.state.Venus.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Venus).resolve;
     const before = snapshot(run), steps: Step[] = [];
     const next = playEncounter(context(prince), run, (step) => steps.push(step));
     expect(steps).toMatchObject([{
-      kind: "narrative", lightDelta: -36, revivals: [],
-      tensionChange: { created: 36, eased: 0, revivalRecovery: 0, resolveGain: 24 },
+      kind: "narrative", lightDelta: -24, revivals: ["Venus"],
+      tensionChange: { created: 0, eased: 0, revivalRecovery: 24, resolveGain: 0 },
     }]);
-    expect(capacity(prince, next) - capacity(prince, run)).toBe(-12);
+    expect(capacity(prince, next) - capacity(prince, run)).toBe(24);
     expect(snapshot(run)).toEqual(before);
   });
 
   it("records both planets and counts their combined payment at Home", () => {
     const prince = createStubPrince();
-    for (const p of ["Venus", "Moon"] as const) prince.chart.planets[p].dignity = "Neutral";
-    const run = beginRun(2);
-    run.encounter = beginNarrativeEncounter({ run, house: 4, scenarioId: "house-04-cancer" });
+    const run = enterHouse(beginRun(2), prince.chart, 4);
     const play: PlayContext = { ...context(prince), policy: {
-      ...policy, narrative: () => ({ optionId: "second", selection: { chosen: "Venus", partner: "Moon" } }),
+      ...policy, narrative: () => ({ optionId: "E", selection: { chosen: "Venus", partner: "Moon" } }),
     } };
     const steps: Step[] = [];
     const next = playEncounter(play, run, (step) => steps.push(step));

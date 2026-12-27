@@ -9,7 +9,7 @@ import { EncounterScreen } from "./EncounterScreen";
 import { useOutletContext } from "react-router-dom";
 import type { GameLayoutContext } from "./GameLayout";
 import { getTuning } from "@/svg/tuning";
-import type { EncounterState } from "@/game/types";
+import type { Chart, EncounterState } from "@/game/types";
 
 /**
  * The whole game lives at /play as one **state-derived surface**: the screen is
@@ -23,7 +23,7 @@ export function PlaySurface() {
   const run = useActiveRun();
   const { cardWaiting, atCrossing } = useOutletContext<GameLayoutContext>();
   if (!prince || !run) return <StartScreen />;
-  if (run.encounter) return <EncounterOpening key={run.encounter.id} encounter={run.encounter} />;
+  if (run.encounter) return <EncounterOpening key={run.encounter.id} encounter={run.encounter} chart={prince.chart} />;
   // The map is the stable surface — queued info cards (e.g. a planet
   // introduction earned by the encounter just cleared) present here.
   return (
@@ -35,8 +35,8 @@ export function PlaySurface() {
 }
 
 /** A fresh encounter mount, including reload, gets a new presentation-only draw. */
-function EncounterOpening({ encounter }: { encounter: EncounterState }) {
-  const planet = chorusRuler(encounter);
+function EncounterOpening({ encounter, chart }: { encounter: EncounterState; chart: Chart }) {
+  const planet = chorusRuler(encounter, chart);
   const [passage, setPassage] = useState<ChorusPassage | null>(
     () => (getTuning().showChorus ? selectChorusPassage(planet) : null),
   );

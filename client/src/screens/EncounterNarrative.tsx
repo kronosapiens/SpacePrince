@@ -6,12 +6,13 @@ import type { ProjectionChips } from "@/components/Chart";
 import type { PlanetStatsEffect } from "@/components/PlanetStatsPanel";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
 import { NarrativeGuide } from "@/components/NarrativeGuide";
-import { PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
+import { COMBUST_WARNING, PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
 import { timings } from "@/svg/timings";
 import { PLANETS } from "@/game/data";
 import { HouseCoin } from "@/components/HouseCoin";
 import { HOUSE_COIN_GLOW } from "@/svg/map-style";
-import { joyPresent, narrativeContext, previewOption, resolveNarrative, visibleOptions, type Selection } from "@/game/narrative";
+import { houseVisit, narrativeContext, type Choice, type Selection } from "@/game/narrative";
+import { isOver } from "@/game/run";
 import { ENCOUNTER_COPY } from "@/copy/encounter";
 import { INSTRUCTION } from "@/copy/instruction";
 import { Instruction } from "@/components/Instruction";
@@ -20,7 +21,7 @@ import { HOUSE_NAMES } from "@/copy/narrative";
 import { EXCHANGE, exchangeAside, exchangePrompt } from "@/copy/exchange";
 import { remainingResolve } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
-import { runChart } from "@/game/chart";
+import { houseRuler, runChart } from "@/game/chart";
 import { useActivePlanet } from "@/state/ActivePlanetContext";
 import { HOUSES } from "@/data/houses";
 import { getScenario } from "@/data/narrative-scenarios";
@@ -34,7 +35,7 @@ import type {
   Run,
 } from "@/game/types";
 
-const ROMAN = ["i", "ii", "iii", "iv", "v"];
+const ROMAN = ["i", "ii", "iii"];
 const EFFECT_COLORS = {
   ...VALENCE_COLOR,
   Light: "var(--gold)",
@@ -56,9 +57,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
   const { setActive } = useActivePlanet();
 
   const house = HOUSES[encounter.house - 1]!;
-  const scenario = getScenario(encounter.scenarioId);
-  const rulerPlanet: PlanetName = house.ruler;
-  const joyPlanet: PlanetName | null = house.joy;
+  const rulerPlanet = houseRuler(prince.chart, encounter.house);
 
   useEffect(() => {
     setActive(rulerPlanet);
@@ -70,19 +69,20 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
   }, [rulerPlanet]);
 
   // The run's chart: the wheel, its stats and Resolve read the run's gains.
-  const chart = useMemo(() => runChart(prince.chart, run), [prince.chart, run.gains, encounter.fortunate]);
+  const chart = useMemo(() => runChart(prince.chart, run), [prince.chart, run.gains]);
   // Keep the original terms on screen while the chart shows the outcome.
   const [beforeCommit, setBeforeCommit] = useState<Run | null>(null);
   const offeredRun = encounter.resolved && beforeCommit ? beforeCommit : run;
-  const ctx = useMemo(
-    () => narrativeContext(prince, offeredRun, encounter.house, devUnlockAll),
-    [prince, offeredRun, encounter.house, devUnlockAll],
-  );
+  const { text, lines } = getScenario(encounter.scenarioId);
+  const { ctx, visit } = useMemo(() => {
+    const ctx = narrativeContext(prince, offeredRun, encounter.house, devUnlockAll);
+    return { ctx, visit: houseVisit(offeredRun, prince, ctx) };
+  }, [offeredRun, prince, encounter.house, devUnlockAll]);
 
   const resolved = encounter.resolved;
-  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
-  const [hoveredOptionId, setHoveredOptionId] = useState<string | null>(null);
-  const [focusedOptionId, setFocusedOptionId] = useState<string | null>(null);
+  const [selectedOptionId, setSelectedOptionId] = useState<Choice | null>(null);
+  const [hoveredOptionId, setHoveredOptionId] = useState<Choice | null>(null);
+  const [focusedOptionId, setFocusedOptionId] = useState<Choice | null>(null);
   const [chartHovered, setChartHovered] = useState(false);
   const [selection, setSelection] = useState<Selection>({});
   const selectedPlanet = selection.chosen ?? null;
@@ -98,16 +98,17 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
     light: number;
   } | null>(null);
   const committedRef = useRef(false);
-  const rows = useMemo(() => visibleOptions(offeredRun, ctx, scenario), [scenario, offeredRun, ctx]);
-  const exchange = rows[0]!.option.exchange!;
-  const selectedRow = rows.find((row) => row.option.id === selectedOptionId);
-  const selectedOption = selectedRow?.option;
-  const targeting = !!selectedOption?.exchange;
-  const pairing = !!selectedOption?.exchange?.partner && !!selectedPlanet;
+  const selectedRow = visit?.options.find((row) => row.id === selectedOptionId);
+  // A lesson may need a teacher even when only the student gains a stat.
+  const targeting = !!selectedRow?.selections[0]?.chosen;
+  const needsPartner = !!selectedRow?.selections[0]?.partner;
+  const lesson = selectedRow?.offer.planets[0]?.target === "student";
+  const pairing = needsPartner && !!selectedPlanet;
   const ready = selectedRow?.selections.some((s) => s.chosen === selection.chosen && s.partner === selection.partner);
   const step = ready ? "ready"
+    : lesson ? (pairing ? "teacher" : "student")
     : pairing ? "second"
-    : selectedOption?.exchange?.partner ? "first"
+    : needsPartner ? "first"
     : targeting ? "target" : "exchange";
   const eligiblePlanets = new Set<PlanetName>();
   for (const { chosen, partner } of selectedRow?.selections ?? []) {
@@ -119,9 +120,11 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
     pairing ? { chosen: selection.chosen, partner: planet } : { chosen: planet };
   const previewOptionId = hoveredOptionId ?? (chartHovered ? null : focusedOptionId) ?? selectedOptionId;
   const inspectedPlanet = hoveredPlanet ?? selection.partner ?? selectedPlanet;
-  const previewSelection = inspectedPlanet && inspectedPlanet !== selectedPlanet ? withPlanet(inspectedPlanet) : selection;
-  const preview = !resolved && selectedOption?.exchange && previewOptionId === selectedOptionId
-    ? previewOption(run, ctx, selectedOption, previewSelection) : null;
+  // Once Continue is enabled, the preview is exactly what it commits.
+  const previewSelection = !ready && hoveredPlanet && hoveredPlanet !== selectedPlanet ? withPlanet(hoveredPlanet) : selection;
+  const showPreview = !resolved && (ready || previewOptionId === selectedOptionId);
+  const outcome = resolved ? run : selectedRow && visit?.resolve(selectedRow.id, previewSelection);
+  const warning = !resolved && outcome && isOver(outcome, prince.chart, prince.numRelationalEncounters);
   const choosePlanet = (planet: PlanetName) => {
     if (resolved || committedRef.current || !eligiblePlanets.has(planet)) return;
     const deselect = selectedPlanet === planet || selection.partner === planet;
@@ -149,17 +152,20 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [resolved, guideOpen, resetChoice]);
   const projection: ProjectionChips = { deltas: {} };
+  const healthChanges: Partial<Record<PlanetName, number>> = {};
   let planetEffect: PlanetStatsEffect | undefined;
-  if (preview?.ok) {
-    const afterChart = runChart(prince.chart, preview.success);
+  if (outcome) {
+    const afterChart = runChart(prince.chart, outcome);
     for (const p of ctx.unlocked) {
-      const tension = preview.success.state[p].tension;
-      const before = getEffectiveStatsFromPlacement(chart.planets[p]);
+      const delta = remainingResolve(ctx.placements[p], offeredRun.state[p]) - remainingResolve(afterChart.planets[p], outcome.state[p]);
+      healthChanges[p] = Math.abs(delta);
+      if (!showPreview) continue;
+      const tension = outcome.state[p].tension;
+      const before = getEffectiveStatsFromPlacement(ctx.placements[p]);
       const after = getEffectiveStatsFromPlacement(afterChart.planets[p]);
-      const delta = remainingResolve(chart.planets[p], run.state[p]) - remainingResolve(afterChart.planets[p], preview.success.state[p]);
       if (delta || before.resolve !== after.resolve) {
         projection.deltas[p] = {
-          delta: Math.abs(delta), polarity: delta > 0 ? "Affliction" : "Testimony",
+          delta: healthChanges[p], polarity: delta > 0 ? "Affliction" : "Testimony",
           resolve: { resolve: after.resolve, tension },
         };
       }
@@ -172,9 +178,8 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
   }
 
   const confirm = () => {
-    if (!selectedOption || !ready || resolved || committedRef.current) return;
-    const nextRun = resolveNarrative(run, prince, scenario, selectedOption.id, selection, devUnlockAll);
-    if (!nextRun) return;
+    if (!ready || !outcome || resolved || committedRef.current) return;
+    const nextRun = outcome;
     committedRef.current = true;
     playUISound("commit");
     setBeforeCommit(run);
@@ -202,9 +207,9 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
     // outcome that touches several sounds as a chord. A combusting planet
     // plays the combust sound instead, which carries its note cut short.
     for (const p of effect.keys()) {
-      if (!combusting.has(p)) playStrike(house.ruler, p);
+      if (!combusting.has(p)) playStrike(rulerPlanet, p);
     }
-    for (const p of combusting) playCombust(house.ruler, p);
+    for (const p of combusting) playCombust(rulerPlanet, p);
 
     onCommit(nextRun);
   };
@@ -260,7 +265,6 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
         <NarrativeGuide
           open={guideOpen}
           step={step}
-          house={house.num}
           targets={[...eligiblePlanets].filter((p) => p !== selectedPlanet)}
           onOpen={openGuide}
           onClose={() => setGuideOpen(false)}
@@ -286,37 +290,28 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
               <span className="narrative-house-gloss">{house.gloss}</span>
             </div>
           </div>
-          <p data-guide="narrative-text">{scenario.text}</p>
+          <p data-guide="narrative-text">{text}</p>
           <div aria-live="polite">
-            <p className="exchange-instruction">
-              <TermText text={exchangePrompt(encounter.house, selection, exchange, selectedOption, ctx)} />
-            </p>
-            <div className="exchange-terms" aria-hidden={!!selectedOption && !targeting}>
-              {joyPlanet && joyPresent(ctx) && (
-                <p className="exchange-joy"><TermText text={EXCHANGE.joy(joyPlanet, selection, exchange)} /></p>
-              )}
-              {exchange.chosen.health !== "all" && exchange.chosen.health > 0 && ctx.occupants.map((occupant) =>
-                occupant.dignity !== "Neutral" && (
-                  <p key={occupant.planet}><TermText text={EXCHANGE.dignity(occupant)} /></p>
-                )
-              )}
-            </div>
+            {visit && (
+              <p className="exchange-instruction">
+                <TermText text={exchangePrompt(selectedRow?.offer, selection)} />
+              </p>
+            )}
+            {warning && <p className="exchange-terms" style={{ color: COMBUST_WARNING }}>{EXCHANGE.endsRun}</p>}
           </div>
         </div>
 
         <div className={`narrative-options ${resolved ? "is-resolved" : ""} ${targeting ? "is-targeting" : ""}`} data-guide="narrative-options" style={{ "--vc": PLANET_PRIMARY[rulerPlanet] } as CSSProperties}>
-          {rows.map(({ option: o, selections: assignments }, i) => {
+          {visit?.options.map((o, i) => {
             const isSelected = selectedOptionId === o.id;
-            const line = o.exchange ? scenario.lines[o.id] : EXCHANGE.leave;
-            const shown = isSelected ? (ready || resolved ? selection : previewSelection) : {};
-            const parts = exchangeAside(o, shown, ctx);
+            const parts = exchangeAside(o.offer, isSelected ? previewSelection : {}, o.id === "joy" ? ctx.joyPlanet : null, healthChanges);
             const choose = () => {
-              if (isSelected || !assignments.length || committedRef.current) return;
+              if (isSelected || !o.selections.length || committedRef.current) return;
               playUISound("select");
               setSelectedOptionId(o.id);
               setSelection({});
               setHoveredPlanet(null);
-              if (o.exchange && window.matchMedia("(max-width: 899px)").matches) {
+              if (o.selections[0]?.chosen && window.matchMedia("(max-width: 899px)").matches) {
                 chartRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
               }
             };
@@ -339,12 +334,12 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
                     if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
                   }}
                   aria-pressed={isSelected}
-                  disabled={!resolved && !assignments.length}
+                  disabled={!resolved && !o.selections.length}
                   type="button"
                 >
                   <span className="option-index">{ROMAN[i] ?? `${i + 1}`}.</span>
                   <span className="option-text">
-                    {line}
+                    {o.id === "leave" ? EXCHANGE.leave : lines[o.id]}
                     <span className="option-aside" data-guide={`option-aside-${i + 1}`}>
                       {parts.map((part, index) => part.kind
                         ? <span key={index} style={{ color: EFFECT_COLORS[part.kind] }}>{part.text}</span>

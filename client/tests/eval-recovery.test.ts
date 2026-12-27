@@ -24,7 +24,7 @@ it("saves or buys full restores until the shared release at VII", () => {
   }
 });
 
-it("pairs every combination of encounter play, recovery, training and route on the same start", () => {
+it("pairs every strategy on the same start", () => {
   const defaults = studyOptions();
   const seed = defaults.seeds[0]!;
   const options = { ...defaults, seeds: [seed], charts: 1, games: 1 };

@@ -121,7 +121,7 @@ describe("shared player chart", () => {
     expect(afterRelational.runs[0]!.map.outcomes[relationalNode]?.kind).toBe("relational");
     expect(afterRelational.numRelationalEncounters).toBe(prince.numRelationalEncounters + 1);
 
-    saveDevSettings({ ...loadDevSettings(), forceNarrativeHouse: 2 });
+    saveDevSettings({ ...loadDevSettings(), forceNarrativeHouse: 1 });
     click(`[data-guide="node-${narrativeNode}"]`);
     click(".map-node-card .ps-action");
     expectStableChart();
@@ -130,11 +130,11 @@ describe("shared player chart", () => {
     closeFirstGuide("Choose a response");
     const scene = loadPrince()!.runs[0]!.encounter;
     if (scene?.kind !== "narrative") throw new Error("Expected narrative encounter");
-    expect(element('[data-guide="option-1"]').textContent).toContain(getScenario(scene.scenarioId).lines.first);
+    expect(element('[data-guide="option-1"]').textContent).toContain(getScenario(scene.scenarioId).lines.A);
     click('[data-guide="option-1"]');
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(false);
     const target = "Mercury";
-    expect(scene.fortunate).toContain(target);
+    expect(scene).not.toHaveProperty("fortunate");
     const startingTension = afterRelational.runs[0]!.state[target].tension;
     click(`[data-guide="planet-self-${target.toLowerCase()}"]`);
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(false);

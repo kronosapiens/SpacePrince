@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { CHORUS, chorusRuler, selectChorusPassage } from "@/copy/chorus";
 import { PLANETS } from "@/game/data";
-import { HOUSES } from "@/data/houses";
 import { chartRuler } from "@/game/chart";
-import { beginRelationalEncounter } from "@/game/encounter";
+import { beginNarrativeEncounter, beginRelationalEncounter } from "@/game/encounter";
 import { beginRun } from "@/game/run";
+import { createStubPrince } from "./fixtures";
 
 describe("planetary chorus", () => {
   it("imports a nonempty, attributed catalogue for every planet", () => {
@@ -29,9 +29,13 @@ describe("planetary chorus", () => {
     }
   });
 
-  it("uses the other's chart ruler and each house's fixed ruler", () => {
-    const encounter = beginRelationalEncounter({ run: beginRun(42), opponentSeed: 99, lifetimeRelationalEncounterCount: 64 });
-    expect(chorusRuler(encounter)).toBe(chartRuler(encounter.opponentChart));
-    HOUSES.forEach((house, i) => expect(chorusRuler({ kind: "narrative", id: "test", house: i + 1, scenarioId: "test", resolved: false })).toBe(house.ruler));
+  it("uses the Other's chart ruler for meetings and the Prince's house ruler for scenes", () => {
+    const { chart } = createStubPrince();
+    chart.ascendantSign = "Aquarius";
+    const run = beginRun(42);
+    const meeting = beginRelationalEncounter({ run, opponentSeed: 99, lifetimeRelationalEncounterCount: 64 });
+    const scene = beginNarrativeEncounter({ run, house: 6, scenarioId: "test" });
+    expect(chorusRuler(meeting, chart)).toBe(chartRuler(meeting.opponentChart));
+    expect(chorusRuler(scene, chart)).toBe("Moon");
   });
 });

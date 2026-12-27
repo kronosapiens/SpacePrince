@@ -1,12 +1,11 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { blankGains, runChart } from "@/game/chart";
 import { deriveStatTable, getEffectiveStats, getEffectiveStatsFromPlacement } from "@/game/relational";
-import { beginRelationalEncounter, beginNarrativeEncounter } from "@/game/encounter";
-import { resolveNarrative } from "@/game/narrative";
+import { beginRelationalEncounter } from "@/game/encounter";
+import { houseVisit } from "@/game/narrative";
 import { mulberry32 } from "@/game/rng";
-import { beginRun, enterNode, FIRST_MAP_SEED, isOver, rolloverMap } from "@/game/run";
+import { beginRun, enterHouse, enterNode, FIRST_MAP_SEED, isOver, rolloverMap } from "@/game/run";
 import { resolveTurn } from "@/game/turn";
-import { getScenario } from "@/data/narrative-scenarios";
 import { loadPrince, savePrince } from "@/state/prince";
 import type { PlanetName, PlanetStats, Run } from "@/game/types";
 import { createStubPrince } from "./fixtures";
@@ -33,10 +32,10 @@ describe("run gains", () => {
   });
 
   it("lower effective stats and the stat table when a stat is given up", () => {
-    const run = gain(beginRun(1), "Moon", "testimony", -12);
+    const run = gain(beginRun(1), "Moon", "affliction", -12);
     const moon = runChart(prince.chart, run).planets.Moon;
-    expect(getEffectiveStats(runChart(prince.chart, run), "Moon").testimony).toBe(getEffectiveStats(prince.chart, "Moon").testimony - 12);
-    const row = deriveStatTable(moon).rows.find((r) => r.key === "testimony")!;
+    expect(getEffectiveStatsFromPlacement(moon).affliction).toBe(getEffectiveStats(prince.chart, "Moon").affliction - 12);
+    const row = deriveStatTable(moon).rows.find((r) => r.key === "affliction")!;
     expect(row).toMatchObject({ gains: -12, total: row.core + row.placement - 12 });
   });
 
@@ -45,7 +44,7 @@ describe("run gains", () => {
     const entered = enterNode({
       run, chart: prince.chart, nodeId: "2C", lifetimeRelationalEncounterCount: 1, encounterIdSeed: 2,
     });
-    expect(entered.encounter?.fortunate).toEqual(["Mercury"]);
+    expect(entered.encounter).toMatchObject({ kind: "relational", fortunate: ["Mercury"] });
     const chart = runChart(prince.chart, entered);
     const before = getEffectiveStats(runChart(prince.chart, run), "Mercury");
     const boosted = { ...before, testimony: before.testimony + 12, affliction: before.affliction + 12 };
@@ -63,10 +62,8 @@ describe("run gains", () => {
   });
 
   it("last from a narrative choice through later encounters and maps, and reset at a new run", () => {
-    const scenario = getScenario("house-02-gemini");
-    let run = beginRun(3);
-    run = { ...run, encounter: beginNarrativeEncounter({ run, house: scenario.house, scenarioId: scenario.scenarioId }) };
-    const next = resolveNarrative(run, prince, scenario, "first", { chosen: "Sun" })!;
+    const run = enterHouse(beginRun(3), prince.chart, 9);
+    const next = houseVisit(run, prince)!.resolve("joy", { chosen: "Sun" })!;
     expect(next.gains.Sun.resolve).toBe(12);
     const relational = { ...next, encounter: beginRelationalEncounter({ run: next, opponentSeed: 5, lifetimeRelationalEncounterCount: 64 }) };
     const turn = resolveTurn(relational, prince.chart, "Sun", "Testimony", mulberry32(1))!;
@@ -83,7 +80,6 @@ describe("run gains", () => {
     run.state.Moon.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve + 6;
     savePrince({ ...prince, runs: [run] });
     expect(loadPrince()!.runs[0]!.state.Moon.tension).toBe(run.state.Moon.tension);
-
   });
 
   it("keep a planet lit in a relational encounter through a blow its natal Resolve could not hold", () => {

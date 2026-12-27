@@ -1,6 +1,6 @@
-import type { NarrativeScenario } from "@/game/narrative";
 import { SIGNS } from "@/game/data";
 import type { SignName } from "@/game/types";
+import type { SceneText } from "./narrative/shared";
 import { HOUSE_01_SCENES } from "./narrative/house-01";
 import { HOUSE_02_SCENES } from "./narrative/house-02";
 import { HOUSE_03_SCENES } from "./narrative/house-03";
@@ -20,13 +20,19 @@ const HOUSE_SCENES = [
   HOUSE_09_SCENES, HOUSE_10_SCENES, HOUSE_11_SCENES, HOUSE_12_SCENES,
 ];
 
-/** One scene per house–sign pair, its id derived from both. */
+export interface NarrativeScenario extends SceneText {
+  scenarioId: string;
+  house: number;
+  sign: SignName;
+}
+
+const sceneId = (house: number, sign: SignName) =>
+  `house-${String(house).padStart(2, "0")}-${sign.toLowerCase()}`;
+
 export const NARRATIVE_SCENARIOS: NarrativeScenario[] = HOUSE_SCENES.flatMap((scenes, i) => SIGNS.map((sign) => ({
-  scenarioId: `house-${String(i + 1).padStart(2, "0")}-${sign.toLowerCase()}`, house: i + 1, sign, ...scenes[sign],
+  scenarioId: sceneId(i + 1, sign), house: i + 1, sign, ...scenes[sign],
 })));
 
-export const SCENARIOS_BY_HOUSE: Record<number, NarrativeScenario[]> = {};
-for (const scenario of NARRATIVE_SCENARIOS) (SCENARIOS_BY_HOUSE[scenario.house] ??= []).push(scenario);
 const SCENARIOS_BY_ID = new Map(NARRATIVE_SCENARIOS.map((scenario) => [scenario.scenarioId, scenario]));
 
 export function getScenario(scenarioId: string): NarrativeScenario {
@@ -35,11 +41,6 @@ export function getScenario(scenarioId: string): NarrativeScenario {
   return scenario;
 }
 
-/** Exhaust the house's matching-sign scenes before repeating one. */
-export function pickScenario(house: number, sign: SignName, seenScenarioIds: readonly string[], rng: () => number): NarrativeScenario {
-  const matching = (SCENARIOS_BY_HOUSE[house] ?? []).filter((scenario) => scenario.sign === sign);
-  const unseen = matching.filter((scenario) => !seenScenarioIds.includes(scenario.scenarioId));
-  const pool = unseen.length ? unseen : matching;
-  if (!pool.length) throw new Error(`No scenarios for house ${house} in ${sign}`);
-  return pool[Math.floor(rng() * pool.length)]!;
+export function pickScenario(house: number, sign: SignName): NarrativeScenario {
+  return getScenario(sceneId(house, sign));
 }

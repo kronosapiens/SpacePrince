@@ -1,9 +1,11 @@
 import { runChart } from "@/game/chart";
 import { newlyCombusted } from "@/game/combust";
+import { getEffectiveStats, STAT_KEYS } from "@/game/relational";
 import { hashString, mulberry32 } from "@/game/rng";
 import { resolveTurn } from "@/game/turn";
 import type { Run } from "@/game/types";
-import { relationalTension, type PlayContext, type Policy } from "./play";
+import { unlockedPlanets } from "@/game/unlocks";
+import { narrativeChoices, relationalTension, type PlayContext, type Policy } from "./play";
 import { best, POLICIES, randomPolicy } from "./policies";
 import { routeChoices, type Route } from "./routes";
 
@@ -15,14 +17,32 @@ function atNode(play: PlayContext, run: Run, choice: "route" | "house"): PlayCon
   return { ...play, rng: mulberry32(seed) };
 }
 
-export const TRAININGS = ["skip", "train"] as const;
+export const TRAININGS = ["preserve", "develop", "adapt"] as const;
 export type Training = typeof TRAININGS[number];
 
-const skip = () => ({ optionId: "leave", selection: {} });
-const train: Policy["narrative"] = (play, run, options) => {
-  const offers = options.filter(({ option }) => option.exchange);
-  return offers.length ? randomPolicy.narrative(atNode(play, run, "house"), run, offers) : skip();
-};
+function houseStrategy(training: Training): Policy["narrative"] {
+  return (play, run, options) => {
+    const roster = unlockedPlanets(play.prince.numRelationalEncounters);
+    function totals(state: Run) {
+      const chart = runChart(play.prince.chart, state);
+      let health = 0, constitution = 0, gain = 0;
+      for (const p of roster) {
+        const max = getEffectiveStats(chart, p).resolve;
+        constitution += max;
+        health += Math.max(0, max - state.state[p].tension);
+        for (const stat of STAT_KEYS) gain += state.gains[p][stat] - run.gains[p][stat];
+      }
+      return { health, constitution, gain };
+    }
+    const entry = totals(run);
+    const develop = training === "develop" || (training === "adapt" && 2 * entry.health > entry.constitution);
+    return best(narrativeChoices(options), ({ next }) => {
+      const { health, gain } = totals(next);
+      const alive = health > 0 ? 1 : 0;
+      return develop ? [alive, gain, health, next.light] : [alive, health, gain, next.light];
+    }, atNode(play, run, "house").rng);
+  };
+}
 
 function byOutcome(rank: (turn: { light: number; healthLost: number; planetsLost: number }) => [number, number]): Policy["relational"] {
   return (play, run, actions) => {
@@ -49,7 +69,7 @@ export const encounters = {
 export function player(encounter: keyof typeof encounters, training: Training, route: Route): Policy {
   return {
     relational: encounters[encounter],
-    narrative: training === "train" ? train : skip,
+    narrative: houseStrategy(training),
     route(play, run) {
       const choices = routeChoices(run.map.graph, run.map.visitedNodeIds);
       return randomPolicy.route(atNode(play, run, "route"), run, choices[route]);

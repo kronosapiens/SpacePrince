@@ -1164,7 +1164,6 @@
 
 .exchange-instruction { font-size: 20px; }
 .exchange-terms { font-size: 18px; color: var(--mist); }
-.exchange-terms[aria-hidden="true"] { visibility: hidden; }
 @media (min-width: 900px) and (max-height: 800px) {
   .narrative-column {
     --narrative-gap: 10px;

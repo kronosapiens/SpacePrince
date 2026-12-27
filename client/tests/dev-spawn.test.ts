@@ -26,6 +26,12 @@ describe("development snapshots", () => {
     expect(loadPrince()!.runs.slice(0, -1)).toEqual(history);
   });
 
+  it("spawns the pinned house and sign without Fortune", () => {
+    const run = spawn("narrative", { house: 6, sign: "Aries" }).runs.at(-1)!;
+    expect(run.encounter).toMatchObject({ kind: "narrative", house: 6, scenarioId: "house-06-aries" });
+    expect(run.encounter).not.toHaveProperty("fortunate");
+  });
+
   it("derives final Light from synthetic node deltas", () => {
     const prince = spawnEnd();
     const run = prince.runs.at(-1)!;

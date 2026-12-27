@@ -1,18 +1,16 @@
 import { blankGains, blankSideState, derivePlacements, getDignity, runChart } from "@/game/chart";
-import { isCombusted } from "@/game/combust";
+import { remainingResolve } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS, SIGNS } from "@/game/data";
-import { beginNarrativeEncounter } from "@/game/encounter";
-import { narrativeContext, resolveNarrative, visibleOptions, type NarrativeScenario } from "@/game/narrative";
-import { beginRun } from "@/game/run";
+import type { NarrativeScenario } from "@/data/narrative-scenarios";
+import { houseVisit } from "@/game/narrative";
+import { beginRun, enterHouse } from "@/game/run";
 import type { PlanetName, Prince, Run } from "@/game/types";
 import { unlockedPlanets } from "@/game/unlocks";
 import { createStubPrince } from "./fixtures";
 
 export const BASE_PRINCE = createStubPrince();
 const BASE_RUN = beginRun(42);
-export type Occupancy = "empty" | "favorable" | "adverse" | "neutral" | "balanced";
-export type Condition = "clean" | "injured" | "near combustion" | "one lit";
 
 export const CATALOGUE_STATES = [
   { name: "first-healthy-penniless", tier: 0, condition: "clean", light: 0, occupancy: "empty" },
@@ -26,17 +24,14 @@ export const CATALOGUE_STATES = [
   { name: "adverse-wounded-funded", tier: 32, condition: "injured", light: 360, occupancy: "adverse" },
 ] as const;
 
-export function chartFor(scene: NarrativeScenario, occupancy: Occupancy) {
+type Sample = typeof CATALOGUE_STATES[number];
+
+export function chartFor(scene: NarrativeScenario, occupancy: Sample["occupancy"]) {
   const signIndex = SIGNS.indexOf(scene.sign);
-  const strong = PLANETS.find((p) => ["Domicile", "Exaltation"].includes(getDignity(p, scene.sign)))!;
-  const weak = PLANETS.find((p) => ["Detriment", "Fall"].includes(getDignity(p, scene.sign)))!;
-  const neutral = PLANETS.find((p) => getDignity(p, scene.sign) === "Neutral")!;
-  const occupants = occupancy === "balanced" ? [strong, weak]
-    : occupancy === "favorable" ? [strong]
-    : occupancy === "adverse" ? [weak]
-    : occupancy === "neutral" ? [neutral] : [];
+  const dignities = occupancy === "favorable" ? ["Domicile", "Exaltation"] : ["Detriment", "Fall"];
+  const occupant = occupancy === "empty" ? undefined : PLANETS.find((p) => dignities.includes(getDignity(p, scene.sign)));
   const longitudes = Object.fromEntries(PLANETS.map((p, i) =>
-    [p, (occupants.includes(p) ? signIndex : (signIndex + 1 + i) % 12) * 30 + 15],
+    [p, (p === occupant ? signIndex : (signIndex + 1 + i) % 12) * 30 + 15],
   )) as Record<PlanetName, number>;
   return {
     ...BASE_PRINCE.chart,
@@ -44,7 +39,7 @@ export function chartFor(scene: NarrativeScenario, occupancy: Occupancy) {
   };
 }
 
-export function stateFor(scene: NarrativeScenario, prince: Prince, condition: Condition, light: number) {
+export function stateFor(scene: NarrativeScenario, prince: Prince, condition: Sample["condition"], light: number) {
   const run: Run = { ...BASE_RUN, light, state: blankSideState(), gains: blankGains() };
   const roster = unlockedPlanets(prince.numRelationalEncounters);
   for (const [i, p] of roster.entries()) {
@@ -54,11 +49,10 @@ export function stateFor(scene: NarrativeScenario, prince: Prince, condition: Co
       : condition === "one lit" && i > 0 ? resolve
       : Math.min(resolve - 12, 6 + i * 6);
   }
-  run.encounter = beginNarrativeEncounter({ run, house: scene.house, scenarioId: scene.scenarioId });
-  return run;
+  return enterHouse(run, prince.chart, scene.house);
 }
 
-export function catalogueState(scene: NarrativeScenario, sample: typeof CATALOGUE_STATES[number]) {
+export function catalogueState(scene: NarrativeScenario, sample: Sample) {
   const prince = { ...BASE_PRINCE, chart: chartFor(scene, sample.occupancy), numRelationalEncounters: sample.tier };
   return { prince, run: stateFor(scene, prince, sample.condition, sample.light) };
 }
@@ -67,21 +61,21 @@ export function narrativeMeasures(prince: Prince, run: Run) {
   const chart = runChart(prince.chart, run);
   const roster = unlockedPlanets(prince.numRelationalEncounters);
   const remaining = Object.fromEntries(roster.map((p) =>
-    [p, Math.max(0, getEffectiveStatsFromPlacement(chart.planets[p]).resolve - run.state[p].tension)])) as Partial<Record<PlanetName, number>>;
+    [p, Math.max(0, remainingResolve(chart.planets[p], run.state[p]))])) as Partial<Record<PlanetName, number>>;
   return {
     light: run.light,
     capacity: Object.values(remaining).reduce((sum, amount) => sum + amount, 0),
     remaining,
-    lit: roster.filter((p) => !isCombusted(chart.planets[p], run.state[p])),
+    lit: roster.filter((p) => remaining[p]! > 0),
     gains: run.gains,
   };
 }
 
-export function narrativeOutcomes(prince: Prince, run: Run, scene: NarrativeScenario) {
-  const ctx = narrativeContext(prince, run, scene.house);
-  return visibleOptions(run, ctx, scene).flatMap(({ option, selections }) => selections.map((selection) => {
-    const next = resolveNarrative(run, prince, scene, option.id, selection);
-    if (!next) throw new Error(`Invalid narrative choice: ${scene.scenarioId}/${option.id}`);
-    return { option, selection, joy: next.encounter?.kind === "narrative" && !!next.encounter.joy, after: narrativeMeasures(prince, next) };
+export function narrativeOutcomes(prince: Prince, run: Run) {
+  const { options, resolve } = houseVisit(run, prince)!;
+  return options.flatMap((option) => option.selections.map((selection) => {
+    const next = resolve(option.id, selection);
+    if (next?.encounter?.kind !== "narrative") throw new Error(`Invalid narrative choice: ${option.id}`);
+    return { option, selection, joy: !!next.encounter.joy, after: narrativeMeasures(prince, next) };
   }));
 }

@@ -44,7 +44,6 @@ export function beginRun(seed = randomSeed(), mapSeed = Math.floor(mulberry32(se
     map: newMapState(mapSeed),
     mapsCompleted: 0,
     encounter: null,
-    seenScenarioIds: [],
     events: [],
   };
 }
@@ -77,27 +76,23 @@ export function enterNode(input: EnterNodeInput): Run {
   const content = input.forceNarrativeHouse
     ? { kind: "narrative" as const, house: input.forceNarrativeHouse }
     : rollArrival(input.forceRelational ? "relational" : node.kind, arrivalSeed);
-  const roster = unlockedPlanets(lifetimeRelationalEncounterCount, devUnlockAll);
-  const fortunate = rollFortune(runChart(chart, entered), entered.state, roster, arrivalSeed);
   entered.map.rolledNodes = { ...run.map.rolledNodes, [nodeId]: content };
-  if (content.kind === "relational") {
-    const encounter = beginRelationalEncounter({
-      run: entered,
-      opponentSeed: content.opponentSeed,
-      lifetimeRelationalEncounterCount,
-      devUnlockAll,
-      encounterIdSeed: arrivalSeed,
-    });
-    entered.map.rolledNodes[nodeId] = { ...content, ruler: encounterRuler(encounter) };
-    return { ...entered, encounter: { ...encounter, fortunate } };
-  }
-  const rng = mulberry32(arrivalSeed);
-  const { scenarioId } = pickScenario(content.house, houseSign(chart, content.house), run.seenScenarioIds, rng);
-  return {
-    ...entered,
-    encounter: { ...beginNarrativeEncounter({ run: entered, house: content.house, scenarioId }), fortunate },
-    seenScenarioIds: [...run.seenScenarioIds, scenarioId],
-  };
+  if (content.kind === "narrative") return enterHouse(entered, chart, content.house);
+  const encounter = beginRelationalEncounter({
+    run: entered,
+    opponentSeed: content.opponentSeed,
+    lifetimeRelationalEncounterCount,
+    devUnlockAll,
+    encounterIdSeed: arrivalSeed,
+  });
+  const fortunate = rollFortune(runChart(chart, entered), entered.state, encounter.roster, arrivalSeed);
+  entered.map.rolledNodes[nodeId] = { ...content, ruler: encounterRuler(encounter) };
+  return { ...entered, encounter: { ...encounter, fortunate } };
+}
+
+export function enterHouse(run: Run, chart: Chart, house: number): Run {
+  const { scenarioId } = pickScenario(house, houseSign(chart, house));
+  return { ...run, encounter: beginNarrativeEncounter({ run, house, scenarioId }) };
 }
 
 /** The seventh map is complete or every fielded planet is at zero Health. */

@@ -1,14 +1,13 @@
 import { expect, it } from "vitest";
-import { getScenario } from "@/data/narrative-scenarios";
-import { narrativeOptions, relationalActions, type PlayContext, type Policy } from "@/eval/play";
-import { player } from "@/eval/reference";
+import { narrativeOptions, playEncounter, relationalActions, type PlayContext, type Policy } from "@/eval/play";
+import { player, TRAININGS, type Training } from "@/eval/reference";
 import { routeChoices } from "@/eval/routes";
 import { ENCOUNTERS, type Encounter } from "@/eval/study";
 import { PLANETS } from "@/game/data";
-import { beginNarrativeEncounter, beginRelationalEncounter } from "@/game/encounter";
+import { beginRelationalEncounter } from "@/game/encounter";
 import { eligibleNext, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { getEffectiveStats } from "@/game/relational";
-import { beginRun } from "@/game/run";
+import { beginRun, enterHouse } from "@/game/run";
 import { relationalTurnRng } from "@/game/turn";
 import { createStubPrince } from "./fixtures";
 
@@ -24,7 +23,7 @@ function woundedChart(opponentSeed: number) {
   const encounter = beginRelationalEncounter({ run, opponentSeed, lifetimeRelationalEncounterCount: prince.numRelationalEncounters });
   const actions = relationalActions(run, prince.chart, encounter);
   return (name: Encounter) => {
-    const policy = player(name, "train", "rush");
+    const policy = player(name, "develop", "rush");
     return policy.relational(context(policy), { ...run, encounter }, actions);
   };
 }
@@ -54,31 +53,66 @@ it("lets Defensive prioritize net Health and use Light to break ties", () => {
   expect(choose("greedy")).toEqual({ planet: "Venus", verb: "Testimony" });
 });
 
-it("samples a legal offer before its planets, independently of turn draws", () => {
-  const run = beginRun(1);
-  const scenario = getScenario("house-04-sagittarius");
-  run.encounter = beginNarrativeEncounter({ run, house: scenario.house, scenarioId: scenario.scenarioId });
-  const offers = narrativeOptions(run, prince, scenario);
-  // Home offers six single planets and 42 pairs. The first draw (0.46) selects the single offer.
+it("breaks exact ties across all assignments independently of turn draws", () => {
+  const run = enterHouse(beginRun(2), prince.chart, 4);
+  const offers = narrativeOptions(run, prince);
+  // Seven singles and 42 pairs each buy 24 Constitution for 24 Health.
   for (const name of ENCOUNTERS) {
-    const train = player(name, "train", "rush");
-    const skip = player(name, "skip", "rush");
-    const play = context(train, () => 0.99);
-    expect(skip.narrative(context(skip), run, offers)).toEqual({ optionId: "leave", selection: {} });
-    expect(train.narrative(play, run, offers)).toEqual({ optionId: "first", selection: { chosen: "Sun" } });
-    play.trial.gameSeed = 2;
-    expect(train.narrative(play, run, offers)).toEqual({ optionId: "second", selection: { chosen: "Mars", partner: "Venus" } });
+    const develop = player(name, "develop", "rush");
+    const play = context(develop, () => 0.99);
+    expect(develop.narrative(play, run, offers)).toMatchObject({ optionId: "E", selection: { chosen: "Venus", partner: "Mars" } });
+    play.trial.gameSeed = 18;
+    expect(develop.narrative(play, run, offers)).toMatchObject({ optionId: "B", selection: { chosen: "Mercury" } });
   }
 });
 
-it("takes the sacrifice at XII when legal and leaves when only the Moon is unlocked", () => {
-  const run = beginRun(1);
-  const scenario = getScenario("house-12-sagittarius");
-  run.encounter = beginNarrativeEncounter({ run, house: scenario.house, scenarioId: scenario.scenarioId });
-  const train = player("greedy", "train", "rush");
-  const choose = (p: typeof prince) => train.narrative({ ...context(train), prince: p }, run, narrativeOptions(run, p, scenario));
-  expect(choose(prince).optionId).toBe("first");
-  expect(choose(createStubPrince({ numRelationalEncounters: 0 }))).toEqual({ optionId: "leave", selection: {} });
+it("switches from preserving Health to developing above half the unlocked chart", () => {
+  const prince = createStubPrince({ numRelationalEncounters: 1 });
+  const run = enterHouse(beginRun(2), prince.chart, 2); // Livelihood draws B and E.
+  run.light = 36;
+  run.gains.Moon.resolve = 12;
+  run.state.Moon.tension = 36; // Dark, with the extra Constitution.
+  run.state.Mercury.tension = 18; // 54 Health left of a combined 108.
+  const choose = (training: Training) =>
+    playEncounter({ ...context(player("greedy", training, "rush")), prince }, run);
+
+  const preserve = choose("preserve");
+  expect(preserve.gains).toEqual(run.gains);
+  expect(preserve.state).toEqual(run.state);
+  expect(choose("develop")).toMatchObject({
+    light: 36, gains: { Mercury: { resolve: 24 } }, state: { Mercury: { tension: 54 } },
+  });
+  expect(choose("adapt")).toEqual(preserve);
+  run.state.Mercury.tension--;
+  expect(choose("adapt")).toEqual(choose("develop"));
+  run.state.Mercury.tension = 66; // Paying the last 6 Health would end the run.
+  expect(choose("develop").gains).toEqual(run.gains);
+});
+
+it("breaks a Health tie with training, even when the chosen payer goes dark", () => {
+  const prince = createStubPrince({ numRelationalEncounters: 2 });
+  const run = enterHouse(beginRun(8), prince.chart, 12); // D and A both cost 12 Health, only D teaches Healing.
+  run.state.Moon.tension = 12;
+  run.state.Venus.tension = 48;
+  for (const training of TRAININGS) {
+    const next = playEncounter({ ...context(player("greedy", training, "rush")), prince }, run);
+    expect(next.gains.Venus.testimony).toBe(12);
+    // The seeded tie picks the Moon even though Mercury could pay and stay lit.
+    expect(next.map.outcomes[run.map.currentNodeId]!.combusts).toEqual(["Moon"]);
+  }
+});
+
+it("keeps Light at Labor when Health and stat gains tie", () => {
+  const prince = createStubPrince({ numRelationalEncounters: 1 });
+  const run = enterHouse(beginRun(1), prince.chart, 6);
+  run.light = 12;
+  const offers = narrativeOptions(run, prince);
+  // Without the Light tiebreaker this seed picks B.
+  expect(offers.map(({ id, resolve }) => [id, resolve({}).light])).toEqual([["B", 0], ["F", 12]]);
+  for (const training of TRAININGS) {
+    const policy = player("greedy", training, "rush");
+    expect(policy.narrative({ ...context(policy), prince }, run, offers).optionId).toBe("F");
+  }
 });
 
 it("follows matching shortest and longest legal paths independently of turn and training choices", () => {
@@ -94,10 +128,10 @@ it("follows matching shortest and longest legal paths independently of turn and 
     }
     return map.visitedNodeIds;
   }
-  expect(path(context(player("defensive", "train", "rush")))).toEqual(["1C", "3C", "5C", "7C"]);
-  const explored = path(context(player("defensive", "train", "explore")));
+  expect(path(context(player("defensive", "develop", "rush")))).toEqual(["1C", "3C", "5C", "7C"]);
+  const explored = path(context(player("defensive", "develop", "explore")));
   expect(explored).toHaveLength(10);
-  expect(path(context(player("greedy", "skip", "explore"), () => 0.99))).toEqual(explored);
+  expect(path(context(player("greedy", "preserve", "explore"), () => 0.99))).toEqual(explored);
 });
 
 it("weights a fork by complete tied paths", () => {

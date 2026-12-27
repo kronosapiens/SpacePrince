@@ -31,7 +31,7 @@ Every paragraph marked **Original adaptation** is proposed game writing, not a s
 
 Source summaries are deliberately brief across each whole webpage.
 Similar wording and shared conventions do not establish independent consensus.
-No interpretation below follows from Venus ruling a sign, the game's fixed house rulers, or Venus rejoicing in V.
+No interpretation below follows from Venus ruling a sign or rejoicing in V.
 
 ## I — Self
 

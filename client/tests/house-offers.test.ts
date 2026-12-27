@@ -1,338 +1,139 @@
 import { expect, it } from "vitest";
-import { getScenario, pickScenario } from "@/data/narrative-scenarios";
-import { houseSign, runChart } from "@/game/chart";
-import { remainingResolve } from "@/game/combust";
-import { previewCrossing, RELINQUISH_PRICE } from "@/game/crossing";
-import { PLANETS } from "@/game/data";
-import { beginNarrativeEncounter } from "@/game/encounter";
-import { narrativeContext, previewOption, resolveNarrative, visibleOptions } from "@/game/narrative";
-import { getEffectiveStats } from "@/game/relational";
-import { beginRun, MAPS_PER_RUN } from "@/game/run";
-import { createStubPrince } from "./fixtures";
+import { HOUSE_OFFERS } from "@/data/house-offers";
+import { HOUSES } from "@/data/houses";
 
-function visit(house: number) {
-  const prince = createStubPrince({ seed: 760 });
-  for (const p of PLANETS) prince.chart.planets[p].dignity = "Neutral";
-  const scenario = pickScenario(house, houseSign(prince.chart, house), [], () => 0);
-  const run = beginRun(42);
-  run.encounter = beginNarrativeEncounter({ run, house, scenarioId: scenario.scenarioId });
-  return { prince, run, scenario };
+it("covers each of the twelve houses once in its group", () => {
+  const numbers = (group: typeof HOUSE_OFFERS[number]["group"]) =>
+    HOUSE_OFFERS.filter((row) => row.group === group).map((row) => row.house);
+  expect(HOUSE_OFFERS.map(({ house }) => house)).toEqual(HOUSES.map(({ num }) => num));
+  expect(numbers("angular")).toEqual([1, 4, 7, 10]);
+  expect(numbers("favorable")).toEqual([3, 5, 9, 11]);
+  expect(numbers("averse")).toEqual([2, 6, 8, 12]);
+});
+
+for (const { house, offers, joy } of HOUSE_OFFERS) {
+  it(`house ${house} uses positive 12-point steps and spends Light only to spare exertion or restore Health`, () => {
+    const responses = Object.values(offers);
+    if (joy) responses.push(joy);
+    for (const { lightCost, planets } of responses) {
+      for (const amount of [lightCost, ...planets.flatMap((effect) => Object.values(effect))]) {
+        if (typeof amount !== "number") continue;
+        expect(amount).toBeGreaterThan(0);
+        expect(amount % 12).toBe(0);
+      }
+      if (lightCost === undefined) continue;
+      for (const effect of planets) {
+        expect(effect.restore).toBeGreaterThan(0);
+        for (const stat of ["constitution", "earnedConstitutionCost", "damage", "damageCost", "healing", "fortune"]) {
+          expect(effect).not.toHaveProperty(stat);
+        }
+      }
+    }
+  });
 }
 
-it("records the choice once and rejects a missing, mismatched or resolved encounter", () => {
-  const { run, prince, scenario } = visit(5);
-  const next = resolveNarrative(run, prince, scenario, "leave", {})!;
-  expect(next.map.outcomes[run.map.currentNodeId]).toMatchObject({ summary: "Creativity · leave", lightDelta: 0 });
-  expect(resolveNarrative(next, prince, scenario, "leave", {})).toBeNull();
-  expect(resolveNarrative({ ...run, encounter: null }, prince, scenario, "leave", {})).toBeNull();
-  expect(resolveNarrative(run, prince, getScenario("house-05-aries"), "leave", {})).toBeNull();
-  expect(resolveNarrative(run, prince, scenario, "unknown", {})).toBeNull();
+const restore = (target: string, amount: number) => ({ target, restore: amount });
+it.each([
+  { house: 3, recovery: [
+    [restore("unlocked", 24)], [restore("lit", 12), restore("unlocked", 12)], [restore("dark", 12), restore("dark", 12)],
+  ] },
+  { house: 9, recovery: [
+    [restore("unlocked", 12), restore("unlocked", 12)], [restore("lit", 24)], [restore("dark", 24)],
+  ] },
+  { house: 11, recovery: [[restore("unlocked", 12)], [restore("leastHealth", 24)], [restore("dark", 24)]] },
+])("house $house distributes recovery across the intended recipients", ({ house, recovery }) => {
+  const { A, B, C } = HOUSE_OFFERS[house - 1]!.offers;
+  expect([A.planets, B.planets, C.planets]).toEqual(recovery);
 });
 
-it("always offers Leave without charging or changing the chart", () => {
-  for (let house = 1; house <= 12; house++) {
-    const { prince, run, scenario } = visit(house);
-    const next = resolveNarrative(run, prince, scenario, "leave", {})!;
-    expect(next).toMatchObject({ encounter: { resolved: true }, gains: run.gains, state: run.state, light: run.light });
-    expect(next.encounter).not.toMatchObject({ joy: true });
+it("Home offers a choice between providing for one planet or two", () => {
+  const { offers } = HOUSE_OFFERS[3]!;
+  for (const offer of [offers.A, offers.B, offers.C]) expect(offer.planets).toHaveLength(1);
+  for (const offer of [offers.D, offers.E, offers.F]) expect(offer.planets).toHaveLength(2);
+});
+
+it("Self offers each stat for free or twice as much for 12 Health", () => {
+  const { offers } = HOUSE_OFFERS[0]!;
+  for (const stat of ["constitution", "damage", "healing"]) {
+    expect(Object.values(offers)).toContainEqual({ planets: [{ target: "lit", [stat]: 12 }] });
+    expect(Object.values(offers)).toContainEqual({ planets: [{ target: "lit", healthCost: 12, [stat]: 24 }] });
   }
 });
 
-it("at Self, any single stat costs 12 Health", () => {
-  const { prince, run, scenario } = visit(1);
-  for (const [id, stat] of [["first", "resolve"], ["second", "testimony"], ["third", "affliction"]] as const) {
-    const next = resolveNarrative(run, prince, scenario, id, { chosen: "Sun" })!;
-    expect(next.gains.Sun).toEqual({ ...run.gains.Sun, [stat]: 12, luck: 12 });
-    expect(remainingResolve(runChart(prince.chart, next).planets.Sun, next.state.Sun))
-      .toBe(getEffectiveStats(prince.chart, "Sun").resolve - 12);
+it.each([
+  { house: 3, recipient: "student" },
+  { house: 9, recipient: "lowestStat" },
+])("house $house offers one lesson per stat to a single $recipient target", ({ house, recipient }) => {
+  const { offers } = HOUSE_OFFERS[house - 1]!;
+  const stats = [offers.D, offers.E, offers.F].map(({ planets }) => {
+    expect(planets).toHaveLength(1);
+    const { target, ...lesson } = planets[0]!;
+    expect(target).toBe(recipient);
+    expect(Object.keys(lesson)).toHaveLength(1);
+    return Object.keys(lesson)[0];
+  });
+  expect(stats.sort()).toEqual(["constitution", "damage", "healing"]);
+});
+
+it("every pair of distinct ordinary responses includes a choice that costs no Light", () => {
+  for (const { house, offers } of HOUSE_OFFERS) {
+    const paid = Object.values(offers).filter((offer) => offer.lightCost);
+    expect(paid.length, `house ${house}`).toBeLessThanOrEqual(1);
   }
 });
 
-it("keeps training available without a bonus when the joy planet is locked or injured", () => {
-  const { prince, run, scenario } = visit(1);
-  const train = () => resolveNarrative(run, prince, scenario, "second", { chosen: "Moon" });
-  const ordinary = { gains: { Moon: { testimony: 12, luck: 0 } }, encounter: { joy: false } };
-  prince.numRelationalEncounters = 0;
-  expect(train()).toMatchObject(ordinary);
-  prince.numRelationalEncounters = 1;
-  run.state.Mercury.tension = 12;
-  expect(train()).toMatchObject(ordinary);
+it("The Hidden can train a dark planet in Healing or restore its Health through withdrawal or Light", () => {
+  const { offers } = HOUSE_OFFERS[11]!;
+  expect(offers.C).toEqual({ planets: [{ target: "lit", healthCost: "all" }, { target: "dark", restore: 24 }] });
+  expect(offers.D).toEqual({ planets: [{ target: "lit", healthCost: 12 }, { target: "dark", healing: 12 }] });
+  expect(offers.F).toEqual({ planets: [{ target: "dark", restore: 24 }], lightCost: 24 });
 });
 
-it("at Livelihood, domicile waives the Moon's Health cost and leaves the 36 Light price intact", () => {
-  const { prince, run, scenario } = visit(2);
-  Object.assign(prince.chart.planets.Moon, { sign: scenario.sign, dignity: "Domicile" });
-  const buy = (id: string) => resolveNarrative(run, prince, scenario, id, { chosen: "Moon" });
-  run.light = 24;
-  const small = buy("first")!;
-  expect(small.gains.Moon.resolve).toBe(12);
-  expect(small.light).toBe(24);
-  expect(buy("second")).toBeNull();
-  run.light = 36;
-  const large = buy("second")!;
-  expect(large.light).toBe(0);
-  expect(large.gains.Moon.resolve).toBe(24);
-  expect(large.map.outcomes[run.map.currentNodeId]!.lightDelta).toBe(-36);
-  for (const next of [small, large]) {
-    expect(remainingResolve(runChart(prince.chart, next).planets.Moon, next.state.Moon))
-      .toBe(getEffectiveStats(prince.chart, "Moon").resolve);
-  }
+it("Transformation grants the same Constitution for Damage from the recipient or a dark donor", () => {
+  const { offers } = HOUSE_OFFERS[7]!;
+  const recipient = { target: "lit", constitution: 24 };
+  expect(offers.B.planets).toEqual([{ ...recipient, damageCost: 12 }]);
+  expect(offers.C.planets).toEqual([recipient, { target: "dark", damageCost: 12 }]);
 });
 
-it("adjusts a fixed Health price by the payer's dignity without turning a discount into healing", () => {
-  const { prince, run, scenario } = visit(5);
-  const saturn = prince.chart.planets.Saturn;
-  saturn.sign = scenario.sign;
-  const train = () => resolveNarrative(run, prince, scenario, "third", { chosen: "Saturn" })!;
-  for (const [dignity, price] of [
-    ["Fall", 48], ["Detriment", 36], ["Neutral", 24], ["Domicile", 12], ["Exaltation", 0],
-  ] as const) {
-    saturn.dignity = dignity;
-    expect(train().state.Saturn.tension).toBe(price);
-  }
-  run.state.Saturn.tension = 12;
-  run.encounter!.fortunate = ["Saturn"];
-  expect(train().state.Saturn.tension).toBe(12);
-});
-
-it("requires Mars in fall to survive the adjusted price even when training max Health", () => {
-  const { prince, run, scenario } = visit(2);
-  Object.assign(prince.chart.planets.Mars, { sign: scenario.sign, dignity: "Fall" });
-  const healthAfterTraining = () => {
-    const next = resolveNarrative(run, prince, scenario, "first", { chosen: "Mars" });
-    return next && remainingResolve(runChart(prince.chart, next).planets.Mars, next.state.Mars);
-  };
-  expect(getEffectiveStats(prince.chart, "Mars").resolve).toBe(36);
-  expect(healthAfterTraining()).toBeNull();
-  run.encounter!.fortunate = ["Mars"];
-  expect(healthAfterTraining()).toBe(12);
-  run.encounter!.fortunate = [];
-  run.gains.Mars.resolve = 12;
-  run.state.Mars.tension = 12; // The new capacity starts empty.
-  expect(healthAfterTraining()).toBeNull();
-  run.state.Mars.tension = 0;
-  expect(healthAfterTraining()).toBe(12);
-});
-
-it("at Communication, only the teacher pays and the lit student must be weaker in the chosen action", () => {
-  const { prince, run, scenario } = visit(3);
-  const pair = { chosen: "Moon", partner: "Sun" } as const;
-  const teachHealing = () => resolveNarrative(run, prince, scenario, "first", pair);
-  const healing = teachHealing()!;
-  expect(healing.state.Moon.tension).toBe(12);
-  expect(healing.state.Sun.tension).toBe(0);
-  expect(healing.gains.Sun).toMatchObject({ testimony: 12, luck: 12 });
-  expect(healing.gains.Moon.luck).toBe(0);
-  expect(resolveNarrative(run, prince, scenario, "second", pair)).toBeNull();
-  const damage = resolveNarrative(run, prince, scenario, "second", { chosen: "Sun", partner: "Moon" })!;
-  expect(damage.gains.Moon.affliction).toBe(12);
-  run.gains.Sun.testimony = 12; // Now tied with Moon.
-  expect(teachHealing()).toBeNull();
-  run.gains.Sun.testimony = 0;
-  run.state.Sun.tension = getEffectiveStats(prince.chart, "Sun").resolve;
-  expect(teachHealing()).toBeNull();
-});
-
-it("at Home, pays current Health for empty capacity on one or two planets", () => {
-  const { prince, run, scenario } = visit(4);
-  const chosen = "Sun", partner = "Moon";
-  const alone = resolveNarrative(run, prince, scenario, "first", { chosen })!;
-  const together = resolveNarrative(run, prince, scenario, "second", { chosen, partner })!;
-  for (const [next, planet, paid] of [[alone, chosen, 24], [together, chosen, 12], [together, partner, 12]] as const) {
-    expect(next.gains[planet].resolve).toBe(paid);
-    expect(remainingResolve(runChart(prince.chart, next).planets[planet], next.state[planet]))
-      .toBe(getEffectiveStats(prince.chart, planet).resolve - paid);
-  }
-  expect(run.state.Sun.tension).toBe(0);
-  run.state.Moon.tension = getEffectiveStats(prince.chart, partner).resolve - 12;
-  expect(resolveNarrative(run, prince, scenario, "second", { chosen, partner })).toBeNull();
-  expect(resolveNarrative(run, prince, scenario, "first", { chosen, partner })).toBeNull();
-  run.gains.Sun.resolve = 132;
-  expect(resolveNarrative(run, prince, scenario, "first", { chosen })).toBeNull();
-});
-
-it("assigns Healing and Damage in selection order whether the first planet pays or both share", () => {
-  const { prince, run, scenario } = visit(7);
-  const pair = { chosen: "Sun", partner: "Mars" } as const;
-  const ctx = narrativeContext(prince, run, 7);
-  const rows = visibleOptions(run, ctx, scenario);
-  expect(rows.map(({ option }) => option.id)).toEqual(["first", "second", "leave"]);
-  for (const [id, first, second] of [["first", 24, 0], ["second", 12, 12]] as const) {
-    const { option, selections } = rows.find(({ option }) => option.id === id)!;
-    expect(selections).toContainEqual(pair);
-    const next = resolveNarrative(run, prince, scenario, id, pair)!;
-    expect([next.gains.Sun.testimony, next.gains.Mars.affliction]).toEqual([12, 12]);
-    expect([next.state.Sun.tension, next.state.Mars.tension]).toEqual([first, second]);
-    const reversed = resolveNarrative(run, prince, scenario, id, { chosen: "Mars", partner: "Sun" })!;
-    expect(reversed.gains.Mars).toEqual(next.gains.Sun);
-    expect(reversed.gains.Sun).toEqual(next.gains.Mars);
-    expect([reversed.state.Mars.tension, reversed.state.Sun.tension]).toEqual([first, second]);
-    expect(previewOption(run, ctx, option, pair)).toMatchObject({
-      ok: true, success: { gains: next.gains, state: next.state, light: next.light },
+it("Achievement leaders can train alone or spend Health to share the same gain", () => {
+  const { offers } = HOUSE_OFFERS[9]!;
+  for (const stat of ["constitution", "damage", "healing"]) {
+    const leader = { target: "leader", [stat]: 12 };
+    expect(Object.values(offers)).toContainEqual({ planets: [leader] });
+    expect(Object.values(offers)).toContainEqual({
+      planets: [{ ...leader, healthCost: 12 }, { target: "unlocked", [stat]: 12 }],
     });
   }
-  expect(resolveNarrative(run, prince, scenario, "first", { chosen: "Sun" })).toBeNull();
-  expect(resolveNarrative(run, prince, scenario, "first", { chosen: "Sun", partner: "Sun" })).toBeNull();
-  run.gains.Mars.affliction = 24;
-  expect(resolveNarrative(run, prince, scenario, "first", pair)).toBeNull();
 });
 
-it("lets a dark planet gain Damage only as the second planet when the first pays in full", () => {
-  const { prince, run, scenario } = visit(7);
-  run.state.Mars.tension = getEffectiveStats(prince.chart, "Mars").resolve;
-  const pair = { chosen: "Moon", partner: "Mars" } as const;
-  const next = resolveNarrative(run, prince, scenario, "first", pair)!;
-  expect(next.gains.Mars.affliction).toBe(12);
-  expect(next.state.Mars).toEqual(run.state.Mars);
-  expect(resolveNarrative(run, prince, scenario, "first", { chosen: "Mars", partner: "Moon" })).toBeNull();
-  expect(resolveNarrative(run, prince, scenario, "second", pair)).toBeNull();
-  prince.numRelationalEncounters = 0;
-  expect(resolveNarrative(run, prince, scenario, "first", pair)).toBeNull();
-});
-
-it("uses each payer's Fortune for eligibility, preview and payment at Relationships", () => {
-  const { prince, run, scenario } = visit(7);
-  run.encounter!.fortunate = ["Moon"];
-  const pair = { chosen: "Sun", partner: "Moon" } as const;
-  run.state.Moon.tension = getEffectiveStats(prince.chart, "Moon").resolve - 12;
-  const ctx = narrativeContext(prince, run, 7);
-  const shared = visibleOptions(run, ctx, scenario)[1]!;
-  expect(shared.selections).toContainEqual(pair);
-  const next = resolveNarrative(run, prince, scenario, "second", pair)!;
-  expect(next.state.Sun.tension).toBe(12);
-  expect(next.state.Moon.tension).toBe(run.state.Moon.tension);
-  expect(previewOption(run, ctx, shared.option, pair)).toMatchObject({ ok: true, success: { state: next.state } });
-  const alone = resolveNarrative(run, prince, scenario, "first", pair)!;
-  expect(alone.state.Sun.tension).toBe(24);
-  expect(alone.state.Moon).toEqual(run.state.Moon);
-});
-
-it("prices each payer independently and ignores dignity outside the house and on unpaid roles", () => {
-  const { prince, run, scenario } = visit(7);
-  Object.assign(prince.chart.planets.Jupiter, { sign: scenario.sign, dignity: "Domicile" });
-  Object.assign(prince.chart.planets.Mercury, { sign: scenario.sign, dignity: "Detriment" });
-  Object.assign(prince.chart.planets.Sun, { sign: "Leo", dignity: "Domicile" });
-  const pair = { chosen: "Jupiter", partner: "Mercury" } as const;
-  const share = resolveNarrative(run, prince, scenario, "second", pair)!;
-  expect(share.state).toMatchObject({ Jupiter: { tension: 0 }, Mercury: { tension: 24 } });
-  const alone = resolveNarrative(run, prince, scenario, "first", { ...pair, chosen: "Sun" })!;
-  expect(alone.state).toMatchObject({ Sun: { tension: 24 }, Mercury: { tension: 0 } });
-});
-
-it("requires Damage from the recipient or a dark donor at Transformation, leaving at least 12", () => {
-  const { prince, run, scenario } = visit(8);
-  const chosen = "Sun", partner = "Moon";
-  const own = resolveNarrative(run, prince, scenario, "first", { chosen })!;
-  expect(own.gains.Sun).toMatchObject({ resolve: 24, affliction: -12 });
-  const inherit = () => resolveNarrative(run, prince, scenario, "second", { chosen, partner });
-  expect(inherit()).toBeNull();
-  const moon = getEffectiveStats(prince.chart, partner);
-  run.state.Moon.tension = moon.resolve;
-  run.gains.Moon.affliction = 24 - moon.affliction;
-  const next = inherit()!;
-  expect(getEffectiveStats(runChart(prince.chart, next), partner).affliction).toBe(12);
-  expect(next.gains.Sun).toMatchObject({ resolve: 24, affliction: 0 });
-  expect(next.state.Sun.tension).toBe(36);
-  run.gains.Moon.affliction -= 12;
-  expect(inherit()).toBeNull();
-});
-
-it("at Creativity, both gains must fit and the trainee receives one joy bonus", () => {
-  const { prince, run, scenario } = visit(5);
-  const selected = { chosen: "Venus" } as const;
-  run.gains.Venus.luck = 12;
-  const ctx = narrativeContext(prince, run, 5);
-  const option = visibleOptions(run, ctx, scenario)[2]!.option;
-  const preview = previewOption(run, ctx, option, selected);
-  const take = () => resolveNarrative(run, prince, scenario, option.id, selected);
-  const next = take()!;
-  expect(next.gains.Venus).toMatchObject({ testimony: 12, affliction: 12, luck: 24 });
-  expect(next.state.Venus.tension).toBe(24);
-  expect(next.encounter).toMatchObject({ joy: true });
-  expect(preview).toMatchObject({ ok: true, success: { gains: next.gains, state: next.state } });
-  expect(run.gains.Venus.luck).toBe(12);
-  run.gains.Venus.testimony = 24;
-  expect(take()).toBeNull();
-});
-
-it("at Labor, longer work on one planet adds Damage, then capacity, then more Damage", () => {
-  const { prince, run, scenario } = visit(6);
-  const work = (id: string) => resolveNarrative(run, prince, scenario, id, { chosen: "Sun" });
-  for (const [id, cost, affliction, resolve] of [["first", 12, 12, 0], ["second", 24, 12, 12], ["third", 36, 24, 12]] as const) {
-    const next = work(id)!;
-    expect(next.gains.Sun).toMatchObject({ affliction, resolve });
-    expect(remainingResolve(runChart(prince.chart, next).planets.Sun, next.state.Sun))
-      .toBe(getEffectiveStats(prince.chart, "Sun").resolve - cost);
+it("Creativity offers each pair of recovery, Constitution, Healing and Damage once", () => {
+  const { offers } = HOUSE_OFFERS[4]!;
+  const effects = ["restore", "constitution", "healing", "damage"];
+  for (const [i, first] of effects.entries()) {
+    const target = first === "restore" ? "unlocked" : "lit";
+    for (const second of effects.slice(i + 1)) {
+      expect(Object.values(offers)).toContainEqual({ planets: [{ target, [first]: 12, [second]: 12 }] });
+    }
   }
-  run.state.Sun.tension = getEffectiveStats(prince.chart, "Sun").resolve - 36;
-  expect(work("third")).toBeNull();
 });
 
-it("at Pilgrimage, trains the lowest effective stat, breaking ties by max Health, Healing, then Damage", () => {
-  const { prince, run, scenario } = visit(9);
-  const train = (id: string) => resolveNarrative(run, prince, scenario, id, { chosen: "Mercury" })!;
-  prince.chart.planets.Mercury.base.resolve = 36; // Tie all three effective stats.
-  const first = train("first");
-  expect(first.gains.Mercury.resolve).toBe(12);
-  run.gains.Mercury.resolve = 12;
-  run.state.Mercury.tension = 12;
-  const second = train("second");
-  expect(second.gains.Mercury.testimony).toBe(24);
-  expect(second.state.Mercury.tension).toBe(36);
-  run.gains.Mercury.testimony = 12;
-  expect(train("first").gains.Mercury.affliction).toBe(12);
+it("each Joy gives its benefit to the intended planets", () => {
+  const byPlanet = Object.fromEntries(HOUSE_OFFERS
+    .filter(({ joy }) => joy)
+    .map(({ house, joy }) => [HOUSES[house - 1]!.joy, joy]));
+  expect(byPlanet).toEqual({
+    Mercury: { planets: [{ target: "lit", fortune: 12 }] },
+    Moon: { planets: [{ target: "student", healing: 12 }, { target: "teacher", healing: 12 }] },
+    Venus: { planets: [{ target: "lit", fortune: 12 }, { target: "lit", fortune: 12 }] },
+    Mars: { planets: [{ target: "lit", restore: 12, damage: 12 }] },
+    Sun: { planets: [{ target: "lit", constitution: 12, restore: 12 }] },
+    Jupiter: { planets: [{ target: "lit", fortune: 24 }] },
+    Saturn: { planets: [{ target: "lit", constitution: 12 }] },
+  });
 });
 
-it("at Achievement, accepts ties for first and counts all unlocked planets, even dark ones", () => {
-  const { prince, run, scenario } = visit(10);
-  const train = () => resolveNarrative(run, prince, scenario, "third", { chosen: "Sun" });
-  run.state.Mars.tension = getEffectiveStats(prince.chart, "Mars").resolve;
-  expect(train()).toBeNull();
-  run.gains.Sun.affliction = 12; // Sun now matches Mars.
-  expect(train()!.gains.Sun.affliction).toBe(24);
-  run.gains.Sun.affliction = 0;
-  prince.numRelationalEncounters = 4;
-  expect(train()!.gains.Sun.affliction).toBe(12);
-});
-
-it("at Friendship, offers a free gain to any lit planet tied for least current Health", () => {
-  const { prince, run, scenario } = visit(11);
-  run.state.Mars.tension = getEffectiveStats(prince.chart, "Mars").resolve;
-  for (const p of ["Moon", "Sun"] as const) run.state[p].tension = getEffectiveStats(prince.chart, p).resolve - 12;
-  const rows = visibleOptions(run, narrativeContext(prince, run, 11), scenario);
-  expect(rows[0]!.selections).toEqual([{ chosen: "Moon" }, { chosen: "Sun" }]);
-  const next = resolveNarrative(run, prince, scenario, "first", { chosen: "Sun" })!;
-  expect(next.gains.Sun.resolve).toBe(12);
-  expect(remainingResolve(runChart(prince.chart, next).planets.Sun, next.state.Sun)).toBe(12);
-});
-
-it("at The Hidden, withdrawal spends all current Health unless this is the last lit planet", () => {
-  const { prince, run, scenario } = visit(12);
-  Object.assign(prince.chart.planets.Moon, { sign: scenario.sign, dignity: "Exaltation" });
-  run.encounter!.fortunate = ["Moon"];
-  run.state.Moon.tension = 12;
-  const withdraw = () => resolveNarrative(run, prince, scenario, "first", { chosen: "Moon" });
-  const next = withdraw()!;
-  expect(next.gains.Moon.resolve).toBe(24);
-  expect(remainingResolve(runChart(prince.chart, next).planets.Moon, next.state.Moon)).toBe(0);
-  expect(next.map.outcomes[run.map.currentNodeId]!.combusts).toEqual(["Moon"]);
-  prince.numRelationalEncounters = 0;
-  expect(withdraw()).toBeNull();
-});
-
-it("at The Hidden, investing Light in a dark planet leaves it dark without a new combustion", () => {
-  const { prince, run, scenario } = visit(12);
-  run.mapsCompleted = MAPS_PER_RUN - 1;
-  run.light = 36;
-  const invest = () => resolveNarrative(run, prince, scenario, "second", { chosen: "Moon" });
-  expect(invest()).toBeNull();
-  run.state.Moon.tension = getEffectiveStats(prince.chart, "Moon").resolve;
-  const next = invest()!;
-  expect(next.light).toBe(0);
-  expect(remainingResolve(runChart(prince.chart, next).planets.Moon, next.state.Moon)).toBe(0);
-  expect(next.map.outcomes[run.map.currentNodeId]!.combusts).toEqual([]);
-  const crossing = { run: { ...next, encounter: null }, relinquished: [] };
-  const released = previewCrossing(prince, crossing, { kind: "release" })!;
-  expect(next.gains.Moon.luck).toBe(12);
-  expect(released.run.light).toBe(3 * RELINQUISH_PRICE);
+it("Livelihood can give up earned Constitution to restore Health on the same lit planet", () => {
+  const { offers } = HOUSE_OFFERS[1]!;
+  expect(offers.C.planets).toEqual([{ target: "lit", earnedConstitutionCost: 12, restore: 24 }]);
 });

@@ -34,6 +34,10 @@ export function houseSign(chart: Chart, house: number): SignName {
   return SIGNS[(SIGNS.indexOf(chart.ascendantSign) + house - 1) % 12]!;
 }
 
+export function houseRuler(chart: Chart, house: number): PlanetName {
+  return RULERSHIP[houseSign(chart, house)];
+}
+
 /** Set both run gains and encounter Fortune from current state so reusing
  *  a chart never stacks the bonus or carries it past the encounter. */
 export function runChart(chart: Chart, run: { gains: Run["gains"]; encounter?: Run["encounter"] }): Chart {
@@ -43,7 +47,7 @@ export function runChart(chart: Chart, run: { gains: Run["gains"]; encounter?: R
     planets[p] = {
       ...chart.planets[p],
       gains: gains[p],
-      fortunate: encounter?.fortunate?.includes(p) ? encounter.kind : undefined,
+      fortunate: encounter?.kind === "relational" && encounter.fortunate?.includes(p) ? encounter.kind : undefined,
     };
   }
   return { ...chart, planets };

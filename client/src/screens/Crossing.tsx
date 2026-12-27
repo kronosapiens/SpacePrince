@@ -52,7 +52,7 @@ export function Crossing({ prince, arrival, planets, closing = false, onContinue
     },
     ...RELEASE_ORDER.map((stat) => ({
       key: `${selected}-${stat}`, amount: copy.gain(RELINQUISH_PRICE),
-      label: copy.releaseStat(RELINQUISH_STEP, stat === "resolve" ? copy.maxHealth : STAT_LABEL[stat]),
+      label: copy.releaseStat(RELINQUISH_STEP, STAT_LABEL[stat]),
       next: selected && previewCrossing(prince, visit, { kind: "relinquish", planet: selected, stat }, planets),
     })),
   ];

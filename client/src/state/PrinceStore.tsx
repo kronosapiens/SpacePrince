@@ -56,8 +56,9 @@ export function useActiveRun(): Run | null {
 export function useRunChart(): Chart | null {
   const chart = usePrince()?.chart;
   const run = useActiveRun();
+  const fortunate = run?.encounter?.kind === "relational" ? run.encounter.fortunate : undefined;
   return useMemo(
     () => (chart && run ? runChart(chart, run) : chart ?? null),
-    [chart, run?.gains, run?.encounter?.kind, run?.encounter?.fortunate],
+    [chart, run?.gains, fortunate],
   );
 }

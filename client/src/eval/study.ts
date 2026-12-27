@@ -58,7 +58,8 @@ function each<K extends string, T>(keys: readonly K[], value: (key: K) => T): Re
 export function runStudy(options: StudyOptions, progress: (done: number) => void): Study {
   let done = 0;
   return options.seeds.flatMap((seed) => Array.from({ length: options.charts }, (_, chart) => {
-    const games = Array.from({ length: options.games }, (_, game) => evaluateStart(seed, chart, game, options.newPrince));
+    const games = Array.from({ length: options.games }, (_, game) =>
+      evaluateStart(seed, chart, game, options.newPrince));
     progress(++done);
     return games;
   }));

@@ -7,7 +7,6 @@ export const CROSSING = {
   cost: (n: number) => `−${n} Light`,
   gain: (n: number) => `+${n} Light`,
   releaseStat: (n: number, stat: string) => `Release ${n} ${stat}`,
-  maxHealth: "max Health",
   releaseAll: "Release all",
 } as const;
 

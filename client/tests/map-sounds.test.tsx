@@ -1,10 +1,11 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { ActivePlanetTint } from "@/components/ActivePlanetTint";
 import { MapDiagram } from "@/components/MapDiagram";
 import { MAP_COPY } from "@/copy/map";
-import { HOUSES } from "@/data/houses";
 import { GameTest } from "./game-layout";
+import { ActivePlanetProvider } from "@/state/ActivePlanetContext";
 import { loadPrince, savePrince } from "@/state/prince";
 import { playUISound } from "@/audio/engine";
 import { buildMapGraph, eligibleNext, TERMINAL_NODE_ID } from "@/game/map-gen";
@@ -52,25 +53,25 @@ function press(selector: string, key: string, repeat = false) {
   expect(event.defaultPrevented).toBe(true);
 }
 function setup() {
-  const prince = createStubPrince();
+  const prince = createStubPrince({ seed: 23 }); // Aquarius rising
   const run = beginRun(42);
   prince.runs = [run];
   savePrince(prince);
   const next = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
-  return { prince, map: run.map, next, node: `[data-guide="node-${next}"]` };
+  return { prince, chart: prince.chart, map: run.map, next, node: `[data-guide="node-${next}"]` };
 }
 const cues = () => vi.mocked(playUISound).mock.calls.map(([cue]) => cue);
 
 describe("map feedback", () => {
-  it("shows only the kind until a visit, then colours the path and numbers the house", () => {
-    const { map } = setup();
+  it("shows only the kind until a visit, then colours the house and map tint by the Prince's house ruler", () => {
+    const { prince, chart, map } = setup();
     map.graph = buildMapGraph(42, { forced: [2, 1, 1, 1, 1] });
     // Older saves can already carry identities for the road ahead.
-    map.rolledNodes["2L"] = { kind: "narrative", house: 4 };
+    map.rolledNodes["2L"] = { kind: "narrative", house: 6 };
     map.rolledNodes["2R"] = { kind: "relational", opponentSeed: 99, ruler: "Mars" };
     const left = '[data-guide="node-2L"]';
     const right = '[data-guide="node-2R"]';
-    act(() => root.render(<MapDiagram map={map} onSelectNode={vi.fn()} />));
+    act(() => root.render(<MapDiagram map={map} chart={chart} onSelectNode={vi.fn()} />));
     for (const [selector, kind] of [[left, "narrative"], [right, "relational"]] as const) {
       const node = get(selector);
       const control = node.closest('[role="button"]')!;
@@ -80,22 +81,27 @@ describe("map feedback", () => {
       expect(get(".map-node-card").textContent).toBe(MAP_COPY.kind[kind]);
     }
     expect(get(left).parentElement!.querySelector("text")).toBeNull();
-    const walked = { ...map, currentNodeId: "2R", visitedNodeIds: ["1C", "2L", "2R"] };
-    act(() => root.render(<MapDiagram map={walked} />));
-    expect(get(left).getAttribute("stroke")).toBe(PLANET_PRIMARY[HOUSES[3]!.ruler]);
-    expect(get(left).parentElement!.querySelector("text")?.textContent).toBe("IV");
+    map.currentNodeId = "2L";
+    map.visitedNodeIds.push("2R", "2L");
+    savePrince(prince);
+    act(() => root.render(
+      <ActivePlanetProvider><ActivePlanetTint /><GameTest path="/play" /></ActivePlanetProvider>
+    ));
+    expect(get(left).getAttribute("stroke")).toBe(PLANET_PRIMARY.Moon);
+    expect(get(left).parentElement!.querySelector("text")?.textContent).toBe("VI");
+    expect(container.querySelector<HTMLElement>(".tint-overlay")!.style.getPropertyValue("--tint-color")).toBe(PLANET_PRIMARY.Moon);
     expect(get(right).getAttribute("stroke")).toBe(PLANET_PRIMARY.Mars);
   });
 
   it.each(["new", "legacy"])("previews and enters The Crossing on a %s map", (version) => {
-    const { map } = setup();
+    const { map, chart } = setup();
     // With no intermediate centre node, the root links straight to The Crossing.
     map.graph = buildMapGraph(42, { forced: [2, 2, 2, 2, 2] });
     if (version === "legacy") map.rolledNodes[TERMINAL_NODE_ID] = { kind: "narrative", house: 4 };
     else delete map.rolledNodes[TERMINAL_NODE_ID];
     const onEnterNode = vi.fn();
     const render = (pinnedNodeId: string | null) => root.render(
-      <MapDiagram map={map} pinnedNodeId={pinnedNodeId}
+      <MapDiagram map={map} chart={chart} pinnedNodeId={pinnedNodeId}
         onSelectNode={render} onEnterNode={onEnterNode} />
     );
     act(() => render(null));
@@ -171,12 +177,12 @@ describe("map feedback", () => {
   });
 
   it("previews a route and the node's card on hover or focus, preserving focus when the pointer leaves", () => {
-    const { map } = setup();
+    const { map, chart } = setup();
     map.graph = buildMapGraph(42, { forced: [2, 1, 1, 1, 1] });
     map.rolledNodes["2L"] = { kind: "narrative" };
     const node = '[data-guide="node-2L"]';
     const onSelectNode = vi.fn();
-    act(() => root.render(<MapDiagram map={map} onSelectNode={onSelectNode} />));
+    act(() => root.render(<MapDiagram map={map} chart={chart} onSelectNode={onSelectNode} />));
     const control = get(node).closest('[role="button"]')!;
     const previewedRoute = () => container.querySelector('line[stroke-opacity="0.8"]');
     const ring = () => control.querySelector('.invite-ring')!;
@@ -206,14 +212,14 @@ describe("map feedback", () => {
   });
 
   it("leaves background clicks and passive thumbnails silent", () => {
-    const { map, node } = setup();
+    const { map, chart, node } = setup();
     const onSelectNode = vi.fn();
-    act(() => root.render(<MapDiagram map={map} onSelectNode={onSelectNode} />));
+    act(() => root.render(<MapDiagram map={map} chart={chart} onSelectNode={onSelectNode} />));
     click(node);
     expect(onSelectNode).toHaveBeenCalledOnce();
     click('[data-guide="map"]');
     expect(cues()).toEqual([]);
-    act(() => root.render(<MapDiagram map={map} />));
+    act(() => root.render(<MapDiagram map={map} chart={chart} />));
     click(node);
     expect(onSelectNode).toHaveBeenCalledOnce();
     expect(cues()).toEqual([]);

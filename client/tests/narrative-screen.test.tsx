@@ -1,17 +1,21 @@
 import { PlayerChartLayout } from "@/components/PlayerChartLayout";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EncounterNarrativeScreen } from "@/screens/EncounterNarrative";
-import { beginNarrativeEncounter } from "@/game/encounter";
-import { beginRun } from "@/game/run";
+import HousePreview from "@/screens/HousePreview";
+import { beginRun, enterHouse } from "@/game/run";
 import { PLANETS, SIGNS } from "@/game/data";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
-import { NARRATIVE_SCENARIOS } from "@/data/narrative-scenarios";
+import { HOUSE_03_SCENES } from "@/data/narrative/house-03";
+import { houseVisit, type Choice } from "@/game/narrative";
+import { EXCHANGE } from "@/copy/exchange";
 import { houseSign } from "@/game/chart";
 import type { Prince, Run, SignName } from "@/game/types";
 import { createStubPrince } from "./fixtures";
-import { playUISound } from "@/audio/engine";
+import { playStrike, playUISound, setTheme } from "@/audio/engine";
+import { PLANET_PRIMARY } from "@/svg/palette";
 
 vi.hoisted(() => {
   // Chart's optional numeric badges measure text through canvas.
@@ -56,14 +60,12 @@ function injure(run: Run, prince: Prince) {
   run.state.Venus.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Venus).resolve;
 }
 
-function mount(house: number, prince: Prince = princeFor(house), state = injure) {
-  const sign = houseSign(prince.chart, house);
-  const scenario = NARRATIVE_SCENARIOS.find((s) => s.house === house && s.sign === sign)!;
-  const run = { ...beginRun(42), light: 120 };
-  for (const planet of PLANETS) run.state[planet].tension = 0;
-  state(run, prince);
-  const encounter = beginNarrativeEncounter({ run, house, scenarioId: scenario.scenarioId });
-  run.encounter = encounter;
+function mount(house: number, prince: Prince = princeFor(house), state = injure, seed = 42) {
+  const arrival = { ...beginRun(seed), light: 120 };
+  state(arrival, prince);
+  const run = enterHouse(arrival, prince.chart, house);
+  const visit = houseVisit(run, prince)!;
+  const row = (id: Choice) => `[data-guide="option-${visit.options.findIndex(o => o.id === id) + 1}"]`;
   const onCommit = vi.fn();
   const onClearEncounter = vi.fn();
   const render = (nextRun = run) => {
@@ -75,7 +77,7 @@ function mount(house: number, prince: Prince = princeFor(house), state = injure)
     </PlayerChartLayout>));
   };
   render();
-  return { prince, run, scenario, onCommit, onClearEncounter, render };
+  return { prince, run, row, resolve: visit.resolve, onCommit, onClearEncounter, render };
 }
 const element = (selector: string) => {
   const found = document.querySelector(selector);
@@ -103,155 +105,214 @@ const leaveOption = (index: number) => act(() => {
 const texts = (selector: string) => [...document.querySelectorAll(selector)].map((el) => el.textContent);
 
 describe("house exchanges", () => {
-  const canContinue = () => !element(".narrative-continue").hasAttribute("disabled");
-  it("shows Mars's fall before selection and the adjusted price once Fortune makes it affordable", () => {
-    const { run, render, onCommit } = mount(2, createStubPrince({ seed: 41889 }), () => {});
-    expect(element(".exchange-terms").textContent).toBe("Mars in fall · Health cost +24");
+  it("colors and scores the Sixth House in Cancer with the Moon even when dark", () => {
+    mount(6, princeFor(6, "Cancer"), (run, prince) => {
+      run.state.Moon.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve;
+    });
+    expect(setTheme).toHaveBeenCalledWith("Moon", "narrative");
+    expect(element(".narrative-coin stop").getAttribute("stop-color")).toBe(PLANET_PRIMARY.Moon);
+    const cancer = [...document.querySelectorAll(".chart-svg text")].find((el) => el.textContent === "CAN");
+    expect(cancer?.parentElement?.getAttribute("fill")).toBe(PLANET_PRIMARY.Moon);
     click('[data-guide="option-1"]');
-    choose("mars");
-    expect(canContinue()).toBe(false);
-    render({ ...run, encounter: { ...run.encounter!, fortunate: ["Mars"] } });
-    choose("mars");
-    expect(element(".is-selected .option-aside").textContent).toBe("Mars pays 24 Health for +12 max Health.");
-    expect(element(".ps-ratio").textContent).toBe("Health36/36→ 12/48");
-    click(".narrative-continue");
-    expect(onCommit.mock.calls[0]![0].state.Mars.tension).toBe(36);
-  });
-
-  it("asks for a teacher first, then offers only weaker students", () => {
-    mount(3, createStubPrince({ seed: 760 }), () => {});
-    click('[data-guide="option-1"]');
-    expect(element(".exchange-instruction").textContent).toBe("Select a planet to teach Healing.");
-    choose("mercury");
-    expect(element(".exchange-instruction").textContent).toContain("less Healing than Mercury");
-    expect(element(".exchange-joy").textContent).toBe("Moon's Joy · +12 Fortune for the student");
-    choose("venus");
-    expect(canContinue()).toBe(false);
-    choose("mars");
-    expect(canContinue()).toBe(true);
-    expect(element(".exchange-instruction").textContent).toBe("Mars learns from Mercury · +12 Healing");
-    expect(element(".exchange-joy").textContent).toBe("Moon's Joy · +12 Fortune for Mars");
-    expect(element(".is-selected .option-aside").textContent).toBe("Mercury pays 12 Health to give +12 Healing.");
-  });
-
-  it("previews the two action gains and one Fortune gain at Creativity", () => {
-    mount(5, createStubPrince({ seed: 760 }), () => {});
-    click('[data-guide="option-3"]');
-    choose("mercury");
-    expect(texts(".ps-effect > div")).toEqual(["Healing 36 → 48", "Damage 36 → 48", "Fortune 108 → 120"]);
-    expect(element(".ps-ratio").textContent).toBe("Health48/48→ 24/48");
-  });
-
-  it("keeps the chosen gain visible after it stops being the lowest stat at Pilgrimage", () => {
-    const { onCommit, render } = mount(9, createStubPrince({ seed: 760 }), () => {});
-    click('[data-guide="option-2"]');
-    choose("mercury");
-    const gain = element(".exchange-instruction").textContent;
-    expect(gain).toBe("Mercury +24 Healing");
-    click(".narrative-continue");
-    render(onCommit.mock.calls[0]![0]);
-    expect(element(".exchange-instruction").textContent).toBe(gain);
-  });
-
-  it("requires an option before targeting and advances on a single Continue", () => {
-    const { onCommit, onClearEncounter, render } = mount(4, createStubPrince({ seed: 760 }), () => {});
-    expect(texts(".light-stack-row button")).toEqual(["Continue"]);
     choose("sun");
-    expect(document.querySelector('g[aria-pressed="true"]')).toBeNull();
-    click('[data-guide="option-2"]');
-    choose("sun");
-    expect(canContinue()).toBe(false);
-    expect(element(".exchange-instruction").textContent).toContain("+12 max Health each");
+    click(".narrative-continue");
+    expect(playStrike).toHaveBeenCalledWith("Moon", "Sun");
+  });
+
+  it("previews Fortune from Joy without a house Fortune roll", () => {
+    const { row, onCommit } = mount(5, createStubPrince({ seed: 760 }), () => {});
+    expect(document.querySelector("g[aria-description]")).toBeNull();
+    click(row("joy"));
+    choose("mercury");
+    expect(element(".narrative-continue").hasAttribute("disabled")).toBe(true);
     choose("moon");
-    expect(document.querySelectorAll('g[aria-pressed="true"]')).toHaveLength(2);
-    expect(document.querySelectorAll(".arc-diff")).toHaveLength(2);
-    expect(canContinue()).toBe(true);
-    click('[data-guide="option-1"]');
-    expect(document.querySelector('g[aria-pressed="true"]')).toBeNull();
-    expect(canContinue()).toBe(false);
-    choose("sun");
-    expect(element(".ps-ratio").textContent).toBe("Health48/48→ 24/72");
-    expect(document.querySelectorAll(".arc-diff")).toHaveLength(1);
-    expect(onCommit).not.toHaveBeenCalled();
+    expect(element(".is-selected .option-aside").textContent).toBe("Venus’s Joy · Mercury and Moon each gain 12 Fortune");
+    hoverPlanet("mercury");
+    expect(texts(".ps-effect > div")).toEqual(["Fortune 108 → 120"]);
     click(".narrative-continue");
-    expect(onCommit).toHaveBeenCalledTimes(1);
-    expect(onCommit.mock.calls[0]![0].gains).toMatchObject({ Sun: { resolve: 24 }, Moon: { resolve: 0 } });
-    render(onCommit.mock.calls[0]![0]);
-    act(() => { vi.advanceTimersByTime(1500); });
-    expect(onClearEncounter).toHaveBeenCalledTimes(1);
+    expect(onCommit.mock.calls[0]![0].gains).toMatchObject({ Mercury: { luck: 12 }, Moon: { luck: 12 } });
   });
 
-  it("names the first planet as payer and lets the player switch to Leave", () => {
-    const { run, onCommit } = mount(7, createStubPrince({ seed: 760 }));
-    expect(element('[data-guide="option-3"] .option-text').firstChild?.textContent).toBe("Leave");
-    expect(texts(".option-aside")).toEqual([
-      "The first planet pays 24 Health.", "Both planets pay 12 Health.", "Everything stays as-is",
-    ]);
-    click('[data-guide="option-1"]');
+  it("distinguishes new Constitution from Health and keeps the terms after commitment", () => {
+    const { row, onCommit, render } = mount(4, createStubPrince({ seed: 760 }), () => {});
     choose("sun");
-    expect(canContinue()).toBe(false);
-    choose("venus");
-    expect(canContinue()).toBe(true);
-    expect(element(".exchange-instruction").textContent).toContain("Sun +12 Healing · Venus +12 Damage");
-    expect(element(".is-selected .option-aside").textContent).toBe("Sun pays 24 Health.");
-    click('[data-guide="option-3"]');
     expect(document.querySelector('g[aria-pressed="true"]')).toBeNull();
-    expect(canContinue()).toBe(true);
-    expect(onCommit).not.toHaveBeenCalled();
+    click(row("B"));
+    choose("sun");
+    const terms = () => element(".is-selected .option-aside").textContent;
+    expect(terms()).toBe("Sun pays 24 Health for +24 Constitution");
+    expect(element(".ps-ratio").textContent).toBe("Health48/48→ 24/72");
+    click(".narrative-continue");
+    render(onCommit.mock.calls[0]![0]);
+    expect(terms()).toBe("Sun pays 24 Health for +24 Constitution");
+    expect(document.querySelector(".narrative-continue")).toBeNull();
+  });
+
+  it("shortens the track when spending earned Constitution limits the Health restored", () => {
+    const { row, onCommit, render } = mount(2, createStubPrince({ seed: 760 }), (run) => {
+      run.gains.Sun.resolve = 12;
+      run.state.Sun.tension = 24;
+    }, 1);
+    const track = () => element('[data-guide="arc-self-sun"] > path').getAttribute("d");
+    const before = track();
+    click(row("C"));
+    choose("sun");
+    expect(element(".ps-ratio").textContent).toBe("Health36/60→ 48/48");
+    expect(element(".is-selected .option-aside").textContent).toBe("Sun pays 12 earned Constitution for 12 Health");
+    const preview = track();
+    expect(preview).not.toBe(before);
+    click(".narrative-continue");
+    render(onCommit.mock.calls[0]![0]);
+    expect(track()).toBe(preview);
+  });
+
+  it("keeps No change as a drawn response without adding Leave", () => {
+    const { row, run, onCommit } = mount(6, princeFor(6), injure, 1);
+    expect(texts(".option-aside")).toEqual(["Spend 12 Light", "No change"]);
+    click(row("F"));
     click(".narrative-continue");
     expect(onCommit.mock.calls[0]![0]).toMatchObject({ state: run.state, gains: run.gains, light: run.light });
   });
 
-  it("shows the discounted prices of both planets as the pair is chosen", () => {
-    const { run, render, onCommit } = mount(7, createStubPrince({ seed: 760 }), () => {});
-    render({ ...run, encounter: { ...run.encounter!, fortunate: ["Mercury", "Moon"] } });
-    const terms = () => element(".is-selected .option-aside").textContent;
+  function visit(house: number) {
+    const prince = createStubPrince({ seed: 760, numRelationalEncounters: 1 });
+    return mount(house, prince, (run) => {
+      run.light = 0;
+      run.state.Mercury.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Mercury).resolve;
+      if (house !== 3) run.state.Moon.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve - 12;
+    });
+  }
+
+  it("shows the opening and drawn responses for the natal house sign", () => {
+    const { prince, row } = visit(3);
+    const { text, lines } = HOUSE_03_SCENES[houseSign(prince.chart, 3)];
+    expect(element('[data-guide="narrative-text"]').textContent).toBe(text);
+    expect(element(`${row("D")} .option-text`).firstChild?.textContent).toBe(lines.D);
+    expect(element(`${row("joy")} .option-text`).firstChild?.textContent).toBe(lines.joy);
+  });
+
+  it("starts the gallery at the requested sign and clears the choice when the sign changes", () => {
+    act(() => root.render(
+      <MemoryRouter initialEntries={["/gallery/houses?house=3&sign=Cancer"]}>
+        <HousePreview />
+      </MemoryRouter>,
+    ));
+    expect(element('[data-guide="narrative-text"]').textContent).toBe(HOUSE_03_SCENES.Cancer.text);
     click('[data-guide="option-1"]');
-    hoverPlanet("mercury");
-    expect(terms()).toBe("Mercury pays 12 Health.");
-    click('[data-guide="option-2"]');
+    expect(element(".option.is-selected")).toBeTruthy();
+    const sign = element('[aria-label="House sign"]') as HTMLSelectElement;
+    act(() => {
+      sign.value = "Aries";
+      sign.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(element('[data-guide="narrative-text"]').textContent).toBe(HOUSE_03_SCENES.Aries.text);
+    expect(document.querySelector(".option.is-selected")).toBeNull();
+  });
+
+  it("asks for a student before the teacher and keeps the extra Joy lesson separate", () => {
+    const { row, resolve, onCommit } = visit(3);
+    expect(element(row("joy")).textContent).toContain("Joy");
+    click(row("D"));
+    choose("moon");
+    expect(element(".narrative-continue").hasAttribute("disabled")).toBe(true);
+    choose("mercury");
+    expect(element(".narrative-continue").hasAttribute("disabled")).toBe(false);
+    click(row("joy"));
     choose("mercury");
     hoverPlanet("moon");
-    expect(terms()).toBe("Mercury and Moon both pay 0 Health.");
-    choose("sun");
-    expect(terms()).toBe("Mercury pays 0 Health · Sun pays 12 Health.");
+    expect(element(".ps-effect").textContent).toContain("Healing");
+    choose("moon");
     click(".narrative-continue");
-    expect(onCommit.mock.calls[0]![0].state).toMatchObject({ Mercury: { tension: 0 }, Sun: { tension: 12 } });
+    expect(onCommit).toHaveBeenCalledWith(resolve("joy", { chosen: "Mercury", partner: "Moon" }));
+  });
+
+  it("keeps an unaffordable Light price visible and allows payment without a target", () => {
+    const { row, render, run, onCommit } = visit(6);
+    expect(element(row("B")).hasAttribute("disabled")).toBe(true);
+    expect(element(row("B")).textContent).toContain("12 Light");
+    render({ ...run, light: 12 });
+    click(row("B"));
+    click(".narrative-continue");
+    expect(onCommit.mock.calls[0]![0]).toMatchObject({ light: 0, state: run.state });
+  });
+
+  it("previews the actual restoration on hover and pins it to the selected planet", () => {
+    const prince = createStubPrince({ seed: 760, numRelationalEncounters: 1 });
+    const { onCommit, render } = mount(4, prince, (run) => {
+      run.state.Moon.tension = 12;
+      run.state.Mercury.tension = 24;
+    });
+    click('[data-guide="option-1"]');
+    const terms = () => element(".is-selected .option-aside").textContent;
+    hoverPlanet("mercury");
+    expect(terms()).toBe("Mercury regains 24 Health");
+    choose("moon");
+    hoverPlanet("mercury");
+    expect(terms()).toBe("Moon regains 12 Health");
+    expect(document.querySelector('[data-guide="arc-self-mercury"] .arc-diff')).toBeNull();
+    expect(element('[data-guide="arc-self-moon"] .arc-diff')).toBeDefined();
+    click(".narrative-continue");
+    const next = onCommit.mock.calls[0]![0];
+    expect(next.state).toMatchObject({ Moon: { tension: 0 }, Mercury: { tension: 24 } });
+    render(next);
+    expect(terms()).toBe("Moon regains 12 Health");
+  });
+
+  it("distinguishes losing the last planet from exchanging it for a dark one", () => {
+    const { row, resolve, render, onCommit } = visit(12);
+    const lines = () => [...document.querySelectorAll(".option-text")].map(el => el.firstChild?.textContent);
+    const before = lines();
+    click(row("A"));
+    choose("moon");
+    expect(container.textContent).toContain(EXCHANGE.endsRun);
+    click(row("C"));
+    choose("moon");
+    choose("mercury");
+    expect(container.textContent).not.toContain(EXCHANGE.endsRun);
+    expect(element(".ps-ratio-preview").textContent).toContain("→ 24/");
+    expect(element(".is-selected .option-aside").textContent).toBe("Moon pays 12 Health · Mercury regains 24 Health");
+    click(".narrative-continue");
+    expect(onCommit).toHaveBeenCalledWith(resolve("C", { chosen: "Moon", partner: "Mercury" }));
+    render(onCommit.mock.calls[0]![0]);
+    expect(lines()).toEqual(before);
   });
 });
 
 describe("narrative chart interaction", () => {
-  it("offers dark planets on mobile and confirms Light spent without restoring Health", () => {
+  it("offers dark planets on mobile and previews the Health bought with Light", () => {
     vi.stubGlobal("matchMedia", () => ({ matches: true }));
     const scroll = vi.fn();
     HTMLElement.prototype.scrollIntoView = scroll;
-    const { run, prince, onCommit } = mount(12);
+    const { row, run, prince, onCommit } = mount(12, princeFor(12), injure, 1);
     const max = getEffectiveStatsFromPlacement(prince.chart.planets.Venus).resolve;
-    click('[data-guide="option-2"]');
+    click(row("F"));
     expect(scroll).toHaveBeenCalledTimes(1);
     expect(element('[data-guide="planet-self-moon"]').closest('[role="button"]')).toBeNull();
     click('g[aria-label="Venus"] .planet-hit-area');
-    expect(element(".ps-ratio").textContent).toBe(`Health0/${max}→ 0/${max + 24}`);
-    expect(element(".exchange-instruction").textContent).toBe("Venus stays dark · +24 max Health");
+    expect(element(".ps-ratio").textContent).toBe(`Health0/${max}→ 24/${max}`);
+    expect(element(".is-selected .option-aside").textContent).toBe("Spend 24 Light · Venus regains 24 Health");
     expect(onCommit).not.toHaveBeenCalled();
     click(".narrative-continue");
     expect(onCommit).toHaveBeenCalledTimes(1);
-    expect(onCommit.mock.calls[0]![0].light).toBe(run.light - 36);
+    expect(onCommit.mock.calls[0]![0].light).toBe(run.light - 24);
     delete (HTMLElement.prototype as Partial<HTMLElement>).scrollIntoView;
   });
 
   it("previews the dark planet giving up Damage, and lets the player change either planet", () => {
-    const { onCommit } = mount(8, princeFor(8), (run, prince) => {
+    const { prince, onCommit } = mount(8, princeFor(8), (run, prince) => {
       run.state.Mars.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Mars).resolve;
     });
     click('[data-guide="option-2"]');
     choose("sun");
-    expect(element(".exchange-instruction").textContent).toBe("Sun +24 max Health · Select a dark planet.");
+    expect(element(".exchange-instruction").textContent).toBe("Sun selected. Now choose a dark planet.");
     focus('[data-guide="planet-self-mars"]');
     expect(element(".ps-effect").textContent).toContain("Damage");
-    expect(document.querySelectorAll(".arc-diff")).toHaveLength(1);
+    expect(document.querySelector(".arc-diff")).toBeNull();
     choose("mars");
-    expect(element(".exchange-instruction").textContent).toBe("Sun +24 max Health · Mars −12 Damage");
+    hoverPlanet("sun");
+    const max = getEffectiveStatsFromPlacement(prince.chart.planets.Sun).resolve;
+    expect(element(".ps-ratio").textContent).toBe(`Health${max}/${max}→ ${max}/${max + 24}`);
+    expect(element(".is-selected .option-aside").textContent).toBe("Sun gains 24 Constitution · Mars pays 12 Damage");
     choose("mars");
     expect(element(".narrative-continue").hasAttribute("disabled")).toBe(true);
     choose("mars");
@@ -317,10 +378,11 @@ describe("narrative chart interaction", () => {
     expect(playUISound).toHaveBeenLastCalledWith("commit");
   });
 
-  it("keeps Leave available when no planets can train", () => {
-    const { onCommit } = mount(3, createStubPrince({ numRelationalEncounters: 0 }));
-    expect(texts(".option:disabled")).toHaveLength(2);
-    click('[data-guide="option-3"]');
+  it("supplies Leave alone when neither the draw nor Joy has an eligible response", () => {
+    const { onCommit } = mount(3, createStubPrince({ numRelationalEncounters: 0 }), () => {});
+    expect(texts(".option-text")).toHaveLength(1);
+    expect(element(".option-text").firstChild?.textContent).toBe("Leave");
+    click('[data-guide="option-1"]');
     expect(onCommit).not.toHaveBeenCalled();
     click(".narrative-continue");
     expect(onCommit.mock.calls[0]![0].encounter.resolved).toBe(true);

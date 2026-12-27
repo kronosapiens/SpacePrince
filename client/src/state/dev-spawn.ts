@@ -1,15 +1,14 @@
 import { blankGains, houseSign, seededChart } from "@/game/chart";
 import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
-import { beginRun, newMapState, MAPS_PER_RUN } from "@/game/run";
-import { beginRelationalEncounter, beginNarrativeEncounter, rollOpponentTurns } from "@/game/encounter";
+import { beginRun, enterHouse, newMapState, MAPS_PER_RUN } from "@/game/run";
+import { beginRelationalEncounter, rollOpponentTurns } from "@/game/encounter";
 import { rollFortune } from "@/game/fortune";
 import { eligibleNext, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { rollArrival, seedRuler } from "@/game/map-content";
 import { mulberry32, hashString, randomSeed } from "@/game/rng";
 import { PLANETS } from "@/game/data";
 import { unlockedPlanets } from "@/game/unlocks";
-import { pickScenario } from "@/data/narrative-scenarios";
 import type {
   Chart,
   RelationalEncounter,
@@ -116,25 +115,12 @@ export function spawnNarrative(opts: SpawnOpts = {}): Prince {
   const tier = opts.tier ?? DEFAULT_TIER;
   const fielded = unlockedPlanets(tier);
   const chart = devPlayerChart(seed);
-  const base = beginRun(seed);
   const rng = mulberry32(seed);
   const house = opts.house ?? 1 + Math.floor(rng() * 12);
-  const scenario = pickScenario(house, houseSign(chart, house), [], rng);
-  // Narrative encounters open on one decision; the house and chart vary.
-  const encounter = beginNarrativeEncounter({
-    run: base,
-    house,
-    scenarioId: scenario.scenarioId,
-  });
-  const state = livedInState(seed, "self", chart, fielded);
-  const run: Run = {
-    ...base,
-    state,
-    light: livedInLight(seed),
-    encounter: { ...encounter, fortunate: rollFortune(chart, state, fielded, seed) },
-    seenScenarioIds: [scenario.scenarioId],
-  };
-  return devPrince(seed, tier, run);
+  const run = beginRun(seed);
+  run.state = livedInState(seed, "self", chart, fielded);
+  run.light = livedInLight(seed);
+  return devPrince(seed, tier, enterHouse(run, chart, house));
 }
 
 export function spawnEnd(opts: SpawnOpts = {}): Prince {
@@ -160,7 +146,6 @@ export function spawnEnd(opts: SpawnOpts = {}): Prince {
     map: finalMap,
     mapsCompleted: MAPS_PER_RUN,
     encounter: null,
-    seenScenarioIds: [],
     events,
   };
   return devPrince(seed, tier, run);

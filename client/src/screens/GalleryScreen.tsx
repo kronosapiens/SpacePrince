@@ -11,9 +11,10 @@ import { MusicVisualizer } from "@/components/MusicVisualizer";
 import { PlanetIntroCard } from "@/components/PlanetIntroCard";
 import { PrinceArtwork } from "@/components/PrinceArtwork";
 import { PropagationPhrases } from "@/components/PropagationPhrases";
+import { HOUSE_PREVIEW } from "@/copy/house-preview";
 import { ACHIEVEMENTS, achievementBit } from "@/data/achievements";
 import { HOUSES } from "@/data/houses";
-import { seededChart } from "@/game/chart";
+import { houseRuler, seededChart } from "@/game/chart";
 import { PLANETS, PLANET_ROLE, SIGNS, UNLOCK_THRESHOLDS } from "@/game/data";
 import { beginRun } from "@/game/run";
 import type { PlanetName, Prince, SignName } from "@/game/types";
@@ -71,7 +72,7 @@ export default function GalleryScreen() {
 
       <nav className="gallery-nav" aria-label="Gallery sections">
         {import.meta.env.DEV && <Link to={ROUTES.crossingPreview}>The Crossing ↗</Link>}
-        {import.meta.env.DEV && <Link to={ROUTES.housePreview}>The twelve houses ↗</Link>}
+        {import.meta.env.DEV && <Link to={ROUTES.housePreview}>{HOUSE_PREVIEW.link}</Link>}
         <a href="#planets">Planets & reveals</a>
         <a href="#symbols">Symbols & houses</a>
         <a href="#compositions">Chart & map</a>
@@ -140,7 +141,7 @@ export default function GalleryScreen() {
           {HOUSES.map((house) => (
             <figure key={house.num}>
               <svg viewBox="-40 -40 80 80" aria-hidden="true">
-                <HouseCoin house={house.num} color={PLANET_PRIMARY[house.ruler]} />
+                <HouseCoin house={house.num} color={PLANET_PRIMARY[houseRuler(chart, house.num)]} />
               </svg>
               <figcaption>{house.name}</figcaption>
             </figure>
@@ -158,7 +159,7 @@ export default function GalleryScreen() {
             <figcaption>Prince artwork · all planets & achievement marks</figcaption>
           </figure>
           <figure>
-            <div className="gallery-map"><MapDiagram map={run.map} /></div>
+            <div className="gallery-map"><MapDiagram map={run.map} chart={chart} /></div>
             <figcaption>Map · houses, encounters & the Lot of Fortune</figcaption>
           </figure>
         </div>

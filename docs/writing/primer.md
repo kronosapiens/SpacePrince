@@ -19,7 +19,7 @@ Spare, confident, unhurried: Space Prince explaining itself, not a textbook.
 Assumes no astrology.
 Introduces every term on first use.
 The framing names Light.
-The player learns Damage, Heal, Health and Fortune later, in play.
+The player learns the [actions and stats](../presentation/screens.md#12-player-facing-register-no-martial-language) later, in play.
 
 ---
 
@@ -71,8 +71,9 @@ The position is not invented for you; it is recognized, once, and never again.
 
 This chart is your character, your save file, and the artifact you own — the same object, all three.
 
-You play by choosing, each time you meet someone, which planet answers and how.
-That is the whole of the action: *who answers, and how.*
+When you meet another chart, you choose which planet answers and how.
+In the houses of your own chart, you might have to decide whether to jump into a lake first or take a friend’s hand.
+One of your planets can bear the cost alone, or two can share it.
 
 Your planets can grow stronger in the course of a journey.
 When you set out again, you begin with their original strengths.

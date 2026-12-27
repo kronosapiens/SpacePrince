@@ -4,7 +4,15 @@ import {
   Rotation_ECT_EQD, Spherical, VectorFromSphere,
 } from "astronomy-engine";
 import { computeBirthChart } from "@/astronomy/compute";
-import { signFromLongitude } from "@/game/chart";
+import { houseRuler, houseSign, seededChart, signFromLongitude } from "@/game/chart";
+
+it("derives the ruler of house VI from the Prince's rising sign", () => {
+  const aquarius = seededChart(23);
+  expect(aquarius.ascendantSign).toBe("Aquarius");
+  expect(houseSign(aquarius, 6)).toBe("Cancer");
+  expect(houseRuler(aquarius, 6)).toBe("Moon");
+  expect(houseRuler(seededChart(42), 6)).toBe("Saturn");
+});
 
 describe("computeBirthChart — known dates", () => {
   // Spec calls for sign-level tolerance only (chart.md §4 — no degree precision in gameplay).

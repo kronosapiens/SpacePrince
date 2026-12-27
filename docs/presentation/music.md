@@ -14,7 +14,9 @@ The shared tonic, planet-to-mode mapping, planet-to-degree mapping, register, an
 All seven themes play in the client (`client/src/audio/themes.ts`, developed from the auditions in [`music-sketches/`](music-sketches/README.md)) as synchronized bed + down + up layers.
 The surface selects the mix — map breathes the down layer and relational encounters drive the up layer — while one ruler's theme remains active at a time.
 This vertical variation within one theme is distinct from the future multi-planet layered model in Architecture (b).
-Theme selection: the map plays the Prince's chart ruler, relational encounters the opponent's chart ruler, narrative encounters the house ruler.
+The map uses the theme of the Prince’s chart ruler.
+Relational encounters use the Other’s chart ruler and narrative encounters use the [ruler of the sign on the Prince’s house](../mechanics/houses.md#2-what-the-chart-supplies).
+House I (Self) shares the map’s theme because both use the ruler of the Ascendant.
 There are no standalone per-planet signature gestures; event audio uses the ruler-relative degrees below, voiced within one octave around Sun's D5 tonic (`client/src/audio/pitches.ts`, `engine.ts`).
 Venus and Saturn's open mode calls were resolved provisionally in the shipped themes (Venus Mixolydian, Saturn Locrian over a moving toll rather than a static pedal).
 
@@ -82,7 +84,7 @@ Seven planets do not require using every mode or every degree exactly once.
 | Tonic | D for all planetary modes |
 | Planet → mode | One of the seven modes per planet, using each once; associations are interpretive |
 | Planet → degree | Sun 1, Venus 2, Mercury 3, Moon 4, Saturn 5, Jupiter 6, Mars 7, fixed across rulers |
-| Active mode | Relational encounters use the opponent's chart ruler, narrative encounters the house ruler |
+| Active mode | Relational encounters use the Other’s chart ruler, narrative encounters the Prince’s house ruler |
 | Register | Sun at D5, with degrees 5–7 below and degrees 2–4 above, spanning less than one octave |
 | Timbre | One shared `PLANET_VOICE` for strikes, currently auditioning the existing plucked arpeggio voice |
 | Event notes | Each affected planet sounds its assigned degree, without aspect-added notes |
@@ -155,7 +157,8 @@ The music's emotional arc as the chart fills in is built into the unlock schedul
 Every relational encounter has a ruler ([mechanics.md §11](../mechanics/mechanics.md#11-encounter--map--run-flow)), and the relational score already plays the ruler's theme, so the encounter sits in one mode from its first turn to its last.
 The resolution strikes ring in that same mode: every beat that strikes a planet — the direct hit, each propagation hop, each combust — sounds that planet's **degree** in the ruler's mode, on the shared D.
 It is the same set of beats that lights the edge bands, so band and note are one event, the key struck.
-The narrative screen strikes the same way at its house's natural ruler: each planet an outcome touches rings its degree, so an outcome that touches several planets sounds as a chord.
+House exchanges use the same rule in the mode of the Prince’s house ruler.
+Each planet an outcome touches rings its degree, so an outcome that touches several planets sounds as a chord.
 
 Sun supplies the tonic, D5, at the middle of the seven-note arrangement.
 From low to high, the planets are Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon.
