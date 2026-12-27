@@ -4,7 +4,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EncounterRelationalScreen } from "@/screens/EncounterRelational";
-import { ENCOUNTER_RULES } from "@/copy/gameplay";
+import { ENCOUNTER_RULES } from "@/copy/interface";
 import { beginRelationalEncounter, encounterRuler } from "@/game/encounter";
 import { beginRun } from "@/game/run";
 import { resolveTurn } from "@/game/turn";

@@ -4,6 +4,7 @@ import { isOver } from "@/game/run";
 import type { Prince } from "@/game/types";
 import { NEUTRAL } from "@/svg/palette";
 import { STAR_RECTANGLES, STAR_STYLE as STYLE } from "@/svg/prince-style";
+import { PRINCE_COPY } from "@/copy/interface";
 
 /** `arrivingRunId` names the run that just ended: its star fades in after a
  *  moment, with a ring around it. */
@@ -15,7 +16,7 @@ export function RunStars({ prince, arrivingRunId }: { prince: Prince; arrivingRu
   );
 
   return (
-    <g fill={NEUTRAL.bone} aria-label="Past runs">
+    <g fill={NEUTRAL.bone} aria-label={PRINCE_COPY.pastRuns}>
       <defs>
         <radialGradient id={glowId}>
           <stop offset="0%" stopColor={NEUTRAL.bone} stopOpacity={STYLE.glow.core} />
@@ -36,7 +37,7 @@ export function RunStars({ prince, arrivingRunId }: { prince: Prince; arrivingRu
         const radius = Math.max(STYLE.minRadius, Math.sqrt(run.light / STYLE.lightScale));
         const star = (
           <g key={run.id} opacity={coreOpacity}>
-            <title>{`Run ${index + 1} · ${run.light} Light`}</title>
+            <title>{PRINCE_COPY.star(index + 1, run.light)}</title>
             <circle
               cx={x}
               cy={y}

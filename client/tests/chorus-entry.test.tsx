@@ -12,7 +12,7 @@ import { loadPrince, savePrince } from "@/state/prince";
 import { loadDevSettings, saveDevSettings } from "@/state/settings";
 import { TIMINGS } from "@/svg/timings";
 import { resetTuning, setTuning } from "@/svg/tuning";
-import { CHORUS, chorusRuler } from "@/copy/chorus";
+import { CHORUS, chorusRuler } from "@/data/chorus";
 import { playCombust, setTheme } from "@/audio/engine";
 import type { Prince } from "@/game/types";
 

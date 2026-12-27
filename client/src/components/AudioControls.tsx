@@ -3,6 +3,7 @@ import {
   getMusicVolume, getSoundVolume, setMusicVolume, setSoundVolume, subscribeVolume,
 } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
+import { SETTINGS } from "@/copy/interface";
 
 /** The menu and gallery control the same saved audio levels. */
 export function AudioControls() {
@@ -11,8 +12,8 @@ export function AudioControls() {
 
   return (
     <div className="audio-controls">
-      <VolumeSlider label="Sound" volume={sound} onChange={setSoundVolume} />
-      <VolumeSlider label="Music" volume={music} onChange={setMusicVolume} />
+      <VolumeSlider label={SETTINGS.sound} volume={sound} onChange={setSoundVolume} />
+      <VolumeSlider label={SETTINGS.music} volume={music} onChange={setMusicVolume} />
     </div>
   );
 }
@@ -31,8 +32,8 @@ function VolumeSlider({ label, volume, onChange }: {
       </span>
       <input
         type="range"
-        aria-label={`${label} volume`}
-        aria-valuetext={percent === 0 ? "Muted" : `${percent}%`}
+        aria-label={SETTINGS.volume(label)}
+        aria-valuetext={percent === 0 ? SETTINGS.muted : `${percent}%`}
         min={0}
         max={100}
         step={10}

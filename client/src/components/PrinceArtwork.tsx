@@ -7,6 +7,7 @@ import { unlockedPlanets } from "@/game/unlocks";
 import { NEUTRAL } from "@/svg/palette";
 import { PRINCE_CHART_INSET } from "@/svg/viewbox";
 import { SPANDREL_PATH, STAR_RECTANGLES } from "@/svg/prince-style";
+import { PRINCE_COPY } from "@/copy/interface";
 
 export function PrinceArtwork({ prince, arrivingMarks, arrivingRunId, onInspectMark }: {
   prince: Prince;
@@ -15,7 +16,7 @@ export function PrinceArtwork({ prince, arrivingMarks, arrivingRunId, onInspectM
   onInspectMark?: (achievement: Achievement) => void;
 }) {
   return (
-    <svg className="prince-artwork" viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg" aria-label={`${prince.chart.name} Prince artwork`}>
+    <svg className="prince-artwork" viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg" aria-label={PRINCE_COPY.artwork(prince.chart.name)}>
       <rect width="800" height="1000" fill={NEUTRAL.void} />
       <RunStars prince={prince} arrivingRunId={arrivingRunId} />
       <svg

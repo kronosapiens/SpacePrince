@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ChorusCard } from "@/components/ChorusCard";
-import { chorusRuler, selectChorusPassage, type ChorusPassage } from "@/copy/chorus";
+import { chorusRuler, selectChorusPassage, type ChorusPassage } from "@/data/chorus";
 import { usePrince, useActiveRun } from "@/state/PrinceStore";
 import { InfoCardHost } from "@/components/InfoCardHost";
 import { StartScreen } from "./StartScreen";

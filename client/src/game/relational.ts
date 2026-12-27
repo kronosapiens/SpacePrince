@@ -43,17 +43,8 @@ export function getEffectiveStats(chart: Chart, planet: PlanetName): PlanetStats
 // Healing leads, matching the verb pair in the panel's action buttons.
 export const STAT_KEYS = ["testimony", "affliction", "resolve", "luck"] as const;
 
-/** Constitution is maximum Health. */
-export const STAT_LABEL: Record<keyof PlanetStats, string> = {
-  affliction: "Damage",
-  testimony: "Healing",
-  resolve: "Constitution",
-  luck: "Fortune",
-};
-
 export interface StatRow {
   key: keyof PlanetStats;
-  label: string;
   /** Innate base stat. */
   core: number;
   /** Sign-derived buffs: element + modality, plus in-sect luck. */
@@ -80,7 +71,6 @@ export function deriveStatTable(p: PlanetPlacement): StatTable {
   const eff = getEffectiveStatsFromPlacement(p);
   const rows = STAT_KEYS.map((key): StatRow => ({
     key,
-    label: STAT_LABEL[key],
     core: p.base[key],
     placement: p.buffs[key],
     gains: p.gains?.[key] ?? 0,

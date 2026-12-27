@@ -11,8 +11,8 @@ Each entry draws independently, so passages can repeat.
 The passage lives only in UI state until Continue.
 Reloading an encounter selects and shows a new passage, even after a previous dismissal.
 
-The seven YAML files beside this document are the runtime's single source of quoted content.
-The client imports them at build time through `client/src/copy/chorus.ts`.
+The [seven YAML files](../../../client/src/data/chorus/) are the runtime's single source of quoted content.
+The client imports them at build time through the [chorus catalogue](../../../client/src/data/chorus/index.ts).
 Each entry carries `text`, `author`, `source`, `source_url`, and optional `translation` and `moods`.
 The current chorus shows the whole stored excerpt without fragment history or mood filtering.
 See [issue #40](https://github.com/kronosapiens/SpacePrince/issues/40) for the implementation spec and [writing/planets.md](../../writing/planets.md) for planetary voices.
@@ -58,10 +58,10 @@ Default rule of thumb for PD: target works where **both** the author died before
 
 ### Storage
 
-Sourced passages live in `docs/research/chorus/<planet>.yaml`, one file per planet:
+Sourced passages live in `client/src/data/chorus/<planet>.yaml`, one file per planet.
 
 ```
-docs/research/chorus/
+client/src/data/chorus/
 ├── sun.yaml
 ├── moon.yaml
 ├── mercury.yaml

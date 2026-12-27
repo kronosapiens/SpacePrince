@@ -6,7 +6,8 @@ import { TermText } from "@/components/TermText";
 import { PLANETS } from "@/game/data";
 import { PLANET_PRIMARY } from "@/svg/palette";
 import { PLANET_GLYPH } from "@/svg/glyphs";
-import { PRIMER_CAST, PRIMER_FRAMING } from "@/copy/gameplay";
+import { PRIMER_FRAMING } from "@/copy/flavor";
+import { CASTING, CONTINUE } from "@/copy/interface";
 import type { GameLayoutContext } from "./GameLayout";
 
 export function StartScreen() {
@@ -29,16 +30,16 @@ export function StartScreen() {
             disabled={leavingFraming}
             onClick={continueFraming}
           >
-            Continue
+            {CONTINUE}
           </BeginButton>
         </div>
       )}
 
       {stage === "input" && (
         <>
-          <div className="mint-caption anim-surface-in"><TermText text={PRIMER_CAST} /></div>
+          <div className="mint-caption anim-surface-in"><TermText text={CASTING.instruction} /></div>
           <div className="mint-form anim-surface-in">
-            <Field label="Date">
+            <Field label={CASTING.date}>
               <input
                 type="date"
                 className="invite-text"
@@ -46,7 +47,7 @@ export function StartScreen() {
                 onChange={(e) => setForm({ ...form, date: e.target.value })}
               />
             </Field>
-            <Field label="Time">
+            <Field label={CASTING.time}>
               <input
                 type="time"
                 className="invite-text"
@@ -55,7 +56,7 @@ export function StartScreen() {
                 onChange={(e) => setForm({ ...form, time: e.target.value })}
               />
             </Field>
-            <Field label="Place">
+            <Field label={CASTING.place}>
               <CityPicker
                 initialCityLabel="Los Angeles, CA · United States"
                 lat={Number(form.lat)}
@@ -68,18 +69,14 @@ export function StartScreen() {
             </Field>
           </div>
           <BeginButton className="mint-submit" onClick={handleConfirm} disabled={!computed}>
-            Cast Chart
+            {CASTING.submit}
           </BeginButton>
         </>
       )}
 
       {stage === "revealing" && (
         <div className="mint-caption">
-          {currentRevealing && currentSign ? (
-            <>{currentRevealing} in {currentSign}.</>
-          ) : (
-            <>—</>
-          )}
+          {currentRevealing && currentSign ? CASTING.placement(currentRevealing, currentSign) : "—"}
         </div>
       )}
 
@@ -87,7 +84,7 @@ export function StartScreen() {
         <PlanetIntroCard chart={computed} planet="Moon" onClose={closeIntroduction} />
       )}
 
-      {stage === "settled" && <BeginButton onClick={handleEnter}>Continue</BeginButton>}
+      {stage === "settled" && <BeginButton onClick={handleEnter}>{CONTINUE}</BeginButton>}
 
       {/* Progress pips — Macrobian sequence as planet glyphs */}
       {showCeremony && (

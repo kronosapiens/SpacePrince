@@ -9,7 +9,7 @@ import { FORTUNE_BONUS, FORTUNE_SCALE } from "@/game/fortune";
  *  them) and, for affliction and testimony, from the common
  *  traditional usage; `inPlay` appears only where the game really uses the
  *  concept, accurate to mechanics.md and client/src/game. Vocabulary per the
- *  copy/help.ts header: encounter / self / other; the names Damage, Heal,
+ *  chart help in copy/exposition.ts: encounter / self / other; the names Damage, Heal,
  *  Healing, Health, Fortune and Light capped; verb forms, luck and processes
  *  lowercase. One string per paragraph, rendered through `TermText`. `see`
  *  lists related entry ids. */

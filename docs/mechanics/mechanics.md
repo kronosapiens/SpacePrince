@@ -29,7 +29,7 @@ Exempt from the lattice: the planet-unlock schedule (`2^i` — temporal pacing, 
 
 Each planet has a gameplay role — a stat profile that matches its astrological archetype (see [planets.md](../writing/planets.md)).
 The role is the player's first read on the planet; the stats are the role's mechanical expression.
-The short display label per planet (e.g., "the warrior") lives in `client/src/game/data.ts` as `PLANET_ROLE`.
+The short display label per planet (e.g., "the warrior") lives in [flavor.ts](../../client/src/copy/flavor.ts) as `PLANET_ROLE`.
 
 - **Sun** — balanced presence in every stat; the centered self.
 - **Moon** — top Healing, fragile elsewhere; the reflective interior.

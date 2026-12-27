@@ -5,9 +5,8 @@ import { Credits } from "./Credits";
 import { InfoCard } from "./InfoCard";
 import { PrinceCard } from "./PrinceCard";
 import { usePrince } from "@/state/PrinceStore";
-import { ABOUT } from "@/copy/about";
-import { CREDITS } from "@/copy/credits";
-import { SETTINGS } from "@/copy/settings";
+import { ABOUT } from "@/copy/exposition";
+import { CREDITS, SETTINGS } from "@/copy/interface";
 import { setDevMode, useDevMode } from "@/state/settings";
 import { playUISound } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
@@ -64,7 +63,7 @@ export function SettingsMenu() {
         ref={triggerRef}
         type="button"
         className="screen-settings-button"
-        aria-label={view === "settings" ? "Close settings" : "Open settings"}
+        aria-label={view === "settings" ? SETTINGS.close : SETTINGS.open}
         aria-haspopup="dialog"
         aria-expanded={view === "settings"}
         aria-controls={view === "settings" ? panelId : undefined}

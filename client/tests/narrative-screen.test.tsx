@@ -10,7 +10,7 @@ import { PLANETS, SIGNS } from "@/game/data";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { HOUSE_03_SCENES } from "@/data/narrative/house-03";
 import { houseVisit, type Choice } from "@/game/narrative";
-import { EXCHANGE } from "@/copy/exchange";
+import { EXCHANGE } from "@/copy/interface";
 import { houseSign } from "@/game/chart";
 import type { Prince, Run, SignName } from "@/game/types";
 import { createStubPrince } from "./fixtures";

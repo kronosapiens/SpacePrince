@@ -1,12 +1,11 @@
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CHART_CENTER, OUTER_RING_R } from "@/svg/viewbox";
 import type { Chart, PlanetName, PlanetStats, Polarity } from "@/game/types";
-import { deriveStatTable, STAT_LABEL } from "@/game/relational";
-import { PLANET_ROLE } from "@/game/data";
-import { PLANET_GLOSS, describeStat } from "@/game/glossary";
+import { deriveStatTable } from "@/game/relational";
+import { PLANET_ROLE } from "@/copy/flavor";
+import { FORTUNE_ROLL, PLANET_GLOSS, describeStat } from "@/copy/exposition";
 import { TermText } from "@/components/TermText";
-import { ACTION_NAME } from "@/copy/encounter";
-import { FORTUNE_EFFECT, FORTUNE_ROLL, HEALTH, STAT_COLUMNS } from "@/copy/stats";
+import { ACTION_NAME, CHART_COPY, FORTUNE_EFFECT, HEALTH, STAT_COLUMNS, STAT_LABEL } from "@/copy/interface";
 import { PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
 import { playUISound } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
@@ -148,7 +147,7 @@ export function PlanetStatsPanel({
                   <button
                     type="button"
                     className="ps-study-toggle"
-                    aria-label={`Study ${planet}`}
+                    aria-label={CHART_COPY.study(planet)}
                     aria-expanded={study}
                     onPointerEnter={playHoverSound}
                     onFocus={playFocusSound}
@@ -204,7 +203,7 @@ export function PlanetStatsPanel({
                         <button
                           type="button"
                           className="ps-study-toggle"
-                          aria-label={`Explain ${row.label}`}
+                          aria-label={CHART_COPY.explain(STAT_LABEL[row.key])}
                           aria-expanded={openKey === row.key}
                           onPointerEnter={playHoverSound}
                           onFocus={playFocusSound}
@@ -216,7 +215,7 @@ export function PlanetStatsPanel({
                           <svg className="ps-tri" viewBox="0 0 10 10" aria-hidden="true">
                             <polygon points="0.67,0 9.33,5 0.67,10" fill="currentColor" />
                           </svg>
-                          {row.label}
+                          {STAT_LABEL[row.key]}
                         </button>
                       </td>
                       <td>{row.core}</td>

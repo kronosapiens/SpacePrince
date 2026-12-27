@@ -1,11 +1,22 @@
-import { FORTUNE_BONUS } from "@/game/fortune";
-import type { PlanetName } from "@/game/types";
-import { CROSSING } from "./gameplay";
+import { ELEMENT_BUFFS, MODALITY_BUFFS } from "@/game/data";
+import { FORTUNE_BONUS, FORTUNE_SCALE } from "@/game/fortune";
+import type { PlanetName, PlanetPlacement, PlanetStats } from "@/game/types";
+import { CROSSING, STAT_LABEL } from "./interface";
+
+export const ABOUT = {
+  title: "About",
+  paragraphs: [
+    "Space Prince is a browser-based video game which uses astrological concepts and puzzle mechanics to express the relational interplay of self and other. Players begin by entering their time and place of birth to create a globally unique avatar, their “Space Prince,” whose traits are drawn from their own astrological birth chart.",
+    "Gameplay has two modes. The first is a relational “call and response” in which you navigate an abstracted interaction with another human being, using the placement of your planets to “press” or “ease” your counterparty. The second is a narrative experience where you make dialogue selections in response to scenarios drawn from the symbolism of astrological houses.",
+    "Gameplay evokes the journey of Siddhartha in Hermann Hesse’s classic novel: in living through a sequence of experiences and relationships, the young prince grows along the path of enlightenment. Rather than growing in power to dominate fictional enemies, players gather “light” by acting in alignment with their surroundings.",
+    "At the end of the game, the player’s light becomes a permanent star.",
+  ],
+};
 
 /** Guide copy — every player-facing word in the three guides
  *  (`RelationalGuide`, `MapGuide`, `NarrativeGuide`), gathered so the wording
  *  can be tuned in one place. Each screen's entries are keyed by the step the
- *  screen is waiting on, as `INSTRUCTION` is (`copy/gameplay.ts`), and a
+ *  screen is waiting on, as `INSTRUCTION` is (`copy/interface.ts`), and a
  *  step's entries are the notes on its page. Layout stays in the guides: note
  *  keys, anchors, spotlights and placements are code.
  *  Register: a page motivates what is happening — who is on the screen, what
@@ -151,3 +162,84 @@ export const GUIDE_COPY = {
     },
   },
 } as const;
+
+/** Screen-help copy — the chart study's "?" card. The gameplay surfaces
+ *  teach themselves with a guide overlay instead (`GuideOverlay`).
+ *  Every card runs three beats:
+ *    1. one sentence — the screen's purpose in the run, carrying stakes
+ *       (the test: it should survive with the title deleted);
+ *    2. two-three sentences — goals and affordances in one breath;
+ *    3. a slightly longer close — the concepts that change decisions,
+ *       never a systems manual (previews teach the numbers).
+ *  Chrome register: plain second-person help, accurate to mechanics.md.
+ *  Player-facing vocabulary is encounter / self / other —
+ *  Health worn down and restored; adversary is an internal dev term. Casing per screens.md §1.2: names
+ *  capped (the actions Damage and Heal, the stats Damage and Healing, Health, Fortune, Light);
+ *  verb forms (damages, healed), substances and processes lowercase in prose. TermText
+ *  accents Health, Fortune, Light and every form of damage and heal. */
+
+export type HelpScreen = "chart";
+
+export const SCREEN_HELP: Record<HelpScreen, { title: string; paragraphs: string[] }> = {
+  chart: {
+    title: "The Chart",
+    paragraphs: [
+      "Your chart is the character sheet, the save file, and the artifact you keep — one object, and everything in the game reads from it.",
+      "Tap a planet to read it: the panel names its sign, its dignity there, and its stats — the small i opens fuller study notes. The arc around each planet shows its Health. Planets drawn as faint outlines have not yet unlocked.",
+      "Your planets keep their places in the twelve signs. The lines between them are aspects. Green lines carry the effect forward and red lines reverse it. A planet passes on even the hit that brings it to zero Health. It then goes dark and cannot act or pass on another effect until it regains Health.",
+    ],
+  },
+};
+
+export const FORTUNE_ROLL = `Each lit planet rolls its Fortune out of ${FORTUNE_SCALE} at the start of each relational encounter.`;
+
+/** One grounded line per planet — its core astrological significations in a
+ *  plain, textbook register (drawn from docs/writing/planets.md archetypes).
+ *
+ *  Two lines in the panel, so keep each under ~68 characters: the gloss sits
+ *  above a fixed table in a card whose width is set by that table, and a third
+ *  line pushes everything below it down. */
+export const PLANET_GLOSS: Record<PlanetName, string> = {
+  Sun: "Identity and vitality — the self, the will, and the urge to lead.",
+  Moon: "The emotional inner life — instinct, memory, comfort, and mood.",
+  Mercury: "The thinking mind — reason, language, and the exchange of ideas.",
+  Venus: "Love and harmony — beauty, pleasure, and what one values.",
+  Mars: "Drive and assertion — energy, courage, desire, and the force to act.",
+  Jupiter: "Expansion and fortune — growth, abundance, faith, and meaning.",
+  Saturn: "Limit and structure — time, discipline, boundaries, and endurance.",
+};
+
+// Per-stat provenance copy — the astrology behind a single number, so a tap
+// teaches which sign quality lifts a stat (mechanics.md §4: each element/
+// modality "expresses" one stat). Composed, never hand-authored per combination.
+
+const article = (s: string) => (/^[aeiou]/i.test(s) ? "an" : "a");
+
+/** Prose for the per-stat drop-down: the planet's innate level and the sign
+ *  qualities that lift it. The stat's name is the metric's name, so there is no
+ *  "expressed as" translation left to state. */
+export function describeStat(p: PlanetPlacement, key: keyof PlanetStats): string {
+  const word = STAT_LABEL[key];
+  const core = p.base[key];
+  const strong = key === "luck" ? 72 : key === "resolve" ? 48 : 36;
+  const slight = key === "resolve" || key === "luck" ? 24 : 12;
+  const coreQual = core >= strong ? "strong" : core <= slight ? "slight" : "modest";
+  // Qualitative only — the numbers sit in the table right above this prose.
+  const parts = [`${p.planet}'s ${word} is ${coreQual} by nature.`];
+
+  const el = ELEMENT_BUFFS[p.element][key];
+  const mod = MODALITY_BUFFS[p.modality][key];
+  const sect =
+    key === "luck" ? p.buffs.luck - ELEMENT_BUFFS[p.element].luck - MODALITY_BUFFS[p.modality].luck : 0;
+
+  if (el + mod > 0) {
+    // Name only the contributing qualities (modality before element, the way
+    // signs are spoken — "a Cardinal Fire sign").
+    const factors = [mod ? p.modality : "", el ? p.element : ""].filter(Boolean).join(" ");
+    parts.push(`${p.sign}, ${article(factors)} ${factors} sign, lifts it.`);
+  }
+  if (sect > 0) {
+    parts.push(el + mod > 0 ? "Sect lifts it further." : "Sect lifts it.");
+  }
+  return parts.join(" ");
+}

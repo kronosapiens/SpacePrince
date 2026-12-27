@@ -9,7 +9,7 @@ import { useActivePlanet } from "@/state/ActivePlanetContext";
 import { BeginButton } from "@/components/BeginButton";
 import { WordmarkGlow } from "@/components/WordmarkGlow";
 import { timings } from "@/svg/timings";
-import { TITLE } from "@/copy/title";
+import { CONTINUE, TITLE } from "@/copy/interface";
 
 export function TitleScreen() {
   const navigate = useNavigate();
@@ -39,7 +39,7 @@ export function TitleScreen() {
   // is dev-only (DevConsole). Which surface /play shows is derived from run
   // state by PlaySurface — the Title just routes there.
   const hasLiveRun = !!(prince && run && !isOver(run, prince.chart, prince.numRelationalEncounters));
-  const label = hasLiveRun ? "Continue" : "Begin";
+  const label = hasLiveRun ? CONTINUE : TITLE.begin;
   const handleBegin = () => {
     if (leaving) return;
     if (prince && !hasLiveRun) startRun();

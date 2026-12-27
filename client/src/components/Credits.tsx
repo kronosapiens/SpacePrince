@@ -1,4 +1,5 @@
-import { CITATIONS, CREDITS } from "@/copy/credits";
+import { CREDITS } from "@/copy/interface";
+import { CITATIONS } from "@/data/chorus";
 
 export function Credits() {
   return (

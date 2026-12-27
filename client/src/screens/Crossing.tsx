@@ -6,14 +6,13 @@ import type { ProjectionChips } from "@/components/Chart";
 import { LightStack } from "@/components/LightStack";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
 import { TermText } from "@/components/TermText";
-import { CROSSING as copy } from "@/copy/gameplay";
-import { ENCOUNTER_COPY } from "@/copy/encounter";
+import { CROSSING as copy, CONTINUE, STAT_LABEL } from "@/copy/interface";
 import { runChart } from "@/game/chart";
 import {
   previewCrossing, restorePrice, RELINQUISH_PRICE, RELINQUISH_STEP, RESTORE_HEALTH,
   type CrossingVisit,
 } from "@/game/crossing";
-import { getEffectiveStats, STAT_LABEL } from "@/game/relational";
+import { getEffectiveStats } from "@/game/relational";
 import { MAPS_PER_RUN } from "@/game/run";
 import type { PlanetName, Prince, Run } from "@/game/types";
 import { NEUTRAL, VALENCE_COLOR } from "@/svg/palette";
@@ -149,7 +148,7 @@ export function Crossing({ prince, arrival, planets, closing = false, onContinue
       <LightStack className="anim-surface-in" light={run.light} pulse={pulse}>
         <BeginButton className={closing ? "anim-crossing-close" : ""} disabled={closing || !!release}
           onClick={(e) => { e.stopPropagation(); playUISound("commit"); onContinue(run); }}>
-          {ENCOUNTER_COPY.continue}
+          {CONTINUE}
         </BeginButton>
       </LightStack>
     </>

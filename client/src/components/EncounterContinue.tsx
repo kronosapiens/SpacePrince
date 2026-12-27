@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { BeginButton } from "./BeginButton";
-import { ENCOUNTER_COPY } from "@/copy/encounter";
+import { CONTINUE } from "@/copy/interface";
 import { playUISound } from "@/audio/engine";
 
 /** Leaving a finished encounter is the player's act: it fades in, takes focus,
@@ -21,7 +21,7 @@ export function EncounterContinue({ className, onContinue }: {
         onContinue();
       }}
     >
-      {ENCOUNTER_COPY.continue}
+      {CONTINUE}
     </BeginButton>
   );
 }

@@ -6,7 +6,7 @@ import { DevChrome } from "@/components/DevChrome";
 import GalleryScreen from "@/screens/GalleryScreen";
 import { PrinceStoreProvider } from "@/state/PrinceStore";
 import { loadPrince, savePrince } from "@/state/prince";
-import { PLANET_INTRODUCTIONS } from "@/copy/planet-introductions";
+import { PLANET_INTRODUCTIONS } from "@/copy/planets";
 import { houseRuler, seededChart } from "@/game/chart";
 import { PLANETS } from "@/game/data";
 import { PLANET_PRIMARY } from "@/svg/palette";

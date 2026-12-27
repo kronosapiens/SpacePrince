@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { setTheme } from "@/audio/engine";
 import { romanHouse } from "@/components/HouseCoin";
 import { PlayerChartLayout } from "@/components/PlayerChartLayout";
-import { HOUSE_PREVIEW as copy } from "@/copy/house-preview";
+import { HOUSE_PREVIEW as copy } from "@/copy/interface";
 import { HOUSES } from "@/data/houses";
 import { houseSign, runChart, seededChart } from "@/game/chart";
 import { PLANETS, SIGNS, UNLOCK_THRESHOLDS } from "@/game/data";

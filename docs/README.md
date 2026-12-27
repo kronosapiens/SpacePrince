@@ -43,7 +43,7 @@ Start with [Writing Space Prince](writing/README.md) for the timeless setting, t
 [Writing a house encounter](writing/scenes.md) applies that guidance to the twelve houses and their choices.
 Consult the [house](writing/house-matrix.md), [house and planet](writing/house-planet-matrix.md), and [planet and sign](writing/planet-matrix.md) references for particular meanings.
 [Planetary archetypes](writing/planets.md) covers each planet’s voice and the [primer](writing/primer.md) covers the game explaining itself.
-The client holds the [scenes](../client/src/data/narrative/) and [interface copy](../client/src/copy/).
+The [client writing index](../client/README.md#where-to-edit-the-writing) links to the text players see, including [house scenes](../client/src/data/narrative/) and [chorus passages](../client/src/data/chorus/).
 
 **Onchain.**
 [state.md](mechanics/state.md) for the intended contract storage against the prototype's shapes, [chart.md](mechanics/chart.md) for the Cairo-first chart derivation and the identity grid, and the determinism sections of [nft.md](presentation/nft.md) for the onchain renderer.

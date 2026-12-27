@@ -10,7 +10,7 @@ import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { TIMINGS } from "@/svg/timings";
 import { playUISound } from "@/audio/engine";
 import { createStubPrince } from "./fixtures";
-import { GUIDE_COPY } from "@/copy/guide";
+import { GUIDE_COPY } from "@/copy/exposition";
 
 vi.hoisted(() => { HTMLCanvasElement.prototype.getContext = () => null; });
 vi.mock("@/audio/engine", () => ({ setTheme: vi.fn(), playCombust: vi.fn(), playStrike: vi.fn(), playUISound: vi.fn() }));

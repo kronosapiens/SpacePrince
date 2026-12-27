@@ -9,6 +9,6 @@ declare module "*?raw" {
 }
 
 declare module "*.yaml" {
-  const passages: import("./copy/chorus").ChorusPassage[];
+  const passages: import("./data/chorus").ChorusPassage[];
   export default passages;
 }

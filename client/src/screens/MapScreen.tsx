@@ -6,7 +6,7 @@ import { BeginButton } from "@/components/BeginButton";
 import { LightStack } from "@/components/LightStack";
 import { MapDiagram, mapNodeRuler } from "@/components/MapDiagram";
 import { MapGuide } from "@/components/MapGuide";
-import { INSTRUCTION, MAP_COPY } from "@/copy/gameplay";
+import { INSTRUCTION, MAP_COPY } from "@/copy/interface";
 import { Instruction } from "@/components/Instruction";
 import { useFirstGuide } from "@/components/useFirstGuide";
 import { usePrince, useActiveRun } from "@/state/PrinceStore";

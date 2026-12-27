@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHORUS, chorusRuler, selectChorusPassage } from "@/copy/chorus";
+import { CHORUS, chorusRuler, selectChorusPassage } from "@/data/chorus";
 import { PLANETS } from "@/game/data";
 import { chartRuler } from "@/game/chart";
 import { beginNarrativeEncounter, beginRelationalEncounter } from "@/game/encounter";

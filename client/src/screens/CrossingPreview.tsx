@@ -5,7 +5,7 @@ import { BeginButton } from "@/components/BeginButton";
 import { romanHouse } from "@/components/HouseCoin";
 import { PlayerChartLayout } from "@/components/PlayerChartLayout";
 import { PrinceArtwork } from "@/components/PrinceArtwork";
-import { CROSSING, CROSSING_PREVIEW as copy } from "@/copy/gameplay";
+import { CROSSING, CROSSING_PREVIEW as copy } from "@/copy/interface";
 import { chartRuler, runChart, seededChart } from "@/game/chart";
 import { PLANETS, UNLOCK_THRESHOLDS } from "@/game/data";
 import { getEffectiveStats } from "@/game/relational";

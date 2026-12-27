@@ -13,7 +13,7 @@ import { createStubPrince } from "./fixtures";
 import { GameTest } from "./game-layout";
 import { RESOLVE_ARC_R } from "@/svg/viewbox";
 import { TIMINGS } from "@/svg/timings";
-import { GUIDE_COPY } from "@/copy/guide";
+import { GUIDE_COPY } from "@/copy/exposition";
 
 vi.hoisted(() => { HTMLCanvasElement.prototype.getContext = () => null; });
 vi.mock("@/audio/engine", () => ({

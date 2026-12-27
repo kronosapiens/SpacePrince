@@ -1,5 +1,5 @@
 import { TermText } from "@/components/TermText";
-import { SCREEN_HELP, type HelpScreen } from "@/copy/help";
+import { SCREEN_HELP, type HelpScreen } from "@/copy/exposition";
 
 /** A screen's help copy as card content — the chart study's "?". The
  *  gameplay screens teach themselves with a guide overlay (`GuideOverlay`). */

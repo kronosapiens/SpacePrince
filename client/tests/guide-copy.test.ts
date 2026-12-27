@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GUIDE_COPY } from "@/copy/guide";
+import { GUIDE_COPY } from "@/copy/exposition";
 
 const WORD_LIMIT = 30;
 

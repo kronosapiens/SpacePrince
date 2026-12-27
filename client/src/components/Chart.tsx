@@ -4,7 +4,7 @@ import { getAspects } from "@/game/aspects";
 import { houseRuler, houseSign } from "@/game/chart";
 import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
-import { FORTUNE_EFFECT } from "@/copy/stats";
+import { CHART_COPY, FORTUNE_EFFECT, SIGN_LABELS } from "@/copy/interface";
 import {
   PlanetStatsPanel,
   PLANET_STATS_PANEL_W,
@@ -38,12 +38,6 @@ import type {
   Polarity,
   SignName,
 } from "@/game/types";
-
-const SIGN_LABELS: Record<SignName, string> = {
-  Aries: "ARI", Taurus: "TAU", Gemini: "GEM", Cancer: "CAN",
-  Leo: "LEO", Virgo: "VIR", Libra: "LIB", Scorpio: "SCO",
-  Sagittarius: "SAG", Capricorn: "CAP", Aquarius: "AQU", Pisces: "PIS",
-};
 
 /** Planet placement inside a sign, per stack size. Each entry is
  *  [radius, angle-offset-deg] from the sign's mid-point.
@@ -423,7 +417,7 @@ export function Chart(props: ChartProps) {
       style={style}
       data-guide={side ? `wheel-${side}` : undefined}
       role={handleClick ? "group" : "img"}
-      aria-label={`${chart.name} natal chart${side === "other" ? " (other)" : ""}`}
+      aria-label={CHART_COPY.label(chart.name, side === "other")}
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>

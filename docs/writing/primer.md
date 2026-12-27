@@ -4,7 +4,7 @@
 *Two pieces: a short **framing** shown once at first arrival, and a long-form **codex** summoned on demand.*
 
 **Status.**
-Edit `PRIMER_FRAMING` in [gameplay.ts](../../client/src/copy/gameplay.ts).
+Edit `PRIMER_FRAMING` in [flavor.ts](../../client/src/copy/flavor.ts).
 The codex below is authored copy that is **not yet in the client**; the in-client "Astral Codex", opened from the settings menu, is a glossary of terms of art (`client/src/copy/codex.ts`) written in the same voice.
 How both pieces are presented is described in [screens.md §9.6](../presentation/screens.md#96-primer--the-framing-and-the-codex).
 
@@ -26,7 +26,7 @@ The player learns the [actions and stats](../presentation/screens.md#12-player-f
 ## The framing — shown at first arrival
 
 *A few lines: the minimum that creates intent and stakes.*
-See `PRIMER_FRAMING` in [gameplay.ts](../../client/src/copy/gameplay.ts).
+See `PRIMER_FRAMING` in [flavor.ts](../../client/src/copy/flavor.ts).
 
 ---
 

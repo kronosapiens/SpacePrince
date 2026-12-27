@@ -2,7 +2,7 @@ import { useMemo, useState, type CSSProperties } from "react";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
 import { houseRuler } from "@/game/chart";
 import { layoutNodes, eligibleNext, ROOT_NODE_ID, TERMINAL_NODE_ID } from "@/game/map-gen";
-import { MAP_COPY } from "@/copy/gameplay";
+import { MAP_COPY } from "@/copy/interface";
 import { HouseCoin } from "@/components/HouseCoin";
 import { MapNodeCard, MapNodeCardSlot } from "@/components/MapNodeCard";
 import { NEUTRAL, PLANET_PRIMARY } from "@/svg/palette";
@@ -287,7 +287,7 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
       preserveAspectRatio="xMidYMid meet"
       style={{ width: "100%", height: "100%", ...style }}
       role={onSelectNode ? "group" : "img"}
-      aria-label="Map"
+      aria-label={MAP_COPY.title}
     >
       <defs>{edgeDefs}{haloDefs}</defs>
       {edgeEls}

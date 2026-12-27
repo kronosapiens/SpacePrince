@@ -1,7 +1,7 @@
 import { achievementCopy, MARKS } from "@/copy/achievements";
 import { MARK, type Achievement } from "@/data/achievements";
 import { PLANETS } from "@/game/data";
-import { STAT_LABEL } from "@/game/relational";
+import { STAT_LABEL } from "@/copy/interface";
 import type { Run } from "@/game/types";
 import { AchievementMark } from "./AchievementMarks";
 import { InfoCard } from "./InfoCard";

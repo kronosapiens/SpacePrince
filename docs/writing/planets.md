@@ -13,7 +13,8 @@ When enabled, the **chorus** presents one complete curated excerpt from the enco
 It uses the existing planetary artwork and waits for Continue before the encounter's opening effects and guides.
 The older fragment selection and tracking system, removed in commit `386a87a`, remains retired.
 Each planet's chorus roster below describes its register; authored encounter copy and sourced passages can differ in length.
-The runtime corpus and sourcing record (license discipline, editions, candidate sources) live under [research/chorus](../research/chorus/README.md).
+The [chorus passages](../../client/src/data/chorus/) live in the client.
+The [sourcing record](../research/chorus/README.md) covers licenses, editions and candidate sources.
 The implementation spec is [issue #40](https://github.com/kronosapiens/SpacePrince/issues/40).
 
 ## 2. Voice principles
@@ -52,7 +53,7 @@ Brevity as authority.
 
 ### Sourced quotations
 
-Curated lines in this voice live in [`research/chorus/sun.yaml`](../research/chorus/sun.yaml).
+Curated lines in this voice live in [`sun.yaml`](../../client/src/data/chorus/sun.yaml).
 
 ### Voice rules
 
@@ -97,7 +98,7 @@ Uses sensory and spatial language — rooms, water, twilight, half-open doors.
 
 ### Sourced quotations
 
-Curated lines in this voice live in [`research/chorus/moon.yaml`](../research/chorus/moon.yaml).
+Curated lines in this voice live in [`moon.yaml`](../../client/src/data/chorus/moon.yaml).
 
 ### Voice rules
 
@@ -145,7 +146,7 @@ Uses the trick of saying the opposite of what the listener expects.
 
 ### Sourced quotations
 
-Curated lines in this voice live in [`research/chorus/mercury.yaml`](../research/chorus/mercury.yaml).
+Curated lines in this voice live in [`mercury.yaml`](../../client/src/data/chorus/mercury.yaml).
 
 ### Voice rules
 
@@ -189,7 +190,7 @@ Often gentle but never evasive; Venus names what she sees.
 
 ### Sourced quotations
 
-Curated lines in this voice live in [`research/chorus/venus.yaml`](../research/chorus/venus.yaml).
+Curated lines in this voice live in [`venus.yaml`](../../client/src/data/chorus/venus.yaml).
 
 ### Voice rules
 
@@ -234,7 +235,7 @@ Comfortable with silence.
 
 ### Sourced quotations
 
-Curated lines in this voice live in [`research/chorus/mars.yaml`](../research/chorus/mars.yaml).
+Curated lines in this voice live in [`mars.yaml`](../../client/src/data/chorus/mars.yaml).
 
 ### Voice rules
 
@@ -285,7 +286,7 @@ Often speaks in a register of affirmation without being sentimental.
 
 ### Sourced quotations
 
-Curated lines in this voice live in [`research/chorus/jupiter.yaml`](../research/chorus/jupiter.yaml).
+Curated lines in this voice live in [`jupiter.yaml`](../../client/src/data/chorus/jupiter.yaml).
 
 ### Voice rules
 
@@ -333,7 +334,7 @@ Speaks as if having waited a long time to speak.
 
 ### Sourced quotations
 
-Curated lines in this voice live in [`research/chorus/saturn.yaml`](../research/chorus/saturn.yaml).
+Curated lines in this voice live in [`saturn.yaml`](../../client/src/data/chorus/saturn.yaml).
 
 ### Voice rules
 
@@ -354,4 +355,4 @@ Low, sustained, mineral — the lowest note, held.
 
 ## 10. Sourcing record
 
-The shared-author notes, the license discipline, the preferred public-domain editions, the guardrails against fabricated quotations, and the extended candidate roster formerly in §§10–12 are kept in [research/chorus/README.md](../research/chorus/README.md), beside the curated quotations in `docs/research/chorus/<planet>.yaml`.
+The shared-author notes, the license discipline, the preferred public-domain editions, the guardrails against fabricated quotations, and the extended candidate roster formerly in §§10–12 are kept in [research/chorus/README.md](../research/chorus/README.md).

@@ -26,8 +26,8 @@ Layers are listed lowest-first; each layer imports only from layers above it.
 client/src/
   svg/                  Constants: palette, glyphs, viewBox geometry, stroke scale, chart/map/prince style tokens, the dev tuner
   game/                 Pure game logic: no React, no storage, no DOM
-  data/                 Static reference data: houses and their options, the 144 house scenes, achievement IDs and categories
-  copy/                 Player-facing text (gameplay.ts covers the primer, instructions, map, encounter openings and Crossing)
+  data/                 Houses and their options, scenes, chorus passages, achievement IDs and categories
+  copy/                 Interface text, explanations and flavor text
   astronomy/            astronomy-engine wrapper for casting
   audio/                Tone.js engine, themes, strike pitches, UI cues
   eval/                 Balance evaluator (see below)
@@ -40,6 +40,15 @@ client/src/
   App.tsx               Route table
   routes.ts             Route constants
 ```
+
+### Where to edit the writing
+
+| Kind | Files |
+| --- | --- |
+| Interface | [Labels and instructions](src/copy/interface.ts), [house exchange prompts and terms](src/copy/exchanges.ts) |
+| Exposition | [Guides, chart help, stat explanations and About](src/copy/exposition.ts), [achievements](src/copy/achievements.ts), [Astral Codex](src/copy/codex.ts) |
+| Flavor | [Primer, planetary epithets and encounter openings](src/copy/flavor.ts), [planet introductions](src/copy/planets.ts) |
+| Narrative | [Scenes and responses by house](src/data/narrative/), [chorus passages by planet](src/data/chorus/) |
 
 ## Architectural decisions
 
@@ -82,7 +91,8 @@ The run seed, map seed and node ID reproduce the response draw from the Prince's
 The map records each visit so its color survives a reload or a new planet unlocking.
 The player carries current Health into each encounter and the Other starts at half of its maximum Health after map bonuses.
 Tests and forecasts can inject an entry seed, while seeded evaluation retains its deterministic default draws.
-The catalogue in `copy/chorus.ts` imports the seven canonical YAML files under `docs/research/chorus/` through `@rollup/plugin-yaml` in both Vite and Vitest.
+The [chorus catalogue](src/data/chorus/index.ts) imports the seven [YAML files](src/data/chorus/) through `@rollup/plugin-yaml` in both Vite and Vitest.
+The [sourcing record](../docs/research/chorus/README.md) lists editions and permissions.
 
 The chorus is on by default in development and tests and off in production builds.
 `PlaySurface` mounts an opening component keyed by encounter ID that reads `showChorus` from [the tuner](src/svg/tuning.ts).
@@ -169,7 +179,8 @@ Per-planet visual tells are flag maps on animation state (`actionPulse`, `effect
 ## Conventions
 
 Working rules live in the root `CLAUDE.md`, and the design references in `docs/`.
-In short: Markdown one sentence per line, no wallet or contract calls here unless asked, player copy in `src/copy/`, visual values in their token files.
+Use one sentence per line in Markdown, keep [player-facing text](#where-to-edit-the-writing) in the client and put visual values in their token files.
+Leave wallet and contract calls out unless requested.
 
 ## Balance evaluation
 

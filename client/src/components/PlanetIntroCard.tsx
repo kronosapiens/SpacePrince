@@ -3,8 +3,9 @@ import { InfoCard } from "@/components/InfoCard";
 import { KandinskyComposition } from "@/components/KandinskyComposition";
 import { Starfield } from "@/components/Starfield";
 import { planetName } from "@/components/TermText";
-import { PLANET_INTRODUCTIONS } from "@/copy/planet-introductions";
-import { PLANET_ROLE } from "@/game/data";
+import { PLANET_INTRODUCTIONS } from "@/copy/planets";
+import { PLANET_INTRO_HEADING, PLANET_ROLE } from "@/copy/flavor";
+import { CHART_COPY } from "@/copy/interface";
 
 interface PlanetIntroCardProps {
   chart: Chart;
@@ -17,7 +18,7 @@ export function PlanetIntroCard({ chart, planet, onClose }: PlanetIntroCardProps
   const placement = chart.planets[planet];
 
   return (
-    <InfoCard className="planet-intro-modal" ariaLabel={`${planet} unlocked`} onClose={onClose}>
+    <InfoCard className="planet-intro-modal" ariaLabel={CHART_COPY.unlocked(planet)} onClose={onClose}>
       <div className="planet-intro" key={planet}>
         <Starfield />
         {["top-left", "top-right", "bottom-left", "bottom-right"].map((corner) => (
@@ -26,13 +27,13 @@ export function PlanetIntroCard({ chart, planet, onClose }: PlanetIntroCardProps
             <path d="M 4 60 V 18 A 14 14 0 0 1 18 4 H 60" />
           </svg>
         ))}
-        <p className="planet-intro-header">A planet comes into view</p>
+        <p className="planet-intro-header">{PLANET_INTRO_HEADING}</p>
         <div className="planet-intro-figure">
           <KandinskyComposition planet={planet} size={310} />
         </div>
         <h1 className="planet-intro-name">{planetName(planet)}</h1>
         <p className="planet-intro-placement">
-          <span>in {placement.sign}</span>
+          <span>{CHART_COPY.placement(placement.sign)}</span>
           <span aria-hidden>·</span>
           <span className="planet-intro-role">{PLANET_ROLE[planet]}</span>
         </p>

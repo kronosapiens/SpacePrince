@@ -128,7 +128,7 @@ describe("settings menu", () => {
     });
     expect(get(".achievement-modal").textContent).toContain("???");
     expect(get(".achievement-modal").textContent).not.toContain("The Tree of Life");
-    expect(get(".achievement-modal").textContent).not.toContain("Sephiroth");
+    expect(get(".achievement-modal").textContent).not.toContain("Kabbalistic tree");
     click(".achievement-modal .info-card-close");
     expect(document.activeElement).toBe(hidden);
     click('[aria-label="Close prince"]');
@@ -156,7 +156,7 @@ describe("settings menu", () => {
     expect(document.querySelectorAll('[aria-label="Achievements"] > g > g')).toHaveLength(1);
     clickMark("The Tree of Life");
     expect(get(".achievement-modal .earned").textContent).toContain("The Tree of Life");
-    expect(get(".achievement-modal .earned").textContent).toContain("Sephiroth");
+    expect(get(".achievement-modal .earned").textContent).toContain("Kabbalistic tree");
     click(".achievement-modal .info-card-close");
     clickMark("The Philosopher’s Stone");
     expect(get(".achievement-progress").textContent).toContain("Mercury · Damage, Constitution");

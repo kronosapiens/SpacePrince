@@ -1,13 +1,7 @@
 import type { Offer, PlanetEffect } from "@/data/house-offers";
 import type { Selection } from "@/game/narrative";
-import { STAT_LABEL } from "@/game/relational";
 import type { PlanetName } from "@/game/types";
-
-export const EXCHANGE = {
-  light: (amount: number) => `${amount} Light`,
-  leave: "Leave",
-  endsRun: "No lit planets remain. The run ends.",
-} as const;
+import { EXCHANGE, STAT_LABEL } from "./interface";
 
 const stats = [
   ["constitution", STAT_LABEL.resolve], ["healing", STAT_LABEL.testimony],

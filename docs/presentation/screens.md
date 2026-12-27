@@ -104,7 +104,7 @@ The action and its stat share a family rather than one exact word.
 
 Tension is not an amount on screen: nothing on screen gives it a number or compares it.
 As plain English it may appear in prose, as in the Venus opening, "Pleasure, where tension finds ease".
-The screen guides (`client/src/copy/guide.ts`) and help (`client/src/copy/help.ts`) teach in Damage, Heal and Health too.
+The [screen guides and chart help](../../client/src/copy/exposition.ts) also use Damage, Heal and Health.
 
 **Casing.**
 Named quantities are capitalized in prose — **Health, Constitution, Fortune, Light** — the capital marking the term of art against the common noun.
@@ -175,7 +175,7 @@ Below the scene, the prompt names the next step and the selected planets.
 On arrival the game [draws up to two eligible responses](../mechanics/encounters.md#1-choosing-an-exchange) without replacement from the house’s six offers.
 It weights the draw by the combined dignity of the house’s unlocked occupants, including dark planets.
 
-Each response has a short line above its [terms](../../client/src/copy/exchange.ts).
+Each response has a short line above its [terms](../../client/src/copy/exchanges.ts).
 If the house’s Joy planet is unlocked and at full Health, it can open an extra [Joy response](../mechanics/encounters.md#4-joy) bearing its name.
 A response that costs more Light than the player has stays visible and disabled.
 Some responses read “No change” beneath the line.
@@ -324,7 +324,7 @@ With study **off**, the panel shows only **operational numbers** — what matter
 With study **on**, the box **drops open downward** (its top fixed) and the action buttons clear to make room for two things:
 
 - **Symbolic gloss** — one evocative line naming what the planet is *about* (e.g. *"Mars — the drive to act, to cut, to assert"*), drawn from the planetary archetypes ([planets.md](../writing/planets.md)); it names the symbol plainly.
-  Authored, never generated (`client/src/game/glossary.ts`).
+  The [planet descriptions](../../client/src/copy/exposition.ts) are written individually.
 - **Stat table** — rows for the four core stats, with **Base** for innate values, **Place** for placement bonuses and **Total** for the effective value.
   **Run** appears when a stat has changed during the run.
   The **Fortune** column shows temporary Damage and Healing bonuses during relational encounters.
@@ -370,8 +370,8 @@ The introduction celebrates the **position, not a person**: no voice line, becau
 
 **Screen-help cards** — the corner "?" on each gameplay surface — run three beats: one sentence of purpose carrying the screen's stakes (the test: it survives with the title deleted); two-three sentences of goals and affordances in one breath; a slightly longer close holding only the concepts that change decisions.
 Previews teach the numbers (§1.1); the card holds the frame the numbers sit in.
-Copy lives in `client/src/copy/help.ts` and follows the §1.2 register and casing.
-Each screen's **guide** (`client/src/copy/guide.ts`) opens by itself the first time a Prince meets that screen, a moment after the screen is seen bare, and waits for its `?` after that.
+[Chart help](../../client/src/copy/exposition.ts) (`SCREEN_HELP`) follows the §1.2 register and casing.
+Each screen's **guide** (`client/src/copy/exposition.ts`) opens by itself the first time a Prince meets that screen, a moment after the screen is seen bare, and waits for its `?` after that.
 It follows the player’s clicks through each choice, including confirmation in a house (§3.6).
 It lasts until the player closes it or the screen changes.
 
@@ -424,7 +424,7 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
   One line above the wheels between the SELF and OTHER labels states how you gain Light here, for example *Gain Light from net Healing*.
   The rule takes the ruler's colour and Light takes the gold the named terms share.
   Under it, in the corner between the wheels, the encounter's ruler ([mechanics.md §11](../mechanics/mechanics.md#11-encounter--map--run-flow)), named in the colour its node takes on the map.
-  `ENCOUNTER_RULES` in [gameplay.ts](../../client/src/copy/gameplay.ts) holds one rule line per ruler.
+  `ENCOUNTER_RULES` in [interface.ts](../../client/src/copy/interface.ts) holds one rule line per ruler.
   The number's meaning changes per node, so the rule is stated for the whole encounter, in every state, rather than discovered, unchanged as turns and acting planets change, from entry through resolution.
 
 **Out:**
@@ -700,8 +700,8 @@ A combined lobby surface — the player's entry point, and in the intended game 
   This is the only screen where the wordmark exists.
   On a phone, a note under Begin says the game is best played on a desktop.
 - **One primary affordance:** **Begin** or **Continue** (see §9.2).
-- **The settings menu** (the corner gear, present on every surface) holds audio controls, the **Astral Codex** glossary (§9.6), **Inspect Prince** (§7), **About**, a short account of the game (`client/src/copy/about.ts`), the **Dev mode** switch (§8), and the alpha's build commit.
-  About ends with a link to the **Credits**, which list the work and translator of every chorus passage by author (`client/src/copy/credits.ts`).
+- **The settings menu** (the corner gear, present on every surface) holds audio controls, the **Astral Codex** glossary (§9.6), **Inspect Prince** (§7), **About**, a [short account of the game](../../client/src/copy/exposition.ts), the **Dev mode** switch (§8), and the alpha's build commit.
+  About ends with a link to the **[Credits](../../client/src/data/chorus/index.ts)**, which list the work and translator of every chorus passage by author.
   Always available, never demanded.
 
 ### 9.2 Begin — state-dependent
@@ -739,7 +739,7 @@ The prototype's settings menu holds only what the local game needs — audio, th
 
 The game's explanatory copy surfaces in two places, by length:
 
-- **The framing** — the opening paragraphs in `PRIMER_FRAMING` in [gameplay.ts](../../client/src/copy/gameplay.ts).
+- **The framing** — the [opening paragraphs](../../client/src/copy/flavor.ts) in `PRIMER_FRAMING`.
   Shown **once**, at first arrival, between the Title (§9.4) and Mint (§5).
   It says what the player is (a cosmic entity travelling the universe gathering Light) and what they will do: meet others, whose planets act and whose own planets answer.
   It names Light and none of the actions or stats; Damage, Heal and Health are taught in play.

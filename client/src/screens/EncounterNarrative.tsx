@@ -13,12 +13,10 @@ import { HouseCoin } from "@/components/HouseCoin";
 import { HOUSE_COIN_GLOW } from "@/svg/map-style";
 import { houseVisit, narrativeContext, type Choice, type Selection } from "@/game/narrative";
 import { isOver } from "@/game/run";
-import { ENCOUNTER_COPY } from "@/copy/encounter";
-import { INSTRUCTION } from "@/copy/gameplay";
+import { exchangeAside, exchangePrompt } from "@/copy/exchanges";
+import { CONTINUE, EXCHANGE, HOUSE_NAMES, INSTRUCTION } from "@/copy/interface";
 import { Instruction } from "@/components/Instruction";
 import { useFirstGuide } from "@/components/useFirstGuide";
-import { HOUSE_NAMES } from "@/copy/narrative";
-import { EXCHANGE, exchangeAside, exchangePrompt } from "@/copy/exchange";
 import { remainingResolve } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { houseRuler, runChart } from "@/game/chart";
@@ -360,7 +358,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
         {!resolved && (
           <BeginButton className="narrative-continue" data-guide="narrative-continue" disabled={!ready}
             onClick={(e) => { e.stopPropagation(); confirm(); }}>
-            {ENCOUNTER_COPY.continue}
+            {CONTINUE}
           </BeginButton>
         )}
       </LightStack>

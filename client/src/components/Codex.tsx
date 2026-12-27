@@ -3,6 +3,7 @@ import { CODEX } from "@/copy/codex";
 import { TermText } from "./TermText";
 import { playUISound } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
+import { CODEX_LABELS } from "@/copy/interface";
 
 const ENTRIES = new Map(CODEX.flatMap((group) => group.entries).map((entry) => [entry.id, entry]));
 const FIRST = CODEX[0]!.entries[0]!.id;
@@ -31,7 +32,7 @@ export function Codex({ initialTerm }: { initialTerm?: string }) {
 
   return (
     <div className="codex">
-      <nav className="codex-index" aria-label="Terms">
+      <nav className="codex-index" aria-label={CODEX_LABELS.terms}>
         {CODEX.map((group) => (
           <section key={group.heading}>
             <h3>{group.heading}</h3>
@@ -44,13 +45,13 @@ export function Codex({ initialTerm }: { initialTerm?: string }) {
         {entry.paragraphs.map((text, i) => <p key={i}><TermText text={text} /></p>)}
         {entry.inPlay && (
           <>
-            <h3>In play</h3>
+            <h3>{CODEX_LABELS.inPlay}</h3>
             <p><TermText text={entry.inPlay} /></p>
           </>
         )}
         {entry.see && (
           <>
-            <h3>See also</h3>
+            <h3>{CODEX_LABELS.seeAlso}</h3>
             <div className="codex-see">{entry.see.map((target) => link(target, "codex-see-term"))}</div>
           </>
         )}

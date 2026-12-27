@@ -23,18 +23,6 @@ export const PLANETS: PlanetName[] = [
 // planet unlocks at 2^i encounters.
 export const UNLOCK_THRESHOLDS = [0, 1, 2, 4, 8, 16, 32] as const;
 
-// Per-planet gameplay role — the one-word epithet that gives a player a quick
-// read on what the planet is for. See `docs/mechanics/mechanics.md §2`.
-export const PLANET_ROLE: Record<PlanetName, string> = {
-  Sun:     "the sovereign",
-  Moon:    "the healer",
-  Mercury: "the shifter",
-  Venus:   "the lover",
-  Mars:    "the warrior",
-  Jupiter: "the patron",
-  Saturn:  "the boundary",
-};
-
 // Unscaled base stats for tuning. Chart derivation multiplies these by 12
 // before adding placement buffs, keeping aspect magnitudes whole.
 export const PLANET_BASE_STATS: Record<PlanetName, PlanetBaseStats> = {

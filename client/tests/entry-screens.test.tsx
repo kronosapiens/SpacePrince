@@ -12,7 +12,7 @@ import { MARK, achievementBit } from "@/data/achievements";
 import { PLANETS } from "@/game/data";
 import { createStubPrince } from "./fixtures";
 import type { Prince } from "@/game/types";
-import { PRIMER_FRAMING } from "@/copy/gameplay";
+import { PRIMER_FRAMING } from "@/copy/flavor";
 import { playStar, playUISound, setTheme } from "@/audio/engine";
 import { TIMINGS } from "@/svg/timings";
 

@@ -3,8 +3,9 @@ import { Chart } from "@/components/Chart";
 import { LightStack, TurnDots } from "@/components/LightStack";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
 import { RelationalGuide } from "@/components/RelationalGuide";
-import { ACTION_NAME, ACTION_VERB, MOVE_AMOUNT_LEAD, MOVE_OWNER } from "@/copy/encounter";
-import { ENCOUNTER_RULES, INSTRUCTION } from "@/copy/gameplay";
+import {
+  ACTION_NAME, ACTION_VERB, ENCOUNTER_COPY, ENCOUNTER_RULES, INSTRUCTION, MOVE_AMOUNT_LEAD, MOVE_OWNER, STAT_LABEL,
+} from "@/copy/interface";
 import { Instruction } from "@/components/Instruction";
 import { TermText } from "@/components/TermText";
 import { useFirstGuide } from "@/components/useFirstGuide";
@@ -22,7 +23,7 @@ import { unlockedPlanets } from "@/game/unlocks";
 import { useActivePlanet } from "@/state/ActivePlanetContext";
 import { computeProjectedEffects, type ProjectedEffect } from "@/game/projections";
 import { getAspects } from "@/game/aspects";
-import { directAmount, getEffectiveStats, STAT_LABEL } from "@/game/relational";
+import { directAmount, getEffectiveStats } from "@/game/relational";
 import { isCombusted } from "@/game/combust";
 import { PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
 import type { PlanetStatsActions } from "@/components/PlanetStatsPanel";
@@ -438,7 +439,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
     },
     onBackgroundClick: handleClearSelection,
     dim: choosing ? "beside" : undefined,
-    label: "Self",
+    label: ENCOUNTER_COPY.self,
     guideId: "chart-self",
   });
 
@@ -478,14 +479,14 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
             <TermText text={ENCOUNTER_RULES[ruler].lead} /> <span style={{ color: PLANET_PRIMARY[ruler] }}>{ENCOUNTER_RULES[ruler].rule}</span>
           </p>
           <div className="relational-ruler" data-guide="ruler">
-            <span className="eyebrow">Ruler</span>
+            <span className="eyebrow">{ENCOUNTER_COPY.ruler}</span>
             <span className="relational-ruler-v" style={{ color: PLANET_PRIMARY[ruler] }}>
               {ruler}
             </span>
           </div>
         </div>
         <div className="relational-side" data-guide="chart-other">
-          <div className="relational-side-label">Other</div>
+          <div className="relational-side-label">{ENCOUNTER_COPY.other}</div>
           <Chart
             chart={encounter.opponentChart}
             state={displayOpponentState}

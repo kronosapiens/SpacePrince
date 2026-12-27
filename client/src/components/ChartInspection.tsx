@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Chart, type ChartProps } from "@/components/Chart";
 import { playUISound } from "@/audio/engine";
 import type { Chart as ChartType, PlanetName, SideState } from "@/game/types";
+import { CHART_COPY } from "@/copy/interface";
 
 export interface ChartInspectionProps extends Pick<ChartProps, "activePlanet" | "hideResolveArc"> {
   chart: ChartType;
@@ -28,7 +29,7 @@ export function ChartInspection({ chart, state, unlockedPlanets, disabled = fals
     <div className="chart-inspection"
       role={onReroll ? "button" : undefined}
       tabIndex={onReroll ? 0 : undefined}
-      aria-label={onReroll ? "Reroll chart" : undefined}
+      aria-label={onReroll ? CHART_COPY.reroll : undefined}
       onKeyDown={onReroll ? (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();

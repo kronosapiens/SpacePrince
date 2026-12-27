@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { playUISound } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
+import { CITY_PICKER } from "@/copy/interface";
 
 type CityRow = [name: string, admin1: string, country: string, lat: number, lon: number, pop: number, tz: string];
 
@@ -172,6 +173,7 @@ export function CityPicker({ lat, lon, initialCityLabel, onChange }: Props) {
     }
   };
 
+  const modeLabel = manual ? CITY_PICKER.search : CITY_PICKER.coordinates;
   return (
     <div className="city-picker" ref={wrapRef}>
       <div className="city-field">
@@ -181,13 +183,13 @@ export function CityPicker({ lat, lon, initialCityLabel, onChange }: Props) {
               <input
                 type="text" inputMode="decimal" maxLength={7}
                 className="invite-text"
-                placeholder="Lat" value={manLat}
+                placeholder={CITY_PICKER.latitude} value={manLat}
                 onChange={(e) => applyManual(maskCoord(e.target.value), manLon)}
               />
               <input
                 type="text" inputMode="decimal" maxLength={7}
                 className="invite-text"
-                placeholder="Lon" value={manLon}
+                placeholder={CITY_PICKER.longitude} value={manLon}
                 onChange={(e) => applyManual(manLat, maskCoord(e.target.value))}
               />
             </div>
@@ -196,7 +198,7 @@ export function CityPicker({ lat, lon, initialCityLabel, onChange }: Props) {
               <input
                 type="text"
                 className={`city-input invite-text ${selected ? "has-city" : ""}`}
-                placeholder={selected ?? "City"}
+                placeholder={selected ?? CITY_PICKER.city}
                 value={query}
                 onFocus={() => {
                   ensureDataset();
@@ -210,9 +212,9 @@ export function CityPicker({ lat, lon, initialCityLabel, onChange }: Props) {
               />
               {resultsVisible && (
                 <ul className="city-results" role="listbox">
-                  {loading && !dataset && <li className="city-empty">Loading places…</li>}
+                  {loading && !dataset && <li className="city-empty">{CITY_PICKER.loading}</li>}
                   {!loading && dataset && matches.length === 0 && (
-                    <li className="city-empty">No matches.</li>
+                    <li className="city-empty">{CITY_PICKER.empty}</li>
                   )}
                   {matches.map((c, i) => (
                     <li
@@ -241,8 +243,8 @@ export function CityPicker({ lat, lon, initialCityLabel, onChange }: Props) {
         <button
           type="button"
           className={`city-compass ${manual ? "is-active" : ""}`}
-          title={manual ? "Search for a city" : "Enter coordinates"}
-          aria-label={manual ? "Search for a city" : "Enter coordinates"}
+          title={modeLabel}
+          aria-label={modeLabel}
           aria-expanded={manual}
           onPointerEnter={playHoverSound}
           onFocus={playFocusSound}

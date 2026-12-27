@@ -7,7 +7,7 @@ import {
   ACTION_PHRASES, phraseNoteName, propagationPhrase, type PhraseVariant, type PropagationNote,
 } from "@/audio/propagation-phrases";
 import { THEMES } from "@/audio/themes";
-import { ACTION_NAME } from "@/copy/encounter";
+import { ACTION_NAME } from "@/copy/interface";
 import { PLANETS } from "@/game/data";
 import type { PlanetName } from "@/game/types";
 import { PLANET_GLYPH } from "@/svg/glyphs";

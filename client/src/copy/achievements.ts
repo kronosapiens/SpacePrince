@@ -32,7 +32,7 @@ const ACHIEVEMENT_COPY: Record<Achievement["id"], { name: string; condition: str
     condition: "Choose the Joy response in three different houses in one run.",
   },
   [MARK.longWayHome]: { name: "The Long Way Home", condition: "Visit every node on a map with at least ten nodes." },
-  [MARK.treeOfLife]: { name: "The Tree of Life", condition: "Complete a map laid out as the canonical Sephiroth tree." },
+  [MARK.treeOfLife]: { name: "The Tree of Life", condition: "Complete a map laid out as the Kabbalistic tree." },
   [MARK.philosophersStone]: { name: "The Philosopher’s Stone", condition: "Grow all four stats of a single planet in one run." },
 
   [MARK.ascetic]: { name: "The Ascetic", condition: "Complete a seven-map run without spending Light." },

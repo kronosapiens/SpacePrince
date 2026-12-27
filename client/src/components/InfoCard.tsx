@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { playUISound } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
+import { closeCardLabel } from "@/copy/interface";
 
 interface InfoCardProps {
   /** Dialog label for assistive tech. */
@@ -79,7 +80,7 @@ export function InfoCard({ ariaLabel, className = "", onClose, children, restore
           onClick={close}
           onPointerEnter={playHoverSound}
           onFocus={playFocusSound}
-          aria-label={`Close ${ariaLabel.toLowerCase()}`}
+          aria-label={closeCardLabel(ariaLabel)}
         >
           ✕
         </button>

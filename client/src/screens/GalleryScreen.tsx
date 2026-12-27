@@ -11,11 +11,12 @@ import { MusicVisualizer } from "@/components/MusicVisualizer";
 import { PlanetIntroCard } from "@/components/PlanetIntroCard";
 import { PrinceArtwork } from "@/components/PrinceArtwork";
 import { PropagationPhrases } from "@/components/PropagationPhrases";
-import { HOUSE_PREVIEW } from "@/copy/house-preview";
+import { PLANET_INTRO_HEADING, PLANET_ROLE } from "@/copy/flavor";
+import { HOUSE_PREVIEW } from "@/copy/interface";
 import { ACHIEVEMENTS, achievementBit } from "@/data/achievements";
 import { HOUSES } from "@/data/houses";
 import { houseRuler, seededChart } from "@/game/chart";
-import { PLANETS, PLANET_ROLE, SIGNS, UNLOCK_THRESHOLDS } from "@/game/data";
+import { PLANETS, SIGNS, UNLOCK_THRESHOLDS } from "@/game/data";
 import { beginRun } from "@/game/run";
 import type { PlanetName, Prince, SignName } from "@/game/types";
 import { ROUTES } from "@/routes";
@@ -190,7 +191,7 @@ export default function GalleryScreen() {
           ))}
         </div>
         <div className="gallery-type">
-          <div><p className="eyebrow">Alegreya · Voice</p><p className="gallery-type-display">A planet comes into view</p></div>
+          <div><p className="eyebrow">Alegreya · Voice</p><p className="gallery-type-display">{PLANET_INTRO_HEADING}</p></div>
           <div><p className="eyebrow">Almendra SC · Labels</p><p className="gallery-type-chrome">Identity, attention, and irreversible choice.</p></div>
         </div>
       </section>

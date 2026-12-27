@@ -29,7 +29,7 @@ Describe a part of the Prince that is becoming recognizable, with room for the p
 Select a theme that suits the moment; an introduction need not end with a flaw or a lesson.
 
 Each planet expresses its own domain rather than repeating a Sun portrait with a different name.
-The existing [planet introductions](../../client/src/copy/planet-introductions.ts) are editorial work, not evidence for the matrix.
+The existing [planet introductions](../../client/src/copy/planets.ts) are editorial work, not evidence for the matrix.
 The [planetary archetypes](planets.md) describe each planet's voice separately.
 
 ## Sources used
