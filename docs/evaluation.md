@@ -64,7 +64,7 @@ The [evaluator](../client/src/eval/play.ts) records a “revival” for each pla
 
 ### Houses
 
-Evaluate each legal response and choice of planets with the resolver for the rules under study.
+Evaluate each legal response and choice of planets with the [same resolver used in play](../client/src/game/narrative.ts).
 First avoid ending the run if any choice keeps it going.
 Then use the following priorities in order.
 
@@ -164,15 +164,6 @@ pnpm eval:goals --out eval-results/before
 # Change the game rules.
 pnpm eval:goals --out eval-results/after
 pnpm eval:compare eval-results/before eval-results/after
-```
-
-To compare the current houses with the [draft](../client/src/data/house-drafts/index.ts) in the same checkout, use `--draft-houses` for the second run.
-Both runs use the same strategies and the same sample.
-
-```sh
-pnpm eval:goals --out eval-results/live
-pnpm eval:goals --draft-houses --out eval-results/draft
-pnpm eval:compare eval-results/live eval-results/draft
 ```
 
 - **Sample** — Each combination plays five games on each of 240 charts, 120 each from seeds `20261224` and `20261225`.

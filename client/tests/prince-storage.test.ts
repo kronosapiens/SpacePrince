@@ -1,37 +1,16 @@
 import { achievementBit, MARK } from "@/data/achievements";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { beginRun, MAPS_PER_RUN } from "@/game/run";
+import { beforeEach, describe, expect, it } from "vitest";
+import { beginRun, enterHouse, MAPS_PER_RUN } from "@/game/run";
 import { runChart } from "@/game/chart";
 import { resolveTurn } from "@/game/turn";
 import { loadPrince, savePrince } from "@/state/prince";
-import { getScenario } from "@/data/narrative-scenarios";
-import { beginRelationalEncounter, beginNarrativeEncounter } from "@/game/encounter";
-import { resolveNarrative } from "@/game/narrative";
+import { beginRelationalEncounter } from "@/game/encounter";
+import { houseVisit } from "@/game/narrative";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { createStubPrince } from "./fixtures";
 
 describe("Prince storage", () => {
   beforeEach(() => localStorage.clear());
-
-  it("keeps draft play and resets separate from the regular Prince and legacy saves", async () => {
-    const regular = createStubPrince();
-    savePrince(regular);
-    localStorage.setItem("sp:prince:v7", "legacy");
-
-    history.replaceState(null, "", "/draft/play");
-    vi.resetModules();
-    const draft = await import("@/state/prince");
-    history.replaceState(null, "", "/");
-
-    expect(draft.loadPrince()).toBeNull();
-    const prince = createStubPrince({ seed: 8, runs: [beginRun(8)] });
-    draft.savePrince(prince);
-    expect(draft.loadPrince()).toEqual(prince);
-    draft.clearPrince();
-    expect(draft.loadPrince()).toBeNull();
-    expect(localStorage.getItem("sp:prince:v7")).toBe("legacy");
-    expect(loadPrince()).toEqual(regular);
-  });
 
   it("discards pre-Light v2 state", () => {
     localStorage.setItem("sp:prince:v2", JSON.stringify({ runs: [{ distance: 42 }] }));
@@ -64,23 +43,27 @@ describe("Prince storage", () => {
     expect(localStorage.getItem("sp:prince:v7")).toBeNull();
   });
 
-  it("restores an unresolved scene and keeps a resolved result from applying twice", () => {
+  it("resumes an existing v8 house with its gains and ignores the old Fortune roll", () => {
     const prince = createStubPrince();
-    const run = beginRun(7);
-    const scenario = getScenario("house-02-leo");
-    run.state.Moon.tension = 0;
-    run.encounter = beginNarrativeEncounter({ run, house: 2, scenarioId: scenario.scenarioId });
-    prince.runs = [run];
-    savePrince(prince);
+    const run = enterHouse(beginRun(7), prince.chart, 1);
+    run.light = 36;
+    run.gains.Moon.resolve = 12;
+    run.state.Moon.tension = 24;
+    const previous = { ...run, encounter: { ...run.encounter, fortunate: ["Moon"] } };
+    localStorage.setItem("sp:prince:v8", JSON.stringify({ ...prince, runs: [previous] }));
+
     const restored = loadPrince()!;
-    expect(restored.runs[0]!.encounter).toEqual(run.encounter);
-    const resolved = resolveNarrative(restored.runs[0]!, restored, scenario, "first", { chosen: "Moon" })!;
+    const active = restored.runs[0]!;
+    expect(active.encounter).toMatchObject(run.encounter!);
+    expect(runChart(restored.chart, active).planets.Moon.fortunate).toBeUndefined();
+    const resolved = houseVisit(active, restored)!.resolve("joy", { chosen: "Moon" })!;
+    expect(resolved.light).toBe(36);
+    expect(resolved.state.Moon.tension).toBe(24);
+    expect(resolved.gains.Moon).toMatchObject({ resolve: 12, luck: 12 });
     savePrince({ ...restored, runs: [resolved] });
     const reloaded = loadPrince()!;
     expect(reloaded.runs[0]!.encounter).toEqual(resolved.encounter);
-    expect(reloaded.runs[0]!.state.Moon.tension).toBe(24);
-    expect(reloaded.runs[0]!.gains.Moon.resolve).toBe(12);
-    expect(resolveNarrative(reloaded.runs[0]!, reloaded, scenario, "first", { chosen: "Moon" })).toBeNull();
+    expect(houseVisit(reloaded.runs[0]!, reloaded)).toBeNull();
   });
 
   it("rebuilds saved stats while preserving the Other's map bonuses and run progress", () => {

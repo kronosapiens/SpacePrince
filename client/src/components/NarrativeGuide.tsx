@@ -15,7 +15,6 @@ import {
 
 interface NarrativeGuideProps {
   open: boolean;
-  house: number;
   step: keyof typeof INSTRUCTION.narrative;
   targets: PlanetName[];
   onOpen: () => void;
@@ -48,10 +47,8 @@ const SHAPES: GuideShapes = {
   shape: (id, rects) => chartShape(id, rects, () => PLANET_REACH),
 };
 
-export function NarrativeGuide({ open, step, house, targets, onOpen, onClose }: NarrativeGuideProps) {
-  const pair = house === 3 ? COPY.communication : house === 4 ? COPY.home
-    : house === 7 ? COPY.relationships : COPY.transformation;
-  const note = step === "first" || step === "second" ? pair[step] : COPY[step];
+export function NarrativeGuide({ open, step, targets, onOpen, onClose }: NarrativeGuideProps) {
+  const note = COPY[step];
   // Keep guidance above the scene, clear of both planets and their terms.
   const overview: GuideOverview = {
     place: placeOverview,

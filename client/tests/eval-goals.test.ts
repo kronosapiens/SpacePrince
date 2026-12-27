@@ -25,12 +25,12 @@ function game(aggressive: number, greedy: number, maps: number, releases = 0): S
   };
 }
 
-function report(starts: Study, draftHouses = false): Report {
+function report(starts: Study): Report {
   const options = { newPrince: false, seeds: [1, 2], charts: 1, games: 2 };
-  return { method: METHOD, options, draftHouses, revision: "fixture", dirty: false, starts, summary: summarizeStudy(starts, options) };
+  return { method: METHOD, options, revision: "fixture", dirty: false, starts, summary: summarizeStudy(starts, options) };
 }
 
-const after = report([[game(36, 48, 0), game(48, 48, 3)], [game(12, 12, 6), game(24, 72, 7, 12)]], true);
+const after = report([[game(36, 48, 0), game(48, 48, 3)], [game(12, 12, 6), game(24, 72, 7, 12)]]);
 
 it("averages Light over all starts and separates a loss on the seventh map from finishing it", () => {
   expect(after.summary.strategies).toHaveLength(48);
@@ -39,7 +39,7 @@ it("averages Light over all starts and separates a loss on the seventh map from 
     mapsCompleted: 4, completed: [25, 0, 0, 25, 0, 0, 25, 25], earnings: 90, releases: 3, fees: 12, restores: 36,
   });
   const markdown = renderEvaluation(after);
-  expect(markdown).toContain("fixture · draft houses");
+  expect(markdown).toContain("fixture");
   expect(markdown).toContain("| restore | develop | explore | 30.0 (4.00) | 45.0 (4.00) | 24.0 (4.00) | 12.0 (4.00) |");
   expect(markdown).toContain("| greedy | restore | develop | explore | 4.00 | 25.0% | 0.0% | 0.0% | 25.0% | 0.0% | 0.0% | 25.0% | 25.0% |");
   expect(markdown).toContain("| greedy | restore | develop | explore | 90.0 | 3.0 | 12.0 | 36.0 | 45.0 |");
@@ -92,8 +92,9 @@ it("reports relative performance and each combination's paired change between ve
     encounter: "greedy", recovery: "restore", training: "develop", route: "explore",
     before: 30, after: 45, ratio: 1.5, higher: 75, tied: 0, difference: { mean: 15, ci: { low: -12, high: 42 } },
   });
-  const markdown = renderComparison(before, after);
-  expect(markdown).toContain("fixture · live houses → fixture · draft houses");
+  const historical = { ...before, draftHouses: true };
+  const markdown = renderComparison(historical, after);
+  expect(markdown).toContain("fixture · draft houses → fixture");
   expect(markdown).toContain("| greedy | restore | develop | 0.63× → 0.94× | +0.31 (-0.25 to +0.88) | 25.0% → 25.0% | 0.0% → 50.0% |");
   expect(markdown).toContain("| greedy | restore | explore | develop | preserve | 0.83× → 1.25× | +0.42 (-0.33 to +1.17) | 25.0% → 75.0% | 25.0% → 0.0% |");
   expect(markdown).toContain("| greedy | develop | explore | 2.50× → 3.75× | +1.25 (-1.00 to +3.50) | 50.0% → 75.0% | 0.0% → 25.0% |");

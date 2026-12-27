@@ -47,7 +47,7 @@ export function runChart(chart: Chart, run: { gains: Run["gains"]; encounter?: R
     planets[p] = {
       ...chart.planets[p],
       gains: gains[p],
-      fortunate: encounter?.fortunate?.includes(p) ? encounter.kind : undefined,
+      fortunate: encounter?.kind === "relational" && encounter.fortunate?.includes(p) ? encounter.kind : undefined,
     };
   }
   return { ...chart, planets };

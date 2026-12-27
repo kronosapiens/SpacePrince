@@ -18,7 +18,7 @@ import { houseRuler, seededChart } from "@/game/chart";
 import { PLANETS, PLANET_ROLE, SIGNS, UNLOCK_THRESHOLDS } from "@/game/data";
 import { beginRun } from "@/game/run";
 import type { PlanetName, Prince, SignName } from "@/game/types";
-import { DRAFT_BASE, ROUTES } from "@/routes";
+import { ROUTES } from "@/routes";
 import { PLANET_GLYPH, SIGN_GLYPH } from "@/svg/glyphs";
 import { NEUTRAL, PLANET_PRIMARY, PLANET_SECONDARY } from "@/svg/palette";
 import "@/style/gallery.css";
@@ -72,9 +72,7 @@ export default function GalleryScreen() {
 
       <nav className="gallery-nav" aria-label="Gallery sections">
         {import.meta.env.DEV && <Link to={ROUTES.crossingPreview}>The Crossing ↗</Link>}
-        {import.meta.env.DEV && <Link to={ROUTES.housePreview}>The twelve houses ↗</Link>}
-        {import.meta.env.DEV && <Link to={`${ROUTES.housePreview}?draft`}>{HOUSE_PREVIEW.draftLink}</Link>}
-        {import.meta.env.DEV && <a href={`${DRAFT_BASE}${ROUTES.play}`}>{HOUSE_PREVIEW.playDraft}</a>}
+        {import.meta.env.DEV && <Link to={ROUTES.housePreview}>{HOUSE_PREVIEW.link}</Link>}
         <a href="#planets">Planets & reveals</a>
         <a href="#symbols">Symbols & houses</a>
         <a href="#compositions">Chart & map</a>

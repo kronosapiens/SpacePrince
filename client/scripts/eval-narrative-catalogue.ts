@@ -2,7 +2,8 @@
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { HOUSE_OPTIONS, HOUSES } from "@/data/houses";
+import { HOUSE_OFFERS, RESPONSES } from "@/data/house-offers";
+import { HOUSES } from "@/data/houses";
 import { NARRATIVE_SCENARIOS } from "@/data/narrative-scenarios";
 import { aggregate } from "@/eval/aggregate";
 import { batchTrials, chartSeed, SEED_DERIVATIONS } from "@/eval/batch";
@@ -50,31 +51,32 @@ write("config.json", {
 });
 writeFileSync(join(out, "source.diff"), diff);
 write("scenes.json", NARRATIVE_SCENARIOS);
-write("rows.json", HOUSE_OPTIONS);
+write("rows.json", HOUSE_OFFERS);
 
 const menus = CATALOGUE_STATES.flatMap((sample) => NARRATIVE_SCENARIOS.map((scene) => {
   const { prince, run } = catalogueState(scene, sample), ctx = narrativeContext(prince, run, scene.house);
-  const before = narrativeMeasures(prince, run), outcomes = narrativeOutcomes(prince, run, scene);
+  const before = narrativeMeasures(prince, run), outcomes = narrativeOutcomes(prince, run);
   if (!outcomes.length) throw new Error(`Unplayable scene: ${scene.scenarioId}/${sample.name}`);
   return {
     state: sample.name, scenarioId: scene.scenarioId, house: scene.house, sign: scene.sign, before,
     occupants: ctx.occupants, joy: joyPresent(ctx),
     choices: outcomes.map(({ option, selection, joy, after }) => ({
-      optionId: option.id, selection, joy, cost: option.cost ?? 0, exchange: option.exchange,
+      optionId: option.id, selection, joy, offer: option.offer,
       after, lightDelta: after.light - before.light, capacityDelta: after.capacity - before.capacity,
     })),
   };
 }));
 writeFileSync(join(out, "menus.jsonl"), menus.map((row) => JSON.stringify(row)).join("\n") + "\n");
-const menuLines = ["# Complete narrative menus", "", "Each scene lists the base terms of its house exchanges.",
-  "`menus.jsonl` shows the outcome of every legal selection in each named state.", ""];
+const menuLines = ["# Complete narrative menus", "", "Each scene lists all possible responses and their effects.",
+  "`menus.jsonl` shows the legal selections and outcomes for the responses drawn in each named state.", ""];
 for (const scene of NARRATIVE_SCENARIOS) {
-  menuLines.push(`## ${scene.scenarioId}`, "", scene.text.replace(/([.!?][”"]?)\s+/g, "$1\n"), "", "| Choice | Base effects |", "| --- | --- |");
-  for (const option of HOUSE_OPTIONS[scene.house - 1]!) {
-    const effects = option.exchange
-      ? `\`${JSON.stringify({ cost: option.cost, ...option.exchange })}\``
-      : "Everything stays as-is";
-    menuLines.push(`| ${scene.lines[option.id] ?? "Leave"} | ${effects} |`);
+  menuLines.push(`## ${scene.scenarioId}`, "", scene.text.replace(/([.!?][”"]?)\s+/g, "$1\n"), "", "| ID | Response | Effects |", "| --- | --- | --- |");
+  const { offers, joy } = HOUSE_OFFERS[scene.house - 1]!;
+  for (const id of [...RESPONSES, "joy"] as const) {
+    const offer = id === "joy" ? joy : offers[id];
+    if (!offer) continue;
+    const effects = offer.lightCost || offer.planets.length ? `\`${JSON.stringify(offer)}\`` : "No change";
+    menuLines.push(`| ${id} | ${scene.lines[id]} | ${effects} |`);
   }
   menuLines.push("");
 }

@@ -680,7 +680,7 @@ function PlanetGlyph({
       role={handleClick ? "button" : undefined}
       tabIndex={handleClick ? 0 : undefined}
       aria-label={handleClick ? point.planet : undefined}
-      aria-description={fortunate && FORTUNE_EFFECT[fortunate]}
+      aria-description={fortunate && FORTUNE_EFFECT}
       aria-pressed={handleClick ? selected : undefined}
       onKeyDown={handleClick ? (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -837,6 +837,7 @@ function PlanetArc({
   const at = (a: number) =>
     RESOLVE_ARC_ANCHOR_DEG - (resolve - a) * degreesPerPoint;
   const spent = clamp(tension, 0, resolve);
+  const finalResolve = projection?.resolve?.resolve ?? resolve;
 
   // The projected span runs between the current boundary and where the blow
   // would put it — one segment either way, since testimony just moves it back.
@@ -851,7 +852,6 @@ function PlanetArc({
   if (projection) {
     const harm = projection.polarity !== "Testimony";
     const signed = harm ? Math.abs(projection.delta) : -Math.abs(projection.delta);
-    const finalResolve = projection.resolve?.resolve ?? resolve;
     const finalTension = projection.resolve?.tension ?? clamp(spent + signed, 0, resolve);
     // Express the final remaining Resolve against the current Resolve so
     // the same arc can show both tension and Resolve changing together.
@@ -871,9 +871,8 @@ function PlanetArc({
 
   return (
     <g data-guide={guideId} transform={`translate(${point.cx}, ${point.cy})`} style={{ pointerEvents: "none" }}>
-      {/* The whole Resolve, faint. What shows through is the tension already
-          taken. */}
-      <ArcStroke r={r} from={at(resolve - Math.max(resolve, projection?.resolve?.resolve ?? resolve))} to={at(resolve)}
+      {/* The faint track follows projected Constitution in either direction. */}
+      <ArcStroke r={r} from={at(resolve - finalResolve)} to={at(resolve)}
         stroke={NEUTRAL.bone} opacity={CHART_STYLE.resolveArc.trackOpacity} width={stroke} />
       {spent < resolve && (
         <ArcStroke r={r} from={at(spent)} to={at(resolve)}

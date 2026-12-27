@@ -21,7 +21,7 @@ The scene has to work even when the house is empty.
 The [house reference](house-matrix.md) supplies the situation and the [planet and sign reference](planet-matrix.md) explores ways a planet can express itself.
 The [Prince’s chart](../mechanics/houses.md#2-what-the-chart-supplies) determines which planets occupy each house and which planet rules its sign.
 A planet can rule an empty house.
-Planetary Joy follows the house number.
+The house number determines which planet can offer a separate [Joy response](../mechanics/encounters.md#4-joy), even in an empty house.
 
 ## Source basis
 

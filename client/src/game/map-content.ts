@@ -7,7 +7,7 @@ export function rollNodeContent(rng: () => number): NodeContent {
   return rng() < NARRATIVE_NODE_PROB ? { kind: "narrative" } : { kind: "relational" };
 }
 
-/** Draw the house or Other separately from the scene, opening move and Fortune. */
+/** Draw the house or Other separately from the responses, opening move and Fortune. */
 export function rollArrival(kind: NodeContent["kind"], arrivalSeed: number) {
   const draw = mulberry32(hashString(`identity_${arrivalSeed}`))();
   return kind === "narrative"

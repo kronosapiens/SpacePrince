@@ -1,5 +1,4 @@
 import { BRIGHTEST_STAR_LIGHT, MARK, type Achievement } from "@/data/achievements";
-import { DRAFT_HOUSES } from "@/routes";
 
 export const MARKS = {
   title: "Achievements",
@@ -30,9 +29,7 @@ const ACHIEVEMENT_COPY: Record<Achievement["id"], { name: string; condition: str
   [MARK.musicOfTheSpheres]: { name: "The Music of the Spheres", condition: "Generate Light under all seven rulers in one run." },
   [MARK.festival]: {
     name: "A Festival",
-    condition: DRAFT_HOUSES
-      ? "Choose the Joy response in three different houses in one run."
-      : "Gain Fortune from Joy in three different houses in one run.",
+    condition: "Choose the Joy response in three different houses in one run.",
   },
   [MARK.longWayHome]: { name: "The Long Way Home", condition: "Visit every node on a map with at least ten nodes." },
   [MARK.treeOfLife]: { name: "The Tree of Life", condition: "Complete a map laid out as the canonical Sephiroth tree." },

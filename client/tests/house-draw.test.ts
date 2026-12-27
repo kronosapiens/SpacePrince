@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
-import { HOUSE_DRAFTS } from "@/data/house-drafts";
-import { drawResponses, eligibleResponses, offerSelections, responseWeights } from "@/data/house-drafts/draw";
+import { HOUSE_OFFERS, type Response } from "@/data/house-offers";
+import { drawResponses, eligibleResponses, responseWeights } from "@/game/house-draw";
 import { narrativeContext } from "@/game/narrative";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { beginRun } from "@/game/run";
@@ -8,46 +8,51 @@ import type { PlanetName } from "@/game/types";
 import { createStubPrince } from "./fixtures";
 
 function visit(house: number, ...unlocked: PlanetName[]) {
-  const draft = HOUSE_DRAFTS.find((d) => d.house === house)!;
+  const row = HOUSE_OFFERS[house - 1]!;
   const ctx = narrativeContext(createStubPrince({ seed: 760 }), beginRun(42), house);
   ctx.unlocked = unlocked;
+  ctx.occupants = [];
   const setHealth = (name: PlanetName, health: number) => {
     ctx.perPlanetState[name].tension = getEffectiveStatsFromPlacement(ctx.placements[name]).resolve - health;
   };
-  const eligible = () => eligibleResponses(draft, ctx);
-  const recovery = () => eligible().responses.filter((id) => draft.offers[id].planets.some((p) => p.restore));
-  return { draft, ctx, setHealth, eligible, recovery };
+  const draw = (roll: number) => drawResponses(row, ctx, () => roll).map((o) => o.id);
+  const eligible = () => {
+    const { responses, joy } = eligibleResponses(row, ctx);
+    return { responses: responses.map((o) => o.id), joy: joy.length > 0 };
+  };
+  const selections = (id: Response) => eligibleResponses(row, ctx).responses.find((o) => o.id === id)?.selections ?? [];
+  const recovery = () => eligible().responses.filter((id) => row.offers[id].planets.some((p) => p.restore));
+  return { row, ctx, setHealth, draw, eligible, selections, recovery };
 }
 
 it("draws two distinct responses from the whole pool, with Joy independent of the draw", () => {
-  const { draft, ctx } = visit(1, "Moon", "Mercury");
-  ctx.occupants = [];
-  const roll = () => 0.1;
-  expect(drawResponses(draft, ctx, roll)).toEqual({ responses: ["A", "B"], joy: true });
-  expect(drawResponses(draft, ctx, roll, { B: 7 }).responses).toEqual(["B", "A"]);
+  const { draw, ctx } = visit(1, "Moon", "Mercury");
+  expect(draw(0.1)).toEqual(["A", "B", "joy"]);
   ctx.perPlanetState.Mercury.tension = 1;
-  expect(drawResponses(draft, ctx, roll)).toEqual({ responses: ["A", "B"], joy: false });
+  expect(draw(0.1)).toEqual(["A", "B"]);
+  expect(visit(1, "Moon").draw(0.1)).toEqual(["A", "B"]);
 });
 
 it("shifts Home between free and costly responses, counting a shared cost only once", () => {
-  const { draft, ctx } = visit(4, "Moon", "Mercury");
+  const { row, ctx } = visit(4, "Moon", "Mercury");
   ctx.occupants = [{ planet: "Moon", dignity: "Exaltation" }];
-  expect(responseWeights(draft, ctx)).toEqual({ A: 14, B: 6, C: 14, D: 14, E: 6, F: 14 });
+  expect(responseWeights(row, ctx)).toEqual({ A: 14, B: 6, C: 14, D: 14, E: 6, F: 14 });
   ctx.occupants = [{ planet: "Moon", dignity: "Fall" }];
-  expect(responseWeights(draft, ctx)).toEqual({ A: 6, B: 14, C: 6, D: 6, E: 14, F: 6 });
+  expect(responseWeights(row, ctx)).toEqual({ A: 6, B: 14, C: 6, D: 6, E: 14, F: 6 });
 });
 
 it.each([
   { roll: 0.3, first: "B", other: "D", same: "A", uniform: "C" },
   { roll: 0.7, first: "E", other: "C", same: "F", uniform: "D" },
 ])("weights only the second choice after $first at Creativity", ({ roll, first, other, same, uniform }) => {
-  const { draft, ctx, setHealth } = visit(5, "Moon", "Venus");
+  const { draw, ctx, setHealth } = visit(5, "Moon", "Venus");
   setHealth("Moon", 1);
   ctx.occupants = [{ planet: "Moon", dignity: "Exaltation" }];
-  expect(drawResponses(draft, ctx, () => roll)).toEqual({ responses: [first, other], joy: true });
+  expect(draw(roll)).toEqual([first, other, "joy"]);
   ctx.occupants = [{ planet: "Moon", dignity: "Fall" }];
-  expect(drawResponses(draft, ctx, () => roll).responses).toEqual([first, same]);
-  expect(drawResponses(draft, ctx, () => roll, {}).responses).toEqual([first, uniform]);
+  expect(draw(roll)).toEqual([first, same, "joy"]);
+  ctx.occupants = [];
+  expect(draw(roll)).toEqual([first, uniform, "joy"]);
 });
 
 it.each([
@@ -56,33 +61,31 @@ it.each([
   { house: 8, weights: { A: 162, B: 79, C: 79, D: 162, E: 119, F: 119 } },
   { house: 12, weights: { A: 162, B: 79, C: 79, D: 79, E: 119, F: 79 } },
 ])("house $house weights losses, exchanges and free choices by the terms of each offer", ({ house, weights }) => {
-  const { draft, ctx } = visit(house, "Moon");
-  ctx.occupants = [];
-  expect(responseWeights(draft, ctx)).toEqual(weights);
+  const { row, ctx } = visit(house, "Moon");
+  expect(responseWeights(row, ctx)).toEqual(weights);
 });
 
 it("uses the combined dignity of lit and dark occupants for both draws at Labor", () => {
-  const { draft, ctx, setHealth } = visit(6, "Mercury", "Venus");
+  const { row, draw, ctx, setHealth } = visit(6, "Mercury", "Venus");
   setHealth("Venus", 0);
   ctx.occupants = [{ planet: "Mercury", dignity: "Detriment" }, { planet: "Venus", dignity: "Exaltation" }];
-  const roll = () => 0.6;
-  expect(drawResponses(draft, ctx, roll).responses).toEqual(["E", "C"]);
-  expect(drawResponses(draft, ctx, roll, {}).responses).toEqual(["D", "E"]);
+  expect(draw(0.6)).toEqual(["E", "C"]);
+  expect(responseWeights(row, ctx)).toEqual({ A: 131, B: 131, C: 85, D: 85, E: 144, F: 144 });
 });
 
 it("lists the payer before the recipient at Labor and needs no planet to spend Light", () => {
-  const { draft, ctx, setHealth } = visit(6, "Moon", "Sun");
+  const { selections, setHealth } = visit(6, "Moon", "Sun");
   setHealth("Sun", 0);
-  expect(offerSelections(ctx, draft.offers.B)).toEqual([{}]);
-  expect(offerSelections(ctx, draft.offers.E)).toEqual([{ chosen: "Sun" }]);
-  expect(offerSelections(ctx, draft.offers.D)).toEqual([{ chosen: "Moon", partner: "Sun" }]);
+  expect(selections("B")).toEqual([{}]);
+  expect(selections("E")).toEqual([{ chosen: "Sun" }]);
+  expect(selections("D")).toEqual([{ chosen: "Moon", partner: "Sun" }]);
 });
 
 it("offers only the available responses when Relationships lacks a second planet", () => {
-  const { draft, ctx } = visit(7, "Moon");
-  expect(drawResponses(draft, ctx, () => 0).responses).toEqual(["C"]);
+  const { draw, ctx } = visit(7, "Moon");
+  expect(draw(0)).toEqual(["C"]);
   ctx.placements.Moon.gains!.testimony = 24;
-  expect(drawResponses(draft, ctx, () => 0).responses).toEqual([]);
+  expect(draw(0)).toEqual(["leave"]);
 });
 
 it("Communication distinguishes two dark planets from a wounded lit planet and a partner", () => {
@@ -118,6 +121,20 @@ it("requires earned Constitution and room for recovery after giving it up", () =
   expect(eligible().responses).not.toContain("C");
 });
 
+it("requires the entire gain to fit before offering training", () => {
+  const { ctx, eligible } = visit(1, "Moon");
+  ctx.placements.Moon.gains = { resolve: 132, affliction: 12, testimony: 24, luck: 0 };
+  expect(eligible().responses).toEqual(["A", "F"]);
+});
+
+it("accepts every lit planet tied for least Health at Friendship", () => {
+  const { selections, setHealth } = visit(11, "Moon", "Mercury", "Sun", "Mars");
+  setHealth("Moon", 12);
+  setHealth("Mercury", 0);
+  setHealth("Sun", 12);
+  expect(selections("B")).toEqual([{ chosen: "Moon" }, { chosen: "Sun" }]);
+});
+
 it("offers both tied lessons at Pilgrimage and lets the Sun fill new capacity", () => {
   const { eligible, ctx } = visit(9, "Sun");
   ctx.placements.Sun.base = { resolve: 48, testimony: 24, affliction: 24, luck: 12 };
@@ -134,11 +151,11 @@ it("ranks Achievement leaders among lit planets even when the strongest is cappe
 });
 
 it("lets a dark student learn, but the Moon’s shared lesson needs room for both gains", () => {
-  const { draft, eligible, ctx, setHealth } = visit(3, "Moon", "Sun");
+  const { selections, eligible, ctx, setHealth } = visit(3, "Moon", "Sun");
   setHealth("Sun", 0);
   expect(eligible().joy).toBe(true);
   ctx.placements.Moon.gains!.testimony = 24;
-  expect(offerSelections(ctx, draft.offers.E)).toEqual([{ chosen: "Sun", partner: "Moon" }]);
+  expect(selections("E")).toEqual([{ chosen: "Sun", partner: "Moon" }]);
   expect(eligible().joy).toBe(false);
 });
 

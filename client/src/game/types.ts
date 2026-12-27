@@ -35,7 +35,7 @@ export interface PlanetPlacement {
   /** The player's run gains or the Other's map bonuses. Natal charts omit these. */
   gains?: PlanetStats;
   /** Derived from the current encounter on the player's chart. */
-  fortunate?: EncounterState["kind"];
+  fortunate?: "relational";
 }
 
 /** Per-planet mutable state. Combustion carries no flag — it is derived,
@@ -122,7 +122,6 @@ export interface RelationalEncounter {
 export interface NarrativeEncounter {
   kind: "narrative";
   id: string;
-  fortunate?: PlanetName[];
   house: number; // 1..12
   scenarioId: string;
   joy?: boolean;
@@ -226,8 +225,6 @@ export interface Run {
   /** Maps finished this run (0..MAPS_PER_RUN); the run ends by completion at the cap. */
   mapsCompleted: number;
   encounter: EncounterState | null;
-  /** No-repeat bookkeeping — active-run-only (state.md). */
-  seenScenarioIds: string[];
   /** In-memory history of finished maps; not persisted. */
   events: RunEvent[];
 }

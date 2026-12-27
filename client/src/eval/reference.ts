@@ -5,7 +5,7 @@ import { hashString, mulberry32 } from "@/game/rng";
 import { resolveTurn } from "@/game/turn";
 import type { Run } from "@/game/types";
 import { unlockedPlanets } from "@/game/unlocks";
-import { relationalTension, type PlayContext, type Policy } from "./play";
+import { narrativeChoices, relationalTension, type PlayContext, type Policy } from "./play";
 import { best, POLICIES, randomPolicy } from "./policies";
 import { routeChoices, type Route } from "./routes";
 
@@ -36,9 +36,7 @@ function houseStrategy(training: Training): Policy["narrative"] {
     }
     const entry = totals(run);
     const develop = training === "develop" || (training === "adapt" && 2 * entry.health > entry.constitution);
-    const choices = options.flatMap(({ option, selections, resolve }) =>
-      selections.map((selection) => ({ optionId: option.id, selection, next: resolve(selection) })));
-    return best(choices, ({ next }) => {
+    return best(narrativeChoices(options), ({ next }) => {
       const { health, gain } = totals(next);
       const alive = health > 0 ? 1 : 0;
       return develop ? [alive, gain, health, next.light] : [alive, health, gain, next.light];
@@ -68,9 +66,8 @@ export const encounters = {
   defensive: byOutcome(({ light, healthLost }) => [-healthLost, light]),
 };
 
-export function player(encounter: keyof typeof encounters, training: Training, route: Route, draftHouses = false): Policy {
+export function player(encounter: keyof typeof encounters, training: Training, route: Route): Policy {
   return {
-    draftHouses,
     relational: encounters[encounter],
     narrative: houseStrategy(training),
     route(play, run) {

@@ -11,8 +11,9 @@ For sourced themes and symbols used in game writing, see the [planet and sign ma
 
 Earlier drafts called affliction strength **impact** and testimony strength **witness**.
 The witness metaphor treats planets as bearing witness to one another.
-As of December 2026, the [actions](../../mechanics/mechanics.md#5-action-and-valence) are Damage and Heal, and [max Health](../../mechanics/mechanics.md#10-health-and-recovery) includes base Resolve.
-The [house exchanges](../../mechanics/encounters.md#2-the-twelve-houses) now offer training, and [Joy](../../mechanics/encounters.md#4-joy) grants Fortune.
+The [actions](../../mechanics/mechanics.md#5-action-and-valence) are Damage and Heal.
+[Constitution](../../mechanics/mechanics.md#10-health-and-recovery) is maximum Health and includes base Resolve.
+[Joy](../../mechanics/encounters.md#4-joy) can open an extra response in a house.
 
 ### A note on perspective
 
@@ -212,7 +213,8 @@ These qualifications caution against turning the historical categories into an u
 
 For Space Prince, this establishes historical background before further gameplay use.
 The [earlier house model](https://github.com/kronosapiens/SpacePrince/pull/76) grouped exchanges by place, without additional calculations for planets aspecting the encounter house from elsewhere or for proximity to the exact angles.
-In the [current house model](../../mechanics/houses.md#2-what-the-chart-supplies), the house determines the place, exchange and joy, while the Prince’s chart supplies the sign and its ruler.
+In the [current house model](../../mechanics/houses.md#2-what-the-chart-supplies), the house determines the place, offers and Joy, while the Prince’s chart supplies the sign, ruler and occupants.
+The [draw](../../mechanics/encounters.md#5-planets-in-the-house) uses the occupants’ combined dignity differently in angular, favorable and averse houses.
 
 ### A note on the elemental framework
 

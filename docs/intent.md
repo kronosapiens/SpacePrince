@@ -12,7 +12,8 @@ The position is recognized, not invented, and it can be recognized only once.
 The chart is the character sheet, the save file, and the artifact the player owns, all the same object.
 
 Play is a journey of encounters, with other charts and with the houses of the player's own, informed by Siddhartha's attention to lived experience (below).
-In each encounter the player chooses which planet answers and how, and the chart's own structure, its signs and aspects, carries the consequences.
+When two charts meet, the player chooses which planet answers and how, and the chart’s aspects carry the consequences.
+When the Prince returns to a house, the scene stays the same and the possible responses can change.
 The Prince generates **Light** by responding skillfully to each circumstance: energy gathered across the journey and expended to restore the chart, with what is left at a journey's end becoming one star in the Prince's sky.
 Health wears down, planets combust and return, and a run ends by completion or by every planet going dark.
 Either way the world records the Light that remains.
@@ -145,7 +146,8 @@ Its soundtrack's explore and battle variants of one theme shape the music ([musi
 
 The combat rhythm of telegraphed intent: the Other's action is announced, the player chooses, the Other's action resolves, then the player's.
 It is sequential rather than simultaneous, with preemption when the Other's action combusts the player's acting planet.
-Its events shape the house scenes: a deterministic decision among a few offers, and routing that is informed because the map shows what is knowable.
+Its events shape the house scenes.
+The map shows what is known before travel, and the player sees the consequences of each response before committing.
 
 ### Others, briefly
 

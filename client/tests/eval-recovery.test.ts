@@ -24,11 +24,11 @@ it("saves or buys full restores until the shared release at VII", () => {
   }
 });
 
-it.each([false, true])("pairs every strategy on the same start with draft houses set to %s", (draftHouses) => {
+it("pairs every strategy on the same start", () => {
   const defaults = studyOptions();
   const seed = defaults.seeds[0]!;
   const options = { ...defaults, seeds: [seed], charts: 1, games: 1 };
-  const start = runStudy(options, () => {}, draftHouses)[0]![0]!;
+  const start = runStudy(options, () => {})[0]![0]!;
   const trial: Trial = {
     chartSeed: chartSeed(seed, 0), gameSeed: gameSeed(seed, 0, 0),
     strategy: "light-encounters", strategySeed: 0,
@@ -37,7 +37,7 @@ it.each([false, true])("pairs every strategy on the same start with draft houses
     for (const recovery of RECOVERIES) {
       for (const training of TRAININGS) {
         for (const route of ROUTES) {
-          const { summary, steps } = runTrial(trial, player(encounter, training, route, draftHouses), { recovery, matchedArrivals: true });
+          const { summary, steps } = runTrial(trial, player(encounter, training, route), { recovery, matchedArrivals: true });
           const result = start[encounter][recovery][training][route];
           expect(result).toMatchObject({ light: summary.light, mapsCompleted: summary.mapsCompleted });
           const { earnings, releases, fees, restores } = result;

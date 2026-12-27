@@ -26,11 +26,10 @@ describe("development snapshots", () => {
     expect(loadPrince()!.runs.slice(0, -1)).toEqual(history);
   });
 
-  it("spawns the pinned draft house without Fortune", () => {
-    const run = spawn("narrative", { house: 6, draftHouses: true }).runs.at(-1)!;
-    expect(run.encounter).toMatchObject({ kind: "narrative", house: 6, scenarioId: "draft_6" });
+  it("spawns the pinned house and sign without Fortune", () => {
+    const run = spawn("narrative", { house: 6, sign: "Aries" }).runs.at(-1)!;
+    expect(run.encounter).toMatchObject({ kind: "narrative", house: 6, scenarioId: "house-06-aries" });
     expect(run.encounter).not.toHaveProperty("fortunate");
-    expect(run.seenScenarioIds).toEqual(["draft_6"]);
   });
 
   it("derives final Light from synthetic node deltas", () => {

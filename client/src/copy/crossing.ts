@@ -1,5 +1,3 @@
-import { DRAFT_HOUSES } from "@/routes";
-
 export const CROSSING = {
   title: "The Crossing",
   instruction: "Select a planet to act on it",
@@ -9,7 +7,6 @@ export const CROSSING = {
   cost: (n: number) => `−${n} Light`,
   gain: (n: number) => `+${n} Light`,
   releaseStat: (n: number, stat: string) => `Release ${n} ${stat}`,
-  maxHealth: DRAFT_HOUSES ? "Constitution" : "max Health",
   releaseAll: "Release all",
 } as const;
 

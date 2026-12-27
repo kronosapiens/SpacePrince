@@ -1,13 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { relationalActions, narrativeOptions, snapshot, type Policy, type PlayContext } from "@/eval/play";
 import { forecast, lightPolicy, POLICIES, survivalPolicy } from "@/eval/policies";
-import { getScenario } from "@/data/narrative-scenarios";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS } from "@/game/data";
-import { beginRelationalEncounter, beginNarrativeEncounter } from "@/game/encounter";
+import { beginRelationalEncounter } from "@/game/encounter";
 import { eligibleNext } from "@/game/map-gen";
 import { mulberry32 } from "@/game/rng";
-import { beginRun, enterNode } from "@/game/run";
+import { beginRun, enterHouse, enterNode } from "@/game/run";
 import { relationalTurnRng } from "@/game/turn";
 import type { RelationalEncounter, PlanetName, Prince, Run } from "@/game/types";
 import { createStubPrince } from "./fixtures";
@@ -60,15 +59,11 @@ describe("strategic policies", () => {
   });
 
   it("values immediate Health over paid training, even when the training increases max Health", () => {
-    const chooser = createStubPrince();
-    for (const p of PLANETS) chooser.chart.planets[p].dignity = "Neutral";
-    const scenario = getScenario("house-02-sagittarius");
-    const r = { ...beginRun(1), light: 120 };
-    r.encounter = beginNarrativeEncounter({ run: r, house: scenario.house, scenarioId: scenario.scenarioId });
-    const offers = narrativeOptions(r, chooser, scenario);
-    expect(offers.map(({ option }) => option.id)).toEqual(["first", "second", "leave"]);
+    const r = enterHouse(beginRun(2), prince.chart, 2);
+    const offers = narrativeOptions(r, prince);
+    expect(offers.map(({ id }) => id)).toEqual(["B", "E"]);
     for (const policy of [survivalPolicy, lightPolicy]) {
-      expect(policy.narrative(context(chooser, policy), r, offers)).toEqual({ optionId: "leave", selection: {} });
+      expect(policy.narrative(context(prince, policy), r, offers)).toMatchObject({ optionId: "E", selection: {} });
     }
   });
 
@@ -96,19 +91,18 @@ describe("strategic policies", () => {
 
   it("uses run gains when selecting planets for relational and house encounters", () => {
     const chooser = createStubPrince();
-    chooser.chart.planets.Moon.dignity = "Neutral";
-    const r = beginRun(1);
+    const r = beginRun(7);
     for (const p of PLANETS) r.state[p].tension = getEffectiveStatsFromPlacement(chooser.chart.planets[p]).resolve;
     r.gains.Moon.resolve = 12;
     const relational = beginRelationalEncounter({ run: r, opponentSeed: 5, lifetimeRelationalEncounterCount: chooser.numRelationalEncounters });
     expect(relationalActions(r, chooser.chart, relational).map(a => a.planet)).toEqual(["Moon", "Moon"]);
 
-    // Only the Moon is lit. Fortune makes the first offer free, tying it with Leave.
-    const scenario = getScenario("house-06-sagittarius");
-    r.encounter = beginNarrativeEncounter({ run: r, house: scenario.house, scenarioId: scenario.scenarioId });
-    r.encounter.fortunate = ["Moon"];
-    const play = { ...context(chooser, survivalPolicy), rng: () => 0 };
-    expect(survivalPolicy.narrative(play, r, narrativeOptions(r, chooser, scenario))).toEqual({ optionId: "first", selection: { chosen: "Moon" } });
+    // Only the Moon can pay the Health cost, and the Light price is out of reach.
+    const house = enterHouse(r, chooser.chart, 6);
+    const offers = narrativeOptions(house, chooser);
+    expect(offers.map(({ id }) => id)).toEqual(["A"]);
+    expect(survivalPolicy.narrative(context(chooser, survivalPolicy), house, offers))
+      .toMatchObject({ optionId: "A", selection: { chosen: "Moon" } });
     expect(snapshot(r).gains.Moon.resolve).toBe(12);
   });
 
@@ -136,8 +130,9 @@ describe("strategic policies", () => {
 
     // Two scenes forecast alike; survival takes the one nearer the map's exit.
     const tied = beginRun(37);
-    const estimate = (id: string) => forecast(context(prince, survivalPolicy), tied, id);
-    expect(estimate("2R")).toEqual(estimate("3C"));
-    expect(survivalPolicy.route(context(prince, survivalPolicy), tied, ["3C", "2R"])).toBe("3C");
+    const play = context(prince, survivalPolicy);
+    play.trial.gameSeed = 9;
+    expect(forecast(play, tied, "2R")).toEqual(forecast(play, tied, "3C"));
+    expect(survivalPolicy.route(play, tied, ["3C", "2R"])).toBe("3C");
   });
 });

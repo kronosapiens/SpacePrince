@@ -4,8 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GameTest } from "./game-layout";
 import { useInfoCards } from "@/state/InfoCardContext";
 import { loadPrince, savePrince } from "@/state/prince";
-import { beginRelationalEncounter, beginNarrativeEncounter, encounterRuler } from "@/game/encounter";
-import { beginRun, isOver } from "@/game/run";
+import { beginRelationalEncounter, encounterRuler } from "@/game/encounter";
+import { beginRun, enterHouse, isOver } from "@/game/run";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { TIMINGS } from "@/svg/timings";
 import { playUISound } from "@/audio/engine";
@@ -269,10 +269,9 @@ describe("encounter advancement", () => {
     expect(loadPrince()!.numRelationalEncounters).toBe(65);
   });
 
-  it("guides the teacher and student separately in the Third House", () => {
+  it("guides the student before the teacher in a Third House lesson", () => {
     const prince = createStubPrince({ seed: 760 });
-    const run = beginRun(42);
-    run.encounter = beginNarrativeEncounter({ run, house: 3, scenarioId: "house-03-leo" });
+    const run = enterHouse(beginRun(42), prince.chart, 3);
     run.mapsCompleted = 1;
     prince.runs = [run];
     mount(prince);
@@ -280,10 +279,10 @@ describe("encounter advancement", () => {
     click(get('[aria-label="Study this scene"]'));
     const hint = () => document.querySelector(".guide-overview .guide-note-label")?.textContent;
     click(get('[data-guide="option-1"]'));
-    expect(hint()).toBe(GUIDE_COPY.narrative.communication.first.label);
+    expect(hint()).toBe(GUIDE_COPY.narrative.student.label);
+    click(get('[data-guide="planet-self-moon"]'));
+    expect(hint()).toBe(GUIDE_COPY.narrative.teacher.label);
     click(get('[data-guide="planet-self-mercury"]'));
-    expect(hint()).toBe(GUIDE_COPY.narrative.communication.second.label);
-    click(get('[data-guide="planet-self-mars"]'));
     click(get(".narrative-continue"));
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(true);
     expect(document.querySelector(".guide-overlay")).toBeNull();
@@ -292,8 +291,7 @@ describe("encounter advancement", () => {
 
   it("guides the Seventh House in order and returns to the map after one Continue", () => {
     const prince = createStubPrince({ seed: 760 });
-    const run = beginRun(42);
-    run.encounter = beginNarrativeEncounter({ run, house: 7, scenarioId: "house-07-taurus" });
+    const run = enterHouse(beginRun(0), prince.chart, 7);
     prince.runs = [run];
     mount(prince);
     // The overview sits between the chart and the scene. jsdom has no layout.
@@ -303,10 +301,10 @@ describe("encounter advancement", () => {
     const hint = () => document.querySelector(".guide-overview .guide-note-label")?.textContent;
     expect(hint()).toBe(guide.exchange.label);
     click(get('[data-guide="option-2"]'));
-    expect(hint()).toBe(guide.relationships.first.label);
+    expect(hint()).toBe(guide.first.label);
     expect(document.querySelectorAll(".guide-ring")).toHaveLength(7);
     click(get('[data-guide="planet-self-mercury"]'));
-    expect(hint()).toBe(guide.relationships.second.label);
+    expect(hint()).toBe(guide.second.label);
     expect(document.querySelectorAll(".guide-ring")).toHaveLength(6);
     expect(get(".narrative-continue").hasAttribute("disabled")).toBe(true);
     click(get('[data-guide="planet-self-sun"]'));
@@ -324,18 +322,17 @@ describe("encounter advancement", () => {
   });
 
   it("keeps the scene until Leave resolves, without counting a relational encounter", () => {
-    const prince = createStubPrince({ numRelationalEncounters: 31 });
-    const run = beginRun(42);
-    run.encounter = beginNarrativeEncounter({ run, house: 5, scenarioId: "house-05-scorpio" });
+    const prince = createStubPrince({ numRelationalEncounters: 0 });
+    const run = enterHouse(beginRun(42), prince.chart, 3);
     run.mapsCompleted = 1;
     prince.runs = [run];
     mount(prince);
     const scene = get(".narrative-body p").textContent;
-    click(get('[data-guide="option-4"]'));
+    click(get('[data-guide="option-1"]'));
     click(get(".narrative-continue"));
     expect(loadPrince()!.runs[0]!.encounter?.resolved).toBe(true);
     expect(get(".narrative-body p").textContent).toBe(scene);
-    expect(get('[data-guide="option-4"]').classList.contains("is-selected")).toBe(true);
+    expect(get('[data-guide="option-1"]').classList.contains("is-selected")).toBe(true);
     advanceTime(TIMINGS.house.choice - 1);
     expect(container.querySelector(".narrative-continue")).toBeNull();
     expect(container.querySelector('[data-screen="map"]')).toBeNull();
@@ -343,7 +340,7 @@ describe("encounter advancement", () => {
     expect(container.querySelector('[data-screen="map"]')).not.toBeNull();
     expect(loadPrince()!.runs[0]!.encounter).toBeNull();
     expect(loadPrince()!.runs[0]!.light).toBe(0);
-    expect(loadPrince()!.numRelationalEncounters).toBe(31);
+    expect(loadPrince()!.numRelationalEncounters).toBe(0);
     expect(container.querySelector("[data-card]")).toBeNull();
   });
 });

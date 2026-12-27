@@ -76,7 +76,9 @@ Dev settings (`state/settings.ts`, key `sp:settings:v1`) are small and toggle-sh
 
 `useEnterNode` applies development overrides, samples a fresh entry seed, and commits the initialized encounter through `enterNode`.
 The map seed fixes the layout and encounter types.
-The entry seed selects the house and scene or the ruler, Other and opening move, alongside the player's Fortune rolls.
+For relational encounters the entry seed selects the ruler, Other, opening move and the player's Fortune rolls.
+For houses it selects the house, whose natal sign determines the scene.
+The run seed, map seed and node ID reproduce the response draw from the Prince's state on arrival.
 The map records each visit so its color survives a reload or a new planet unlocking.
 The player carries current Health into each encounter and the Other starts at half of its maximum Health after map bonuses.
 Tests and forecasts can inject an entry seed, while seeded evaluation retains its deterministic default draws.
@@ -102,7 +104,7 @@ Determinism has a deliberate boundary inside this layer:
 
 - **Resolution is deterministic.**
   `resolveTurn` computes the whole turn from state; its only draw is the opponent's *next* precommit, from a per-(run, encounter, turn) seeded stream (`relationalTurnRng`), so an initialized encounter replays its subsequent turns.
-  Narrative resolution has no randomness.
+  Each house preview and the committed choice use the same draw and resolver.
   This is the part that must match the Cairo implementation.
 - **Edges are not.**
   Entity ids use `Date.now()` (`encounter.ts`, `turn.ts`), and a new run, map, or live entry samples `randomSeed()` (`rng.ts`, `Math.random`), the prototype's stand-in for the VRF.
@@ -122,7 +124,8 @@ Key modules:
 - `combust.ts` tracks Health and planets going dark
 - `crossing.ts` previews Restores, relinquishing gains and Release all
 - `encounter.ts` initializes encounters and applies the Other's map bonuses
-- `narrative.ts` determines legal selections, adjusts Health costs and resolves house exchanges
+- `house-draw.ts` finds eligible targets and weights the response draw by occupant dignity
+- `narrative.ts` prepares each house visit and resolves the chosen exchange
 - `run.ts`: `beginRun`, map rollover, `isOver`
 - `chart.ts` / `aspects.ts`: chart construction, the run chart with gains, aspect lookup
 - `map-gen.ts` / `map-content.ts`: the Sephirot graph, encounter types and arrival draws
@@ -225,7 +228,7 @@ pnpm exec vite-node scripts/eval-narrative-catalogue.ts --menus-only
 ```
 
 Open `eval-results/narrative-menus/menus.md` for the text and base terms of each exchange.
-`menus.jsonl` contains every legal selection and its outcome after applying the house rules.
+`menus.jsonl` lists the legal selections and outcomes for the responses drawn in each state.
 `scenes.json` and `rows.json` hold the scenes and the twelve sets of house offers.
 
 Omit `--menus-only` to include 720 runs with the diagnostic strategies `random`, `survival` and `light`.

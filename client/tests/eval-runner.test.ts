@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { achievementBit, MARK } from "@/data/achievements";
 import { runTrial } from "@/eval/runner";
 import type { Snapshot, Step, Trial } from "@/eval/play";
-import { randomPolicy, type Strategy } from "@/eval/policies";
+import type { Strategy } from "@/eval/policies";
 import { runChart, seededChart } from "@/game/chart";
 import { RESTORE_HEALTH, restorePrice } from "@/game/crossing";
 import { TERMINAL_NODE_ID } from "@/game/map-gen";
@@ -31,18 +31,15 @@ describe("seeded runner", () => {
     });
   });
 
-  it("records Fortune on arrival except in draft houses", () => {
+  it("records Fortune only for relational encounters", () => {
     const entries = progression.steps.filter((s) => s.kind === "enter");
     expect(entries[1]).toMatchObject({ encounter: "relational", fortunate: ["Mercury"] });
-    expect(entries[2]).toMatchObject({ encounter: "narrative", fortunate: ["Moon", "Mercury"] });
-    const draft = runTrial(progression.trial, { ...randomPolicy, draftHouses: true }, { startingLifetimeRelationalEncounterCount: 0 });
-    const arrivals = draft.steps.filter((s) => s.kind === "enter");
-    expect(arrivals[1]).toEqual(entries[1]);
-    expect(arrivals[2]).toMatchObject({ encounter: "narrative", scenarioId: expect.stringMatching(/^draft_/), fortunate: [] });
+    expect(entries[2]).toMatchObject({ encounter: "narrative", scenarioId: expect.stringMatching(/^house-/) });
+    expect(entries[2]).not.toHaveProperty("fortunate");
   });
 
   it("keeps a mark earned before the last turn of an encounter", () => {
-    const { steps, summary } = runTrial(trial(1, 2));
+    const { steps, summary } = runTrial(trial(1, 4));
     const heal = steps.findIndex((s) =>
       s.kind === "turn" && s.verb === "Testimony" && s.opponentDelta > 0 && s.opponentCombusts.length > 0,
     );
@@ -64,11 +61,11 @@ describe("seeded runner", () => {
   });
 
   it("keeps the run alive when a new planet unlocks after the last lit planet falls", () => {
-    const { steps } = runTrial(trial(1, 11), undefined, { startingLifetimeRelationalEncounterCount: 1 });
+    const { steps } = runTrial(trial(2, 117), undefined, { startingLifetimeRelationalEncounterCount: 1 });
     const [house, entered, turn, unlocked, next] = steps.slice(2);
-    expect(house).toMatchObject({ kind: "narrative", combusts: ["Mercury"] });
+    expect(house).toMatchObject({ kind: "narrative", chosen: "Moon" });
     expect(entered).toMatchObject({ kind: "enter", encounter: "relational", lifetimeRelationalEncounterCount: 1 });
-    expect(turn).toMatchObject({ kind: "turn", combusts: ["Moon"] });
+    expect(turn).toMatchObject({ kind: "turn", combusts: ["Moon", "Mercury"] });
     expect(unlocked).toMatchObject({ kind: "unlock", planet: "Venus", lifetimeRelationalEncounterCount: 2, rescuedByUnlock: true });
     expect(next).toMatchObject({ kind: "enter", lifetimeRelationalEncounterCount: 2 });
     expect(unlocked!.light).toBe(turn!.light);
@@ -144,7 +141,7 @@ describe("seeded runner", () => {
     const summaries = [...batch, completion].map((r) => r.summary);
     expect(batch.some((r) => r.steps.some((s) => s.kind === "narrative"))).toBe(true);
     expect(batch.some((r) => r.steps.some((s) => s.kind === "boundary" && s.map > 1))).toBe(true);
-    expect(summaries.every((s) => s.narrativeRevivals === 0)).toBe(true);
+    expect(summaries.some((s) => s.narrativeRevivals > 0)).toBe(true);
     const crossedFromDark = batch.some(({ steps, trial }) => {
       const chart = seededChart(trial.chartSeed);
       return steps.some((s, i) => s.kind === "crossing" && PLANETS.some((p) =>

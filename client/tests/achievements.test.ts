@@ -1,16 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { achievementBit, BRIGHTEST_STAR_LIGHT, MARK, type Achievement } from "@/data/achievements";
-import { pickScenario } from "@/data/narrative-scenarios";
-import { blankSideState, houseSign } from "@/game/chart";
+import { blankSideState } from "@/game/chart";
 import { previewCrossing, RELINQUISH_PRICE, type CrossingVisit } from "@/game/crossing";
 import { PLANETS } from "@/game/data";
-import { beginNarrativeEncounter, beginRelationalEncounter } from "@/game/encounter";
+import { beginRelationalEncounter } from "@/game/encounter";
 import { buildMapGraph, TERMINAL_NODE_ID } from "@/game/map-gen";
-import { resolveNarrative } from "@/game/narrative";
+import { houseVisit, type Choice } from "@/game/narrative";
 import { getEffectiveStats } from "@/game/relational";
-import { beginRun, enterNode, rolloverMap } from "@/game/run";
+import { beginRun, enterHouse, enterNode, rolloverMap } from "@/game/run";
 import { resolveTurn } from "@/game/turn";
-import type { PlanetName, Run } from "@/game/types";
+import type { Run } from "@/game/types";
 import { princeReducer } from "@/state/prince-reducer";
 import { loadPrince, savePrince } from "@/state/prince";
 import { createStubPrince } from "./fixtures";
@@ -164,25 +163,28 @@ describe("earning marks", () => {
 
   it("tracks distinct house visits, joys and each stat grown even if exchanged later", () => {
     const g = game();
-    for (const p of PLANETS) g.chart.planets[p].dignity = "Neutral";
-    const visit = (house: number, option = "leave", chosen?: PlanetName) => {
-      const scene = pickScenario(house, houseSign(g.chart, house), [], () => 0);
-      g.commit({ encounter: beginNarrativeEncounter({ run: g.run(), house, scenarioId: scene.scenarioId }) });
-      g.commit(resolveNarrative(g.run(), g.prince, scene, option, { chosen })!);
+    const visit = (nodeId: string, house: number, id: Choice) => {
+      g.commit(enterNode({
+        run: g.run(), chart: g.chart, nodeId, forceNarrativeHouse: house,
+        lifetimeRelationalEncounterCount: g.prince.numRelationalEncounters,
+      }));
+      const next = houseVisit(g.run(), g.prince)!.resolve(id, { chosen: "Sun" });
+      expect(next).not.toBeNull();
+      g.commit(next!);
       g.commit({ encounter: null });
     };
-    visit(1, "third", "Sun");
-    visit(1, "second", "Sun");
-    visit(8, "first", "Sun"); // Give up the Damage gained at Self.
+    visit("2C", 1, "C"); // Gain Healing and pay Health while Joy is available.
+    visit("3C", 6, "joy"); // Recover and gain Damage.
+    visit("4C", 8, "B"); // Exchange the gained Damage for Constitution.
     expect(g.run().gains.Sun.affliction).toBe(0);
-    visit(6, "first", "Mercury");
+    visit("5C", 11, "joy"); // Gain Fortune.
     g.reload();
-    expect(g.earned(MARK.festival)).toBe(false);
-    visit(12, "first", "Sun");
-    expect(g.earned(MARK.festival)).toBe(true);
     expect(g.earned(MARK.philosophersStone)).toBe(true);
+    expect(g.earned(MARK.festival)).toBe(false);
+    visit("6C", 1, "joy");
+    expect(g.earned(MARK.festival)).toBe(true);
     expect(g.earned(MARK.zodiac)).toBe(false);
-    for (const house of [2, 3, 4, 5, 7, 9, 10, 11]) visit(house);
+    for (const house of [2, 3, 4, 5, 7, 9, 10, 12]) g.commit(enterHouse(g.run(), g.chart, house));
     expect(g.earned(MARK.zodiac)).toBe(true);
   });
 
@@ -214,7 +216,7 @@ describe("earning marks", () => {
     const g = game();
     g.cross();
     const house = { kind: "narrative" as const, nodeId: "2C", summary: "", lightDelta: 0, combusts: [] };
-    g.commit({ map: { ...g.run().map, outcomes: { "2C": house } }, seenScenarioIds: ["scene"] });
+    g.commit({ map: { ...g.run().map, outcomes: { "2C": house } } });
     g.cross();
     g.cross();
     g.reload();
@@ -248,7 +250,7 @@ describe("earning marks", () => {
   it("remembers Light spent in a house even after a reload and later gains", () => {
     const g = game();
     const encounter = { kind: "narrative" as const, id: "house", scenarioId: "scene", house: 2, resolved: false };
-    g.commit({ light: 48, encounter, seenScenarioIds: [encounter.scenarioId] });
+    g.commit({ light: 48, encounter });
     g.commit({ light: 0, encounter: { ...encounter, resolved: true } });
     g.reload();
     g.commit({ light: BRIGHTEST_STAR_LIGHT - 1, encounter: null });

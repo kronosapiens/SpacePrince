@@ -14,7 +14,6 @@ import { TIMINGS } from "@/svg/timings";
 import { resetTuning, setTuning } from "@/svg/tuning";
 import { CHORUS, chorusRuler } from "@/copy/chorus";
 import { playCombust, setTheme } from "@/audio/engine";
-import * as routes from "@/routes";
 import type { Prince } from "@/game/types";
 
 vi.hoisted(() => { HTMLCanvasElement.prototype.getContext = () => null; });
@@ -221,37 +220,32 @@ describe("chorus entry", () => {
     expect(randomSeed).not.toHaveBeenCalled();
   });
 
-  it("resumes the same draft choices and applies Joy only once through a reload", () => {
-    const mode = vi.spyOn(routes, "DRAFT_HOUSES", "get").mockReturnValue(true);
-    try {
-      const { prince, nodeId } = setup("narrative");
-      saveDevSettings({ ...loadDevSettings(), forceNarrativeHouse: 1 });
-      setTuning({ showChorus: false });
-      mount(prince);
-      enter(nodeId);
-      const menu = () => [...container.querySelectorAll(".option")].map(o => o.textContent);
-      const choices = menu();
-      expect(choices.at(-1)).toContain("Mercury’s Joy");
-      reload();
-      expect(menu()).toEqual(choices);
-      click('[data-guide="option-3"]');
-      click('[data-guide="planet-self-moon"]');
-      click(".narrative-continue");
-      expect(current().encounter).toMatchObject({ resolved: true, joy: true });
-      reload();
-      act(() => vi.advanceTimersByTime(TIMINGS.house.choice));
-      expect(container.querySelector(".map-content")).not.toBeNull();
-      expect(current().encounter).toBeNull();
-      expect(current().gains.Moon.luck).toBe(12);
-      expect(current().achievementProgress?.joys).toEqual([1]);
-      expect(loadPrince()!.numRelationalEncounters).toBe(prince.numRelationalEncounters);
-    } finally {
-      mode.mockRestore();
-    }
+  it("resumes the same choices and applies Joy only once through a reload", () => {
+    const { prince, nodeId } = setup("narrative");
+    saveDevSettings({ ...loadDevSettings(), forceNarrativeHouse: 1 });
+    setTuning({ showChorus: false });
+    mount(prince);
+    enter(nodeId);
+    const menu = () => [...container.querySelectorAll(".option")].map(o => o.textContent);
+    const choices = menu();
+    expect(choices.at(-1)).toContain("Mercury’s Joy");
+    reload();
+    expect(menu()).toEqual(choices);
+    click('[data-guide="option-3"]');
+    click('[data-guide="planet-self-moon"]');
+    click(".narrative-continue");
+    expect(current().encounter).toMatchObject({ resolved: true, joy: true });
+    reload();
+    act(() => vi.advanceTimersByTime(TIMINGS.house.choice));
+    expect(container.querySelector(".map-content")).not.toBeNull();
+    expect(current().encounter).toBeNull();
+    expect(current().gains.Moon.luck).toBe(12);
+    expect(current().achievementProgress?.joys).toEqual([1]);
+    expect(loadPrince()!.numRelationalEncounters).toBe(prince.numRelationalEncounters);
   });
 
   it("keeps the Twelfth House gain and dark planet after returning to the map and reloading", () => {
-    const { prince, run, nodeId } = setup("narrative", createStubPrince({ numRelationalEncounters: 1 }));
+    const { prince, run, nodeId } = setup("narrative", createStubPrince({ numRelationalEncounters: 1 }), 9);
     prince.chart.ascendantSign = "Aquarius"; // Capricorn on XII, with Saturn still locked.
     run.mapsCompleted = 1;
     saveDevSettings({ ...loadDevSettings(), forceNarrativeHouse: 12 });

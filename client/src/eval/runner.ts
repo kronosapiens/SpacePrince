@@ -1,14 +1,13 @@
 import { runChart, seededChart } from "@/game/chart";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { UNLOCK_THRESHOLDS } from "@/game/data";
-import { encounterRuler } from "@/game/encounter";
 import { eligibleNext } from "@/game/map-gen";
 import { hashString, mulberry32 } from "@/game/rng";
 import { beginRun, enterNode, FIRST_MAP_SEED, isOver, MAPS_PER_RUN, rolloverMap, isAtCrossing } from "@/game/run";
 import { relationalTurnRng } from "@/game/turn";
 import { thresholdCrossedBy, unlockedPlanets } from "@/game/unlocks";
 import { princeReducer } from "@/state/prince-reducer";
-import type { Chart, RelationalEncounter, NarrativeEncounter, PlanetName, Polarity, Prince, Run } from "@/game/types";
+import type { Chart, NodeContent, PlanetName, Polarity, Prince, Run } from "@/game/types";
 import { emptyRelationalTension, playCrossing, playEncounter, snapshot, type Recovery, type RelationalTension, type PlayContext, type Policy, type Snapshot, type Step, type Trial } from "./play";
 import { POLICIES } from "./policies";
 
@@ -117,7 +116,7 @@ export function runTrial(trial: Trial, policy: Policy = POLICIES[trial.strategy]
       ? hashString(`arrival_${gameSeed}_${run.map.seed}_${nodeId}`)
       : undefined;
     run = commit(enterNode({
-      run, chart, nodeId, lifetimeRelationalEncounterCount: lifetimeBefore, encounterIdSeed, draftHouses: policy.draftHouses,
+      run, chart, nodeId, lifetimeRelationalEncounterCount: lifetimeBefore, encounterIdSeed,
     }));
     if (isAtCrossing(run, chart, lifetimeBefore)) {
       const draft = playCrossing(play.prince, run, options.recovery);
@@ -157,14 +156,16 @@ function boundaryStep(run: Run): Step {
 
 function entryStep(run: Run, lifetimeRelationalEncounterCount: number): Extract<Step, { kind: "enter" }> {
   const nodeId = run.map.currentNodeId;
-  const content = run.map.rolledNodes[nodeId]!;
+  const encounter = run.encounter!;
   const entry = {
     kind: "enter" as const, map: run.mapsCompleted + 1, nodeId, lifetimeRelationalEncounterCount,
-    fortunate: run.encounter?.fortunate ?? [], ...snapshot(run),
+    ...snapshot(run),
   };
-  return content.kind === "relational"
-    ? { ...entry, encounter: "relational", opponentSeed: content.opponentSeed!, ruler: encounterRuler(run.encounter as RelationalEncounter) }
-    : { ...entry, encounter: "narrative", house: content.house!, scenarioId: (run.encounter as NarrativeEncounter).scenarioId };
+  if (encounter.kind === "narrative") {
+    return { ...entry, encounter: "narrative", house: encounter.house, scenarioId: encounter.scenarioId };
+  }
+  const content = run.map.rolledNodes[nodeId] as Extract<NodeContent, { kind: "relational" }>;
+  return { ...entry, encounter: "relational", opponentSeed: content.opponentSeed!, ruler: content.ruler!, fortunate: encounter.fortunate ?? [] };
 }
 
 function summarize(steps: Step[], run: Run, prince: Prince, startingLifetimeRelationalEncounterCount: number): RunSummary {

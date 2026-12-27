@@ -5,7 +5,6 @@ import { beginRun, enterNode, FIRST_MAP_SEED, isOver, rolloverMap as rolloverMap
 import { randomSeed } from "@/game/rng";
 import { loadDevSettings } from "./settings";
 import { TERMINAL_NODE_ID } from "@/game/map-gen";
-import { DRAFT_HOUSES } from "@/routes";
 import type { Chart, PlanetName, Polarity, Run } from "@/game/types";
 
 /**
@@ -46,7 +45,6 @@ export function useEnterNode() {
       devUnlockAll: settings.unlockAll,
       forceNarrativeHouse: settings.forceNarrativeHouse,
       forceRelational: settings.forceRelational,
-      draftHouses: DRAFT_HOUSES,
       encounterIdSeed: crossing ? undefined : randomSeed(),
     });
     dispatch({ kind: "commitRun", run: nextRun });

@@ -176,7 +176,7 @@ export function resolveTurn(
     light: run.light + log.lightGain,
     encounter: updatedEnc,
   };
-  // An ended encounter leaves its outcome on the map, as `resolveNarrative` does.
+  // Both kinds of encounter leave their outcome on the map.
   if (encounterEnded) {
     const nodeId = run.map.currentNodeId;
     const outcome: NodeOutcome = {

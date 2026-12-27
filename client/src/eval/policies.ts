@@ -1,13 +1,11 @@
 import { runChart } from "@/game/chart";
-import { getScenario } from "@/data/narrative-scenarios";
 import { isCombusted, remainingResolve } from "@/game/combust";
-import { resolveNarrative } from "@/game/narrative";
 import { hashString, mulberry32, pickWeighted } from "@/game/rng";
 import { enterNode, isOver } from "@/game/run";
 import { resolveTurn } from "@/game/turn";
 import { unlockedPlanets } from "@/game/unlocks";
-import type { NarrativeEncounter, Prince, Run } from "@/game/types";
-import { playCrossing, playEncounter, type Policy, type PlayContext } from "./play";
+import type { Prince, Run } from "@/game/types";
+import { narrativeChoices, playCrossing, playEncounter, type Policy, type PlayContext } from "./play";
 import { encountersToExit, planningPolicy } from "./planning";
 
 /** Uniform among the legal choices: route, (planet, verb), then a narrative
@@ -16,8 +14,8 @@ export const randomPolicy: Policy = {
   route: (play, _run, nodeIds) => pickWeighted(nodeIds, play.rng),
   relational: (play, _run, actions) => pickWeighted(actions, play.rng),
   narrative: (play, _run, options) => {
-    const { option, selections } = pickWeighted(options, play.rng);
-    return { optionId: option.id, selection: pickWeighted(selections, play.rng) };
+    const { id, selections } = pickWeighted(options, play.rng);
+    return { optionId: id, selection: pickWeighted(selections, play.rng) };
   },
 };
 
@@ -56,7 +54,9 @@ export function forecast(play: PlayContext, run: Run, nodeId: string): Forecast 
   for (let sample = 0; sample < FORECAST_SAMPLES; sample++) {
     const seed = hashString(`forecast_${chartSeed}_${gameSeed}_${strategySeed}_${run.mapsCompleted + 1}_${nodeId}_${sample}`);
     const entered = enterNode({
-      run, chart: play.prince.chart, nodeId, lifetimeRelationalEncounterCount: play.prince.numRelationalEncounters, encounterIdSeed: hashString(`${seed}_arrival`),
+      // House responses draw from the run seed independently of the arrival.
+      run: { ...run, seed }, chart: play.prince.chart, nodeId,
+      lifetimeRelationalEncounterCount: play.prince.numRelationalEncounters, encounterIdSeed: hashString(`${seed}_arrival`),
     });
     if (!entered.encounter) {
       // The Crossing is deterministic. Releasing Resolve at VII still completes the run.
@@ -110,12 +110,8 @@ function strategic(
       : best(nodeIds, (id) => routeKey(forecast(play, run, id), run, id), play.rng),
     relational: (play, run, actions) => best(actions, ({ planet, verb }) =>
       choiceKey(measure(resolveTurn(run, play.prince.chart, planet, verb, NO_DRAW)!.run, play.prince)), play.rng),
-    narrative: (play, run, options) => {
-      const scenario = getScenario((run.encounter as NarrativeEncounter).scenarioId);
-      const choices = options.flatMap(({ option, selections }) => selections.map((selection) => ({ optionId: option.id, selection })));
-      return best(choices, ({ optionId, selection }) =>
-        choiceKey(measure(resolveNarrative(run, play.prince, scenario, optionId, selection)!, play.prince)), play.rng);
-    },
+    narrative: (play, _run, options) => best(narrativeChoices(options),
+      ({ next }) => choiceKey(measure(next, play.prince)), play.rng),
   };
 }
 

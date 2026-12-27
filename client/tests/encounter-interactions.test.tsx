@@ -114,7 +114,7 @@ describe("encounter interactions", () => {
     const row = get('[aria-label="Explain Healing"]').closest("tr")!;
     expect([...row.cells].slice(-3).map(cell => cell.textContent)).toEqual(["24", "12", String(healing + 24 + 12)]);
     click('[aria-label="Explain Fortune"]');
-    expect(get(".ps-blurb").textContent).toContain("360");
+    expect(get(".ps-blurb").textContent).toContain("out of 360 at the start of each relational encounter");
   });
 
   it("keeps the selected planet and shared actions when switching to the mobile layout", () => {

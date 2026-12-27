@@ -1,6 +1,5 @@
 import { FORTUNE_BONUS } from "@/game/fortune";
 import type { PlanetName } from "@/game/types";
-import { DRAFT_HOUSES } from "@/routes";
 import { CROSSING } from "./crossing";
 
 /** Guide copy — every player-facing word in the three guides
@@ -21,9 +20,9 @@ import { CROSSING } from "./crossing";
  *  what a planet has left; Heal restores it; a planet that runs out of
  *  Health goes dark.
  *  Casing per screens.md §1.2: names capped — the actions Damage and Heal,
- *  the stats Damage and Healing, Health, Fortune, Light; verb forms (damage
+ *  the stats Damage, Healing, Constitution and Fortune, Health, Light; verb forms (damage
  *  you, heals, healing the Other), substances and processes lowercase in prose.
- *  TermText accents Health, Fortune and Light, and in any case every form of
+ *  TermText accents Health, Constitution, Fortune and Light, and in any case every form of
  *  damage and heal, plus aspect and aspects.
  *  A note runs two beats: the label names the thing, the body says what it is
  *  and what turns on it. A note is at most 30 words, label included
@@ -89,7 +88,7 @@ export const GUIDE_COPY = {
         Venus: NET_EFFECT,
         Mars: NET_EFFECT,
         Jupiter: NET_EFFECT,
-        Saturn: "Each time one of their planets goes dark, you gain its max Health in Light.",
+        Saturn: "Each time one of their planets goes dark, you gain its Constitution in Light.",
       } satisfies Record<PlanetName, string>,
     },
   },
@@ -114,9 +113,7 @@ export const GUIDE_COPY = {
       },
       kind: {
         label: "This encounter",
-        body: DRAFT_HOUSES
-          ? "Meet another to earn Light or enter a house to see what it offers. A house may cost you Health or Light."
-          : "Meet another to earn Light or visit a house to train your planets. You discover the ruler or house when you arrive.",
+        body: "Meet another to earn Light or enter a house to see what it offers. A house may cost you Health or Light.",
       },
     },
   },
@@ -125,52 +122,28 @@ export const GUIDE_COPY = {
     open: "Study this scene",
     close: "Close scene guide",
     exchange: {
-      label: "Train your planets",
-      body: `Choose a response. Gold symbols save up to ${FORTUNE_BONUS} Health on fixed costs.`,
+      label: "Choose a response",
+      body: "Read what each choice costs or gives you. A planet at full Health can open an extra response in its house of Joy.",
     },
     target: {
       label: "Choose a planet",
-      body: "Hover to preview the change. Gains last until you release them or the run ends.",
+      body: "Hover to preview the change. Constitution sets how much Health a planet can hold. Gaining Constitution alone leaves its Health unchanged.",
     },
-    communication: {
-      first: {
-        label: "Choose a teacher",
-        body: "The teacher pays Health. It needs a higher stat than the planet it teaches.",
-      },
-      second: {
-        label: "Choose a student",
-        body: "This planet gains the stat. Select the teacher again to change it.",
-      },
+    first: {
+      label: "Choose the first planet",
+      body: "Read the terms in order. Choose the first planet to see which others can join it.",
     },
-    home: {
-      first: {
-        label: "The first planet",
-        body: "Both planets pay Health and gain max Health. Hover to see the first planet’s cost.",
-      },
-      second: {
-        label: "The second planet",
-        body: "Hover to compare both costs. Select the first planet again to change it.",
-      },
+    second: {
+      label: "Choose the second planet",
+      body: "Hover to preview both changes. Select the first planet again to start over.",
     },
-    relationships: {
-      first: {
-        label: "The first planet",
-        body: "It gains Healing and must stay lit. Hover to see what it pays.",
-      },
-      second: {
-        label: "The second planet",
-        body: "It gains Damage. Hover to preview both costs. Select the first planet again to change it.",
-      },
+    student: {
+      label: "Choose a student",
+      body: "The student learns from a planet with a higher stat. Either can be dark if the other is lit.",
     },
-    transformation: {
-      first: {
-        label: "Choose a lit planet",
-        body: "It pays Health and gains max Health. A dark planet will give up Damage for it.",
-      },
-      second: {
-        label: "Choose a dark planet",
-        body: "It gives up Damage and stays dark. Select the first planet again to change it.",
-      },
+    teacher: {
+      label: "Choose a teacher",
+      body: "The teacher needs more of the stat than the student. With the Moon’s Joy, both gain Healing.",
     },
     ready: {
       label: "Review your choice",

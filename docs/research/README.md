@@ -16,7 +16,7 @@ The [replay](balance/historical/replay/README.md) includes group healing, while 
 
 ### Does it matter which planet you train?
 
-In the [December 17–21 study](balance/playing-to-the-ruler.md#results-with-the-merged-rules), choosing the [house offer](../mechanics/encounters.md#2-the-twelve-houses) deliberately improved scores on fully unlocked charts.
+In the [December 17–21 study](balance/playing-to-the-ruler.md#results-with-the-merged-rules), choosing the house offer deliberately improved scores on fully unlocked charts.
 The benefit of choosing particular planets remained uncertain.
 The [balance studies](balance/README.md) also compare following the ruler with always attacking.
 
@@ -32,15 +32,17 @@ The [October studies](balance/README.md#what-did-the-october-2026-simulations-te
 
 The [September 2026 survey](game-design/survey.md) contrasts hidden risks in [FTL](game-design/ftl.md) with visible costs that last the rest of the run in [Slay the Spire](game-design/sts.md).
 The version of Space Prince described there had 24 scenes and recurring Necessity.
-Today [144 scenes](../mechanics/encounters.md#7-scene-identity-and-selection) share twelve sets of [training offers](../mechanics/encounters.md#2-the-twelve-houses), and planets roll [Fortune](../mechanics/mechanics.md#113-fortune).
-Each Prince still sees the same scene on every visit to a house.
+The [current catalogue](../mechanics/encounters.md#7-scene-identity-and-selection) has 144 scenes, one per house and sign.
+Each Prince meets the same scene in a given house and [draws responses](../mechanics/encounters.md#1-choosing-an-exchange) on each visit.
+The player sees the cost and outcome before committing.
 [#75](https://github.com/kronosapiens/SpacePrince/issues/75) asks what additional scenes would offer.
 
 ### What happened when every choice in a scene carried a cost?
 
 Adding [compulsory costs](https://github.com/kronosapiens/SpacePrince/pull/45) to some of the [720 scenes](https://github.com/kronosapiens/SpacePrince/pull/17) sometimes led simulated players to visit a house they had skipped and sometimes to avoid one.
 Across 720 paired runs, no strategy showed a clear change in mean Light.
-The [study script](https://github.com/kronosapiens/SpacePrince/blob/af0ebbf9d342c282e134d2cae197344dd5dda87d/client/scripts/eval-narrative-catalogue.ts) predates [fixed house menus](https://github.com/kronosapiens/SpacePrince/pull/76) and today’s [free exit](../mechanics/encounters.md#1-choosing-an-exchange).
+The [study script](https://github.com/kronosapiens/SpacePrince/blob/af0ebbf9d342c282e134d2cae197344dd5dda87d/client/scripts/eval-narrative-catalogue.ts) predates [fixed house menus](https://github.com/kronosapiens/SpacePrince/pull/76).
+The [current draw](../mechanics/encounters.md#1-choosing-an-exchange) can still produce a choice between two costs.
 
 ### Have we tested weaker actions for wounded planets?
 
@@ -76,7 +78,7 @@ Some repeated the same imagery or fit a different house just as well.
 The [historical sources](astrology/astrology.md#favorable-and-unfavorable-houses) distinguish a house’s prominence from its favorability.
 The [sign notes](astrology/sign-notes.md#how-a-sign-qualifies-a-house) suggest people, places and seasons for the [scene](../writing/scenes.md#the-sign).
 In [earlier trades](https://github.com/kronosapiens/SpacePrince/issues/10#issuecomment-6159675987), choosing an offer without Light could bypass a dignity penalty.
-Today the [house fixes the offers](../mechanics/houses.md#1-what-a-house-fixes) and [dignity](../mechanics/encounters.md#5-planets-in-the-house) adjusts only the occupant’s own fixed Health cost.
+Today the [house fixes the offers](../mechanics/houses.md#1-what-a-house-fixes) and the game weights the draw by the [combined dignity](../mechanics/encounters.md#5-planets-in-the-house) of unlocked occupants.
 
 ## Writing
 

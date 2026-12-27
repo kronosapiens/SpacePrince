@@ -14,6 +14,8 @@ export const INSTRUCTION = {
     exchange: "Choose a response",
     first: "Choose the first planet",
     second: "Choose the second planet",
+    student: "Choose a student",
+    teacher: "Choose a teacher",
     ready: "Press Continue to confirm",
   },
   map: {

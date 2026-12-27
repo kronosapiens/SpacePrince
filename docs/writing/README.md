@@ -25,10 +25,10 @@ Spaceports and control panels put us just as firmly in the future.
 Read several scenes together to see what kind of world they imply.
 
 When revising, look for the detail the scene depends on.
-In [one scene about two sisters](../../client/src/data/narrative/house-03.ts), we can lose the alehouse and keep the distance between them.
+In [Communication in Cancer](../../client/src/data/narrative/house-03.ts), we can leave the room to the reader if we know how far apart the two aunts sit.
 
-> Two sisters sitting an arm’s length apart have spoken only through their niece for a month.
-> The girl has begun making up the answers.
+> Your aunts sit an arm’s length apart but have spoken only through your little cousin for a month.
+> She’s begun making up the answers.
 
 ## Could you draw the scene?
 
@@ -81,9 +81,9 @@ Take the intimate scale of *The Little Prince*.
 Even a wonder as large as the moon can matter for a very small reason.
 
 > On this little world the moon stays up as long as someone sings.
-> Your friend wants the baby to wake to moonlight.
+> Beside the crib your friend is losing their voice, and the baby hasn’t seen the moon yet.
 
-The reader knows what singing will do and why someone wants the moon to stay up.
+The reader knows what singing will do and why a second voice would help.
 How the moon came to listen can stay a mystery.
 Use wonders sparingly, where they change what someone wants or what the Prince can do.
 
@@ -122,7 +122,7 @@ If children keep pulling wet blankets off the line, give them a reason.
 They want the roof of their fort back.
 
 The player has reasons of their own.
-At [the edge of the lake](scenes.md#one-decision-two-worlds), a player might choose to jump together to keep a planet alive.
+At [the edge of the lake](scenes.md#one-decision-two-worlds), a player might choose to jump together to keep a planet lit.
 What the gesture means between two friends is still theirs to decide.
 
 ## Love and heartbreak
@@ -144,7 +144,8 @@ When everyone is watching, whose response matters most?
 > Someone you’ve been admiring asks if you can sing.
 > The whole picnic goes quiet, down to the lambs in the grass.
 
-In Self, “Answer in the voice of a lamb” might make the whole picnic laugh.
+In [Self in Taurus](../../client/src/data/narrative/house-01.ts), Mercury’s Joy lets you “Answer in the voice of a lamb.”
+You might make the whole picnic laugh.
 Perhaps there’s only one laugh you’re listening for.
 Try [giving the Prince the other part](scenes.md#give-the-player-the-next-move), the chance to answer someone who has just taken a risk.
 
@@ -191,7 +192,10 @@ Try moving one word.
 Try “Love, let yourself in.”
 Now the invitation comes last.
 Leave “love” at the end and the player has a moment to wonder whether it slipped out by habit.
-“Slide the key under the door” and “Turn it in the lock” can carry the rest.
+In [Home in Libra](../../client/src/data/narrative/house-04.ts), two of the six responses carry that question a little further.
+
+- Slide the key under the door and take the long way home.
+- Give them a hug and keep the key.
 
 ## A journey in any order
 

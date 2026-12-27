@@ -64,34 +64,33 @@ Generated other-charts are named `Other N`, never `Adversary`.
 **Encounter** is the shared unit, with two types: **relational** and **narrative**.
 "Adversary" and "opponent" are internal names for the other chart (`mechanics.md`, code identifiers, this spec's internals).
 They do not reach player prose: not the openings, the scenes, the primer, the help, or labels and summaries.
-The player sees the actions Damage and Heal, the four stats **Damage, Healing, Health, and Fortune**, and Light.
+The four stats are **Damage, Healing, Constitution, and Fortune**.
 
 **One plain word per term.**
-The two actions and what a planet has left each have one plain word, and never a second:
 
 | Word | Means |
 |---|---|
 | **Damage** | the action that wears down Health, and the stat behind it |
 | **Heal** | the action that restores Health |
 | **Healing** | the stat behind Heal |
-| **Health** | what a planet has left; a planet that runs out of Health goes dark |
+| **Health** | what a planet has left |
+| **Constitution** | a planet’s maximum Health |
 
 Damage and Heal are word families: damage, damages, damaged, damaging; heal, heals, healed, healing.
 The action and its stat share a family rather than one exact word.
 
-1. **One Health, with "max" and "full" allowed.**
-   The bare word is what a planet has now ("Health 36/48" in the planet panel) and the stat where context makes that clear ("Moon's Health is strong by nature", "at half Health").
-   "Max Health" names the stat where a line could be read either way, as in a house gain ("+12 max Health").
-   "Full Health" means nothing has been taken.
-   "Remaining Health" is not used.
+1. **Health and Constitution.**
+   In the planet panel, 36/48 means 36 Health and 48 Constitution.
+   At full Health the two are equal.
 2. **The same words in houses.**
-   A response names the payment ("Both planets pay 12 Health") and distinguishes current Health from a gain in max Health.
+   A response distinguishes paying or regaining Health from changing Constitution.
+   Gaining Constitution adds empty capacity.
    Healing increases the strength of a planet’s Heal action.
 3. **Zero Health.**
    A planet at zero Health goes dark and cannot act until it regains Health.
 4. **Color marks the term; capitals mark names.**
    In `TermText`, every form of the Damage family takes amber and every form of the Heal family violet, in any case, so the word in prose matches the button it names.
-   Health takes gold, as does aspect in any case.
+   Health and Constitution take gold, as does aspect in any case.
    Names are capitalized, on screen and in the references: the actions ("Choose Damage or Heal", "Heal does"), the stats ("fire its Damage", "water its Healing") and Health.
    Verb forms are lowercase ("intends to damage you", "a planet heals another", "healing the Other").
 5. **Each word only in its game sense.**
@@ -108,7 +107,7 @@ As plain English it may appear in prose, as in the Venus opening, "Pleasure, whe
 The screen guides (`client/src/copy/guide.ts`) and help (`client/src/copy/help.ts`) teach in Damage, Heal and Health too.
 
 **Casing.**
-Named quantities are capitalized in prose — **Health, Fortune, Light** — the capital marking the term of art against the common noun.
+Named quantities are capitalized in prose — **Health, Constitution, Fortune, Light** — the capital marking the term of art against the common noun.
 Tension and aspects stay lowercase in flowing text.
 Display labels — table headers, stat lines, the uppercase micro-type (SELF, OTHER) — take title or upper case as chrome styling, independent of prose casing.
 
@@ -172,10 +171,15 @@ The border, the overlap, and the height budget the wheel is sized from are decid
 The player’s chart occupies the left half.
 The right column shows the coin in the house ruler’s colour, the house name and gloss, and the [scene](../writing/scenes.md).
 Below the scene, the prompt names the next step and the selected planets.
-It shows the Joy bonus when available and each occupant’s dignity adjustment for fixed Health costs.
-The options list keeps unavailable exchanges visible and disabled.
-Each option has a short response above its [terms](../../client/src/copy/exchange.ts).
-Leave is the last option.
+
+On arrival the game [draws up to two eligible responses](../mechanics/encounters.md#1-choosing-an-exchange) without replacement from the house’s six offers.
+It weights the draw by the combined dignity of the house’s unlocked occupants, including dark planets.
+
+Each response has a short line above its [terms](../../client/src/copy/exchange.ts).
+If the house’s Joy planet is unlocked and at full Health, it can open an extra [Joy response](../mechanics/encounters.md#4-joy) bearing its name.
+A response that costs more Light than the player has stays visible and disabled.
+Some responses read “No change” beneath the line.
+The screen supplies **Leave** only if neither the draw nor Joy yields a response.
 
 Light sits above **Continue** at the bottom centre (§3.7).
 Continue commits one choice.
@@ -224,19 +228,18 @@ A turn's playback runs a little over two seconds with no propagation and half a 
 The per-motion durations live in `client/src/svg/timings.ts`.
 
 **Narrative.**
-A gold planet symbol marks Fortune.
-The prompt names the planet granting [Joy](../mechanics/encounters.md#4-joy) and the recipient.
-After confirmation, affected planets flash and a planet going dark plays its combustion effect.
-House effects stay on the selected planets.
+The chart previews changes to Health and Constitution, and the planet panel shows the projected values.
+If the choice would leave every unlocked planet dark, a warning under the prompt says the run will end.
+After confirmation the terms stay visible while affected planets flash and any planet going dark plays its combustion effect.
+House effects do not travel along aspects.
 
 ### 3.5.1 The Health arc
 
 Health is drawn as an arc around each planet, at **1 point = 2°**.
-Max Health is a multiple of 12 ([mechanics.md §10](../mechanics/mechanics.md#10-health-and-recovery)).
-A full circle represents a max Health of 180, the provisional per-planet maximum for future run upgrades.
+Constitution is a multiple of 12 ([mechanics.md §10](../mechanics/mechanics.md#10-health-and-recovery)).
+A full circle represents 180 points.
 
-- The **faint track** is the planet's max Health.
-  Its length is proportional to max Health, so a resting chart shows which planets are sturdy without a number.
+- The **faint track** shows the planet’s Constitution, so a resting chart shows which planets are sturdy without a number.
 - The **bright span** is the planet's Health, what it can still absorb.
 - The **combustion end is pinned at 6 o'clock**, and tension accumulates toward it, so the bright span shortens by its free end descending into the anchor and every planet dies at the same point on the dial.
 - The **projected span** is the change the declared action would make to the boundary — amber for Damage, violet for Heal, ember when it would close the span ([style.md §5](style.md#5-color-rules)).
@@ -247,9 +250,9 @@ Absolute rather than normalized.
 A normalized arc reads as a fraction, which needs a complete-circle track to read against — and complete circles are the interaction ring's signal (§3.6).
 It also flattens the resting chart, since every undamaged planet would look identical, and the chart is the character sheet and the NFT as well as the board.
 
-**The projected span is focused only.**
+**The relational preview follows focus.**
 It appears on the planet under consideration — hovered, focused, or inspected — and nowhere else.
-A planet that cannot survive has its **whole remaining span** go ember, because the span clamps at max Health — so combustion reads as geometry rather than as a warned number, and the read is categorical (this one dies) rather than a comparison of lengths.
+A planet that cannot survive has its **whole remaining span** go ember.
 
 Rejected: the precommit's bite drawn on every live candidate at rest.
 The magnitude does not depend on which planet catches it, so the resting menu and the focused preview were the same mark answering different questions — *what each planet would absorb*, against *what happens if I send this one* — and focusing read as six threats disappearing rather than as the question narrowing.
@@ -289,17 +292,17 @@ The *offensive* read (the effect on the opponent's chart) appears while the acti
 The preview clears when neither indicates it; pointer exit preserves a preview still supplied by keyboard focus.
 Previews are exact — they model the full phase order of [mechanics.md §6](../mechanics/mechanics.md#6-direct-resolution), including preemption and the combustion propagation short-circuit (§9).
 
-In a house, choose a response and select one or two planets as directed.
-For example, III asks for the teacher first and then a student with less of the chosen stat.
-VII asks for the planet gaining Healing followed by the planet gaining Damage.
+In a house, choose a response and follow its prompt.
+A response can require zero, one or two distinct planets.
+For a lesson in III, choose the student first, then a teacher with more of the chosen stat.
 Only eligible planets invite selection.
-The prompt names the gains, and the selected response shows who pays, including adjustments for dignity and Fortune.
+The terms show who pays and who gains, with exact Health amounts once the preview is complete.
 The preview and commitment use the same resolver.
 Select the second planet again to change it, or the first to clear both.
-Leave needs no planets.
 Changing the response clears the selected planets.
 A background click or Escape cancels the choice.
-The guide follows the current step and lets the player keep interacting.
+The narrative guide highlights the responses, then any eligible planets, then Continue.
+The player can keep interacting while reading the guide.
 With the guide open, Escape closes it first.
 The choice remains editable until the player presses Continue.
 
@@ -314,13 +317,9 @@ A player who never touches it sees the plain panel; the annotations exist only w
 
 With study **off**, the panel shows only **operational numbers** — what matters this turn:
 
-- **Health** — what a planet has left ([mechanics.md §10](../mechanics/mechanics.md#10-health-and-recovery)), shown against its max Health: how much more the planet endures before it gives out.
-  The arc shows a planet's Health.
-  Max Health includes placement bonuses and gains from the run.
+- **Health** — what a planet has left ([mechanics.md §10](../mechanics/mechanics.md#10-health-and-recovery)), shown against its Constitution.
+  Constitution includes placement bonuses and gains from the run.
 - **Damage / Heal** — the planet's Damage and Healing amounts, carried by the two action buttons.
-
-Damage and Heal show their matching stat amounts directly.
-Max Health is also shown directly.
 
 With study **on**, the box **drops open downward** (its top fixed) and the action buttons clear to make room for two things:
 
@@ -329,10 +328,10 @@ With study **on**, the box **drops open downward** (its top fixed) and the actio
 - **Stat table** — rows for the four core stats, with **Base** for innate values, **Place** for placement bonuses and **Total** for the effective value.
   **Run** appears when a stat has changed during the run.
   The **Fortune** column shows temporary Damage and Healing bonuses during relational encounters.
-  Fortune uses the same 12-point steps as Damage, Healing and Health.
+  Fortune uses the same 12-point steps as Damage, Healing and Constitution.
   A gold glyph, bright rim and soft halo mark each [fortunate planet](../mechanics/mechanics.md#113-fortune) before the player chooses.
   The panel explains the benefit.
-  Dignity is **not** here — it's a house-encounter input, not a stat used during relational turns; see [mechanics.md §10](../mechanics/mechanics.md#10-health-and-recovery).
+  Dignity affects the house draw (§3.2) and has no row in the stat table.
 
 Depth scales inversely with how often a thing is needed.
 Tapping a stat name explains how the planet's nature and placement contribute to its value.
@@ -373,7 +372,7 @@ The introduction celebrates the **position, not a person**: no voice line, becau
 Previews teach the numbers (§1.1); the card holds the frame the numbers sit in.
 Copy lives in `client/src/copy/help.ts` and follows the §1.2 register and casing.
 Each screen's **guide** (`client/src/copy/guide.ts`) opens by itself the first time a Prince meets that screen, a moment after the screen is seen bare, and waits for its `?` after that.
-It walks the player through the screen: one page for each choice the screen waits on, following the player's clicks, with nothing shown where the only control is Continue or New Run.
+It follows the player’s clicks through each choice, including confirmation in a house (§3.6).
 It lasts until the player closes it or the screen changes.
 
 ### 3.7 Chrome
@@ -433,7 +432,7 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
 - Section titles ("ENCOUNTER", "MAP") on the screens themselves — the player knows where they are.
 - The wordmark "SPACE PRINCE" inside the encounter — it lives on the title screen.
 - Blockbuster game-UI flourishes, such as "+3 PERMISSION" or "Level Up!".
-  The arc around each planet is its Health, drawn in the game's own register: its track is the planet's max Health, which the game already has ([mechanics.md §10](../mechanics/mechanics.md#10-health-and-recovery)).
+  The arc around each planet shows its Health against its Constitution (§3.5.1).
   Light, which has no ceiling to fill against, is a numeral rather than any kind of bar.
 - Always-visible logs of past turns (those are dev-only).
 - Run-management affordances inside an active run.
@@ -509,7 +508,8 @@ Enter commits node entry and opens the encounter directly unless the planetary c
 The chorus draws independently from the passages for the Other’s chart ruler in a relational encounter or the Prince’s house ruler in a narrative encounter.
 Passages can repeat.
 The full passage is ready immediately, and the player can read for as long as they wish.
-Continue reveals the initialized encounter with its Fortune results and first-time guide.
+Continue reveals the encounter and its first-time guide.
+Relational encounters show Fortune results, while houses show the responses drawn for the visit (§3.2).
 Travel goes through an open map guide, which ends with the map screen; while a card is pinned the guide turns to a page on that card.
 The finished run's map remains noninteractive, without invitations to travel.
 

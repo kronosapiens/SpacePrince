@@ -30,7 +30,8 @@ Use [evaluation.md](evaluation.md) to plan a change and compare it with the same
 **Mechanics.**
 Start with [mechanics.md](mechanics/mechanics.md) for relational encounters, Fortune, recovery at the Crossing and scoring Light.
 See [state.md](mechanics/state.md) for what the game stores, derives and records as events.
-[encounters.md](mechanics/encounters.md) gives the rules of a house encounter (the places and their exchanges, each house's options, resolution) and [houses.md](mechanics/houses.md) what each house fixes and what the chart and run supply.
+[houses.md](mechanics/houses.md) explains what each house fixes and what the chart and run supply.
+[encounters.md](mechanics/encounters.md) lists the offers and explains how the game draws responses and resolves the player’s choice.
 [map.md](mechanics/map.md) is the map grammar and [chart.md](mechanics/chart.md) chart construction.
 
 **Presentation.**

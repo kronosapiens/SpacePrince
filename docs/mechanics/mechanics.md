@@ -7,7 +7,7 @@ Narrative encounters are specified in [encounters.md](encounters.md) and their r
 **Number model — the sexagesimal lattice.** The mechanics use the arithmetic of their source material: the 360° circle.
 Stat divisions in relational encounters produce whole numbers without rounding.
 Effective stats are multiples of `12` — the smallest number every aspect fraction (§9) divides — so halves, thirds, quarters, and sixths of any stat are integers.
-Max Health is a multiple of `12` (§10).
+Constitution (maximum Health) is a multiple of `12` (§10).
 Fortune uses the full circle of 360 (§11.3).
 Each 12 points of Fortune adds 2 chances in 60.
 Lattice membership is an invariant: never introduce a buff, multiplier, or knob that steps off it.
@@ -140,13 +140,13 @@ There are no crits and no hidden rolls: anything derivable before commitment is 
 Fresh randomness enters only where the game is already pausing to reveal something new, and every reveal rides a transaction the player is already waiting on:
 
 - **Map creation.** The map seed determines the [layout and encounter types](map.md#4-seeding).
-- **Encounter arrival.** The entry draw supplies the player's Fortune rolls (§11.3) alongside the house and scene or the ruler, Other and opening move.
-  Fortune uses its own stream so it leaves the other draws unchanged.
+- **Encounter arrival.** A relational encounter draws the ruler, Other and opening move, with a separate stream for the player’s Fortune rolls (§11.3).
+  A narrative encounter draws the house, then [responses](encounters.md#1-choosing-an-exchange) for the scene the Prince’s chart determines.
 - **Turn boundaries.** The transaction that resolves turn N also draws the opponent's next precommit — planet and verb (§5, §11.4).
   By the time the resolution animation finishes, the next move has landed.
   Randomness in relational encounters is not knowing what comes next — never not knowing what your committed action will do.
 
-House prices include Fortune before the player commits ([encounters.md](encounters.md)).
+The prototype uses [local seeds](state.md#randomness) for these draws.
 
 ## 8. Tension Value Model
 
@@ -183,10 +183,9 @@ Rules:
 
 ## 10. Health and recovery
 
-A planet's **max Health** is its base Resolve plus placement bonuses and gains from this run.
-The provisional maximum of 180 fills one Health arc at 2° per point.
-**Health** is max Health less tension.
-[Stored tension](state.md#stored-derived-evented) ranges from zero to max Health.
+A planet’s **Constitution** (maximum Health) is its base Resolve plus placement bonuses and gains from this run.
+**Health** is Constitution less tension.
+[Stored tension](state.md#stored-derived-evented) ranges from zero to Constitution.
 **Combustion** is the moment a planet's Health reaches zero.
 The planet is dark at zero Health and lit at any positive Health.
 
@@ -208,8 +207,9 @@ A lit planet can release one earned 12-point gain per visit for 12 Light if it s
 The last Crossing offers one release of all positive gains, including those on dark planets.
 Reset all undoes the current visit until Continue confirms it.
 
-[House training](encounters.md#3-how-an-option-resolves) increases a planet’s capacity without filling it.
-A planet occupying a house can pay more or less Health there according to its [dignity](encounters.md#5-planets-in-the-house).
+[House offers](encounters.md#3-how-an-option-resolves) can change Constitution and restore Health in the same choice.
+Changing Constitution alone leaves current Health unchanged in a house.
+The occupants’ [dignity](encounters.md#5-planets-in-the-house) affects which responses appear.
 Dignity has no effect on relational encounters.
 
 ## 11. Encounter / Map / Run Flow
@@ -232,7 +232,7 @@ Per encounter:
   The Other is then a chart whose Ascendant that planet rules (`RULERSHIP` in `client/src/game/data.ts`, `chartRuler` in `chart.ts`).
   One planet drives three surfaces: the node's colour on the map, the relational theme ([music.md](../presentation/music.md)), and the encounter's scoring rule (§12).
 - In a narrative encounter, the [ruler of the sign on the house](houses.md#2-what-the-chart-supplies) supplies the colour, chorus and music.
-- The player carries Health into each encounter and sees the Fortune results before choosing (§11.3).
+- The player carries Health into each encounter and sees the Fortune results before the first relational turn (§11.3).
   Each of the Other's planets arrives at half its maximum Health, including map bonuses.
 - Opponent planet is drawn randomly each turn from its non-combusted **fielded** planets (the roster mirrors the player's unlock tier, §11.1), at odds the ruler sets (§11.4).
   The VRF request for turn N+1 happens at turn N's resolution — the encounter arrival request covers the first — so the reveal rides a transaction already in flight (§7).
@@ -303,7 +303,7 @@ Completing a map requires surviving its last encounter, and completing a run mea
 The Tree of Life checks the whole map's [canonical pattern](map.md#canonical-reference) on completion, whatever route the player took.
 
 The game and the balance planner evaluate the same resolved actions.
-A Festival counts [Joy bonuses](encounters.md#4-joy) earned in three different houses in one run.
+A Festival requires choosing [Joy](encounters.md#4-joy) in three different houses in one run.
 The Hermit requires completing two consecutive maps without entering a house, anywhere in the same run.
 The Pacifist checks the choice of Heal even if a hard aspect deals Damage.
 The Whole Choir counts distinct planets that generated Light under the ruler's rule (§12).
@@ -314,17 +314,17 @@ The Philosopher’s Stone counts each stat grown on a planet even if the player 
 
 ### 11.3 Fortune
 
-At the start of a relational or narrative encounter, each lit, unlocked player planet has an independent chance equal to its Fortune out of 360.
+At the start of a relational encounter, each lit, unlocked player planet has an independent chance equal to its Fortune out of 360.
 Mercury starts at 96, the Moon and Jupiter at 72, the Sun at 48, and Venus, Mars and Saturn at 24.
 Air and matching sect each add 12.
 Only the player rolls, and a miss leaves the planet unchanged.
 
 The planet's symbol turns gold on a success, visible before the first choice.
-In a relational encounter the planet gains 12 Damage and 12 Healing on every turn.
-In a house it pays [12 less Health](encounters.md#5-planets-in-the-house) on fixed Health costs.
+The planet gains 12 Damage and 12 Healing on every turn of that encounter.
 The result stays the same through the encounter, including on reload.
 Leaving clears the bonus.
-The Crossing has no Fortune roll.
+Houses and The Crossing have no Fortune roll.
+Some [Joy responses](encounters.md#4-joy) raise Fortune for the rest of the run, subject to releases at The Crossing.
 
 ### 11.4 The Other's move
 

@@ -1,14 +1,12 @@
 import type { PlanetName } from "@/game/types";
 
-export { HOUSE_OFFERS as HOUSE_OPTIONS } from "./house-offers";
-
 export interface HouseDef {
   num: number;
   name: string;
   /** Short complementary gloss for UI (e.g. "illness and service"). */
   gloss: string;
   classicalName: string;
-  /** Grants the trained planet Fortune while unlocked and at full Health. */
+  /** The unlocked planet that enables Joy at full Health. */
   joy: PlanetName | null;
   theme: string;
   angular: "ASC" | "IC" | "DSC" | "MC" | null;

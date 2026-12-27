@@ -15,9 +15,9 @@ For a small edit, repeat just the relevant pass.
 
 In the Space Prince checkout, read `docs/writing/README.md` and `docs/writing/scenes.md`.
 Consult the relevant sections of `docs/writing/house-matrix.md`, `docs/writing/house-planet-matrix.md` and, as useful, `docs/research/astrology/sign-notes.md`.
-Check which offers are in use.
-The six draft offers and optional Joy are in `client/src/data/house-drafts/index.ts`.
-For live writing follow `client/src/data/house-offers.ts` and the corresponding file in `client/src/data/narrative/`.
+Read the house’s offers in `client/src/data/house-offers.ts` alongside the scene for the chosen sign in `client/src/data/narrative/house-NN.ts`.
+All twelve signs share the house’s offers.
+Check eligibility, costs and gains in `docs/mechanics/encounters.md`.
 
 Start with something people might do even if there were no choice to offer the player.
 Use the house for the human situation and one aspect of the sign’s temperament for the circumstances.
@@ -55,10 +55,16 @@ Preserve the user's chosen language through later passes.
 
 ## Write the choices
 
-Write one brief action per exchange in offer order.
+Write one brief action for each of the six ordinary responses, keyed A through F.
+The player sees up to two of them in draw order, so each needs to make sense with the opening alone.
 Let the action suggest the size of a sacrifice, who benefits, and whether they get relief now or learn something for later.
+Give even a response that leaves the chart unchanged a gesture of its own.
+The screen supplies Leave only when the visit offers no responses.
 Keep numbers and eligibility in the interface.
-For Joy, find something already in the opening that the ordinary responses overlook.
+
+Where the house offers Joy, write a separate `joy` line.
+It can appear alongside any draw when the house’s joy planet is unlocked and at full Health and the offer has eligible recipients.
+Find something already in the opening that the ordinary responses overlook.
 
 > ♄ Applaud from the darkness.
 

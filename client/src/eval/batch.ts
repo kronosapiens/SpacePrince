@@ -31,8 +31,9 @@ export const SEED_DERIVATIONS = {
   map1: "FIRST_MAP_SEED when the trial starts at lifetime count 0, else beginRun(gameSeed) draws map 1's seed with mulberry32(gameSeed)",
   maps2to7: "hashString(`${gameSeed}_map_${k}`) % 2**31",
   arrival: "hashString(`${gameSeed}_${mapSeed}_${nodeId}`); identity draws from mulberry32(hashString(`identity_${arrivalSeed}`))",
+  house: "mulberry32(hashString(`house_${gameSeed}_${mapSeed}_${nodeId}`))",
   strategy: "mulberry32(hashString(`strategy_${chartSeed}_${gameSeed}_${strategy.replace(\"relational\", \"combat\")}_${strategySeed}`))",
-  forecast: "hashString(`forecast_${chartSeed}_${gameSeed}_${strategySeed}_${map}_${nodeId}_${sample}`); arrival, ties and turns hash `${seed}_arrival|_ties|_turns`",
+  forecast: "hashString(`forecast_${chartSeed}_${gameSeed}_${strategySeed}_${map}_${nodeId}_${sample}`). Houses use this seed as gameSeed. Arrival, ties and turns hash `${seed}_arrival|_ties|_turns`.",
   bootstrap: "mulberry32(hashString(`${seed}_bootstrap`))",
 };
 

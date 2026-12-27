@@ -3,10 +3,9 @@ import type { Chart, Prince, SideState } from "@/game/types";
 import { refreshChartStats, runChart } from "@/game/chart";
 import { getEffectiveStats } from "@/game/relational";
 import { PLANETS } from "@/game/data";
-import { DRAFT_HOUSES } from "@/routes";
 
 // v8: a house encounter names one of the 144 house–sign scenes.
-const PRINCE_KEY = DRAFT_HOUSES ? "sp:prince:draft:v8" : "sp:prince:v8";
+const PRINCE_KEY = "sp:prince:v8";
 // Obsolete prototype shapes; cleared on first load (no migration).
 const LEGACY_KEYS = ["sp:profile:v1", "sp:run:v1", "sp:prince:v1", "sp:prince:v2", "sp:prince:v3", "sp:prince:v4", "sp:prince:v5", "sp:prince:v6", "sp:prince:v7"];
 
@@ -24,9 +23,7 @@ function restoreTension(saved: Chart, current: Chart, state: SideState): void {
 
 export function loadPrince(): Prince | null {
   try {
-    if (!DRAFT_HOUSES) {
-      for (const k of LEGACY_KEYS) localStorage.removeItem(k);
-    }
+    for (const k of LEGACY_KEYS) localStorage.removeItem(k);
     const raw = localStorage.getItem(PRINCE_KEY);
     if (!raw) return null;
     const prince = JSON.parse(raw) as Prince;

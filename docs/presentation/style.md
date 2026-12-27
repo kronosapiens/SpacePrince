@@ -122,7 +122,7 @@ Four rungs, a unit apart, which at the chart's render size is about 0.67px per s
 Half-unit steps were tried and draw distinctions the surface cannot express.
 
 Extra heavy has exactly one client on purpose.
-The Health arc carries more than any other single mark on the chart — a planet's max Health, what it can still absorb, and what the declared action will take from it — so it outranks even the marks that are merely under attention.
+The Health arc carries more than any other single mark on the chart — a planet’s Constitution, its current Health and the projected change — so it outranks even the marks that are merely under attention.
 A rung with one client is how the previous scale rotted, so if this one stays alone indefinitely it is worth folding back into Heavy rather than keeping a gradation nothing uses.
 
 Mixing weights inside a single drawn element is forbidden.
@@ -268,7 +268,7 @@ Three orthogonal signals share the chart and must read apart:
   It has to sit in the same value band as the amber and violet it escalates from (L\* ~60–68), never below them.
   The treatment lives on the Health arc: when the projected action would close a planet's remaining span, that span renders ember instead of the valence amber.
   A doomed planet therefore shows no bone at all — the ember covers everything it had left — where a survivor keeps bone with an amber bite at the end.
-  Colour carries this rather than length, because length cannot: the projected span clamps at max Health, so a planet that dies draws a *shorter* mark than one that survives, and "more amber is worse" reads backwards.
+  The projected loss stops at zero Health, so a planet that dies can show a *shorter* mark than one that survives.
   Ember makes the read categorical — which of these dies — instead of a comparison of two lengths at seven different clock positions.
 
 Rejected: coloring the lines by the two connected planets' own hues (primary for trine, secondary for square, a band traveling along the line).

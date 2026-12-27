@@ -5,8 +5,10 @@ This survey compares [289 FTL events](ftl.md) and [52 Slay the Spire events](sts
 “Today” and the section numbers below refer to September’s [houses](https://github.com/kronosapiens/SpacePrince/blob/c3801c1b82a3361ab9b532f647d79f05e896f952/spec/mechanics/HOUSES.md) and [encounter rules](https://github.com/kronosapiens/SpacePrince/blob/c3801c1b82a3361ab9b532f647d79f05e896f952/spec/mechanics/ENCOUNTERS.md).
 The [September 29 revision](https://github.com/kronosapiens/SpacePrince/commit/c3801c1b82a3361ab9b532f647d79f05e896f952) added recurring Necessity to the comparison.
 
-Under the [current house rules](../../mechanics/encounters.md), each house offers training and a free exit.
-There are [144 scenes](../../mechanics/encounters.md#7-scene-identity-and-selection), one per house and sign, and [Fortune](../../mechanics/mechanics.md#113-fortune) replaced Necessity.
+Under the [current house rules](../../mechanics/encounters.md), a visit draws up to two responses and may add a Joy response.
+Some visits offer no free exit.
+There are [144 scenes](../../mechanics/encounters.md#7-scene-identity-and-selection), one per house and sign.
+[Fortune](../../mechanics/mechanics.md#113-fortune) replaced Necessity, and planets now roll it only in relational encounters.
 The estimates of repetition describe the old catalogue.
 The survey compared event designs without testing player preferences.
 

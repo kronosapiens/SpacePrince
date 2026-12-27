@@ -6,7 +6,7 @@ import { PLANET_ROLE } from "@/game/data";
 import { PLANET_GLOSS, describeStat } from "@/game/glossary";
 import { TermText } from "@/components/TermText";
 import { ACTION_NAME } from "@/copy/encounter";
-import { FORTUNE_EFFECT, FORTUNE_ROLL, STAT_COLUMNS } from "@/copy/stats";
+import { FORTUNE_EFFECT, FORTUNE_ROLL, HEALTH, STAT_COLUMNS } from "@/copy/stats";
 import { PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
 import { playUISound } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
@@ -163,7 +163,7 @@ export function PlanetStatsPanel({
                 <span className="ps-epithet">{PLANET_ROLE[planet].toUpperCase()}</span>
               </span>
               <span className="ps-ratio">
-                <span className="ps-ratio-label">{STAT_LABEL.resolve}</span>
+                <span className="ps-ratio-label">{HEALTH}</span>
                 {Math.max(0, table.resolve - tension)}/{table.resolve}
                 {resolvePreview && <span className="ps-ratio-preview">→ {Math.max(0, resolvePreview.resolve - resolvePreview.tension)}/{resolvePreview.resolve}</span>}
               </span>
@@ -171,7 +171,7 @@ export function PlanetStatsPanel({
           </div>
 
           {fortunate && (
-            <div className="ps-fortune"><TermText text={FORTUNE_EFFECT[fortunate]} /></div>
+            <div className="ps-fortune"><TermText text={FORTUNE_EFFECT} /></div>
           )}
 
           {study ? (

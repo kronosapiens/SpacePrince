@@ -4,15 +4,17 @@ import { ENCOUNTERS, type Study, type StudyOptions } from "./study";
 export interface Report {
   method: number;
   options: StudyOptions;
-  draftHouses: boolean;
   revision: string;
   dirty: boolean;
   starts: Study;
   summary: ReturnType<typeof summarizeStudy>;
 }
 
-const source = (r: Report) =>
-  `${r.revision.slice(0, 8)}${r.dirty ? " (working tree)" : ""} · ${r.draftHouses ? "draft" : "live"} houses`;
+function source(r: Report) {
+  const revision = r.revision.slice(0, 8) + (r.dirty ? " (working tree)" : "");
+  // Older v10 reports could use either set of house rules at the same revision.
+  return "draftHouses" in r ? `${revision} · ${r.draftHouses ? "draft" : "fixed"} houses` : revision;
+}
 const percent = (n: number) => n.toFixed(1) + "%";
 const ratio = (n: number | null) => n === null ? "n/a" : n.toFixed(2) + "×";
 const signed = (n: number) => (n > 0 ? "+" : "") + n.toFixed(1);

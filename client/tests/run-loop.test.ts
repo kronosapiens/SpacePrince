@@ -188,10 +188,10 @@ describe("Shared run transitions", () => {
   const run = beginRun(42);
   const nodeOf = (kind: NodeContent["kind"]) =>
     Object.keys(run.map.rolledNodes).find((id) => run.map.rolledNodes[id]!.kind === kind)!;
-  const enter = (r: Run, nodeId: string, encounterIdSeed?: number, draftHouses?: boolean) =>
+  const enter = (r: Run, nodeId: string, encounterIdSeed?: number) =>
     enterNode({
       run: r, chart: prince.chart, nodeId, lifetimeRelationalEncounterCount: prince.numRelationalEncounters,
-      encounterIdSeed, draftHouses,
+      encounterIdSeed,
     });
 
   it("draws and records the Other on arrival, replaying the same seed exactly", () => {
@@ -211,7 +211,6 @@ describe("Shared run transitions", () => {
     expect(new Set(rulers).size).toBeGreaterThan(1);
     expect(run.map.rolledNodes[nodeId]).toEqual({ kind: "relational" });
     expect(enter(run, nodeId, 1)).toEqual(draws[1]);
-    expect(enter(run, nodeId, 1, true)).toEqual(draws[1]);
     expect(enter(run, nodeId)).toEqual(enter(run, nodeId));
   });
 
@@ -221,7 +220,7 @@ describe("Shared run transitions", () => {
       const draw = enter(run, nodeId, seed);
       const { house, scenarioId } = draw.encounter as NarrativeEncounter;
       expect(getScenario(scenarioId)).toMatchObject({ house, sign: houseSign(prince.chart, house) });
-      expect(draw.seenScenarioIds).toEqual([scenarioId]);
+      expect(draw.encounter).not.toHaveProperty("fortunate");
       expect(draw.map.rolledNodes).toEqual({
         ...run.map.rolledNodes,
         [nodeId]: { kind: "narrative", house },
@@ -233,38 +232,25 @@ describe("Shared run transitions", () => {
     expect(enter(run, nodeId, 1).map.rolledNodes[nodeId]).toEqual({ kind: "narrative", house: houses[1] });
   });
 
-  it("keeps the rolled house in draft play and records its example without Fortune", () => {
-    const nodeId = nodeOf("narrative");
-    const live = enter(run, nodeId, 3);
-    const { house } = live.encounter as NarrativeEncounter;
-    const draft = enter(run, nodeId, 3, true);
-    expect(draft.map).toEqual(live.map);
-    expect(draft.encounter).toMatchObject({ kind: "narrative", house, scenarioId: `draft_${house}` });
-    expect(draft.seenScenarioIds).toEqual([`draft_${house}`]);
-    expect(draft.encounter).not.toHaveProperty("fortunate");
-  });
-
-  it("rolls Fortune at both kinds of encounter for lit, unlocked player planets with their current stats", () => {
+  it("rolls Fortune on relational entry for lit, unlocked player planets with their current stats", () => {
     const chart = prince.chart;
     const base = PLANETS.map((p) => chart.planets[p].base.luck);
     expect(base).toEqual([72, 96, 24, 48, 24, 72, 24]);
-    const visit = (r: Run, nodeId: string, count: number, seed: number) =>
+    const nodeId = nodeOf("relational");
+    const visit = (r: Run, count: number, seed: number) =>
       enterNode({ run: r, chart, nodeId, lifetimeRelationalEncounterCount: count, encounterIdSeed: seed });
     // Entry 3 would favor all three. The Moon is dark and Venus is still locked.
     const wounded = structuredClone(run);
     wounded.state.Moon.tension = getEffectiveStatsFromPlacement(chart.planets.Moon).resolve;
-    for (const kind of ["relational", "narrative"] as const) {
-      const id = nodeOf(kind);
-      expect(visit(run, id, 2, 3).encounter?.fortunate).toEqual(["Moon", "Mercury", "Venus"]);
-      const entered = visit(wounded, id, 1, 3);
-      expect(entered.encounter?.fortunate).toEqual(["Mercury"]);
-      expect(runChart(chart, entered).planets.Mercury.fortunate).toBe(kind);
-    }
+    expect(visit(run, 2, 3).encounter).toMatchObject({ fortunate: ["Moon", "Mercury", "Venus"] });
+    const entered = visit(wounded, 1, 3);
+    expect(entered.encounter).toMatchObject({ fortunate: ["Mercury"] });
+    expect(runChart(chart, entered).planets.Mercury.fortunate).toBe("relational");
     // The Moon draws 74 out of 360 on this arrival. A house gain changes its result.
     const trained = structuredClone(run);
     trained.gains.Moon.luck += 12;
-    expect(visit(run, nodeOf("relational"), 0, 15).encounter?.fortunate).toEqual([]);
-    expect(visit(trained, nodeOf("relational"), 0, 15).encounter?.fortunate).toEqual(["Moon"]);
+    expect(visit(run, 0, 15).encounter).toMatchObject({ fortunate: [] });
+    expect(visit(trained, 0, 15).encounter).toMatchObject({ fortunate: ["Moon"] });
   });
 
   it("a relational encounter ends on its last turn, or on the turn its run ends, and records its outcome on the map", () => {
