@@ -6,7 +6,7 @@ import { TermText } from "@/components/TermText";
 import { PLANETS } from "@/game/data";
 import { PLANET_PRIMARY } from "@/svg/palette";
 import { PLANET_GLYPH } from "@/svg/glyphs";
-import { PRIMER_CAST, PRIMER_FRAMING } from "@/copy/primer";
+import { PRIMER_CAST, PRIMER_FRAMING } from "@/copy/gameplay";
 import type { GameLayoutContext } from "./GameLayout";
 
 export function StartScreen() {

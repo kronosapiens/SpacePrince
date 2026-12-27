@@ -4,7 +4,7 @@ import { achievementBit, type Achievement } from "@/data/achievements";
 import { InfoCard } from "./InfoCard";
 import { PrinceArtwork } from "./PrinceArtwork";
 import { MARKS } from "@/copy/achievements";
-import { MAP_COPY } from "@/copy/map";
+import { MAP_COPY } from "@/copy/gameplay";
 import { playStar } from "@/audio/engine";
 import { isOver } from "@/game/run";
 import type { Prince } from "@/game/types";

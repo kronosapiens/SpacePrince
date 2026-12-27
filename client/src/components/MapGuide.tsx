@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { NODE_R } from "@/svg/map-style";
 import { GUIDE_COPY } from "@/copy/guide";
-import { INSTRUCTION } from "@/copy/instruction";
+import { INSTRUCTION } from "@/copy/gameplay";
 import { eligibleNext, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { TermText } from "@/components/TermText";
 import { cardShape } from "@/components/chart-guide";

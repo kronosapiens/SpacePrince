@@ -1,5 +1,5 @@
 import { GUIDE_COPY } from "@/copy/guide";
-import { INSTRUCTION } from "@/copy/instruction";
+import { INSTRUCTION } from "@/copy/gameplay";
 import type { PlanetName } from "@/game/types";
 import { TermText } from "@/components/TermText";
 import { chartShape, planetAnchor, PLANET_REACH } from "@/components/chart-guide";

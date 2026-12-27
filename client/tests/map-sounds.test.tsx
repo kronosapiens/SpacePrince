@@ -3,7 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ActivePlanetTint } from "@/components/ActivePlanetTint";
 import { MapDiagram } from "@/components/MapDiagram";
-import { MAP_COPY } from "@/copy/map";
+import { MAP_COPY } from "@/copy/gameplay";
 import { GameTest } from "./game-layout";
 import { ActivePlanetProvider } from "@/state/ActivePlanetContext";
 import { loadPrince, savePrince } from "@/state/prince";

@@ -27,7 +27,7 @@ client/src/
   svg/                  Constants: palette, glyphs, viewBox geometry, stroke scale, chart/map/prince style tokens, the dev tuner
   game/                 Pure game logic: no React, no storage, no DOM
   data/                 Static reference data: houses and their options, the 144 house scenes, achievement IDs and categories
-  copy/                 Player-facing text, one file per surface (guides, help, primer, codex, openings, introductions)
+  copy/                 Player-facing text (gameplay.ts covers the primer, instructions, map, encounter openings and Crossing)
   astronomy/            astronomy-engine wrapper for casting
   audio/                Tone.js engine, themes, strike pitches, UI cues
   eval/                 Balance evaluator (see below)

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
-import { MAP_COPY } from "@/copy/map";
+import { MAP_COPY } from "@/copy/gameplay";
 import { NODE_CARD, NODE_R } from "@/svg/map-style";
 import type { PositionedNode } from "@/game/map-gen";
 

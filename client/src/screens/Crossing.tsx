@@ -6,7 +6,7 @@ import type { ProjectionChips } from "@/components/Chart";
 import { LightStack } from "@/components/LightStack";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
 import { TermText } from "@/components/TermText";
-import { CROSSING as copy } from "@/copy/crossing";
+import { CROSSING as copy } from "@/copy/gameplay";
 import { ENCOUNTER_COPY } from "@/copy/encounter";
 import { runChart } from "@/game/chart";
 import {

@@ -14,7 +14,7 @@ import { HOUSE_COIN_GLOW } from "@/svg/map-style";
 import { houseVisit, narrativeContext, type Choice, type Selection } from "@/game/narrative";
 import { isOver } from "@/game/run";
 import { ENCOUNTER_COPY } from "@/copy/encounter";
-import { INSTRUCTION } from "@/copy/instruction";
+import { INSTRUCTION } from "@/copy/gameplay";
 import { Instruction } from "@/components/Instruction";
 import { useFirstGuide } from "@/components/useFirstGuide";
 import { HOUSE_NAMES } from "@/copy/narrative";

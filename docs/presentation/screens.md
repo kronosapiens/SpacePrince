@@ -424,7 +424,7 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
   One line above the wheels between the SELF and OTHER labels states how you gain Light here, for example *Gain Light from net Healing*.
   The rule takes the ruler's colour and Light takes the gold the named terms share.
   Under it, in the corner between the wheels, the encounter's ruler ([mechanics.md §11](../mechanics/mechanics.md#11-encounter--map--run-flow)), named in the colour its node takes on the map.
-  One rule line per ruler lives in `client/src/copy/encounter-openings.ts`.
+  `ENCOUNTER_RULES` in [gameplay.ts](../../client/src/copy/gameplay.ts) holds one rule line per ruler.
   The number's meaning changes per node, so the rule is stated for the whole encounter, in every state, rather than discovered, unchanged as turns and acting planets change, from entry through resolution.
 
 **Out:**
@@ -739,7 +739,7 @@ The prototype's settings menu holds only what the local game needs — audio, th
 
 The game's explanatory copy surfaces in two places, by length:
 
-- **The framing** — the short intent-and-stakes beat: six brief paragraphs in `client/src/copy/primer.ts`.
+- **The framing** — the opening paragraphs in `PRIMER_FRAMING` in [gameplay.ts](../../client/src/copy/gameplay.ts).
   Shown **once**, at first arrival, between the Title (§9.4) and Mint (§5).
   It says what the player is (a cosmic entity travelling the universe gathering Light) and what they will do: meet others, whose planets act and whose own planets answer.
   It names Light and none of the actions or stats; Damage, Heal and Health are taught in play.

@@ -2,7 +2,7 @@ import { useMemo, useState, type CSSProperties } from "react";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
 import { houseRuler } from "@/game/chart";
 import { layoutNodes, eligibleNext, ROOT_NODE_ID, TERMINAL_NODE_ID } from "@/game/map-gen";
-import { MAP_COPY } from "@/copy/map";
+import { MAP_COPY } from "@/copy/gameplay";
 import { HouseCoin } from "@/components/HouseCoin";
 import { MapNodeCard, MapNodeCardSlot } from "@/components/MapNodeCard";
 import { NEUTRAL, PLANET_PRIMARY } from "@/svg/palette";

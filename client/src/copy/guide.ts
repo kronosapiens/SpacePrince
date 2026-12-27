@@ -1,11 +1,11 @@
 import { FORTUNE_BONUS } from "@/game/fortune";
 import type { PlanetName } from "@/game/types";
-import { CROSSING } from "./crossing";
+import { CROSSING } from "./gameplay";
 
 /** Guide copy — every player-facing word in the three guides
  *  (`RelationalGuide`, `MapGuide`, `NarrativeGuide`), gathered so the wording
  *  can be tuned in one place. Each screen's entries are keyed by the step the
- *  screen is waiting on, as `INSTRUCTION` is (`copy/instruction.ts`), and a
+ *  screen is waiting on, as `INSTRUCTION` is (`copy/gameplay.ts`), and a
  *  step's entries are the notes on its page. Layout stays in the guides: note
  *  keys, anchors, spotlights and placements are code.
  *  Register: a page motivates what is happening — who is on the screen, what

@@ -1,7 +1,7 @@
 import { Fragment, useMemo, type ReactNode } from "react";
 import { STAT_LABEL } from "@/game/relational";
 import { GUIDE_COPY } from "@/copy/guide";
-import { INSTRUCTION } from "@/copy/instruction";
+import { INSTRUCTION } from "@/copy/gameplay";
 import type { PlanetName, Polarity } from "@/game/types";
 import { planetName, TermText } from "@/components/TermText";
 import {
