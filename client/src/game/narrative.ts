@@ -43,7 +43,7 @@ export function houseVisit(run: Run, prince: Prince, context?: NarrativeContext)
     for (const [i, effect] of row.offer.planets.entries()) {
       const planet = (i === 0 ? chosen : partner)!;
       const before = run.gains[planet];
-      const capacity = (effect.constitution ?? 0) - (effect.earnedConstitutionCost ?? 0);
+      const capacity = (effect.stature ?? 0) - (effect.earnedStatureCost ?? 0);
       gains[planet] = {
         resolve: before.resolve + capacity,
         affliction: before.affliction + (effect.damage ?? 0) - (effect.damageCost ?? 0),
@@ -51,8 +51,7 @@ export function houseVisit(run: Run, prince: Prince, context?: NarrativeContext)
         luck: before.luck + (effect.fortune ?? 0),
       };
       // Move the deficit with the capacity so only payment and restoration change Health.
-      const health = remainingResolve(ctx.placements[planet], run.state[planet]);
-      const paid = effect.healthCost === "all" ? health : Math.min(health, effect.healthCost ?? 0);
+      const paid = effect.healthCost === "all" ? remainingResolve(ctx.placements[planet], run.state[planet]) : effect.healthCost ?? 0;
       state[planet] = { tension: Math.max(0, run.state[planet].tension + capacity + paid - (effect.restore ?? 0)) };
     }
 

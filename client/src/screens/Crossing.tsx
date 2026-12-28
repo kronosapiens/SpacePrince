@@ -5,8 +5,8 @@ import { BeginButton } from "@/components/BeginButton";
 import type { ProjectionChips } from "@/components/Chart";
 import { LightStack } from "@/components/LightStack";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
-import { TermText } from "@/components/TermText";
-import { CROSSING as copy, CONTINUE, STAT_LABEL } from "@/copy/interface";
+import { Amount } from "@/components/TermText";
+import { CROSSING as copy, CONTINUE } from "@/copy/interface";
 import { runChart } from "@/game/chart";
 import {
   previewCrossing, restorePrice, RELINQUISH_PRICE, RELINQUISH_STEP, RESTORE_HEALTH,
@@ -15,7 +15,7 @@ import {
 import { getEffectiveStats } from "@/game/relational";
 import { MAPS_PER_RUN } from "@/game/run";
 import type { PlanetName, Prince, Run } from "@/game/types";
-import { NEUTRAL, VALENCE_COLOR } from "@/svg/palette";
+import { LIGHT_COLOR, VALENCE_COLOR } from "@/svg/palette";
 import "@/style/crossing.css";
 
 interface CrossingProps {
@@ -39,19 +39,20 @@ export function Crossing({ prince, arrival, planets, closing = false, onContinue
   const [focus, setFocus] = useState<string | null>(null);
   const [pulse, setPulse] = useState<{ epoch: number; color: string } | null>(null);
   const release = final ? previewCrossing(prince, visit, { kind: "release" }, planets) : null;
+  const restore = !final && selected ? previewCrossing(prince, visit, { kind: "restore", target: selected }, planets) : null;
+  const restored = restore && selected ? run.state[selected].tension - restore.run.state[selected].tension : RESTORE_HEALTH;
 
   const rows = final ? [{
     key: "release", label: copy.releaseAll, next: release,
-    amount: copy.gain((release?.run.light ?? run.light) - arrival.light),
+    amount: (release?.run.light ?? run.light) - arrival.light,
   }] : [
     {
-      key: `restore-${selected}`, amount: copy.cost(restorePrice(run.mapsCompleted)),
-      label: copy.restore(RESTORE_HEALTH),
-      next: selected && previewCrossing(prince, visit, { kind: "restore", target: selected }, planets),
+      key: `restore-${selected}`, amount: -restorePrice(run.mapsCompleted),
+      label: <Amount unit="health" value={restored} />, next: restore,
     },
     ...RELEASE_ORDER.map((stat) => ({
-      key: `${selected}-${stat}`, amount: copy.gain(RELINQUISH_PRICE),
-      label: copy.releaseStat(RELINQUISH_STEP, STAT_LABEL[stat]),
+      key: `${selected}-${stat}`, amount: RELINQUISH_PRICE,
+      label: <Amount unit={stat} value={-RELINQUISH_STEP} />,
       next: selected && previewCrossing(prince, visit, { kind: "relinquish", planet: selected, stat }, planets),
     })),
   ];
@@ -83,7 +84,7 @@ export function Crossing({ prince, arrival, planets, closing = false, onContinue
   }
   function trade(next: CrossingVisit) {
     playUISound("commit");
-    setPulse({ epoch: (pulse?.epoch ?? 0) + 1, color: next.run.light > run.light ? NEUTRAL.gold : VALENCE_COLOR.Testimony });
+    setPulse({ epoch: (pulse?.epoch ?? 0) + 1, color: next.run.light > run.light ? LIGHT_COLOR : VALENCE_COLOR.Testimony });
     clearPreview();
     setVisit(next);
   }
@@ -135,12 +136,12 @@ export function Crossing({ prince, arrival, planets, closing = false, onContinue
               onPointerEnter={(e) => { playHoverSound(e); setHover(key); }} onPointerLeave={() => setHover(null)}
               onFocus={(e) => { playFocusSound(e); setHover(null); setFocus(key); }} onBlur={() => setFocus(null)}
               onClick={() => next && trade(next)}>
-              <span className="option-text"><TermText text={label} /></span>
-              <span className="crossing-price">{amount}</span>
+              <span className="option-text">{label}</span>
+              <Amount unit="light" value={amount} />
             </button>
           ))}
         </div>
-        <button type="button" className="crossing-reset" disabled={closing || run === arrival}
+        <button type="button" className="crossing-reset invite-text" disabled={closing || run === arrival}
           onPointerEnter={playHoverSound} onFocus={playFocusSound} onClick={(e) => { e.stopPropagation(); reset(); }}>
           {copy.resetAll}
         </button>

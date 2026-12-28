@@ -7,7 +7,7 @@ Narrative encounters are specified in [encounters.md](encounters.md) and their r
 **Number model — the sexagesimal lattice.** The mechanics use the arithmetic of their source material: the 360° circle.
 Stat divisions in relational encounters produce whole numbers without rounding.
 Effective stats are multiples of `12` — the smallest number every aspect fraction (§9) divides — so halves, thirds, quarters, and sixths of any stat are integers.
-Constitution (maximum Health) is a multiple of `12` (§10).
+Stature (maximum Health) is a multiple of `12` (§10).
 Fortune uses the full circle of 360 (§11.3).
 Each 12 points of Fortune adds 12 chances in 360, or 1 in 30.
 Lattice membership is an invariant: never introduce a buff, multiplier, or knob that steps off it.
@@ -183,9 +183,9 @@ Rules:
 
 ## 10. Health and recovery
 
-A planet’s **Constitution** (maximum Health) is its base Resolve plus placement bonuses and gains from this run.
-**Health** is Constitution less tension.
-[Stored tension](state.md#stored-derived-evented) ranges from zero to Constitution.
+A planet’s **Stature** (maximum Health) is its base Resolve plus placement bonuses and gains from this run.
+**Health** is Stature less tension.
+[Stored tension](state.md#stored-derived-evented) ranges from zero to Stature.
 **Combustion** is the moment a planet's Health reaches zero.
 The planet is dark at zero Health and lit at any positive Health.
 
@@ -207,8 +207,8 @@ A lit planet can release one earned 12-point gain per visit for 12 Light if it s
 The last Crossing offers one release of all positive gains, including those on dark planets.
 Reset all undoes the current visit until Continue confirms it.
 
-[House offers](encounters.md#3-how-an-option-resolves) can change Constitution and restore Health in the same choice.
-Changing Constitution alone leaves current Health unchanged in a house.
+[House offers](encounters.md#3-how-an-option-resolves) can change Stature and restore Health in the same choice.
+Changing Stature alone leaves current Health unchanged in a house.
 The occupants’ [dignity](encounters.md#5-planets-in-the-house) affects which responses appear.
 Dignity has no effect on relational encounters.
 
@@ -319,7 +319,7 @@ Mercury starts at 96, the Moon and Jupiter at 72, the Sun at 48, and Venus, Mars
 Air and matching sect each add 12.
 Only the player rolls, and a miss leaves the planet unchanged.
 
-The planet's symbol turns gold on a success, visible before the first choice.
+On a success the planet's symbol takes the color of Fortune before the first choice.
 The planet gains 12 Damage and 12 Healing on every turn of that encounter.
 The result stays the same through the encounter, including on reload.
 Leaving clears the bonus.

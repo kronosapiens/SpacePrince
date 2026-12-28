@@ -530,7 +530,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
       <LightStack
         guide="turn-bar"
         light={displayedRunLight}
-        gain={score && previewAction ? { value: score.light, color: VALENCE_COLOR[previewAction] } : null}
+        gain={score && previewAction ? score.light : null}
         pulse={animation?.lightAwarded ? { epoch: animationEpoch, color: PLANET_PRIMARY[ruler] } : null}
         above={<>
           {score?.scoresNet && score.damage > 0 && score.healing > 0 && (

@@ -2,7 +2,6 @@
   --vc: var(--moon);
   font-variant-numeric: tabular-nums;
 }
-.crossing-price { color: var(--gold); white-space: nowrap; }
 .crossing-heading svg {
   display: block;
   width: min(100%, 432px);
@@ -22,11 +21,8 @@
   justify-self: center;
   padding: 8px 16px;
   font-size: 20px;
-  text-decoration: underline;
-  text-underline-offset: .22em;
 }
 .crossing-reset:disabled { color: var(--mist); opacity: .55; cursor: default; }
-.crossing-reset:enabled:is(:hover, :focus-visible) { color: var(--gold-hi); }
 /* Keep the buttons still when a preview adds a third line to Health. */
 .crossing .ps-mobile .ps-ratio {
   min-height: 3lh;

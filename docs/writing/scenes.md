@@ -137,7 +137,7 @@ Here are all the lines for [the walk home](../../client/src/data/narrative/house
 | A | Whistle for a rest. | One planet recovers Health |
 | B | Trade calls all the way home. | A lit planet and one other recover Health |
 | C | Whistle the dogs out of their kennels. | Two dark planets recover Health |
-| D | Teach her to hold the note over the hill. | The student gains Constitution |
+| D | Teach her to hold the note over the hill. | The student gains Stature |
 | E | Teach her the call that brings a lost lamb home. | The student gains Healing |
 | F | Teach her the one that scatters the crows. | The student gains Damage |
 | `joy` | Whistle half your mother’s tune and let her finish it. | Student and teacher both gain Healing |
@@ -145,7 +145,7 @@ Here are all the lines for [the walk home](../../client/src/data/narrative/house
 Read A and D together.
 The rest brings relief now.
 Holding a note takes practice.
-Constitution makes room for Health, and the new capacity stays empty until something fills it.
+Stature makes room for Health, and the new capacity stays empty until something fills it.
 
 Try E and F in either order.
 The opening gives your sister something she wants to learn.
@@ -168,9 +168,9 @@ In [this scene](../../client/src/data/narrative/house-12.ts), suppose the player
 
 | Response | Effect |
 | --- | --- |
-| Unpack your bag. | A lit planet spends all its Health and gains 24 Constitution. |
+| Unpack your bag. | A lit planet spends all its Health and gains 24 Stature. |
 | Give your father your place on the boat. | A lit planet spends all its Health to restore up to 24 Health to a dark planet. |
-| ♄ Sit on your bag and share the sandwiches. | A lit planet gains 12 Constitution. |
+| ♄ Sit on your bag and share the sandwiches. | A lit planet gains 12 Stature. |
 
 **Let the player feel the size of the sacrifice.**
 Try replacing “the last boat before winter” with “the morning boat.”
@@ -180,7 +180,7 @@ Miss the last boat before winter and you’re staying for a season.
 **Suggest who benefits and what they gain.**
 In one response you settle in for the winter.
 In the other, your father gets to leave.
-The interface can explain the difference between gaining Constitution and restoring Health.
+The interface can explain the difference between gaining Stature and restoring Health.
 
 For a choice that costs Light, show what the Prince gives up.
 If the player draws F, “Leave your father your warmest coat” lets him stay warm at your expense.

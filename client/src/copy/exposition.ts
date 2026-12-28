@@ -23,7 +23,7 @@ export const ABOUT = {
  *  they are doing, and what the player's choice means. Say the plain thing
  *  first and attach the game's term to it second; never explain a term with
  *  another term of the game. The note on the Other's action states the
- *  amount of their move. The note on the gold symbol explains the Fortune bonus.
+ *  amount of their move. The note on the pale yellow symbol explains the Fortune bonus.
  *  A chart is a person, and each planet on it is a part of that person. An
  *  encounter's ruler sets what generates Light there; the wording never says
  *  the Other wants something.
@@ -31,10 +31,10 @@ export const ABOUT = {
  *  what a planet has left; Heal restores it; a planet that runs out of
  *  Health goes dark.
  *  Casing per screens.md §1.2: names capped — the actions Damage and Heal,
- *  the stats Damage, Healing, Constitution and Fortune, Health, Light; verb forms (damage
+ *  the stats Damage, Healing, Stature and Fortune, Health, Light; verb forms (damage
  *  you, heals, healing the Other), substances and processes lowercase in prose.
- *  TermText accents Health, Constitution, Fortune and Light, and in any case every form of
- *  damage and heal, plus aspect and aspects.
+ *  TermText marks each stat with its element and accents Health, Light,
+ *  aspects and the action verbs.
  *  A note runs two beats: the label names the thing, the body says what it is
  *  and what turns on it. A note is at most 30 words, label included
  *  (`tests/guide-copy.test.ts`).
@@ -76,7 +76,7 @@ export const GUIDE_COPY = {
       },
       choose: {
         label: "Choose a planet to respond",
-        body: `Your planet receives their action before responding. The gray arc shows Health. A planet with a gold symbol gains ${FORTUNE_BONUS} Damage and Healing.`,
+        body: `Your planet receives their action before responding. The bright arc shows Health. A pale yellow symbol means Fortune adds ${FORTUNE_BONUS} Damage and Healing.`,
       },
     },
     verb: {
@@ -99,7 +99,7 @@ export const GUIDE_COPY = {
         Venus: NET_EFFECT,
         Mars: NET_EFFECT,
         Jupiter: NET_EFFECT,
-        Saturn: "Each time one of their planets goes dark, you gain its Constitution in Light.",
+        Saturn: "Each time one of their planets goes dark, you gain its Stature in Light.",
       } satisfies Record<PlanetName, string>,
     },
   },
@@ -138,7 +138,7 @@ export const GUIDE_COPY = {
     },
     target: {
       label: "Choose a planet",
-      body: "Hover to preview the change. Constitution sets how much Health a planet can hold. Gaining Constitution alone leaves its Health unchanged.",
+      body: "Hover to preview the change. Stature sets how much Health a planet can hold. Gaining Stature alone leaves its Health unchanged.",
     },
     first: {
       label: "Choose the first planet",

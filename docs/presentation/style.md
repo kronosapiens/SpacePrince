@@ -30,10 +30,9 @@ These are not negotiable inside this document — they come from elsewhere in th
     Client-only readout chrome (e.g. the study stats panel) may embed HTML via `<foreignObject>` when a real layout engine earns its keep — tables, wrapping prose, auto-sizing.
     This is **not** for the chart art or anything that is or resembles the on-chain artifact; those stay pure SVG.
     The line is: chart/world = SVG, data readouts = HTML-in-SVG, both still inside the chart's coordinate space and palette.
-- **Planetary palette.**
-  The seven planetary palettes (§5) are the entire color universe.
-  New colors are not introduced.
-  Backgrounds, text, line work, and chrome are all derived from the palette plus a small neutral scale (§5).
+- **Planetary and elemental palette.**
+  Planets carry identity and elements distinguish the four stats (§5).
+  The interface draws from this palette, the aspect and warning colors, and a small neutral scale.
 - **One planet tints each surface.**
   The screen's ambient color is the planet that owns the surface — the encounter's ruler, the map node the player stands on (§5).
   The tint is global; the chart, map, and chrome all sit inside it.
@@ -83,7 +82,7 @@ Anything not on this list requires a deliberate exception.
   One spiral per screen, maximum.
   Used for emanation cues and rare cosmic moments.
 - **Glyph.**
-  Astrological characters for the seven planets and twelve signs.
+  Astrological characters for the seven planets and twelve signs, and SVG triangles for the elements.
   Standard Unicode in v1 (♉ ♓ ☉ ♀ etc.); authored SVG paths reserved as a later option if Unicode proves insufficient.
   Drawn once, reused everywhere.
   No alternates.
@@ -122,7 +121,7 @@ Four rungs, a unit apart, which at the chart's render size is about 0.67px per s
 Half-unit steps were tried and draw distinctions the surface cannot express.
 
 Extra heavy has exactly one client on purpose.
-The Health arc carries more than any other single mark on the chart — a planet’s Constitution, its current Health and the projected change — so it outranks even the marks that are merely under attention.
+The Health arc carries more than any other single mark on the chart — a planet’s Stature, its current Health and the projected change — so it outranks even the marks that are merely under attention.
 A rung with one client is how the previous scale rotted, so if this one stays alone indefinitely it is worth folding back into Heavy rather than keeping a gradation nothing uses.
 
 Mixing weights inside a single drawn element is forbidden.
@@ -153,8 +152,15 @@ The point: a player who holds a screenshot of the map next to a screenshot of an
 
 ### Planetary palette
 
-Each planet has a traditional color association, and these drive the visual palette dynamically based on what's happening in the game.
-The values the client uses live in `client/src/svg/palette.ts`; the swatches here are the reference.
+The planets follow the [King scale in *Liber 777*](https://github.com/kronosapiens/SpacePrince/issues/113) in spectrum order.
+Mars is scarlet, the Sun orange, Mercury yellow, Venus emerald, the Moon blue, Saturn indigo and Jupiter violet.
+`PASTEL_SOFTNESS` in [palette.ts](../../client/src/svg/palette.ts) adjusts lightness and chroma across the planets and elements.
+At 50 the seven planets use the Fresco palette, with small hue shifts across the rainbow.
+The four elements retain their original hues.
+Transitions between planets should feel like shifts in light — dawn to dusk, season to season.
+
+<details>
+<summary>Earlier planetary color studies</summary>
 
 | Planet | Colors | | |
 |--------|--------|---|---|
@@ -166,9 +172,23 @@ The values the client uses live in `client/src/svg/palette.ts`; the swatches her
 | **Jupiter** | ![](swatches/jupiter-deepblue.svg) Deep Blue `#1B3F8B` | ![](swatches/jupiter-royalpurple.svg) Royal Purple `#4B0082` | |
 | **Saturn** | ![](swatches/saturn-leadgrey.svg) Lead Grey `#6B6B6B` | ![](swatches/saturn-darkearth.svg) Dark Earth `#3B2F2F` | ![](swatches/saturn-black.svg) Black `#1A1A1A` |
 
-When Mars is in play, the world tilts red.
-When Saturn dominates, things go grey and heavy.
-Transitions between planets should feel like shifts in light — dawn to dusk, season to season.
+</details>
+
+### Elemental glyphs
+
+| Stat | Element | Triangle | Color |
+| --- | --- | --- | --- |
+| Damage | Fire | Up | Orange-scarlet |
+| Healing | Water | Down | Deep blue |
+| Fortune | Air | Up with a bar | Pale yellow |
+| Stature | Earth | Down with a bar | Olive |
+
+Each stat’s name, glyph and signed amount share its elemental color.
+[House responses](screens.md#32-narrative-layout-asymmetric) show the signed amount and glyph alone.
+
+Health uses silver `#EAF0FE` for its arc, glyph and text.
+The glyph shows a dot inside an open arc.
+Light uses pale gold `#F4D392`, the same color as the chart rings and ticks.
 
 ### Neutrals
 
@@ -178,7 +198,7 @@ The palette is supplemented by a four-step neutral scale, used for backgrounds, 
   The default canvas.
 - **Smoke:** `#2A2730` — secondary ground for layered surfaces.
 - **Bone:** `#E8E2D4` — primary text, light strokes against dark.
-- **Mist:** `#9A95A0` — secondary text, inactive elements.
+- **Mist:** `#9A95A0` — secondary text, subheadings, inactive elements.
 
 Neutrals are warm-cool balanced toward the cool side so they sit cleanly against any planetary tint.
 They never compete.
@@ -188,9 +208,10 @@ They never compete.
 - **Solid fills** are the default.
   Most marks are solid.
 - **Radial gradients** are permitted on planet halos, star glows, and the ambient screen tint, and run from a single color at the center to transparent at the edge — never from one palette color to another.
-  The halo uses the planet's primary color, turning gold for [Fortune](../mechanics/mechanics.md#113-fortune).
-  The rim, halo and glyph of a fortunate planet use the same gold as Light.
-  The pulse behind a planet taking a hit uses the valence amber or violet.
+  The halo normally uses the planet's primary color.
+  On a successful [Fortune](../mechanics/mechanics.md#113-fortune) roll, the rim, halo and glyph take the same pale yellow as Fortune's Air triangle.
+  A dark outline separates the glyph from the planet's disc.
+  The pulse behind a planet taking a hit uses the color of Fire or Water.
   NFT stars use bone for both their solid cores and fading glows ([nft.md](nft.md), "Radius and brightness").
 - **Linear gradients** are forbidden.
   They read as digital and break the painterly register.
@@ -221,10 +242,9 @@ Three orthogonal signals share the chart and must read apart:
   The whole web renders at one opacity; **stroke weight, not opacity, carries the rest→active distinction** — a line steps from Light at rest to Heavy when hovered, selected, or propagating (§3), the same weight the propagation pulse rides.
   The tension red is kept luminant rather than deep-saturated on purpose: a dark, saturated red artifacts badly under social-media video chroma subsampling, where a light red survives.
   The propagation pulse brightens that same line briefly (§7); it does not crossfade or travel planet hues.
-- **Effect polarity (Damage/Heal)** — Damage and Heal, the projected span on the Health arc, and the interaction ring use **amber** (`#E8913A`, Damage) and **violet** (`#9D86D9`, Heal), kept deliberately off the aspect red/green so the two channels never collide.
+- **Effect polarity (Damage/Heal)** — the action buttons, projected span on the Health arc and interaction ring share Fire for Damage and Water for Heal.
   The ring is **mist** until a verb is determined for its planet — the opponent's precommit, or the player's action preview — and takes the verb's colour then, the same grammar as the arc inside it.
-  Mist rather than bone because the arc is bone, and a bone ring just outside a bone arc reads as one double ring on an undamaged planet.
-  Mist separates them and puts the two neutrals where the scale already defines them: bone is state, mist is affordance.
+  Mist keeps the interaction ring distinct from the silver Health arc even at full Health.
   A dimmer ring does not weaken the invite, because the breath is what marks the tappable (§7), not the brightness.
   It does not carry the planet's own colour: the disc, the glyph and the halo already state identity three times, so the ring's hue was decoration, and spending it on the verb is what lets a precommit read at its source rather than only through its consequences on the other chart.
 
@@ -249,7 +269,7 @@ Three orthogonal signals share the chart and must read apart:
   If the corona ever proves too faint at small sizes, this is the thing to bring back.
 
   Rejected: colouring the acting planet's *halo* by verb instead.
-  Identity has to live somewhere, and recolouring the bloom takes it away at the moment the planet is most prominent — and it fails outright where the verb and the planet share a hue (Saturn with violet is 16° apart, Sun with amber 15°).
+  Recoloring the bloom obscures the acting planet's identity and does little when the planet and verb share a hue, as Mars and Damage do.
 
   **The incoming mark.**
   The same corona again, at the wheel's centre, around the magnitude arriving rather than around a planet, with no halo.
@@ -262,20 +282,13 @@ Three orthogonal signals share the chart and must read apart:
   Both ride through resolution rather than clearing at commit, and the stats panel is allowed to cover it.
 - **Combust warning** — combustion is on the table for this planet this turn.
   The same ember marks the combustion itself, in the flash and rings that play when it happens (§7).
-  A dedicated **luminant ember red** (`#FF5C33`, `COMBUST_WARNING` in `client/src/svg/palette.ts`): its own channel, kept off the valence amber (Damage in flight), the luminant aspect red (edge language), the gold chrome (structure and invitation), and Mars vermillion (identity), which weight and kind separate it from besides.
-  Luminance is the constraint here, not saturation — the opposite of the aspect red, where thin-line artifacting is what governs.
-  The mark rides the Health arc, whose whole vocabulary is *bright = still yours, dark = already spent*, so a dark ember (this was `#B03636`) reads as more spent and recedes into the track exactly where it should alarm.
-  It has to sit in the same value band as the amber and violet it escalates from (L\* ~60–68), never below them.
-  The treatment lives on the Health arc: when the projected action would close a planet's remaining span, that span renders ember instead of the valence amber.
-  A doomed planet therefore shows no bone at all — the ember covers everything it had left — where a survivor keeps bone with an amber bite at the end.
+  When the projected action would close the Health arc, its remaining span turns bright ember red (`COMBUST_WARNING`) and a dot marks the anchor at six o'clock.
+  The dot distinguishes combustion from ordinary Damage even when the two reds look alike.
   The projected loss stops at zero Health, so a planet that dies can show a *shorter* mark than one that survives.
-  Ember makes the read categorical — which of these dies — instead of a comparison of two lengths at seven different clock positions.
 
 Rejected: coloring the lines by the two connected planets' own hues (primary for trine, secondary for square, a band traveling along the line).
 It was tried and read muddy — planet hues already carry identity on the glyphs, and doubling them onto the lines blurred mood.
 Mood lives in red/green; identity stays on the glyphs.
-
-Rejected for the combust warning: amber (tried — it reads as the valence channel, and amber digits mimic the projection chip) and gold (the ground and invitation color — gold plus the breath clock already means *tappable*, and gold is the Sun).
 
 ---
 
@@ -530,7 +543,7 @@ The visual rules that pair with the felt ones in [intent.md](../intent.md).
 - **Never simulate paper, parchment, or canvas.**
   No grain, no fiber, no paper-edge effects.
   The world is a clean drawing, not a faux artifact.
-- **Never use stock symbols or icons** beyond the astrological glyphs.
+- **Never use stock symbols or icons** beyond the astrological and elemental glyphs.
   Standard Unicode astrological characters (planets, signs) are acceptable.
   No Material Icons, no Font Awesome, no decorative icon sets.
 - **Never break the layer hierarchy.**

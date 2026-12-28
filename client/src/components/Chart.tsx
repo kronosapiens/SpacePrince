@@ -25,7 +25,7 @@ import {
   SIGN_LABEL_R, TICK_INNER_R, TICK_OUTER_R,
 } from "@/svg/viewbox";
 import { PLANET_GLYPH, SIGN_GLYPH } from "@/svg/glyphs";
-import { ASPECT_COLOR, COMBUST_WARNING, NEUTRAL, PLANET_PRIMARY, PLANET_SECONDARY, VALENCE_COLOR } from "@/svg/palette";
+import { ASPECT_COLOR, COMBUST_WARNING, FORTUNE_COLOR, HEALTH_COLOR, NEUTRAL, PLANET_PRIMARY, PLANET_SECONDARY, VALENCE_COLOR } from "@/svg/palette";
 import { CHART_STYLE } from "@/svg/chart-style";
 import { hexagramPoints } from "@/svg/geometry";
 import { timings } from "@/svg/timings";
@@ -165,9 +165,7 @@ export interface ChartProps {
   activePropagationKeys?: ReadonlySet<string>;
   /** One-shot glow pulse for the action planet (player or opponent) on direct hit. */
   actionPulsePlanet?: PlanetName | null;
-  /** Planets that took a hit this beat, mapped to the polarity received.
-   *  Drives the glyph's in-place valence bloom (heal = testimony/violet,
-   *  harm = affliction/amber). */
+  /** Each affected planet blooms in the color of the effect it received. */
   effectPlanets?: ReadonlyMap<PlanetName, Polarity>;
   /** Planets combusting this beat — the glyph desaturates, ember rings and a
    *  flash spread from it, and the wheel shakes. */
@@ -325,10 +323,7 @@ export function Chart(props: ChartProps) {
                          hoveredPlanet === a.from || hoveredPlanet === a.to ||
                          selectedPlanet === a.from || selectedPlanet === a.to ||
                          partnerPlanet === a.from || partnerPlanet === a.to;
-        // Two orthogonal signals: aspect mood (harmony/tension) and effect
-        // polarity (heal/harm). Aspects use the red/green of astrological
-        // convention; polarity uses amber/violet — different hue families, so
-        // the two channels don't fight.
+        // Aspect lines keep their harmony or tension color as effects travel.
         const isHarmony =
           a.aspect === "Trine" || a.aspect === "Sextile" || a.aspect === "Conjunction";
         const stroke = isHarmony ? ASPECT_COLOR.harmony : ASPECT_COLOR.tension;
@@ -432,7 +427,7 @@ export function Chart(props: ChartProps) {
           );
         })}
         {[...PLANETS, "Fortune" as const].map((p) => {
-          const c = p === "Fortune" ? NEUTRAL.gold : PLANET_PRIMARY[p];
+          const c = p === "Fortune" ? FORTUNE_COLOR : PLANET_PRIMARY[p];
           return (
             <radialGradient key={`h-${p}`} id={`v2-halo-${p}`}>
               <stop offset="0%" stopColor={c} stopOpacity={CHART_STYLE.glow.halo.core} />
@@ -634,13 +629,13 @@ function PlanetGlyph({
 
   const fill = combusted ? NEUTRAL.char : c;
   const fillOpacity = combusted ? CHART_STYLE.planet.discCombustedOpacity : CHART_STYLE.planet.discOpacity;
-  const rim = fortunate ? NEUTRAL.gold : PLANET_SECONDARY[point.planet];
+  const rim = fortunate ? FORTUNE_COLOR : PLANET_SECONDARY[point.planet];
   const halo = `url(#v2-halo-${fortunate ? "Fortune" : point.planet})`;
   const { glow, glowOpacity } = CHART_STYLE.fortune;
   const rimGlow = fortunate && tuning.showGlow
     ? `drop-shadow(0 0 ${glow}px color-mix(in srgb, ${rim} ${glowOpacity * 100}%, transparent))`
     : undefined;
-  const glyphFill = fortunate ? NEUTRAL.gold : combusted ? NEUTRAL.mist : deepShade(c);
+  const glyphFill = fortunate ? FORTUNE_COLOR : combusted ? NEUTRAL.mist : deepShade(c);
 
   // Outer wrapper carries the optional action-glow pulse. The desaturation
   // envelope (.anim-combust) lives on the inner glyph wrapper so the burst /
@@ -651,19 +646,8 @@ function PlanetGlyph({
 
   const ringShown = active || selected || ((invite || focused) && interactive);
   const ringSteady = active || selected || hovered || focused;
-  // Neutral at rest, the verb once one is determined — the same grammar as the
-  // Resolve arc inside it. The ring used to restate the planet's own colour,
-  // which the disc, the glyph and the halo already carry three times over, so
-  // the hue was decoration; spending it on the verb is what lets a precommit
-  // read at its source rather than only through its consequences on the other
-  // chart.
-  //
-  // Mist, not bone: the arc is bone, and a bone ring six units outside it was
-  // perceptually the same colour (ΔE 0). Mist separates them (ΔE 31) and matches
-  // what the neutral scale is for — bone is state, mist is affordance. Testify
-  // is the pair this costs (ΔE 61 → 41, still far past the threshold where two
-  // colours read apart); afflict slightly gains. The ring stays legible as an
-  // invite because the breath marks the tappable, not the brightness.
+  // Mist keeps the interaction ring distinct from the brighter Health arc
+  // just inside it. Once a verb is known, the ring shows its colour.
   const indicatedVerb = active || selected ? ringVerb : null;
   const ringColor = indicatedVerb ? VALENCE_COLOR[indicatedVerb] : NEUTRAL.mist;
 
@@ -759,6 +743,9 @@ function PlanetGlyph({
         <text textAnchor="middle" dominantBaseline="central"
           fontSize={Math.round(r * CHART_STYLE.planet.symbolRatio)}
           fill={glyphFill}
+          stroke={fortunate ? NEUTRAL.void : undefined}
+          strokeWidth={CHART_STYLE.fortune.glyphStroke}
+          paintOrder="stroke fill"
           fontFamily="'Cormorant Garamond', 'Noto Sans Symbols 2', 'Apple Symbols', serif"
           fontWeight={600}
           style={{ pointerEvents: "none", userSelect: "none" }}>
@@ -836,13 +823,9 @@ function PlanetArc({
   // The projected span runs between the current boundary and where the blow
   // would put it — one segment either way, since testimony just moves it back.
   //
-  // A blow that closes the span turns ember instead of amber. Length cannot
-  // carry this: the span clamps at Resolve, so a planet that dies shows a
-  // *shorter* mark than one that survives, and "more amber is worse" reads
-  // exactly backwards. Colour makes it categorical — which of these dies —
-  // rather than a comparison of two lengths. The predicate is `wouldCombust`
-  // itself, not a second reading of the same arithmetic.
-  let diff: { from: number; to: number; color: string } | null = null;
+  // A fatal hit can have a shorter span than a survivable one. Mark the
+  // anchor as well so the warning is distinct even when Fire looks like ember.
+  let diff: { from: number; to: number; color: string; fatal: boolean } | null = null;
   if (projection) {
     const harm = projection.polarity !== "Testimony";
     const signed = harm ? Math.abs(projection.delta) : -Math.abs(projection.delta);
@@ -856,6 +839,7 @@ function PlanetArc({
       diff = {
         from: Math.min(spent, projected),
         to: Math.max(spent, projected),
+        fatal,
         color: fatal ? COMBUST_WARNING
           : losingCapacity ? VALENCE_COLOR.Affliction
           : VALENCE_COLOR.Testimony,
@@ -863,14 +847,15 @@ function PlanetArc({
     }
   }
 
+  const warning = diff?.fatal && polar(0, 0, r, RESOLVE_ARC_ANCHOR_DEG);
   return (
     <g data-guide={guideId} transform={`translate(${point.cx}, ${point.cy})`} style={{ pointerEvents: "none" }}>
-      {/* The faint track follows projected Constitution in either direction. */}
+      {/* The faint track follows projected Stature in either direction. */}
       <ArcStroke r={r} from={at(resolve - finalResolve)} to={at(resolve)}
         stroke={NEUTRAL.bone} opacity={CHART_STYLE.resolveArc.trackOpacity} width={stroke} />
       {spent < resolve && (
         <ArcStroke r={r} from={at(spent)} to={at(resolve)}
-          stroke={NEUTRAL.bone} opacity={CHART_STYLE.resolveArc.remainingOpacity} width={stroke} />
+          stroke={HEALTH_COLOR} opacity={CHART_STYLE.resolveArc.remainingOpacity} width={stroke} />
       )}
       {diff && (
         // `color` feeds the class's currentColor drop-shadow, so the glow
@@ -885,6 +870,9 @@ function PlanetArc({
           <ArcStroke r={r} from={at(diff.from)} to={at(diff.to)}
             stroke={diff.color} opacity={CHART_STYLE.resolveArc.diffOpacity}
             width={CHART_STYLE.resolveArc.diffStroke} />
+          {warning && (
+            <circle cx={warning.x} cy={warning.y} r={CHART_STYLE.resolveArc.diffStroke} fill="currentColor" />
+          )}
         </g>
       )}
     </g>

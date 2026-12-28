@@ -159,7 +159,7 @@ describe("settings menu", () => {
     expect(get(".achievement-modal .earned").textContent).toContain("Kabbalistic tree");
     click(".achievement-modal .info-card-close");
     clickMark("The Philosopher’s Stone");
-    expect(get(".achievement-progress").textContent).toContain("Mercury · Damage, Constitution");
+    expect(get(".achievement-progress").textContent).toContain("Mercury · Damage, Stature");
   });
 
   it("opens the codex without a Prince and follows index and related-term links", () => {

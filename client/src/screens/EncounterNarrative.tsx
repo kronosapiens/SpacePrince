@@ -1,7 +1,7 @@
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BeginButton } from "@/components/BeginButton";
 import { LightStack } from "@/components/LightStack";
-import { TermText } from "@/components/TermText";
+import { Amount, TermText } from "@/components/TermText";
 import type { ProjectionChips } from "@/components/Chart";
 import type { PlanetStatsEffect } from "@/components/PlanetStatsPanel";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
@@ -34,10 +34,6 @@ import type {
 } from "@/game/types";
 
 const ROMAN = ["i", "ii", "iii"];
-const EFFECT_COLORS = {
-  ...VALENCE_COLOR,
-  Light: "var(--gold)",
-};
 
 interface NarrativeScreenProps {
   run: Run;
@@ -339,9 +335,9 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
                   <span className="option-text">
                     {o.id === "leave" ? EXCHANGE.leave : lines[o.id]}
                     <span className="option-aside" data-guide={`option-aside-${i + 1}`}>
-                      {parts.map((part, index) => part.kind
-                        ? <span key={index} style={{ color: EFFECT_COLORS[part.kind] }}>{part.text}</span>
-                        : <TermText key={index} text={part.text} />)}
+                      {parts.map((part, index) => typeof part === "string"
+                        ? <TermText key={index} text={part} />
+                        : <Amount key={index} {...part} />)}
                     </span>
                   </span>
                 </button>

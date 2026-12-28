@@ -102,11 +102,13 @@ describe("encounter interactions", () => {
     const { testimony: healing, affliction: damage } = getEffectiveStats(prince.chart, "Moon");
     const mark = get(moon).closest('[role="button"]')!;
     expect(mark.getAttribute("aria-description")).toContain("Fortune");
-    expect(get(moon).getAttribute("stroke")).toBe(NEUTRAL.gold);
-    expect(mark.querySelector("text")?.getAttribute("fill")).toBe(NEUTRAL.gold);
     expect(container.querySelectorAll("g[aria-description]")).toHaveLength(1);
     click(moon);
     expect(get(".ps-fortune").textContent).toBe(mark.getAttribute("aria-description"));
+    const fortune = get('.ps-fortune [title="Fortune"] svg').getAttribute("stroke");
+    expect(get(moon).getAttribute("stroke")).toBe(fortune);
+    expect(mark.querySelector("text")?.getAttribute("fill")).toBe(fortune);
+    expect(get("#v2-halo-Fortune stop").getAttribute("stop-color")).toBe(fortune);
     expect(get(testimony).textContent).toBe(`Heal ${healing + 24 + 12}`);
     expect(get(affliction).textContent).toBe(`Damage ${damage + 12}`);
     click('[aria-label="Study Moon"]');
@@ -209,7 +211,8 @@ describe("encounter interactions", () => {
     expect(container.querySelector(".ps-card")).toBeNull();
 
     focus(moon);
-    expect(container.querySelector('[data-guide="arc-self-moon"] .arc-diff')).not.toBeNull();
+    const loss = get('[data-guide="arc-self-moon"] .arc-diff');
+    expect(loss.querySelector("circle")).toBeNull();
     expect(get('[data-guide="chart-self"] .ps-name').textContent).toContain("MOON");
     hover(mars);
     expect(get('[data-guide="chart-self"] .ps-name').textContent).toContain("MARS");
@@ -266,6 +269,7 @@ describe("encounter interactions", () => {
     click(moon);
     focus(testimony);
     expect(get(testimony).classList.contains("is-previewed")).toBe(true);
+    expect(container.querySelector('[data-guide="arc-self-moon"] .arc-diff circle')).not.toBeNull();
     expect(container.querySelector(otherIncoming)).toBeNull();
   });
 

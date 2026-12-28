@@ -114,7 +114,7 @@
 /* Receive-pulse — in-place valence glow when a planet takes testimony (heal)
    or affliction (harm). Opacity bloom with only a hint of scale, so it reads
    apart from the outward ring burst of combust. Color comes from the
-   gradient fill (amber/violet); this only animates the bloom in and out. */
+   gradient fill (Fire/Water). This only animates the bloom in and out. */
 @keyframes effect-bloom {
   0%   { opacity: 0;   transform: scale(0.9); }
   35%  { opacity: 0.8; transform: scale(1.05); }
@@ -149,9 +149,8 @@
   100% { opacity: 0;    transform: translate(-50%, -50%) scale(1.7); }
 }
 @keyframes light-pop {
-  0%   { transform: scale(1);    color: var(--gold); }
+  0%, 100% { transform: scale(1); }
   35%  { transform: scale(1.22); color: var(--flash-color); }
-  100% { transform: scale(1);    color: var(--gold); }
 }
 
 .anim-combust {
@@ -242,12 +241,15 @@
 }
 
 /* Text uses the planets' shared glow and clock without dimming the characters. */
-.invite-text {
+.invite-text:not(:disabled) {
   text-shadow: 0 0 var(--invite-glow-blur)
     color-mix(in srgb, currentColor calc(100% * var(--invite-glow-opacity)), transparent);
 }
-.invite-text:is(:hover, :focus-visible) {
-  --invite-glow-opacity: 1;
+/* Secondary text controls share the steady glow without pulsing at rest. */
+:is(.invite-text, .settings-menu-button, .settings-toggle, .codex-index-term,
+    .codex-see-term, .about-credits, .credits a, .title-second, .index-link,
+    .token-controls button):not(:disabled):is(:hover, :focus-visible) {
+  text-shadow: 0 0 var(--invite-glow-blur) currentColor;
 }
 
 /* The drop-shadow glow lives on the base ring class so it persists when the

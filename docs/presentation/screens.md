@@ -64,7 +64,7 @@ Generated other-charts are named `Other N`, never `Adversary`.
 **Encounter** is the shared unit, with two types: **relational** and **narrative**.
 "Adversary" and "opponent" are internal names for the other chart (`mechanics.md`, code identifiers, this spec's internals).
 They do not reach player prose: not the openings, the scenes, the primer, the help, or labels and summaries.
-The four stats are **Damage, Healing, Constitution, and Fortune**.
+The four stats are **Damage, Healing, Stature, and Fortune**.
 
 **One plain word per term.**
 
@@ -74,23 +74,23 @@ The four stats are **Damage, Healing, Constitution, and Fortune**.
 | **Heal** | the action that restores Health |
 | **Healing** | the stat behind Heal |
 | **Health** | what a planet has left |
-| **Constitution** | a planet’s maximum Health |
+| **Stature** | a planet’s maximum Health |
 
 Damage and Heal are word families: damage, damages, damaged, damaging; heal, heals, healed, healing.
 The action and its stat share a family rather than one exact word.
 
-1. **Health and Constitution.**
-   In the planet panel, 36/48 means 36 Health and 48 Constitution.
+1. **Health and Stature.**
+   In the planet panel, 36/48 means 36 Health and 48 Stature.
    At full Health the two are equal.
 2. **The same words in houses.**
-   A response distinguishes paying or regaining Health from changing Constitution.
-   Gaining Constitution adds empty capacity.
+   A response distinguishes paying or regaining Health from changing Stature.
+   Gaining Stature adds empty capacity.
    Healing increases the strength of a planet’s Heal action.
 3. **Zero Health.**
    A planet at zero Health goes dark and cannot act until it regains Health.
-4. **Color marks the term; capitals mark names.**
-   In `TermText`, every form of the Damage family takes amber and every form of the Heal family violet, in any case, so the word in prose matches the button it names.
-   Health and Constitution take gold, as does aspect in any case.
+4. **Glyphs mark stats and capitals mark names.**
+   In `TermText`, Damage, Healing, Stature and Fortune carry their [elemental glyphs](style.md#elemental-glyphs).
+   Other forms of damage and heal take their action button's color.
    Names are capitalized, on screen and in the references: the actions ("Choose Damage or Heal", "Heal does"), the stats ("fire its Damage", "water its Healing") and Health.
    Verb forms are lowercase ("intends to damage you", "a planet heals another", "healing the Other").
 5. **Each word only in its game sense.**
@@ -107,12 +107,13 @@ As plain English it may appear in prose, as in the Venus opening, "Pleasure, whe
 The [screen guides and chart help](../../client/src/copy/exposition.ts) also use Damage, Heal and Health.
 
 **Casing.**
-Named quantities are capitalized in prose — **Health, Constitution, Fortune, Light** — the capital marking the term of art against the common noun.
+Named quantities are capitalized in prose — **Health, Stature, Fortune, Light** — the capital marking the term of art against the common noun.
 Tension and aspects stay lowercase in flowing text.
 Display labels — table headers, stat lines, the uppercase micro-type (SELF, OTHER) — take title or upper case as chrome styling, independent of prose casing.
 
-On player surfaces the named terms render in **gold** (`--gold`) — accent color replaces bold, the game-vernacular form of emphasis, and gold is already the attention color (selection rings, card titles, the chart ring).
-Gold marks terms of art only, never free emphasis; the wrapping is mechanical (`TermText`), keyed off the forms above, so copy stays plain strings.
+`TermText` supplies the glyphs and colors, so copy stays plain text.
+Health appears in silver and Light in pale gold.
+The word “aspect” takes the surrounding text color.
 
 ---
 
@@ -176,6 +177,7 @@ On arrival the game [draws up to two eligible responses](../mechanics/encounters
 It weights the draw by the combined dignity of the house’s unlocked occupants, including dark planets.
 
 Each response has a short line above its [terms](../../client/src/copy/exchanges.ts).
+Stat and Health changes show the signed amount and glyph in the same color, with the name available on hover and to screen readers.
 If the house’s Joy planet is unlocked and at full Health, it can open an extra [Joy response](../mechanics/encounters.md#4-joy) bearing its name.
 A response that costs more Light than the player has stays visible and disabled.
 Some responses read “No change” beneath the line.
@@ -228,7 +230,7 @@ A turn's playback runs a little over two seconds with no propagation and half a 
 The per-motion durations live in `client/src/svg/timings.ts`.
 
 **Narrative.**
-The chart previews changes to Health and Constitution, and the planet panel shows the projected values.
+The chart previews changes to Health and Stature, and the planet panel shows the projected values.
 If the choice would leave every unlocked planet dark, a warning under the prompt says the run will end.
 After confirmation the terms stay visible while affected planets flash and any planet going dark plays its combustion effect.
 House effects do not travel along aspects.
@@ -236,13 +238,14 @@ House effects do not travel along aspects.
 ### 3.5.1 The Health arc
 
 Health is drawn as an arc around each planet, at **1 point = 2°**.
-Constitution is a multiple of 12 ([mechanics.md §10](../mechanics/mechanics.md#10-health-and-recovery)).
+Stature is a multiple of 12 ([mechanics.md §10](../mechanics/mechanics.md#10-health-and-recovery)).
 A full circle represents 180 points.
 
-- The **faint track** shows the planet’s Constitution, so a resting chart shows which planets are sturdy without a number.
-- The **bright span** is the planet's Health, what it can still absorb.
+- The **faint track** shows the planet’s Stature, so a resting chart shows which planets are sturdy without a number.
+- The **silver span** is the planet's Health, what it can still absorb.
 - The **combustion end is pinned at 6 o'clock**, and tension accumulates toward it, so the bright span shortens by its free end descending into the anchor and every planet dies at the same point on the dial.
-- The **projected span** is the change the declared action would make to the boundary — amber for Damage, violet for Heal, ember when it would close the span ([style.md §5](style.md#5-color-rules)).
+- The **projected span** shows the change the declared action would make to the boundary — Fire for Damage and Water for Heal.
+  A span that would close turns ember with a dot at the anchor ([style.md §5](style.md#5-color-rules)).
 - A **combusted planet drops the arc.**
   All that is left of it is the spent track, which gauges a capacity the planet no longer has; the dimmed disc and glyph already say it is out.
 
@@ -296,7 +299,8 @@ In a house, choose a response and follow its prompt.
 A response can require zero, one or two distinct planets.
 For a lesson in III, choose the student first, then a teacher with more of the chosen stat.
 Only eligible planets invite selection.
-The terms show who pays and who gains, with exact Health amounts once the preview is complete.
+The terms show who pays and who gains, with fixed costs visible before selection.
+The completed preview gives the exact Health restored or sacrificed.
 The preview and commitment use the same resolver.
 Select the second planet again to change it, or the first to clear both.
 Changing the response clears the selected planets.
@@ -311,14 +315,14 @@ The choice remains editable until the player presses Continue.
 A newcomer with no astrology cannot form intent — choosing which planet to send presumes knowing what a planet connotes.
 Study annotations are the opt-in foothold that closes this gap without imposing instruction on a fluent player (see [intent.md](../intent.md), "offer a foothold; never force a lesson").
 
-A small **"i" in the top-right of the inspect panel** (`PlanetStatsPanel`) toggles study annotation.
+The planet's name and disclosure triangle in the inspect panel (`PlanetStatsPanel`) toggle study annotation.
 The toggle is **sticky** across inspections and **commit-safe** — entering study mode never previews, advances, or commits a turn.
 A player who never touches it sees the plain panel; the annotations exist only while study mode is on, so a fluent player carries no extra text.
 
 With study **off**, the panel shows only **operational numbers** — what matters this turn:
 
-- **Health** — what a planet has left ([mechanics.md §10](../mechanics/mechanics.md#10-health-and-recovery)), shown against its Constitution.
-  Constitution includes placement bonuses and gains from the run.
+- **Health** — what a planet has left ([mechanics.md §10](../mechanics/mechanics.md#10-health-and-recovery)), shown against its Stature.
+  Stature includes placement bonuses and gains from the run.
 - **Damage / Heal** — the planet's Damage and Healing amounts, carried by the two action buttons.
 
 With study **on**, the box **drops open downward** (its top fixed) and the action buttons clear to make room for two things:
@@ -326,10 +330,11 @@ With study **on**, the box **drops open downward** (its top fixed) and the actio
 - **Symbolic gloss** — one evocative line naming what the planet is *about* (e.g. *"Mars — the drive to act, to cut, to assert"*), drawn from the planetary archetypes ([planets.md](../writing/planets.md)); it names the symbol plainly.
   The [planet descriptions](../../client/src/copy/exposition.ts) are written individually.
 - **Stat table** — rows for the four core stats, with **Base** for innate values, **Place** for placement bonuses and **Total** for the effective value.
+  Each stat keeps its glyph when selected, with an underline marking the open row.
   **Run** appears when a stat has changed during the run.
   The **Fortune** column shows temporary Damage and Healing bonuses during relational encounters.
-  Fortune uses the same 12-point steps as Damage, Healing and Constitution.
-  A gold glyph, bright rim and soft halo mark each [fortunate planet](../mechanics/mechanics.md#113-fortune) before the player chooses.
+  Fortune uses the same 12-point steps as Damage, Healing and Stature.
+  A glyph, bright rim and soft halo in the color of Air mark each [fortunate planet](../mechanics/mechanics.md#113-fortune) before the player chooses.
   The panel explains the benefit.
   Dignity affects the house draw (§3.2) and has no row in the stat table.
 
@@ -392,7 +397,8 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
   Light has no upper bound anywhere in the design, so it cannot be drawn as a fraction of anything without inventing one — and that would be the first dishonest number in the game.
   A numeral invents nothing: it has no denominator to imply and nothing to decode.
   It reads the same on every screen: centred at the bottom of the encounter, the house screen and the map, at one height, with the button row below it.
-  While a verb is indicated for a previewed planet, the numeral carries the projected gain for that move in the verb's colour, computed by the same function that will award it — verb-dependent information, so it appears only once a verb is indicated (§3.6), and it shows `+0` plainly on a node the planet cannot score on.
+  Once the player indicates an action (§3.6), the projected gain appears beside the total in the same pale gold.
+  The function that awards Light also computes the preview, including `+0` when the planet cannot score.
   When Damage and Healing offset each other, the preview shows both totals on the Other above the turn dots.
   This breakdown appears only when the acting planet can earn Light from the net change.
   Once the last effect lands on the Other, a positive award updates the total once and pulses in the ruler's colour.
@@ -421,8 +427,8 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
   It shows on each run's first map only, and is absent while nothing waits on the player or the guide is open.
   Playtesters still found the game confusing with the invite rings alone, so the step is named outright.
 - **The rule and the ruler.**
-  One line above the wheels between the SELF and OTHER labels states how you gain Light here, for example *Gain Light from net Healing*.
-  The rule takes the ruler's colour and Light takes the gold the named terms share.
+  One line above the wheels between the SELF and OTHER labels states how you gain Light here, for example *Gain Light from healing the other*.
+  The rule takes the ruler's colour and Light appears in pale gold.
   Under it, in the corner between the wheels, the encounter's ruler ([mechanics.md §11](../mechanics/mechanics.md#11-encounter--map--run-flow)), named in the colour its node takes on the map.
   `ENCOUNTER_RULES` in [interface.ts](../../client/src/copy/interface.ts) holds one rule line per ruler.
   The number's meaning changes per node, so the rule is stated for the whole encounter, in every state, rather than discovered, unchanged as turns and acting planets change, from entry through resolution.
@@ -432,7 +438,7 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
 - Section titles ("ENCOUNTER", "MAP") on the screens themselves — the player knows where they are.
 - The wordmark "SPACE PRINCE" inside the encounter — it lives on the title screen.
 - Blockbuster game-UI flourishes, such as "+3 PERMISSION" or "Level Up!".
-  The arc around each planet shows its Health against its Constitution (§3.5.1).
+  The arc around each planet shows its Health against its Stature (§3.5.1).
   Light, which has no ceiling to fill against, is a numeral rather than any kind of bar.
 - Always-visible logs of past turns (those are dev-only).
 - Run-management affordances inside an active run.
@@ -463,11 +469,12 @@ Renders the Sephirot-pattern node graph from [map.md](../mechanics/map.md) again
 
 - **The diagram** sits beside the player's chart, with the breathing room [style.md §10](style.md#10-the-maps-visual-treatment) asks for, and a Roman numeral naming which map of the run this is.
 - **The chart** stays inspectable at full size, with Health on each arc and planets at zero dimmed (§3.5.1).
-  It carries the same Health across a map crossing with no recovery animation.
+  Health carries over between maps, including any recovery bought at [The Crossing](../mechanics/mechanics.md#10-health-and-recovery).
 - **Unlock moments** land here as an interstitial: surfacing back from an encounter that crossed a Macrobian threshold (cumulative relational encounters 1, 2, 4, 8, 16, 32 — per [mechanics.md §11.1](../mechanics/mechanics.md#111-planet-unlock-schedule)) presents the new planet's introduction in the info card (§3.6.2); on dismissal the planet stands unghosted in its computed sign on the chart.
 - **Light** stands at the bottom centre, where it stands on every screen (§3.7).
-- **Continue** appears in the row below Light once a map other than the seventh is finished.
-  The finished map stays until the player activates it; then the map fades out while the chart stays, and the next map fades in.
+- **The Crossing** replaces the diagram at the end of each map.
+  A restore shows the Health the selected planet will regain alongside the full Light price.
+  **Continue** below Light confirms the trades and advances to the next map or ends the run after map VII.
 - **New Run** appears in that row once the run is over and its star's card has closed (§6).
 
 ### 4.2 Nodes

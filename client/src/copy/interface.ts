@@ -79,7 +79,6 @@ export const INSTRUCTION = {
 } as const;
 
 export const HEALTH = "Health";
-export const FORTUNE_EFFECT = `Fortune · +${FORTUNE_BONUS} Damage and Healing`;
 
 export const CHART_COPY = {
   label: (name: string, other: boolean) => `${name} natal chart${other ? " (other)" : ""}`,
@@ -96,13 +95,28 @@ export const SIGN_LABELS: Record<SignName, string> = {
   Sagittarius: "SAG", Capricorn: "CAP", Aquarius: "AQU", Pisces: "PIS",
 };
 
-/** Constitution is maximum Health. */
+/** Stature is maximum Health. */
 export const STAT_LABEL: Record<keyof PlanetStats, string> = {
   affliction: "Damage",
   testimony: "Healing",
-  resolve: "Constitution",
+  resolve: "Stature",
   luck: "Fortune",
 };
+
+export const UNIT_LABEL = { ...STAT_LABEL, health: HEALTH, light: "Light" } as const;
+export type Change = { unit: keyof typeof UNIT_LABEL; value: number | "all" };
+
+export function signedValue(value: Change["value"]): string {
+  if (value === "all") return "−all";
+  return value < 0 ? `−${-value}` : `+${value}`;
+}
+
+export const FORTUNE_CHANGES = [
+  { unit: "affliction", value: FORTUNE_BONUS },
+  { unit: "testimony", value: FORTUNE_BONUS },
+] as const;
+export const FORTUNE_EFFECT = `${STAT_LABEL.luck} · ` + FORTUNE_CHANGES
+  .map(({ unit, value }) => `${signedValue(value)} ${STAT_LABEL[unit]}`).join(" ");
 
 /** Column headers of the study drop-down's stat table (PlanetStatsPanel).
  *  The gains column appears only once the run has changed one of the planet's stats. */
@@ -136,14 +150,14 @@ export const MOVE_AMOUNT_LEAD = "for";
 
 /** The line over the ruler's name: how Light is generated under that ruler
  *  (`RULER_RULES` in `game/score.ts`). `lead` reads in the neutral colour,
- *  with Light in the gold of a named term, and `rule` in the ruler's. */
+ *  with Light in pale gold and `rule` in the ruler's colour. */
 export const ENCOUNTER_RULES: Record<PlanetName, { lead: string; rule: string }> = {
   Moon:    { lead: "Gain Light through", rule: "your least healthy planet" },
-  Mercury: { lead: "Gain Light through", rule: "effects opposing their move" },
+  Mercury: { lead: "Gain Light through", rule: "effects opposite the other" },
   Venus:   { lead: "Gain Light from",    rule: "healing the other" },
   Sun:     { lead: "Gain Light through", rule: "your healthiest planet" },
   Mars:    { lead: "Gain Light from",    rule: "damaging the other" },
-  Jupiter: { lead: "Gain Light through", rule: "effects matching their move" },
+  Jupiter: { lead: "Gain Light through", rule: "effects matching the other" },
   Saturn:  { lead: "Gain Light when",    rule: "their planets go dark" },
 };
 
@@ -158,12 +172,8 @@ export const PRINCE_COPY = {
 export const CROSSING = {
   title: "The Crossing",
   instruction: "Select a planet to effect it",
-  restore: (n: number) => `Restore ${n} Health`,
   resetAll: "Reset all",
   light,
-  cost: (n: number) => `-${n} Light`,
-  gain: (n: number) => `+${n} Light`,
-  releaseStat: (n: number, stat: string) => `Release ${n} ${stat}`,
   releaseAll: "Release all",
 } as const;
 
@@ -178,7 +188,7 @@ export const CROSSING_PREVIEW = {
 export const MAP_COPY = {
   title: "Map",
   newRun: "New Run",
-  light: "Light",
+  light: UNIT_LABEL.light,
   kind: {
     relational: "Relational encounter",
     narrative: "Narrative encounter",
@@ -198,7 +208,7 @@ export const HOUSE_NAMES = [
 export const EXCHANGE = {
   light,
   leave: "Leave",
-  endsRun: "No lit planets remain. The run ends.",
+  endsRun: "No planets remain. The run ends.",
 } as const;
 
 export const HOUSE_PREVIEW = {

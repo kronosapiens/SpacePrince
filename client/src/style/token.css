@@ -32,10 +32,9 @@
 .token-controls button {
   min-height: 44px;
   padding: 4px 16px;
-  color: var(--gold);
+  color: var(--bone);
   font-size: 22px;
 }
-.token-controls button:hover { color: var(--bone); }
 .token-controls button:focus-visible {
   outline: 1px solid var(--gold);
   outline-offset: 2px;

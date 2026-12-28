@@ -81,6 +81,14 @@ it("lists the payer before the recipient at Labor and needs no planet to spend L
   expect(selections("D")).toEqual([{ chosen: "Moon", partner: "Sun" }]);
 });
 
+it("requires each payer to have the full Health price before receiving a gain", () => {
+  const { selections, setHealth } = visit(7, "Moon", "Mercury");
+  setHealth("Moon", 24);
+  setHealth("Mercury", 6);
+  expect(selections("A")).toEqual([{ chosen: "Moon", partner: "Mercury" }]);
+  expect(selections("D")).toEqual([]);
+});
+
 it("offers only the available responses when Relationships lacks a second planet", () => {
   const { draw, ctx } = visit(7, "Moon");
   expect(draw(0)).toEqual(["C"]);
@@ -111,7 +119,7 @@ it.each([
   expect(recovery()).toEqual(["A", "B", "C"]);
 });
 
-it("requires earned Constitution and room for recovery after giving it up", () => {
+it("requires earned Stature and room for recovery after giving it up", () => {
   const { eligible, ctx } = visit(2, "Moon");
   ctx.perPlanetState.Moon.tension = 24;
   expect(eligible().responses).not.toContain("C");

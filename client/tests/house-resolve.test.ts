@@ -42,10 +42,10 @@ it("at XII, spends the last lit planet's Health and restores its partner in one 
   expect(houseVisit(next, prince)).toBeNull();
 });
 
-it("ends the run when a fixed cost exhausts the last planet, even if it gains Constitution", () => {
+it("ends the run when a fixed cost exhausts the last planet, even if it gains Stature", () => {
   const { resolve } = visit(6, "C", (run) => {
     darkMercury(run);
-    run.state.Moon.tension = getEffectiveStats(chart, "Moon").resolve - 12;
+    run.state.Moon.tension = getEffectiveStats(chart, "Moon").resolve - 24;
   });
   const next = resolve("C", { chosen: "Moon" })!;
   expect(next.gains.Moon.resolve).toBe(12);
@@ -53,7 +53,7 @@ it("ends the run when a fixed cost exhausts the last planet, even if it gains Co
   expect(isOver(next, chart, numRelationalEncounters)).toBe(true);
 });
 
-it("at II, spends earned Constitution before capping the restoration", () => {
+it("at II, spends earned Stature before capping the restoration", () => {
   const { run, resolve } = visit(2, "C", (run) => {
     run.gains.Moon.resolve = 24;
     run.state.Moon.tension = 24;

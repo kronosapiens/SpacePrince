@@ -113,6 +113,15 @@
 
 /* ── Buttons ───────────────────────────────────────────────────────────── */
 
+button.invite-text {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+  color: var(--bone);
+}
+button.invite-text:focus-visible {
+  outline: none;
+  text-decoration-thickness: 2px;
+}
 .begin-btn {
   display: inline-flex;
   align-items: center;
@@ -126,23 +135,9 @@
   font-size: var(--begin-btn-font-size);
   line-height: 1.2;
   letter-spacing: 0.02em;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  color: var(--bone);
   padding: var(--begin-btn-padding);
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  transition: color 220ms ease;
 }
-.begin-btn:hover:not(:disabled),
-.begin-btn:focus-visible { color: var(--gold-hi); }
-.begin-btn:focus-visible {
-  outline: none;
-  text-decoration-thickness: 2px;
-}
-.begin-btn:disabled { opacity: 0.45; cursor: not-allowed; text-shadow: none; }
+.begin-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* ── Title ─────────────────────────────────────────────────────────────── */
 
@@ -219,9 +214,7 @@
   color: var(--mist);
   text-transform: uppercase;
   cursor: pointer;
-  transition: color 200ms ease;
 }
-.title-second:hover { color: var(--bone); }
 
 .title-empty-line {
   font-family: var(--serif);
@@ -796,7 +789,7 @@
   height: 100%;
   overflow: hidden;
   background: rgba(11, 10, 15, 0.72);
-  border: 1px solid rgba(201, 169, 106, 0.35);
+  border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
   border-radius: 14px;
 }
 .ps-content {
@@ -805,10 +798,7 @@
   padding: 16px 26px 20px;
 }
 
-/* Golden disclosure triangle — points right when its section is closed and
-   rotates down when open. Sits to the left of every term that gates an
-   explanatory drop-down (the planet title → gloss + table; a stat row → its
-   provenance prose), replacing the old corner "i". */
+/* Only the title's disclosure triangle rotates. Each stat keeps its shape. */
 .ps-tri {
   display: inline-block;
   width: var(--ps-caret-size);
@@ -819,12 +809,9 @@
   transform: rotate(0deg);
   transition: transform 200ms ease, opacity 200ms ease;
 }
-/* Descendant (not child): the row-label triangle is nested inside its td, so
-   the open class sits on an ancestor row rather than the triangle's parent. */
 .is-open .ps-tri { transform: rotate(90deg); opacity: 1; }
 
 .ps-study-toggle { letter-spacing: inherit; }
-.ps-study-toggle:is(:hover, :focus-visible) { color: var(--gold-hi); }
 .ps-study-toggle:is(:hover, :focus-visible) .ps-tri { opacity: 1; }
 
 .ps-title {
@@ -836,22 +823,7 @@
   text-align: center;
   line-height: 1.12;
 }
-/* Name over epithet as one column, with remaining Resolve set apart beside
-   it and centred against the pair. The name and its epithet are a unit and have
-   to move together — beside each other on one baseline they read as two
-   unrelated items, and the epithet drifts off the name it belongs to.
-
-   Centred as a group rather than justified to the panel's edges: everything
-   else here (actions, table) is centred, so a justified row was the lone
-   exception, and its gap swung from 24u to 126u across the roster.
-
-   Widths, measured in panel units (inside the foreignObject a CSS px is a chart
-   viewBox unit). The column takes the wider of name-plus-triangle and epithet,
-   which is the Sun's THE SOVEREIGN; the right column takes the wider of its two
-   lines: the label Health at 82u, or figures of three digits each (120/120) at
-   91u. The name column is 197u for the Sun and 190u for Saturn, so with a 20u
-   gap the Sun comes to at most 308u and Saturn to 301u against 330u of content
-   box. Every planet fits. */
+/* Keep the name and epithet together, centred beside the Health readout. */
 .ps-head {
   display: flex;
   align-items: center;
@@ -870,9 +842,9 @@
 /* Epithet on its own line — the name + role together overrun the panel for the
    longest planets (Saturn, Mercury) once the disclosure triangle is added.
    Stacking reads as a name/title pair and is immune to label length. */
-.ps-epithet { display: block; font-size: 22px; }
+.ps-epithet { display: block; font-size: 22px; color: var(--mist); }
 
-.ps-fo .ps-card:has(.ps-fortune) { background: rgba(11, 10, 15, 0.9); }
+.ps-fo .ps-card:has(.ps-fortune, .ps-study) { background: rgba(11, 10, 15, 0.9); }
 .ps-fortune {
   text-align: center;
   margin-top: 6px;
@@ -963,7 +935,6 @@
 .ps-table col.c-label { width: var(--ps-table-label-width); }
 .ps-table.has-gains :is(th, td) { padding-inline: 3px; }
 .ps-table.has-bonus {
-  --ps-table-label-width: 112px;
   --ps-table-heading-size: 18px;
   --ps-table-heading-tracking: 0;
 }
@@ -976,17 +947,16 @@
 /* Hairline inner grid — quieter than the header underline. */
 .ps-table th:not(:last-child),
 .ps-table td:not(:last-child) {
-  border-right: 1px solid rgba(201, 169, 106, 0.13);
+  border-right: 1px solid color-mix(in srgb, var(--gold) 13%, transparent);
 }
 .ps-table tbody tr:not(:last-child) td {
-  border-bottom: 1px solid rgba(201, 169, 106, 0.13);
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 13%, transparent);
 }
 .ps-table thead th {
   font-size: var(--ps-table-heading-size);
-  color: var(--gold);
-  opacity: 0.8;
+  color: var(--mist);
   letter-spacing: var(--ps-table-heading-tracking);
-  border-bottom: 1px solid rgba(201, 169, 106, 0.28);
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
 }
 .ps-table tbody td {
   font-size: 20px;
@@ -995,11 +965,13 @@
 }
 .ps-table tbody td.ps-rowlabel {
   font-size: var(--ps-table-label-size);
-  color: var(--gold);
-  opacity: 0.78;
+  padding-inline: 0.13em 0;
+  text-align: left;
 }
-.ps-statrow.is-open .ps-rowlabel,
-.ps-rowlabel:has(.ps-study-toggle:is(:hover, :focus-visible)) { opacity: 1; }
+.ps-rowlabel .ps-study-toggle:is(:hover, :focus-visible, [aria-expanded=true]) .stat-label > span {
+  text-decoration: underline 1px var(--gold);
+  text-underline-offset: 0.17em;
+}
 
 .ps-blurb {
   font-family: var(--serif);
@@ -1010,7 +982,7 @@
   letter-spacing: 0.01em;
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid rgba(201, 169, 106, 0.28);
+  border-top: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
 }
 
 @keyframes ps-fade {
@@ -1152,6 +1124,14 @@
   color: var(--mist);
   font-size: 20px;
   text-wrap: pretty;
+}
+/* Keep Health and the stat names in each response's accessible name. */
+.option-aside .stat-label > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .narrative-option .option { width: 100%; }
@@ -1436,11 +1416,10 @@
   justify-content: space-between;
   width: 100%;
   padding: 0;
-  color: var(--gold);
+  color: var(--bone);
   font-family: var(--serif);
   font-size: var(--settings-label-size);
 }
-.settings-menu-button:hover:not(:disabled) { color: var(--bone); }
 .settings-menu-button:disabled { color: var(--mist); opacity: 0.5; cursor: default; }
 .settings-menu p,
 .settings-version { margin: 0; color: var(--mist); font: 12px / 1.6 var(--serif); }
@@ -1448,12 +1427,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: var(--gold);
+  color: var(--bone);
   font-family: var(--serif);
   font-size: var(--settings-label-size);
   cursor: pointer;
 }
-.settings-toggle:hover { color: var(--bone); }
 .settings-toggle input {
   width: 16px;
   height: 16px;
@@ -1475,7 +1453,7 @@
 }
 .prince-artwork [aria-haspopup="dialog"] { cursor: pointer; outline: none; }
 .prince-artwork [aria-haspopup="dialog"]:is(:hover, :focus-visible) .mark-ring {
-  stroke: var(--gold-hi);
+  stroke: var(--gold);
   stroke-width: var(--stroke-heavy);
   opacity: 1;
 }
@@ -1491,7 +1469,6 @@
 .achievement-modal svg { display: block; margin-inline: auto; }
 .achievement-modal .eyebrow { margin-top: var(--pad-tight); font-size: inherit; }
 .achievement-modal h2 { margin: 0; font-weight: 400; }
-.achievement-modal .earned h2 { color: var(--gold); }
 .achievement-modal p { margin: var(--pad-tight) 0 0; }
 .achievement-progress {
   margin-top: var(--pad);
@@ -1528,7 +1505,7 @@
 }
 .screen-help-title {
   font-family: var(--sans);
-  color: var(--gold);
+  color: var(--bone);
   text-transform: uppercase;
   letter-spacing: 0.14em;
   /* A proper heading against the 18px body, not a micro-label. */
@@ -1539,11 +1516,26 @@
 .screen-help-p {
   margin: 0;
 }
-/* Named terms (screens.md §1.2) — gold accent replaces bold in player prose.
-   Terms of art only, never free emphasis; wrapped mechanically by TermText,
-   which gives Afflict and Testify their action colours inline. */
-.term {
-  color: var(--gold);
+/* TermText supplies the action colours and elemental marks. */
+.amount { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stat-label { white-space: nowrap; }
+.stat-label svg {
+  display: inline-block;
+  width: 0.83em;
+  margin-right: 0.21em;
+  vertical-align: -0.06em;
+  overflow: visible;
+}
+.ps-rowlabel .stat-label svg,
+.ps-effect .stat-label svg {
+  width: 1em;
+  vertical-align: -0.11em;
+}
+.ps-blurb .stat-label svg { display: none; }
+.option-aside .stat-label svg {
+  width: 0.95em;
+  margin-right: 0;
+  vertical-align: -0.1em;
 }
 
 /* Guide overlay — one translucent tracing sheet laid over the live screen.
@@ -1566,7 +1558,7 @@
 }
 /* The glow is cast by the rings as their mask leaves them, so it sits on the
    group outside the mask. */
-.guide-rings { filter: drop-shadow(0 0 5px rgba(201, 169, 106, 0.42)); }
+.guide-rings { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--gold) 42%, transparent)); }
 /* Dash and gap sum to the component's DASH_PERIOD, which sets each ring's
    pathLength so the pattern closes on itself. The stroke is twice the line's
    width: the rings' mask keeps its outer half. */
@@ -1601,17 +1593,17 @@
   max-width: 320px;
   padding: 12px 20px 13px;
   background:
-    linear-gradient(135deg, rgba(201, 169, 106, 0.08), transparent 48%),
+    linear-gradient(135deg, color-mix(in srgb, var(--gold) 8%, transparent), transparent 48%),
     rgba(11, 10, 15, 0.9);
   /* About half the outlines' strength, so they stay the brightest gold. */
-  border: 1px solid rgba(201, 169, 106, 0.42);
+  border: 1px solid color-mix(in srgb, var(--gold) 42%, transparent);
   border-radius: 8px; /* the outlines' BOX_RADIUS */
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.32);
   animation: guide-note-in 420ms var(--ease-out) both;
 }
 .guide-note-label {
   margin-bottom: 6px;
-  color: var(--gold);
+  color: var(--mist);
   font-family: var(--serif);
   font-size: 10px;
   font-weight: 500;
@@ -1644,7 +1636,7 @@
   top: 20px;
   left: 24px;
   display: flex;
-  border: 1px solid rgba(201, 169, 106, 0.55);
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
   border-radius: 999px;
   background: rgba(11, 10, 15, 0.9);
   outline: none; /* takes focus on open so the button wears no ring until Tab */
@@ -1667,7 +1659,7 @@
   color: var(--void);
 }
 .guide-close:focus-visible {
-  outline: 1px solid var(--gold-hi);
+  outline: 1px solid currentColor;
   outline-offset: -3px;
 }
 .guide-mobile-card {
@@ -1710,12 +1702,12 @@
   .guide-mobile-entry + .guide-mobile-entry {
     margin-top: 11px;
     padding-top: 11px;
-    border-top: 1px solid rgba(201, 169, 106, 0.14);
+    border-top: 1px solid color-mix(in srgb, var(--gold) 14%, transparent);
   }
   .guide-mobile-entry > span {
     display: block;
     margin-bottom: 2px;
-    color: var(--gold);
+    color: var(--mist);
     font-family: var(--sans);
     font-size: 9px;
     letter-spacing: 0.16em;
@@ -1762,7 +1754,7 @@
 }
 .codex h3 {
   margin: 0 0 8px;
-  color: var(--gold);
+  color: var(--mist);
   font: 12px / 1.4 var(--sans);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1775,10 +1767,6 @@
   text-align: left;
 }
 .codex-index-term[aria-current="true"] { color: var(--bone); }
-.codex-index-term:hover,
-.codex-see-term:hover,
-.about-credits:hover,
-.credits a:hover { color: var(--bone); }
 .codex-index-term:focus-visible,
 .codex-see-term:focus-visible,
 .about-credits:focus-visible,
@@ -1906,7 +1894,7 @@
 .planet-intro svg { pointer-events: none; }
 .planet-intro-header {
   margin: 0 20px 4px;
-  color: var(--gold);
+  color: var(--mist);
   font-family: var(--sans);
   font-size: 12px;
   font-weight: 400;
@@ -1943,7 +1931,7 @@
   line-height: 1.5;
 }
 .planet-intro-role {
-  color: var(--gold);
+  color: var(--mist);
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;

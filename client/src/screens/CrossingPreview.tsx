@@ -12,6 +12,7 @@ import { getEffectiveStats } from "@/game/relational";
 import { beginRun, MAPS_PER_RUN, rolloverMap } from "@/game/run";
 import type { Prince, Run } from "@/game/types";
 import { ROUTES } from "@/routes";
+import { LIGHT_COLOR } from "@/svg/palette";
 import { Crossing } from "./Crossing";
 import "@/style/gallery-preview.css";
 
@@ -75,7 +76,7 @@ export default function CrossingPreview() {
       {finished ? (
         <div className="crossing-finish anim-surface-in">
           <PrinceArtwork prince={{ ...prince, runs: [run] }} arrivingRunId={run.id} />
-          <span className="eyebrow term">{CROSSING.light(run.light)}</span>
+          <span className="eyebrow" style={{ color: LIGHT_COLOR }}>{CROSSING.light(run.light)}</span>
           <BeginButton onClick={() => setRun(sample(1))}>{copy.again}</BeginButton>
         </div>
       ) : (

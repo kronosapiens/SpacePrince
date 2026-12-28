@@ -22,29 +22,29 @@ The tables follow the [offer IDs](../../client/src/data/house-offers.ts) used by
 Planet effects apply to one lit planet unless stated otherwise.
 **Any** includes unlocked dark planets.
 A slash separates two planets in selection order.
-**Constitution** is maximum Health.
-Health amounts show the most a planet can pay or regain.
+**Stature** is maximum Health.
+Health costs are exact, while restores show the most a planet can regain.
 
 ### Angular houses
 
 | ID | I · Self | IV · Home | VII · Relationships | X · Achievement |
 | --- | --- | --- | --- | --- |
-| A | +12 Constitution | Any +24 Health | −24 Health, +12 Healing / any +12 Damage | Leader −12 Health, +12 Constitution / any +12 Constitution |
-| B | −12 Health, +24 Damage | −24 Health, +24 Constitution | −12 Health / any +24 Health | Leader +12 Damage |
-| C | −12 Health, +24 Healing | Any +12 Health, +12 Constitution | +12 Healing | Leader +12 Healing |
-| D | −12 Health, +24 Constitution | Any two +12 Health each | −12 Health, +12 Healing / −12 Health, +12 Damage | Leader +12 Constitution |
-| E | +12 Healing | Two lit planets each pay 12 Health for +12 Constitution | Two lit planets each pay 12 Health for +12 Damage | Leader −12 Health, +12 Healing / any +12 Healing |
-| F | +12 Damage | Any +12 Health / +12 Constitution | Any two +12 Health each | Leader −12 Health, +12 Damage / any +12 Damage |
+| A | +12 Stature | Any +24 Health | −24 Health, +12 Healing / any +12 Damage | Leader −12 Health, +12 Stature / any +12 Stature |
+| B | −12 Health, +24 Damage | −24 Health, +24 Stature | −12 Health / any +24 Health | Leader +12 Damage |
+| C | −12 Health, +24 Healing | Any +12 Health, +12 Stature | +12 Healing | Leader +12 Healing |
+| D | −12 Health, +24 Stature | Any two +12 Health each | −12 Health, +12 Healing / −12 Health, +12 Damage | Leader +12 Stature |
+| E | +12 Healing | Two lit planets each pay 12 Health for +12 Stature | Two lit planets each pay 12 Health for +12 Damage | Leader −12 Health, +12 Healing / any +12 Healing |
+| F | +12 Damage | Any +12 Health / +12 Stature | Any two +12 Health each | Leader −12 Health, +12 Damage / any +12 Damage |
 
 ### Favorable houses
 
 | ID | III · Communication | V · Creativity | IX · Pilgrimage | XI · Friendship |
 | --- | --- | --- | --- | --- |
-| A | Any +24 Health | Any +12 Health, +12 Constitution | Any two +12 Health each | Any +12 Health |
+| A | Any +24 Health | Any +12 Health, +12 Stature | Any two +12 Health each | Any +12 Health |
 | B | +12 Health / any +12 Health | Any +12 Health, +12 Healing | +24 Health | Least Health +24 Health |
 | C | Two dark +12 Health each | Any +12 Health, +12 Damage | Dark +24 Health | Dark +24 Health |
-| D | Student +12 Constitution | +12 Constitution, +12 Healing | +12 Constitution if lowest | +12 Constitution |
-| E | Student +12 Healing | +12 Constitution, +12 Damage | +12 Healing if lowest | +12 Healing |
+| D | Student +12 Stature | +12 Stature, +12 Healing | +12 Stature if lowest | +12 Stature |
+| E | Student +12 Healing | +12 Stature, +12 Damage | +12 Healing if lowest | +12 Healing |
 | F | Student +12 Damage | +12 Healing, +12 Damage | +12 Damage if lowest | +12 Damage |
 
 ### Averse houses
@@ -52,11 +52,11 @@ Health amounts show the most a planet can pay or regain.
 | ID | II · Livelihood | VI · Labor | VIII · Transformation | XII · The Hidden |
 | --- | --- | --- | --- | --- |
 | A | −12 Health | −12 Health | −12 Health | −12 Health |
-| B | −12 Health, +24 Constitution | −12 Light | −12 Damage, +24 Constitution | Lose all Health, +24 Constitution |
-| C | −12 earned Constitution, +24 Health | −24 Health, +12 Constitution | +24 Constitution / dark −12 Damage | Lose all Health / dark +24 Health |
+| B | −12 Health, +24 Stature | −12 Light | −12 Damage, +24 Stature | Lose all Health, +24 Stature |
+| C | −12 earned Stature, +24 Health | −24 Health, +12 Stature | +24 Stature / dark −12 Damage | Lose all Health / dark +24 Health |
 | D | −12 Light | −12 Health / any +24 Health | −12 Light | −12 Health / dark +12 Healing |
 | E | No change | Any +12 Health | No change | No change |
-| F | +12 Constitution | No change | +12 Damage | −24 Light for a dark planet to regain up to 24 Health |
+| F | +12 Stature | No change | +12 Damage | −24 Light for a dark planet to regain up to 24 Health |
 
 ## 3. How an option resolves
 
@@ -67,23 +67,26 @@ Comparisons use effective stats on arrival, including gains and sacrifices from 
 - **III** lessons require a student first, then a teacher with strictly more of the taught stat.
   Either can be dark if the other is lit.
   Only the student gains the stat in an ordinary lesson.
-- **IX** offers D through F compare Constitution, Healing and Damage on the selected planet.
+- **IX** offers D through F compare Stature, Healing and Damage on the selected planet.
   Every stat tied for lowest qualifies.
 - **X** compares the offered stat across all lit planets, including those at the gain limit.
   Each planet tied for first is a leader.
 - **XI B** compares current Health across lit planets and accepts ties for least.
 
 **Stat changes** last for the run, subject to releases at [The Crossing](mechanics.md#10-health-and-recovery).
-A gain must fit in full within the planet’s limits of +144 Constitution, +24 Healing and +24 Damage.
+A gain must fit in full within the planet’s limits of +144 Stature, +24 Healing and +24 Damage.
 Giving up Damage must leave at least 12 Damage, even on a dark planet.
-Only Constitution earned this run can be spent.
+Only Stature earned this run can be spent.
 
-**Health** stays the same when a house changes Constitution alone.
+**Health** stays the same when a house changes Stature alone.
 If the same response restores Health, apply the new capacity first.
 A restore requires room for at least one point and fills up to that capacity, even from zero.
-For example, II C takes a planet with 12 earned Constitution from 36/60 to 48/48.
-A Health cost takes up to the stated amount, even if it leaves the planet dark.
-In VI C, 12/48 becomes 0/60.
+For example, II C takes a planet with 12 earned Stature from 36/60 to 48/48.
+
+Each paying planet must have the full Health cost on arrival.
+Paying the last point leaves the planet dark.
+In VI C, a planet at 12/48 cannot pay 24 Health, while one at 24/48 ends at 0/60.
+XII B and C take all the paying planet’s remaining Health.
 
 **Light** must be paid in full.
 Houses generate no Light.
@@ -106,9 +109,9 @@ Only choosing Joy grants its effect.
 | III · Communication | Moon | Student and teacher each gain 12 Healing |
 | V · Creativity | Venus | Two lit planets each gain 12 Fortune |
 | VI · Labor | Mars | A lit planet regains up to 12 Health and gains 12 Damage |
-| IX · Pilgrimage | Sun | A lit planet gains 12 Constitution and regains 12 Health |
+| IX · Pilgrimage | Sun | A lit planet gains 12 Stature and regains 12 Health |
 | XI · Friendship | Jupiter | A lit planet gains 24 Fortune |
-| XII · The Hidden | Saturn | A lit planet gains 12 Constitution |
+| XII · The Hidden | Saturn | A lit planet gains 12 Stature |
 
 [Fortune](mechanics.md#113-fortune) affects later relational encounters.
 Houses have no Fortune roll.
@@ -131,7 +134,7 @@ A response starts at 60, a sixth of the circle of 360, and every weight is a mul
 | --- | --- |
 | Angular | Free `60 + d`, paid `60 − d` |
 | Favorable | First draw uniform, then `60 + d` if exactly one of the pair restores Health and `60 − d` otherwise |
-| Averse | Free `60 + d`, exchange granting 24 Constitution `60`, other exchanges `36`, pure loss `84 − d` |
+| Averse | Free `60 + d`, exchange granting 24 Stature `60`, other exchanges `36`, pure loss `84 − d` |
 
 Free responses include **No change**.
 An exchange has a cost and a benefit.
