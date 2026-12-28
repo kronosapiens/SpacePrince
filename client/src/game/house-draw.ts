@@ -32,13 +32,13 @@ export function eligibleResponses(house: HouseOffers, ctx: NarrativeContext) {
   const lit = planets.filter((p) => p.health > 0);
 
   function accepts(p: typeof planets[number], effect: PlanetEffect) {
-    const { target, stature = 0, healing = 0, damage = 0, earnedStatureCost = 0 } = effect;
+    const { target, stamina = 0, healing = 0, damage = 0, earnedStaminaCost = 0 } = effect;
     const earned = p.gains?.resolve ?? 0;
-    if (earned < earnedStatureCost || earned + stature > 144) return false;
+    if (earned < earnedStaminaCost || earned + stamina > 144) return false;
     if ((p.gains?.testimony ?? 0) + healing > 24 || (p.gains?.affliction ?? 0) + damage > 24) return false;
     if (typeof effect.healthCost === "number" && p.health < effect.healthCost) return false;
     if (effect.damageCost && p.affliction - effect.damageCost < 12) return false;
-    if (effect.restore && p.health >= p.resolve + stature - earnedStatureCost) return false;
+    if (effect.restore && p.health >= p.resolve + stamina - earnedStaminaCost) return false;
 
     if (target === "dark") return p.health <= 0;
     if (target === "unlocked" || target === "student" || target === "teacher") return true;
@@ -94,11 +94,11 @@ export function responseWeights(house: HouseOffers, ctx: NarrativeContext, first
   // about 61% of pairs include a free option and 14% contain two pure losses.
   for (const id of RESPONSES) {
     const { lightCost, planets } = house.offers[id];
-    const cost = lightCost || planets.some((p) => p.healthCost || p.damageCost || p.earnedStatureCost);
+    const cost = lightCost || planets.some((p) => p.healthCost || p.damageCost || p.earnedStaminaCost);
     if (!cost) weights[id] = 60 + dignity;
     else if (house.group === "angular") weights[id] = 60 - dignity;
-    else if (planets.some((p) => p.restore || p.stature || p.healing || p.damage || p.fortune)) {
-      weights[id] = planets.some((p) => p.stature === 24) ? 60 : 36;
+    else if (planets.some((p) => p.restore || p.stamina || p.healing || p.damage || p.fortune)) {
+      weights[id] = planets.some((p) => p.stamina === 24) ? 60 : 36;
     } else weights[id] = 84 - dignity;
   }
   return weights;

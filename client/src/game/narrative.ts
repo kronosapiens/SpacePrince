@@ -43,7 +43,7 @@ export function houseVisit(run: Run, prince: Prince, context?: NarrativeContext)
     for (const [i, effect] of row.offer.planets.entries()) {
       const planet = (i === 0 ? chosen : partner)!;
       const before = run.gains[planet];
-      const capacity = (effect.stature ?? 0) - (effect.earnedStatureCost ?? 0);
+      const capacity = (effect.stamina ?? 0) - (effect.earnedStaminaCost ?? 0);
       gains[planet] = {
         resolve: before.resolve + capacity,
         affliction: before.affliction + (effect.damage ?? 0) - (effect.damageCost ?? 0),

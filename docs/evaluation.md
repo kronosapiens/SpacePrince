@@ -74,10 +74,10 @@ Then use the following priorities in order.
 | Preserve | Maximize total remaining Health | Maximize net stat gains |
 
 **Adapt** uses Develop when the chart is above half Health on arrival and Preserve otherwise.
-Compare total current Health with half of total Stature across all unlocked planets, including dark ones.
+Compare total current Health with half of total Stamina across all unlocked planets, including dark ones.
 
-Count each point of Stature (maximum Health), Damage, Healing and Fortune equally, subtracting any sacrifices.
-For example, giving up 12 Damage for 24 Stature counts as a gain of 12.
+Count each point of Stamina (maximum Health), Damage, Healing and Fortune equally, subtracting any sacrifices.
+For example, giving up 12 Damage for 24 Stamina counts as a gain of 12.
 If choices still tie after both priorities, keep the most Light, then choose uniformly among the tied combinations of response and targets.
 All three strategies can pay house fees, even when using Save at the Crossing.
 

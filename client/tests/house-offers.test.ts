@@ -24,7 +24,7 @@ for (const { house, offers, joy } of HOUSE_OFFERS) {
       if (lightCost === undefined) continue;
       for (const effect of planets) {
         expect(effect.restore).toBeGreaterThan(0);
-        for (const stat of ["stature", "earnedStatureCost", "damage", "damageCost", "healing", "fortune"]) {
+        for (const stat of ["stamina", "earnedStaminaCost", "damage", "damageCost", "healing", "fortune"]) {
           expect(effect).not.toHaveProperty(stat);
         }
       }
@@ -54,7 +54,7 @@ it("Home offers a choice between providing for one planet or two", () => {
 
 it("Self offers each stat for free or twice as much for 12 Health", () => {
   const { offers } = HOUSE_OFFERS[0]!;
-  for (const stat of ["stature", "damage", "healing"]) {
+  for (const stat of ["stamina", "damage", "healing"]) {
     expect(Object.values(offers)).toContainEqual({ planets: [{ target: "lit", [stat]: 12 }] });
     expect(Object.values(offers)).toContainEqual({ planets: [{ target: "lit", healthCost: 12, [stat]: 24 }] });
   }
@@ -72,7 +72,7 @@ it.each([
     expect(Object.keys(lesson)).toHaveLength(1);
     return Object.keys(lesson)[0];
   });
-  expect(stats.sort()).toEqual(["damage", "healing", "stature"]);
+  expect(stats.sort()).toEqual(["damage", "healing", "stamina"]);
 });
 
 it("every pair of distinct ordinary responses includes a choice that costs no Light", () => {
@@ -89,16 +89,16 @@ it("The Hidden can train a dark planet in Healing or restore its Health through 
   expect(offers.F).toEqual({ planets: [{ target: "dark", restore: 24 }], lightCost: 24 });
 });
 
-it("Transformation grants the same Stature for Damage from the recipient or a dark donor", () => {
+it("Transformation grants the same Stamina for Damage from the recipient or a dark donor", () => {
   const { offers } = HOUSE_OFFERS[7]!;
-  const recipient = { target: "lit", stature: 24 };
+  const recipient = { target: "lit", stamina: 24 };
   expect(offers.B.planets).toEqual([{ ...recipient, damageCost: 12 }]);
   expect(offers.C.planets).toEqual([recipient, { target: "dark", damageCost: 12 }]);
 });
 
 it("Achievement leaders can train alone or spend Health to share the same gain", () => {
   const { offers } = HOUSE_OFFERS[9]!;
-  for (const stat of ["stature", "damage", "healing"]) {
+  for (const stat of ["stamina", "damage", "healing"]) {
     const leader = { target: "leader", [stat]: 12 };
     expect(Object.values(offers)).toContainEqual({ planets: [leader] });
     expect(Object.values(offers)).toContainEqual({
@@ -107,9 +107,9 @@ it("Achievement leaders can train alone or spend Health to share the same gain",
   }
 });
 
-it("Creativity offers each pair of recovery, Stature, Healing and Damage once", () => {
+it("Creativity offers each pair of recovery, Stamina, Healing and Damage once", () => {
   const { offers } = HOUSE_OFFERS[4]!;
-  const effects = ["restore", "stature", "healing", "damage"];
+  const effects = ["restore", "stamina", "healing", "damage"];
   for (const [i, first] of effects.entries()) {
     const target = first === "restore" ? "unlocked" : "lit";
     for (const second of effects.slice(i + 1)) {
@@ -127,13 +127,13 @@ it("each Joy gives its benefit to the intended planets", () => {
     Moon: { planets: [{ target: "student", healing: 12 }, { target: "teacher", healing: 12 }] },
     Venus: { planets: [{ target: "lit", fortune: 12 }, { target: "lit", fortune: 12 }] },
     Mars: { planets: [{ target: "lit", restore: 12, damage: 12 }] },
-    Sun: { planets: [{ target: "lit", stature: 12, restore: 12 }] },
+    Sun: { planets: [{ target: "lit", stamina: 12, restore: 12 }] },
     Jupiter: { planets: [{ target: "lit", fortune: 24 }] },
-    Saturn: { planets: [{ target: "lit", stature: 12 }] },
+    Saturn: { planets: [{ target: "lit", stamina: 12 }] },
   });
 });
 
-it("Livelihood can give up earned Stature to restore Health on the same lit planet", () => {
+it("Livelihood can give up earned Stamina to restore Health on the same lit planet", () => {
   const { offers } = HOUSE_OFFERS[1]!;
-  expect(offers.C.planets).toEqual([{ target: "lit", earnedStatureCost: 12, restore: 24 }]);
+  expect(offers.C.planets).toEqual([{ target: "lit", earnedStaminaCost: 12, restore: 24 }]);
 });

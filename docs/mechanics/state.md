@@ -38,7 +38,7 @@ Run {
   seed:          felt252,        -- one VRF request at run start; seeds all previewable map structure + gives between-run variety
   light:         u64,            -- cumulative Light; the run's permanent record (one star). Stays in storage — the onchain SVG reads it
   state:         u64,            -- per-planet run state: 7 × u9 tension = 63 bits; combustion is derived, not stored (MECHANICS §10)
-  gains:         Gains,          -- per-planet changes to Stature, Healing, Damage and Fortune in 12-point steps, zero at run start (ENCOUNTERS §3)
+  gains:         Gains,          -- per-planet changes to Stamina, Healing, Damage and Fortune in 12-point steps, zero at run start (ENCOUNTERS §3)
   map:           Map,            -- the current map only; past maps are emitted as events, not stored
   mapsCompleted: u3,             -- maps finished this run, 0..7; the run ends at 7 (completion, MECHANICS §11)
   achievementProgress: AchievementProgress,  -- active run only (see Notes)
@@ -109,9 +109,9 @@ Three tiers, separated by who needs to read the data.
 - The star-field derives from completed runs: Prince identity and original run index seed position, while final `light` determines radius and opacity ([nft.md](../presentation/nft.md), "The Star-Field").
   All earlier runs are finished; the tail contributes only after it ends.
   No separate star array or stored coordinates are needed.
-- A planet is **dark** when `tension >= resolve`, using its effective Resolve (Stature).
+- A planet is **dark** when `tension >= resolve`, using its effective Resolve (Stamina).
   [Restoring Health](mechanics.md#10-health-and-recovery) reduces tension, down to a minimum of zero.
-  In a house, a change in Stature moves tension by the same amount before any Health payment or restoration.
+  In a house, a change in Stamina moves tension by the same amount before any Health payment or restoration.
 - A run is **over** when `mapsCompleted == 7` or every fielded planet is at zero Health.
   At most one run is not-over: the active one, always at the tail of `runs`.
 - Map layout and node types derive from the current map seed.
@@ -138,7 +138,7 @@ Only the tail run carries live state; earlier runs are inert apart from `light`.
 Whether to physically prune a finished run's other fields or keep the full struct is an implementation choice — conceptually the array's payload is the Light values.
 
 The packing of `Gains` remains open.
-Stature can grow by twelve steps, Damage can fall below its starting value and [Joy](encounters.md#4-joy) can grant Fortune repeatedly.
+Stamina can grow by twelve steps, Damage can fall below its starting value and [Joy](encounters.md#4-joy) can grant Fortune repeatedly.
 
 For a house, the contract validates the response, the ordered planet selection and any Light payment before applying the [effects](encounters.md#3-how-an-option-resolves) together.
 The prototype records the house and sign in `scenarioId` alongside the encounter ID and house number.

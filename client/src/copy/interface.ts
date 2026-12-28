@@ -95,11 +95,11 @@ export const SIGN_LABELS: Record<SignName, string> = {
   Sagittarius: "SAG", Capricorn: "CAP", Aquarius: "AQU", Pisces: "PIS",
 };
 
-/** Stature is maximum Health. */
+/** Stamina is maximum Health. */
 export const STAT_LABEL: Record<keyof PlanetStats, string> = {
   affliction: "Damage",
   testimony: "Healing",
-  resolve: "Stature",
+  resolve: "Stamina",
   luck: "Fortune",
 };
 

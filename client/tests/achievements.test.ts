@@ -175,7 +175,7 @@ describe("earning marks", () => {
     };
     visit("2C", 1, "C"); // Gain Healing and pay Health while Joy is available.
     visit("3C", 6, "joy"); // Recover and gain Damage.
-    visit("4C", 8, "B"); // Exchange the gained Damage for Stature.
+    visit("4C", 8, "B"); // Exchange the gained Damage for Stamina.
     expect(g.run().gains.Sun.affliction).toBe(0);
     visit("5C", 11, "joy"); // Gain Fortune.
     g.reload();

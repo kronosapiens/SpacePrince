@@ -850,7 +850,7 @@ function PlanetArc({
   const warning = diff?.fatal && polar(0, 0, r, RESOLVE_ARC_ANCHOR_DEG);
   return (
     <g data-guide={guideId} transform={`translate(${point.cx}, ${point.cy})`} style={{ pointerEvents: "none" }}>
-      {/* The faint track follows projected Stature in either direction. */}
+      {/* The faint track follows projected Stamina in either direction. */}
       <ArcStroke r={r} from={at(resolve - finalResolve)} to={at(resolve)}
         stroke={NEUTRAL.bone} opacity={CHART_STYLE.resolveArc.trackOpacity} width={stroke} />
       {spent < resolve && (

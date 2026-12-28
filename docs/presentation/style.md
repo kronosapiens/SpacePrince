@@ -121,7 +121,7 @@ Four rungs, a unit apart, which at the chart's render size is about 0.67px per s
 Half-unit steps were tried and draw distinctions the surface cannot express.
 
 Extra heavy has exactly one client on purpose.
-The Health arc carries more than any other single mark on the chart — a planet’s Stature, its current Health and the projected change — so it outranks even the marks that are merely under attention.
+The Health arc carries more than any other single mark on the chart — a planet’s Stamina, its current Health and the projected change — so it outranks even the marks that are merely under attention.
 A rung with one client is how the previous scale rotted, so if this one stays alone indefinitely it is worth folding back into Heavy rather than keeping a gradation nothing uses.
 
 Mixing weights inside a single drawn element is forbidden.
@@ -181,7 +181,7 @@ Transitions between planets should feel like shifts in light — dawn to dusk, s
 | Damage | Fire | Up | Orange-scarlet |
 | Healing | Water | Down | Deep blue |
 | Fortune | Air | Up with a bar | Pale yellow |
-| Stature | Earth | Down with a bar | Olive |
+| Stamina | Earth | Down with a bar | Olive |
 
 Each stat’s name, glyph and signed amount share its elemental color.
 [House responses](screens.md#32-narrative-layout-asymmetric) show the signed amount and glyph alone.
