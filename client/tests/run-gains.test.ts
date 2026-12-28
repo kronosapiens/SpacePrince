@@ -26,8 +26,8 @@ describe("run gains", () => {
     expect(prince.chart.planets.Mars.gains).toBeUndefined();
     const table = deriveStatTable(chart.planets.Mars);
     const row = (key: keyof PlanetStats) => table.rows.find((r) => r.key === key)!;
-    expect(row("resolve")).toMatchObject({ gains: 12, total: table.resolve });
-    expect(row("luck")).toMatchObject({ gains: 12, total: table.fortune });
+    expect(row("resolve")).toMatchObject({ gains: 12, total: table.totals.resolve });
+    expect(row("luck")).toMatchObject({ gains: 12, total: table.totals.luck });
     for (const r of table.rows) expect(r.core + r.placement + r.gains).toBe(r.total);
   });
 

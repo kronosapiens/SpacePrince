@@ -382,10 +382,6 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
     inspected && choosing &&
     !isCombusted(playerChart.planets[inspected], run.state[inspected])
       ? {
-          choices: [
-            { verb: "Testimony", value: getEffectiveStats(playerChart, inspected).testimony },
-            { verb: "Affliction", value: getEffectiveStats(playerChart, inspected).affliction },
-          ],
           preview: previewAction,
           onChoose: (v) => handleCommit(inspected, v),
           onPreview: setPreviewAction,

@@ -4,6 +4,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EncounterRelationalScreen } from "@/screens/EncounterRelational";
+import { describeStat } from "@/copy/exposition";
 import { ENCOUNTER_RULES } from "@/copy/interface";
 import { beginRelationalEncounter, encounterRuler } from "@/game/encounter";
 import { beginRun } from "@/game/run";
@@ -99,24 +100,29 @@ describe("encounter interactions", () => {
     encounter.fortunate = ["Moon"];
     run.gains.Moon.testimony = 24;
     render();
-    const { testimony: healing, affliction: damage } = getEffectiveStats(prince.chart, "Moon");
+    const { testimony: healing, affliction: damage, resolve, luck } = getEffectiveStats(prince.chart, "Moon");
     const mark = get(moon).closest('[role="button"]')!;
-    expect(mark.getAttribute("aria-description")).toContain("Fortune");
+    expect(mark.getAttribute("aria-description")).toBe("Fortune · +12 Healing +12 Damage");
     expect(container.querySelectorAll("g[aria-description]")).toHaveLength(1);
     click(moon);
-    expect(get(".ps-fortune").textContent).toBe(mark.getAttribute("aria-description"));
-    const fortune = get('.ps-fortune [title="Fortune"] svg').getAttribute("stroke");
+    const fortune = get('.ps-stats [title="Fortune"] svg').getAttribute("stroke");
     expect(get(moon).getAttribute("stroke")).toBe(fortune);
     expect(mark.querySelector("text")?.getAttribute("fill")).toBe(fortune);
     expect(get("#v2-halo-Fortune stop").getAttribute("stop-color")).toBe(fortune);
-    expect(get(testimony).textContent).toBe(`Heal ${healing + 24 + 12}`);
-    expect(get(affliction).textContent).toBe(`Damage ${damage + 12}`);
+    expect([...get(".ps-actions").querySelectorAll("button")].map(el => el.textContent)).toEqual([
+      `Heal ${healing + 24 + 12}`, `Damage ${damage + 12}`,
+    ]);
+    expect(get(".ps-health").textContent).toBe(`Health ${resolve}`);
+    expect([...get(".ps-stats").querySelectorAll(".ps-value")].map(el => el.textContent)).toEqual([
+      `Healing ${healing + 24} +12`, `Damage ${damage} +12`, `Stamina ${resolve}`, `Fortune ${luck}`,
+    ]);
     click('[aria-label="Study Moon"]');
+    expect(get(".ps-health").textContent).toBe(`Health ${resolve}`);
     expect(get(".ps-table th:nth-last-child(2)").textContent).toBe("Fortune");
     const row = get('[aria-label="Explain Healing"]').closest("tr")!;
     expect([...row.cells].slice(-3).map(cell => cell.textContent)).toEqual(["24", "12", String(healing + 24 + 12)]);
     click('[aria-label="Explain Fortune"]');
-    expect(get(".ps-blurb").textContent).toContain("out of 360 at the start of each relational encounter");
+    expect(get(".ps-blurb").textContent).toBe(describeStat(prince.chart.planets.Moon, "luck"));
   });
 
   it("keeps the selected planet and shared actions when switching to the mobile layout", () => {

@@ -1,13 +1,28 @@
+import { remainingResolve } from "./combust";
+import { getEffectiveStatsFromPlacement } from "./relational";
 import { logToBeats, type ScoredBeat } from "./score";
 import { resolveExchange, type ExchangeInput } from "./turn";
-import type { PlanetName, Polarity } from "./types";
+import type { PlanetName, PlanetPlacement, PlanetState, PlanetStats, Polarity } from "./types";
 
-/** Per-planet projection: the polarity (so the arc can be colored even
- *  when the numeric delta clamps to zero — e.g. testimony on a planet
- *  already at 0 tension) and the actual delta after clamping. */
+/** Positive deltas spend Health, negative deltas restore it.
+ *  Polarity identifies the action even when Health is already full. */
 export interface ProjectedEffect {
   delta: number;
   polarity: Polarity;
+  /** Houses and the Crossing can change both current Health and the stats. */
+  after?: PlanetStats & { health: number };
+}
+
+export function projectPlanet(
+  before: PlanetPlacement, state: PlanetState, after: PlanetPlacement, next: PlanetState,
+): ProjectedEffect {
+  const health = remainingResolve(after, next);
+  const delta = remainingResolve(before, state) - health;
+  return {
+    delta,
+    polarity: delta > 0 ? "Affliction" : "Testimony",
+    after: { ...getEffectiveStatsFromPlacement(after), health },
+  };
 }
 
 export interface ProjectedEffectsBySide {

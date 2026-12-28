@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { deriveStatTable, getEffectiveStatsFromPlacement } from "@/game/relational";
 import { seededChart } from "@/game/chart";
 import { PLANETS } from "@/game/data";
-import type { PlanetStats } from "@/game/types";
 
 // The study table teaches the derivation, so it must be honest: core + placement
 // has to sum back to each row's total, across every chart, and the operational
@@ -19,18 +18,13 @@ describe("deriveStatTable", () => {
     }
   });
 
-  it("every operational read-out is exactly its row total", () => {
+  it("each figure in the panel matches its study row", () => {
     for (let seed = 0; seed < 20; seed++) {
       const chart = seededChart(seed);
       for (const planet of PLANETS) {
         const placement = chart.planets[planet];
         const table = deriveStatTable(placement);
-        const byKey = (k: keyof PlanetStats) =>
-          table.rows.find((r) => r.key === k)!.total;
-        expect(table.afflict).toBe(byKey("affliction"));
-        expect(table.testify).toBe(byKey("testimony"));
-        expect(table.resolve).toBe(byKey("resolve"));
-        expect(table.fortune).toBe(byKey("luck"));
+        expect(Object.fromEntries(table.rows.map(row => [row.key, row.total]))).toEqual(table.totals);
       }
     }
   });
@@ -41,9 +35,7 @@ describe("deriveStatTable", () => {
       for (const planet of PLANETS) {
         const placement = chart.planets[planet];
         const table = deriveStatTable(placement);
-        const stats = getEffectiveStatsFromPlacement(placement);
-        expect(table.resolve).toBe(stats.resolve);
-        expect(table.fortune).toBe(stats.luck);
+        expect(table.totals).toEqual(getEffectiveStatsFromPlacement(placement));
       }
     }
   });

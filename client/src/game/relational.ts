@@ -40,8 +40,11 @@ export function getEffectiveStats(chart: Chart, planet: PlanetName): PlanetStats
   return getEffectiveStatsFromPlacement(chart.planets[planet]);
 }
 
-// Healing leads, matching the verb pair in the panel's action buttons.
-export const STAT_KEYS = ["testimony", "affliction", "resolve", "luck"] as const;
+export const ACTION_STATS = [
+  { key: "testimony", verb: "Testimony" },
+  { key: "affliction", verb: "Affliction" },
+] as const;
+export const STAT_KEYS = [...ACTION_STATS.map(action => action.key), "resolve", "luck"] as const;
 
 export interface StatRow {
   key: keyof PlanetStats;
@@ -58,32 +61,21 @@ export interface StatRow {
 
 export interface StatTable {
   rows: StatRow[];
-  /** Operational read-outs for the closed modal — the same numbers, and the
-   *  same units, as the matching row totals. */
-  resolve: number; // the planet's Resolve
-  fortune: number;
-  afflict: number;
-  testify: number;
+  totals: PlanetStats;
 }
 
 /** The study table shows each stat in the same units the resolver uses. */
 export function deriveStatTable(p: PlanetPlacement): StatTable {
-  const eff = getEffectiveStatsFromPlacement(p);
+  const totals = getEffectiveStatsFromPlacement(p);
   const rows = STAT_KEYS.map((key): StatRow => ({
     key,
     core: p.base[key],
     placement: p.buffs[key],
     gains: p.gains?.[key] ?? 0,
     bonus: fortuneBonus(p, key),
-    total: eff[key],
+    total: totals[key],
   }));
-  return {
-    rows,
-    resolve: eff.resolve,
-    fortune: eff.luck,
-    afflict: eff.affliction,
-    testify: eff.testimony,
-  };
+  return { rows, totals };
 }
 
 /** The amount sent through the target's chart before any Health limits. */

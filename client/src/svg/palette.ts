@@ -14,12 +14,11 @@ export const NEUTRAL = {
 } as const;
 
 const FRESCO_AT = 50;
-const ELEMENTS_AT = 60;
+const EARTH_AIR_AT = 60;
 /** 0–100. At 0 each color is its King-scale swatch. */
 export const PASTEL_SOFTNESS = FRESCO_AT;
 
-/** Interpolate to the chosen OKLCH swatch, then fade toward a pale ground.
- *  Only the planets shift hue. */
+/** Interpolate to the chosen OKLCH swatch, then fade toward a pale ground. */
 function pastel(hex: string, target: number, lightness: number, chroma: number, hue?: number): string {
   const channel = (i: number) => parseInt(hex.slice(i, i + 2), 16) / 255;
   const [l, c, h] = XYZ_D50_to_OKLCH(sRGB_to_XYZ_D50([channel(1), channel(3), channel(5)]));
@@ -48,11 +47,14 @@ export const PLANET_SECONDARY = Object.fromEntries(
   Object.entries(PLANET_PRIMARY).map(([planet, color]) => [planet, `color-mix(in srgb, ${color} 56%, white)`]),
 ) as Record<PlanetName, string>;
 
+// Apricot and sky share lightness and chroma at opposite OKLCH hues.
+const ACTION_TONE = [0.782, 0.108] as const;
+const APRICOT_HUE = 51;
 export const ELEMENT_COLOR: Record<ElementType, string> = {
-  Fire:  pastel("#FF633C", ELEMENTS_AT, 0.744, 0.139),
-  Water: pastel("#436DE1", ELEMENTS_AT, 0.706, 0.125),
-  Air:   pastel("#FFF1A0", ELEMENTS_AT, 0.932, 0.083),
-  Earth: pastel("#94A257", ELEMENTS_AT, 0.703, 0.087), // Olive quarter of Earth (32 bis).
+  Fire:  pastel("#FF633C", FRESCO_AT, ...ACTION_TONE, APRICOT_HUE),
+  Water: pastel("#436DE1", FRESCO_AT, ...ACTION_TONE, APRICOT_HUE + 180),
+  Air:   pastel("#FFF1A0", EARTH_AIR_AT, 0.932, 0.083),
+  Earth: pastel("#94A257", EARTH_AIR_AT, 0.703, 0.087), // Olive quarter of Earth (32 bis).
 };
 
 export const LIGHT_COLOR = NEUTRAL.gold;
