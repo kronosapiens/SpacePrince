@@ -247,7 +247,7 @@ Crossing to the next map leaves Health unchanged.
 
 A Prince's chart is fixed at mint, but planets are unlocked progressively as a **function of cumulative relational encounter count** across the player's lifetime — not per run.
 Narrative encounters do not count.
-The unlock order follows the **Macrobian ascent** (the Hellenistic ordering of the soul's ascent through the planetary spheres, Earth outward).
+The unlock order follows the **Macrobian ascent**: the Chaldean order of the planetary spheres from the Moon outward, the reverse of the soul's descent in [Macrobius](../research/astrology/kabbalah-hermetic-notes.md#the-souls-journey-through-the-spheres).
 The Moon is present from the first encounter; each subsequent planet unlocks at a cumulative count of `2^i` for `i = 0..5` (`UNLOCK_THRESHOLDS` in `client/src/game/data.ts`):
 
 | Cumulative relational encounters | Unlock | Total planets |

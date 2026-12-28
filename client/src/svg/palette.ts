@@ -32,7 +32,8 @@ function pastel(hex: string, target: number, lightness: number, chroma: number, 
   return "#" + clip(rgb).map(v => Math.round(v * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
 }
 
-/** Planetary paths in Liber 777, Table I, column XV. */
+/** Planetary paths in Liber 777, Table I, column XV: the Golden Dawn's King
+ *  scale (docs/research/astrology/kabbalah-hermetic-notes.md, "Colors"). */
 export const PLANET_PRIMARY: Record<PlanetName, string> = {
   Sun:     pastel("#FF963C", FRESCO_AT, 0.804, 0.079, 63),
   Moon:    pastel("#478FFF", FRESCO_AT, 0.770, 0.078, 252),

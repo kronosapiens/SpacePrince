@@ -80,6 +80,25 @@ The [sign notes](astrology/sign-notes.md#how-a-sign-qualifies-a-house) suggest p
 In [earlier trades](https://github.com/kronosapiens/SpacePrince/issues/10#issuecomment-6159675987), choosing an offer without Light could bypass a dignity penalty.
 Today the [house fixes the offers](../mechanics/houses.md#1-what-a-house-fixes) and the game weights the draw by the [combined dignity](../mechanics/encounters.md#5-planets-in-the-house) of unlocked occupants.
 
+### Why do the planets arrive Moon first?
+
+The [unlock order](../mechanics/mechanics.md#111-planet-unlock-schedule) is the [Chaldean order](astrology/kabbalah-hermetic-notes.md#the-order-of-the-planets) of the spheres, read outward from the Moon.
+Macrobius lists what the soul acquires at each sphere on its way down, Saturn first; the Hermetic *Poimandres* lists what it gives up on the way back.
+The [notes](astrology/kabbalah-hermetic-notes.md#the-souls-journey-through-the-spheres) quote both, and show that Macrobius himself preferred a different order.
+
+### Which Tree of Life does the map draw?
+
+Applied to the [one pattern in 32](../mechanics/map.md#canonical-reference), the map's edge rules produce [Cordovero's arrangement](astrology/kabbalah-hermetic-notes.md#the-tree-and-its-twenty-two-channels) of the twenty-two channels.
+Kircher engraved a different arrangement, and the Golden Dawn put its letters and Tarot trumps on his.
+The reference image `img/tree-bahir.svg` copies a figure from Aryeh Kaplan's 1979 translation of the Bahir; the Bahir itself has no diagram.
+
+### Where do the planet and element colors come from?
+
+The [palette](../presentation/style.md#planetary-palette) starts from the Golden Dawn's [King scale](astrology/kabbalah-hermetic-notes.md#colors), a synthesis of the 1890s first printed in Crowley's *Liber 777* (1909).
+Older lists in the Tikkunei Zohar, the *Picatrix*, Ficino and Agrippa give the planets other colors, and none is a spectrum.
+The [Golden Dawn colors issue](https://github.com/kronosapiens/SpacePrince/issues/113) holds the palette comparisons and the tests still open.
+[astrology.md](astrology/astrology.md#the-occult-revival-18th19th-c) places the Order in the history of astrology.
+
 ## Writing
 
 ### How can the same choice express different motives?

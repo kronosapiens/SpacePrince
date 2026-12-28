@@ -142,7 +142,7 @@ Uses the trick of saying the opposite of what the listener expects.
 - **William Blake** (poet, 1757–1827) — *Proverbs of Hell*, the inversion as revelation.
 - **Pirkei Avot (*Ethics of the Fathers*)** — Charles Taylor (1897), Joshua Kulp Mishnah Yomit (CC-BY). Hillel's three questions, Akiva's paradoxes, Ben Bag Bag's "turn it over, and again turn it over."
 - **Attar** — *Bird Parliament* (FitzGerald 1889). The Simurgh recognition — thirty birds discovering the sought Bird is themselves; the self-inverting turn as mystical vocation.
-- **The Hermetica** — "as above, so below."
+- **The Emerald Tablet** — "as above, so below," the usual paraphrase of a Hermetic text outside the *Corpus Hermeticum* ([notes](../research/astrology/kabbalah-hermetic-notes.md#the-souls-journey-through-the-spheres)).
 
 ### Sourced quotations
 
