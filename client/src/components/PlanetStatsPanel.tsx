@@ -101,15 +101,14 @@ export function PlanetStatsPanel({
   const health = Math.max(0, table.totals.resolve - tension);
   const figure = (unit: keyof PlanetStats | "health", value: number, bonus = 0) => {
     const color = unit === "health" ? HEALTH_COLOR : ELEMENT_COLOR[statElement(unit)];
-    const next = preview?.[unit];
-    const changed = next !== undefined && next !== value;
+    const change = (preview?.[unit] ?? value) - value;
     return (
-      <span key={unit} className={changed ? "ps-value is-changing" : "ps-value"} style={{ color }}>
+      <span key={unit} className={change ? "ps-value is-changing" : "ps-value"} style={{ color }}>
         <TermText text={UNIT_LABEL[unit]} /> {value - bonus}
         {bonus > 0 && (
           <span className="ps-bonus" title={STAT_LABEL.luck} style={{ color: FORTUNE_COLOR }}> {signedValue(bonus)}</span>
         )}
-        {changed && <span className="ps-preview"> → {next}</span>}
+        {change !== 0 && <span className="ps-preview"> {signedValue(change)}</span>}
       </span>
     );
   };

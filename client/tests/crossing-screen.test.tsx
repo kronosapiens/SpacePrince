@@ -78,7 +78,7 @@ it("stages trades across planets and repeated restoration until Continue", () =>
   expect(button("−12 Damage").textContent).toContain("+12 Light");
   const damage = getEffectiveStats(prince.chart, "Moon").affliction;
   act(() => button("−12 Damage").focus());
-  expect(container.querySelector(".ps-stats .is-changing")?.textContent).toBe(`Damage ${damage + 12} → ${damage}`);
+  expect(container.querySelector(".ps-stats .is-changing")?.textContent).toBe(`Damage ${damage + 12} −12`);
   expect(container.querySelector(".ps-health .ps-preview")).toBeNull();
   click("−12 Damage");
   expect(container.querySelector('.ps-stats [title="Damage"]')?.closest(".ps-value")?.textContent).toBe(`Damage ${damage}`);
@@ -90,7 +90,7 @@ it("stages trades across planets and repeated restoration until Continue", () =>
   expect(container.querySelector(".ps-preview")).toBeNull();
   expect(button("−12 Healing").disabled).toBe(true);
   act(() => button("Health").focus());
-  expect(container.querySelector(".ps-health")?.textContent).toBe("Health 0 → 24");
+  expect(container.querySelector(".ps-health")?.textContent).toBe("Health 0 +24");
   expect(container.querySelector(".light-readout-delta")).toBeNull();
   click("Health");
   expect(container.querySelector(".ps-health")?.textContent).toBe("Health 24");
@@ -140,7 +140,9 @@ it("keeps Release all in place and lets the player reset it before continuing", 
   expect(button("Release all").textContent).toContain("+36 Light");
   expect(button("Continue").disabled).toBe(true);
   act(() => button("Release all").focus());
-  expect([...container.querySelectorAll(".ps-stats .is-changing .stat-label")].map(el => el.textContent)).toEqual(["Damage", "Fortune"]);
+  expect([...container.querySelectorAll(".ps-stats .is-changing")].map(el => el.textContent)).toEqual([
+    expect.stringMatching(/^Damage \d+ −12$/), expect.stringMatching(/^Fortune \d+ −12$/),
+  ]);
   expect(container.querySelector(".light-readout-delta")).toBeNull();
   click("Release all");
   expect(container.querySelector(".light-readout-n")?.textContent).toBe("348");

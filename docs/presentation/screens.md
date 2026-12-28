@@ -231,7 +231,7 @@ A turn's playback runs a little over two seconds with no propagation and half a 
 The per-motion durations live in `client/src/svg/timings.ts`.
 
 **Narrative.**
-The chart previews changes to Health and Stamina, and the planet panel shows the projected values.
+The chart previews changes to Health and Stamina, and the planet panel shows how much each value would change.
 If the choice would leave every unlocked planet dark, a warning under the prompt says the run will end.
 After confirmation the terms stay visible while affected planets flash and any planet going dark plays its combustion effect.
 House effects do not travel along aspects.
@@ -322,7 +322,7 @@ The silver Health glyph and number stay in the header across inspections, previe
 
 The compact panel shows a row of [elemental glyphs](style.md#elemental-glyphs) and values for **Healing, Damage, Stamina and Fortune**.
 The values include placement bonuses and gains from the run.
-In houses and at the Crossing, an arrow shows the projected value beside each number that would change.
+In houses and at the Crossing, each gain or loss appears in smaller type beside the current value, such as **48 +24** for a gain of 24 Stamina.
 The Crossing lists the four stat trades in the same order as the glyphs.
 
 In a relational encounter, the **Heal** and **Damage** buttons appear beneath the row when the player selects a planet that can act.

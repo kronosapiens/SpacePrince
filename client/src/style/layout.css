@@ -881,7 +881,11 @@ button.invite-text:focus-visible {
   outline-offset: 4px;
 }
 .ps-stats {
+  container-type: inline-size;
+  box-sizing: content-box;
+  min-height: 1lh;
   display: flex;
+  align-items: center;
   justify-content: space-evenly;
   gap: 6px;
   border-top: 1px solid color-mix(in srgb, var(--mist) 24%, transparent);
@@ -894,9 +898,9 @@ button.invite-text:focus-visible {
   letter-spacing: normal;
 }
 .ps-value { white-space: nowrap; }
-.ps-bonus { font-size: 0.85em; }
-/* Release all can change several stats at once. */
-.ps-stats:has(.is-changing ~ .is-changing) .ps-preview { display: block; }
+.ps-bonus, .ps-preview { font-size: 0.85em; }
+/* Fit four signed changes on one line without shrinking the panel on hover. */
+.ps-stats:has(.is-changing ~ .is-changing) .ps-value { font-size: min(1em, 6cqi); }
 @media (prefers-reduced-motion: reduce) {
   .ps-action { transform: none; }
 }
