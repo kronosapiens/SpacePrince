@@ -6,6 +6,7 @@ import { PLANETS } from "@/game/data";
 import { getEffectiveStats } from "@/game/relational";
 import { beginRun } from "@/game/run";
 import { Crossing } from "@/screens/Crossing";
+import { LIGHT_COLOR } from "@/svg/palette";
 import { createStubPrince } from "./fixtures";
 
 vi.mock("@/audio/engine", () => ({ playUISound: vi.fn() }));
@@ -43,15 +44,15 @@ function mount(map = 3) {
   ));
   return { run, onContinue };
 }
-const button = (label: string) => [...container.querySelectorAll("button")].find((el) => el.textContent?.startsWith(label))!;
+const button = (label: string) => [...container.querySelectorAll("button")].find((el) => el.textContent?.includes(label))!;
 const click = (label: string) => act(() => button(label).click());
 const select = (planet: string) => act(() => container.querySelector(`[data-guide="planet-self-${planet}"]`)!
   .dispatchEvent(new MouseEvent("click", { bubbles: true })));
 
 it("clears the planet and its preview without undoing trades when clicking away or toggling the planet", () => {
   const { onContinue } = mount();
-  click("Release 12 Damage");
-  act(() => button("Restore").focus());
+  click("−12 Damage");
+  act(() => button("Health").focus());
   expect(container.querySelector(".ps-ratio-preview")).not.toBeNull();
   act(() => container.querySelector(".chart-svg")!.dispatchEvent(new MouseEvent("click", { bubbles: true })));
   expect(container.querySelector(".ps-card")).toBeNull();
@@ -59,8 +60,8 @@ it("clears the planet and its preview without undoing trades when clicking away 
   expect(container.querySelectorAll(".option:disabled")).toHaveLength(5);
   expect(button("Reset all").disabled).toBe(false);
   select("moon");
-  expect(button("Restore").disabled).toBe(false);
-  expect(button("Release 12 Fortune").disabled).toBe(true);
+  expect(button("Health").disabled).toBe(false);
+  expect(button("−12 Fortune").disabled).toBe(true);
   select("moon");
   expect(container.querySelector(".ps-card")).toBeNull();
   click("Continue");
@@ -71,25 +72,26 @@ it("stages trades across planets and repeated restoration until Continue", () =>
   const { run, onContinue } = mount();
   const original = structuredClone(run);
   expect([...container.querySelectorAll(".option-text")].map((el) => el.textContent)).toEqual([
-    "Restore 24 Health", "Release 12 Damage", "Release 12 Healing", "Release 12 Stature", "Release 12 Fortune",
+    "+12 Health", "−12 Damage", "−12 Healing", "−12 Stature", "−12 Fortune",
   ]);
-  expect(button("Restore").textContent).toContain("-72 Light");
-  expect(button("Release 12 Damage").textContent).toContain("+12 Light");
-  click("Release 12 Damage");
-  expect(button("Release 12 Fortune").disabled).toBe(true);
-  act(() => button("Restore").focus());
+  expect(button("Health").textContent).toContain("−72 Light");
+  expect(button("−12 Damage").textContent).toContain("+12 Light");
+  click("−12 Damage");
+  expect(container.querySelector<HTMLElement>(".light-readout-v")?.style.getPropertyValue("--flash-color")).toBe(LIGHT_COLOR);
+  expect(button("−12 Fortune").disabled).toBe(true);
+  act(() => button("Health").focus());
   expect(container.querySelector(".ps-ratio-preview")).not.toBeNull();
   select("venus");
   expect(container.querySelector(".ps-ratio-preview")).toBeNull();
-  expect(button("Release 12 Healing").disabled).toBe(true);
-  act(() => button("Restore").focus());
+  expect(button("−12 Healing").disabled).toBe(true);
+  act(() => button("Health").focus());
   expect(container.querySelector(".ps-ratio-preview")?.textContent).toMatch(/^→ 24\//);
   expect(container.querySelector(".light-readout-delta")).toBeNull();
-  click("Restore");
+  click("Health");
   expect(container.querySelector(".ps-ratio")?.textContent).toContain("24/");
-  click("Restore");
-  expect(button("Restore").disabled).toBe(true);
-  click("Release 12 Healing");
+  click("Health");
+  expect(button("Health").disabled).toBe(true);
+  click("−12 Healing");
   expect(container.querySelector(".crossing-heading p")).not.toBeNull();
   expect(container.querySelector(".light-readout-n")?.textContent).toBe("192");
   expect(run).toEqual(original);
@@ -105,12 +107,12 @@ it("stages trades across planets and repeated restoration until Continue", () =>
 it("resets all planets, trades and projections while keeping the selected planet", () => {
   const { run, onContinue } = mount();
   expect(button("Reset all").disabled).toBe(true);
-  click("Release 12 Damage");
+  click("−12 Damage");
   select("venus");
-  click("Restore");
-  click("Release 12 Healing");
+  click("Health");
+  click("−12 Healing");
   expect(container.querySelector(".light-readout-n")?.textContent).toBe("264");
-  act(() => button("Restore").focus());
+  act(() => button("Health").focus());
   expect(container.querySelector(".ps-ratio-preview")).not.toBeNull();
   click("Reset all");
   expect(button("Reset all").disabled).toBe(true);
@@ -119,7 +121,7 @@ it("resets all planets, trades and projections while keeping the selected planet
   expect(container.querySelector(".ps-ratio-preview")).toBeNull();
   expect(container.querySelector(".light-readout-n")?.textContent).toBe("312");
   select("moon");
-  expect(button("Release 12 Damage").disabled).toBe(false);
+  expect(button("−12 Damage").disabled).toBe(false);
   expect(onContinue).not.toHaveBeenCalled();
   click("Continue");
   expect(onContinue).toHaveBeenCalledWith(run);

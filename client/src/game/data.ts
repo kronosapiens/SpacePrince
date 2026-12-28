@@ -48,6 +48,11 @@ export const ELEMENT_BUFFS: Record<ElementType, PlanetBaseStats> = {
   Air:   { affliction: 0, testimony: 0, resolve: 0, luck: 12 },
 };
 
+/** Each stat has one element that raises it. */
+export function statElement(key: keyof PlanetBaseStats): ElementType {
+  return (Object.keys(ELEMENT_BUFFS) as ElementType[]).find(element => ELEMENT_BUFFS[element][key])!;
+}
+
 export const SIGN_MODALITY: Record<SignName, ModalityType> = {
   Aries: "Cardinal", Taurus: "Fixed", Gemini: "Mutable", Cancer: "Cardinal",
   Leo: "Fixed", Virgo: "Mutable", Libra: "Cardinal", Scorpio: "Fixed",

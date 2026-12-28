@@ -154,7 +154,9 @@ The point: a player who holds a screenshot of the map next to a screenshot of an
 
 The planets follow the [King scale in *Liber 777*](https://github.com/kronosapiens/SpacePrince/issues/113) in spectrum order.
 Mars is scarlet, the Sun orange, Mercury yellow, Venus emerald, the Moon blue, Saturn indigo and Jupiter violet.
-`PASTEL_SOFTNESS` in [palette.ts](../../client/src/svg/palette.ts) adjusts lightness and chroma across the planets and elements while preserving each hue.
+`PASTEL_SOFTNESS` in [palette.ts](../../client/src/svg/palette.ts) adjusts lightness and chroma across the planets and elements.
+At 50 the seven planets use the Fresco palette, with small hue shifts across the rainbow.
+The four elements retain their original hues.
 Transitions between planets should feel like shifts in light — dawn to dusk, season to season.
 
 <details>
@@ -181,8 +183,12 @@ Transitions between planets should feel like shifts in light — dawn to dusk, s
 | Fortune | Air | Up with a bar | Pale yellow |
 | Stature | Earth | Down with a bar | Olive |
 
-The color belongs to the glyph, leaving the stat name in Bone.
-The shape alone identifies the stat in [house responses](screens.md#32-narrative-layout-asymmetric).
+Each stat’s name, glyph and signed amount share its elemental color.
+[House responses](screens.md#32-narrative-layout-asymmetric) show the signed amount and glyph alone.
+
+Health uses silver `#EAF0FE` for its arc, glyph and text.
+The glyph shows a dot inside an open arc.
+Light uses pale gold `#F4D392`, the same color as the chart rings and ticks.
 
 ### Neutrals
 
@@ -192,7 +198,7 @@ The palette is supplemented by a four-step neutral scale, used for backgrounds, 
   The default canvas.
 - **Smoke:** `#2A2730` — secondary ground for layered surfaces.
 - **Bone:** `#E8E2D4` — primary text, light strokes against dark.
-- **Mist:** `#9A95A0` — secondary text, inactive elements.
+- **Mist:** `#9A95A0` — secondary text, subheadings, inactive elements.
 
 Neutrals are warm-cool balanced toward the cool side so they sit cleanly against any planetary tint.
 They never compete.
@@ -202,9 +208,9 @@ They never compete.
 - **Solid fills** are the default.
   Most marks are solid.
 - **Radial gradients** are permitted on planet halos, star glows, and the ambient screen tint, and run from a single color at the center to transparent at the edge — never from one palette color to another.
-  The halo uses the planet's primary color, turning gold for [Fortune](../mechanics/mechanics.md#113-fortune).
-  The rim, halo and glyph of a fortunate planet use the same gold as Light.
-  A dark outline separates the gold glyph from the planet's disc.
+  The halo normally uses the planet's primary color.
+  On a successful [Fortune](../mechanics/mechanics.md#113-fortune) roll, the rim, halo and glyph take the same pale yellow as Fortune's Air triangle.
+  A dark outline separates the glyph from the planet's disc.
   The pulse behind a planet taking a hit uses the color of Fire or Water.
   NFT stars use bone for both their solid cores and fading glows ([nft.md](nft.md), "Radius and brightness").
 - **Linear gradients** are forbidden.
@@ -238,8 +244,7 @@ Three orthogonal signals share the chart and must read apart:
   The propagation pulse brightens that same line briefly (§7); it does not crossfade or travel planet hues.
 - **Effect polarity (Damage/Heal)** — the action buttons, projected span on the Health arc and interaction ring share Fire for Damage and Water for Heal.
   The ring is **mist** until a verb is determined for its planet — the opponent's precommit, or the player's action preview — and takes the verb's colour then, the same grammar as the arc inside it.
-  Mist rather than bone because the arc is bone, and a bone ring just outside a bone arc reads as one double ring on an undamaged planet.
-  Mist separates them and puts the two neutrals where the scale already defines them: bone is state, mist is affordance.
+  Mist keeps the interaction ring distinct from the silver Health arc even at full Health.
   A dimmer ring does not weaken the invite, because the breath is what marks the tappable (§7), not the brightness.
   It does not carry the planet's own colour: the disc, the glyph and the halo already state identity three times, so the ring's hue was decoration, and spending it on the verb is what lets a precommit read at its source rather than only through its consequences on the other chart.
 

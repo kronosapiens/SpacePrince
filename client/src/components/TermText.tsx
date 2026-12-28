@@ -1,34 +1,49 @@
 import { Fragment, type ReactNode } from "react";
-import { STAT_LABEL } from "@/copy/interface";
-import { ELEMENT_BUFFS } from "@/game/data";
+import { HEALTH, signedValue, STAT_LABEL, UNIT_LABEL, type Change } from "@/copy/interface";
+import { statElement } from "@/game/data";
 import { STAT_KEYS } from "@/game/relational";
 import type { ElementType, PlanetName } from "@/game/types";
-import { ELEMENT_COLOR, PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
+import { ELEMENT_COLOR, HEALTH_COLOR, LIGHT_COLOR, PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
 
-/** Each element raises one stat. Use the same association in the chart and prose. */
-const elements = Object.keys(ELEMENT_BUFFS) as ElementType[];
-const statElements = new Map(STAT_KEYS.map((key) =>
-  [STAT_LABEL[key], elements.find((element) => ELEMENT_BUFFS[element][key])],
-));
+const statElements = new Map(STAT_KEYS.map(key => [STAT_LABEL[key], statElement(key)]));
 
-function StatLabel({ name, element }: { name: string; element: ElementType }) {
-  const down = element === "Water" || element === "Earth";
+type Mark = ElementType | "arc";
+const markColor = (mark: Mark) => mark === "arc" ? HEALTH_COLOR : ELEMENT_COLOR[mark];
+
+function StatLabel({ name, mark }: { name: string; mark: Mark }) {
+  const down = mark === "Water" || mark === "Earth";
+  const color = markColor(mark);
   return (
-    <span className="stat-label" title={name}>
-      <svg viewBox="0 0 36 32" fill="none" stroke={ELEMENT_COLOR[element]} strokeWidth="2.7" aria-hidden="true">
-        <g transform={down ? "rotate(180 18 16)" : undefined}>
-          <path d="M18 3 L33 29 H3 Z" />
-          {(element === "Air" || element === "Earth") && <path d="M1 16 H35" />}
-        </g>
+    <span className="stat-label" title={name} style={{ color }}>
+      <svg viewBox="0 0 36 32" fill="none" stroke={color} strokeWidth="2.7" aria-hidden="true">
+        {mark === "arc" ? (
+          <>
+            <circle cx="18" cy="16" r="6" fill={color} stroke="none" />
+            <path d="M18 30 A14 14 0 1 1 30.12 9" strokeLinecap="round" />
+          </>
+        ) : (
+          <g transform={down ? "rotate(180 18 16)" : undefined}>
+            <path d="M18 3 L33 29 H3 Z" />
+            {(mark === "Air" || mark === "Earth") && <path d="M1 16 H35" />}
+          </g>
+        )}
       </svg>
       <span>{name}</span>
     </span>
   );
 }
 
-/** Named quantities keep their capitals. Aspect takes gold in any case. */
-const NAMED_TERMS = new Set(["Health", "Light"]);
-const ASPECT_RE = /^aspects?$/i;
+/** Keep the sign, quantity and unit together, even when only the glyph is visible. */
+export function Amount({ unit, value }: Change) {
+  const name = UNIT_LABEL[unit];
+  const mark = unit === "light" ? null : unit === "health" ? "arc" : statElement(unit);
+  return (
+    <span className="amount" style={{ color: mark ? markColor(mark) : LIGHT_COLOR }}>
+      {signedValue(value)} {mark ? <StatLabel name={name} mark={mark} /> : name}
+    </span>
+  );
+}
+
 /** The remaining verb forms take the corresponding action button's colour. */
 const DAMAGE_RE = /^damag(?:e[sd]?|ing)$/i;
 const HEAL_RE = /^heal(?:s|ed|ing)?$/i;
@@ -64,13 +79,11 @@ function accentTerms(text: string): ReactNode {
     if (Object.hasOwn(PLANET_PRIMARY, part)) {
       return <Fragment key={i}>{planetName(part as PlanetName)}</Fragment>;
     }
-    const element = statElements.get(part);
-    if (element) return <StatLabel key={i} name={part} element={element} />;
-    const color = DAMAGE_RE.test(part) ? VALENCE_COLOR.Affliction : HEAL_RE.test(part) ? VALENCE_COLOR.Testimony : undefined;
-    return color || NAMED_TERMS.has(part) || ASPECT_RE.test(part) ? (
-      <span key={i} className="term" style={color ? { color } : undefined}>{part}</span>
-    ) : (
-      part
-    );
+    const mark = part === HEALTH ? "arc" : statElements.get(part);
+    if (mark) return <StatLabel key={i} name={part} mark={mark} />;
+    const color = part === UNIT_LABEL.light ? LIGHT_COLOR
+      : DAMAGE_RE.test(part) ? VALENCE_COLOR.Affliction
+      : HEAL_RE.test(part) ? VALENCE_COLOR.Testimony : undefined;
+    return color ? <span key={i} className="term" style={{ color }}>{part}</span> : part;
   });
 }

@@ -23,7 +23,7 @@ export const ABOUT = {
  *  they are doing, and what the player's choice means. Say the plain thing
  *  first and attach the game's term to it second; never explain a term with
  *  another term of the game. The note on the Other's action states the
- *  amount of their move. The note on the gold symbol explains the Fortune bonus.
+ *  amount of their move. The note on the pale yellow symbol explains the Fortune bonus.
  *  A chart is a person, and each planet on it is a part of that person. An
  *  encounter's ruler sets what generates Light there; the wording never says
  *  the Other wants something.
@@ -76,7 +76,7 @@ export const GUIDE_COPY = {
       },
       choose: {
         label: "Choose a planet to respond",
-        body: `Your planet receives their action before responding. The gray arc shows Health. A planet with a gold symbol gains ${FORTUNE_BONUS} Damage and Healing.`,
+        body: `Your planet receives their action before responding. The bright arc shows Health. A pale yellow symbol means Fortune adds ${FORTUNE_BONUS} Damage and Healing.`,
       },
     },
     verb: {

@@ -48,7 +48,7 @@ export const CODEX: CodexGroup[] = [
           "To the ancients a planet was a wandering star — any light that moves against the fixed stars. Seven can be followed with the naked eye: the Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn. Babylon named them.",
           "Each is a way of acting — a will, a mood, a kind of force.",
         ],
-        inPlay: `Your planets unlock one at a time, the Moon first. At the start of each relational encounter, every lit planet you have unlocked rolls its Fortune out of ${FORTUNE_SCALE}. On a success its symbol turns gold and it gains ${FORTUNE_BONUS} Damage and Healing for the encounter.`,
+        inPlay: `Your planets unlock one at a time, the Moon first. At the start of each relational encounter, every lit planet you have unlocked rolls its Fortune out of ${FORTUNE_SCALE}. On a success its symbol turns pale yellow and it gains ${FORTUNE_BONUS} Damage and Healing for the encounter.`,
         see: ["natal-chart", "rulership", "sect"],
       },
       {

@@ -149,9 +149,8 @@
   100% { opacity: 0;    transform: translate(-50%, -50%) scale(1.7); }
 }
 @keyframes light-pop {
-  0%   { transform: scale(1);    color: var(--gold); }
+  0%, 100% { transform: scale(1); }
   35%  { transform: scale(1.22); color: var(--flash-color); }
-  100% { transform: scale(1);    color: var(--gold); }
 }
 
 .anim-combust {
@@ -242,12 +241,15 @@
 }
 
 /* Text uses the planets' shared glow and clock without dimming the characters. */
-.invite-text {
+.invite-text:not(:disabled) {
   text-shadow: 0 0 var(--invite-glow-blur)
     color-mix(in srgb, currentColor calc(100% * var(--invite-glow-opacity)), transparent);
 }
-.invite-text:is(:hover, :focus-visible) {
-  --invite-glow-opacity: 1;
+/* Secondary text controls share the steady glow without pulsing at rest. */
+:is(.invite-text, .settings-menu-button, .settings-toggle, .codex-index-term,
+    .codex-see-term, .about-credits, .credits a, .title-second, .index-link,
+    .token-controls button):not(:disabled):is(:hover, :focus-visible) {
+  text-shadow: 0 0 var(--invite-glow-blur) currentColor;
 }
 
 /* The drop-shadow glow lives on the base ring class so it persists when the

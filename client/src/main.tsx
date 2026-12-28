@@ -4,7 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import { ActivePlanetProvider } from "@/state/ActivePlanetContext";
 import { InfoCardProvider } from "@/state/InfoCardContext";
 import { PrinceStoreProvider } from "@/state/PrinceStore";
-import { PLANET_PRIMARY } from "@/svg/palette";
+import { NEUTRAL, PLANET_PRIMARY } from "@/svg/palette";
 import { applyTimings } from "@/svg/timings";
 import { subscribeTuning } from "@/svg/tuning";
 import { App } from "./App";
@@ -16,6 +16,7 @@ import "./style/layout.css";
 const rootEl = document.getElementById("root");
 if (!rootEl) throw new Error("#root missing");
 
+document.documentElement.style.setProperty("--gold", NEUTRAL.gold);
 for (const [planet, color] of Object.entries(PLANET_PRIMARY)) {
   document.documentElement.style.setProperty(`--${planet.toLowerCase()}`, color);
 }

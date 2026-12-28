@@ -97,7 +97,7 @@ export const CHART_STYLE = {
     rimStrokeMin: STROKE_LIGHT,
     symbolRatio: 1.2,
   },
-  // The dark outline keeps the gold symbol legible on pale discs.
+  // The dark outline keeps the Fortune symbol legible on pale discs.
   fortune: { stroke: STROKE_HEAVY, glyphStroke: STROKE_MEDIUM, glow: 7, glowOpacity: 0.72 },
   /** Diagram — ghost (un-revealed) planet: dashed outline + faded glyph. */
   ghost: { outlineOpacity: 0.35, glyphOpacity: 0.4, dash: "2 4" },
@@ -153,18 +153,8 @@ export const CHART_STYLE = {
     degreesPerPoint: 2,
     stroke: STROKE_HEAVY,
     trackOpacity: 0.3,
-    // Full, matching the interaction ring's steady opacity. The arc is state and
-    // the ring is affordance, so the arc should never be the dimmer of the two —
-    // and since it is bone against the ring's mist, equal opacity leaves it the
-    // brighter mark, which is the hierarchy we want. The track stays faint: it
-    // is the spent span, and at full it would erase the boundary it exists to
-    // show.
-    //
-    // It also has to stay bright for the diff's sake, which is the opposite of
-    // what it looks like. The diff separates by being *darker* than this span
-    // (see palette.ts), so every point of brightness the bone keeps is contrast
-    // the diff gains. Dimming this to 0.8 to "make room" cost the diff 6 points
-    // of L* and bought nothing.
+    // Keep remaining Health brighter than the interaction ring and the
+    // projected change. The faint track shows the spent span.
     remainingOpacity: 1,
     diffOpacity: 1,
     /** The diff is the one mark that says what a blow will do, and it is short

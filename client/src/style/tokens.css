@@ -1,4 +1,4 @@
-/* Planet colors (--moon, --venus, etc.) come from src/svg/palette.ts via main.tsx. */
+/* --gold and the planet colors come from src/svg/palette.ts via main.tsx. */
 
 :root {
   /* Neutrals (style.md §5) */
@@ -6,8 +6,6 @@
   --smoke: #2A2730;
   --bone: #E8E2D4;
   --mist: #9A95A0;
-  --gold: #C9A96A;
-  --gold-hi: #FFD24A;
 
   /* Type stack — ported aliases for design parity */
   --display: "Alegreya", Georgia, serif;

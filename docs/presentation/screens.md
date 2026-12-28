@@ -111,7 +111,9 @@ Named quantities are capitalized in prose — **Health, Stature, Fortune, Light*
 Tension and aspects stay lowercase in flowing text.
 Display labels — table headers, stat lines, the uppercase micro-type (SELF, OTHER) — take title or upper case as chrome styling, independent of prose casing.
 
-`TermText` gives Health, Light and aspect the gold accent and supplies the glyphs, so copy stays plain text.
+`TermText` supplies the glyphs and colors, so copy stays plain text.
+Health appears in silver and Light in pale gold.
+The word “aspect” takes the surrounding text color.
 
 ---
 
@@ -175,7 +177,7 @@ On arrival the game [draws up to two eligible responses](../mechanics/encounters
 It weights the draw by the combined dignity of the house’s unlocked occupants, including dark planets.
 
 Each response has a short line above its [terms](../../client/src/copy/exchanges.ts).
-Stat costs and gains show the amount and glyph alone, with the stat name available on hover and to screen readers.
+Stat and Health changes show the signed amount and glyph in the same color, with the name available on hover and to screen readers.
 If the house’s Joy planet is unlocked and at full Health, it can open an extra [Joy response](../mechanics/encounters.md#4-joy) bearing its name.
 A response that costs more Light than the player has stays visible and disabled.
 Some responses read “No change” beneath the line.
@@ -240,7 +242,7 @@ Stature is a multiple of 12 ([mechanics.md §10](../mechanics/mechanics.md#10-he
 A full circle represents 180 points.
 
 - The **faint track** shows the planet’s Stature, so a resting chart shows which planets are sturdy without a number.
-- The **bright span** is the planet's Health, what it can still absorb.
+- The **silver span** is the planet's Health, what it can still absorb.
 - The **combustion end is pinned at 6 o'clock**, and tension accumulates toward it, so the bright span shortens by its free end descending into the anchor and every planet dies at the same point on the dial.
 - The **projected span** shows the change the declared action would make to the boundary — Fire for Damage and Water for Heal.
   A span that would close turns ember with a dot at the anchor ([style.md §5](style.md#5-color-rules)).
@@ -297,7 +299,8 @@ In a house, choose a response and follow its prompt.
 A response can require zero, one or two distinct planets.
 For a lesson in III, choose the student first, then a teacher with more of the chosen stat.
 Only eligible planets invite selection.
-The terms show who pays and who gains, with exact Health amounts once the preview is complete.
+The terms show who pays and who gains, with fixed costs visible before selection.
+The completed preview gives the exact Health restored or sacrificed.
 The preview and commitment use the same resolver.
 Select the second planet again to change it, or the first to clear both.
 Changing the response clears the selected planets.
@@ -331,7 +334,7 @@ With study **on**, the box **drops open downward** (its top fixed) and the actio
   **Run** appears when a stat has changed during the run.
   The **Fortune** column shows temporary Damage and Healing bonuses during relational encounters.
   Fortune uses the same 12-point steps as Damage, Healing and Stature.
-  A gold glyph, bright rim and soft halo mark each [fortunate planet](../mechanics/mechanics.md#113-fortune) before the player chooses.
+  A glyph, bright rim and soft halo in the color of Air mark each [fortunate planet](../mechanics/mechanics.md#113-fortune) before the player chooses.
   The panel explains the benefit.
   Dignity affects the house draw (§3.2) and has no row in the stat table.
 
@@ -394,7 +397,8 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
   Light has no upper bound anywhere in the design, so it cannot be drawn as a fraction of anything without inventing one — and that would be the first dishonest number in the game.
   A numeral invents nothing: it has no denominator to imply and nothing to decode.
   It reads the same on every screen: centred at the bottom of the encounter, the house screen and the map, at one height, with the button row below it.
-  While a verb is indicated for a previewed planet, the numeral carries the projected gain for that move in the verb's colour, computed by the same function that will award it — verb-dependent information, so it appears only once a verb is indicated (§3.6), and it shows `+0` plainly on a node the planet cannot score on.
+  Once the player indicates an action (§3.6), the projected gain appears beside the total in the same pale gold.
+  The function that awards Light also computes the preview, including `+0` when the planet cannot score.
   When Damage and Healing offset each other, the preview shows both totals on the Other above the turn dots.
   This breakdown appears only when the acting planet can earn Light from the net change.
   Once the last effect lands on the Other, a positive award updates the total once and pulses in the ruler's colour.
@@ -423,8 +427,8 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
   It shows on each run's first map only, and is absent while nothing waits on the player or the guide is open.
   Playtesters still found the game confusing with the invite rings alone, so the step is named outright.
 - **The rule and the ruler.**
-  One line above the wheels between the SELF and OTHER labels states how you gain Light here, for example *Gain Light from net Healing*.
-  The rule takes the ruler's colour and Light takes the gold the named terms share.
+  One line above the wheels between the SELF and OTHER labels states how you gain Light here, for example *Gain Light from healing the other*.
+  The rule takes the ruler's colour and Light appears in pale gold.
   Under it, in the corner between the wheels, the encounter's ruler ([mechanics.md §11](../mechanics/mechanics.md#11-encounter--map--run-flow)), named in the colour its node takes on the map.
   `ENCOUNTER_RULES` in [interface.ts](../../client/src/copy/interface.ts) holds one rule line per ruler.
   The number's meaning changes per node, so the rule is stated for the whole encounter, in every state, rather than discovered, unchanged as turns and acting planets change, from entry through resolution.
@@ -465,11 +469,12 @@ Renders the Sephirot-pattern node graph from [map.md](../mechanics/map.md) again
 
 - **The diagram** sits beside the player's chart, with the breathing room [style.md §10](style.md#10-the-maps-visual-treatment) asks for, and a Roman numeral naming which map of the run this is.
 - **The chart** stays inspectable at full size, with Health on each arc and planets at zero dimmed (§3.5.1).
-  It carries the same Health across a map crossing with no recovery animation.
+  Health carries over between maps, including any recovery bought at [The Crossing](../mechanics/mechanics.md#10-health-and-recovery).
 - **Unlock moments** land here as an interstitial: surfacing back from an encounter that crossed a Macrobian threshold (cumulative relational encounters 1, 2, 4, 8, 16, 32 — per [mechanics.md §11.1](../mechanics/mechanics.md#111-planet-unlock-schedule)) presents the new planet's introduction in the info card (§3.6.2); on dismissal the planet stands unghosted in its computed sign on the chart.
 - **Light** stands at the bottom centre, where it stands on every screen (§3.7).
-- **Continue** appears in the row below Light once a map other than the seventh is finished.
-  The finished map stays until the player activates it; then the map fades out while the chart stays, and the next map fades in.
+- **The Crossing** replaces the diagram at the end of each map.
+  A restore shows the Health the selected planet will regain alongside the full Light price.
+  **Continue** below Light confirms the trades and advances to the next map or ends the run after map VII.
 - **New Run** appears in that row once the run is over and its star's card has closed (§6).
 
 ### 4.2 Nodes

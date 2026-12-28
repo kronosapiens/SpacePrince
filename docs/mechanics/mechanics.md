@@ -319,7 +319,7 @@ Mercury starts at 96, the Moon and Jupiter at 72, the Sun at 48, and Venus, Mars
 Air and matching sect each add 12.
 Only the player rolls, and a miss leaves the planet unchanged.
 
-The planet's symbol turns gold on a success, visible before the first choice.
+On a success the planet's symbol takes the color of Fortune before the first choice.
 The planet gains 12 Damage and 12 Healing on every turn of that encounter.
 The result stays the same through the encounter, including on reload.
 Leaving clears the bonus.

@@ -1,12 +1,12 @@
-import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type CSSProperties, Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CHART_CENTER, OUTER_RING_R } from "@/svg/viewbox";
 import type { Chart, PlanetName, PlanetStats, Polarity } from "@/game/types";
 import { deriveStatTable } from "@/game/relational";
 import { PLANET_ROLE } from "@/copy/flavor";
 import { FORTUNE_ROLL, PLANET_GLOSS, describeStat } from "@/copy/exposition";
-import { TermText } from "@/components/TermText";
-import { ACTION_NAME, CHART_COPY, FORTUNE_EFFECT, HEALTH, STAT_COLUMNS, STAT_LABEL } from "@/copy/interface";
-import { PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
+import { Amount, TermText } from "@/components/TermText";
+import { ACTION_NAME, CHART_COPY, FORTUNE_CHANGES, HEALTH, STAT_COLUMNS, STAT_LABEL } from "@/copy/interface";
+import { FORTUNE_COLOR, HEALTH_COLOR, PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
 import { playUISound } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
 
@@ -161,8 +161,8 @@ export function PlanetStatsPanel({
                 ) : name}
                 <span className="ps-epithet">{PLANET_ROLE[planet].toUpperCase()}</span>
               </span>
-              <span className="ps-ratio">
-                <span className="ps-ratio-label">{HEALTH}</span>
+              <span className="ps-ratio" style={{ color: HEALTH_COLOR }}>
+                <span className="ps-ratio-label"><TermText text={HEALTH} /></span>
                 {Math.max(0, table.resolve - tension)}/{table.resolve}
                 {resolvePreview && <span className="ps-ratio-preview">→ {Math.max(0, resolvePreview.resolve - resolvePreview.tension)}/{resolvePreview.resolve}</span>}
               </span>
@@ -170,7 +170,10 @@ export function PlanetStatsPanel({
           </div>
 
           {fortunate && (
-            <div className="ps-fortune"><TermText text={FORTUNE_EFFECT} /></div>
+            <div className="ps-fortune">
+              <TermText text={STAT_LABEL.luck} /> ·
+              {FORTUNE_CHANGES.map(change => <Fragment key={change.unit}> <Amount {...change} /></Fragment>)}
+            </div>
           )}
 
           {study ? (
@@ -192,7 +195,7 @@ export function PlanetStatsPanel({
                     <th scope="col">{STAT_COLUMNS.core}</th>
                     <th scope="col">{STAT_COLUMNS.placement}</th>
                     {hasGains && <th scope="col">{STAT_COLUMNS.gains}</th>}
-                    {hasBonus && <th scope="col">{STAT_LABEL.luck}</th>}
+                    {hasBonus && <th scope="col" style={{ color: FORTUNE_COLOR }}>{STAT_LABEL.luck}</th>}
                     <th scope="col">{STAT_COLUMNS.total}</th>
                   </tr>
                 </thead>

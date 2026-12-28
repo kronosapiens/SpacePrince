@@ -1,11 +1,12 @@
 import type { CSSProperties, ReactNode } from "react";
 import { TermText } from "@/components/TermText";
+import { signedValue, UNIT_LABEL } from "@/copy/interface";
 
 interface LightStackProps {
   /** The run's Light. */
   light: number;
-  /** What the indicated gesture would add, in its verb's colour. */
-  gain?: { value: number; color: string } | null;
+  /** What the indicated gesture would add to the total. */
+  gain?: number | null;
   /** The pulse behind the digits, replayed whenever its epoch changes. */
   pulse?: { epoch: number; color: string } | null;
   /** A row above Light (the encounter's turn dots). */
@@ -28,7 +29,7 @@ export function LightStack({ light, gain, pulse, above, children, className = ""
           rendering that invents nothing: no denominator, no ceiling, nothing to
           decode. */}
       <div className="light-readout">
-        <span className="eyebrow"><TermText text="Light" /></span>
+        <span className="eyebrow"><TermText text={UNIT_LABEL.light} /></span>
         <span
           className="light-readout-v"
           style={pulse ? ({ "--flash-color": pulse.color } as CSSProperties) : undefined}
@@ -37,10 +38,8 @@ export function LightStack({ light, gain, pulse, above, children, className = ""
           <span key={`n-${pulse?.epoch ?? 0}`} className={pulse ? "light-readout-n anim-light-pop" : "light-readout-n"}>
             {Math.round(light)}
           </span>
-          {gain && (
-            <span className="light-readout-delta" data-guide-part style={{ color: gain.color }}>
-              +{gain.value}
-            </span>
+          {gain != null && (
+            <span className="light-readout-delta" data-guide-part>{signedValue(gain)}</span>
           )}
         </span>
       </div>

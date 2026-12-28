@@ -25,7 +25,7 @@ import {
   SIGN_LABEL_R, TICK_INNER_R, TICK_OUTER_R,
 } from "@/svg/viewbox";
 import { PLANET_GLYPH, SIGN_GLYPH } from "@/svg/glyphs";
-import { ASPECT_COLOR, COMBUST_WARNING, NEUTRAL, PLANET_PRIMARY, PLANET_SECONDARY, VALENCE_COLOR } from "@/svg/palette";
+import { ASPECT_COLOR, COMBUST_WARNING, FORTUNE_COLOR, HEALTH_COLOR, NEUTRAL, PLANET_PRIMARY, PLANET_SECONDARY, VALENCE_COLOR } from "@/svg/palette";
 import { CHART_STYLE } from "@/svg/chart-style";
 import { hexagramPoints } from "@/svg/geometry";
 import { timings } from "@/svg/timings";
@@ -427,7 +427,7 @@ export function Chart(props: ChartProps) {
           );
         })}
         {[...PLANETS, "Fortune" as const].map((p) => {
-          const c = p === "Fortune" ? NEUTRAL.gold : PLANET_PRIMARY[p];
+          const c = p === "Fortune" ? FORTUNE_COLOR : PLANET_PRIMARY[p];
           return (
             <radialGradient key={`h-${p}`} id={`v2-halo-${p}`}>
               <stop offset="0%" stopColor={c} stopOpacity={CHART_STYLE.glow.halo.core} />
@@ -629,13 +629,13 @@ function PlanetGlyph({
 
   const fill = combusted ? NEUTRAL.char : c;
   const fillOpacity = combusted ? CHART_STYLE.planet.discCombustedOpacity : CHART_STYLE.planet.discOpacity;
-  const rim = fortunate ? NEUTRAL.gold : PLANET_SECONDARY[point.planet];
+  const rim = fortunate ? FORTUNE_COLOR : PLANET_SECONDARY[point.planet];
   const halo = `url(#v2-halo-${fortunate ? "Fortune" : point.planet})`;
   const { glow, glowOpacity } = CHART_STYLE.fortune;
   const rimGlow = fortunate && tuning.showGlow
     ? `drop-shadow(0 0 ${glow}px color-mix(in srgb, ${rim} ${glowOpacity * 100}%, transparent))`
     : undefined;
-  const glyphFill = fortunate ? NEUTRAL.gold : combusted ? NEUTRAL.mist : deepShade(c);
+  const glyphFill = fortunate ? FORTUNE_COLOR : combusted ? NEUTRAL.mist : deepShade(c);
 
   // Outer wrapper carries the optional action-glow pulse. The desaturation
   // envelope (.anim-combust) lives on the inner glyph wrapper so the burst /
@@ -646,19 +646,8 @@ function PlanetGlyph({
 
   const ringShown = active || selected || ((invite || focused) && interactive);
   const ringSteady = active || selected || hovered || focused;
-  // Neutral at rest, the verb once one is determined — the same grammar as the
-  // Resolve arc inside it. The ring used to restate the planet's own colour,
-  // which the disc, the glyph and the halo already carry three times over, so
-  // the hue was decoration; spending it on the verb is what lets a precommit
-  // read at its source rather than only through its consequences on the other
-  // chart.
-  //
-  // Mist, not bone: the arc is bone, and a bone ring six units outside it was
-  // perceptually the same colour (ΔE 0). Mist separates them (ΔE 31) and matches
-  // what the neutral scale is for — bone is state, mist is affordance. Testify
-  // is the pair this costs (ΔE 61 → 41, still far past the threshold where two
-  // colours read apart); afflict slightly gains. The ring stays legible as an
-  // invite because the breath marks the tappable, not the brightness.
+  // Mist keeps the interaction ring distinct from the brighter Health arc
+  // just inside it. Once a verb is known, the ring shows its colour.
   const indicatedVerb = active || selected ? ringVerb : null;
   const ringColor = indicatedVerb ? VALENCE_COLOR[indicatedVerb] : NEUTRAL.mist;
 
@@ -866,7 +855,7 @@ function PlanetArc({
         stroke={NEUTRAL.bone} opacity={CHART_STYLE.resolveArc.trackOpacity} width={stroke} />
       {spent < resolve && (
         <ArcStroke r={r} from={at(spent)} to={at(resolve)}
-          stroke={NEUTRAL.bone} opacity={CHART_STYLE.resolveArc.remainingOpacity} width={stroke} />
+          stroke={HEALTH_COLOR} opacity={CHART_STYLE.resolveArc.remainingOpacity} width={stroke} />
       )}
       {diff && (
         // `color` feeds the class's currentColor drop-shadow, so the glow
