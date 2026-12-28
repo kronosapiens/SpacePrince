@@ -1309,22 +1309,6 @@ button.invite-text:focus-visible {
 }
 .screen-settings-button { left: auto; right: 24px; }
 
-/* The player's next step, in one slot on every gameplay screen: top centre,
-   on the corner buttons' row. */
-.instruction {
-  position: fixed;
-  top: 20px;
-  left: 0;
-  right: 0;
-  z-index: 2;
-  margin: 0;
-  font-size: var(--instruction-size);
-  line-height: 34px;
-  color: var(--bone);
-  text-align: center;
-  pointer-events: none;
-}
-
 .screen-settings-button[aria-expanded="true"] { color: var(--gold); border-color: var(--gold); }
 .settings-dropdown {
   position: fixed;
@@ -2409,17 +2393,6 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   }
   .screen-help-button { left: max(12px, env(safe-area-inset-left)); }
   .screen-settings-button { right: max(12px, env(safe-area-inset-right)); }
-  .instruction {
-    top: calc(12px + env(safe-area-inset-top));
-    left: calc(64px + env(safe-area-inset-left));
-    right: calc(64px + env(safe-area-inset-right));
-    min-height: var(--mobile-touch-size);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1.4;
-    font-size: var(--mobile-instruction-size);
-  }
   .settings-dropdown {
     top: calc(64px + env(safe-area-inset-top));
     right: max(12px, env(safe-area-inset-right));

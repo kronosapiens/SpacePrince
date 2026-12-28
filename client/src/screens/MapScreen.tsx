@@ -6,8 +6,7 @@ import { BeginButton } from "@/components/BeginButton";
 import { LightStack } from "@/components/LightStack";
 import { MapDiagram, mapNodeRuler } from "@/components/MapDiagram";
 import { MapGuide } from "@/components/MapGuide";
-import { INSTRUCTION, MAP_COPY } from "@/copy/interface";
-import { Instruction } from "@/components/Instruction";
+import { MAP_COPY } from "@/copy/interface";
 import { useFirstGuide } from "@/components/useFirstGuide";
 import { usePrince, useActiveRun } from "@/state/PrinceStore";
 import { playUISound, setTheme } from "@/audio/engine";
@@ -130,9 +129,6 @@ export function MapScreen() {
           onOpen={openGuide}
           onClose={() => setGuideOpen(false)}
         />
-      )}
-      {!guideOpen && travelling && (
-        <Instruction text={INSTRUCTION.map.node} />
       )}
       <div className={`map-content ${motion}`} onClick={pinnedNodeId ? () => pinNode(null) : undefined}>
         <div className="map-diagram-wrap">

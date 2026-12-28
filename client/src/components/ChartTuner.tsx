@@ -80,19 +80,6 @@ export function ChartTuner() {
         <label className="dev-console-check">
           <input
             type="checkbox"
-            checked={tuning.instructionOnEveryMap}
-            onPointerEnter={playHoverSound}
-            onFocus={playFocusSound}
-            onChange={(e) => {
-              playUISound("select");
-              setTuning({ instructionOnEveryMap: e.target.checked });
-            }}
-          />
-          Instruction line
-        </label>
-        <label className="dev-console-check">
-          <input
-            type="checkbox"
             checked={tuning.showChorus}
             onPointerEnter={playHoverSound}
             onFocus={playFocusSound}

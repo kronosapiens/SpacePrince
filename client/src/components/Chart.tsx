@@ -734,9 +734,6 @@ function PlanetGlyph({
         <text textAnchor="middle" dominantBaseline="central"
           fontSize={Math.round(r * CHART_STYLE.planet.symbolRatio)}
           fill={glyphFill}
-          stroke={fortunate ? NEUTRAL.void : undefined}
-          strokeWidth={CHART_STYLE.fortune.glyphStroke}
-          paintOrder="stroke fill"
           fontFamily="'Cormorant Garamond', 'Noto Sans Symbols 2', 'Apple Symbols', serif"
           fontWeight={600}
           style={{ pointerEvents: "none", userSelect: "none" }}>

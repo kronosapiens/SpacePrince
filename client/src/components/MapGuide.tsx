@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { NODE_R } from "@/svg/map-style";
-import { GUIDE_COPY } from "@/copy/exposition";
-import { INSTRUCTION } from "@/copy/interface";
+import { GUIDE_COPY, GUIDE_LABEL } from "@/copy/exposition";
 import { eligibleNext, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { TermText } from "@/components/TermText";
 import { cardShape } from "@/components/chart-guide";
@@ -122,7 +121,7 @@ export function MapGuide({ open, choosing, pinned, map, onOpen, onClose }: MapGu
       // One page per pinned node: pinning another moves the card, and a new
       // page is what makes the overlay measure it again.
       page={pinned ? `card-${pinned}` : "node"}
-      label={INSTRUCTION.map.node}
+      label={GUIDE_LABEL.map}
       notes={notes}
       shapes={shapes}
       openLabel={COPY.open}

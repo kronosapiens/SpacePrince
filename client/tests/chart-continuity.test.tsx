@@ -93,9 +93,6 @@ describe("shared player chart", () => {
     click(`[data-guide="node-${relationalNode}"]`);
     click(".map-node-card .ps-action");
     expectStableChart();
-    expect(container.querySelector('[data-guide="chart-other"]')).toBeNull();
-    act(() => document.querySelector(".chorus-continue")!.dispatchEvent(new MouseEvent("click", { bubbles: true })));
-    expectStableChart();
     expect(element('[data-guide="chart-other"] .chart-svg')).not.toBe(chart);
     expect(container.querySelectorAll(".chart-svg")).toHaveLength(2);
     closeFirstGuide("Choose a planet to respond");
@@ -124,8 +121,6 @@ describe("shared player chart", () => {
     saveDevSettings({ ...loadDevSettings(), forceNarrativeHouse: 1 });
     click(`[data-guide="node-${narrativeNode}"]`);
     click(".map-node-card .ps-action");
-    expectStableChart();
-    act(() => document.querySelector(".chorus-continue")!.dispatchEvent(new MouseEvent("click", { bubbles: true })));
     expectStableChart();
     closeFirstGuide("Choose a response");
     const scene = loadPrince()!.runs[0]!.encounter;

@@ -1,5 +1,4 @@
-import { GUIDE_COPY } from "@/copy/exposition";
-import { INSTRUCTION } from "@/copy/interface";
+import { GUIDE_COPY, GUIDE_LABEL } from "@/copy/exposition";
 import type { PlanetName } from "@/game/types";
 import { TermText } from "@/components/TermText";
 import { chartShape, planetAnchor, PLANET_REACH } from "@/components/chart-guide";
@@ -15,7 +14,7 @@ import {
 
 interface NarrativeGuideProps {
   open: boolean;
-  step: keyof typeof INSTRUCTION.narrative;
+  step: keyof typeof GUIDE_LABEL.narrative;
   targets: PlanetName[];
   onOpen: () => void;
   onClose: () => void;
@@ -62,7 +61,7 @@ export function NarrativeGuide({ open, step, targets, onOpen, onClose }: Narrati
     <GuideOverlay
       open={open}
       page={step}
-      label={INSTRUCTION.narrative[step]}
+      label={GUIDE_LABEL.narrative[step]}
       notes={[]}
       overview={overview}
       dimmed={false}

@@ -1,6 +1,6 @@
 import { Fragment, useMemo, type ReactNode } from "react";
-import { GUIDE_COPY } from "@/copy/exposition";
-import { INSTRUCTION, STAT_LABEL } from "@/copy/interface";
+import { GUIDE_COPY, GUIDE_LABEL } from "@/copy/exposition";
+import { STAT_LABEL } from "@/copy/interface";
 import type { PlanetName, Polarity } from "@/game/types";
 import { planetName, TermText } from "@/components/TermText";
 import {
@@ -202,7 +202,7 @@ export function RelationalGuide({
     <GuideOverlay
       open={open}
       page={step}
-      label={INSTRUCTION.encounter[step]}
+      label={GUIDE_LABEL.encounter[step]}
       notes={notes}
       overview={OVERVIEW}
       shapes={shapes}

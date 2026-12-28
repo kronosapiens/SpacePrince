@@ -13,8 +13,7 @@ import { HOUSE_COIN_GLOW } from "@/svg/map-style";
 import { houseVisit, narrativeContext, type Choice, type Selection } from "@/game/narrative";
 import { isOver } from "@/game/run";
 import { exchangeAside, exchangePrompt } from "@/copy/exchanges";
-import { CONTINUE, EXCHANGE, HOUSE_NAMES, INSTRUCTION } from "@/copy/interface";
-import { Instruction } from "@/components/Instruction";
+import { CONTINUE, EXCHANGE, HOUSE_NAMES } from "@/copy/interface";
 import { useFirstGuide } from "@/components/useFirstGuide";
 import { remainingResolve } from "@/game/combust";
 import { projectPlanet } from "@/game/projections";
@@ -246,7 +245,6 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
           onClose={() => setGuideOpen(false)}
         />
       )}
-      {showGuide && !guideOpen && <Instruction text={INSTRUCTION.narrative[step]} />}
       <div className="narrative-column anim-surface-in">
         <div className="narrative-body" data-guide="narrative-scene">
           <div className="narrative-heading">

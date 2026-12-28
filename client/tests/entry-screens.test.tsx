@@ -101,7 +101,6 @@ describe("entry screens", () => {
     prince.runs = [run];
     savePrince(prince);
     act(() => root.render(<GameTest path="/play" />));
-    click(document.querySelector(".chorus-continue")!);
     click(element(".relational-continue"));
     expect(loadPrince()!.runs[0]!.encounter).toBeNull();
     const next = eligibleNext(run.map.graph, run.map.currentNodeId, run.map.visitedNodeIds)[0]!;
@@ -403,7 +402,7 @@ describe("entry screens", () => {
     click(element(".map-node-card .ps-action"));
     expect(element(".chart-svg")).toBe(chart);
     expect(element(".crossing-heading h1").textContent).toBe("The Crossing");
-    expect(container.querySelector(".instruction, .map-index-v")).toBeNull();
+    expect(container.querySelector(".map-index-v")).toBeNull();
     const arrival = loadPrince()!;
     expect(arrival.runs[0]).toMatchObject({
       map: { currentNodeId: TERMINAL_NODE_ID }, encounter: null, light: 36, mapsCompleted: 0, state: run.state,

@@ -76,6 +76,8 @@ function reload() {
   act(() => root.render(<GameTest path="/play" />));
 }
 describe("chorus entry", () => {
+  beforeEach(() => setTuning({ showChorus: true }));
+
   it.each(["relational", "narrative"] as const)("commits %s once and holds its lifecycle without storing presentation state", (kind) => {
     const { prince, run, nodeId } = setup(kind);
     const entered = enterNode({ run, chart: prince.chart, nodeId, lifetimeRelationalEncounterCount: prince.numRelationalEncounters, encounterIdSeed: ENTRY_SEED });
@@ -156,8 +158,8 @@ describe("chorus entry", () => {
     expect(randomSeed).toHaveBeenCalledTimes(1);
   });
 
-  it("opens the encounter with no chorus when the dev console turns the chorus off", () => {
-    setTuning({ showChorus: false });
+  it("opens the encounter directly with the default tuning", () => {
+    resetTuning();
     const { prince, nodeId } = setup("relational");
     mount(prince);
     enter(nodeId);

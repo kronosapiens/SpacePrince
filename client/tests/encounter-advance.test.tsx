@@ -70,7 +70,6 @@ function lastPlanet(count: number) {
 function mount(prince: ReturnType<typeof createStubPrince>) {
   savePrince(prince);
   act(() => root!.render(<GameTest path="/play" />));
-  click(document.querySelector(".chorus-continue")!);
 }
 const get = (selector: string) => {
   const el = container.querySelector(selector);
@@ -150,7 +149,7 @@ describe("encounter advancement", () => {
     expect(loadPrince()!.numRelationalEncounters).toBe(65);
   });
 
-  it("opens a first encounter's guide a moment after the chorus", () => {
+  it("opens a first encounter's guide a moment after entry", () => {
     const { prince, run } = relational(2);
     run.mapsCompleted = 0;
     mount(prince);
@@ -260,7 +259,7 @@ describe("encounter advancement", () => {
     encounter.turnIndex = 1;
     run.light = 96;
     mount(prince);
-    // The frame that settles focus after the chorus leaves Continue holding it.
+    // The frame that settles focus leaves Continue holding it.
     advanceTime(100);
     expect(document.activeElement).toBe(get(".relational-continue"));
     click(get(".relational-continue"));

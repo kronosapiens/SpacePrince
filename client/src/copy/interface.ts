@@ -54,31 +54,6 @@ export const CITY_PICKER = {
   empty: "No matches.",
 };
 
-/** Instruction copy — the one line at the top of each gameplay screen naming
- *  the player's next step. Each screen picks the entry for its current step
- *  and shows nothing while no input is waited on (openings, resolution, a
- *  finished run) or while its guide is open.
- *  Register: a plain imperative naming the thing to click. */
-
-export const INSTRUCTION = {
-  encounter: {
-    planet: "Choose a planet to respond",
-    verb: "Choose Damage or Heal",
-  },
-  narrative: {
-    target: "Choose a planet",
-    exchange: "Choose a response",
-    first: "Choose the first planet",
-    second: "Choose the second planet",
-    student: "Choose a learning planet",
-    teacher: "Choose a teaching planet",
-    ready: "Press Continue to confirm",
-  },
-  map: {
-    node: "Choose where to go next",
-  },
-} as const;
-
 export const HEALTH = "Health";
 
 export const CHART_COPY = {
@@ -136,14 +111,11 @@ export const ACTION_NAME: Record<Polarity, string> = {
   Affliction: "Damage",
 };
 
-/** The Other's move reads "Their Mars damages for 12" or "Their Mars damages". */
 export const MOVE_OWNER = "Their";
 export const ACTION_VERB: Record<Polarity, string> = {
   Testimony: "heals",
   Affliction: "damages",
 };
-
-export const MOVE_AMOUNT_LEAD = "for";
 
 /** The line over the ruler's name: how Light is generated under that ruler
  *  (`RULER_RULES` in `game/score.ts`). `lead` reads in the neutral colour,

@@ -13,12 +13,26 @@ export const ABOUT = {
   ],
 };
 
-/** Guide copy — every player-facing word in the three guides
- *  (`RelationalGuide`, `MapGuide`, `NarrativeGuide`), gathered so the wording
- *  can be tuned in one place. Each screen's entries are keyed by the step the
- *  screen is waiting on, as `INSTRUCTION` is (`copy/interface.ts`), and a
- *  step's entries are the notes on its page. Layout stays in the guides: note
- *  keys, anchors, spotlights and placements are code.
+/** Accessible names for the guide overlays and headings on mobile. */
+export const GUIDE_LABEL = {
+  encounter: {
+    planet: "Choose a planet to respond",
+    verb: "Choose Damage or Heal",
+  },
+  narrative: {
+    target: "Choose a planet",
+    exchange: "Choose a response",
+    first: "Choose the first planet",
+    second: "Choose the second planet",
+    student: "Choose a learning planet",
+    teacher: "Choose a teaching planet",
+    ready: "Press Continue to confirm",
+  },
+  map: "Choose where to go next",
+} as const;
+
+/** Guide notes are keyed by the step the screen is waiting on.
+ *  Layout, anchors and spotlights stay in the guide components.
  *  Register: a page motivates what is happening — who is on the screen, what
  *  they are doing, and what the player's choice means. Say the plain thing
  *  first and attach the game's term to it second; never explain a term with

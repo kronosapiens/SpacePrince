@@ -4,9 +4,8 @@ import { LightStack, TurnDots } from "@/components/LightStack";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
 import { RelationalGuide } from "@/components/RelationalGuide";
 import {
-  ACTION_NAME, ACTION_VERB, ENCOUNTER_COPY, ENCOUNTER_RULES, INSTRUCTION, MOVE_AMOUNT_LEAD, MOVE_OWNER, STAT_LABEL,
+  ACTION_NAME, ACTION_VERB, ENCOUNTER_COPY, ENCOUNTER_RULES, MOVE_OWNER, STAT_LABEL,
 } from "@/copy/interface";
-import { Instruction } from "@/components/Instruction";
 import { TermText } from "@/components/TermText";
 import { useFirstGuide } from "@/components/useFirstGuide";
 import { PlanetBands } from "@/components/PlanetBands";
@@ -462,9 +461,6 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
           onClose={() => setGuideOpen(false)}
         />
       )}
-      {!guideOpen && choosing && (
-        <Instruction text={selected ? INSTRUCTION.encounter.verb : INSTRUCTION.encounter.planet} />
-      )}
       <div className="relational-content">
         {/* What is fixed for the whole encounter, above the wheels: the planet
             that rules it — the colour its node carried on the map — and the
@@ -555,7 +551,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
             </span>{" "}
             <span style={{ color: VALENCE_COLOR[displayOpponentAction] }}>
               {ACTION_VERB[displayOpponentAction]}
-              {displayOpponentAmount != null && ` ${MOVE_AMOUNT_LEAD} ${displayOpponentAmount}`}
+              {displayOpponentAmount != null && ` ${displayOpponentAmount}`}
             </span>
           </p>
         )}

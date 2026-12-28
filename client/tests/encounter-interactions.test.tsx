@@ -108,6 +108,7 @@ describe("encounter interactions", () => {
     const fortune = get('.ps-stats [title="Fortune"] svg').getAttribute("stroke");
     expect(get(moon).getAttribute("stroke")).toBe(fortune);
     expect(mark.querySelector("text")?.getAttribute("fill")).toBe(fortune);
+    expect(mark.querySelector("text")?.hasAttribute("stroke")).toBe(false);
     expect(get("#v2-halo-Fortune stop").getAttribute("stop-color")).toBe(fortune);
     expect([...get(".ps-actions").querySelectorAll("button")].map(el => el.textContent)).toEqual([
       `Heal ${healing + 24 + 12}`, `Damage ${damage + 12}`,

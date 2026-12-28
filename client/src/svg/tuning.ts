@@ -35,11 +35,7 @@ export interface ChartTuning {
    *  Scaffolding. */
   showGlow: boolean;
   showHouseHighlight: boolean;
-  /** Keeps the instruction line up on every map of a run, not only the first.
-   *  Scaffolding. */
-  instructionOnEveryMap: boolean;
-  /** The chorus before every encounter. Read as an encounter mounts. Off by
-   *  default in production builds. Scaffolding. */
+  /** Show the chorus when an encounter opens. */
   showChorus: boolean;
   /** Multiplies every duration in `timings.ts`; 2 is twice as long. */
   durationScale: number;
@@ -63,8 +59,7 @@ type NumericKey = {
 export const TUNING_DEFAULTS: ChartTuning = {
   showGlow: true,
   showHouseHighlight: true,
-  instructionOnEveryMap: false,
-  showChorus: import.meta.env.DEV,
+  showChorus: false,
   durationScale: 1,
   turnDurationScale: 1,
   crossingDurationScale: 1,
