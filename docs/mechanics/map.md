@@ -56,6 +56,8 @@ This yields `2^5 = 32` equally likely layer patterns.
 The canonical Kabbalistic pattern `[1, 2, 2, 1, 2, 1, 1]` (Keter / Chokmah-Binah / Chesed-Geburah / Tiferet / Netzach-Hod / Yesod / Malchut) is one of the 32 patterns and occurs with frequency `1/32 ≈ 3.1%`.
 
 No special treatment is given to the canonical pattern at generation time; it is just one valid tree among equals.
+The client numbers layers from the bottom, where the player starts, and stores this pattern as `[1, 1, 2, 1, 2, 2, 1]` (`TREE_OF_LIFE_PATTERN`), so the Tree stands upright on the map.
+With the edge rules below it has the twenty-two channels of [Cordovero's arrangement](../research/astrology/kabbalah-hermetic-notes.md#the-tree-and-its-twenty-two-channels).
 
 ---
 
@@ -83,7 +85,7 @@ At each boundary between a central node and an adjacent stretch of double layers
 - **Upper central → down:** connects only to the `L` and `R` of the *immediately adjacent* double layer below it.
 - **Lower central → up:** connects to the `L` and `R` of *every* double layer in the stretch above it.
 
-This asymmetry is adapted from the Kircher tree.
+This asymmetry is common to the traditional arrangements of the Tree, where Tiferet has channels to Chokmah and Binah and Keter has none to Chesed and Geburah.
 It keeps the lower central node graph-dominant (echoing Malchut as the receiver of all upward flow) without duplicating the symmetry everywhere.
 
 ### 3.4 Adjacent-double cross
@@ -96,7 +98,7 @@ Whenever two double layers are directly adjacent (no central layer between them)
 In a stretch of `k` consecutive double layers, this produces `2 · (k - 1)` cross edges.
 Combined with the pillar spines (§3.1) and horizontal pairs (§3.2), every pair of consecutive doubles becomes fully cross-connected.
 
-This rule is drawn from the canonical Kircher and Bahir renderings (e.g., Binah → Chesed, Chokmah → Geburah in the canonical tree) and restores the traditional 22-path count when applied to `[1, 2, 2, 1, 2, 1, 1]`.
+This rule is drawn from Cordovero's arrangement, which has channels from Binah to Chesed and from Chokmah to Geburah where Kircher's has none, and restores the traditional 22-path count when applied to `[1, 2, 2, 1, 2, 1, 1]`.
 
 ### 3.5 Canonical edge count
 

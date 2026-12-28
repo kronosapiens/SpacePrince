@@ -52,4 +52,5 @@ The derivation crate is `cairo/crates/star_chart`, consuming `engine_v6` from th
 ## Research and archive
 
 [Research by design question](research/README.md) connects findings to the rules each study tested and the guidance that applies today.
+For the tradition behind the rules, [astrology.md](research/astrology/astrology.md) gives the history and the [kabbalistic and Hermetic source notes](research/astrology/kabbalah-hermetic-notes.md) the passages behind the map, the palette and the order of the planets.
 The [archive](archive/README.md) holds the earlier v1 design.

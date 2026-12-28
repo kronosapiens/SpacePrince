@@ -26,6 +26,10 @@ Other lenses — psychological, divinatory, spiritual — are legitimate and his
 But the structural/relational reading is the one most useful for designing game systems, and so it organizes this document.
 Where the tradition is richer or more contested than this lens suggests, we try to say so.
 
+The account also follows two currents that histories of astrology often leave to one side: the Jewish cosmology of *Sefer Yetzirah* and the Kabbalah, and the Hermetic tradition from late antiquity through the Renaissance to the Golden Dawn.
+Space Prince's map and colors come from them, and the order of its planets passes through them.
+The [kabbalistic and Hermetic source notes](kabbalah-hermetic-notes.md) hold the passages and tables.
+
 ---
 
 ## 1. Babylonian Period (c. 1800–500 BCE)
@@ -121,6 +125,10 @@ Individuals are treated as **agents entering a system**, not autonomous interior
 * Development of **houses** — twelve divisions of the chart representing domains of life. Initially **Whole Sign**, meaning each house corresponds exactly to one zodiac sign, starting from the Ascendant's sign. The traditional house meanings: (1) self and body, (2) wealth and resources, (3) siblings and short journeys, (4) home and parents, (5) children and pleasure, (6) illness and servitude, (7) marriage and partnerships, (8) death and shared resources, (9) travel and philosophy, (10) career and public standing, (11) friends and aspirations, (12) isolation and hidden enemies
 * Formalization of **aspects** — geometric angles between planets (e.g. opposition at 180°, trine at 120°, square at 90°, sextile at 60°) that describe how planets interact with each other. *Aspect* is literally *aspectus* — beholding: planets in aspect see each other across the circle. The conjunction (planets co-present in one sign) was counted separately as **co-presence** — not a gaze across distance but a fusion of significations, and the most powerful configuration of all. Signs at the unrecognized angles (30° and 150° apart) are in **aversion** — they cannot see each other, and no aspect exists. Space Prince keeps all three distinctions: the four aspects propagate by circle fraction, the conjunction conducts in full, aversion transmits nothing (`mechanics.md` §9)
 * Canonical **planetary rulerships** — the assignment of each sign to a ruling planet, establishing which planet has authority over which domain. The scheme has an elegant symmetric structure, formalized in this period from earlier Babylonian affinities: the **Sun** rules Leo and the **Moon** rules Cancer, forming a central axis. The remaining five planets each rule two signs, radiating outward in order of geocentric distance — **Mercury** (Gemini & Virgo), **Venus** (Taurus & Libra), **Mars** (Aries & Scorpio), **Jupiter** (Pisces & Sagittarius), **Saturn** (Aquarius & Capricorn). This pattern is encoded in the **Thema Mundi** — a mythical "birth chart of the world" used as a Hellenistic teaching device to explain the logic of the system
+* The **order of the planets** — ranking the seven by the time each takes to circle the zodiac gives Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon, with the Sun in the middle.
+  Ptolemy adopts this order while conceding that the distances cannot be measured ([*Almagest* IX.1](https://archive.org/details/ptolemys-almagest-toomer)), and Macrobius later calls it the **Chaldean** system, against an order that puts the Sun directly above the Moon ([*Commentary on the Dream of Scipio* I.19.2](https://webspace.science.uu.nl/~gent0113/downloads/hs2/Aratus/Stahl%20%28trans.%29%20-%20Commentary%20on%20the%20Dream%20of%20Scipio%20by%20Macrobius%20%281952%29.pdf#page=179)).
+  Giving the hours of day and night to the planets in this order names the days of the week ([Cassius Dio 37.18–19](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/37*.html)).
+  Space Prince [unlocks its planets](../../mechanics/mechanics.md#111-planet-unlock-schedule) in this order from the Moon outward; see [the order of the planets](kabbalah-hermetic-notes.md#the-order-of-the-planets)
 * **Planetary joys** — a scheme of planet-to-*house* affinity, distinct from sign rulership.
   The usual assignments are **Mercury** in I, **Moon** in III, **Venus** in V, **Mars** in VI, **Sun** in IX, **Jupiter** in XI, and **Saturn** in XII.
   They align with **sect** (see §7): the diurnal planets' joys are above the horizon, the nocturnal planets' below, and Mercury's at the rising horizon.
@@ -216,6 +224,26 @@ The [earlier house model](https://github.com/kronosapiens/SpacePrince/pull/76) g
 In the [current house model](../../mechanics/houses.md#2-what-the-chart-supplies), the house determines the place, offers and Joy, while the Prince’s chart supplies the sign, ruler and occupants.
 The [draw](../../mechanics/encounters.md#5-planets-in-the-house) uses the occupants’ combined dignity differently in angular, favorable and averse houses.
 
+### The soul's journey through the spheres
+
+Late antiquity gave the planetary order a second use, as a road the soul travels.
+
+The **Hermetica** are Greek writings under the name of Hermes Trismegistus: technical treatises on astrology, the thirty-six decans, plants, stones and talismans, and a philosophical literature whose main survivors, the *Corpus Hermeticum* and the *Asclepius*, date from roughly 100 to 300 CE.
+In the first treatise, the *Poimandres*, the soul rises after death through seven zones and gives something up at each: growth and waning at the first, then scheming, desire, arrogance, rashness, greed and falsehood, before it reaches the eighth ([*Corpus Hermeticum* I.25–26](http://gnosis.org/library/hermes1.html)).
+The text names no planets; readers supply the spheres from the Moon to Saturn.
+
+**Macrobius**, a Latin Neoplatonist writing around 400 CE, tells the journey downward.
+The descending soul acquires reason at Saturn, the power to act at Jupiter, a bold spirit at Mars, sense-perception and imagination at the Sun, passion at Venus, speech at Mercury, and the growth of the body at the Moon ([*Commentary* I.12.14](https://webspace.science.uu.nl/~gent0113/downloads/hs2/Aratus/Stahl%20%28trans.%29%20-%20Commentary%20on%20the%20Dream%20of%20Scipio%20by%20Macrobius%20%281952%29.pdf#page=153)).
+His translator calls this a Neoplatonic doctrine, probably taken from Porphyry, that became very popular in the Middle Ages.
+Macrobius uses the Chaldean order here and argues against it seven chapters later.
+
+Other versions disagree about both the order and what each planet gives.
+Servius has descending souls take sluggishness from Saturn, wrath from Mars, lust from Venus, greed from Mercury and the desire to rule from Jupiter.
+The Mithraic ladder that Celsus describes has seven gates of seven metals in the order of the weekdays ([Origen, *Contra Celsum* 6.22](https://www.newadvent.org/fathers/04166.htm)).
+
+Space Prince's unlock order is Macrobius's list in reverse: a Prince gains the planets in the order the Hermetic soul lets them go.
+The [notes](kabbalah-hermetic-notes.md#the-souls-journey-through-the-spheres) quote each passage.
+
 ### A note on the elemental framework
 
 The four-element model is powerful and intuitive, but it was **retrofitted** onto a zodiac that predates it.
@@ -228,6 +256,7 @@ This is a contested point — many practitioners treat elements as core — but 
 * Astrology as a quasi-scientific discipline
 * Strong linkage to medicine and temperament theory
 * A split between theoretical (Ptolemaic) and practical (Valensian) lineages
+* The planetary order as a ladder between the body and the stars, which later traditions keep climbing
 
 ### Structural takeaway
 
@@ -253,6 +282,7 @@ The Islamic transmission is not merely preservation — Arabic-language astrolog
 ### Key figures
 
 * **Abū Maʿshar** (9th c.) — the most influential medieval astrologer, wrote on mundane astrology (great conjunctions of Jupiter and Saturn as markers of political change), and was a major conduit of Aristotelian philosophy into astrology
+* **Abraham ibn Ezra** (ca. 1089–ca. 1161) — wrote the first comprehensive set of astrological textbooks in Hebrew, among them *Reshit Ḥokhmah* (1148), covering the main branches of Arabic astrology; translated into French and Latin from 1273, they were printed at Venice in 1507 ([Sela 2019](https://doi.org/10.3989/sefarad.019-001))
 * **al-Bīrūnī** (11th c.) — polymath who wrote *The Book of Instruction in the Elements of the Art of Astrology*, a rigorous technical manual, while maintaining scholarly skepticism about some astrological claims
 * **Guido Bonatti** (13th c.) — Italian astrologer whose *Liber Astronomiae* was the most comprehensive European medieval astrological text, heavily used by practitioners for centuries
 
@@ -280,11 +310,38 @@ Astrology becomes a **professional analytic tool**:
 Worth highlighting separately: mundane astrology has a continuous thread from Babylon through the medieval period and into modernity, and is the branch most aligned with this project's "agents in structured environments" framing.
 Abū Maʿshar's great conjunction theory (tracking Jupiter-Saturn conjunctions through the elements as markers of dynastic and civilizational change) was its most influential expression.
 
+### Jewish astrology and the Kabbalah
+
+The rabbis of the Talmud argue about the stars without settling the matter.
+One passage reads character from the planet ruling the hour of birth: the Sun makes a radiant person whose secrets are exposed, Mars one who spills blood, whether as bloodletter, thief, butcher or circumciser.
+The same page records the reply that "there is no constellation for the Jewish people" ([Shabbat 156a](https://www.sefaria.org/Shabbat.156a.11)).
+Among the medieval Jewish philosophers [Maimonides alone rejected astrology completely](https://www.jewishvirtuallibrary.org/astrology), in a letter of 1194 to the rabbis of southern France; ibn Ezra, above, gave it a Hebrew library.
+
+***Sefer Yetzirah***, the Book of Formation, is a few pages long and of disputed date: estimates run from the second century to the seventh, and it first appears in the early tenth, already in three versions.
+God makes the world with "thirty-two wondrous paths of wisdom", the ten numbers (*sefirot*) and the twenty-two letters of the Hebrew alphabet.
+The letters fall into three **Mothers**, seven **Doubles** and twelve **Simples**, and each governs something in the **World**, the **Year** and the **Soul**: the Mothers are air, water and fire, the Doubles the seven planets and the days of the week, the Simples the twelve signs and the months.
+Its first commentators, Saadia Gaon (931) and Shabbatai Donnolo, read it as a work of science and astrology.
+It sets the seven planets and twelve signs inside a single count with the elements, and the later tables of twenty-two descend from it.
+
+**Kabbalah** proper begins with the *Bahir*, edited in Provence between 1160 and 1180, which speaks of God's powers as a tree, and the *Zohar*, written in Castile after 1275.
+The kabbalists turn the ten numbers into ten powers of God and, from the 1280s, draw them as diagrams.
+Some match the sefirot to the celestial spheres; in 1370 Samuel ibn Matut calls the orbs "the astronomical sefirot".
+A later part of the Zohar literature gives five planets the colors of the eye, the Moon white, Mars red, the Sun *yarok* (green or yellow), Saturn black and Jupiter blue ([Tikkunei Zohar 128b](https://www.sefaria.org/Tikkunei_Zohar.128b.6)).
+That passage puts Saturn at Yesod and Jupiter at Malkhut; no assignment of planets to sefirot is standard ([notes](kabbalah-hermetic-notes.md#planets-on-the-sefirot)).
+
+### Astral magic
+
+Arabic authors also wrote down how to use the sky, not only how to read it.
+The ***Picatrix*** (*Ghāyat al-Ḥakīm*), compiled in al-Andalus in the tenth or eleventh century and translated into Spanish for Alfonso X in 1256, is a comprehensive treatise on talismans and planetary ritual.
+It gives each planet its color, among much else: Saturn the black of burnt wool, Jupiter green, Mars red, the Sun saffron gold, the Moon white (III.3).
+The **Emerald Tablet**, a short Arabic text attributed to Hermes, supplies the sentence later paraphrased as "as above, so below".
+
 ### What this era establishes
 
 * Astrology as a **high-resolution technical system**
 * Emphasis on authority, capacity, and effectiveness
 * Multiple branches (natal, horary, electional, mundane) operating in parallel
+* A Jewish count of the cosmos by letters and numbers, and the diagram of ten sefirot, both later joined to the planets
 
 ### Structural takeaway
 
@@ -309,6 +366,29 @@ Lilly was a public figure who made political predictions during the English Civi
 * Earth is no longer central
 * Celestial spheres dissolve
 * Motion becomes mathematical, not qualitative
+
+### Hermes and the Kabbalah in Christian hands
+
+Alongside the technical astrology of Lilly's line, the Renaissance assembles a second tradition from recovered books.
+
+* **Marsilio Ficino** translates the *Corpus Hermeticum* into Latin in 1463 (printed 1471), believing Hermes an Egyptian sage older than Plato.
+  His *De vita* (1489) teaches how to draw down the influence of a planet through its colors, stones, metals and scents: gold for the Sun, green for Venus and the Moon, sapphire blue for Jupiter.
+* **Giovanni Pico della Mirandola** prints 900 theses in 1486, 119 of them kabbalistic, and claims that no science confirms the divinity of Christ better than magic and Kabbalah.
+  He matches the ten sefirot to the ten spheres.
+  The same man leaves an unfinished attack on predictive astrology.
+* **Johann Reuchlin**'s *De arte cabalistica* (1517) quotes and expounds Pico's kabbalistic theses.
+* **Heinrich Cornelius Agrippa**'s *De occulta philosophia* (1533) turns the whole inheritance into tables, the "scales" of the numbers one to twelve.
+  The scale of four sets out the elements with their signs, seasons and humors; the scale of seven the planets with their angels and metals; the scale of ten puts the sefirot beside the spheres, Saturn at Binah down to the Moon at Yesod ([II.13](https://www.esotericarchives.com/agrippa/agripp2b.htm#chap13)).
+  Three centuries later the Golden Dawn teaches that assignment unchanged.
+* **Moses Cordovero**, in Safed, completes *Pardes Rimonim* in 1548.
+  It records two ways of drawing the twenty-two channels between the sefirot and argues for one of them.
+* **Athanasius Kircher**, a Jesuit, works from a manuscript of the *Pardes* and engraves the other arrangement in *Oedipus Aegyptiacus* (1652–54), with a Hebrew letter on each channel.
+  Later occultists take their Tree of Life from this plate.
+
+In 1614 Isaac Casaubon shows from their Greek that the Hermetic texts were written under the Roman empire.
+Kircher, forty years later, still writes of Hermes as an Egyptian sage.
+
+The [map](../../mechanics/map.md) draws Cordovero's arrangement, the one Kircher did not engrave ([notes](kabbalah-hermetic-notes.md#the-tree-and-its-twenty-two-channels)).
 
 ### Impact on astrology
 
@@ -336,6 +416,7 @@ Its later ubiquity is an accident of history (it was the system included in wide
 ### Structural takeaway
 
 **Crisis point.** Astrology survives only by shedding claims of physical causation.
+The tables of correspondence need no mechanism, which is one reason they outlast the spheres they were built on.
 
 ---
 
@@ -353,12 +434,32 @@ Romanticism reacts against Enlightenment rationalism:
 * Suspicion of rigid systems
 * Revival of occult and esoteric traditions (Theosophy, Hermeticism)
 
-Astrology is kept alive in esoteric circles but loses mainstream intellectual credibility.
+Astrology loses mainstream intellectual credibility.
+In England a technical practice survives in the manuals of Raphael and Zadkiel; elsewhere the planets and signs live on mainly as one vocabulary among several in occult systems.
+
+The **Hermetic Order of the Golden Dawn**, founded in London in 1888 by William Wynn Westcott, Samuel Liddell MacGregor Mathers and William Woodman, joins the Renaissance tables and the Tarot into one scheme taught by grades.
+The Tree is Kircher's drawing.
+Its ten sefirot carry Agrippa's spheres, Saturn at Binah down to the Moon at Yesod.
+Its twenty-two paths carry the letters, and with them the three elements, the seven planets, the twelve signs and the twenty-two Tarot trumps.
+The Order's assignment of planets to the seven double letters matches no version of *Sefer Yetzirah*, and Westcott says so.
+Everything is given a color in four scales; in the King scale the seven planetary paths run through the rainbow: Mars red, the Sun orange, Mercury yellow, Venus green, the Moon blue, Saturn indigo, Jupiter violet.
+Ellic Howe, the Order's historian, calls the system "an ingenious construction of arbitrary relationships between different symbolical systems", mainly Mathers's work, and adds that "nothing like it had ever existed in the past".
+The Order split between 1900 and 1903, and **Aleister Crowley** printed its tables in ***Liber 777*** (1909).
+
+Two cautions apply to everything in this layer.
+It is not Jewish Kabbalah: Gershom Scholem wrote of "the highly coloured humbug of Aleister Crowley and his followers", and Wouter Hanegraaff, more temperately, finds that it depends on Christian intermediaries and reduces Kabbalah almost entirely to the Tree.
+And it is not old: the letters, the Tree, the planetary order and the tables are ancient or medieval, while the single system joining them dates from the 1880s.
+
+Space Prince takes its [planet and element colors](../../presentation/style.md#planetary-palette) from the King scale.
+The [notes](kabbalah-hermetic-notes.md#the-golden-dawn-and-liber-777) cover the Order's sources and afterlife, and [its colors](kabbalah-hermetic-notes.md#colors) beside the older lists.
 
 ### Alan Leo and the birth of popular astrology (early 20th c.)
 
 **Alan Leo** (1860–1917) is arguably the single most consequential figure for how most people encounter astrology today.
 He simplified natal astrology for a mass audience, emphasized character reading over event prediction, and pioneered the **sun-sign column** — the idea that your birth month alone tells you something meaningful.
+He came to it through the occult revival: he joined the Theosophical Society in 1890 and founded its Astrological Lodge in 1915.
+Charged with fortune telling in 1914 and fined for it in 1917, he spent his last weeks recasting his readings as the delineation of character.
+The Golden Dawn, for its part, at first taught astrology as routine; its successor order sent students to Leo's book of nativities.
 
 This is a radical simplification of the tradition, but it ensured astrology's cultural survival and mass reach.
 
@@ -448,6 +549,8 @@ Under this lens:
 * **Time-lord techniques** offer narrative pacing (life phases, turning points)
 * **Mundane astrology** provides models for collective and systemic dynamics
 * **Elements and modalities** are treated as useful overlays, not structural foundations
+* The **order of the spheres** paces the chart: planets arrive from the Moon outward
+* The **Tree of the sefirot** gives the map its shape, and the **Golden Dawn's King scale** gives planets and elements their colors
 * **Outer planet rulerships** are an open design question — they may or may not be incorporated
 
 This is a choice, not a verdict.

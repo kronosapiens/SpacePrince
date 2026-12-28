@@ -152,8 +152,12 @@ The point: a player who holds a screenshot of the map next to a screenshot of an
 
 ### Planetary palette
 
-The planets follow the [King scale in *Liber 777*](https://github.com/kronosapiens/SpacePrince/issues/113) in spectrum order.
+The planets follow the Golden Dawn's [King scale](../research/astrology/kabbalah-hermetic-notes.md#colors), as printed in *Liber 777*, in spectrum order.
 Mars is scarlet, the Sun orange, Mercury yellow, Venus emerald, the Moon blue, Saturn indigo and Jupiter violet.
+King is the Order's spectral scale; its Queen scale keeps the older colors, a gold Sun, a silver Moon and a black Saturn.
+King gives seven hues that separate on a dark ground and leaves pale gold and silver to Light and Health.
+The scale sets the planets' hues; lightness and chroma are set for legibility.
+This choice is open to revision, and the [notes](../research/astrology/kabbalah-hermetic-notes.md#colors) compare the scales with one another and with the older lists.
 `PASTEL_SOFTNESS` in [palette.ts](../../client/src/svg/palette.ts) adjusts lightness and chroma across the planets and elements.
 At 50 the seven planets use the Fresco palette, with small hue shifts across the rainbow.
 Earth and Air retain their original hues.
@@ -186,6 +190,7 @@ Transitions between planets should feel like shifts in light — dawn to dusk, s
 | Fortune | Air | Up with a bar | Pale yellow `#F7ECA8` |
 
 Each stat’s name, glyph and signed amount share its elemental color.
+The triangles are the [chymical characters](../research/astrology/kabbalah-hermetic-notes.md#the-element-triangles) for the four elements, and the colors start from their paths in the King scale.
 In the [planet panel](screens.md#361-planet-panel-and-study-annotations), the temporary +12 beside Healing and Damage takes Fortune’s pale yellow.
 The disclosure triangle, epithet and study text use bone.
 [House responses](screens.md#32-narrative-layout-asymmetric) show the signed amount and glyph alone.

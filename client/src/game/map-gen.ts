@@ -12,6 +12,10 @@ export const NUM_LAYERS = 7;
 export const ROOT_NODE_ID = "1C"; // entry; player starts at L1
 export const TERMINAL_NODE_ID = "7C"; // L7 single
 
+/** The Tree of Life, counted from the bottom where the player starts: Malkhut,
+ *  Yesod, Netzach–Hod, Tiferet, Chesed–Gevurah, Chokhmah–Binah, Keter. */
+export const TREE_OF_LIFE_PATTERN: LayerPattern = [1, 1, 2, 1, 2, 2, 1];
+
 export interface PatternOptions {
   probabilities?: number[];
   forced?: (LayerCount | null)[];
@@ -72,7 +76,8 @@ export function generateEdges(nodes: MapNode[], pattern: LayerPattern): MapEdge[
 
   // 3.3 Asymmetric bookend
   //
-  // The Bahir Tree of Life gives Tiferet (the middle central sephirah) long
+  // The Tree of Life (Cordovero's arrangement, drawn in img/tree-bahir.svg)
+  // gives Tiferet (the middle central sephirah) long
   // diagonals reaching across the doubles toward Binah/Hochmah at the top,
   // while Keter (the topmost central sephirah) connects only to its
   // immediate-below doubles. We render bottom-up, so the lower-index

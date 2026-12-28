@@ -5,6 +5,7 @@ import { PLANETS } from "./data";
 import { encounterRuler } from "./encounter";
 import { getEffectiveStats, STAT_KEYS } from "./relational";
 import { MAPS_PER_RUN } from "./run";
+import { TREE_OF_LIFE_PATTERN } from "./map-gen";
 import { logToBeats } from "./score";
 import type { AchievementProgress, Chart, PlanetName, Prince, RelationalEncounter, Run } from "./types";
 import { unlockedPlanets } from "./unlocks";
@@ -104,7 +105,7 @@ function mapMarks(prince: Prince, before: Run, run: Run, progress: AchievementPr
   const number = run.mapsCompleted;
   const { map } = before;
   let marks = progressionMarks(prince.numRelationalEncounters, number);
-  if (map.graph.pattern.join() === "1,2,2,1,2,1,1") marks |= achievementBit(MARK.treeOfLife);
+  if (map.graph.pattern.join() === TREE_OF_LIFE_PATTERN.join()) marks |= achievementBit(MARK.treeOfLife);
   const outcomes = Object.values(map.outcomes);
   const others = outcomes.filter((o) => o.kind === "relational").length;
   const houseFree = others === outcomes.length;

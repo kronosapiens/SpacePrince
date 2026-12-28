@@ -1,14 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { buildMapGraph, generateEdges, generateNodes } from "@/game/map-gen";
+import { buildMapGraph, generateEdges, generateNodes, ROOT_NODE_ID, TREE_OF_LIFE_PATTERN } from "@/game/map-gen";
 import type { LayerCount } from "@/game/types";
 
 describe("Sephirot topology", () => {
-  it("canonical [1,2,2,1,2,1,1] yields 22 edges", () => {
-    const pattern: LayerCount[] = [1, 2, 2, 1, 2, 1, 1];
-    const nodes = generateNodes(pattern);
-    const edges = generateEdges(nodes, pattern);
+  it("the Tree of Life pattern yields 10 nodes and 22 edges, upright", () => {
+    const nodes = generateNodes(TREE_OF_LIFE_PATTERN);
+    const edges = generateEdges(nodes, TREE_OF_LIFE_PATTERN);
     expect(edges).toHaveLength(22);
-    expect(nodes).toHaveLength(10); // 1+2+2+1+2+1+1
+    expect(nodes).toHaveLength(10);
+    // Malkhut, where the player starts, joins only Yesod.
+    expect(edges.filter((e) => e.from === ROOT_NODE_ID || e.to === ROOT_NODE_ID)).toHaveLength(1);
   });
 
   it("all-singles [1,1,1,1,1,1,1] yields 6 spine edges, 7 nodes", () => {

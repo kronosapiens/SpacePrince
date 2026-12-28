@@ -12,7 +12,8 @@ export const SIGNS: SignName[] = [
   "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces",
 ];
 
-// Macrobian order — also the order in which planets unlock.
+// The Chaldean order of the spheres from the Moon outward, which the docs call
+// the Macrobian ascent — also the order in which planets unlock.
 export const PLANETS: PlanetName[] = [
   "Moon", "Mercury", "Venus", "Sun", "Mars", "Jupiter", "Saturn",
 ];

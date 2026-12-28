@@ -43,8 +43,8 @@ describe("earning marks", () => {
   it("keeps an unlock and The Long Way Home through The Crossing, awarding completion only on Continue", () => {
     const g = game(31);
     const encounter = g.other();
-    const graph = buildMapGraph(0, { forced: [2, 2, 1, 2, 1] });
-    const map = { ...g.run().map, graph, currentNodeId: "6C", visitedNodeIds: graph.nodes.slice(0, -1).map((n) => n.id) };
+    const graph = buildMapGraph(0, { forced: [1, 2, 1, 2, 2] });
+    const map = { ...g.run().map, graph, currentNodeId: "6L", visitedNodeIds: graph.nodes.slice(0, -1).map((n) => n.id) };
     g.commit({ map, encounter });
     const cleared = { ...g.run(), encounter: null };
     g.increment();
