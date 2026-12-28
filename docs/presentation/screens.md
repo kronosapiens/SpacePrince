@@ -64,7 +64,7 @@ Generated other-charts are named `Other N`, never `Adversary`.
 **Encounter** is the shared unit, with two types: **relational** and **narrative**.
 "Adversary" and "opponent" are internal names for the other chart (`mechanics.md`, code identifiers, this spec's internals).
 They do not reach player prose: not the openings, the scenes, the primer, the help, or labels and summaries.
-The four stats are **Damage, Healing, Stamina, and Fortune**.
+The four stats are **Healing, Damage, Stamina, and Fortune**.
 
 **One plain word per term.**
 
@@ -80,7 +80,7 @@ Damage and Heal are word families: damage, damages, damaged, damaging; heal, hea
 The action and its stat share a family rather than one exact word.
 
 1. **Health and Stamina.**
-   In the planet panel, 36/48 means 36 Health and 48 Stamina.
+   The planet panel shows current Health in the upper right and Stamina among the four stats.
    At full Health the two are equal.
 2. **The same words in houses.**
    A response distinguishes paying or regaining Health from changing Stamina.
@@ -90,7 +90,7 @@ The action and its stat share a family rather than one exact word.
    A planet at zero Health goes dark and cannot act in a relational encounter.
    It can still participate in house exchanges.
 4. **Glyphs mark stats and capitals mark names.**
-   In `TermText`, Damage, Healing, Stamina and Fortune carry their [elemental glyphs](style.md#elemental-glyphs).
+   In `TermText`, Healing, Damage, Stamina and Fortune carry their [elemental glyphs](style.md#elemental-glyphs).
    Other forms of damage and heal take their action button's color.
    Names are capitalized, on screen and in the references: the actions ("Choose Damage or Heal", "Heal does"), the stats ("fire its Damage", "water its Healing") and Health.
    Verb forms are lowercase ("intends to damage you", "a planet heals another", "healing the Other").
@@ -231,7 +231,7 @@ A turn's playback runs a little over two seconds with no propagation and half a 
 The per-motion durations live in `client/src/svg/timings.ts`.
 
 **Narrative.**
-The chart previews changes to Health and Stamina, and the planet panel shows the projected values.
+The chart previews changes to Health and Stamina, and the planet panel shows how much each value would change.
 If the choice would leave every unlocked planet dark, a warning under the prompt says the run will end.
 After confirmation the terms stay visible while affected planets flash and any planet going dark plays its combustion effect.
 House effects do not travel along aspects.
@@ -312,32 +312,35 @@ The player can keep interacting while reading the guide.
 With the guide open, Escape closes it first.
 The choice remains editable until the player presses Continue.
 
-### 3.6.1 Study annotations (the inspect "i")
+### 3.6.1 Planet panel and study annotations
 
 A newcomer with no astrology cannot form intent — choosing which planet to send presumes knowing what a planet connotes.
 Study annotations are the opt-in foothold that closes this gap without imposing instruction on a fluent player (see [intent.md](../intent.md), "offer a foothold; never force a lesson").
 
-The planet's name and disclosure triangle in the inspect panel (`PlanetStatsPanel`) toggle study annotation.
-The toggle is **sticky** across inspections and **commit-safe** — entering study mode never previews, advances, or commits a turn.
-A player who never touches it sees the plain panel; the annotations exist only while study mode is on, so a fluent player carries no extra text.
+The planet panel shows the planet’s name and epithet beside its current [Health](../mechanics/mechanics.md#10-health-and-recovery).
+The silver Health glyph and number stay in the header across inspections, previews and action choices.
 
-With study **off**, the panel shows only **operational numbers** — what matters this turn:
+The compact panel shows a row of [elemental glyphs](style.md#elemental-glyphs) and values for **Healing, Damage, Stamina and Fortune**.
+The values include placement bonuses and gains from the run.
+In houses and at the Crossing, each gain or loss appears in smaller type beside the current value, such as **48 +24** for a gain of 24 Stamina.
+The Crossing lists the four stat trades in the same order as the glyphs.
 
-- **Health** — what a planet has left ([mechanics.md §10](../mechanics/mechanics.md#10-health-and-recovery)), shown against its Stamina.
-  Stamina includes placement bonuses and gains from the run.
-- **Damage / Heal** — the planet's Damage and Healing amounts, carried by the two action buttons.
+In a relational encounter, the **Heal** and **Damage** buttons appear beneath the row when the player selects a planet that can act.
+On a [fortunate planet](../mechanics/mechanics.md#113-fortune), a smaller pale yellow **+12** follows each of the Healing and Damage values.
+The buttons show the resulting totals.
+For example, Healing of 24 with a +12 bonus gives **Heal 36**.
 
-With study **on**, the box **drops open downward** (its top fixed) and the action buttons clear to make room for two things:
+The planet’s name and disclosure triangle toggle study mode.
+The setting persists across inspections.
+Opening the table leaves the turn untouched.
+The panel expands downward, replacing the glyph row and buttons with the planet’s description and stat table.
 
 - **Symbolic gloss** — one evocative line naming what the planet is *about* (e.g. *"Mars — the drive to act, to cut, to assert"*), drawn from the planetary archetypes ([planets.md](../writing/planets.md)); it names the symbol plainly.
   The [planet descriptions](../../client/src/copy/exposition.ts) are written individually.
-- **Stat table** — rows for the four core stats, with **Base** for innate values, **Place** for placement bonuses and **Total** for the effective value.
+- **Stat table** — rows in the same order as the glyphs, with **Base** for innate values, **Place** for placement bonuses and **Total** for the effective value.
   Each stat keeps its glyph when selected, with an underline marking the open row.
   **Run** appears when a stat has changed during the run.
-  The **Fortune** column shows temporary Damage and Healing bonuses during relational encounters.
-  Fortune uses the same 12-point steps as Damage, Healing and Stamina.
-  A glyph, bright rim and soft halo in the color of Air mark each [fortunate planet](../mechanics/mechanics.md#113-fortune) before the player chooses.
-  The panel explains the benefit.
+  The **Fortune** column shows temporary Healing and Damage bonuses during relational encounters.
   Dignity affects the house draw (§3.2) and has no row in the stat table.
 
 Depth scales inversely with how often a thing is needed.

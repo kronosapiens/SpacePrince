@@ -8,11 +8,12 @@ import { usePlayerChart } from "@/components/PlayerChartLayout";
 import { Amount } from "@/components/TermText";
 import { CROSSING as copy, CONTINUE } from "@/copy/interface";
 import { runChart } from "@/game/chart";
+import { projectPlanet } from "@/game/projections";
+import { STAT_KEYS } from "@/game/relational";
 import {
   previewCrossing, restorePrice, RELINQUISH_PRICE, RELINQUISH_STEP, RESTORE_HEALTH,
   type CrossingVisit,
 } from "@/game/crossing";
-import { getEffectiveStats } from "@/game/relational";
 import { MAPS_PER_RUN } from "@/game/run";
 import type { PlanetName, Prince, Run } from "@/game/types";
 import { LIGHT_COLOR, VALENCE_COLOR } from "@/svg/palette";
@@ -25,8 +26,6 @@ interface CrossingProps {
   closing?: boolean;
   onContinue: (run: Run) => void;
 }
-
-const RELEASE_ORDER = ["affliction", "testimony", "resolve", "luck"] as const;
 
 export function Crossing({ prince, arrival, planets, closing = false, onContinue }: CrossingProps) {
   const [visit, setVisit] = useState<CrossingVisit>({ run: arrival, relinquished: [] });
@@ -50,7 +49,7 @@ export function Crossing({ prince, arrival, planets, closing = false, onContinue
       key: `restore-${selected}`, amount: -restorePrice(run.mapsCompleted),
       label: <Amount unit="health" value={restored} />, next: restore,
     },
-    ...RELEASE_ORDER.map((stat) => ({
+    ...STAT_KEYS.map((stat) => ({
       key: `${selected}-${stat}`, amount: RELINQUISH_PRICE,
       label: <Amount unit={stat} value={-RELINQUISH_STEP} />,
       next: selected && previewCrossing(prince, visit, { kind: "relinquish", planet: selected, stat }, planets),
@@ -61,13 +60,7 @@ export function Crossing({ prince, arrival, planets, closing = false, onContinue
   if (preview) {
     const after = runChart(prince.chart, preview.run);
     for (const p of planets) {
-      const tension = preview.run.state[p].tension;
-      const delta = run.state[p].tension - tension;
-      const resolve = getEffectiveStats(after, p).resolve;
-      const reduced = resolve < getEffectiveStats(chart, p).resolve;
-      if (delta || reduced) {
-        projection.deltas[p] = { delta, polarity: reduced ? "Affliction" : "Testimony", resolve: { resolve, tension } };
-      }
+      projection.deltas[p] = projectPlanet(chart.planets[p], run.state[p], after.planets[p], preview.run.state[p]);
     }
   }
   function clearPreview() {

@@ -11,7 +11,8 @@ How both pieces are presented is described in [screens.md §9.6](../presentation
 **Role.**
 The codex is the game's deepest, most explicit explanation of itself, and doubles as a standalone explainer outside the game (a landing page, or something handed to someone before a demo).
 It is summoned, never a gate.
-The first run is carried by experience, not by this page: the framing states the stakes in a few lines, and concepts arrive just in time through the unlock cards, the first house scene, and the inspect "i" ([screens.md §3.6.1](../presentation/screens.md#361-study-annotations-the-inspect-i)).
+The opening frames the stakes in a few lines.
+The first run introduces concepts as they come up through the unlock cards, the first house scene and the [planet panel](../presentation/screens.md#361-planet-panel-and-study-annotations).
 The foothold principle holds ([intent](../intent.md), "Audience and exposition"): a player who never opens the codex loses nothing the game won't teach by being itself.
 
 **Voice.**

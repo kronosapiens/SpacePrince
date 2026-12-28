@@ -1,4 +1,5 @@
 import { FORTUNE_BONUS } from "@/game/fortune";
+import { ACTION_STATS } from "@/game/relational";
 import type { PlanetName, PlanetStats, Polarity, SignName } from "@/game/types";
 
 export const CONTINUE = "Continue";
@@ -111,12 +112,8 @@ export function signedValue(value: Change["value"]): string {
   return value < 0 ? `−${-value}` : `+${value}`;
 }
 
-export const FORTUNE_CHANGES = [
-  { unit: "affliction", value: FORTUNE_BONUS },
-  { unit: "testimony", value: FORTUNE_BONUS },
-] as const;
-export const FORTUNE_EFFECT = `${STAT_LABEL.luck} · ` + FORTUNE_CHANGES
-  .map(({ unit, value }) => `${signedValue(value)} ${STAT_LABEL[unit]}`).join(" ");
+export const FORTUNE_EFFECT = `${STAT_LABEL.luck} · ` + ACTION_STATS
+  .map(({ key }) => `${signedValue(FORTUNE_BONUS)} ${STAT_LABEL[key]}`).join(" ");
 
 /** Column headers of the study drop-down's stat table (PlanetStatsPanel).
  *  The gains column appears only once the run has changed one of the planet's stats. */

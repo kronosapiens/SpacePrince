@@ -3,7 +3,6 @@ import { BeginButton } from "@/components/BeginButton";
 import { LightStack } from "@/components/LightStack";
 import { Amount, TermText } from "@/components/TermText";
 import type { ProjectionChips } from "@/components/Chart";
-import type { PlanetStatsEffect } from "@/components/PlanetStatsPanel";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
 import { NarrativeGuide } from "@/components/NarrativeGuide";
 import { COMBUST_WARNING, PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
@@ -18,7 +17,7 @@ import { CONTINUE, EXCHANGE, HOUSE_NAMES, INSTRUCTION } from "@/copy/interface";
 import { Instruction } from "@/components/Instruction";
 import { useFirstGuide } from "@/components/useFirstGuide";
 import { remainingResolve } from "@/game/combust";
-import { getEffectiveStatsFromPlacement } from "@/game/relational";
+import { projectPlanet } from "@/game/projections";
 import { houseRuler, runChart } from "@/game/chart";
 import { useActivePlanet } from "@/state/ActivePlanetContext";
 import { HOUSES } from "@/data/houses";
@@ -147,27 +146,12 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
   }, [resolved, guideOpen, resetChoice]);
   const projection: ProjectionChips = { deltas: {} };
   const healthChanges: Partial<Record<PlanetName, number>> = {};
-  let planetEffect: PlanetStatsEffect | undefined;
   if (outcome) {
     const afterChart = runChart(prince.chart, outcome);
     for (const p of ctx.unlocked) {
-      const delta = remainingResolve(ctx.placements[p], offeredRun.state[p]) - remainingResolve(afterChart.planets[p], outcome.state[p]);
-      healthChanges[p] = Math.abs(delta);
-      if (!showPreview) continue;
-      const tension = outcome.state[p].tension;
-      const before = getEffectiveStatsFromPlacement(ctx.placements[p]);
-      const after = getEffectiveStatsFromPlacement(afterChart.planets[p]);
-      if (delta || before.resolve !== after.resolve) {
-        projection.deltas[p] = {
-          delta: healthChanges[p], polarity: delta > 0 ? "Affliction" : "Testimony",
-          resolve: { resolve: after.resolve, tension },
-        };
-      }
-      if (p !== inspectedPlanet) continue;
-      const stats = (["testimony", "affliction", "luck"] as const)
-        .filter((stat) => before[stat] !== after[stat])
-        .map((stat) => ({ stat, from: before[stat], to: after[stat] }));
-      if (stats.length) planetEffect = stats;
+      const projected = projectPlanet(ctx.placements[p], offeredRun.state[p], afterChart.planets[p], outcome.state[p]);
+      healthChanges[p] = Math.abs(projected.delta);
+      if (showPreview) projection.deltas[p] = projected;
     }
   }
 
@@ -238,8 +222,6 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
       inviteInteraction: !resolved && targeting && !ready,
       projection,
       statsPanelPlanet: resolved ? null : inspectedPlanet,
-      statsPanelEffect: planetEffect,
-      statsPanelReserveActions: targeting,
       side: "self",
       showColorField: true,
       passive: resolved,

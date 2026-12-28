@@ -154,8 +154,9 @@ describe("shared player chart", () => {
     expect(loadPrince()!.numRelationalEncounters).toBe(prince.numRelationalEncounters + 1);
     click(`[data-guide="planet-self-${target.toLowerCase()}"]`);
     const resolve = getEffectiveStatsFromPlacement(prince.chart.planets[target]).resolve;
-    expect(element(".ps-ratio").textContent).toBe(`Health${resolve - startingTension}/${resolve + 12}`);
-    expect(container.querySelector(".ps-fortune")).toBeNull();
+    expect(element(".ps-health").textContent).toBe(`Health ${resolve - startingTension}`);
+    expect(element(".ps-stats").textContent).toContain(`Stamina ${resolve + 12}`);
+    expect(container.querySelector(".ps-bonus")).toBeNull();
     expect(container.querySelector(".ps-actions")).toBeNull();
   });
 

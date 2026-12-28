@@ -223,7 +223,11 @@ describe("entry screens", () => {
     act(() => vi.advanceTimersByTime(6000));
     expect(element(".title .chart-svg").getAttribute("aria-label")).toBe("Stub natal chart");
     click(element('[role="button"][aria-label="Moon"]'));
-    expect(element(".ps-ratio").textContent).toBe(`Health0/${getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve}`);
+    expect(element(".ps-health").textContent).toBe("Health 0");
+    const moon = getEffectiveStatsFromPlacement(prince.chart.planets.Moon);
+    expect([...container.querySelectorAll(".ps-stats .ps-value")].map(el => el.textContent)).toEqual([
+      `Healing ${moon.testimony}`, `Damage ${moon.affliction}`, `Stamina ${moon.resolve}`, `Fortune ${moon.luck}`,
+    ]);
     expect(loadPrince()).toEqual(prince);
   });
 
@@ -234,7 +238,9 @@ describe("entry screens", () => {
     ));
     expect(element(".ps-name").textContent).toContain("MOON");
     expect(container.querySelector('[role="dialog"]')).toBeNull();
+    const health = element(".ps-health").textContent;
     click(element('[aria-label="Study Moon"]'));
+    expect(element(".ps-health").textContent).toBe(health);
     click(element('[role="button"][aria-label="Mercury"]'));
     expect(element(".ps-name").textContent).toContain("MERCURY");
     expect(container.querySelector(".ps-study")).not.toBeNull();
@@ -272,7 +278,7 @@ describe("entry screens", () => {
     click(node);
     expect(loadPrince()).toEqual(prince);
     click(element('[role="button"][aria-label="Moon"]'));
-    expect(element(".ps-ratio").textContent).toBe(`Health0/${getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve}`);
+    expect(element(".ps-health").textContent).toBe("Health 0");
 
     vi.mocked(playUISound).mockClear();
     click(element(".begin-btn"));
@@ -403,8 +409,8 @@ describe("entry screens", () => {
       map: { currentNodeId: TERMINAL_NODE_ID }, encounter: null, light: 36, mapsCompleted: 0, state: run.state,
     });
     const trade = () => {
-      click(element(".option:nth-child(2)"));
-      click(element(".option:first-child"));
+      click(element('.option:has([title="Damage"])'));
+      click(element('.option:has([title="Health"])'));
       expect(element(".light-readout").textContent).toBe("Light0");
       expect(loadPrince()).toEqual(arrival);
     };
@@ -451,7 +457,8 @@ describe("entry screens", () => {
     act(() => vi.advanceTimersByTime(60_000));
     expect(loadPrince()!.runs[0]).toEqual(crossed);
     click(element('[data-guide="planet-self-moon"]'));
-    expect(element(".ps-ratio").textContent).toBe(`Health0/${health}`);
+    expect(element(".ps-health").textContent).toBe("Health 0");
+    expect(element(".ps-stats").textContent).toContain(`Stamina ${health}`);
   });
 
   it("shows the run's Light on the map", () => {

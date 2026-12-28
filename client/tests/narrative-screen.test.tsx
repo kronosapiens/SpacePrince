@@ -128,7 +128,7 @@ describe("house exchanges", () => {
     choose("moon");
     expect(element(".is-selected .option-aside").textContent).toBe("Venus’s Joy · +12 Fortune each to Mercury and Moon");
     hoverPlanet("mercury");
-    expect(texts(".ps-effect > div")).toEqual(["Fortune 108 → 120"]);
+    expect(texts(".ps-value.is-changing")).toEqual(["Fortune 108 +12"]);
     click(".narrative-continue");
     expect(onCommit.mock.calls[0]![0].gains).toMatchObject({ Mercury: { luck: 12 }, Moon: { luck: 12 } });
   });
@@ -151,7 +151,7 @@ describe("house exchanges", () => {
     choose("sun");
     const terms = () => element(".is-selected .option-aside").textContent;
     expect(terms()).toBe("+24 Stamina to Sun for −24 Health");
-    expect(element(".ps-ratio").textContent).toBe("Health48/48→ 24/72");
+    expect(texts(".ps-value.is-changing")).toEqual(["Health 48 −24", "Stamina 48 +24"]);
     click(".narrative-continue");
     render(onCommit.mock.calls[0]![0]);
     expect(terms()).toBe("+24 Stamina to Sun for −24 Health");
@@ -167,7 +167,7 @@ describe("house exchanges", () => {
     const before = track();
     click(row("C"));
     choose("sun");
-    expect(element(".ps-ratio").textContent).toBe("Health36/60→ 48/48");
+    expect(texts(".ps-value.is-changing")).toEqual(["Health 36 +12", "Stamina 60 −12"]);
     expect(element(".is-selected .option-aside").textContent).toBe("+12 Health to Sun for −12 Stamina (earned)");
     const preview = track();
     expect(preview).not.toBe(before);
@@ -231,7 +231,7 @@ describe("house exchanges", () => {
     click(row("joy"));
     choose("mercury");
     hoverPlanet("moon");
-    expect(element(".ps-effect").textContent).toContain("Healing");
+    expect(element(".ps-stats .is-changing").textContent).toContain("Healing");
     choose("moon");
     click(".narrative-continue");
     expect(onCommit).toHaveBeenCalledWith(resolve("joy", { chosen: "Mercury", partner: "Moon" }));
@@ -283,7 +283,7 @@ describe("house exchanges", () => {
     choose("moon");
     choose("mercury");
     expect(container.textContent).not.toContain(EXCHANGE.endsRun);
-    expect(element(".ps-ratio-preview").textContent).toContain("→ 24/");
+    expect(element(".ps-health").textContent).toBe("Health 0 +24");
     expect(element(".is-selected .option-aside").textContent).toBe("+24 Health to Mercury for −12 Health from Moon");
     click(".narrative-continue");
     expect(onCommit).toHaveBeenCalledWith(resolve("C", { chosen: "Moon", partner: "Mercury" }));
@@ -307,7 +307,8 @@ describe("narrative chart interaction", () => {
     expect(terms()).toBe("+12 Health to Moon for −24 Light");
     click('g[aria-label="Moon"] .planet-hit-area');
     click('g[aria-label="Venus"] .planet-hit-area');
-    expect(element(".ps-ratio").textContent).toBe(`Health0/${max}→ 24/${max}`);
+    expect(element(".ps-health").textContent).toBe("Health 0 +24");
+    expect(texts(".ps-stats .ps-value")).toContain(`Stamina ${max}`);
     expect(terms()).toBe("+24 Health to Venus for −24 Light");
     expect(onCommit).not.toHaveBeenCalled();
     click(".narrative-continue");
@@ -324,12 +325,13 @@ describe("narrative chart interaction", () => {
     choose("sun");
     expect(element(".exchange-instruction").textContent).toBe("Sun selected. Now choose another planet.");
     focus('[data-guide="planet-self-mars"]');
-    expect(element(".ps-effect").textContent).toContain("Damage");
+    expect(element(".ps-stats .is-changing").textContent).toContain("Damage");
     expect(document.querySelector(".arc-diff")).toBeNull();
     choose("mars");
     hoverPlanet("sun");
     const max = getEffectiveStatsFromPlacement(prince.chart.planets.Sun).resolve;
-    expect(element(".ps-ratio").textContent).toBe(`Health${max}/${max}→ ${max}/${max + 24}`);
+    expect(element(".ps-health").textContent).toBe(`Health ${max}`);
+    expect(texts(".ps-value.is-changing")).toEqual([`Stamina ${max} +24`]);
     expect(element(".is-selected .option-aside").textContent).toBe("+24 Stamina to Sun for −12 Damage from Mars");
     expect(texts(".is-selected .option-aside .stat-label")).toEqual(["Stamina", "Damage"]);
     choose("mars");
@@ -350,7 +352,7 @@ describe("narrative chart interaction", () => {
     expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-2");
     hoverPlanet("moon");
     expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-1");
-    expect(element(".ps-ratio").textContent).toContain("→");
+    expect(element(".ps-stats .is-changing").textContent).toMatch(/^Stamina \d+ \+12$/);
     act(() => element('[data-guide="planet-self-moon"]').dispatchEvent(new MouseEvent("mouseout", {
       bubbles: true, relatedTarget: element('[data-guide="option-2"]'),
     })));
@@ -361,7 +363,7 @@ describe("narrative chart interaction", () => {
     hoverOption(2);
     focus('[data-guide="planet-self-sun"]');
     expect(element('.option.is-preview').getAttribute("data-guide")).toBe("option-1");
-    expect(element(".ps-ratio").textContent).toContain("→");
+    expect(element(".ps-stats .is-changing").textContent).toMatch(/^Stamina \d+ \+12$/);
     expect(onCommit).not.toHaveBeenCalled();
   });
 
@@ -370,7 +372,7 @@ describe("narrative chart interaction", () => {
     click('[data-guide="option-2"]');
     hoverPlanet("moon");
     click('[data-guide="option-1"]');
-    expect(document.querySelector(".ps-effect")).toBeNull();
+    expect(document.querySelector(".ps-preview")).toBeNull();
     expect(document.querySelector(".arc-diff")).toBeNull();
     act(() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })));
     expect(document.querySelector(".option.is-selected")).toBeNull();

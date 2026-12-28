@@ -23,13 +23,6 @@
   font-size: 20px;
 }
 .crossing-reset:disabled { color: var(--mist); opacity: .55; cursor: default; }
-/* Keep the buttons still when a preview adds a third line to Health. */
-.crossing .ps-mobile .ps-ratio {
-  min-height: 3lh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
 @media (max-width: 899px) {
   .crossing-content .option {
     font-size: var(--mobile-panel-text-size);

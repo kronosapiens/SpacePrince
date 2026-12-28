@@ -1,5 +1,5 @@
 import { ELEMENT_BUFFS, MODALITY_BUFFS } from "@/game/data";
-import { FORTUNE_BONUS, FORTUNE_SCALE } from "@/game/fortune";
+import { FORTUNE_BONUS } from "@/game/fortune";
 import type { PlanetName, PlanetPlacement, PlanetStats } from "@/game/types";
 import { CROSSING, STAT_LABEL } from "./interface";
 
@@ -190,8 +190,6 @@ export const SCREEN_HELP: Record<HelpScreen, { title: string; paragraphs: string
     ],
   },
 };
-
-export const FORTUNE_ROLL = `Each lit planet rolls its Fortune out of ${FORTUNE_SCALE} at the start of each relational encounter.`;
 
 /** One grounded line per planet — its core astrological significations in a
  *  plain, textbook register (drawn from docs/writing/planets.md archetypes).

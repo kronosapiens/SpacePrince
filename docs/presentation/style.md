@@ -156,7 +156,9 @@ The planets follow the [King scale in *Liber 777*](https://github.com/kronosapie
 Mars is scarlet, the Sun orange, Mercury yellow, Venus emerald, the Moon blue, Saturn indigo and Jupiter violet.
 `PASTEL_SOFTNESS` in [palette.ts](../../client/src/svg/palette.ts) adjusts lightness and chroma across the planets and elements.
 At 50 the seven planets use the Fresco palette, with small hue shifts across the rainbow.
-The four elements retain their original hues.
+Earth and Air retain their original hues.
+Fire and Water shift to apricot and sky blue, opposite hues with equal lightness and chroma in OKLCH.
+Apricot keeps Damage distinct from red aspect lines and ember warnings.
 Transitions between planets should feel like shifts in light — dawn to dusk, season to season.
 
 <details>
@@ -178,12 +180,14 @@ Transitions between planets should feel like shifts in light — dawn to dusk, s
 
 | Stat | Element | Triangle | Color |
 | --- | --- | --- | --- |
-| Damage | Fire | Up | Orange-scarlet |
-| Healing | Water | Down | Deep blue |
-| Fortune | Air | Up with a bar | Pale yellow |
-| Stamina | Earth | Down with a bar | Olive |
+| Healing | Water | Down | Sky blue `#68C5F1` |
+| Damage | Fire | Up | Apricot `#F0A477` |
+| Stamina | Earth | Down with a bar | Olive `#99A665` |
+| Fortune | Air | Up with a bar | Pale yellow `#F7ECA8` |
 
 Each stat’s name, glyph and signed amount share its elemental color.
+In the [planet panel](screens.md#361-planet-panel-and-study-annotations), the temporary +12 beside Healing and Damage takes Fortune’s pale yellow.
+The disclosure triangle, epithet and study text use bone.
 [House responses](screens.md#32-narrative-layout-asymmetric) show the signed amount and glyph alone.
 
 Health uses silver `#EAF0FE` for its arc, glyph and text.
@@ -279,11 +283,12 @@ Three orthogonal signals share the chart and must read apart:
   That is one rule rather than two: the corona is the verb wherever it appears, the source when it surrounds a disc and the destination when it surrounds nothing, and no planet ever sits at the centre for the two readings to collide.
   Both charts carry it, on different clocks.
   Yours is live from the top of the turn, since their precommit is already drawn and its magnitude already fixed; theirs waits for an indicated verb, because until then your own outgoing amount is not determined and a number would assert a decision you have not made.
-  Both ride through resolution rather than clearing at commit, and the stats panel is allowed to cover it.
+  Both stay visible through resolution.
+  The compact panel leaves room for planet glyphs and incoming rings first, then for the rays around the rings.
 - **Combust warning** — combustion is on the table for this planet this turn.
   The same ember marks the combustion itself, in the flash and rings that play when it happens (§7).
   When the projected action would close the Health arc, its remaining span turns bright ember red (`COMBUST_WARNING`) and a dot marks the anchor at six o'clock.
-  The dot distinguishes combustion from ordinary Damage even when the two reds look alike.
+  The dot distinguishes combustion from ordinary Damage even without color.
   The projected loss stops at zero Health, so a planet that dies can show a *shorter* mark than one that survives.
 
 Rejected: coloring the lines by the two connected planets' own hues (primary for trine, secondary for square, a band traveling along the line).

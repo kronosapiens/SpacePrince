@@ -3,14 +3,15 @@ import { PLANETS, SIGNS } from "@/game/data";
 import { getAspects } from "@/game/aspects";
 import { houseRuler, houseSign } from "@/game/chart";
 import { isCombusted } from "@/game/combust";
+import type { ProjectedEffect } from "@/game/projections";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { CHART_COPY, FORTUNE_EFFECT, SIGN_LABELS } from "@/copy/interface";
 import {
   PlanetStatsPanel,
   PLANET_STATS_PANEL_W,
-  panelHeightFor,
+  PLANET_STATS_PANEL_H,
+  PLANET_STATS_PANEL_ACTION_H,
   type PlanetStatsActions,
-  type PlanetStatsEffect,
 } from "@/components/PlanetStatsPanel";
 import { PropagationLine } from "@/components/PropagationLine";
 import { useMobileLayout } from "@/components/useMobileLayout";
@@ -101,15 +102,8 @@ interface PlanetStatus {
   tension?: number;
 }
 
-export interface ProjectionChip {
-  delta: number;
-  polarity: Polarity;
-  /** Narrative Resolve changes carry the resolver's final Resolve and tension. */
-  resolve?: { resolve: number; tension: number };
-}
-
 export interface ProjectionChips {
-  deltas: Partial<Record<PlanetName, ProjectionChip>>;
+  deltas: Partial<Record<PlanetName, ProjectedEffect>>;
 }
 
 export interface ChartProps {
@@ -184,7 +178,6 @@ export interface ChartProps {
   statsPanelPlanet?: PlanetName | null;
   /** When set, render the relational action fan-out under the stats panel. */
   statsPanelActions?: PlanetStatsActions;
-  statsPanelEffect?: PlanetStatsEffect;
   /** Reserve the taller (action-row) panel height when placing, so the panel
    *  doesn't shift between hover (stats only) and select (stats + actions). */
   statsPanelReserveActions?: boolean;
@@ -229,7 +222,6 @@ export function Chart(props: ChartProps) {
     animationEpoch,
     statsPanelPlanet,
     statsPanelActions,
-    statsPanelEffect,
     statsPanelReserveActions,
     statsPanelStudy,
     onToggleStudy,
@@ -268,7 +260,7 @@ export function Chart(props: ChartProps) {
   // taller action height so the spot doesn't shift when buttons appear.
   // Placement reserves the *closed* height only — study mode anchors this box's
   // top and grows downward, so the location stays put when it opens.
-  const panelHeight = panelHeightFor({ actions: !!statsPanelReserveActions });
+  const panelHeight = statsPanelReserveActions ? PLANET_STATS_PANEL_ACTION_H : PLANET_STATS_PANEL_H;
   const reserveCenter = !!incoming;
   const panelPlacement = useMemo(
     () => computePanelPlacement(points, panelHeight, reserveCenter),
@@ -395,8 +387,7 @@ export function Chart(props: ChartProps) {
       cy={panelPlacement.cy}
       height={panelHeight}
       actions={statsPanelActions}
-      effect={statsPanelEffect}
-      resolvePreview={projection?.deltas[statsPanelPlanet]?.resolve}
+      preview={projection?.deltas[statsPanelPlanet]?.after}
       study={statsPanelStudy}
       onToggleStudy={onToggleStudy}
     />
@@ -516,7 +507,7 @@ export function Chart(props: ChartProps) {
       {!hideResolveArc && points.map((p) => {
         if (!isUnlocked(p.planet)) return null;
         const projected = projection?.deltas[p.planet];
-        if (planetCombusted(p.planet) && !(projected?.polarity === "Testimony" && projected.delta > 0)) return null;
+        if (planetCombusted(p.planet) && !projected?.after?.health) return null;
         return (
           <PlanetArc
             key={p.planet}
@@ -806,7 +797,7 @@ function PlanetArc({
   point: PlanetPoint;
   placement: PlanetPlacement;
   tension: number;
-  projection?: ProjectionChip;
+  projection?: ProjectedEffect;
   guideId?: string;
 }) {
   const resolve = getEffectiveStatsFromPlacement(placement).resolve;
@@ -818,7 +809,7 @@ function PlanetArc({
   const at = (a: number) =>
     RESOLVE_ARC_ANCHOR_DEG - (resolve - a) * degreesPerPoint;
   const spent = clamp(tension, 0, resolve);
-  const finalResolve = projection?.resolve?.resolve ?? resolve;
+  const finalResolve = projection?.after?.resolve ?? resolve;
 
   // The projected span runs between the current boundary and where the blow
   // would put it — one segment either way, since testimony just moves it back.
@@ -827,15 +818,12 @@ function PlanetArc({
   // anchor as well so the warning is distinct even when Fire looks like ember.
   let diff: { from: number; to: number; color: string; fatal: boolean } | null = null;
   if (projection) {
-    const harm = projection.polarity !== "Testimony";
-    const signed = harm ? Math.abs(projection.delta) : -Math.abs(projection.delta);
-    const finalTension = projection.resolve?.tension ?? clamp(spent + signed, 0, resolve);
     // Express the final remaining Resolve against the current Resolve so
     // the same arc can show both tension and Resolve changing together.
-    const projected = resolve - Math.max(0, finalResolve - finalTension);
+    const projected = projection.after ? resolve - projection.after.health : clamp(spent + projection.delta, 0, resolve);
     if (projected !== spent) {
       const losingCapacity = projected > spent;
-      const fatal = losingCapacity && finalTension >= finalResolve;
+      const fatal = losingCapacity && projected >= resolve;
       diff = {
         from: Math.min(spent, projected),
         to: Math.max(spent, projected),
@@ -1196,27 +1184,32 @@ function computePanelPlacement(
   if (points.length === 0) return { cx: CHART_CENTER, cy: CHART_CENTER };
   const halfW = PLANET_STATS_PANEL_W / 2;
   const halfH = panelH / 2;
-  // The panel rect must stay inside the inner ring with a visual margin.
-  const RING_LIMIT = INNER_RING_R - 50;
-  const GRID_HALF = 180;
+  // Use the full interior when sharing the wheel with the incoming rings.
+  const RING_LIMIT = reserveCenter ? INNER_RING_R : INNER_RING_R - 50;
+  const GRID_HALF = 200;
   const STEP = 10;
-  // Reserve the larger corona so indicating another verb never shifts the panel.
-  const centerR = Math.max(CHART_STYLE.corona.Affliction.reach, CHART_STYLE.corona.Testimony.reach)
-    + CHART_STYLE.interactionRing.stroke;
+  const rings = INTERACTION_RING_R + CHART_STYLE.interactionRing.stroke;
+  const corona = Math.max(CHART_STYLE.corona.Affliction.reach, CHART_STYLE.corona.Testimony.reach);
 
   let bestCx = CHART_CENTER;
   let bestCy = CHART_CENTER;
-  let bestOverlap = Infinity; // smaller is better; negative = clearance
+  let bestOverlap = Infinity;
+  let bestClearance = -Infinity;
   for (let dx = -GRID_HALF; dx <= GRID_HALF; dx += STEP) {
     for (let dy = -GRID_HALF; dy <= GRID_HALF; dy += STEP) {
       // Worst-case corner shares signs with (dx, dy) — only that one matters.
       if (Math.hypot(Math.abs(dx) + halfW, Math.abs(dy) + halfH) > RING_LIMIT) continue;
-      if (reserveCenter && Math.hypot(Math.max(0, Math.abs(dx) - halfW), Math.max(0, Math.abs(dy) - halfH)) < centerR) continue;
       const cx = CHART_CENTER + dx;
       const cy = CHART_CENTER + dy;
-      const overlap = maxPlanetOverlap(cx, cy, points, panelH);
-      if (overlap < bestOverlap) {
+      // Keep the planet glyphs and incoming rings clear first, then leave
+      // as much room as possible for the longer rays around the rings.
+      const centerGap = reserveCenter ? Math.abs(dy) - halfH : Infinity;
+      const planetOverlap = maxPlanetOverlap(cx, cy, points, panelH);
+      const overlap = Math.max(0, planetOverlap, rings - centerGap);
+      const clearance = Math.min(-planetOverlap, centerGap - corona);
+      if (overlap < bestOverlap || (overlap === bestOverlap && clearance > bestClearance)) {
         bestOverlap = overlap;
+        bestClearance = clearance;
         bestCx = cx;
         bestCy = cy;
       }
