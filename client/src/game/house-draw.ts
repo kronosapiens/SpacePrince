@@ -22,7 +22,7 @@ const TRAINING_STATS = ["resolve", "testimony", "affliction"] as const;
 const taughtStat = (effect: PlanetEffect) =>
   effect.healing ? "testimony" : effect.damage ? "affliction" : "resolve";
 
-/** Eligibility depends on the arrival chart. A drawn price can still be unaffordable. */
+/** Eligibility depends on the arrival chart. A drawn Light price can still be unaffordable. */
 export function eligibleResponses(house: HouseOffers, ctx: NarrativeContext) {
   const planets = ctx.unlocked.map((name) => {
     const placement = ctx.placements[name];
@@ -36,6 +36,7 @@ export function eligibleResponses(house: HouseOffers, ctx: NarrativeContext) {
     const earned = p.gains?.resolve ?? 0;
     if (earned < earnedStatureCost || earned + stature > 144) return false;
     if ((p.gains?.testimony ?? 0) + healing > 24 || (p.gains?.affliction ?? 0) + damage > 24) return false;
+    if (typeof effect.healthCost === "number" && p.health < effect.healthCost) return false;
     if (effect.damageCost && p.affliction - effect.damageCost < 12) return false;
     if (effect.restore && p.health >= p.resolve + stature - earnedStatureCost) return false;
 

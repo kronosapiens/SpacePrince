@@ -23,7 +23,7 @@ Planet effects apply to one lit planet unless stated otherwise.
 **Any** includes unlocked dark planets.
 A slash separates two planets in selection order.
 **Stature** is maximum Health.
-Health amounts show the most a planet can pay or regain.
+Health costs are exact, while restores show the most a planet can regain.
 
 ### Angular houses
 
@@ -82,8 +82,11 @@ Only Stature earned this run can be spent.
 If the same response restores Health, apply the new capacity first.
 A restore requires room for at least one point and fills up to that capacity, even from zero.
 For example, II C takes a planet with 12 earned Stature from 36/60 to 48/48.
-A Health cost takes up to the stated amount, even if it leaves the planet dark.
-In VI C, 12/48 becomes 0/60.
+
+Each paying planet must have the full Health cost on arrival.
+Paying the last point leaves the planet dark.
+In VI C, a planet at 12/48 cannot pay 24 Health, while one at 24/48 ends at 0/60.
+XII B and C take all the paying planet’s remaining Health.
 
 **Light** must be paid in full.
 Houses generate no Light.

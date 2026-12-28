@@ -85,7 +85,7 @@ it("switches from preserving Health to developing above half the unlocked chart"
   expect(choose("adapt")).toEqual(preserve);
   run.state.Mercury.tension--;
   expect(choose("adapt")).toEqual(choose("develop"));
-  run.state.Mercury.tension = 66; // Paying the last 6 Health would end the run.
+  run.state.Mercury.tension = 60; // Paying the last 12 Health would end the run.
   expect(choose("develop").gains).toEqual(run.gains);
 });
 

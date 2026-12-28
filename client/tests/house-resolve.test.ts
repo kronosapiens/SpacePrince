@@ -45,7 +45,7 @@ it("at XII, spends the last lit planet's Health and restores its partner in one 
 it("ends the run when a fixed cost exhausts the last planet, even if it gains Stature", () => {
   const { resolve } = visit(6, "C", (run) => {
     darkMercury(run);
-    run.state.Moon.tension = getEffectiveStats(chart, "Moon").resolve - 12;
+    run.state.Moon.tension = getEffectiveStats(chart, "Moon").resolve - 24;
   });
   const next = resolve("C", { chosen: "Moon" })!;
   expect(next.gains.Moon.resolve).toBe(12);

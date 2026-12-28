@@ -51,8 +51,7 @@ export function houseVisit(run: Run, prince: Prince, context?: NarrativeContext)
         luck: before.luck + (effect.fortune ?? 0),
       };
       // Move the deficit with the capacity so only payment and restoration change Health.
-      const health = remainingResolve(ctx.placements[planet], run.state[planet]);
-      const paid = effect.healthCost === "all" ? health : Math.min(health, effect.healthCost ?? 0);
+      const paid = effect.healthCost === "all" ? remainingResolve(ctx.placements[planet], run.state[planet]) : effect.healthCost ?? 0;
       state[planet] = { tension: Math.max(0, run.state[planet].tension + capacity + paid - (effect.restore ?? 0)) };
     }
 
