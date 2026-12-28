@@ -11,7 +11,6 @@ export interface NarrativeContext {
   perPlanetState: Run["state"];
   /** The run's chart, including the current gains. */
   placements: Prince["chart"]["planets"];
-  /** Unlocked occupants count even when dark. */
   occupants: Pick<PlanetPlacement, "planet" | "dignity">[];
 }
 
@@ -29,24 +28,20 @@ export function eligibleResponses(house: HouseOffers, ctx: NarrativeContext) {
     const stats = getEffectiveStatsFromPlacement(placement);
     return { name, ...stats, health: stats.resolve - ctx.perPlanetState[name].tension, gains: placement.gains };
   });
-  const lit = planets.filter((p) => p.health > 0);
 
   function accepts(p: typeof planets[number], effect: PlanetEffect) {
-    const { target, stamina = 0, healing = 0, damage = 0, earnedStaminaCost = 0 } = effect;
+    const { target, healthCost, stamina = 0, healing = 0, damage = 0, earnedStaminaCost = 0 } = effect;
     const earned = p.gains?.resolve ?? 0;
     if (earned < earnedStaminaCost || earned + stamina > 144) return false;
     if ((p.gains?.testimony ?? 0) + healing > 24 || (p.gains?.affliction ?? 0) + damage > 24) return false;
-    if (typeof effect.healthCost === "number" && p.health < effect.healthCost) return false;
+    if (healthCost && (healthCost === "all" ? p.health <= 0 : p.health < healthCost)) return false;
     if (effect.damageCost && p.affliction - effect.damageCost < 12) return false;
     if (effect.restore && p.health >= p.resolve + stamina - earnedStaminaCost) return false;
 
-    if (target === "dark") return p.health <= 0;
-    if (target === "unlocked" || target === "student" || target === "teacher") return true;
-    if (p.health <= 0) return false;
-    if (target === "leastHealth") return lit.every((q) => p.health <= q.health);
+    if (target === "leastHealth") return planets.every((q) => p.health <= q.health);
     const stat = taughtStat(effect);
     if (target === "lowestStat") return TRAINING_STATS.every((key) => p[stat] <= p[key]);
-    if (target === "leader") return lit.every((q) => p[stat] >= q[stat]);
+    if (target === "leader") return planets.every((q) => p[stat] >= q[stat]);
     return true;
   }
 
@@ -63,7 +58,7 @@ export function eligibleResponses(house: HouseOffers, ctx: NarrativeContext) {
       }
       for (const q of planets) {
         if (q === p || (second && !accepts(q, second))) continue;
-        if (lesson && (q[lesson] <= p[lesson] || (p.health <= 0 && q.health <= 0))) continue;
+        if (lesson && q[lesson] <= p[lesson]) continue;
         selections.push({ chosen: p.name, partner: q.name });
       }
     }

@@ -87,7 +87,8 @@ The action and its stat share a family rather than one exact word.
    Gaining Stamina adds empty capacity.
    Healing increases the strength of a planet’s Heal action.
 3. **Zero Health.**
-   A planet at zero Health goes dark and cannot act until it regains Health.
+   A planet at zero Health goes dark and cannot act in a relational encounter.
+   It can still participate in house exchanges.
 4. **Glyphs mark stats and capitals mark names.**
    In `TermText`, Damage, Healing, Stamina and Fortune carry their [elemental glyphs](style.md#elemental-glyphs).
    Other forms of damage and heal take their action button's color.
@@ -299,7 +300,8 @@ In a house, choose a response and follow its prompt.
 A response can require zero, one or two distinct planets.
 For a lesson in III, choose the student first, then a teacher with more of the chosen stat.
 Only eligible planets invite selection.
-The terms show who pays and who gains, with fixed costs visible before selection.
+The terms show the benefit first, followed by the recipient and any cost.
+The prompt tells the player whom to choose first when one planet pays for another.
 The completed preview gives the exact Health restored or sacrificed.
 The preview and commitment use the same resolver.
 Select the second planet again to change it, or the first to clear both.

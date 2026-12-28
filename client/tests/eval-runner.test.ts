@@ -39,7 +39,7 @@ describe("seeded runner", () => {
   });
 
   it("keeps a mark earned before the last turn of an encounter", () => {
-    const { steps, summary } = runTrial(trial(1, 4));
+    const { steps, summary } = runTrial(trial(1, 7));
     const heal = steps.findIndex((s) =>
       s.kind === "turn" && s.verb === "Testimony" && s.opponentDelta > 0 && s.opponentCombusts.length > 0,
     );

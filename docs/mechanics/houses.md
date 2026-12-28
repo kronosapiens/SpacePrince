@@ -48,10 +48,10 @@ Each name links to the house’s meanings in the writing guide.
 | [V Creativity](../writing/house-matrix.md#v--creativity) | Favorable | Venus | Combine two benefits on one planet |
 | [VI Labor](../writing/house-matrix.md#vi--labor) | Averse | Mars | Bear a cost or help a planet recover |
 | [VII Relationships](../writing/house-matrix.md#vii--relationships) | Angular | — | Train or restore planets and share the cost |
-| [VIII Transformation](../writing/house-matrix.md#viii--transformation) | Averse | — | Trade Damage from the recipient or a dark donor for Stamina |
+| [VIII Transformation](../writing/house-matrix.md#viii--transformation) | Averse | — | Trade one planet’s Damage for Stamina on itself or another planet |
 | [IX Pilgrimage](../writing/house-matrix.md#ix--pilgrimage) | Favorable | Sun | Restore Health or train a planet’s weakest stat |
 | [X Achievement](../writing/house-matrix.md#x--achievement) | Angular | — | Train a leader alone or let it share the gain |
-| [XI Friendship](../writing/house-matrix.md#xi--friendship) | Favorable | Jupiter | Restore Health or train a lit planet for free |
-| [XII The Hidden](../writing/house-matrix.md#xii--the-hidden) | Averse | Saturn | Let a lit planet go dark or help one already dark |
+| [XI Friendship](../writing/house-matrix.md#xi--friendship) | Favorable | Jupiter | Share a restore between friends or train a planet for free |
+| [XII The Hidden](../writing/house-matrix.md#xii--the-hidden) | Averse | Saturn | Give up all remaining Health or spend Light to restore Health |
 
 See the [house and planet matrix](../writing/house-planet-matrix.md) for each planet’s concerns in each house, the [planet and sign matrix](../writing/planet-matrix.md) for placements and [astrology.md](../research/astrology/astrology.md#favorable-and-unfavorable-houses) for the historical distinctions.

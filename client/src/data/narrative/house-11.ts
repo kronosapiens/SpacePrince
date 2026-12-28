@@ -18,7 +18,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     lines: {
       A: "Sit on a warm stone and let your pack slide off.",
       B: "Let your friend ease you in up to your chin.",
-      C: "Let the hot water bring your numb feet back to life.",
+      C: "Sit side by side and soak your feet.",
       D: "Find out how to stay in the heat a little longer.",
       E: "Learn where to press on a sore foot.",
       F: "Try to kick up a geyser.",
@@ -30,7 +30,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     lines: {
       A: "Rest your throat and listen.",
       B: "Let them do all your talking for the day.",
-      C: "Borrow a whole voice and speak again.",
+      C: "Share a voice and finish each other’s sentences.",
       D: "See how far one breath will take you with a borrowed voice.",
       E: "Ask them to teach you a hum for a sore throat.",
       F: "Practice cutting in with one raised finger.",
@@ -42,7 +42,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     lines: {
       A: "Wrap yourself in the towel.",
       B: "Let them carry you up the beach.",
-      C: "Tuck the towel around the friend asleep on the sand.",
+      C: "Share the towel with the friend asleep on the sand.",
       D: "Try floating on your back when you tire.",
       E: "Ask how to ease the ache in your knees.",
       F: "Practice the kick that breaks through a wave.",
@@ -66,7 +66,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     lines: {
       A: "Slip off the other glove.",
       B: "Let your friend rub the aches out of both hands.",
-      C: "Warm that thumb until you can feel it again.",
+      C: "Warm each other’s hands before the climb down.",
       D: "Try a stitch that holds on the roughest rock.",
       E: "Get a lesson in wrapping a blister.",
       F: "Cut through thick leather with one stroke.",
@@ -78,7 +78,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     lines: {
       A: "Lean on your friend.",
       B: "Let them carry the child the rest of the way.",
-      C: "Wake the child with a kiss.",
+      C: "Put the child down and stretch out on either side.",
       D: "Try carrying the child high on your back.",
       E: "Learn the trick that stops a little head from bobbing.",
       F: "Spring to your feet without waking the child.",
@@ -90,7 +90,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     lines: {
       A: "Stand beside them with your hands in the warm water.",
       B: "Let them finish while you take a long walk.",
-      C: "Let your friend get you to eat something at last.",
+      C: "Dry two plates and sit down to eat together.",
       D: "Try saying the name aloud until your voice is steady.",
       E: "Find one kind thing you can say and mean.",
       F: "Practice telling the truth without softening it.",
@@ -102,7 +102,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     lines: {
       A: "Take a drink from a friend’s bottle.",
       B: "Let them lift you back into the saddle.",
-      C: "Ask for a splash of cold water in the face.",
+      C: "Split an apple with your horse.",
       D: "Get a lesson in riding all day without going numb.",
       E: "Learn to rub down a tired horse.",
       F: "Try going from a walk straight into a gallop.",
@@ -114,7 +114,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     lines: {
       A: "Sit down on the top step.",
       B: "Let the strongest carry you back to your room.",
-      C: "Let your friends help you down a whole flight.",
+      C: "Play a hand together on the landing.",
       D: "Ask how they make it up without stopping.",
       E: "Pick up a game that cheers up a bad night.",
       F: "Ask how to win a hand with nothing but nerve.",
@@ -126,7 +126,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     lines: {
       A: "Sip a little rain.",
       B: "Let the whole storm break over your head.",
-      C: "Let a thunderclap shake you wide awake.",
+      C: "Share the storm with someone else who misses home.",
       D: "Figure out how to make a drizzle last all summer.",
       E: "Try cooling a sunburn with a cloud.",
       F: "Practice throwing lightning.",

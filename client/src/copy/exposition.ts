@@ -142,7 +142,7 @@ export const GUIDE_COPY = {
     },
     first: {
       label: "Choose the first planet",
-      body: "Read the terms in order. Choose the first planet to see which others can join it.",
+      body: "Follow the prompt to choose the first planet. The chart then shows which others can join it.",
     },
     second: {
       label: "Choose the second planet",
@@ -150,7 +150,7 @@ export const GUIDE_COPY = {
     },
     student: {
       label: "Choose a student",
-      body: "The student learns from a planet with a higher stat. Either can be dark if the other is lit.",
+      body: "Choose the planet you want to teach. A lesson leaves both planets’ Health unchanged.",
     },
     teacher: {
       label: "Choose a teacher",

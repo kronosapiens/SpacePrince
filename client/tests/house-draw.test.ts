@@ -65,7 +65,7 @@ it.each([
   expect(responseWeights(row, ctx)).toEqual(weights);
 });
 
-it("uses the combined dignity of lit and dark occupants for both draws at Labor", () => {
+it("uses the combined dignity of all unlocked occupants for both draws at Labor", () => {
   const { row, draw, ctx, setHealth } = visit(6, "Mercury", "Venus");
   setHealth("Venus", 0);
   ctx.occupants = [{ planet: "Mercury", dignity: "Detriment" }, { planet: "Venus", dignity: "Exaltation" }];
@@ -96,27 +96,21 @@ it("offers only the available responses when Relationships lacks a second planet
   expect(draw(0)).toEqual(["leave"]);
 });
 
-it("Communication distinguishes two dark planets from a wounded lit planet and a partner", () => {
-  const { recovery, setHealth } = visit(3, "Moon", "Venus", "Sun");
+it("at Communication, only the shared restore requires both planets to be missing Health", () => {
+  const { recovery, setHealth, selections } = visit(3, "Moon", "Venus");
   setHealth("Moon", 0);
-  expect(recovery()).toEqual(["A"]);
-  setHealth("Venus", 0);
-  expect(recovery()).toEqual(["A", "C"]);
-  setHealth("Sun", 1);
+  expect(recovery()).toEqual(["A", "B"]);
+  expect(selections("B")).toEqual([{ chosen: "Moon", partner: "Venus" }]);
+  setHealth("Venus", 1);
   expect(recovery()).toEqual(["A", "B", "C"]);
 });
 
-it.each([
-  { house: 9, lit: ["B"], dark: ["C"] },
-  { house: 11, lit: ["A", "B"], dark: ["A", "C"] },
-])("house $house offers recovery according to the wounded planets", ({ house, lit, dark }) => {
-  const { recovery, setHealth } = visit(house, "Moon", "Sun");
-  setHealth("Sun", 1);
-  expect(recovery()).toEqual(lit);
-  setHealth("Sun", 0);
-  expect(recovery()).toEqual(dark);
+it("at The Hidden, a planet must have Health to give it all up", () => {
+  const { selections, setHealth } = visit(12, "Moon", "Sun");
   setHealth("Moon", 1);
-  expect(recovery()).toEqual(["A", "B", "C"]);
+  setHealth("Sun", 0);
+  expect(selections("B")).toEqual([{ chosen: "Moon" }]);
+  expect(selections("C")).toEqual([{ chosen: "Moon", partner: "Sun" }]);
 });
 
 it("requires earned Stamina and room for recovery after giving it up", () => {
@@ -135,12 +129,15 @@ it("requires the entire gain to fit before offering training", () => {
   expect(eligible().responses).toEqual(["A", "F"]);
 });
 
-it("accepts every lit planet tied for least Health at Friendship", () => {
-  const { selections, setHealth } = visit(11, "Moon", "Mercury", "Sun", "Mars");
-  setHealth("Moon", 12);
-  setHealth("Mercury", 0);
-  setHealth("Sun", 12);
-  expect(selections("B")).toEqual([{ chosen: "Moon" }, { chosen: "Sun" }]);
+it.each([
+  { house: 9, id: "C" },
+  { house: 11, id: "B" },
+] as const)("house $house accepts all planets tied for least Health, including zero", ({ house, id }) => {
+  const { selections, setHealth } = visit(house, "Moon", "Mercury", "Sun");
+  setHealth("Moon", 0);
+  setHealth("Mercury", 1);
+  setHealth("Sun", 0);
+  expect(selections(id)).toEqual([{ chosen: "Moon" }, { chosen: "Sun" }]);
 });
 
 it("offers both tied lessons at Pilgrimage and lets the Sun fill new capacity", () => {
@@ -150,15 +147,32 @@ it("offers both tied lessons at Pilgrimage and lets the Sun fill new capacity", 
   expect(eligible()).toEqual({ responses: ["E", "F"], joy: true });
 });
 
-it("ranks Achievement leaders among lit planets even when the strongest is capped", () => {
-  const { eligible, ctx, setHealth } = visit(10, "Moon", "Sun");
-  ctx.placements.Sun.gains!.affliction = 24;
-  expect(eligible().responses).not.toContain("B");
+it("allows a planet at zero Health to train only its lowest stats at Pilgrimage", () => {
+  const { ctx, setHealth, selections } = visit(9, "Moon", "Sun");
+  ctx.placements.Sun.base = { resolve: 48, testimony: 24, affliction: 36, luck: 12 };
+  ctx.placements.Sun.buffs = { resolve: 0, testimony: 0, affliction: 0, luck: 0 };
   setHealth("Sun", 0);
-  expect(eligible().responses).toContain("B");
+  expect(selections("E")).toContainEqual({ chosen: "Sun" });
+  expect(selections("F")).not.toContainEqual({ chosen: "Sun" });
 });
 
-it("lets a dark student learn, but the Moon’s shared lesson needs room for both gains", () => {
+it("at Achievement, the leader keeps its rank even at zero Health or the gain limit", () => {
+  const { selections, ctx, setHealth } = visit(10, "Moon", "Sun");
+  setHealth("Sun", 0);
+  expect(selections("B")).toEqual([{ chosen: "Sun" }]);
+  expect(selections("F")).toEqual([]);
+  ctx.placements.Sun.gains!.affliction = 24;
+  expect(selections("B")).toEqual([]);
+});
+
+it("allows a lesson when both planets have zero Health", () => {
+  const { selections, setHealth } = visit(3, "Moon", "Sun", "Mercury");
+  setHealth("Moon", 0);
+  setHealth("Sun", 0);
+  expect(selections("E")).toContainEqual({ chosen: "Sun", partner: "Moon" });
+});
+
+it("the Moon’s shared lesson needs room for both gains", () => {
   const { selections, eligible, ctx, setHealth } = visit(3, "Moon", "Sun");
   setHealth("Sun", 0);
   expect(eligible().joy).toBe(true);
@@ -167,10 +181,12 @@ it("lets a dark student learn, but the Moon’s shared lesson needs room for bot
   expect(eligible().joy).toBe(false);
 });
 
-it("requires enough Damage for a sacrifice even from a dark donor", () => {
-  const { eligible, ctx, setHealth } = visit(8, "Moon", "Sun");
+it("requires enough Damage for a sacrifice regardless of the donor's Health", () => {
+  const { selections, ctx, setHealth } = visit(8, "Moon", "Sun");
+  const pair = { chosen: "Moon", partner: "Sun" };
+  expect(selections("C")).toContainEqual(pair);
   setHealth("Sun", 0);
-  expect(eligible().responses).toContain("C");
+  expect(selections("C")).toContainEqual(pair);
   ctx.placements.Sun.gains!.affliction = 12 - getEffectiveStatsFromPlacement(ctx.placements.Sun).affliction;
-  expect(eligible().responses).not.toContain("C");
+  expect(selections("C")).not.toContainEqual(pair);
 });
