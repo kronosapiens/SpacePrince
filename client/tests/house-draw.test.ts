@@ -111,7 +111,7 @@ it.each([
   expect(recovery()).toEqual(["A", "B", "C"]);
 });
 
-it("requires earned Constitution and room for recovery after giving it up", () => {
+it("requires earned Stature and room for recovery after giving it up", () => {
   const { eligible, ctx } = visit(2, "Moon");
   ctx.perPlanetState.Moon.tension = 24;
   expect(eligible().responses).not.toContain("C");

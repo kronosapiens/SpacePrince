@@ -1,19 +1,25 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import { TermText } from "@/components/TermText";
-import { PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
+import { ELEMENT_COLOR, PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
 
 /** A colour as the DOM reports it back. */
 const css = (color: string) => Object.assign(document.createElement("span").style, { color }).color;
 
-it("uses chart colours for planet names alongside their gains", () => {
+it("uses chart colours on planets and element colours on the glyph beside each stat", () => {
   const container = document.createElement("div");
-  container.innerHTML = renderToStaticMarkup(<TermText text="Sun +12 Healing · Venus +12 Damage" />);
-  expect([...container.querySelectorAll("span")].map((span) => [span.textContent, span.style.color])).toEqual([
+  container.innerHTML = renderToStaticMarkup(<TermText text="Sun +12 Healing and Fortune · Venus +12 Damage and Stature" />);
+  expect([...container.querySelectorAll<HTMLElement>("span[style]")].map((span) => [span.textContent, span.style.color])).toEqual([
     ["Sun", css(PLANET_PRIMARY.Sun)],
-    ["Healing", css(VALENCE_COLOR.Testimony)],
     ["Venus", css(PLANET_PRIMARY.Venus)],
-    ["Damage", css(VALENCE_COLOR.Affliction)],
+  ]);
+  expect([...container.querySelectorAll("svg")].map((mark) => [
+    mark.parentElement?.textContent, mark.getAttribute("stroke"),
+  ])).toEqual([
+    ["Healing", ELEMENT_COLOR.Water],
+    ["Fortune", ELEMENT_COLOR.Air],
+    ["Damage", ELEMENT_COLOR.Fire],
+    ["Stature", ELEMENT_COLOR.Earth],
   ]);
 });
 

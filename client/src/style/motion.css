@@ -114,7 +114,7 @@
 /* Receive-pulse — in-place valence glow when a planet takes testimony (heal)
    or affliction (harm). Opacity bloom with only a hint of scale, so it reads
    apart from the outward ring burst of combust. Color comes from the
-   gradient fill (amber/violet); this only animates the bloom in and out. */
+   gradient fill (Fire/Water). This only animates the bloom in and out. */
 @keyframes effect-bloom {
   0%   { opacity: 0;   transform: scale(0.9); }
   35%  { opacity: 0.8; transform: scale(1.05); }

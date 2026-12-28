@@ -4,7 +4,7 @@ import type { PlanetName } from "@/game/types";
 import { EXCHANGE, STAT_LABEL } from "./interface";
 
 const stats = [
-  ["constitution", STAT_LABEL.resolve], ["healing", STAT_LABEL.testimony],
+  ["stature", STAT_LABEL.resolve], ["healing", STAT_LABEL.testimony],
   ["damage", STAT_LABEL.affliction], ["fortune", STAT_LABEL.luck],
 ] as const;
 
@@ -38,12 +38,12 @@ interface Part {
 }
 
 function terms(effect: PlanetEffect, health?: number) {
-  const { healthCost, damageCost, earnedConstitutionCost, restore, target } = effect;
+  const { healthCost, damageCost, earnedStatureCost, restore, target } = effect;
   const amount = (limit: number) => `${health ?? `up to ${limit}`} Health`;
   const cost = healthCost === "all" ? `${health ?? "all"} Health`
     : healthCost ? amount(healthCost)
     : damageCost ? `${damageCost} Damage`
-    : earnedConstitutionCost ? `${earnedConstitutionCost} earned Constitution` : "";
+    : earnedStatureCost ? `${earnedStatureCost} earned ${STAT_LABEL.resolve}` : "";
   const gains = stats.filter(([key]) => effect[key]).map(([key, label]) => `${effect[key]} ${label}`).join(" and ");
   return { target, cost, restore: restore ? amount(restore) : "", gains };
 }

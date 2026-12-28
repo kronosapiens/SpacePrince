@@ -1,8 +1,8 @@
-import type { PlanetName } from "@/game/types";
+import {
+  clip, OKLCH_to_XYZ_D50, sRGB_to_XYZ_D50, XYZ_D50_to_OKLCH, XYZ_D50_to_sRGB,
+} from "@csstools/color-helpers";
+import type { ElementType, PlanetName } from "@/game/types";
 
-// Note: style/*.css restates some of these hexes (CSS can't import TS
-// constants). If palette iteration starts crossing that boundary, migrate the
-// CSS to :root custom properties referencing these values once.
 export const NEUTRAL = {
   void: "#0B0A0F",
   smoke: "#2A2730",
@@ -13,33 +13,53 @@ export const NEUTRAL = {
   char: "#3B2F2F",   // combusted planet disc — burnt-out, off the live palette
 } as const;
 
-/**
- * Saturated, alchemical planetary palette per Claude Design v2.
- * The hue family per planet is meant to compose into an af Klint rainbow corona
- * when seven planets are inscribed in one chart wheel.
- */
+/** 0–100 on the pastel study's scale. At 0 each color is its King-scale swatch. */
+export const PASTEL_SOFTNESS = 50;
+
+/** Hold hue fixed in OKLCH. Each swatch has its own lightness and chroma
+ *  target at 60, then all fade toward the same pale ground through 100. */
+function pastel(hex: string, lightness: number, chroma: number): string {
+  const channel = (i: number) => parseInt(hex.slice(i, i + 2), 16) / 255;
+  const [l, c, h] = XYZ_D50_to_OKLCH(sRGB_to_XYZ_D50([channel(1), channel(3), channel(5)]));
+  const target = 60;
+  const t = Math.min(PASTEL_SOFTNESS / target, 1);
+  const fade = Math.max(0, PASTEL_SOFTNESS - target) / (100 - target);
+  const rgb = XYZ_D50_to_sRGB(OKLCH_to_XYZ_D50([
+    l + (lightness - l) * t + (0.955 - lightness) * 0.416 * fade,
+    c + (chroma - c) * t - chroma * 0.4 * fade,
+    h,
+  ]));
+  return "#" + clip(rgb).map(v => Math.round(v * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+
+/** Planetary paths in Liber 777, Table I, column XV. */
 export const PLANET_PRIMARY: Record<PlanetName, string> = {
-  Sun: "#FFD24A",
-  Moon: "#B0C4DE",
-  Mercury: "#9EC9A8",
-  Venus: "#E8A0BF",
-  Mars: "#E04A3F",
-  Jupiter: "#5878C8",
-  Saturn: "#8A6FA0",
+  Sun:     pastel("#FF963C", 0.819, 0.116),
+  Moon:    pastel("#478FFF", 0.796, 0.092),
+  Mercury: pastel("#FFE24C", 0.900, 0.117),
+  Venus:   pastel("#28C787", 0.805, 0.096),
+  Mars:    pastel("#F24A41", 0.714, 0.146),
+  Jupiter: pastel("#B276F4", 0.745, 0.106),
+  Saturn:  pastel("#736DD1", 0.636, 0.096),
 };
 
-export const PLANET_SECONDARY: Record<PlanetName, string> = {
-  Sun: "#FFF5CC",
-  Moon: "#E0EAF5",
-  Mercury: "#D4E8C7",
-  Venus: "#F5C9D8",
-  Mars: "#FF8E5A",
-  Jupiter: "#9EB6E8",
-  Saturn: "#C5A8D8",
+export const PLANET_SECONDARY = Object.fromEntries(
+  Object.entries(PLANET_PRIMARY).map(([planet, color]) => [planet, `color-mix(in srgb, ${color} 56%, white)`]),
+) as Record<PlanetName, string>;
+
+export const ELEMENT_COLOR: Record<ElementType, string> = {
+  Fire:  pastel("#FF633C", 0.744, 0.139),
+  Water: pastel("#436DE1", 0.706, 0.125),
+  Air:   pastel("#FFF1A0", 0.932, 0.083),
+  Earth: pastel("#94A257", 0.703, 0.087), // Olive quarter of Earth (32 bis).
 };
 
-/** Aspect-line colors: green for harmonious, red for tense (astrological
- *  convention). The heal/harm valence uses amber/violet so the two read apart. */
+export const VALENCE_COLOR = {
+  Affliction: ELEMENT_COLOR.Fire,
+  Testimony: ELEMENT_COLOR.Water,
+} as const;
+
+/** Aspect-line colors: green for harmonious, red for tense. */
 export const ASPECT_COLOR = {
   harmony: "#8FBC8F", // trine, sextile, conjunction
   tension: "#E15555", // square, opposition — luminant red, not deep-saturated, so
@@ -54,33 +74,6 @@ export const ASPECT_HEAD_COLOR = {
   tension: "#FFA89C",
 } as const;
 
-/** Action valence colors — afflict (amber) / testify (violet). Kept off the
- *  aspect red/green. Shared by the action buttons, the opponent's precommitted-
- *  verb label, the Resolve arc's projection, and the two verbs named in
- *  prose (TermText). */
-export const VALENCE_COLOR = {
-  Affliction: "#E8913A",
-  Testimony: "#9D86D9",
-} as const;
-
-/** Rejected: a brightened pair for the projection diff on a Resolve arc,
- *  by analogy with `ASPECT_HEAD_COLOR` above. It reads backwards there. The
- *  aspect head is brightened against a *dim* static web, but the diff abuts the
- *  bone remaining span, which is the brightest mark on the wheel — so lifting
- *  its lightness moved it toward what it has to separate from. Measured in L*
- *  against bone: the brightened amber landed 4.6 away, the base amber 14.6, and
- *  the ember that never needed fixing sits at 21.5. The diff separates by being
- *  darker than bone, which the base pair already is. */
-
-/** Combust warning — combustion is on the table for this planet this turn —
- *  and the combustion itself: the flash and rings when it happens.
- *  A luminant ember red: its own channel, kept off the valence amber (harm in
- *  flight), the luminant aspect red (edge language), and Mars vermillion
- *  (identity), which weight and kind separate it from besides.
- *
- *  Luminance is the constraint, not saturation. The mark rides the Resolve
- *  arc, whose whole vocabulary is bright = still yours, dark = already spent —
- *  so a dark ember (this was #B03636) reads as *more spent*, receding into the
- *  track exactly where it should alarm. It has to sit in the same value band as
- *  the amber and violet it escalates from (L* ~60-68), never below them. */
+/** Combustion warning, flash and rings. A dark warning on the Health arc
+ *  looks like Health already lost, so keep the ember bright. */
 export const COMBUST_WARNING = "#FF5C33";

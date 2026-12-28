@@ -165,9 +165,7 @@ export interface ChartProps {
   activePropagationKeys?: ReadonlySet<string>;
   /** One-shot glow pulse for the action planet (player or opponent) on direct hit. */
   actionPulsePlanet?: PlanetName | null;
-  /** Planets that took a hit this beat, mapped to the polarity received.
-   *  Drives the glyph's in-place valence bloom (heal = testimony/violet,
-   *  harm = affliction/amber). */
+  /** Each affected planet blooms in the color of the effect it received. */
   effectPlanets?: ReadonlyMap<PlanetName, Polarity>;
   /** Planets combusting this beat — the glyph desaturates, ember rings and a
    *  flash spread from it, and the wheel shakes. */
@@ -325,10 +323,7 @@ export function Chart(props: ChartProps) {
                          hoveredPlanet === a.from || hoveredPlanet === a.to ||
                          selectedPlanet === a.from || selectedPlanet === a.to ||
                          partnerPlanet === a.from || partnerPlanet === a.to;
-        // Two orthogonal signals: aspect mood (harmony/tension) and effect
-        // polarity (heal/harm). Aspects use the red/green of astrological
-        // convention; polarity uses amber/violet — different hue families, so
-        // the two channels don't fight.
+        // Aspect lines keep their harmony or tension color as effects travel.
         const isHarmony =
           a.aspect === "Trine" || a.aspect === "Sextile" || a.aspect === "Conjunction";
         const stroke = isHarmony ? ASPECT_COLOR.harmony : ASPECT_COLOR.tension;
@@ -759,6 +754,9 @@ function PlanetGlyph({
         <text textAnchor="middle" dominantBaseline="central"
           fontSize={Math.round(r * CHART_STYLE.planet.symbolRatio)}
           fill={glyphFill}
+          stroke={fortunate ? NEUTRAL.void : undefined}
+          strokeWidth={CHART_STYLE.fortune.glyphStroke}
+          paintOrder="stroke fill"
           fontFamily="'Cormorant Garamond', 'Noto Sans Symbols 2', 'Apple Symbols', serif"
           fontWeight={600}
           style={{ pointerEvents: "none", userSelect: "none" }}>
@@ -836,13 +834,9 @@ function PlanetArc({
   // The projected span runs between the current boundary and where the blow
   // would put it — one segment either way, since testimony just moves it back.
   //
-  // A blow that closes the span turns ember instead of amber. Length cannot
-  // carry this: the span clamps at Resolve, so a planet that dies shows a
-  // *shorter* mark than one that survives, and "more amber is worse" reads
-  // exactly backwards. Colour makes it categorical — which of these dies —
-  // rather than a comparison of two lengths. The predicate is `wouldCombust`
-  // itself, not a second reading of the same arithmetic.
-  let diff: { from: number; to: number; color: string } | null = null;
+  // A fatal hit can have a shorter span than a survivable one. Mark the
+  // anchor as well so the warning is distinct even when Fire looks like ember.
+  let diff: { from: number; to: number; color: string; fatal: boolean } | null = null;
   if (projection) {
     const harm = projection.polarity !== "Testimony";
     const signed = harm ? Math.abs(projection.delta) : -Math.abs(projection.delta);
@@ -856,6 +850,7 @@ function PlanetArc({
       diff = {
         from: Math.min(spent, projected),
         to: Math.max(spent, projected),
+        fatal,
         color: fatal ? COMBUST_WARNING
           : losingCapacity ? VALENCE_COLOR.Affliction
           : VALENCE_COLOR.Testimony,
@@ -863,9 +858,10 @@ function PlanetArc({
     }
   }
 
+  const warning = diff?.fatal && polar(0, 0, r, RESOLVE_ARC_ANCHOR_DEG);
   return (
     <g data-guide={guideId} transform={`translate(${point.cx}, ${point.cy})`} style={{ pointerEvents: "none" }}>
-      {/* The faint track follows projected Constitution in either direction. */}
+      {/* The faint track follows projected Stature in either direction. */}
       <ArcStroke r={r} from={at(resolve - finalResolve)} to={at(resolve)}
         stroke={NEUTRAL.bone} opacity={CHART_STYLE.resolveArc.trackOpacity} width={stroke} />
       {spent < resolve && (
@@ -885,6 +881,9 @@ function PlanetArc({
           <ArcStroke r={r} from={at(diff.from)} to={at(diff.to)}
             stroke={diff.color} opacity={CHART_STYLE.resolveArc.diffOpacity}
             width={CHART_STYLE.resolveArc.diffStroke} />
+          {warning && (
+            <circle cx={warning.x} cy={warning.y} r={CHART_STYLE.resolveArc.diffStroke} fill="currentColor" />
+          )}
         </g>
       )}
     </g>

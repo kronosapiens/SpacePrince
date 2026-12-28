@@ -14,6 +14,7 @@
     "eval:balance": "vite-node scripts/eval-balance.ts"
   },
   "dependencies": {
+    "@csstools/color-helpers": "5.1.0",
     "astronomy-engine": "^2.1.19",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

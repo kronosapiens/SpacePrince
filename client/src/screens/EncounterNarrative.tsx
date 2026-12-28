@@ -340,7 +340,9 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
                     {o.id === "leave" ? EXCHANGE.leave : lines[o.id]}
                     <span className="option-aside" data-guide={`option-aside-${i + 1}`}>
                       {parts.map((part, index) => part.kind
-                        ? <span key={index} style={{ color: EFFECT_COLORS[part.kind] }}>{part.text}</span>
+                        ? <span key={index} className="option-cost" style={{ color: EFFECT_COLORS[part.kind] }}>
+                            <TermText text={part.text} />
+                          </span>
                         : <TermText key={index} text={part.text} />)}
                     </span>
                   </span>

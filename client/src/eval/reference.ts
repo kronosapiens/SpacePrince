@@ -25,17 +25,17 @@ function houseStrategy(training: Training): Policy["narrative"] {
     const roster = unlockedPlanets(play.prince.numRelationalEncounters);
     function totals(state: Run) {
       const chart = runChart(play.prince.chart, state);
-      let health = 0, constitution = 0, gain = 0;
+      let health = 0, stature = 0, gain = 0;
       for (const p of roster) {
         const max = getEffectiveStats(chart, p).resolve;
-        constitution += max;
+        stature += max;
         health += Math.max(0, max - state.state[p].tension);
         for (const stat of STAT_KEYS) gain += state.gains[p][stat] - run.gains[p][stat];
       }
-      return { health, constitution, gain };
+      return { health, stature, gain };
     }
     const entry = totals(run);
-    const develop = training === "develop" || (training === "adapt" && 2 * entry.health > entry.constitution);
+    const develop = training === "develop" || (training === "adapt" && 2 * entry.health > entry.stature);
     return best(narrativeChoices(options), ({ next }) => {
       const { health, gain } = totals(next);
       const alive = health > 0 ? 1 : 0;

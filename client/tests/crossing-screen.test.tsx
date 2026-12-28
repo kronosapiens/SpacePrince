@@ -71,7 +71,7 @@ it("stages trades across planets and repeated restoration until Continue", () =>
   const { run, onContinue } = mount();
   const original = structuredClone(run);
   expect([...container.querySelectorAll(".option-text")].map((el) => el.textContent)).toEqual([
-    "Restore 24 Health", "Release 12 Damage", "Release 12 Healing", "Release 12 Constitution", "Release 12 Fortune",
+    "Restore 24 Health", "Release 12 Damage", "Release 12 Healing", "Release 12 Stature", "Release 12 Fortune",
   ]);
   expect(button("Restore").textContent).toContain("-72 Light");
   expect(button("Release 12 Damage").textContent).toContain("+12 Light");

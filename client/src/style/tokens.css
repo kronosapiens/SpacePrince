@@ -1,5 +1,4 @@
-/* Space Prince — visual contract per docs/presentation/style.md
-   + Claude Design v2 (saturated, alchemical, Kandinsky-inflected). */
+/* Planet colors (--moon, --venus, etc.) come from src/svg/palette.ts via main.tsx. */
 
 :root {
   /* Neutrals (style.md §5) */
@@ -9,26 +8,6 @@
   --mist: #9A95A0;
   --gold: #C9A96A;
   --gold-hi: #FFD24A;
-  --testimony: #9D86D9; /* resolution/heal valence — mirrors VALENCE_COLOR.Testimony */
-  --affliction: #E8913A; /* affliction valence — mirrors VALENCE_COLOR.Affliction */
-
-  /* Planetary primaries (saturated v2) */
-  --sun: #FFD24A;
-  --moon: #B0C4DE;
-  --mercury: #9EC9A8;
-  --venus: #E8A0BF;
-  --mars: #E04A3F;
-  --jupiter: #5878C8;
-  --saturn: #8A6FA0;
-
-  /* Planetary secondaries (heat / square propagation) */
-  --sun-2: #FFF5CC;
-  --moon-2: #E0EAF5;
-  --mercury-2: #D4E8C7;
-  --venus-2: #F5C9D8;
-  --mars-2: #FF8E5A;
-  --jupiter-2: #9EB6E8;
-  --saturn-2: #C5A8D8;
 
   /* Type stack — ported aliases for design parity */
   --display: "Alegreya", Georgia, serif;
@@ -53,7 +32,7 @@
   --ps-table-label-size: 24px;
   --ps-table-heading-size: 22px;
   --ps-table-heading-tracking: 0.02em;
-  --ps-table-label-width: 154px;
+  --ps-table-label-width: 120px;
   --ps-caret-size: 0.45em;
   --ps-caret-gap: 0.3em;
   --ps-caret-align: 0.12em;

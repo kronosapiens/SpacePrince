@@ -209,7 +209,8 @@ describe("encounter interactions", () => {
     expect(container.querySelector(".ps-card")).toBeNull();
 
     focus(moon);
-    expect(container.querySelector('[data-guide="arc-self-moon"] .arc-diff')).not.toBeNull();
+    const loss = get('[data-guide="arc-self-moon"] .arc-diff');
+    expect(loss.querySelector("circle")).toBeNull();
     expect(get('[data-guide="chart-self"] .ps-name').textContent).toContain("MOON");
     hover(mars);
     expect(get('[data-guide="chart-self"] .ps-name').textContent).toContain("MARS");
@@ -266,6 +267,7 @@ describe("encounter interactions", () => {
     click(moon);
     focus(testimony);
     expect(get(testimony).classList.contains("is-previewed")).toBe(true);
+    expect(container.querySelector('[data-guide="arc-self-moon"] .arc-diff circle')).not.toBeNull();
     expect(container.querySelector(otherIncoming)).toBeNull();
   });
 

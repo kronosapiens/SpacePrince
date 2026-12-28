@@ -198,7 +198,7 @@ export function PlanetStatsPanel({
                 </thead>
                 <tbody>
                   {table.rows.map((row) => (
-                    <tr key={row.key} className={`ps-statrow ${openKey === row.key ? "is-open" : ""}`}>
+                    <tr key={row.key}>
                       <td className="ps-rowlabel">
                         <button
                           type="button"
@@ -212,10 +212,7 @@ export function PlanetStatsPanel({
                             toggleKey(row.key);
                           }}
                         >
-                          <svg className="ps-tri" viewBox="0 0 10 10" aria-hidden="true">
-                            <polygon points="0.67,0 9.33,5 0.67,10" fill="currentColor" />
-                          </svg>
-                          {STAT_LABEL[row.key]}
+                          <TermText text={STAT_LABEL[row.key]} />
                         </button>
                       </td>
                       <td>{row.core}</td>
