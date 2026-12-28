@@ -79,18 +79,18 @@ export const HOUSE_08_SCENES: HouseScenes = {
     },
   },
   Scorpio: {
-    text: "Your ex returns every letter you ever wrote, including the ones you wish you hadn’t sent. “Can I have mine back too?”",
+    text: "Your ex returns your letters and asks, “Can I have mine back too?” You’ve turned down the corner of the page where they lied.",
     lines: {
       A: "Sort the letters by date.",
       B: "Burn your own letters without rereading them.",
-      C: "Give back theirs, even the one that proves they lied.",
+      C: "Smooth out the corner and hand them back.",
       D: "Slip a new letter in with the old ones.",
       E: "Let the letters sit between you.",
-      F: "Memorize the line that proves you right.",
+      F: "Read the folded page aloud.",
     },
   },
   Sagittarius: {
-    text: "Your friend has left you a bow just like yours. Outside their empty house the wind has bent the little pear tree to the ground.",
+    text: "Your friend has left you a hunting bow just like yours. Outside their empty house the wind has bent the little pear tree to the ground.",
     lines: {
       A: "Hold the tree upright till dawn.",
       B: "Unstring your bow and stake the tree with it.",

@@ -10,7 +10,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
       D: "Take the shovel and send your neighbor to the shade.",
       E: "Stretch out on the warm dirt.",
       F: "Leave them to it.",
-      joy: "Race the dog down the row, dirt flying.",
+      joy: "See if you can dig faster than the dog can fill.",
     },
   },
   Taurus: {
@@ -57,7 +57,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
       C: "Race to sew every ray back on before the curtain goes up.",
       D: "Take off the whole thing and rub their shoulders.",
       E: "Put your feet up in the front row.",
-      F: "Wait for the curtain to go up.",
+      F: "Whisper, “Five minutes till sunrise.”",
       joy: "Burst onstage as a solar flare.",
     },
   },
@@ -134,7 +134,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     },
   },
   Pisces: {
-    text: "You’re helping a stranger mend a fishing net on the beach. A little seal has been following your hands from the other side.",
+    text: "You’re helping a stranger mend a fishing net on the beach. A little seal waddles round to the other side to watch your hands.",
     lines: {
       A: "Close up a few holes.",
       B: "Slip the seal a fish from your bag.",

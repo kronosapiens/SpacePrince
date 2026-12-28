@@ -64,7 +64,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
   Virgo: {
     text: "By the end of the climb one leather glove has given up. Your friend opens a sewing kit and asks your thumb what on earth happened.",
     lines: {
-      A: "Slip off the other glove.",
+      A: "Slip off both gloves and stretch your fingers.",
       B: "Let your friend rub the aches out of both hands.",
       C: "Warm each other’s hands before the climb down.",
       D: "Try a stitch that holds on the roughest rock.",
@@ -76,10 +76,10 @@ export const HOUSE_11_SCENES: HouseScenes = {
   Libra: {
     text: "You and your friend have been taking turns carrying a sleeping child. As your arms start to shake, your friend’s turns get longer.",
     lines: {
-      A: "Lean on your friend.",
+      A: "Rest your arms for a few more steps.",
       B: "Let them carry the child the rest of the way.",
       C: "Put the child down and stretch out on either side.",
-      D: "Try carrying the child high on your back.",
+      D: "See how far you can go with the child on your back.",
       E: "Learn the trick that stops a little head from bobbing.",
       F: "Spring to your feet without waking the child.",
       joy: "Take your friend’s free hand.",

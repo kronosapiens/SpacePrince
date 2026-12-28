@@ -16,7 +16,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
     text: "Your neighbors come running to tell you there’s a thorn in the mule’s hoof. From a safe distance they remind you how fond she is of you.",
     lines: {
       A: "Hold her steady until a neighbor gets a good grip too.",
-      B: "Pull the thorn free with a sharp tug.",
+      B: "Yank the thorn out and duck.",
       C: "Stroke her nose.",
       D: "Plant your feet and lean into her shoulder.",
       E: "Take the sore hoof in your lap and help a neighbor wash it.",

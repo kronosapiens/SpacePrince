@@ -5,11 +5,16 @@ description: Draft and review Space Prince house encounters, including sign vari
 
 # Space Prince house scenes
 
-For a new encounter, keep one author through revision.
-When the user has requested the multi-agent workflow, use a fresh reader and a separate editor.
-Give the reader only the player-facing text and the questions below, with no inherited thread, repository research, or explanation.
+Keep one author through revision.
+Use a fresh subagent for each reading of the opening, the human consequences and the mechanics.
+Start each reader without inherited conversation.
+Keep readers away from repository research and other readers’ work.
+For a large batch, they can read their own prepared passages and save their answers separately.
+Send only the text and questions for that pass, omitting house, sign, offer IDs, intended effects and earlier readings.
+For the first readings, give each reader only one version or draw per scene.
+Ask for first impressions in the reader's own words, without critique or rewrites.
 If working alone, do the same checks without claiming an independent reading.
-For a small edit, repeat just the relevant pass.
+For a small edit, repeat only the affected passes.
 
 ## Find a situation
 
@@ -30,15 +35,16 @@ Keep a batch varied in mood, relationships and setting.
 
 ## Read the opening cold
 
-Ask the reader to answer briefly in their own words.
+Give the reader the opening alone.
 
 - Who is where, doing what, and what do you expect to decide?
-- Set the striking detail aside.
-  What had to be true before this moment for these people to be here, doing this, for this long?
-  Did you have to supply a job, custom or obligation to believe it?
-- Which detail would you keep?
+- What do you imagine happened before this, and what does each person want?
+- What caught your attention?
+  What, if anything, doesn’t make sense?
+  Where are you guessing?
 
 Compare the answers with the intended situation.
+Notice any job, custom or obligation the reader had to invent to make the circumstances plausible.
 A reader can picture a sister prompting an actor for thirty years and still wonder why she spent her career doing it.
 An unusual gesture can make perfect sense.
 Two people walking each other home three times need only want the evening to last.
@@ -68,21 +74,61 @@ Find something already in the opening that the ordinary responses overlook.
 
 > ♄ Applaud from the darkness.
 
-## Read the choices twice
+## Read the human consequences
 
-Give the reader the opening with individual choices or a possible draw, without the effects.
-Ask what each action changes, which choices feel alike, and what seems to have appeared from nowhere.
+Give the reader the opening and one action at a time, without game terminology.
+Ask what happens next, what each person gives up or gains, and which words suggest it.
+After testing each action alone, give a fresh reader the closest pair together.
+Ask what difference the choice makes for each person.
+
+Check what the reader had to supply.
 “Keep filling the moat as your cousin digs it” works even when the player never sees a choice about a sandcastle.
 For a wonder, check what the opening lets the player imagine doing.
 A little wave from a dream can wet your toes.
 Swimming home across the desert asks the reader to supply a whole ocean.
 
-Give the editor the opening, all choices, and actual effects.
+## Predict the mechanics
+
+Give a different reader the same opening and action with this glossary.
+
+> Health is current vitality.
+> Stamina is maximum Health.
+> Healing is the ability to relieve tension and Damage the ability to create it.
+> Fortune is the chance of a bonus.
+> Light is spendable score.
+
+Ask who pays or benefits, which stats rise or fall, and how large the change feels, if discernible.
+Ask which words suggested the prediction and how confident the reader is.
+Allow uncertainty and no change.
+
+## Compare and revise
+
+Compare the readings with the opening, all choices and actual effects.
+If the user requested a separate editor, give them that full context and keep revisions with the author.
+Give the most weight to whether the reader understood the situation, then the human consequences, then the stats.
+A confident prediction of the opposite effect deserves a closer look.
+If the reader sees who shoulders the effort and who shares it, a missed stat alone is little reason to rewrite.
+
 Check plausible behavior again, especially after a premise changes.
-Read the closest pair together and each line alone with the opening.
 Flag duplicate gestures, an unearned gain or sacrifice, or a lesson the recipient hardly needs.
 Revisit the premise if several lines need the same excuse.
-Have the author revise, then check the changed lines in context.
+Before revising, identify the detail a reader would remember and the choices the player would miss.
+Keep those through mechanical revisions.
+Padding a strap with your scarf tells us something about you that easing the strap alone loses.
+Avoid adding a last coin or an extra hardship just to explain a cost.
+Test changed lines in context with fresh readers who haven’t seen the earlier version.
+
+## Compare existing work blind
+
+Keep the original alongside the draft.
+After the separate readings, show fresh readers both versions without labels, effects or rationale.
+Vary which comes first and show corresponding actions in the same order.
+Ask which they’d rather encounter, which feels more believable, which detail they expect to remember and which offers the more interesting decision.
+Allow ties and ask what each version would lose.
+
+Weigh the reasons behind the answers.
+Keep the original, take the draft or combine the strongest parts and check the result again.
+Read a batch together for repeated gestures, changes in voice and a setting that feels tied to one period.
 
 Present the scene before explaining it.
 For discussion, start with one encounter and keep the rest available.

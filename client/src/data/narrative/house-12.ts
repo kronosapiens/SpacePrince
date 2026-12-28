@@ -98,13 +98,13 @@ export const HOUSE_12_SCENES: HouseScenes = {
     },
   },
   Sagittarius: {
-    text: "Your host has found a bed for everyone caught in the storm. In the stable, you see her making some room for herself.",
+    text: "Your host has found a bed for everyone caught in the storm. Out in the stable you find her fluffing up a handful of straw.",
     lines: {
       A: "Carry in another armful of straw.",
       B: "Sit up all night listening for the next knock.",
-      C: "Trade your bed for her patch of straw.",
-      D: "Show her how to weave straw into a mat.",
-      E: "Head back to your bed.",
+      C: "Give her your bed and spend the night on the straw.",
+      D: "Sit up with her and teach her to weave a sleeping mat.",
+      E: "Tiptoe back to bed.",
       F: "Bring her the quilt from your bed.",
       joy: "Ask if there’s room for one more.",
     },

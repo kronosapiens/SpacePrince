@@ -17,12 +17,12 @@ export const HOUSE_09_SCENES: HouseScenes = {
     text: "You’ve crossed half the sky for another taste of the bread your mother learned to bake here. Her old teacher hands you the flour.",
     lines: {
       A: "Share the first warm loaf.",
-      B: "Eat till you can’t move.",
+      B: "Eat the first loaf before the second one is done.",
       C: "Send a loaf back across the sky to your mother.",
       D: "Practice kneading without tiring your wrists.",
       E: "Learn to coax a flat loaf into rising again.",
       F: "Punch the dough down with a single blow.",
-      joy: "Ask what your mother did with the leftover dough.",
+      joy: "Shape the scraps into the little birds your mother made.",
     },
   },
   Gemini: {
@@ -90,7 +90,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     lines: {
       A: "Sit down together till your eyes adjust.",
       B: "Let the child lead you to the lake.",
-      C: "Light the way back for anyone afraid of the dark.",
+      C: "Lead someone who’s had enough back into the daylight.",
       D: "Feel your way along the wall without stopping.",
       E: "Learn to steady someone in the dark.",
       F: "Practice throwing your voice clear across the lake.",

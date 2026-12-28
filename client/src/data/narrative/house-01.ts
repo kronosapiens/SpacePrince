@@ -50,7 +50,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     },
   },
   Leo: {
-    text: "You haven’t seen each other since the breakup. As you arrive at a friend’s wedding, your ex stands on tiptoe to see over the crowd.",
+    text: "At a friend’s wedding you see your ex for the first time since the breakup. They’re on tiptoe searching the crowd when your eyes meet.",
     lines: {
       A: "Hold their gaze.",
       B: "Make a toast they’ll hear three streets away.",
@@ -67,7 +67,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
       A: "Sit very still for the rest of the meal.",
       B: "Wrestle the nail out with your bare hands.",
       C: "Spend the evening making sure nobody else gets snagged.",
-      D: "Reinforce every seam in your shirt before dessert.",
+      D: "Roll both sleeves up tight and help wash every dish.",
       E: "Smooth the loose threads down.",
       F: "Rip the sleeve off with a flourish.",
       joy: "Ask the nail to let go.",
@@ -80,7 +80,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
       B: "Throw your weight down and launch them into the trees.",
       C: "Crawl across the plank to steady them.",
       D: "Keep the seesaw going until your legs ache.",
-      E: "Ease them down to the grass.",
+      E: "Push off gently till their feet touch down.",
       F: "Kick a clod of earth into the air.",
       joy: "Introduce yourself each time you come up.",
     },
