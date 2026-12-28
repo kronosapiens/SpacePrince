@@ -105,7 +105,7 @@ const leaveOption = (index: number) => act(() => {
 const texts = (selector: string) => [...document.querySelectorAll(selector)].map((el) => el.textContent);
 
 describe("house exchanges", () => {
-  it("colors and scores the Sixth House in Cancer with the Moon even when dark", () => {
+  it("colors and scores the Sixth House in Cancer with the Moon even at zero Health", () => {
     mount(6, princeFor(6, "Cancer"), (run, prince) => {
       run.state.Moon.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve;
     });
@@ -126,7 +126,7 @@ describe("house exchanges", () => {
     choose("mercury");
     expect(element(".narrative-continue").hasAttribute("disabled")).toBe(true);
     choose("moon");
-    expect(element(".is-selected .option-aside").textContent).toBe("Venus’s Joy · Mercury and Moon each +12 Fortune");
+    expect(element(".is-selected .option-aside").textContent).toBe("Venus’s Joy · +12 Fortune each to Mercury and Moon");
     hoverPlanet("mercury");
     expect(texts(".ps-effect > div")).toEqual(["Fortune 108 → 120"]);
     click(".narrative-continue");
@@ -139,7 +139,7 @@ describe("house exchanges", () => {
     choose("mercury");
     choose("moon");
     expect(element(".is-selected .option-aside").textContent)
-      .toBe("Mercury −12 Health +12 Healing · Moon −12 Health +12 Damage");
+      .toBe("+12 Healing to Mercury for −12 Health · +12 Damage to Moon for −12 Health");
   });
 
   it("distinguishes new Stamina from Health and keeps the terms after commitment", () => {
@@ -147,14 +147,14 @@ describe("house exchanges", () => {
     choose("sun");
     expect(document.querySelector('g[aria-pressed="true"]')).toBeNull();
     click(row("B"));
-    expect(element(".is-selected .option-aside").textContent).toBe("A lit planet −24 Health +24 Stamina");
+    expect(element(".is-selected .option-aside").textContent).toBe("+24 Stamina to a planet for −24 Health");
     choose("sun");
     const terms = () => element(".is-selected .option-aside").textContent;
-    expect(terms()).toBe("Sun −24 Health +24 Stamina");
+    expect(terms()).toBe("+24 Stamina to Sun for −24 Health");
     expect(element(".ps-ratio").textContent).toBe("Health48/48→ 24/72");
     click(".narrative-continue");
     render(onCommit.mock.calls[0]![0]);
-    expect(terms()).toBe("Sun −24 Health +24 Stamina");
+    expect(terms()).toBe("+24 Stamina to Sun for −24 Health");
     expect(document.querySelector(".narrative-continue")).toBeNull();
   });
 
@@ -168,7 +168,7 @@ describe("house exchanges", () => {
     click(row("C"));
     choose("sun");
     expect(element(".ps-ratio").textContent).toBe("Health36/60→ 48/48");
-    expect(element(".is-selected .option-aside").textContent).toBe("Sun −12 Stamina (earned) +12 Health");
+    expect(element(".is-selected .option-aside").textContent).toBe("+12 Health to Sun for −12 Stamina (earned)");
     const preview = track();
     expect(preview).not.toBe(before);
     click(".narrative-continue");
@@ -197,7 +197,8 @@ describe("house exchanges", () => {
     const { prince, row } = visit(3);
     const { text, lines } = HOUSE_03_SCENES[houseSign(prince.chart, 3)];
     expect(element('[data-guide="narrative-text"]').textContent).toBe(text);
-    expect(element(`${row("D")} .option-text`).firstChild?.textContent).toBe(lines.D);
+    expect(element(`${row("B")} .option-text`).firstChild?.textContent).toBe(lines.B);
+    expect(element(`${row("B")} .option-aside`).textContent).toBe("Up to +12 Health to a planet · +12 Healing to another");
     expect(element(`${row("joy")} .option-text`).firstChild?.textContent).toBe(lines.joy);
   });
 
@@ -220,7 +221,7 @@ describe("house exchanges", () => {
   });
 
   it("asks for a student before the teacher and keeps the extra Joy lesson separate", () => {
-    const { row, resolve, onCommit } = visit(3);
+    const { row, resolve, onCommit } = visit(3, 3);
     expect(element(row("joy")).textContent).toContain("Joy");
     click(row("D"));
     choose("moon");
@@ -255,33 +256,35 @@ describe("house exchanges", () => {
     click('[data-guide="option-1"]');
     const terms = () => element(".is-selected .option-aside").textContent;
     hoverPlanet("mercury");
-    expect(terms()).toBe("Mercury +24 Health");
+    expect(terms()).toBe("+24 Health to Mercury");
     choose("moon");
     hoverPlanet("mercury");
-    expect(terms()).toBe("Moon +12 Health");
+    expect(terms()).toBe("+12 Health to Moon");
     expect(document.querySelector('[data-guide="arc-self-mercury"] .arc-diff')).toBeNull();
     expect(element('[data-guide="arc-self-moon"] .arc-diff')).toBeDefined();
     click(".narrative-continue");
     const next = onCommit.mock.calls[0]![0];
     expect(next.state).toMatchObject({ Moon: { tension: 0 }, Mercury: { tension: 24 } });
     render(next);
-    expect(terms()).toBe("Moon +12 Health");
+    expect(terms()).toBe("+12 Health to Moon");
   });
 
-  it("distinguishes losing the last planet from exchanging it for a dark one", () => {
+  it("warns when paying the last Health ends the run unless another planet recovers", () => {
     const { row, resolve, render, onCommit } = visit(12, 20);
     const lines = () => [...document.querySelectorAll(".option-text")].map(el => el.firstChild?.textContent);
     const before = lines();
     click(row("A"));
+    expect(element(".is-selected .option-aside").textContent).toBe("−12 Health from a planet");
     choose("moon");
     expect(container.textContent).toContain(EXCHANGE.endsRun);
     click(row("C"));
-    expect(element(".is-selected .option-aside").textContent).toBe("A lit planet −all Health · A dark planet up to +24 Health");
+    expect(element(".exchange-instruction").textContent).toBe("First choose a planet to pay.");
+    expect(element(".is-selected .option-aside").textContent).toBe("Up to +24 Health to a planet for −all Health from another");
     choose("moon");
     choose("mercury");
     expect(container.textContent).not.toContain(EXCHANGE.endsRun);
     expect(element(".ps-ratio-preview").textContent).toContain("→ 24/");
-    expect(element(".is-selected .option-aside").textContent).toBe("Moon −12 Health · Mercury +24 Health");
+    expect(element(".is-selected .option-aside").textContent).toBe("+24 Health to Mercury for −12 Health from Moon");
     click(".narrative-continue");
     expect(onCommit).toHaveBeenCalledWith(resolve("C", { chosen: "Moon", partner: "Mercury" }));
     render(onCommit.mock.calls[0]![0]);
@@ -290,18 +293,22 @@ describe("house exchanges", () => {
 });
 
 describe("narrative chart interaction", () => {
-  it("offers dark planets on mobile and previews the Health bought with Light", () => {
+  it("previews the same Light price for recovery from positive or zero Health on mobile", () => {
     vi.stubGlobal("matchMedia", () => ({ matches: true }));
     const scroll = vi.fn();
     HTMLElement.prototype.scrollIntoView = scroll;
     const { row, run, prince, onCommit } = mount(12, princeFor(12), injure, 1);
     const max = getEffectiveStatsFromPlacement(prince.chart.planets.Venus).resolve;
     click(row("F"));
+    const terms = () => element(".is-selected .option-aside").textContent;
+    expect(terms()).toBe("Up to +24 Health to a planet for −24 Light");
     expect(scroll).toHaveBeenCalledTimes(1);
-    expect(element('[data-guide="planet-self-moon"]').closest('[role="button"]')).toBeNull();
+    click('g[aria-label="Moon"] .planet-hit-area');
+    expect(terms()).toBe("+12 Health to Moon for −24 Light");
+    click('g[aria-label="Moon"] .planet-hit-area');
     click('g[aria-label="Venus"] .planet-hit-area');
     expect(element(".ps-ratio").textContent).toBe(`Health0/${max}→ 24/${max}`);
-    expect(element(".is-selected .option-aside").textContent).toBe("−24 Light · Venus +24 Health");
+    expect(terms()).toBe("+24 Health to Venus for −24 Light");
     expect(onCommit).not.toHaveBeenCalled();
     click(".narrative-continue");
     expect(onCommit).toHaveBeenCalledTimes(1);
@@ -309,13 +316,13 @@ describe("narrative chart interaction", () => {
     delete (HTMLElement.prototype as Partial<HTMLElement>).scrollIntoView;
   });
 
-  it("previews the dark planet giving up Damage, and lets the player change either planet", () => {
+  it("previews the planet giving up Damage and lets the player change either planet", () => {
     const { prince, onCommit } = mount(8, princeFor(8), (run, prince) => {
       run.state.Mars.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Mars).resolve;
     });
     click('[data-guide="option-2"]');
     choose("sun");
-    expect(element(".exchange-instruction").textContent).toBe("Sun selected. Now choose a dark planet.");
+    expect(element(".exchange-instruction").textContent).toBe("Sun selected. Now choose another planet.");
     focus('[data-guide="planet-self-mars"]');
     expect(element(".ps-effect").textContent).toContain("Damage");
     expect(document.querySelector(".arc-diff")).toBeNull();
@@ -323,7 +330,7 @@ describe("narrative chart interaction", () => {
     hoverPlanet("sun");
     const max = getEffectiveStatsFromPlacement(prince.chart.planets.Sun).resolve;
     expect(element(".ps-ratio").textContent).toBe(`Health${max}/${max}→ ${max}/${max + 24}`);
-    expect(element(".is-selected .option-aside").textContent).toBe("Sun +24 Stamina · Mars −12 Damage");
+    expect(element(".is-selected .option-aside").textContent).toBe("+24 Stamina to Sun for −12 Damage from Mars");
     expect(texts(".is-selected .option-aside .stat-label")).toEqual(["Stamina", "Damage"]);
     choose("mars");
     expect(element(".narrative-continue").hasAttribute("disabled")).toBe(true);

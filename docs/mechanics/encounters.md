@@ -19,8 +19,7 @@ Otherwise the player chooses among the responses shown, even when every choice h
 ## 2. The twelve houses
 
 The tables follow the [offer IDs](../../client/src/data/house-offers.ts) used by the scenes.
-Planet effects apply to one lit planet unless stated otherwise.
-**Any** includes unlocked dark planets.
+Unless the offer specifies a role, choose any [unlocked planet](mechanics.md#111-planet-unlock-schedule), including one at zero Health.
 A slash separates two planets in selection order.
 **Stamina** is maximum Health.
 Health costs are exact, while restores show the most a planet can regain.
@@ -29,20 +28,20 @@ Health costs are exact, while restores show the most a planet can regain.
 
 | ID | I · Self | IV · Home | VII · Relationships | X · Achievement |
 | --- | --- | --- | --- | --- |
-| A | +12 Stamina | Any +24 Health | −24 Health, +12 Healing / any +12 Damage | Leader −12 Health, +12 Stamina / any +12 Stamina |
-| B | −12 Health, +24 Damage | −24 Health, +24 Stamina | −12 Health / any +24 Health | Leader +12 Damage |
-| C | −12 Health, +24 Healing | Any +12 Health, +12 Stamina | +12 Healing | Leader +12 Healing |
-| D | −12 Health, +24 Stamina | Any two +12 Health each | −12 Health, +12 Healing / −12 Health, +12 Damage | Leader +12 Stamina |
-| E | +12 Healing | Two lit planets each pay 12 Health for +12 Stamina | Two lit planets each pay 12 Health for +12 Damage | Leader −12 Health, +12 Healing / any +12 Healing |
-| F | +12 Damage | Any +12 Health / +12 Stamina | Any two +12 Health each | Leader −12 Health, +12 Damage / any +12 Damage |
+| A | +12 Stamina | +24 Health | −24 Health, +12 Healing / +12 Damage | Leader −12 Health, +12 Stamina / +12 Stamina |
+| B | −12 Health, +24 Damage | −24 Health, +24 Stamina | −12 Health / +24 Health | Leader +12 Damage |
+| C | −12 Health, +24 Healing | +12 Health, +12 Stamina | +12 Healing | Leader +12 Healing |
+| D | −12 Health, +24 Stamina | Two planets +12 Health each | −12 Health, +12 Healing / −12 Health, +12 Damage | Leader +12 Stamina |
+| E | +12 Healing | Two planets each pay 12 Health for +12 Stamina | Two planets each pay 12 Health for +12 Damage | Leader −12 Health, +12 Healing / +12 Healing |
+| F | +12 Damage | +12 Health / +12 Stamina | Two planets +12 Health each | Leader −12 Health, +12 Damage / +12 Damage |
 
 ### Favorable houses
 
 | ID | III · Communication | V · Creativity | IX · Pilgrimage | XI · Friendship |
 | --- | --- | --- | --- | --- |
-| A | Any +24 Health | Any +12 Health, +12 Stamina | Any two +12 Health each | Any +12 Health |
-| B | +12 Health / any +12 Health | Any +12 Health, +12 Healing | +24 Health | Least Health +24 Health |
-| C | Two dark +12 Health each | Any +12 Health, +12 Damage | Dark +24 Health | Dark +24 Health |
+| A | +24 Health | +12 Health, +12 Stamina | Two planets +12 Health each | +12 Health |
+| B | +12 Health / +12 Healing | +12 Health, +12 Healing | +12 Health | Least Health +24 Health |
+| C | Two planets +12 Health each | +12 Health, +12 Damage | Least Health +24 Health | Two planets +12 Health each |
 | D | Student +12 Stamina | +12 Stamina, +12 Healing | +12 Stamina if lowest | +12 Stamina |
 | E | Student +12 Healing | +12 Stamina, +12 Damage | +12 Healing if lowest | +12 Healing |
 | F | Student +12 Damage | +12 Healing, +12 Damage | +12 Damage if lowest | +12 Damage |
@@ -52,30 +51,29 @@ Health costs are exact, while restores show the most a planet can regain.
 | ID | II · Livelihood | VI · Labor | VIII · Transformation | XII · The Hidden |
 | --- | --- | --- | --- | --- |
 | A | −12 Health | −12 Health | −12 Health | −12 Health |
-| B | −12 Health, +24 Stamina | −12 Light | −12 Damage, +24 Stamina | Lose all Health, +24 Stamina |
-| C | −12 earned Stamina, +24 Health | −24 Health, +12 Stamina | +24 Stamina / dark −12 Damage | Lose all Health / dark +24 Health |
-| D | −12 Light | −12 Health / any +24 Health | −12 Light | −12 Health / dark +12 Healing |
-| E | No change | Any +12 Health | No change | No change |
-| F | +12 Stamina | No change | +12 Damage | −24 Light for a dark planet to regain up to 24 Health |
+| B | −12 Health, +24 Stamina | −12 Light | −12 Damage, +24 Stamina | Spend all Health, +24 Stamina |
+| C | −12 earned Stamina, +24 Health | −24 Health, +12 Stamina | +24 Stamina / −12 Damage | Spend all Health / +24 Health |
+| D | −12 Light | −12 Health / +24 Health | −12 Light | −12 Health / +12 Healing |
+| E | No change | +12 Health | No change | No change |
+| F | +12 Stamina | No change | +12 Damage | −24 Light, +24 Health |
 
 ## 3. How an option resolves
 
-Only [unlocked planets](mechanics.md#111-planet-unlock-schedule) participate.
 A pair requires two distinct planets.
 Comparisons use effective stats on arrival, including gains and sacrifices from this run.
 
 - **III** lessons require a student first, then a teacher with strictly more of the taught stat.
-  Either can be dark if the other is lit.
   Only the student gains the stat in an ordinary lesson.
+- **IX C and XI B** restore Health to a planet with the least current Health among all unlocked planets.
+  Ties qualify.
 - **IX** offers D through F compare Stamina, Healing and Damage on the selected planet.
   Every stat tied for lowest qualifies.
-- **X** compares the offered stat across all lit planets, including those at the gain limit.
+- **X** compares the offered stat across all unlocked planets, including those at the gain limit.
   Each planet tied for first is a leader.
-- **XI B** compares current Health across lit planets and accepts ties for least.
 
 **Stat changes** last for the run, subject to releases at [The Crossing](mechanics.md#10-health-and-recovery).
 A gain must fit in full within the planet’s limits of +144 Stamina, +24 Healing and +24 Damage.
-Giving up Damage must leave at least 12 Damage, even on a dark planet.
+Giving up Damage must leave at least 12 Damage.
 Only Stamina earned this run can be spent.
 
 **Health** stays the same when a house changes Stamina alone.
@@ -86,7 +84,7 @@ For example, II C takes a planet with 12 earned Stamina from 36/60 to 48/48.
 Each paying planet must have the full Health cost on arrival.
 Paying the last point leaves the planet dark.
 In VI C, a planet at 12/48 cannot pay 24 Health, while one at 24/48 ends at 0/60.
-XII B and C take all the paying planet’s remaining Health.
+XII B and C require at least one Health and take all the paying planet’s remaining Health.
 
 **Light** must be paid in full.
 Houses generate no Light.
@@ -105,20 +103,20 @@ Only choosing Joy grants its effect.
 
 | House | Planet | Joy response |
 | --- | --- | --- |
-| I · Self | Mercury | A lit planet gains 12 Fortune |
+| I · Self | Mercury | One planet gains 12 Fortune |
 | III · Communication | Moon | Student and teacher each gain 12 Healing |
-| V · Creativity | Venus | Two lit planets each gain 12 Fortune |
-| VI · Labor | Mars | A lit planet regains up to 12 Health and gains 12 Damage |
-| IX · Pilgrimage | Sun | A lit planet gains 12 Stamina and regains 12 Health |
-| XI · Friendship | Jupiter | A lit planet gains 24 Fortune |
-| XII · The Hidden | Saturn | A lit planet gains 12 Stamina |
+| V · Creativity | Venus | Two planets each gain 12 Fortune |
+| VI · Labor | Mars | One planet regains up to 12 Health and gains 12 Damage |
+| IX · Pilgrimage | Sun | One planet gains 12 Stamina and regains 12 Health |
+| XI · Friendship | Jupiter | One planet gains 24 Fortune |
+| XII · The Hidden | Saturn | One planet gains 12 Stamina |
 
 [Fortune](mechanics.md#113-fortune) affects later relational encounters.
 Houses have no Fortune roll.
 
 ## 5. Planets in the house
 
-Sum the dignity of all unlocked planets in the house’s sign, lit or dark, to get `d`.
+Sum the dignity of all unlocked planets in the house’s sign to get `d`.
 An empty house has `d = 0`.
 
 | Exaltation | Domicile | Neutral | Detriment | Fall |

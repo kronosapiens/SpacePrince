@@ -245,7 +245,7 @@ describe("chorus entry", () => {
   });
 
   it("keeps the Twelfth House gain and dark planet after returning to the map and reloading", () => {
-    const { prince, run, nodeId } = setup("narrative", createStubPrince({ numRelationalEncounters: 1 }), 9);
+    const { prince, run, nodeId } = setup("narrative", createStubPrince({ numRelationalEncounters: 1 }), 3);
     prince.chart.ascendantSign = "Aquarius"; // Capricorn on XII, with Saturn still locked.
     run.mapsCompleted = 1;
     saveDevSettings({ ...loadDevSettings(), forceNarrativeHouse: 12 });

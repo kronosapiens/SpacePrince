@@ -32,8 +32,8 @@ Suppose the player draws A and D in [Relationships](../../client/src/data/narrat
 2. Sing a soft harmony under your friend’s high notes.
 
 In both scenes the first planet gains Healing and the second gains Damage.
-In A the first planet pays up to 24 Health.
-In D each pays up to 12.
+In A the first planet pays 24 Health.
+In D each pays 12 Health.
 At the lake, a dare between friends can become an offer of reassurance.
 Keeping the moon up gives the same decision the tenderness of looking after a child.
 
@@ -135,8 +135,8 @@ Here are all the lines for [the walk home](../../client/src/data/narrative/house
 | Key | Action | Who benefits |
 | --- | --- | --- |
 | A | Whistle for a rest. | One planet recovers Health |
-| B | Trade calls all the way home. | A lit planet and one other recover Health |
-| C | Whistle the dogs out of their kennels. | Two dark planets recover Health |
+| B | Trade calls all the way home. | One planet recovers Health and another gains Healing |
+| C | Whistle the dogs out of their kennels. | Two planets recover Health |
 | D | Teach her to hold the note over the hill. | The student gains Stamina |
 | E | Teach her the call that brings a lost lamb home. | The student gains Healing |
 | F | Teach her the one that scatters the crows. | The student gains Damage |
@@ -168,9 +168,9 @@ In [this scene](../../client/src/data/narrative/house-12.ts), suppose the player
 
 | Response | Effect |
 | --- | --- |
-| Unpack your bag. | A lit planet spends all its Health and gains 24 Stamina. |
-| Give your father your place on the boat. | A lit planet spends all its Health to restore up to 24 Health to a dark planet. |
-| ♄ Sit on your bag and share the sandwiches. | A lit planet gains 12 Stamina. |
+| Unpack your bag. | One planet spends all its Health and gains 24 Stamina. |
+| Give your father your place on the boat. | One planet spends all its Health to restore up to 24 Health to another planet. |
+| ♄ Sit on your bag and share the sandwiches. | One planet gains 12 Stamina. |
 
 **Let the player feel the size of the sacrifice.**
 Try replacing “the last boat before winter” with “the morning boat.”

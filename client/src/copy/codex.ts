@@ -253,7 +253,7 @@ export const CODEX: CodexGroup[] = [
         paragraphs: [
           "A planet is afflicted when something harms it — the malefics Mars and Saturn, a hard aspect from them, or standing too near the Sun. An afflicted planet struggles to deliver what it signifies.",
         ],
-        inPlay: "Damage wears down the Health shown by a planet’s arc. At zero Health the planet goes dark and cannot act.",
+        inPlay: "Damage wears down the Health shown by a planet’s arc. At zero Health the planet goes dark and cannot respond in a relational encounter. It can still learn, teach and recover in a house.",
         see: ["testimony"],
       },
       {
@@ -262,7 +262,7 @@ export const CODEX: CodexGroup[] = [
         paragraphs: [
           "A planet testifies to a matter when it bears witness to it — aspecting it, ruling it, lending it strength. The more testimony a matter gathers, the surer its outcome.",
         ],
-        inPlay: "In a relational encounter, Heal restores Health to a lit planet. Between maps, spend Light at The Crossing to restore a planet even from zero Health.",
+        inPlay: "In a relational encounter, Heal restores Health to a lit planet. House offers and purchases at The Crossing can restore Health even from zero.",
         see: ["affliction"],
       },
     ],

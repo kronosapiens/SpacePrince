@@ -8,11 +8,12 @@ const stats = [
   ["damage", "affliction"], ["fortune", "luck"],
 ] as const;
 
-const targets = {
-  lit: "lit planet", dark: "dark planet", unlocked: "planet",
-  student: "student", teacher: "teacher", leastHealth: "lit planet with the least Health",
-  leader: "leader", lowestStat: "lit planet",
-} satisfies Record<PlanetEffect["target"], string>;
+function recipient(target: PlanetEffect["target"]) {
+  if (target === "leastHealth") return "a planet with the least Health";
+  if (target === "leader") return "a leader";
+  if (target === "student") return "a student";
+  return "a planet";
+}
 
 export function exchangePrompt(offer: Offer | undefined, { chosen, partner }: Selection): string {
   if (!offer) return "Choose a response.";
@@ -25,31 +26,39 @@ export function exchangePrompt(offer: Offer | undefined, { chosen, partner }: Se
     return partner ? `${chosen} learns from ${partner}.` : `Choose a teacher with more ${stat} than ${chosen}.`;
   }
   if (!chosen) {
-    if (first.target === "leader") return `Choose a lit planet with the most ${stat}.`;
-    if (first.target === "lowestStat") return `Choose a lit planet where ${stat} is lowest, excluding Fortune.`;
-    return `${second ? "First choose" : "Choose"} a ${targets[first.target]}.`;
+    if (first.target === "leader") return `Choose a planet with the most ${stat}.`;
+    if (first.target === "lowestStat") return `Choose a planet where ${stat} is lowest, excluding Fortune.`;
+    if (second && first.healthCost && !gain) return "First choose a planet to pay.";
+    return `${second ? "First choose" : "Choose"} ${recipient(first.target)}.`;
   }
-  if (second && !partner) return `${chosen} selected. Now choose a ${targets[second.target]}.`;
+  if (second && !partner) return `${chosen} selected. Now choose another planet.`;
   return partner ? `${chosen} and ${partner} selected.` : `${chosen} selected.`;
 }
 
 type Part = string | Change;
 
-function terms(effect: PlanetEffect, health?: number): Part[] {
+function terms(effect: PlanetEffect, health?: number) {
   const { healthCost, damageCost, earnedStaminaCost, restore } = effect;
-  const parts: Part[] = [];
-  if (damageCost) parts.push(" ", { unit: "affliction", value: -damageCost });
-  if (earnedStaminaCost) parts.push(" ", { unit: "resolve", value: -earnedStaminaCost }, " (earned)");
-  if (healthCost) {
-    const paid = healthCost === "all" ? health : healthCost;
-    parts.push(" ", { unit: "health", value: paid === undefined ? "all" : -paid });
-  }
-  if (restore) parts.push(health === undefined ? " up to " : " ", { unit: "health", value: health ?? restore });
+  const gains: Part[] = [];
   for (const [key, unit] of stats) {
     const value = effect[key];
-    if (value) parts.push(" ", { unit, value });
+    if (!value) continue;
+    if (gains.length) gains.push(" and ");
+    gains.push({ unit, value });
   }
-  return parts;
+  if (restore) {
+    if (gains.length) gains.push(" and ");
+    if (health === undefined) gains.push(gains.length ? "up to " : "Up to ");
+    gains.push({ unit: "health", value: health ?? restore });
+  }
+  const cost: Part[] = [];
+  if (damageCost) cost.push({ unit: "affliction", value: -damageCost });
+  if (earnedStaminaCost) cost.push({ unit: "resolve", value: -earnedStaminaCost }, " (earned)");
+  if (healthCost) {
+    const paid = healthCost === "all" ? health : healthCost;
+    cost.push({ unit: "health", value: paid === undefined ? "all" : -paid });
+  }
+  return { gains, cost };
 }
 
 function sameTerms(a: Part[], b: Part[]) {
@@ -66,27 +75,36 @@ export function exchangeAside(
 ): Part[] {
   const parts: Part[] = [];
   if (joyPlanet) parts.push(`${joyPlanet}’s Joy · `);
-  if (lightCost) parts.push({ unit: "light", value: -lightCost });
   const rows = planets.map((effect, i) => {
     const planet = i ? partner : chosen;
-    return { planet, target: effect.target, terms: terms(effect, planet && healthChanges[planet]) };
+    return { planet, target: effect.target, ...terms(effect, planet && healthChanges[planet]) };
   });
   const [first, second] = rows;
-  if (!first) return lightCost ? parts : ["No change"];
-  if (lightCost) parts.push(" · ");
-  if (second && (first.target === second.target || second.target === "teacher") && sameTerms(first.terms, second.terms)) {
-    const other = second.target === "teacher" ? "the teacher" : `another ${targets[second.target]}`;
+  if (!first) return lightCost ? [{ unit: "light", value: -lightCost }] : ["No change"];
+  if (second && (first.target === second.target || second.target === "teacher")
+      && sameTerms(first.gains, second.gains) && sameTerms(first.cost, second.cost)) {
+    const other = second.target === "teacher" ? "the teacher" : "another planet";
     const names = chosen ? `${chosen} and ${partner ?? other}`
-      : second.target === "teacher" ? "Student and teacher" : `Two ${targets[first.target]}s`;
-    parts.push(`${names} each`, ...first.terms);
+      : second.target === "teacher" ? "student and teacher" : "two planets";
+    parts.push(...first.gains, ` each to ${names}`);
+    if (first.cost.length) parts.push(" for ", ...first.cost, " each");
     return parts;
   }
+  // A donor can be selected first even though the benefit reads first.
+  if (second && !first.gains.length) rows.reverse();
+  const other = first.target === "leader" ? "another planet" : "another";
   for (const [index, row] of rows.entries()) {
-    if (index) parts.push(" · ");
-    const name = index && row.target === "unlocked" ? "Another"
-      : index && row.target === first.target ? `Another ${targets[row.target]}` : `A ${targets[row.target]}`;
-    parts.push(row.planet ?? name, ...row.terms);
-    if (!row.planet && row.target === "lowestStat") parts.push(" if it’s the lowest stat");
+    const { planet, target, gains, cost } = row;
+    const name = planet ?? (index ? other : recipient(target));
+    if (index) parts.push(gains.length ? " · " : " for ");
+    if (gains.length) {
+      parts.push(...gains, ` to ${name}`);
+      if (!planet && target === "lowestStat") parts.push(" if it’s the lowest stat");
+      if (cost.length) parts.push(" for ", ...cost);
+    } else {
+      parts.push(...cost, ` from ${name}`);
+    }
   }
+  if (lightCost) parts.push(" for ", { unit: "light", value: -lightCost });
   return parts;
 }
