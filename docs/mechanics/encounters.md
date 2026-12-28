@@ -39,9 +39,9 @@ Health costs are exact, while restores show the most a planet can regain.
 
 | ID | III · Communication | V · Creativity | IX · Pilgrimage | XI · Friendship |
 | --- | --- | --- | --- | --- |
-| A | +24 Health | +12 Health, +12 Stamina | Two planets +12 Health each | +12 Health |
-| B | +12 Health / +12 Healing | +12 Health, +12 Healing | +12 Health | Least Health +24 Health |
-| C | Two planets +12 Health each | +12 Health, +12 Damage | Least Health +24 Health | Two planets +12 Health each |
+| A | +24 Health | +12 Health, +12 Stamina | Two planets +12 Health each | +24 Health |
+| B | +12 Health / +12 Healing | +12 Health, +12 Healing | +24 Health | Least Health +36 Health |
+| C | Two planets +12 Health each | +12 Health, +12 Damage | Least Health +36 Health | Two planets +12 Health each |
 | D | Student +12 Stamina | +12 Stamina, +12 Healing | +12 Stamina if lowest | +12 Stamina |
 | E | Student +12 Healing | +12 Stamina, +12 Damage | +12 Healing if lowest | +12 Healing |
 | F | Student +12 Damage | +12 Healing, +12 Damage | +12 Damage if lowest | +12 Damage |

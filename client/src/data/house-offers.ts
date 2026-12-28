@@ -140,8 +140,8 @@ export const HOUSE_OFFERS: HouseOffers[] = [
     group: "favorable",
     offers: {
       A: { planets: [{ restore: 12 }, { restore: 12 }] },
-      B: { planets: [{ restore: 12 }] },
-      C: { planets: [{ target: "leastHealth", restore: 24 }] },
+      B: { planets: [{ restore: 24 }] },
+      C: { planets: [{ target: "leastHealth", restore: 36 }] },
       D: { planets: [{ target: "lowestStat", stamina: 12 }] },
       E: { planets: [{ target: "lowestStat", healing: 12 }] },
       F: { planets: [{ target: "lowestStat", damage: 12 }] },
@@ -164,8 +164,8 @@ export const HOUSE_OFFERS: HouseOffers[] = [
     house: 11,
     group: "favorable",
     offers: {
-      A: { planets: [{ restore: 12 }] },
-      B: { planets: [{ target: "leastHealth", restore: 24 }] },
+      A: { planets: [{ restore: 24 }] },
+      B: { planets: [{ target: "leastHealth", restore: 36 }] },
       C: { planets: [{ restore: 12 }, { restore: 12 }] },
       D: { planets: [{ stamina: 12 }] },
       E: { planets: [{ healing: 12 }] },

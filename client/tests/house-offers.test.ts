@@ -32,11 +32,11 @@ for (const { house, offers, joy } of HOUSE_OFFERS) {
   });
 }
 
-const single = [{ restore: 12 }];
+const single = [{ restore: 24 }];
 const shared = [{ restore: 12 }, { restore: 12 }];
-const leastHealth = [{ target: "leastHealth", restore: 24 }];
+const leastHealth = [{ target: "leastHealth", restore: 36 }];
 it.each([
-  { house: 3, recovery: [[{ restore: 24 }], [{ restore: 12 }, { healing: 12 }], shared] },
+  { house: 3, recovery: [single, [{ restore: 12 }, { healing: 12 }], shared] },
   { house: 9, recovery: [shared, single, leastHealth] },
   { house: 11, recovery: [single, leastHealth, shared] },
 ])("house $house distributes recovery across the intended recipients", ({ house, recovery }) => {
