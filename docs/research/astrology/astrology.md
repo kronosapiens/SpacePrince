@@ -12,7 +12,7 @@ For sourced themes and symbols used in game writing, see the [planet and sign ma
 Earlier drafts called affliction strength **impact** and testimony strength **witness**.
 The witness metaphor treats planets as bearing witness to one another.
 The [actions](../../mechanics/mechanics.md#5-action-and-valence) are Damage and Heal.
-[Stature](../../mechanics/mechanics.md#10-health-and-recovery) is maximum Health and includes base Resolve.
+[Stamina](../../mechanics/mechanics.md#10-health-and-recovery) is maximum Health and includes base Resolve.
 [Joy](../../mechanics/encounters.md#4-joy) can open an extra response in a house.
 
 ### A note on perspective

@@ -8,14 +8,14 @@ const css = (color: string) => Object.assign(document.createElement("span").styl
 
 it("uses chart colours on planets and element colours on stat names and glyphs", () => {
   const container = document.createElement("div");
-  container.innerHTML = renderToStaticMarkup(<TermText text="Sun +12 Healing and Fortune · Venus +12 Damage and Stature" />);
+  container.innerHTML = renderToStaticMarkup(<TermText text="Sun +12 Healing and Fortune · Venus +12 Damage and Stamina" />);
   expect([...container.querySelectorAll<HTMLElement>("span[style]")].map((span) => [span.textContent, span.style.color])).toEqual([
     ["Sun", css(PLANET_PRIMARY.Sun)],
     ["Healing", css(ELEMENT_COLOR.Water)],
     ["Fortune", css(ELEMENT_COLOR.Air)],
     ["Venus", css(PLANET_PRIMARY.Venus)],
     ["Damage", css(ELEMENT_COLOR.Fire)],
-    ["Stature", css(ELEMENT_COLOR.Earth)],
+    ["Stamina", css(ELEMENT_COLOR.Earth)],
   ]);
   for (const label of container.querySelectorAll<HTMLElement>(".stat-label")) {
     expect(label.style.color).toBe(css(label.querySelector("svg")!.getAttribute("stroke")!));

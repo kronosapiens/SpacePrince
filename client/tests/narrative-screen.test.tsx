@@ -142,23 +142,23 @@ describe("house exchanges", () => {
       .toBe("Mercury −12 Health +12 Healing · Moon −12 Health +12 Damage");
   });
 
-  it("distinguishes new Stature from Health and keeps the terms after commitment", () => {
+  it("distinguishes new Stamina from Health and keeps the terms after commitment", () => {
     const { row, onCommit, render } = mount(4, createStubPrince({ seed: 760 }), () => {});
     choose("sun");
     expect(document.querySelector('g[aria-pressed="true"]')).toBeNull();
     click(row("B"));
-    expect(element(".is-selected .option-aside").textContent).toBe("A lit planet −24 Health +24 Stature");
+    expect(element(".is-selected .option-aside").textContent).toBe("A lit planet −24 Health +24 Stamina");
     choose("sun");
     const terms = () => element(".is-selected .option-aside").textContent;
-    expect(terms()).toBe("Sun −24 Health +24 Stature");
+    expect(terms()).toBe("Sun −24 Health +24 Stamina");
     expect(element(".ps-ratio").textContent).toBe("Health48/48→ 24/72");
     click(".narrative-continue");
     render(onCommit.mock.calls[0]![0]);
-    expect(terms()).toBe("Sun −24 Health +24 Stature");
+    expect(terms()).toBe("Sun −24 Health +24 Stamina");
     expect(document.querySelector(".narrative-continue")).toBeNull();
   });
 
-  it("shortens the track when spending earned Stature limits the Health restored", () => {
+  it("shortens the track when spending earned Stamina limits the Health restored", () => {
     const { row, onCommit, render } = mount(2, createStubPrince({ seed: 760 }), (run) => {
       run.gains.Sun.resolve = 12;
       run.state.Sun.tension = 24;
@@ -168,7 +168,7 @@ describe("house exchanges", () => {
     click(row("C"));
     choose("sun");
     expect(element(".ps-ratio").textContent).toBe("Health36/60→ 48/48");
-    expect(element(".is-selected .option-aside").textContent).toBe("Sun −12 Stature (earned) +12 Health");
+    expect(element(".is-selected .option-aside").textContent).toBe("Sun −12 Stamina (earned) +12 Health");
     const preview = track();
     expect(preview).not.toBe(before);
     click(".narrative-continue");
@@ -323,8 +323,8 @@ describe("narrative chart interaction", () => {
     hoverPlanet("sun");
     const max = getEffectiveStatsFromPlacement(prince.chart.planets.Sun).resolve;
     expect(element(".ps-ratio").textContent).toBe(`Health${max}/${max}→ ${max}/${max + 24}`);
-    expect(element(".is-selected .option-aside").textContent).toBe("Sun +24 Stature · Mars −12 Damage");
-    expect(texts(".is-selected .option-aside .stat-label")).toEqual(["Stature", "Damage"]);
+    expect(element(".is-selected .option-aside").textContent).toBe("Sun +24 Stamina · Mars −12 Damage");
+    expect(texts(".is-selected .option-aside .stat-label")).toEqual(["Stamina", "Damage"]);
     choose("mars");
     expect(element(".narrative-continue").hasAttribute("disabled")).toBe(true);
     choose("mars");

@@ -56,7 +56,7 @@ it("lets Defensive prioritize net Health and use Light to break ties", () => {
 it("breaks exact ties across all assignments independently of turn draws", () => {
   const run = enterHouse(beginRun(2), prince.chart, 4);
   const offers = narrativeOptions(run, prince);
-  // Seven singles and 42 pairs each buy 24 Stature for 24 Health.
+  // Seven singles and 42 pairs each buy 24 Stamina for 24 Health.
   for (const name of ENCOUNTERS) {
     const develop = player(name, "develop", "rush");
     const play = context(develop, () => 0.99);
@@ -71,7 +71,7 @@ it("switches from preserving Health to developing above half the unlocked chart"
   const run = enterHouse(beginRun(2), prince.chart, 2); // Livelihood draws B and E.
   run.light = 36;
   run.gains.Moon.resolve = 12;
-  run.state.Moon.tension = 36; // Dark, with the extra Stature.
+  run.state.Moon.tension = 36; // Dark, with the extra Stamina.
   run.state.Mercury.tension = 18; // 54 Health left of a combined 108.
   const choose = (training: Training) =>
     playEncounter({ ...context(player("greedy", training, "rush")), prince }, run);

@@ -64,7 +64,7 @@ Generated other-charts are named `Other N`, never `Adversary`.
 **Encounter** is the shared unit, with two types: **relational** and **narrative**.
 "Adversary" and "opponent" are internal names for the other chart (`mechanics.md`, code identifiers, this spec's internals).
 They do not reach player prose: not the openings, the scenes, the primer, the help, or labels and summaries.
-The four stats are **Damage, Healing, Stature, and Fortune**.
+The four stats are **Damage, Healing, Stamina, and Fortune**.
 
 **One plain word per term.**
 
@@ -74,22 +74,22 @@ The four stats are **Damage, Healing, Stature, and Fortune**.
 | **Heal** | the action that restores Health |
 | **Healing** | the stat behind Heal |
 | **Health** | what a planet has left |
-| **Stature** | a planet’s maximum Health |
+| **Stamina** | a planet’s maximum Health |
 
 Damage and Heal are word families: damage, damages, damaged, damaging; heal, heals, healed, healing.
 The action and its stat share a family rather than one exact word.
 
-1. **Health and Stature.**
-   In the planet panel, 36/48 means 36 Health and 48 Stature.
+1. **Health and Stamina.**
+   In the planet panel, 36/48 means 36 Health and 48 Stamina.
    At full Health the two are equal.
 2. **The same words in houses.**
-   A response distinguishes paying or regaining Health from changing Stature.
-   Gaining Stature adds empty capacity.
+   A response distinguishes paying or regaining Health from changing Stamina.
+   Gaining Stamina adds empty capacity.
    Healing increases the strength of a planet’s Heal action.
 3. **Zero Health.**
    A planet at zero Health goes dark and cannot act until it regains Health.
 4. **Glyphs mark stats and capitals mark names.**
-   In `TermText`, Damage, Healing, Stature and Fortune carry their [elemental glyphs](style.md#elemental-glyphs).
+   In `TermText`, Damage, Healing, Stamina and Fortune carry their [elemental glyphs](style.md#elemental-glyphs).
    Other forms of damage and heal take their action button's color.
    Names are capitalized, on screen and in the references: the actions ("Choose Damage or Heal", "Heal does"), the stats ("fire its Damage", "water its Healing") and Health.
    Verb forms are lowercase ("intends to damage you", "a planet heals another", "healing the Other").
@@ -107,7 +107,7 @@ As plain English it may appear in prose, as in the Venus opening, "Pleasure, whe
 The [screen guides and chart help](../../client/src/copy/exposition.ts) also use Damage, Heal and Health.
 
 **Casing.**
-Named quantities are capitalized in prose — **Health, Stature, Fortune, Light** — the capital marking the term of art against the common noun.
+Named quantities are capitalized in prose — **Health, Stamina, Fortune, Light** — the capital marking the term of art against the common noun.
 Tension and aspects stay lowercase in flowing text.
 Display labels — table headers, stat lines, the uppercase micro-type (SELF, OTHER) — take title or upper case as chrome styling, independent of prose casing.
 
@@ -230,7 +230,7 @@ A turn's playback runs a little over two seconds with no propagation and half a 
 The per-motion durations live in `client/src/svg/timings.ts`.
 
 **Narrative.**
-The chart previews changes to Health and Stature, and the planet panel shows the projected values.
+The chart previews changes to Health and Stamina, and the planet panel shows the projected values.
 If the choice would leave every unlocked planet dark, a warning under the prompt says the run will end.
 After confirmation the terms stay visible while affected planets flash and any planet going dark plays its combustion effect.
 House effects do not travel along aspects.
@@ -238,10 +238,10 @@ House effects do not travel along aspects.
 ### 3.5.1 The Health arc
 
 Health is drawn as an arc around each planet, at **1 point = 2°**.
-Stature is a multiple of 12 ([mechanics.md §10](../mechanics/mechanics.md#10-health-and-recovery)).
+Stamina is a multiple of 12 ([mechanics.md §10](../mechanics/mechanics.md#10-health-and-recovery)).
 A full circle represents 180 points.
 
-- The **faint track** shows the planet’s Stature, so a resting chart shows which planets are sturdy without a number.
+- The **faint track** shows the planet’s Stamina, so a resting chart shows which planets are sturdy without a number.
 - The **silver span** is the planet's Health, what it can still absorb.
 - The **combustion end is pinned at 6 o'clock**, and tension accumulates toward it, so the bright span shortens by its free end descending into the anchor and every planet dies at the same point on the dial.
 - The **projected span** shows the change the declared action would make to the boundary — Fire for Damage and Water for Heal.
@@ -321,8 +321,8 @@ A player who never touches it sees the plain panel; the annotations exist only w
 
 With study **off**, the panel shows only **operational numbers** — what matters this turn:
 
-- **Health** — what a planet has left ([mechanics.md §10](../mechanics/mechanics.md#10-health-and-recovery)), shown against its Stature.
-  Stature includes placement bonuses and gains from the run.
+- **Health** — what a planet has left ([mechanics.md §10](../mechanics/mechanics.md#10-health-and-recovery)), shown against its Stamina.
+  Stamina includes placement bonuses and gains from the run.
 - **Damage / Heal** — the planet's Damage and Healing amounts, carried by the two action buttons.
 
 With study **on**, the box **drops open downward** (its top fixed) and the action buttons clear to make room for two things:
@@ -333,7 +333,7 @@ With study **on**, the box **drops open downward** (its top fixed) and the actio
   Each stat keeps its glyph when selected, with an underline marking the open row.
   **Run** appears when a stat has changed during the run.
   The **Fortune** column shows temporary Damage and Healing bonuses during relational encounters.
-  Fortune uses the same 12-point steps as Damage, Healing and Stature.
+  Fortune uses the same 12-point steps as Damage, Healing and Stamina.
   A glyph, bright rim and soft halo in the color of Air mark each [fortunate planet](../mechanics/mechanics.md#113-fortune) before the player chooses.
   The panel explains the benefit.
   Dignity affects the house draw (§3.2) and has no row in the stat table.
@@ -438,7 +438,7 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
 - Section titles ("ENCOUNTER", "MAP") on the screens themselves — the player knows where they are.
 - The wordmark "SPACE PRINCE" inside the encounter — it lives on the title screen.
 - Blockbuster game-UI flourishes, such as "+3 PERMISSION" or "Level Up!".
-  The arc around each planet shows its Health against its Stature (§3.5.1).
+  The arc around each planet shows its Health against its Stamina (§3.5.1).
   Light, which has no ceiling to fill against, is a numeral rather than any kind of bar.
 - Always-visible logs of past turns (those are dev-only).
 - Run-management affordances inside an active run.

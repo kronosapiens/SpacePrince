@@ -4,7 +4,7 @@ import type { PlanetName } from "@/game/types";
 import { type Change, EXCHANGE, STAT_LABEL } from "./interface";
 
 const stats = [
-  ["stature", "resolve"], ["healing", "testimony"],
+  ["stamina", "resolve"], ["healing", "testimony"],
   ["damage", "affliction"], ["fortune", "luck"],
 ] as const;
 
@@ -36,10 +36,10 @@ export function exchangePrompt(offer: Offer | undefined, { chosen, partner }: Se
 type Part = string | Change;
 
 function terms(effect: PlanetEffect, health?: number): Part[] {
-  const { healthCost, damageCost, earnedStatureCost, restore } = effect;
+  const { healthCost, damageCost, earnedStaminaCost, restore } = effect;
   const parts: Part[] = [];
   if (damageCost) parts.push(" ", { unit: "affliction", value: -damageCost });
-  if (earnedStatureCost) parts.push(" ", { unit: "resolve", value: -earnedStatureCost }, " (earned)");
+  if (earnedStaminaCost) parts.push(" ", { unit: "resolve", value: -earnedStaminaCost }, " (earned)");
   if (healthCost) {
     const paid = healthCost === "all" ? health : healthCost;
     parts.push(" ", { unit: "health", value: paid === undefined ? "all" : -paid });
