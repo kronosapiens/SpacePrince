@@ -5,11 +5,11 @@ export const HOUSE_02_SCENES: HouseScenes = {
     text: "You ask your brother to get a little wood for the fire. A moment later you hear a tree come down.",
     lines: {
       A: "Run to see what he’s done.",
-      B: "Spend the day splitting logs for winter.",
+      B: "Split logs till you have a wall of wood for winter.",
       C: "Feed a week’s worth of wood to one glorious fire.",
       D: "Plant a sapling where the tree stood.",
       E: "Let your brother explain.",
-      F: "Put aside a bundle of kindling.",
+      F: "Save the driest log for the first snow.",
     },
   },
   Taurus: {
@@ -48,7 +48,7 @@ export const HOUSE_02_SCENES: HouseScenes = {
   Leo: {
     text: "You finish your song in the square and pass your hat. It comes back so heavy with coins you need both hands.",
     lines: {
-      A: "Carry the hat through the crowd.",
+      A: "Carry the hat home, stopping twice to rest your arms.",
       B: "Pry up the kitchen floor and hide the whole haul.",
       C: "Spend your earnings on a good meal and a soft pillow.",
       D: "Sing one last song for the people who had nothing to give.",

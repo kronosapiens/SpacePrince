@@ -137,7 +137,7 @@ Here are all the lines for [the walk home](../../client/src/data/narrative/house
 | A | Whistle for a rest. | One planet recovers Health |
 | B | Trade calls all the way home. | One planet recovers Health and another gains Healing |
 | C | Whistle the dogs out of their kennels. | Two planets recover Health |
-| D | Teach her to hold the note over the hill. | The student gains Stamina |
+| D | Teach her to hold “Wait for me” all the way over the hill. | The student gains Stamina |
 | E | Teach her the call that brings a lost lamb home. | The student gains Healing |
 | F | Teach her the one that scatters the crows. | The student gains Damage |
 | `joy` | Whistle half your mother’s tune and let her finish it. | Student and teacher both gain Healing |
@@ -192,7 +192,7 @@ The sandwiches [tell us something about your father](README.md#could-you-draw-th
 
 ## Review through comparisons
 
-The [Space Prince scenes skill](../../.agents/skills/space-prince-scenes/SKILL.md) walks a writer, a fresh reader and an editor through a draft.
+The [Space Prince scenes skill](../../.agents/skills/space-prince-scenes/SKILL.md) uses separate readers for the opening, the consequences of each choice and the likely effects on the chart.
 Give the reader the opening alone first.
 Ask what they had to assume to believe these people would be here, doing this, for this long.
 If the answer involves inventing a job or a custom, try changing the situation before adding an explanation.

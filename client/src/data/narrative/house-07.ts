@@ -104,7 +104,7 @@ export const HOUSE_07_SCENES: HouseScenes = {
     text: "Every anniversary your parents row to the island where they met. This year your mother asks you to go with her.",
     lines: {
       A: "Row all the way while she calls the strokes.",
-      B: "Push the boat out with her in it.",
+      B: "Wade out with the boat and climb in beside her.",
       C: "Trail a hand in the cool water.",
       D: "Take an oar each and fall into her rhythm.",
       E: "Pull together hard enough to beat your father’s best time.",

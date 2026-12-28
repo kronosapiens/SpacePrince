@@ -31,7 +31,7 @@ export const HOUSE_03_SCENES: HouseScenes = {
       A: "Whistle for a rest.",
       B: "Trade calls all the way home.",
       C: "Whistle the dogs out of their kennels.",
-      D: "Teach her to hold the note over the hill.",
+      D: "Teach her to hold “Wait for me” all the way over the hill.",
       E: "Teach her the call that brings a lost lamb home.",
       F: "Teach her the one that scatters the crows.",
       joy: "Whistle half your mother’s tune and let her finish it.",
@@ -138,7 +138,7 @@ export const HOUSE_03_SCENES: HouseScenes = {
     lines: {
       A: "Ask the trout where to find a cool place to swim.",
       B: "Dangle your feet beside your friend’s.",
-      C: "Call the fish up from the mud for breakfast.",
+      C: "Call the fish up for a share of your breakfast.",
       D: "Show your friend how to hold a bubble of air in each cheek.",
       E: "Teach them to say, “Swim with me.”",
       F: "Teach them to say, “You swim like a stone.”",
