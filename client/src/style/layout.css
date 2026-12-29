@@ -812,7 +812,7 @@ button.invite-text:focus-visible {
   display: flex;
   justify-content: center;
   gap: 22px;
-  margin-top: 12px;
+  margin-top: var(--ps-actions-margin-top);
 }
 .ps-action {
   width: 165px;
@@ -2350,7 +2350,7 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   .ps-mobile .ps-title { font-size: var(--mobile-panel-title-size); }
   .ps-mobile :is(.ps-gloss, .ps-blurb, .ps-health, .ps-stats) { font-size: var(--mobile-panel-text-size); }
   .ps-mobile .ps-epithet { font-size: var(--mobile-panel-small-size); }
-  .ps-mobile .ps-actions { gap: 12px; margin-top: var(--mobile-gap); }
+  .ps-mobile .ps-actions { gap: 12px; }
   .ps-mobile .ps-action {
     flex: 1;
     min-width: 0;

@@ -43,7 +43,7 @@ interface PlanetStatsPanelProps {
 // Border and horizontal padding leave 378 viewBox units for the study table.
 export const PLANET_STATS_PANEL_W = 432;
 export const PLANET_STATS_PANEL_H = 152;
-export const PLANET_STATS_PANEL_ACTION_H = 224;
+export const PLANET_STATS_PANEL_ACTION_H = 232;
 const W = PLANET_STATS_PANEL_W;
 
 // Measure the stationary endpoints so the rule and glyphs can reverse mid-fold.
