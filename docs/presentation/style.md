@@ -384,7 +384,7 @@ At any moment it should be obvious what the player can — or should — activat
 The signal is motion: every ambient glow is static, so a slow breath (the invite) marks available controls.
 It is one grammar everywhere — a breathing ring on a planet or map node, a breathing verb in the stats panel.
 Hover or keyboard focus makes a ring steady and previews determined consequences.
-On the map, hover or focus previews the route and destination type.
+On the map, hover or focus highlights the route to the node.
 Activating the node commits travel.
 Planet inspection stays selected while the player reaches its actions.
 Narrative targeting marks the eligible planets.
@@ -496,7 +496,7 @@ Occasionally the generation produces something very close to the actual Sephirot
 
 - Nodes are circles at planet-glyph proportions, drawn at Regular weight.
 - Edges are Light weight at rest, Medium when traversed, Hairline when out of reach.
-- Draw the twelve-pointed star and the house coin’s six-petaled rosette in Void on a Bone disc.
+- Draw the twelve-pointed star and the house coin’s six-petaled rosette in Void on a Mist disc.
   On arrival the disc takes the ruler’s primary color while the lines stay Void.
   The rosette’s circles expand to form a rim around the house numeral.
 - The map is centered and never fills its container — at least 15% of the container's width is margin on each side.

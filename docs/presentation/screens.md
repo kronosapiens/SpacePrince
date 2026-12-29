@@ -339,9 +339,11 @@ The panel expands downward, replacing the glyph row and buttons with the planet�
 
 - **Symbolic gloss** — one evocative line naming what the planet is *about* (e.g. *"Mars — the drive to act, to cut, to assert"*), drawn from the planetary archetypes ([planets.md](../writing/planets.md)); it names the symbol plainly.
   The [planet descriptions](../../client/src/copy/exposition.ts) are written individually.
-- **Stat table** — rows in the same order as the glyphs, with **Base** for innate values, **Place** for placement bonuses and **Total** for the effective value.
+- **Stat table** — rows follow the order of the glyphs.
   Each stat keeps its glyph when selected, with an underline marking the open row.
-  **Run** appears when a stat has changed during the run.
+  **Base** shows innate values, **Place** shows placement bonuses and **Total** shows the effective value.
+  **Run** shows changes from houses and Crossings on the player’s chart and bonuses for the current map on the Other’s chart.
+  The column stays visible, with blank cells for unchanged stats.
   The **Fortune** column shows temporary Healing and Damage bonuses during relational encounters.
   Dignity affects the house draw (§3.2) and has no row in the stat table.
 
@@ -487,7 +489,7 @@ Renders the Sephirot-pattern node graph from [map.md](../mechanics/map.md) again
 
 The map shows every route, the kind of encounter at each node and The Crossing.
 Entry and The Crossing are gold.
-Unvisited encounters show dark lines on a Bone disc.
+Unvisited encounters show dark lines on a Mist disc.
 
 - A twelve-pointed star marks a relational encounter.
   On arrival the fill takes the encounter ruler’s colour.
@@ -510,9 +512,8 @@ Together with content type, the state determines what's rendered:
   What marks it as memory rather than action is stillness: no halo, no ring, no pulse.
 - **Distant** — every other node, shown at 60% opacity.
 
-Hover or keyboard focus highlights the incoming route and shows a preview beside the node.
-The preview names the encounter type or The Crossing.
-It uses the planet panel’s styling and appears to the left of a left-pillar or centre node and to the right of a right-pillar node.
+Hover or keyboard focus highlights the incoming route.
+The node’s glyph identifies the destination, and its accessible label names the encounter type or The Crossing.
 
 Click or tap an eligible node to travel immediately.
 With keyboard focus on the node, **Enter** or **Space** does the same.
