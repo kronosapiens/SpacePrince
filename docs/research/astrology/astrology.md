@@ -450,7 +450,7 @@ Two cautions apply to everything in this layer.
 It is not Jewish Kabbalah: Gershom Scholem wrote of "the highly coloured humbug of Aleister Crowley and his followers", and Wouter Hanegraaff, more temperately, finds that it depends on Christian intermediaries and reduces Kabbalah almost entirely to the Tree.
 And it is not old: the letters, the Tree, the planetary order and the tables are ancient or medieval, while the single system joining them dates from the 1880s.
 
-Space Prince takes its [planet and element colors](../../presentation/style.md#planetary-palette) from the King scale.
+Space Prince draws its [planet colors](../../presentation/style.md#planetary-palette) from the Queen scale and its element colors from the King scale.
 The [notes](kabbalah-hermetic-notes.md#the-golden-dawn-and-liber-777) cover the Order's sources and afterlife, and [its colors](kabbalah-hermetic-notes.md#colors) beside the older lists.
 
 ### Alan Leo and the birth of popular astrology (early 20th c.)
@@ -550,7 +550,7 @@ Under this lens:
 * **Mundane astrology** provides models for collective and systemic dynamics
 * **Elements and modalities** are treated as useful overlays, not structural foundations
 * The **order of the spheres** paces the chart: planets arrive from the Moon outward
-* The **Tree of the sefirot** gives the map its shape, and the **Golden Dawn's King scale** gives planets and elements their colors
+* The **Tree of the sefirot** gives the map its shape, and the **Golden Dawn's color scales** give planets and elements their colors
 * **Outer planet rulerships** are an open design question — they may or may not be incorporated
 
 This is a choice, not a verdict.

@@ -26,7 +26,10 @@ import {
   SIGN_LABEL_R, TICK_INNER_R, TICK_OUTER_R,
 } from "@/svg/viewbox";
 import { PLANET_GLYPH, SIGN_GLYPH } from "@/svg/glyphs";
-import { ASPECT_COLOR, COMBUST_WARNING, FORTUNE_COLOR, HEALTH_COLOR, NEUTRAL, PLANET_PRIMARY, PLANET_SECONDARY, VALENCE_COLOR } from "@/svg/palette";
+import {
+  ASPECT_COLOR, COMBUST_WARNING, FORTUNE_COLOR, HEALTH_COLOR, NEUTRAL,
+  PLANET_DISC, PLANET_PRIMARY, PLANET_SECONDARY, VALENCE_COLOR,
+} from "@/svg/palette";
 import { CHART_STYLE } from "@/svg/chart-style";
 import { hexagramPoints } from "@/svg/geometry";
 import { timings } from "@/svg/timings";
@@ -618,15 +621,18 @@ function PlanetGlyph({
     );
   }
 
-  const fill = combusted ? NEUTRAL.char : c;
+  const saturn = point.planet === "Saturn";
+  const fill = combusted ? NEUTRAL.char : PLANET_DISC[point.planet];
   const fillOpacity = combusted ? CHART_STYLE.planet.discCombustedOpacity : CHART_STYLE.planet.discOpacity;
-  const rim = fortunate ? FORTUNE_COLOR : PLANET_SECONDARY[point.planet];
+  const rim = fortunate ? FORTUNE_COLOR : saturn && combusted ? NEUTRAL.mist : PLANET_SECONDARY[point.planet];
+  const rimOpacity = fortunate ? 1 : saturn && combusted
+    ? CHART_STYLE.planet.saturnCombustedRimOpacity : CHART_STYLE.planet.rimOpacity;
   const halo = `url(#v2-halo-${fortunate ? "Fortune" : point.planet})`;
   const { glow, glowOpacity } = CHART_STYLE.fortune;
   const rimGlow = fortunate && tuning.showGlow
     ? `drop-shadow(0 0 ${glow}px color-mix(in srgb, ${rim} ${glowOpacity * 100}%, transparent))`
     : undefined;
-  const glyphFill = fortunate ? FORTUNE_COLOR : combusted ? NEUTRAL.mist : deepShade(c);
+  const glyphFill = fortunate || saturn ? rim : combusted ? NEUTRAL.mist : deepShade(c);
 
   // Outer wrapper carries the optional action-glow pulse. The desaturation
   // envelope (.anim-combust) lives on the inner glyph wrapper so the burst /
@@ -728,7 +734,7 @@ function PlanetGlyph({
             around it breathe, and a box that breathes moves the guide's ring. */}
         <circle r={r} data-guide={guideId}
           fill={fill} fillOpacity={fillOpacity}
-          stroke={rim} strokeOpacity={fortunate ? 1 : CHART_STYLE.planet.rimOpacity}
+          stroke={rim} strokeOpacity={rimOpacity}
           strokeWidth={fortunate ? CHART_STYLE.fortune.stroke : Math.max(CHART_STYLE.planet.rimStrokeMin, r * CHART_STYLE.planet.rimStrokeRatio)}
           style={{ filter: rimGlow }} />
         <text textAnchor="middle" dominantBaseline="central"
@@ -1067,10 +1073,7 @@ function polar(cx: number, cy: number, r: number, deg: number): { x: number; y: 
   return { x: cx + r * Math.cos(rad), y: cy - r * Math.sin(rad) };
 }
 
-/** Deep shade of a planet's own color for its glyph: same hue, saturation
- *  nudged up, lightness dropped low. Every disc sits at HSL lightness ≥ ~0.5,
- *  so a fixed low-lightness glyph reads with strong value contrast while
- *  staying in the planet's hue family (no off-palette clash). */
+/** Darken a bright disc's hue for a contrasting glyph. */
 function deepShade(hex: string): string {
   const rgb = parseHexColor(hex);
   if (!rgb) return NEUTRAL.void;

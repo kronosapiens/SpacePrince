@@ -93,6 +93,7 @@ export const CHART_STYLE = {
     discOpacity: 0.92,
     discCombustedOpacity: 0.4,
     rimOpacity: 0.9,
+    saturnCombustedRimOpacity: 0.3,
     rimStrokeRatio: 0.05,
     rimStrokeMin: STROKE_LIGHT,
     symbolRatio: 1.2,

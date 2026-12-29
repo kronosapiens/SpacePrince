@@ -152,17 +152,23 @@ The point: a player who holds a screenshot of the map next to a screenshot of an
 
 ### Planetary palette
 
-The planets follow the Golden Dawn's [King scale](../research/astrology/kabbalah-hermetic-notes.md#colors), as printed in *Liber 777*, in spectrum order.
-Mars is scarlet, the Sun orange, Mercury yellow, Venus emerald, the Moon blue, Saturn indigo and Jupiter violet.
-King is the Order's spectral scale; its Queen scale keeps the older colors, a gold Sun, a silver Moon and a black Saturn.
-King gives seven hues that separate on a dark ground and leaves pale gold and silver to Light and Health.
-The scale sets the planets' hues; lightness and chroma are set for legibility.
-This choice is open to revision, and the [notes](../research/astrology/kabbalah-hermetic-notes.md#colors) compare the scales with one another and with the older lists.
-`PASTEL_SOFTNESS` in [palette.ts](../../client/src/svg/palette.ts) adjusts lightness and chroma across the planets and elements.
-At 50 the seven planets use the Fresco palette, with small hue shifts across the rainbow.
-Earth and Air retain their original hues.
-Fire and Water shift to apricot and sky blue, opposite hues with equal lightness and chroma in OKLCH.
-Apricot keeps Damage distinct from red aspect lines and ember warnings.
+The planets use the Golden Dawn's [Queen scale](../research/astrology/kabbalah-hermetic-notes.md#colors) for the seven planetary paths in *Liber 777*, Table I, column XVI.
+`PASTEL_SOFTNESS` in [palette.ts](../../client/src/svg/palette.ts) adjusts the colors in OKLCH, with the following disc colors at the default of 50.
+
+| Planet | Queen scale | Disc |
+| --- | --- | --- |
+| Moon | Silver | `#BEC4CE` |
+| Mercury | Purple | `#BB90DB` |
+| Venus | Sky blue | `#8AD0EF` |
+| Sun | Gold yellow | `#E8BA52` |
+| Mars | Red | `#E7767B` |
+| Jupiter | Blue | `#648DDF` |
+| Saturn | Black | `#09090D` |
+
+The Sun is a richer gold than Light, and the Moon a darker silver than Health.
+[Saturn](../../img/screenshots/saturn-reveal.webp) has a pewter rim, glyph, halo and name (`#B2B2C4`) so its black disc stands out against Void.
+Both of Saturn's colors stay fixed as softness changes.
+When Saturn goes dark, its rim fades and the disc takes the same burnt brown as the other planets.
 Transitions between planets should feel like shifts in light — dawn to dusk, season to season.
 
 <details>
@@ -184,13 +190,16 @@ Transitions between planets should feel like shifts in light — dawn to dusk, s
 
 | Stat | Element | Triangle | Color |
 | --- | --- | --- | --- |
-| Healing | Water | Down | Sky blue `#68C5F1` |
+| Healing | Water | Down | Deep periwinkle `#9094FF` |
 | Damage | Fire | Up | Apricot `#F0A477` |
 | Stamina | Earth | Down with a bar | Olive `#99A665` |
 | Fortune | Air | Up with a bar | Pale yellow `#F7ECA8` |
 
 Each stat’s name, glyph and signed amount share its elemental color.
 The triangles are the [chymical characters](../research/astrology/kabbalah-hermetic-notes.md#the-element-triangles) for the four elements, and the colors start from their paths in the King scale.
+Deep periwinkle pairs with apricot and keeps Healing distinct from the blues of Venus and Jupiter.
+In the [Heal preview](../../img/screenshots/healing-preview.webp), the corona and the projected gain on the Health arc take that periwinkle.
+Apricot keeps Damage distinct from red aspect lines and ember warnings.
 In the [planet panel](screens.md#361-planet-panel-and-study-annotations), the temporary +12 beside Healing and Damage takes Fortune’s pale yellow.
 The disclosure triangle, epithet and study text use bone.
 [House responses](screens.md#32-narrative-layout-asymmetric) show the signed amount and glyph alone.
@@ -219,7 +228,7 @@ They never compete.
 - **Radial gradients** are permitted on planet halos, star glows, and the ambient screen tint, and run from a single color at the center to transparent at the edge — never from one palette color to another.
   The halo normally uses the planet's primary color.
   On a successful [Fortune](../mechanics/mechanics.md#113-fortune) roll, the rim, halo and glyph take the same pale yellow as Fortune's Air triangle.
-  A dark outline separates the glyph from the planet's disc.
+  The disc keeps its own color.
   The pulse behind a planet taking a hit uses the color of Fire or Water.
   NFT stars use bone for both their solid cores and fading glows ([nft.md](nft.md), "Radius and brightness").
 - **Linear gradients** are forbidden.

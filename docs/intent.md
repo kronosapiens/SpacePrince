@@ -98,7 +98,7 @@ Three later readings of the same sky shape what the player sees.
 *Sefer Yetzirah* counts the world in ten numbers and twenty-two letters, the seven planets and twelve signs among them, and reads each one in the world, the year and the soul at once; the kabbalists drew that count as a tree.
 [The map](mechanics/map.md) is a tree of this kind, and once in a while the Tree itself.
 Late antiquity made the order of the spheres a road for the soul, and the [planets arrive](mechanics/mechanics.md#111-planet-unlock-schedule) in that order.
-The Golden Dawn gave every planet and element a color, and the [palette](presentation/style.md#planetary-palette) begins from its King scale.
+The [palette](presentation/style.md#planetary-palette) draws on the Golden Dawn's Queen scale for planets and King scale for elements.
 The [source notes](research/astrology/kabbalah-hermetic-notes.md) hold the passages, and say where these traditions disagree with one another.
 
 ### Siddhartha (Hermann Hesse)

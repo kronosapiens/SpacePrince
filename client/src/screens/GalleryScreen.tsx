@@ -21,7 +21,7 @@ import { beginRun } from "@/game/run";
 import type { PlanetName, Prince, SignName } from "@/game/types";
 import { ROUTES } from "@/routes";
 import { PLANET_GLYPH, SIGN_GLYPH } from "@/svg/glyphs";
-import { NEUTRAL, PLANET_PRIMARY, PLANET_SECONDARY } from "@/svg/palette";
+import { NEUTRAL, PLANET_DISC, PLANET_PRIMARY, PLANET_SECONDARY } from "@/svg/palette";
 import "@/style/gallery.css";
 
 const chart = seededChart(42, "Gallery Prince");
@@ -173,7 +173,7 @@ export default function GalleryScreen() {
           {PLANETS.map((name) => (
             <figure key={name}>
               <svg viewBox="0 0 100 40" aria-hidden="true">
-                <rect width="70" height="40" fill={PLANET_PRIMARY[name]} />
+                <rect width="70" height="40" fill={PLANET_DISC[name]} stroke={PLANET_PRIMARY[name]} />
                 <rect x="70" width="30" height="40" fill={PLANET_SECONDARY[name]} />
               </svg>
               <figcaption>{name}</figcaption>
