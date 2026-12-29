@@ -75,8 +75,8 @@ function setup(devAnimationControls = false) {
   return { prince, run, encounter, onCommitTurn, render };
 }
 
-// The Moon's 24 Damage darkens their Moon and heals their Mars for 6 through a square.
-function setupSquare(sign: SignName) {
+// The Moon's 24 Damage heals their Mars for 6 through a square if their Moon survives.
+function setupSquare(sign: SignName, health: number) {
   const game = setup();
   const { prince, encounter } = game;
   const self = prince.chart.planets;
@@ -91,6 +91,7 @@ function setupSquare(sign: SignName) {
   encounter.opponentChart.ascendantSign = sign;
   encounter.opponentChart.planets.Moon.sign = "Aries";
   encounter.opponentChart.planets.Mars.sign = "Cancer";
+  encounter.opponentState.Moon.tension = getEffectiveStats(encounter.opponentChart, "Moon").resolve - health;
   encounter.opponentState.Mars.tension = 12;
   game.render();
   return game;
@@ -350,9 +351,9 @@ describe("encounter interactions", () => {
   });
 
   it.each([
-    ["Aries", 24], ["Taurus", 6], ["Cancer", 30], ["Leo", 0], ["Capricorn", 36],
-  ] as const)("previews the award and applies it once when the square lands (%s rising)", (sign, gain) => {
-    const { run, render } = setupSquare(sign);
+    ["Aries", 36, 24], ["Taurus", 36, 6], ["Cancer", 36, 30], ["Leo", 36, 0], ["Capricorn", 24, 36],
+  ] as const)("previews the award and applies it once on the last hit (%s rising, %i Health)", (sign, health, gain) => {
+    const { run, render } = setupSquare(sign, health);
     run.light = 36;
     render();
     click(moon);
@@ -362,8 +363,8 @@ describe("encounter interactions", () => {
 
     const t = timings().turn;
     const otherStart = t.primaryDelay + t.primaryGlowClear + t.interPhasePause;
-    const square = otherStart + t.propagationStart + t.propagationApplyOffset;
-    act(() => vi.advanceTimersByTime(square - 1));
+    const lastHit = otherStart + (health === 24 ? t.primaryDelay : t.propagationStart + t.propagationApplyOffset);
+    act(() => vi.advanceTimersByTime(lastHit - 1));
     expect(get(".light-readout-n").textContent).toBe("36");
     expect(container.querySelector(".light-readout-flash")).toBeNull();
     act(() => vi.advanceTimersByTime(1));

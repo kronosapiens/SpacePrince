@@ -82,7 +82,7 @@ export const GUIDE_COPY = {
     planet: {
       movePress: {
         label: "The other's action",
-        body: "Their {planet} intends to damage you. At zero Health, your planet goes dark and cannot respond.",
+        body: "Their {planet} intends to damage you. If your planet reaches zero Health, the hit stops there and your planet cannot respond.",
       },
       moveEase: {
         label: "The other's action",
@@ -100,7 +100,7 @@ export const GUIDE_COPY = {
       },
       aspects: {
         label: "The lines between planets",
-        body: "Aspects carry effects between planets. Green keeps the effect and red reverses it. Planets in the same sign share the full effect.",
+        body: "Green aspects carry effects and red ones reverse them. Planets in one sign share the full effect. A hit stops if its target goes dark.",
       },
       ruler: {
         label: "The ruling planet",
@@ -190,7 +190,7 @@ export const SCREEN_HELP: Record<HelpScreen, { title: string; paragraphs: string
     paragraphs: [
       "Your chart is the character sheet, the save file, and the artifact you keep — one object, and everything in the game reads from it.",
       "Tap a planet to read it: the panel names its sign, its dignity there, and its stats — the small i opens fuller study notes. The arc around each planet shows its Health. Planets drawn as faint outlines have not yet unlocked.",
-      "Your planets keep their places in the twelve signs. The lines between them are aspects. Green lines carry the effect forward and red lines reverse it. A planet passes on even the hit that brings it to zero Health. It then goes dark and cannot act or pass on another effect until it regains Health.",
+      "Your planets keep their places in the twelve signs. The lines between them are aspects. Green lines carry the effect forward and red lines reverse it. A hit that brings a planet to zero Health stops there. The planet goes dark and cannot act again until it regains Health.",
     ],
   },
 };

@@ -105,7 +105,7 @@ describe("preview and outcome score the same beats", () => {
     expect(result.log.lightGain).toBe(healing * 2);
   });
 
-  it("Venus counts all Healing through an opposition even when the direct hit finishes its target", () => {
+  it("a finishing hit cannot earn Venus Light through an opposition", () => {
     const { projection, result } = compare(99, "Affliction", ({ enc }) => {
       enc.roster = ["Sun", "Saturn"];
       enc.opponentChart.ascendantSign = "Taurus";
@@ -118,11 +118,11 @@ describe("preview and outcome score the same beats", () => {
       enc.opponentState.Saturn.tension = 5;
     });
     expect(projection.other.Sun?.delta).toBe(3);
-    expect(projection.other.Saturn?.delta).toBe(-5);
-    expect(result.log.lightGain).toBe(5);
+    expect(projection.other.Saturn).toBeUndefined();
+    expect(result.log.lightGain).toBe(0);
   });
 
-  it("a finishing hit conducts full Damage and scores what each planet takes", () => {
+  it("a finishing hit scores only the struck planet, sparing its conjunction", () => {
     const { projection, result, turn } = compare(99, "Affliction", ({ enc }) => {
       enc.roster = ["Sun", "Saturn"];
       enc.sequence[enc.turnIndex] = "Sun";
@@ -135,15 +135,10 @@ describe("preview and outcome score the same beats", () => {
     expect(result.log.opponentCombust).toBe(true);
     expect(result.log.opponentDelta).toBe(1);
     expect(projection.other.Sun?.delta).toBe(1);
-    expect(projection.other.Saturn?.delta).toBe(24);
-    expect(scoreBeats("Mars", projection.beats, turn)).toBe(25);
-    expect(projection.beats.slice(-2)).toEqual([
-      { kind: "combust", side: "other", target: "Saturn" },
-      { kind: "combust", side: "other", target: "Sun" },
-    ]);
+    expect(projection.other.Saturn).toBeUndefined();
+    expect(scoreBeats("Mars", projection.beats, turn)).toBe(1);
     expect(scoreBeats("Saturn", projection.beats, turn)).toBe(
-      getEffectiveStatsFromPlacement(turn.other.planets.Sun).resolve +
-      getEffectiveStatsFromPlacement(turn.other.planets.Saturn).resolve,
+      getEffectiveStatsFromPlacement(turn.other.planets.Sun).resolve,
     );
   });
 

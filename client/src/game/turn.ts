@@ -53,7 +53,7 @@ export function resolveExchange(input: ExchangeInput) {
   const incoming = resolveAction(
     opponentToPlayer, opponentValence, playerState, playerChart, playerPlanet, player.resolve, "self", roster,
   );
-  // The Other acts first. A planet taken to zero still conducts the hit but cannot reply.
+  // The Other acts first. A planet taken to zero cannot reply.
   const outgoing = resolveAction(
     incoming.combust ? 0 : playerToOpponent, playerValence,
     opponentState, opponentChart, opponentPlanet, opponent.resolve, "other", roster,
@@ -205,9 +205,9 @@ function resolveAction(
   roster: PlanetName[],
 ) {
   const delta = applyEffect(side[active], valence, amount, resolve);
-  // Each aspect carries its share of the original amount, even on a finishing hit.
-  const propagation = propagate(side, chart, active, valence, amount, sideTag, roster);
-  return { delta, combust: side[active].tension >= resolve, propagation };
+  const combust = side[active].tension >= resolve;
+  const propagation = combust ? [] : propagate(side, chart, active, valence, amount, sideTag, roster);
+  return { delta, combust, propagation };
 }
 
 /** Tension is bounded on both sides (MECHANICS §8, §10): testimony clamps

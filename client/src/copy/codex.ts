@@ -127,7 +127,7 @@ export const CODEX: CodexGroup[] = [
         paragraphs: [
           "Two planets in one sign are conjunct. The tradition did not count this as an aspect: the planets do not behold each other across distance, they share a place. It called this co-presence — a fusion of their meanings, and the most powerful configuration of all.",
         ],
-        inPlay: "What lands on one conjunct planet reaches the other in full, even if the first goes dark. One hit can take both to zero Health.",
+        inPlay: "What lands on one conjunct planet reaches the other in full. If the hit brings the first planet to zero Health, it stops there.",
         see: ["aspect"],
       },
       {
