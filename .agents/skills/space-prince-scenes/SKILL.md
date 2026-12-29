@@ -80,6 +80,23 @@ Choose details that could belong to many centuries.
 Read aloud to the pause before the choices.
 Listen for the word you want to leave in the air.
 
+## Choose variants together
+
+Choose the situations for a house and sign together before filling out the actions.
+If authors work separately, bring their openings together here.
+Include the scenes already in the game.
+
+Ask a fresh reader which two openings feel most alike and why.
+A storm on a ship and a shark on a raft might both be “the one where my child turns the bed into a boat.”
+Then put the setting aside and describe what each person wants.
+Cutting a hole in the ice for a swimmer and catching a partner on the trapeze can lead to the same request after years of doing it.
+“My turn.”
+
+Listen for openings that give away their surprise in the same rhythm.
+Try letting the sign shape a different part of each situation.
+A taste for comfort might explain why someone is still in bed or why they walked all that way to find the softest wool.
+Keep a shared setting if the discoveries and decisions differ enough to make a return worthwhile.
+
 ## Read the opening cold
 
 Give the reader the opening alone.
@@ -99,10 +116,23 @@ Distinguish what readers enjoy imagining from what they have to invent to follow
 If your sister is reading your old letters to your father, a reader might wonder what you told him about her.
 Let the player ask for the letters back without deciding what’s in them.
 
+When a reader pauses, find out whether they lost track of the scene or started playing.
+Try changing just the words they stumbled over.
+Ask what became clearer and what the reader stopped imagining.
+
+> You and your lover float on your backs in the shallows, making islands of your knees.
+> A tiny boat sets out from theirs.
+
+Try “From theirs they launch a tiny boat of folded leaves.”
+Two readers found that more believable.
+Both missed the boat setting out on its own.
+
 Notice any job, custom or obligation the reader had to invent to make the circumstances plausible.
 A reader can picture a sister prompting an actor for thirty years and still wonder why she spent her career doing it.
-An unusual gesture can make perfect sense.
-Two people walking each other home three times need only want the evening to last.
+Try playing a repeated gesture through twice.
+Two people can walk each other home three times just to make the evening last.
+If a dog brings your missing brother’s shoe to your bed every night, who puts it back each morning?
+If the answer interests you, it might be the scene.
 Keep uncertainty about feelings when the physical action and the circumstances make sense.
 If the people seem arranged to make the choices work, change the premise.
 If a relationship, time or place is missing, try a few words that do several jobs.
@@ -152,6 +182,20 @@ For a wonder, follow the person who made it matter.
 If your date paints you with wings, what becomes of the date when you fly away?
 
 Let the action suggest the size of a sacrifice, who benefits, and whether they get relief now or learn something for later.
+What else were you counting on doing with what you give up?
+
+> Halfway across the desert, you go to wake your friend.
+> They’re dreaming of the sea, and you feel a wave break across your toes.
+>
+> Lie down beside them and let the cool hours slip away.
+
+Try dropping “Halfway across the desert.”
+Two readers were happy to lose a pleasant morning for another wave.
+With the desert, both worried about walking in the heat and still wanted to stay.
+The same hours have two uses.
+Before making a costly action longer or harder, try giving the player a reason to need what it costs.
+Keep the action fixed and ask fresh readers of each opening what they would miss and why they might do it anyway.
+
 Give even a response that leaves the chart unchanged a gesture of its own.
 The screen supplies Leave only when the visit offers no responses.
 Keep numbers and eligibility in the interface.
@@ -293,6 +337,13 @@ Check whether a lesson from one scene helps a scene with a different mood.
 Vary mood, relationships, setting, who acts first and what the player gets to discover.
 Read across a house and down a sign for repeated situations, sentence rhythms, gestures and details that add up to one historical period.
 If two variants invite the same response for the same reason, change the situation in one.
+
+Read the same offer across a house, with each opening.
+Ask a fresh reader what they can predict before they see the next action.
+After enough nights spent keeping watch, “till dawn” can start to sound cheap.
+Even the choice that costs nothing can become a habit if the Prince always asks a clever question.
+Keep the lines people would miss.
+For the rest, go back to what the Prince was about to do when the scene began.
 
 Track readings for every opening, each ordinary action and Joy, each closest pair and each comparison with existing work.
 Count a line as reviewed only after its current wording has had the relevant readings.
