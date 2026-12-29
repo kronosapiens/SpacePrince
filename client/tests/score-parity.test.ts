@@ -163,6 +163,7 @@ describe("preview and outcome score the same beats", () => {
     // still count.
     const { projection, result, turn, ruler } = compare(42, "Affliction", ({ run, enc, playerPlanet }) => {
       enc.opponentChart.ascendantSign = "Leo";
+      enc.sequence[enc.turnIndex] = "Moon";
       enc.opponentActions[enc.turnIndex] = "Affliction";
       const chart = createStubPrince({ seed: 7 }).chart;
       for (const p of enc.roster) {

@@ -136,10 +136,11 @@ describe("Run loop integration", () => {
         const { base, buffs } = placement;
         expect(base.resolve).toBe(baseHealth[planet]);
         const stats = getEffectiveStatsFromPlacement(placement);
+        const fortune = placement.fortunate ? 12 : 0;
         expect(stats).toEqual({
           resolve: base.resolve + buffs.resolve + health,
-          testimony: base.testimony + buffs.testimony + healing,
-          affliction: base.affliction + buffs.affliction + damage,
+          testimony: base.testimony + buffs.testimony + healing + fortune,
+          affliction: base.affliction + buffs.affliction + damage + fortune,
           luck: base.luck + buffs.luck,
         });
         expect(opponentState[planet].tension).toBe(stats.resolve / 2);
@@ -232,6 +233,18 @@ describe("Shared run transitions", () => {
     expect(enter(run, nodeId, 1).map.rolledNodes[nodeId]).toEqual({ kind: "narrative", house: houses[1] });
   });
 
+  it("rolls Fortune independently for the Other's fielded planets before choosing the opening move", () => {
+    const entered = enterNode({
+      run, chart: prince.chart, nodeId: nodeOf("relational"), lifetimeRelationalEncounterCount: 2, encounterIdSeed: 40,
+    });
+    const enc = entered.encounter as RelationalEncounter;
+    expect(enc.fortunate).toEqual([]);
+    expect(PLANETS.filter((p) => enc.opponentChart.planets[p].fortunate)).toEqual(["Mercury"]);
+    // Venus keeps the better healer. Mercury draws first and Fortune lifts its Healing to a tie at 48.
+    expect(encounterRuler(enc)).toBe("Venus");
+    expect(enc.sequence[0]).toBe("Mercury");
+  });
+
   it("rolls Fortune on relational entry for lit, unlocked player planets with their current stats", () => {
     const chart = prince.chart;
     const base = PLANETS.map((p) => chart.planets[p].base.luck);
@@ -314,6 +327,7 @@ describe("Shared run transitions", () => {
     encounter.opponentActions[0] = "Affliction";
     encounter.opponentChart.planets.Moon.base.affliction = 12;
     encounter.opponentChart.planets.Moon.buffs.affliction = 0;
+    delete encounter.opponentChart.planets.Moon.fortunate;
     let light = 0;
     for (let turn = 0; turn < 2; turn++) {
       const result = resolveTurn(current, chart, "Mercury", "Testimony", () => 0)!;

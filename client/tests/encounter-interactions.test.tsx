@@ -101,15 +101,17 @@ describe("encounter interactions", () => {
   it("marks fortunate planets before selection and distinguishes the temporary bonus from run gains", () => {
     const { prince, run, encounter, render } = setup();
     encounter.fortunate = ["Moon"];
+    encounter.opponentChart.planets.Mars.fortunate = "relational";
     run.gains.Moon.testimony = 24;
     render();
     const { testimony: healing, affliction: damage, resolve, luck } = getEffectiveStats(prince.chart, "Moon");
     const mark = get(moon).closest('[role="button"]')!;
     expect(mark.getAttribute("aria-description")).toBe("Fortune · +12 Healing +12 Damage");
-    expect(container.querySelectorAll("g[aria-description]")).toHaveLength(1);
+    expect(get('[data-guide="chart-self"]').querySelectorAll("g[aria-description]")).toHaveLength(1);
     click(moon);
     const fortune = get('.ps-stats [title="Fortune"] svg').getAttribute("stroke");
     expect(get(moon).getAttribute("stroke")).toBe(fortune);
+    expect(get('[data-guide="planet-other-mars"]').getAttribute("stroke")).toBe(fortune);
     expect(mark.querySelector("text")?.getAttribute("fill")).toBe(fortune);
     expect(mark.querySelector("text")?.hasAttribute("stroke")).toBe(false);
     expect(get("#v2-halo-Fortune stop").getAttribute("stop-color")).toBe(fortune);

@@ -15,6 +15,8 @@ function setup(opponentSeed = 99) {
     opponentSeed,
     lifetimeRelationalEncounterCount: prince.numRelationalEncounters,
   });
+  // A full Mars can withstand this Moon's Damage.
+  enc.sequence[0] = "Moon";
   const r: Run = { ...run, encounter: enc };
   return { prince, run: r };
 }

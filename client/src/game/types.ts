@@ -34,7 +34,7 @@ export interface PlanetPlacement {
   buffs: PlanetBaseStats;
   /** The player's run gains or the Other's map bonuses. Natal charts omit these. */
   gains?: PlanetStats;
-  /** Derived from the current encounter on the player's chart. */
+  /** Fortune for this encounter, on either chart. */
   fortunate?: "relational";
 }
 
@@ -100,6 +100,7 @@ export type SideState = Record<PlanetName, PlanetState>;
 export interface RelationalEncounter {
   kind: "relational";
   id: string;
+  /** The player's rolls. The Other's rolls live on its encounter-specific chart. */
   fortunate?: PlanetName[];
   opponentChart: Chart;
   opponentState: SideState;
