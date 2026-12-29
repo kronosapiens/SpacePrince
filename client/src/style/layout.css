@@ -556,6 +556,7 @@ button.invite-text:focus-visible {
 }
 .turn-dots {
   display: block;
+  margin-bottom: var(--light-stack-gap);
   width: calc(var(--turns) * (2 * var(--turn-dot-radius) + var(--turn-dot-gap)));
   height: calc(2 * var(--turn-dot-radius));
   overflow: visible;

@@ -7,8 +7,8 @@ export const closeCardLabel = (title: string) => `Close ${title.toLowerCase()}`;
 
 export const TITLE = {
   begin: "Begin",
-  tagline: "An astrological roguelike.",
-  desktopNote: "Best played on a desktop.",
+  tagline: "An astrological roguelike",
+  desktopNote: "Best played on a desktop",
 };
 
 export const SETTINGS = {
