@@ -7,7 +7,7 @@ The [September 29 revision](https://github.com/kronosapiens/SpacePrince/commit/c
 
 Under the [current house rules](../../mechanics/encounters.md), a visit draws up to two responses and may add a Joy response.
 Some visits offer no free exit.
-There are [144 scenes](../../mechanics/encounters.md#7-scene-identity-and-selection), one per house and sign.
+There are [432 scenes](../../mechanics/encounters.md#7-scene-identity-and-selection), three per house and sign.
 [Fortune](../../mechanics/mechanics.md#113-fortune) replaced Necessity, and planets now roll it only in relational encounters.
 The estimates of repetition describe the old catalogue.
 The survey compared event designs without testing player preferences.

@@ -1,7 +1,7 @@
 import type { HouseScenes } from "./shared";
 
 export const HOUSE_03_SCENES: HouseScenes = {
-  Aries: {
+  Aries: [{
     text: "It’s your neighbor’s first game of hide-and-seek. He counts to ten so fast you’re still standing in front of him when he opens his eyes.",
     lines: {
       A: "Declare him the winner.",
@@ -12,8 +12,30 @@ export const HOUSE_03_SCENES: HouseScenes = {
       F: "Show him how to flush everyone out with a roar.",
       joy: "Cover each other’s eyes and count to ten together.",
     },
-  },
-  Taurus: {
+  }, {
+    text: "Your cousin gets to start the race this year. By the time she gets to “Go” three runners are halfway round the pond.",
+    lines: {
+      A: "Send her off for a swim and start the race yourself.",
+      B: "Pat her back till she’s got her breath again.",
+      C: "Call the runners back for a dip.",
+      D: "Practice stretching “Ready” out as far as it’ll go.",
+      E: "Teach her how to talk a sore loser round.",
+      F: "Show her how to crack two stones together like thunder.",
+      joy: "Let her start a race between your two feet.",
+    },
+  }, {
+    text: "You’ve barely got a foot in the stirrup when your new pony bolts for home. Over the fence your neighbor calls, “Want to know what I say to mine?”",
+    lines: {
+      A: "Kick off your boots and lie down in the hay.",
+      B: "Have your neighbor rub the stitch out of your side.",
+      C: "Turn both ponies loose in the clover.",
+      D: "Ask how to stay in the saddle at a gallop.",
+      E: "Learn the little murmur that slows a pony to a walk.",
+      F: "Try the sharp cry that sends one flying.",
+      joy: "Ask your neighbor to say it into your ear first.",
+    },
+  }],
+  Taurus: [{
     text: "Your grandfather taps the ceiling below your kitchen with a broom when the cocoa’s ready. Today your son taps back with a spoon.",
     lines: {
       A: "Run downstairs for a mug of your own.",
@@ -24,8 +46,30 @@ export const HOUSE_03_SCENES: HouseScenes = {
       F: "Show him how to rattle the dishes downstairs.",
       joy: "Play a duet on the pots and pans for Grandpa.",
     },
-  },
-  Gemini: {
+  }, {
+    text: "For years you’ve woken up to the smell of bread from next door. Today you go over in your nightshirt to find out how it’s done.",
+    lines: {
+      A: "Go back to bed with a hot loaf.",
+      B: "Let the baker warm your hands in a lump of dough.",
+      C: "Break a loaf together on the step.",
+      D: "Copy the slow push and fold that saves your wrists.",
+      E: "Learn to tuck the dough in snugly under a cloth.",
+      F: "Ask how to split a hard crust with one blow.",
+      joy: "Trade the trick of sleeping late for the trick of rising.",
+    },
+  }, {
+    text: "Your niece is learning to purr with her cheek against your old cat. Each time she stops for breath he waits for her to start again.",
+    lines: {
+      A: "Let him purr you to sleep.",
+      B: "Guide her hand to the spot that makes him close his eyes.",
+      C: "Pull a blanket over the pair of them.",
+      D: "Hum a long low note for her to match.",
+      E: "Teach her to smooth his fur with the back of a hand.",
+      F: "Teach her a hiss that’ll clear the room.",
+      joy: "Put an ear to her back and listen for the cat.",
+    },
+  }],
+  Gemini: [{
     text: "On the walk home your little sister learns to whistle through her teeth. “Now teach me one that means something,” she says.",
     lines: {
       A: "Whistle for a rest.",
@@ -36,8 +80,30 @@ export const HOUSE_03_SCENES: HouseScenes = {
       F: "Teach her the one that scatters the crows.",
       joy: "Whistle half your mother’s tune and let her finish it.",
     },
-  },
-  Cancer: {
+  }, {
+    text: "Your neighbors on either side speak different languages. Over the garden wall one asks you what the other means by leaving a pair of shoes full of flowers.",
+    lines: {
+      A: "Tell her it’s a compliment.",
+      B: "Help her pick out a flower to send back.",
+      C: "Invite them both over to put their feet up.",
+      D: "Rehearse the long greeting with her in one breath.",
+      E: "Teach her how to ask the gardener in for tea.",
+      F: "Teach her the word for trespassing.",
+      joy: "Ask them both what you’re supposed to do with your shoes.",
+    },
+  }, {
+    text: "Your twin gets back from a walk to find you telling the children how you fought off a bear. “Was that before or after we ran away?”",
+    lines: {
+      A: "Hand over the story and lie back in the grass.",
+      B: "Let your twin take a frightened child on their lap.",
+      C: "Act out your narrow escape and collapse together.",
+      D: "Learn how your twin keeps a story going all afternoon.",
+      E: "Show your twin how to make a bear sound cuddly.",
+      F: "Get a lesson in growling from the one who heard it best.",
+      joy: "Ask what the bear is telling its children.",
+    },
+  }],
+  Cancer: [{
     text: "Your aunts sit an arm’s length apart but have spoken only through your little cousin for a month. She’s begun making up the answers.",
     lines: {
       A: "Take over so your cousin can go play.",
@@ -48,8 +114,30 @@ export const HOUSE_03_SCENES: HouseScenes = {
       F: "Let her practice “Tell her yourself” on you.",
       joy: "Ask her what she’d like to say for herself.",
     },
-  },
-  Leo: {
+  }, {
+    text: "When you were small your aunt drew letters on your back till you fell asleep. Tonight she’s wide awake and it’s your turn to spell.",
+    lines: {
+      A: "Write “Sleep” until she does.",
+      B: "Let her guide your hand over a sore shoulder.",
+      C: "Curl up back to back.",
+      D: "Ask how she kept it up for hours.",
+      E: "Learn which little circles ease the knots in her neck.",
+      F: "Teach her how to end a word with a tickle.",
+      joy: "Spell the name she used to call you.",
+    },
+  }, {
+    text: "Your brother is teaching his baby to say your name. So far she’s given you the same name as the dog.",
+    lines: {
+      A: "Take the baby for a walk so he can nap.",
+      B: "Let him show you how to settle her against your chest.",
+      C: "Lie in the sun with the dog.",
+      D: "Help her hold the first sound for a whole breath.",
+      E: "Teach her to call the dog over for a cuddle.",
+      F: "Teach her to bark.",
+      joy: "Come running with the dog when she calls.",
+    },
+  }],
+  Leo: [{
     text: "The children are putting on a play about you. The one playing you wants to know what to do if people laugh.",
     lines: {
       A: "Give your double a round of applause.",
@@ -60,8 +148,30 @@ export const HOUSE_03_SCENES: HouseScenes = {
       F: "Let them practice your most withering look.",
       joy: "Ask them to teach you how you walk.",
     },
-  },
-  Virgo: {
+  }, {
+    text: "You’re helping your best friend practice a wedding toast. They get as far as “My beautiful sister” before the tears start.",
+    lines: {
+      A: "Tell them that’s plenty.",
+      B: "Dab their eyes with the corner of your sleeve.",
+      C: "Drink to the happy couple in private.",
+      D: "Mark the places they can stop for breath.",
+      E: "Show them how to get a smile out of a room in tears.",
+      F: "Offer a lesson in making the groom blush.",
+      joy: "Tell them what you’d say about them in a toast.",
+    },
+  }, {
+    text: "Your neighbor’s little boy has learned to bow. Each time you clap for him he comes up with a slightly more dangerous trick.",
+    lines: {
+      A: "Set him on your shoulders for a victory lap.",
+      B: "Catch him and show him where it hurts on you.",
+      C: "Call a halt for lemonade on the steps together.",
+      D: "Let him copy your longest handstand.",
+      E: "Teach him to land as softly as a cat.",
+      F: "Show him how to bring the house down with a stomp.",
+      joy: "Bow to him and wait.",
+    },
+  }],
+  Virgo: [{
     text: "You’re showing your neighbor how to read tracks in the garden. Two small pairs of bare feet have been to visit her strawberries.",
     lines: {
       A: "Lie back in the grass and let her lead the search.",
@@ -72,8 +182,30 @@ export const HOUSE_03_SCENES: HouseScenes = {
       F: "Teach her to catch a thief by taking a shortcut.",
       joy: "Go barefoot together and add two more sets of tracks.",
     },
-  },
-  Libra: {
+  }, {
+    text: "Your dad is showing you how to tell a good peach by the smell. He puts a bruised one in your palm and shuts his eyes.",
+    lines: {
+      A: "Eat it down to the stone.",
+      B: "Hold it steady while he trims away the bruise for you.",
+      C: "Give him half.",
+      D: "Learn how to stack peaches so the bottom ones hold up.",
+      E: "Ask how to cradle one all the way home without a mark.",
+      F: "Have him show you where to press to split it in two.",
+      joy: "Shut your eyes and tell him where you were last summer.",
+    },
+  }, {
+    text: "You’re helping a friend practice writing with the other hand while their wrist heals. Their name comes out looking like a row of little birds.",
+    lines: {
+      A: "Read the next chapter to them while they rest.",
+      B: "Ease the pen out of their grip and rub their fingers.",
+      C: "Put the page aside and go out to listen to birds.",
+      D: "Show them how to rest an elbow for a long letter.",
+      E: "Guide their hand through a featherlight stroke.",
+      F: "Teach them to cross out a whole line with one slash.",
+      joy: "Try drawing a bird with your other hand.",
+    },
+  }],
+  Libra: [{
     text: "Halfway through another argument between your parents, your brother leans over. “How do you make them stop with just one eyebrow?”",
     lines: {
       A: "Raise it and enjoy the silence.",
@@ -84,8 +216,30 @@ export const HOUSE_03_SCENES: HouseScenes = {
       F: "Teach him to cut a sentence short with a look.",
       joy: "Practice in the mirror till neither of you can look serious.",
     },
-  },
-  Scorpio: {
+  }, {
+    text: "Your sisters ask you to judge their singing contest. The older one taught the younger one everything she knows, including how to appeal.",
+    lines: {
+      A: "Give yourself a long recess.",
+      B: "Whisper a kind word to the runner-up.",
+      C: "Award them both a day off from lessons.",
+      D: "Ask the winner to teach you to hold that last note.",
+      E: "Give the winner a lesson in gracious acceptance.",
+      F: "Get the younger one to teach you how to object.",
+      joy: "Ask for a duet.",
+    },
+  }, {
+    text: "You and your neighbor have been saying “After you” at the narrow gate for so long that the goats have all gone through.",
+    lines: {
+      A: "Sit down on the gatepost.",
+      B: "Take your neighbor’s arm and help them through.",
+      C: "Follow the goats out to pasture together.",
+      D: "Get a lesson in standing your ground politely.",
+      E: "Teach your neighbor the little bow that ends the debate.",
+      F: "Learn to say “Move” in the language of goats.",
+      joy: "Turn sideways and go through cheek to cheek.",
+    },
+  }],
+  Scorpio: [{
     text: "Your friend wants help answering a letter from an old love. On the table between you are eleven ways to say hello.",
     lines: {
       A: "Take the pen and send your friend out for a walk.",
@@ -96,8 +250,30 @@ export const HOUSE_03_SCENES: HouseScenes = {
       F: "Teach them how to say goodbye in one line.",
       joy: "Write each other the letters you wish you’d got.",
     },
-  },
-  Sagittarius: {
+  }, {
+    text: "You and your brother still write in the code you made up as children. Today you get a note from his daughter that says “I know.”",
+    lines: {
+      A: "Send back “Thank goodness.”",
+      B: "Help her write “I won’t tell” to her father.",
+      C: "Invite them both out for an afternoon of spying.",
+      D: "Practice whole pages with her till she can read at speed.",
+      E: "Teach her the sign for “Please come sit with me.”",
+      F: "Ask her to show you how she broke the code.",
+      joy: "Send her the first joke you ever wrote in it.",
+    },
+  }, {
+    text: "At supper your friend whispers that they’re in love with the guest beside you. A minute later you feel your friend’s bare toes stroking your ankle.",
+    lines: {
+      A: "Excuse yourself for a long breath of night air.",
+      B: "Give your friend’s hand a reassuring squeeze.",
+      C: "Slip out together for a laugh.",
+      D: "Ask how they kept a straight face through the soup.",
+      E: "Teach them a tap that means “You’re safe with me.”",
+      F: "Show them how to stop a wandering foot cold.",
+      joy: "Whisper “One seat to the left.”",
+    },
+  }],
+  Sagittarius: [{
     text: "Your cousin’s arrows can reach the next world. You know because the neighbors keep bringing them back.",
     lines: {
       A: "Take the bow out of your cousin’s tired hands.",
@@ -108,8 +284,30 @@ export const HOUSE_03_SCENES: HouseScenes = {
       F: "Ask them to teach you to shoot that far.",
       joy: "Work out a warning whistle with your cousin.",
     },
-  },
-  Capricorn: {
+  }, {
+    text: "At breakfast your guest teaches you a greeting from the other side of the sky. You’re halfway through it when the sun sets.",
+    lines: {
+      A: "Ask for the short way to say goodnight.",
+      B: "Wrap your guest in a quilt for the last verse.",
+      C: "Go out to greet the evening star together.",
+      D: "Learn where to breathe so you can last till dawn.",
+      E: "Ask which bit you say to someone who’s far from home.",
+      F: "Practice the part that wakes the mountains.",
+      joy: "Offer the whole thing back in a hug.",
+    },
+  }, {
+    text: "By the river you tell your nephew you once caught a fish as long as your arm. He measures you from fingertip to fingertip and asks how to catch one twice that size.",
+    lines: {
+      A: "Send him to ask the fish while you nap.",
+      B: "Untangle his line and set him up beside you.",
+      C: "Split your sandwich on the riverbank.",
+      D: "Show him how to brace his feet for a long pull.",
+      E: "Teach him to slip a hook out without tearing a lip.",
+      F: "Give him a lesson in setting the hook with a snap.",
+      joy: "Ask him to teach you how to measure a fish.",
+    },
+  }],
+  Capricorn: [{
     text: "Your oldest friend taught you to ski on this hill. Now he’s learning to walk again, and he wants to start here.",
     lines: {
       A: "Carry him to the top.",
@@ -120,8 +318,30 @@ export const HOUSE_03_SCENES: HouseScenes = {
       F: "Show him how to kick steps into the snow.",
       joy: "Trade places and follow his footprints for a while.",
     },
-  },
-  Aquarius: {
+  }, {
+    text: "On your hundredth walk up the hill with your grandfather he stops at the first bend. “You tell me the names of the trees this time.”",
+    lines: {
+      A: "Give him the shady seat under the first one.",
+      B: "Find him a walking stick and name the wood.",
+      C: "Stretch out together under the branches.",
+      D: "Ask how he keeps a hundred names in his head.",
+      E: "Learn which leaves take the sting out of a nettle burn.",
+      F: "Show him which twigs make the loudest crack.",
+      joy: "Tell him what you called each one before he taught you.",
+    },
+  }, {
+    text: "Your mother has sent you a birthday letter every year since you were born. Now she holds out a pencil and asks you to help her remember how to sign her name.",
+    lines: {
+      A: "Tell her you know who it’s from.",
+      B: "Warm her fingers between your palms.",
+      C: "Read a few old letters aloud together.",
+      D: "Help her find a grip she can hold to the end of a page.",
+      E: "Guide her hand through the soft loops of “love.”",
+      F: "Help her put that fierce slash under her name again.",
+      joy: "Ask her to draw you at the age you are now.",
+    },
+  }],
+  Aquarius: [{
     text: "The twins next door have been in bed all week. An empty basket slides down the line between their window and yours.",
     lines: {
       A: "Send up your favorite book for a long afternoon in bed.",
@@ -132,8 +352,30 @@ export const HOUSE_03_SCENES: HouseScenes = {
       F: "Show them how to turn the line into a slingshot.",
       joy: "Send up the first page of a story and a pencil.",
     },
-  },
-  Pisces: {
+  }, {
+    text: "The new kid on your street has found a way to talk through a length of hollow cane. They offer you the end with teeth marks.",
+    lines: {
+      A: "Order breakfast in bed.",
+      B: "Pad the end with your sleeve and pass it back.",
+      C: "Lie down in the grass and trade jokes.",
+      D: "Learn to hold a note till the cane hums in your hands.",
+      E: "Show them how to send a lullaby round a corner.",
+      F: "Learn the shriek that makes the neighbors jump.",
+      joy: "Listen to each other breathing.",
+    },
+  }, {
+    text: "No one at your cousin’s party can hear over the music. Across the floor a friend starts teaching you to talk with your hands.",
+    lines: {
+      A: "Mime going to bed and slip away.",
+      B: "Fan your friend with both hands till they smile.",
+      C: "Steal away for a quiet drink together.",
+      D: "Learn to tell a long story without dropping your arms.",
+      E: "Ask how to say “Want a hug?”",
+      F: "Try out a few insults.",
+      joy: "Put a hand in theirs and let them finish the sentence.",
+    },
+  }],
+  Pisces: [{
     text: "At the pond your friend tries out the first word you’ve taught them in the language of fish. “Water,” they tell a trout.",
     lines: {
       A: "Ask the trout where to find a cool place to swim.",
@@ -144,5 +386,27 @@ export const HOUSE_03_SCENES: HouseScenes = {
       F: "Teach them to say, “You swim like a stone.”",
       joy: "Put your ears underwater and listen for the reply.",
     },
-  },
+  }, {
+    text: "You wake your sister to tell her a dream before you forget it. She asks if you’ve still got the little blue boat she lent you in hers.",
+    lines: {
+      A: "Fall straight back to sleep to look for it.",
+      B: "Tuck her in and tell her the boat is safe.",
+      C: "Drift off together in search of land.",
+      D: "Ask her how to stay in a dream till morning.",
+      E: "Learn to steer a dream into quiet water.",
+      F: "Show her how to call up a storm.",
+      joy: "Trace the shape of the boat on each other’s palms.",
+    },
+  }, {
+    text: "The child next door is trying to sing along with the rain. A drop lands on the tip of your tongue just as they ask how the song goes.",
+    lines: {
+      A: "Open wide for a long drink.",
+      B: "Tilt your hat to keep the rain out of their eyes.",
+      C: "Splash barefoot through the puddles together.",
+      D: "Help them keep time through a long steady shower.",
+      E: "Teach them the patter that puts you to sleep.",
+      F: "Show them how to rattle the windows like thunder.",
+      joy: "Hold a hand out each and sing what lands there.",
+    },
+  }],
 };

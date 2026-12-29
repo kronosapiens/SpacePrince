@@ -11,7 +11,7 @@ import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { HOUSE_03_SCENES } from "@/data/narrative/house-03";
 import { houseVisit, type Choice } from "@/game/narrative";
 import { EXCHANGE } from "@/copy/interface";
-import { houseSign } from "@/game/chart";
+import { getScenario } from "@/data/narrative-scenarios";
 import type { Prince, Run, SignName } from "@/game/types";
 import { createStubPrince } from "./fixtures";
 import { playStrike, playUISound, setTheme } from "@/audio/engine";
@@ -194,8 +194,9 @@ describe("house exchanges", () => {
   }
 
   it("shows the opening and drawn responses for the natal house sign", () => {
-    const { prince, row } = visit(3);
-    const { text, lines } = HOUSE_03_SCENES[houseSign(prince.chart, 3)];
+    const { run, row } = visit(3);
+    if (run.encounter?.kind !== "narrative") throw new Error("Expected narrative encounter");
+    const { text, lines } = getScenario(run.encounter.scenarioId);
     expect(element('[data-guide="narrative-text"]').textContent).toBe(text);
     expect(element(`${row("B")} .option-text`).firstChild?.textContent).toBe(lines.B);
     expect(element(`${row("B")} .option-aside`).textContent).toBe("Up to +12 Health to a planet · +12 Healing to another");
@@ -208,7 +209,7 @@ describe("house exchanges", () => {
         <HousePreview />
       </MemoryRouter>,
     ));
-    expect(element('[data-guide="narrative-text"]').textContent).toBe(HOUSE_03_SCENES.Cancer.text);
+    expect(HOUSE_03_SCENES.Cancer.map((scene) => scene.text)).toContain(element('[data-guide="narrative-text"]').textContent);
     click('[data-guide="option-1"]');
     expect(element(".option.is-selected")).toBeTruthy();
     const sign = element('[aria-label="House sign"]') as HTMLSelectElement;
@@ -216,7 +217,7 @@ describe("house exchanges", () => {
       sign.value = "Aries";
       sign.dispatchEvent(new Event("change", { bubbles: true }));
     });
-    expect(element('[data-guide="narrative-text"]').textContent).toBe(HOUSE_03_SCENES.Aries.text);
+    expect(HOUSE_03_SCENES.Aries.map((scene) => scene.text)).toContain(element('[data-guide="narrative-text"]').textContent);
     expect(document.querySelector(".option.is-selected")).toBeNull();
   });
 

@@ -538,7 +538,7 @@ A new Prince starts with a fixed layout and encounter types.
 Choosing **Enter** commits travel before the arrival draw.
 
 - A narrative encounter draws uniformly from the twelve houses.
-  The sign on the house selects the scene and determines the house ruler.
+  The sign on the house determines its ruler and which three scenes can appear.
 - A relational encounter draws uniformly from the [unlocked planets](../mechanics/mechanics.md#111-planet-unlock-schedule) and finds an Other with that ruler.
   Later unlocks leave the colours of visited nodes unchanged.
 

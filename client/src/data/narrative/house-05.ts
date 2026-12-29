@@ -1,7 +1,7 @@
 import type { HouseScenes } from "./shared";
 
 export const HOUSE_05_SCENES: HouseScenes = {
-  Aries: {
+  Aries: [{
     text: "At the first clap of thunder your little cousin dives under the kitchen table. At the second, he bangs two pans together and waits.",
     lines: {
       A: "Crawl in beside him and hold a long low rumble.",
@@ -12,8 +12,30 @@ export const HOUSE_05_SCENES: HouseScenes = {
       F: "Chase the thunder off with a crash and a lullaby.",
       joy: "Take a pan each and wait for the lightning.",
     },
-  },
-  Taurus: {
+  }, {
+    text: "You wake to find a pillow laid across your chest. Under the covers your lover whispers, “Three, two…”",
+    lines: {
+      A: "Burrow deep under the blankets.",
+      B: "Kiss the toes poking out of the covers.",
+      C: "Let fly on two.",
+      D: "Roll them snugly into the quilt.",
+      E: "Pummel the mattress till feathers fly.",
+      F: "Knock them backward into a soft nest of pillows.",
+      joy: "Whisper “one” right up against their lips.",
+    },
+  }, {
+    text: "You take your nephew to see his first play. The curtain’s barely up when he runs onstage to help the princess fight the lion.",
+    lines: {
+      A: "Settle in for a good long fight.",
+      B: "Pat your knee and call your nephew back.",
+      C: "Hop up and roar from your seat.",
+      D: "Crouch on all fours and offer the princess a ride.",
+      E: "Challenge the lion to wrestle you till dawn.",
+      F: "Break up the fight with a flying tickle.",
+      joy: "Invite the lion to sit with you and watch.",
+    },
+  }],
+  Taurus: [{
     text: "Everyone is making wedding gifts out of soft red clay. The couple already have seventeen bowls.",
     lines: {
       A: "Plant your palms in clay for a pair of bookends.",
@@ -24,8 +46,30 @@ export const HOUSE_05_SCENES: HouseScenes = {
       F: "Make a pestle for crushing healing herbs.",
       joy: "Guide their hands around the eighteenth bowl.",
     },
-  },
-  Gemini: {
+  }, {
+    text: "At the baths your friend is sculpting your head out of soap bubbles. Your nose keeps sliding off.",
+    lines: {
+      A: "Sink in up to your chin and hold still.",
+      B: "Blow a soft beard over their knuckles.",
+      C: "Sneeze the nose across the room.",
+      D: "Cup a warm hand under the chin to steady it.",
+      E: "Blow a bubble big enough to burst over both tubs.",
+      F: "Pinch the nose back into shape.",
+      joy: "Scoop up a pair of matching mustaches.",
+    },
+  }, {
+    text: "At your picnic, someone passes you a warm roll with a bite already taken out of it. Through the hole you can see them wink.",
+    lines: {
+      A: "Lie back and see how long the roll stays warm.",
+      B: "Butter the edge they bit.",
+      C: "Bite a bigger window.",
+      D: "Make a soft little bed of crumbs for the ants.",
+      E: "Nibble a row of fierce teeth all the way around.",
+      F: "Bite off the hard crust and pass the soft part back.",
+      joy: "Thread a daisy through the hole and send it back.",
+    },
+  }],
+  Gemini: [{
     text: "You’re helping a friend write a love poem. Halfway through the second verse you recognize your own crooked tooth.",
     lines: {
       A: "Hold a smile while they get the description right.",
@@ -36,8 +80,30 @@ export const HOUSE_05_SCENES: HouseScenes = {
       F: "Cross out “crooked” and write “lovely.”",
       joy: "Begin your reply with their left ear.",
     },
-  },
-  Cancer: {
+  }, {
+    text: "You and your lover are acting out the night you met. You both remember being the one who opened the door.",
+    lines: {
+      A: "Lean on the door and make a long speech.",
+      B: "Give them the first smile.",
+      C: "Fling the door wide with your foot.",
+      D: "Hold the door for every guest you can remember.",
+      E: "Knock till the door jumps off its hinges.",
+      F: "Slam the door on the cold and pull them close.",
+      joy: "Meet in the doorway as two complete strangers.",
+    },
+  }, {
+    text: "Your friend has invented a game for long journeys. Every time you pass a cow you have to give it a name and a scandal.",
+    lines: {
+      A: "Stretch out in the grass for a long family history.",
+      B: "Pardon Buttercup over a cup of milk.",
+      C: "Accuse Daisy of eating the judge.",
+      D: "Spend the whole walk clearing a calf’s good name.",
+      E: "Make every cow part of one dreadful plot.",
+      F: "Tell how Daisy broke down a fence to free her calf.",
+      joy: "Ask the next cow what she’s heard about you two.",
+    },
+  }],
+  Cancer: [{
     text: "Your family is acting out the time the sea came in through the front door. You get to play the sea.",
     lines: {
       A: "Lie down and fill the room.",
@@ -48,8 +114,30 @@ export const HOUSE_05_SCENES: HouseScenes = {
       F: "Knock the chairs over and set them gently afloat.",
       joy: "Let the smallest child part you with one finger.",
     },
-  },
-  Leo: {
+  }, {
+    text: "When you were small you hid under the table at family parties to paint the guests’ shoes. A little hand reaches out for your ankle.",
+    lines: {
+      A: "Stretch your legs out for a full coat of paint.",
+      B: "Wiggle your toes to make the painter laugh.",
+      C: "Kick your bright new heels together.",
+      D: "Sit guard to keep the big feet still.",
+      E: "Drum out a dance that leaves prints down the street.",
+      F: "Stamp a flower over a scuff on someone’s shoe.",
+      joy: "Slip under the table and ask to borrow a brush.",
+    },
+  }, {
+    text: "You bring the old rocking horse down for your daughter. The first thing she does is check its mouth for the sugar you told her you used to feed it.",
+    lines: {
+      A: "Settle in the saddle for a long ride.",
+      B: "Feed it from your palm.",
+      C: "Make the horse spit out a tooth.",
+      D: "Rock it gently through a bout of bellyache.",
+      E: "Gallop all the way across a buckling bridge.",
+      F: "Pull the bad tooth and kiss its nose.",
+      joy: "Hide a lump of sugar under your tongue.",
+    },
+  }],
+  Leo: [{
     text: "The best dancer in town is teaching you a dance. She keeps the step you got wrong.",
     lines: {
       A: "Stay on one foot an extra beat.",
@@ -60,8 +148,30 @@ export const HOUSE_05_SCENES: HouseScenes = {
       F: "Catch her in the middle of a wild spin.",
       joy: "Get another step wrong on purpose.",
     },
-  },
-  Virgo: {
+  }, {
+    text: "You’ve been picked to play the sun in the children’s parade. The child playing the moon wants a turn at being adored.",
+    lines: {
+      A: "Bask in the cheers for a whole slow lap.",
+      B: "Share a ray with the moon.",
+      C: "Burst out from behind a cloud.",
+      D: "Walk in the moon’s shadow to keep it cool.",
+      E: "March so fiercely the street cracks from the heat.",
+      F: "Break through the crowd to lead a cheer for the moon.",
+      joy: "Arrange an eclipse.",
+    },
+  }, {
+    text: "Your date asks to paint you just as you are. When you look up from tying your shoe, they’ve given you wings.",
+    lines: {
+      A: "Stretch out on a cloud and hold the pose.",
+      B: "Tickle their nose with the tip of the brush.",
+      C: "Kick off your shoe and dive.",
+      D: "Spread your wings to shelter a whole village.",
+      E: "Beat up a gale that lasts all winter.",
+      F: "Swoop down to catch a falling star.",
+      joy: "Ask where they’d like to go.",
+    },
+  }],
+  Virgo: [{
     text: "A child has drawn a dragon on your sleeve in berry juice. As you thread a needle, it twitches its unfinished tail.",
     lines: {
       A: "Let it curl up in your lap.",
@@ -72,8 +182,30 @@ export const HOUSE_05_SCENES: HouseScenes = {
       F: "Let it bite the thread and lick your pricked finger.",
       joy: "Stitch a second dragon on the child’s sleeve.",
     },
-  },
-  Libra: {
+  }, {
+    text: "Your little sister is making a hospital for dolls. You’ve been asked to come in with a very small complaint.",
+    lines: {
+      A: "Take up a bed for a long case of the yawns.",
+      B: "Ask for a kiss on a freckle.",
+      C: "Announce a violent case of the hiccups.",
+      D: "Help her wrap you up from head to toe.",
+      E: "Stage a fit of sneezing that blows the roof off.",
+      F: "Let her cut away a hangnail with great ceremony.",
+      joy: "Bring in your shadow with the very same symptoms.",
+    },
+  }, {
+    text: "You and a friend are icing a cake for fun. After half an hour of getting the stripes just right, their elbow lands in the middle.",
+    lines: {
+      A: "Lick the spoon down to bare wood.",
+      B: "Wipe their elbow with a warm cloth.",
+      C: "Plant your fist beside the dent.",
+      D: "Line the hollow with a soft bed of cream.",
+      E: "Cut a deep ravine from one end to the other.",
+      F: "Slice a peach to fit the gap.",
+      joy: "Put your elbow in and ask them to dance.",
+    },
+  }],
+  Libra: [{
     text: "Your little cousin draws a line along the water’s edge. “I’ll give you the whole sea if I can have all the sand.”",
     lines: {
       A: "Float on your back and admire your half.",
@@ -84,8 +216,30 @@ export const HOUSE_05_SCENES: HouseScenes = {
       F: "Send a wave to carry a stranded crab home.",
       joy: "Shake hands where the line used to be.",
     },
-  },
-  Scorpio: {
+  }, {
+    text: "Your partner draws a circle on the ground for a wrestling match. You’re allowed a second try at any move that makes them laugh.",
+    lines: {
+      A: "Lie in the sun and refuse to budge.",
+      B: "Blow the dust off their cheek.",
+      C: "Pounce before they can stop grinning.",
+      D: "Practice lowering them gently to the ground.",
+      E: "Work on a throw that takes you clear across the ring.",
+      F: "Trip them into a hug.",
+      joy: "Claim another try at asking them out.",
+    },
+  }, {
+    text: "You and a friend each get half the wall to paint. Right on the border two noses have appeared, almost touching.",
+    lines: {
+      A: "Sit back to see how far the faces might stretch.",
+      B: "Dab a rosy blush on your side.",
+      C: "Flick a spot of paint from one nose to the other.",
+      D: "Paint a scarf long enough to keep both faces warm.",
+      E: "Give your face a sneeze that flattens a forest.",
+      F: "Paint a bee for one nose and a kiss for the sting.",
+      joy: "Touch noses in front of the painting.",
+    },
+  }],
+  Scorpio: [{
     text: "In the dark you take turns telling stories that make the others inch a little closer. Someone has already taken hold of your hand.",
     lines: {
       A: "Let the silence stretch.",
@@ -96,8 +250,30 @@ export const HOUSE_05_SCENES: HouseScenes = {
       F: "Tell of a bite that cures a fever.",
       joy: "Trace a story on their palm that’s just for them.",
     },
-  },
-  Sagittarius: {
+  }, {
+    text: "In a game of hide and seek you find your brother behind a curtain with the very person who’s supposed to be seeking you.",
+    lines: {
+      A: "Stretch out in the shadows for the long wait.",
+      B: "Smother a laugh in your sleeve.",
+      C: "Throw the curtain wide.",
+      D: "Stand watch to give them a little longer.",
+      E: "Count backward from a hundred in a mounting roar.",
+      F: "Bang on the wall to warn them you’re coming.",
+      joy: "Ask if either of them has seen your brother.",
+    },
+  }, {
+    text: "Your friend has painted a tiny eye on a pebble for you. Turn it over and the eye is closed.",
+    lines: {
+      A: "Lie down and try to stare it out.",
+      B: "Stroke the closed lid.",
+      C: "Wink so hard your nose wrinkles.",
+      D: "Build it a dark little bedroom in the bank.",
+      E: "Teach it a glare that can split a mountain.",
+      F: "Scare away the flies so it can sleep.",
+      joy: "Hold it up to see who your friend is watching.",
+    },
+  }],
+  Sagittarius: [{
     text: "The children are trying to reach the little moon over your garden. So far the highest anyone’s got is the top of the pear tree.",
     lines: {
       A: "Stretch out on a high branch.",
@@ -108,8 +284,30 @@ export const HOUSE_05_SCENES: HouseScenes = {
       F: "Rig a net to catch the children and bounce them back up.",
       joy: "Catch the moon in a bucket of water and pass it around.",
     },
-  },
-  Capricorn: {
+  }, {
+    text: "Your cousins have made a kite out of a sheet. There’s so much string left that one of them is writing a letter to the moon.",
+    lines: {
+      A: "Lie back and let the string run.",
+      B: "Send a soft goodnight up the line.",
+      C: "Give the moon a sharp tug.",
+      D: "Tie on a blanket for the cold half of the trip.",
+      E: "Get a running start and spear a thunderhead.",
+      F: "Split a stocking to make a tail that steadies the kite.",
+      joy: "Ask for a corner of the sky by return mail.",
+    },
+  }, {
+    text: "You ask a stranger for a dance. They take both your hands and call out for everyone in the square to do the same.",
+    lines: {
+      A: "Sway with your eyes closed till the music stops.",
+      B: "Rub some warmth into their fingers.",
+      C: "Kick off the dance with a whoop.",
+      D: "Keep the pace easy for the little legs.",
+      E: "Lead a charge through every street in town.",
+      F: "Spin a fallen dancer back onto their feet.",
+      joy: "Let the crowd turn till you find each other again.",
+    },
+  }],
+  Capricorn: [{
     text: "Your grandfather adds a verse to your birthday song every year. Your mother has learned to wait until the last verse to light the candles.",
     lines: {
       A: "Take a deep breath and join in for the whole song.",
@@ -120,8 +318,30 @@ export const HOUSE_05_SCENES: HouseScenes = {
       F: "Make your mother laugh by shouting the wrong age.",
       joy: "Sing him the verse you wrote about him.",
     },
-  },
-  Aquarius: {
+  }, {
+    text: "For twenty years you and your sister have tried to skip a stone across this pond. Her stone has just hit a duck on the far bank.",
+    lines: {
+      A: "Lie on your belly and count the ripples.",
+      B: "Call a soft apology across the water.",
+      C: "Whip a stone past her record.",
+      D: "Perfect a toss that barely ruffles the water.",
+      E: "Practice till you can cut a reed clean through.",
+      F: "Crack a handful of corn for the duck.",
+      joy: "Ask the duck to throw it back.",
+    },
+  }, {
+    text: "Your grandfather has spent all morning building a tower of cards. You’ve never seen it this tall, and he’s offering you the top floor.",
+    lines: {
+      A: "Settle your elbows and hold your breath.",
+      B: "Lay a roof over his favorite queen.",
+      C: "Toss a king straight onto the peak.",
+      D: "Brace each shaky floor on the way up.",
+      E: "Build a high diving board for a daredevil jack.",
+      F: "Flick out a crooked card and slip in a straight one.",
+      joy: "Pull up two chairs to admire the view from the top.",
+    },
+  }],
+  Aquarius: [{
     text: "Your sister knows you can’t bear being sung to. A song in her handwriting slips under the door.",
     lines: {
       A: "Lie flat on the floor and read every word.",
@@ -132,8 +352,30 @@ export const HOUSE_05_SCENES: HouseScenes = {
       F: "Throw the door open and belt out a thank-you.",
       joy: "Slide a second verse back under the door.",
     },
-  },
-  Pisces: {
+  }, {
+    text: "Your friend’s new rules let anyone who loses at marbles invent a new rule. You’ve just lost your last blue marble.",
+    lines: {
+      A: "Give yourself as long as you like between turns.",
+      B: "Give the loser a consolation hug.",
+      C: "Declare open season on the biggest marble.",
+      D: "Make a safe ring for the smallest marbles.",
+      E: "Demand a rematch against every marble in town.",
+      F: "Let anyone who hits a blue marble win one back.",
+      joy: "Let two losers team up and play with the moon.",
+    },
+  }, {
+    text: "Everyone at the party has come as someone else. Your youngest cousin has come as the party.",
+    lines: {
+      A: "Find a comfortable corner of the party.",
+      B: "Give the party a welcome hug.",
+      C: "Pop out of a cake.",
+      D: "Carry your sleepy cousin for the rest of the party.",
+      E: "Spin your cousin till the room goes round.",
+      F: "Chase off the yawns with an outrageous toast.",
+      joy: "Ask the party for directions to your cousin.",
+    },
+  }],
+  Pisces: [{
     text: "You draw a whale on the fogged window. A finger beside yours gives it a baby.",
     lines: {
       A: "Breathe on the glass to give them more ocean.",
@@ -144,5 +386,27 @@ export const HOUSE_05_SCENES: HouseScenes = {
       F: "Draw a wave that tosses the baby onto its mother’s back.",
       joy: "Follow the other finger down to the bottom of the sea.",
     },
-  },
+  }, {
+    text: "You’re drawing a map of a dream for a friend. They recognize the street and point to a house where they used to be a bird.",
+    lines: {
+      A: "Curl up on the roof for the summer.",
+      B: "Draw a dish of cool water on the sill.",
+      C: "Send a bolt of lightning down the chimney.",
+      D: "Add a tree with a deep nest for every room.",
+      E: "Cover the sky in hawks with wings a mile wide.",
+      F: "Break a window to let the little birds out.",
+      joy: "Draw yourself knocking at the door with your beak.",
+    },
+  }, {
+    text: "Your little cousin is playing a sad tune on a blade of grass. A single tear runs down the long face of the horse beside you.",
+    lines: {
+      A: "Stretch out in the hay for the rest of the concert.",
+      B: "Wipe the tear away with your sleeve.",
+      C: "Whinny in a much higher key.",
+      D: "Hum a steady harmony to soothe the horse.",
+      E: "Beat out a gallop till the hills shake.",
+      F: "Break into a jig to chase the blues away.",
+      joy: "Offer the horse your cousin’s instrument.",
+    },
+  }],
 };

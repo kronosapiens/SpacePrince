@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { getScenario } from "@/data/narrative-scenarios";
 import { spawn, spawnEnd } from "@/state/dev-spawn";
 import { isOver } from "@/game/run";
 import { loadPrince, savePrince } from "@/state/prince";
@@ -28,7 +29,9 @@ describe("development snapshots", () => {
 
   it("spawns the pinned house and sign without Fortune", () => {
     const run = spawn("narrative", { house: 6, sign: "Aries" }).runs.at(-1)!;
-    expect(run.encounter).toMatchObject({ kind: "narrative", house: 6, scenarioId: "house-06-aries" });
+    if (run.encounter?.kind !== "narrative") throw new Error("Expected narrative encounter");
+    expect(run.encounter.house).toBe(6);
+    expect(getScenario(run.encounter.scenarioId).sign).toBe("Aries");
     expect(run.encounter).not.toHaveProperty("fortunate");
   });
 

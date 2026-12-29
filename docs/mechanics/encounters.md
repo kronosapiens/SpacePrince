@@ -1,7 +1,7 @@
 # Space Prince — House Encounters
 
 Each [house](houses.md) has six ordinary offers, A through F.
-The [sign](../writing/scenes.md#the-sign) supplies the story.
+The [sign](../writing/scenes.md#the-sign) supplies three possible stories.
 The player chooses one response from the draw for this visit.
 
 ## 1. Choosing an exchange
@@ -148,7 +148,8 @@ A visit resolves once and leaves the planet unlock count unchanged.
 
 ## 7. Scene identity and selection
 
-The [catalogue](../../client/src/data/narrative-scenarios.ts) contains 144 scenes, one per house and sign.
-Each [house module](../../client/src/data/narrative/house-01.ts) supplies an opening and a line for each of A through F, plus Joy where applicable.
-The scene ID includes the house and sign, such as `house-07-capricorn`.
-A Prince returns to the same scene in that house, though the responses can vary by visit.
+The [catalogue](../../client/src/data/narrative-scenarios.ts) contains 432 scenes, three per house and sign.
+Each scene in a [house module](../../client/src/data/narrative/house-01.ts) supplies an opening and a line for each of A through F, plus Joy where applicable.
+On arrival the client picks one of the three scenes with equal probability, independently of the response draw.
+Repeat visits can show the same scene.
+The encounter stores the selected ID, such as `house-07-capricorn`, `house-07-capricorn-2` or `house-07-capricorn-3`, so reloading keeps the same text.

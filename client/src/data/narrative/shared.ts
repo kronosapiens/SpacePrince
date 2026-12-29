@@ -6,4 +6,4 @@ export interface SceneText {
   lines: Record<Response, string> & { joy?: string };
 }
 
-export type HouseScenes = Record<SignName, SceneText>;
+export type HouseScenes = Record<SignName, [SceneText, SceneText, SceneText]>;

@@ -72,7 +72,8 @@ Narrative {
 Relational and narrative resolution are deterministic.
 
 The prototype uses local seeds and records the house or the Other’s seed and ruler on the visited node.
-For a house, the [response draw](encounters.md#5-planets-in-the-house) uses the run seed, map seed and node ID.
+The client uses the entry seed to pick a [scene](encounters.md#7-scene-identity-and-selection) for the house and sign.
+The [response draw](encounters.md#5-planets-in-the-house) uses the run seed, map seed and node ID.
 The recorded house, chart and run state on arrival determine the eligible responses, weights and Joy.
 Reloading before commitment reproduces the choices.
 Any information derivable from public state remains available to the player.
@@ -84,7 +85,7 @@ The onchain design calls for a single source of randomness (VRF) with requests a
 - **Once per map rollover** — the next map's seed determines its layout and encounter types.
   The player's Health carries over unchanged.
 - **On arrival at a house** — draw the house.
-  Its sign and [scene](encounters.md#7-scene-identity-and-selection) follow from the Prince’s chart.
+  Its sign follows from the Prince’s chart.
   The contract needs to verify which responses were drawn for that visit.
 - **On arrival at a relational encounter** — draw the ruler, Other, opening move and player’s [Fortune rolls](mechanics.md#113-fortune).
   The encounter keeps the temporary bonuses separate from the run’s stat gains.
@@ -141,7 +142,7 @@ The packing of `Gains` remains open.
 Stamina can grow by twelve steps, Damage can fall below its starting value and [Joy](encounters.md#4-joy) can grant Fortune repeatedly.
 
 For a house, the contract validates the response, the ordered planet selection and any Light payment before applying the [effects](encounters.md#3-how-an-option-resolves) together.
-The prototype records the house and sign in `scenarioId` alongside the encounter ID and house number.
+The prototype records the chosen scene in `scenarioId` alongside the encounter ID and house number.
 The player’s selection is transient until commitment.
 The encounter then records `resolved` and whether the player chose `joy`, so reloading cannot apply the effects twice.
 

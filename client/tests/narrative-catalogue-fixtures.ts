@@ -4,7 +4,8 @@ import { getEffectiveStatsFromPlacement } from "@/game/relational";
 import { PLANETS, SIGNS } from "@/game/data";
 import type { NarrativeScenario } from "@/data/narrative-scenarios";
 import { houseVisit } from "@/game/narrative";
-import { beginRun, enterHouse } from "@/game/run";
+import { beginNarrativeEncounter } from "@/game/encounter";
+import { beginRun } from "@/game/run";
 import type { PlanetName, Prince, Run } from "@/game/types";
 import { unlockedPlanets } from "@/game/unlocks";
 import { createStubPrince } from "./fixtures";
@@ -49,7 +50,7 @@ export function stateFor(scene: NarrativeScenario, prince: Prince, condition: Sa
       : condition === "one lit" && i > 0 ? resolve
       : Math.min(resolve - 12, 6 + i * 6);
   }
-  return enterHouse(run, prince.chart, scene.house);
+  return { ...run, encounter: beginNarrativeEncounter({ run, house: scene.house, scenarioId: scene.scenarioId }) };
 }
 
 export function catalogueState(scene: NarrativeScenario, sample: Sample) {

@@ -86,7 +86,7 @@ Dev settings (`state/settings.ts`, key `sp:settings:v1`) are small and toggle-sh
 `useEnterNode` applies development overrides, samples a fresh entry seed, and commits the initialized encounter through `enterNode`.
 The map seed fixes the layout and encounter types.
 For relational encounters the entry seed selects the ruler, Other, opening move and the player's Fortune rolls.
-For houses it selects the house, whose natal sign determines the scene.
+For houses it selects the house and independently picks one of three scenes for its natal sign.
 The run seed, map seed and node ID reproduce the response draw from the Prince's state on arrival.
 The map records each visit so its color survives a reload or a new planet unlocking.
 The player carries current Health into each encounter and the Other starts at half of its maximum Health after map bonuses.
@@ -232,7 +232,7 @@ pnpm -s eval:balance --replay 2055682650:434033617:aggressive:0 --starting-encou
 
 ### Narrative catalogue review
 
-Inspect all 144 house scenes in nine fixed chart and resource states.
+Inspect all 432 house scenes in nine fixed chart and resource states.
 
 ```sh
 pnpm exec vite-node scripts/eval-narrative-catalogue.ts --menus-only
