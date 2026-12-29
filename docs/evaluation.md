@@ -102,18 +102,10 @@ All strategies release any remaining gains for Light at Crossing VII, including 
 That payout already counts toward final Light.
 The number of maps completed describes progress and carries no extra points.
 
-For each relational turn, subtract the Health restored from the Damage dealt across the Other's chart, after Health limits and aspect inversions.
-A positive difference is net Damage and a negative difference is net Healing.
-Only the magnitude in the ruler's favored direction earns Light.
-A turn cannot cost Light.
-
-- Mars rewards net Damage and Venus rewards net Healing.
-- Jupiter rewards the direction matching the Other's announced action and Mercury rewards the opposite direction.
-- The Moon and Sun reward either direction when the acting planet has the least or most Health respectively among the Prince's lit, fielded planets before the turn.
-  Ties qualify.
-- Saturn ignores the net change and pays maximum Health for each of the Other's planets that goes dark.
-
-See the [scoring reference](mechanics/mechanics.md#12-scoring-light) for a worked example.
+The evaluator adds the Light earned from each qualifying effect on the Other's chart after aspect inversions and Health limits.
+Damage and Healing count independently, so both can earn Light on the same turn under the Moon or Sun.
+Saturn pays the maximum Health of each opposing planet that goes dark.
+See the [ruler table and worked example](mechanics/mechanics.md#12-scoring-light).
 
 ## Reading the report
 

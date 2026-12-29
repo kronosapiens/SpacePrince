@@ -517,11 +517,6 @@ button.invite-text:focus-visible {
   display: flex;
   align-items: center;
 }
-.light-effects {
-  font: 500 var(--light-effects-size)/1 var(--serif);
-  font-variant-numeric: tabular-nums;
-  color: var(--mist);
-}
 .light-readout {
   display: flex;
   align-items: baseline;
