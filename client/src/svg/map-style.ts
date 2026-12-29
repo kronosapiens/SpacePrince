@@ -51,11 +51,9 @@ export const LOT_STYLE = {
 // 1440×900. `width` and `height` are in the card's own units, before the
 // scale; `gap` is map units from the disc's rim to the card's near edge, clear of
 // the ring the map guide draws round a node.
-// `height` is the pinned card's. It fixes the card's top,
-// so pinning grows the card downward.
 export const NODE_CARD = {
   scale: 0.88,
   width: 276,
   gap: 20,
-  height: 144,
+  height: 64,
 } as const;

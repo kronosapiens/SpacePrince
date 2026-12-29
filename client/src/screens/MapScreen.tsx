@@ -33,7 +33,6 @@ export function MapScreen() {
   const { guideOpen, setGuideOpen, cardWaiting, atCrossing } = useOutletContext<GameLayoutContext>();
   const { current: card, enqueueCard } = useInfoCards();
   const [crossing, setCrossing] = useState<Run | "arrive" | null>(null);
-  const [pinned, setPinned] = useState<string | null>(null);
   const runOver = !!prince && !!run && isOver(run, prince.chart, prince.numRelationalEncounters);
   const travelling = !runOver && !atCrossing && !cardWaiting;
   const openGuide = useCallback(() => setGuideOpen(true), [setGuideOpen]);
@@ -57,36 +56,6 @@ export function MapScreen() {
   useEffect(() => {
     if (princeRuler) setTheme(princeRuler, "map");
   }, [princeRuler]);
-
-  // Travel waits on the player: a reachable node's card can be pinned and entered.
-  const pinnedNodeId = travelling ? pinned : null;
-  const pinNode = useCallback((nodeId: string | null) => {
-    playUISound(nodeId ? "select" : "dismiss");
-    setPinned(nodeId);
-  }, []);
-
-  const handleNodeEnter = useCallback(
-    (nodeId: string) => {
-      if (!run || !prince || !travelling) return;
-      // The guide lasts until the screen changes; the map is this surface
-      // again on return, so travelling closes it.
-      setGuideOpen(false);
-      setPinned(null);
-      enterNode(nodeId);
-      playUISound("commit");
-    },
-    [run, prince, travelling, enterNode, setGuideOpen],
-  );
-
-  // Escape closes an open guide first, and leaves the pin as it stands.
-  useEffect(() => {
-    if (!pinnedNodeId || guideOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") pinNode(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [pinnedNodeId, guideOpen, pinNode]);
 
   // Marks earned since the last return share one card with any arriving star.
   useEffect(() => {
@@ -112,6 +81,11 @@ export function MapScreen() {
   }
 
   const mapIndex = Math.min(run.mapsCompleted, MAPS_PER_RUN - 1);
+  const handleNodeEnter = (nodeId: string) => {
+    setGuideOpen(false);
+    enterNode(nodeId);
+    playUISound("commit");
+  };
   const beginNew = () => {
     startRun();
     playUISound("commit");
@@ -124,20 +98,17 @@ export function MapScreen() {
         <MapGuide
           open={guideOpen}
           choosing={!cardWaiting}
-          pinned={pinnedNodeId}
           map={run.map}
           onOpen={openGuide}
           onClose={() => setGuideOpen(false)}
         />
       )}
-      <div className={`map-content ${motion}`} onClick={pinnedNodeId ? () => pinNode(null) : undefined}>
+      <div className={`map-content ${motion}`}>
         <div className="map-diagram-wrap">
           <MapDiagram
             map={run.map}
             chart={prince.chart}
-            pinnedNodeId={pinnedNodeId}
-            onSelectNode={travelling ? (nodeId) => pinNode(nodeId === pinnedNodeId ? null : nodeId) : undefined}
-            onEnterNode={handleNodeEnter}
+            onEnterNode={travelling ? handleNodeEnter : undefined}
           />
         </div>
         <div className="map-index">

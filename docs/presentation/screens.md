@@ -488,8 +488,8 @@ Unvisited encounters show dark lines on a Bone disc.
 
 - A twelve-pointed star marks a relational encounter.
   On arrival the fill takes the encounter ruler’s colour.
-- A coin marks a narrative encounter.
-  On arrival the fill takes the colour of the Prince’s house ruler (§4.5) and the house’s Roman numeral appears.
+- A six-petalled rosette marks a narrative encounter.
+  On arrival the coin takes the colour of the Prince’s house ruler (§4.5) and the circles expand around the house’s Roman numeral.
 
 Each node also has one of four **temporal states** relative to the player's current position.
 Together with content type, the state determines what's rendered:
@@ -499,7 +499,7 @@ Together with content type, the state determines what's rendered:
   There is exactly one current node per map.
 - **Eligible-next** — every node **one edge away** from current that the player hasn't already visited and isn't behind them in the topology.
   Includes forward-layer neighbors *and* same-layer (horizontal) siblings, so a "sidestep" along the current layer is allowed.
-  Hover, focus or a pin brings the node from 80% to full opacity.
+  Hover or keyboard focus brings the node from 80% to full opacity.
   The eligible set surfaces a soft pulse on entry (the map-node arrival motion, `client/src/style/motion.css`).
   Backtracking is still impossible — once visited, a node is locked out, so a sidestep is a one-way street.
 - **Traversed (past)** — nodes on the player's walk-path so far, excluding current.
@@ -507,20 +507,22 @@ Together with content type, the state determines what's rendered:
   What marks it as memory rather than action is stillness: no halo, no ring, no pulse.
 - **Distant** — every other node, shown at 60% opacity.
 
-Hover or keyboard focus highlights an eligible node and its incoming route, and opens a card beside the node.
-The card names the encounter type or The Crossing.
-It wears the planet panel's card and type, and opens to the left of a left-pillar or centre node and to the right of a right-pillar node.
-Activating the node pins the card, which gains an **Enter** button in the style of the panel's Damage and Heal.
-Activating the pinned node again, the background, or Escape unpins it; activating another eligible node moves the pin.
-While a card is pinned it stays where it is, and hover or focus elsewhere still highlights a node and its route.
-Enter commits node entry and opens the encounter directly unless the planetary chorus is enabled.
+Hover or keyboard focus highlights the incoming route and shows a preview beside the node.
+The preview names the encounter type or The Crossing.
+It uses the planet panel’s styling and appears to the left of a left-pillar or centre node and to the right of a right-pillar node.
+
+Click or tap an eligible node to travel immediately.
+With keyboard focus on the node, **Enter** or **Space** does the same.
+Travel closes the map guide if it is open.
+The Crossing opens directly, with **Continue** reserved for confirming trades (§4.1).
+The finished run’s map remains noninteractive.
+
+Encounters open directly unless the planetary chorus is enabled.
 The chorus draws independently from the passages for the Other’s chart ruler in a relational encounter or the Prince’s house ruler in a narrative encounter.
 Passages can repeat.
 The full passage is ready immediately, and the player can read for as long as they wish.
 Continue reveals the encounter and its first-time guide.
 Relational encounters show Fortune results, while houses show the responses drawn for the visit (§3.2).
-Travel goes through an open map guide, which ends with the map screen; while a card is pinned the guide turns to a page on that card.
-The finished run's map remains noninteractive, without invitations to travel.
 
 ### 4.2.1 Determinism
 
@@ -534,7 +536,7 @@ The [map seed](../mechanics/map.md#4-seeding) determines the graph and each node
 Ordinary nodes have a 36 in 60 chance of a relational encounter and a 24 in 60 chance of a house.
 A new Prince starts with a fixed layout and encounter types.
 
-Choosing **Enter** commits travel before the arrival draw.
+Activating an encounter node commits travel before the arrival draw.
 
 - A narrative encounter draws uniformly from the twelve houses.
   The sign on the house selects the scene and determines the house ruler.

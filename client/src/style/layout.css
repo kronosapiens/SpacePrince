@@ -609,31 +609,14 @@ button.invite-text:focus-visible {
   .map-content { height: auto; }
   .map-diagram-wrap { flex: none; height: min(600px, 75svh); min-height: 0; }
 }
-/* The card beside a reachable node (MapNodeCard): the planet panel's card and
-   action button (`.ps-*`, below) around its own lines. The box it sits
-   in reserves the pinned height and takes no pointer, and the card takes one
-   only once pinned, so a card under the pointer never hides the map from it. */
-.map-node-fo { overflow: visible; pointer-events: none; }
-/* The top node's card is taller than the room above its node and rises past
-   the map's edge into the page's margin, so the map does not clip. */
+/* A reachable node's preview can extend past the sides of the map. */
 .map-svg { overflow: visible; }
-/* Over `.ps-card`'s full height: this card is as tall as its lines. */
-.ps-card.map-node-card { height: auto; }
-.map-node-card.is-pinned { pointer-events: auto; }
-/* Sentence case, as the panel sets its other labels: in the panel's capitals
-   the kind of encounter overruns the card. */
-.map-node-kind {
+.ps-title.map-node-card {
+  display: grid;
+  place-items: center;
   font-size: 22px;
   letter-spacing: 0.02em;
   white-space: nowrap;
-}
-/* The panel fills an action while its effect is previewed; this button has
-   nothing to preview, so the pointer or focus fills it. */
-.map-node-card .ps-action:is(:hover, :focus-visible) {
-  background: var(--vc);
-  color: var(--void);
-  filter: drop-shadow(0 0 8px var(--vc));
-  transform: none;
 }
 
 /* ── Relational ────────────────────────────────────────────────────────────── */

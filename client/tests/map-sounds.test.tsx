@@ -86,7 +86,7 @@ describe("map feedback", () => {
       expect(marks.getAttribute("stroke")).toBe(NEUTRAL.void);
       expect(marks.getAttribute("fill")).toBe("none");
     }
-    act(() => root.render(<MapDiagram map={map} chart={chart} onSelectNode={vi.fn()} />));
+    act(() => root.render(<MapDiagram map={map} chart={chart} onEnterNode={vi.fn()} />));
     for (const [selector, kind] of [[left, "narrative"], [right, "relational"]] as const) {
       expectCoin(selector, NEUTRAL.bone);
       const control = get(selector).closest('[role="button"]')!;
@@ -118,63 +118,27 @@ describe("map feedback", () => {
     if (version === "legacy") map.rolledNodes[TERMINAL_NODE_ID] = { kind: "narrative", house: 4 };
     else delete map.rolledNodes[TERMINAL_NODE_ID];
     const onEnterNode = vi.fn();
-    const render = (pinnedNodeId: string | null) => root.render(
-      <MapDiagram map={map} chart={chart} pinnedNodeId={pinnedNodeId}
-        onSelectNode={render} onEnterNode={onEnterNode} />
-    );
-    act(() => render(null));
+    act(() => root.render(<MapDiagram map={map} chart={chart} onEnterNode={onEnterNode} />));
     const node = '[role="button"][aria-label="The Crossing"]';
     expect(get(`[data-guide="node-${TERMINAL_NODE_ID}"]`).getAttribute("stroke")).toBe(NEUTRAL.gold);
     act(() => get(node).dispatchEvent(new FocusEvent("focusin", { bubbles: true })));
     expect(get(".map-node-card").textContent).toBe("The Crossing");
-    press(node, "Enter");
-    expect(get(node).getAttribute("aria-pressed")).toBe("true");
     expect(onEnterNode).not.toHaveBeenCalled();
-    click(".map-node-card .ps-action");
+    press(node, "Enter");
     expect(onEnterNode).toHaveBeenCalledWith(TERMINAL_NODE_ID);
   });
 
-  it.each(["Enter", " "])("pins a node's card on the first %j activation, ignoring key repeat, and travels from its button", (key) => {
-    const { prince, map, node, next } = setup();
+  it.each(["Enter", " "])("enters a node on the first %j activation and ignores key repeat", (key) => {
+    const { prince, node, next } = setup();
     act(() => root.render(<GameTest path="/play" />));
     press(node, key, true);
     expect(cues()).toEqual([]);
-    expect(container.querySelector(".map-node-card")).toBeNull();
+    expect(loadPrince()).toEqual(prince);
     press(node, key);
-    expect(cues()).toEqual(["select"]);
-    expect(loadPrince()).toEqual(prince);
-    expect(get(node).closest('[role="button"]')!.getAttribute("aria-pressed")).toBe("true");
-    const content = map.rolledNodes[next]!;
-    expect(get(".map-node-card").textContent).toBe(MAP_COPY.kind[content.kind] + MAP_COPY.enter);
-    click(".map-node-card .ps-action");
-    expect(cues()).toEqual(["select", "commit"]);
-    expect(loadPrince()!.runs[0]!.map.currentNodeId).toBe(next);
-    expect(loadPrince()!.runs[0]!.encounter).not.toBeNull();
-  });
-
-  it("unpins a card from its node, the background and Escape, and moves the pin to another node", () => {
-    const { prince, map } = setup();
-    map.graph = buildMapGraph(42, { forced: [2, 1, 1, 1, 1] });
-    map.rolledNodes["2L"] = map.rolledNodes["2R"] = { kind: "narrative" };
-    savePrince(prince);
-    act(() => root.render(<GameTest path="/play" />));
-    const left = '[data-guide="node-2L"]';
-    const pressed = (node: string) => get(node).closest('[role="button"]')!.getAttribute("aria-pressed");
-    click(left);
-    expect(container.querySelector(".map-node-card .ps-action")).not.toBeNull();
-    click(left);
-    expect(container.querySelector(".map-node-card")).toBeNull();
-    click(left);
-    click('[data-guide="node-2R"]');
-    expect([pressed(left), pressed('[data-guide="node-2R"]')]).toEqual(["false", "true"]);
-    click(".map-content");
-    expect(container.querySelector(".map-node-card")).toBeNull();
-    click(left);
-    expect(container.querySelector(".map-node-card")).not.toBeNull();
-    act(() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })));
-    expect(container.querySelector(".map-node-card")).toBeNull();
-    expect(cues()).toEqual(["select", "dismiss", "select", "select", "dismiss", "select", "dismiss"]);
-    expect(loadPrince()).toEqual(prince);
+    expect(cues()).toEqual(["commit"]);
+    const run = loadPrince()!.runs[0]!;
+    expect(run.map.currentNodeId).toBe(next);
+    expect(run.encounter).not.toBeNull();
   });
 
   it("does not reopen the first map guide after a narrative-only encounter", () => {
@@ -199,16 +163,15 @@ describe("map feedback", () => {
     map.graph = buildMapGraph(42, { forced: [2, 1, 1, 1, 1] });
     map.rolledNodes["2L"] = { kind: "narrative" };
     const node = '[data-guide="node-2L"]';
-    const onSelectNode = vi.fn();
-    act(() => root.render(<MapDiagram map={map} chart={chart} onSelectNode={onSelectNode} />));
+    const onEnterNode = vi.fn();
+    act(() => root.render(<MapDiagram map={map} chart={chart} onEnterNode={onEnterNode} />));
     const control = get(node).closest('[role="button"]')!;
     const previewedRoute = () => container.querySelector('line[stroke-opacity="0.8"]');
     const ring = () => control.querySelector('.invite-ring')!;
     expect(previewedRoute()).toBeNull();
     act(() => control.dispatchEvent(new MouseEvent("mouseover", { bubbles: true })));
     expect(previewedRoute()).not.toBeNull();
-    // A card under the pointer names the encounter; only a pinned one can enter it.
-    expect(get(".map-node-card").querySelector(".ps-action")).toBeNull();
+    expect(get(".map-node-card").textContent).toBe(MAP_COPY.kind.narrative);
     expect(ring().classList.contains("anim-invite-ring")).toBe(false);
     act(() => control.dispatchEvent(new MouseEvent("mouseout", { bubbles: true })));
     expect(previewedRoute()).toBeNull();
@@ -226,20 +189,20 @@ describe("map feedback", () => {
     expect(previewedRoute()).toBeNull();
     expect(container.querySelector(".map-node-card")).toBeNull();
     expect(ring().classList.contains("anim-invite-ring")).toBe(true);
-    expect(onSelectNode).not.toHaveBeenCalled();
+    expect(onEnterNode).not.toHaveBeenCalled();
   });
 
   it("leaves background clicks and passive thumbnails silent", () => {
     const { map, chart, node } = setup();
-    const onSelectNode = vi.fn();
-    act(() => root.render(<MapDiagram map={map} chart={chart} onSelectNode={onSelectNode} />));
+    const onEnterNode = vi.fn();
+    act(() => root.render(<MapDiagram map={map} chart={chart} onEnterNode={onEnterNode} />));
     click(node);
-    expect(onSelectNode).toHaveBeenCalledOnce();
+    expect(onEnterNode).toHaveBeenCalledOnce();
     click('[data-guide="map"]');
     expect(cues()).toEqual([]);
     act(() => root.render(<MapDiagram map={map} chart={chart} />));
     click(node);
-    expect(onSelectNode).toHaveBeenCalledOnce();
+    expect(onEnterNode).toHaveBeenCalledOnce();
     expect(cues()).toEqual([]);
     expect(get(node).closest('[role="button"]')).toBeNull();
   });

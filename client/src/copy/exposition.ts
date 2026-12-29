@@ -1,7 +1,7 @@
 import { ELEMENT_BUFFS, MODALITY_BUFFS } from "@/game/data";
 import { FORTUNE_BONUS } from "@/game/fortune";
 import type { PlanetName, PlanetPlacement, PlanetStats } from "@/game/types";
-import { CROSSING, STAT_LABEL } from "./interface";
+import { STAT_LABEL } from "./interface";
 
 export const ABOUT = {
   title: "About",
@@ -128,17 +128,7 @@ export const GUIDE_COPY = {
       },
       reachable: {
         label: "Choose your next stop",
-        body: "Choose a glowing circle. A star marks a relational encounter. A coin marks a narrative encounter.",
-      },
-    },
-    card: {
-      crossing: {
-        label: CROSSING.title,
-        body: "Spend Light to restore Health. You can also release one stat gain per planet for Light. At the last Crossing, release all gains.",
-      },
-      kind: {
-        label: "This encounter",
-        body: "Meet another to earn Light or enter a house to see what it offers. A house may cost you Health or Light.",
+        body: "Select a glowing circle to travel there. Stars mark relational encounters. Rosettes mark narrative encounters.",
       },
     },
   },

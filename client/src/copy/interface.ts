@@ -163,11 +163,9 @@ export const MAP_COPY = {
     narrative: "Narrative encounter",
     crossing: CROSSING.title,
   },
-  enter: "Enter",
 } as const;
 
-/** A house's name, by house number less one: the scene's heading and the map's
- *  card for a reachable narrative encounter. */
+/** The scene heading by house number less one. */
 export const HOUSE_NAMES = [
   "First House", "Second House", "Third House", "Fourth House",
   "Fifth House", "Sixth House", "Seventh House", "Eighth House",

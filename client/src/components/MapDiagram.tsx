@@ -4,7 +4,7 @@ import { houseRuler } from "@/game/chart";
 import { layoutNodes, eligibleNext, ROOT_NODE_ID, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { MAP_COPY } from "@/copy/interface";
 import { HouseCoin } from "@/components/HouseCoin";
-import { MapNodeCard, MapNodeCardSlot } from "@/components/MapNodeCard";
+import { MapNodeCard } from "@/components/MapNodeCard";
 import { NEUTRAL, PLANET_PRIMARY } from "@/svg/palette";
 import { LOT_STYLE, MAP_PADDING, NODE_GLOW, NODE_R, NODE_RING } from "@/svg/map-style";
 import { hexagramPoints } from "@/svg/geometry";
@@ -13,12 +13,7 @@ import type { Chart, MapState, PlanetName } from "@/game/types";
 interface MapDiagramProps {
   map: MapState;
   chart: Chart;
-  /** A reachable node was activated; its owner pins or unpins the node's card.
-   *  Omitted on a passive map. */
-  onSelectNode?: (nodeId: string) => void;
-  /** The reachable node whose card is pinned. */
-  pinnedNodeId?: string | null;
-  /** The pinned card's button was activated. */
+  /** Activating a reachable node enters it. Omitted on a passive map. */
   onEnterNode?: (nodeId: string) => void;
   style?: CSSProperties;
   /** When true (default), layer 1 sits at the bottom and the player walks upward. */
@@ -48,11 +43,10 @@ export function mapNodeRuler(map: MapState, id: string, chart: Chart): PlanetNam
   return node?.house ? houseRuler(chart, node.house) : null;
 }
 
-export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEnterNode, style, bottomUp = true }: MapDiagramProps) {
+export function MapDiagram({ map, chart, onEnterNode, style, bottomUp = true }: MapDiagramProps) {
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [focusedNodeId, setFocusedNodeId] = useState<string | null>(null);
-  const indicatedNodeId = onSelectNode ? hoveredNodeId ?? focusedNodeId : null;
-  const pinnedId = onSelectNode ? pinnedNodeId : null;
+  const indicatedNodeId = onEnterNode ? hoveredNodeId ?? focusedNodeId : null;
 
   const positioned = useMemo(() => {
     const raw = layoutNodes(map.graph.nodes);
@@ -116,11 +110,9 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
     const eligibleEdge =
       (e.from === map.currentNodeId && eligible.has(e.to)) ||
       (e.to === map.currentNodeId && eligible.has(e.from));
-    // Hover, focus or a pin highlights the route to an eligible node.
+    // Hover or focus highlights the route to an eligible node.
     // At rest the nodes carry the invitation and edges stay quiet.
-    const isIndicatedEdge = eligibleEdge && [indicatedNodeId, pinnedId].some(
-      (id) => id !== null && (e.from === id || e.to === id),
-    );
+    const isIndicatedEdge = eligibleEdge && (e.from === indicatedNodeId || e.to === indicatedNodeId);
     const inReach = traversedEdge || isIndicatedEdge;
     const cA = nodeColor(e.from);
     const cB = nodeColor(e.to);
@@ -136,7 +128,7 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
     );
     // Tier:
     //   - Traversed: your committed past — gradient + TIER.traversed
-    //   - Hovered/focused/pinned: the previewed route — gradient + TIER.eligible
+    //   - Hovered/focused: the previewed route — gradient + TIER.eligible
     //   - Everything else: faint bone + TIER.background
     const tier = traversedEdge ? TIER.traversed : isIndicatedEdge ? TIER.eligible : TIER.background;
     const opacity = tier.opacity;
@@ -159,14 +151,11 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
     const isDistant = !isCurrent && !isEligible && !isTraversed;
     const color = nodeColor(n.id);
     const isCrossing = content?.kind === "crossing";
-    const selectNode = onSelectNode && isEligible
-      ? () => onSelectNode(n.id)
-      : undefined;
-    const isClickable = !!selectNode;
-    const isIndicated = isClickable &&
-      (indicatedNodeId === n.id || focusedNodeId === n.id || pinnedId === n.id);
+    const enterNode = onEnterNode && isEligible ? () => onEnterNode(n.id) : undefined;
+    const isClickable = !!enterNode;
+    const isIndicated = isClickable && (hoveredNodeId === n.id || focusedNodeId === n.id);
 
-    // A reachable node comes up to full while it is hovered, focused or pinned.
+    // A reachable node comes up to full while it is hovered or focused.
     const op = isIndicated ? 1
       : isEligible ? TIER.eligible.opacity
       : isTraversed ? TIER.traversed.opacity
@@ -201,13 +190,12 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
         role={isClickable ? "button" : undefined}
         tabIndex={isClickable ? 0 : undefined}
         aria-label={isClickable && content ? MAP_COPY.kind[content.kind] : undefined}
-        aria-pressed={isClickable ? pinnedId === n.id : undefined}
-        onClick={selectNode ? (e) => { e.stopPropagation(); selectNode(); } : undefined}
-        onKeyDown={selectNode ? (e) => {
+        onClick={enterNode}
+        onKeyDown={enterNode ? (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             e.stopPropagation();
-            if (!e.repeat) selectNode();
+            if (!e.repeat) enterNode();
           }
         } : undefined}
         onMouseEnter={isClickable ? () => setHoveredNodeId(n.id) : undefined}
@@ -226,7 +214,7 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
           <circle r={NODE_RING.r} fill="none"
             stroke={NEUTRAL.bone} strokeWidth={NODE_RING.stroke} />
         )}
-        {/* Clickable nodes breathe until hover, focus or a pin makes the invitation steady. */}
+        {/* Clickable nodes breathe until hover or focus makes the invitation steady. */}
         {isClickable && (
           <>
             {/* Resting opacity comes from the class (the shared --breath clock);
@@ -275,10 +263,6 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
     );
   });
 
-  // The card of the pinned node, or else of the one under the pointer or focus.
-  const cardNode = positioned.find((n) => n.id === (pinnedId ?? indicatedNodeId) && eligible.has(n.id));
-  const cardKind = cardNode && contentAt(cardNode.id)?.kind;
-
   return (
     <svg
       className="map-svg"
@@ -286,22 +270,15 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
       viewBox={`${minX} ${minY} ${w} ${h}`}
       preserveAspectRatio="xMidYMid meet"
       style={{ width: "100%", height: "100%", ...style }}
-      role={onSelectNode ? "group" : "img"}
+      role={onEnterNode ? "group" : "img"}
       aria-label={MAP_COPY.title}
     >
       <defs>{edgeDefs}{haloDefs}</defs>
       {edgeEls}
       {nodeEls}
-      {onSelectNode && positioned.map((n) =>
-        eligible.has(n.id) && <MapNodeCardSlot key={`slot-${n.id}`} node={n} />)}
-      {cardNode && cardKind && (
-        <MapNodeCard
-          node={cardNode}
-          kind={cardKind}
-          color={nodeColor(cardNode.id)}
-          onEnter={onEnterNode && pinnedId === cardNode.id ? () => onEnterNode(cardNode.id) : undefined}
-        />
-      )}
+      {onEnterNode && positioned.map((n) => eligible.has(n.id) && (
+        <MapNodeCard key={n.id} node={n} kind={n.id === indicatedNodeId ? contentAt(n.id)?.kind : undefined} />
+      ))}
     </svg>
   );
 }
