@@ -229,7 +229,6 @@ button.invite-text:focus-visible {
    both edges — see `.relational-bands`). `.is-current` follows `.is-on` so the
    bright level wins at equal specificity. */
 .planet-bands {
-  width: 22px;
   display: flex;
   flex-direction: column;
 }
@@ -246,6 +245,7 @@ button.invite-text:focus-visible {
 .mint-screen > .planet-bands {
   position: fixed;
   inset: 0 auto 0 0;
+  width: 22px;
 }
 .mint-content {
   container-type: inline-size;
@@ -658,6 +658,7 @@ button.invite-text:focus-visible {
   position: fixed;
   top: 0;
   bottom: 0;
+  width: var(--relational-band-width);
   pointer-events: none;
 }
 .relational-bands.is-self  { left: 0; }
@@ -981,7 +982,6 @@ button.invite-text:focus-visible {
 }
 
 @media (max-width: 899px) {
-  .relational-bands { width: 8px; }
   .relational-rulerbar { gap: 4px; }
   .light-readout,
   .relational-ruler { gap: 6px; }

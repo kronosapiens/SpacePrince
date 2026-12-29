@@ -60,6 +60,7 @@
   --chart-pad-inline: 60px;
   --chart-gap: 32px;
   --chart-label-gap: 24px;
+  --relational-band-width: 6px;
   /* How far the encounter's SELF and OTHER labels step down toward the wheels. */
   --relational-chrome-shift: 8px;
   /* The ruler bar above the wheels: how far it stands off their top edge
