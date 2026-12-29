@@ -69,20 +69,34 @@ function planetPositions() {
 }
 
 describe("shared player chart", () => {
-  it("distinguishes Saturn's black disc from a planet that has gone dark", () => {
+  it("settles combusted planets, including Saturn, on solid Char after the flare", () => {
     const chart = createStubPrince().chart;
     const saturn = '[data-guide="planet-self-saturn"]';
+    const mars = '[data-guide="planet-self-mars"]';
     act(() => root.render(<Chart chart={chart} side="self" />));
     expect(element(saturn).getAttribute("fill")).toBe(PLANET_DISC.Saturn);
     expect(element(saturn).getAttribute("stroke")).toBe(PLANET_PRIMARY.Saturn);
     expect(element(`${saturn} + text`).getAttribute("fill")).toBe(PLANET_PRIMARY.Saturn);
     const rimOpacity = Number(element(saturn).getAttribute("stroke-opacity"));
 
-    const tension = getEffectiveStatsFromPlacement(chart.planets.Saturn).resolve;
-    act(() => root.render(<Chart chart={chart} side="self" state={{ Saturn: { tension } }} />));
-    expect(element(saturn).getAttribute("fill")).toBe(NEUTRAL.char);
-    expect(element(`${saturn} + text`).getAttribute("fill")).toBe(NEUTRAL.mist);
-    expect(Number(element(saturn).getAttribute("stroke-opacity"))).toBeLessThan(rimOpacity);
+    const state = {
+      Saturn: { tension: getEffectiveStatsFromPlacement(chart.planets.Saturn).resolve },
+      Mars: { tension: getEffectiveStatsFromPlacement(chart.planets.Mars).resolve },
+    };
+    act(() => root.render(<Chart chart={chart} side="self" state={state} combustingPlanets={new Set(["Mars"])} />));
+    expect(element(mars).closest(".anim-combust")).not.toBeNull();
+    expect(element(saturn).closest(".anim-combust")).toBeNull();
+
+    act(() => root.render(<Chart chart={chart} side="self" state={state} />));
+    expect(container.querySelector(".anim-combust")).toBeNull();
+    for (const selector of [saturn, mars]) {
+      const disc = element(selector);
+      expect(disc.getAttribute("fill")).toBe(NEUTRAL.char);
+      expect(disc.getAttribute("fill-opacity")).toBe("1");
+      expect(disc.getAttribute("stroke")).toBe(NEUTRAL.mist);
+      expect(Number(disc.getAttribute("stroke-opacity"))).toBeLessThan(rimOpacity);
+      expect(element(`${selector} + text`).getAttribute("fill")).toBe(NEUTRAL.mist);
+    }
   });
 
   it("keeps the same wheel through first guides, relational, narrative choices, and both returns to Map", () => {

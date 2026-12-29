@@ -91,9 +91,8 @@ export const CHART_STYLE = {
    *  (`svg/tuning.ts`). */
   planet: {
     discOpacity: 0.92,
-    discCombustedOpacity: 0.4,
     rimOpacity: 0.9,
-    saturnCombustedRimOpacity: 0.3,
+    combustedRimOpacity: 0.32,
     rimStrokeRatio: 0.05,
     rimStrokeMin: STROKE_LIGHT,
     symbolRatio: 1.2,
