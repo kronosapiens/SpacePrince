@@ -241,7 +241,7 @@ describe("entry screens", () => {
     expect(element(".ps-health").textContent).toBe(health);
     click(element('[role="button"][aria-label="Mercury"]'));
     expect(element(".ps-name").textContent).toContain("MERCURY");
-    expect(container.querySelector(".ps-study")).not.toBeNull();
+    expect(element('[aria-label="Study Mercury"]').getAttribute("aria-expanded")).toBe("true");
     expect(loadPrince()).toEqual(prince);
 
     const map = prince.runs[0]!.map;

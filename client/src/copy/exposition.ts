@@ -198,9 +198,7 @@ export const SCREEN_HELP: Record<HelpScreen, { title: string; paragraphs: string
 /** One grounded line per planet — its core astrological significations in a
  *  plain, textbook register (drawn from docs/writing/planets.md archetypes).
  *
- *  Two lines in the panel, so keep each under ~68 characters: the gloss sits
- *  above a fixed table in a card whose width is set by that table, and a third
- *  line pushes everything below it down. */
+ *  Aim for two lines beneath the stat table (about 68 characters). */
 export const PLANET_GLOSS: Record<PlanetName, string> = {
   Sun: "Identity and vitality — the self, the will, and the urge to lead.",
   Moon: "The emotional inner life — instinct, memory, comfort, and mood.",

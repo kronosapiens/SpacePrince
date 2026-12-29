@@ -33,7 +33,7 @@ interface PlanetStatsPanelProps {
   height: number;
   actions?: PlanetStatsActions;
   preview?: PlanetStats & { health: number };
-  /** Study mode on — the card drops open to the gloss + stat table. */
+  /** Study mode on — the compact figures unfold into the stat table. */
   study?: boolean;
   /** When provided, the planet name toggles the study table. */
   onToggleStudy?: () => void;
@@ -45,6 +45,22 @@ export const PLANET_STATS_PANEL_W = 432;
 export const PLANET_STATS_PANEL_H = 152;
 export const PLANET_STATS_PANEL_ACTION_H = 224;
 const W = PLANET_STATS_PANEL_W;
+
+// Measure the stationary endpoints so the rule and glyphs can reverse mid-fold.
+function measureStudyOffsets(content: HTMLElement) {
+  const scale = content.getBoundingClientRect().width / content.offsetWidth;
+  if (!scale) return;
+  const body = content.querySelector<HTMLElement>(".ps-body")!;
+  const heading = body.querySelector("thead")!.getBoundingClientRect();
+  body.style.setProperty("--ps-rule-y", `${(heading.bottom - body.getBoundingClientRect().top) / scale}px`);
+
+  const rows = content.querySelectorAll(".ps-rowlabel .stat-label svg");
+  content.querySelectorAll<HTMLElement>(".ps-stats .stat-label").forEach((slot, i) => {
+    const from = slot.getBoundingClientRect();
+    const to = rows[i]!.getBoundingClientRect();
+    slot.style.setProperty("--ps-offset", `${(to.x - from.x) / scale}px, ${(to.y - from.y) / scale}px`);
+  });
+}
 
 /** The stats panel — an HTML card inside a `<foreignObject>`, so the browser's
  *  layout engine handles columns, gridlines, spacing, and text wrapping (rather
@@ -77,20 +93,19 @@ export function PlanetStatsPanel({
   };
   const contentRef = useRef<HTMLDivElement>(null);
   const [boxH, setBoxH] = useState(height);
-  // The height transition is suppressed until the first paint lands, so the
-  // panel snaps into being on the initial click rather than growing in. Once
-  // ready, later height changes (the study + stat drop-downs) animate.
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
+  // Opening an inspection or switching planets lands immediately.
+  const [readyPlanet, setReadyPlanet] = useState<PlanetName>();
+  useEffect(() => setReadyPlanet(planet), [planet]);
+  const ready = readyPlanet === planet ? "is-ready" : "";
 
-  // Auto-size the box to its content — no hand-tuned height constants. The
-  // foreignObject animates between measured heights (the drop-down), and the
-  // card clips its content to that height so it reveals/conceals downward.
-  // +2 covers the card's 1px top+bottom border.
+  // Follow the active layout, including the card's 1px top and bottom borders.
   useLayoutEffect(() => {
     const el = contentRef.current;
-    if (!el || mobile) return;
-    const measure = () => setBoxH(el.offsetHeight + 2);
+    if (!el) return;
+    const measure = () => {
+      setBoxH(el.offsetHeight + 2);
+      if (study) measureStudyOffsets(el);
+    };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -104,11 +119,13 @@ export function PlanetStatsPanel({
     const change = (preview?.[unit] ?? value) - value;
     return (
       <span key={unit} className={change ? "ps-value is-changing" : "ps-value"} style={{ color }}>
-        <TermText text={UNIT_LABEL[unit]} /> {value - bonus}
-        {bonus > 0 && (
-          <span className="ps-bonus" title={STAT_LABEL.luck} style={{ color: FORTUNE_COLOR }}> {signedValue(bonus)}</span>
-        )}
-        {change !== 0 && <span className="ps-preview"> {signedValue(change)}</span>}
+        <TermText text={UNIT_LABEL[unit]} />
+        <span className="ps-number"> {value - bonus}
+          {bonus > 0 && (
+            <span className="ps-bonus" title={STAT_LABEL.luck} style={{ color: FORTUNE_COLOR }}> {signedValue(bonus)}</span>
+          )}
+          {change !== 0 && <span className="ps-preview"> {signedValue(change)}</span>}
+        </span>
       </span>
     );
   };
@@ -124,14 +141,15 @@ export function PlanetStatsPanel({
 
   const card = (
       <div
-        className={`ps-card${mobile ? " ps-mobile" : ""}`}
+        className={mobile ? `ps-card ps-mobile ${ready}` : "ps-card"}
+        style={mobile ? { height: boxH } : undefined}
         data-guide="planet-panel"
         onClick={(e) => {
           e.stopPropagation();
         }}
       >
-        <div className="ps-content" ref={contentRef}>
-          <div className={`ps-title ${study ? "is-open" : ""}`}>
+        <div className={`ps-content ${study ? "is-open" : ""}`} ref={contentRef}>
+          <div className="ps-title">
             <div className="ps-head">
               <span className="ps-name">
                 {onToggleStudy ? (
@@ -156,9 +174,8 @@ export function PlanetStatsPanel({
             </div>
           </div>
 
-          {study ? (
-            <div className="ps-study">
-              <div className="ps-gloss">{PLANET_GLOSS[planet]}</div>
+          <div className="ps-body">
+            <div className="ps-study" aria-hidden={!study}>
               <table className={`ps-table ${hasGains ? "has-gains" : ""} ${hasBonus ? "has-bonus" : ""}`}>
                 {/* Reserve the stat-name column; numeric columns share the rest. */}
                 <colgroup>
@@ -186,6 +203,7 @@ export function PlanetStatsPanel({
                         <button
                           type="button"
                           className="ps-study-toggle"
+                          disabled={!study}
                           aria-label={CHART_COPY.explain(STAT_LABEL[row.key])}
                           aria-expanded={openKey === row.key}
                           onPointerEnter={playHoverSound}
@@ -207,14 +225,15 @@ export function PlanetStatsPanel({
                   ))}
                 </tbody>
               </table>
-              {openKey && (
+              {openKey ? (
                 <div className="ps-blurb">
                   <TermText text={describeStat(chart.planets[planet], openKey)} />
                 </div>
+              ) : (
+                <div className="ps-gloss">{PLANET_GLOSS[planet]}</div>
               )}
             </div>
-          ) : (
-            <>
+            <div className="ps-compact" aria-hidden={study}>
               <div className="ps-stats">
                 {table.rows.map(({ key, total, bonus }) => figure(key, total, bonus))}
               </div>
@@ -224,6 +243,7 @@ export function PlanetStatsPanel({
                     <button
                       type="button"
                       key={verb}
+                      disabled={study}
                       className={`ps-action ${actions.preview === verb ? "is-previewed" : ""}`}
                       data-guide={`action-${key}`}
                       style={{ "--vc": VALENCE_COLOR[verb] } as CSSProperties}
@@ -255,14 +275,14 @@ export function PlanetStatsPanel({
                   ))}
                 </div>
               )}
-            </>
-          )}
+            </div>
+          </div>
         </div>
       </div>
   );
   if (mobile) return card;
   return (
-    <foreignObject className={`ps-fo ${ready ? "is-ready" : ""}`} x={x0} y={yTop} width={W} height={boxH} style={{ height: `${boxH}px` }}>
+    <foreignObject className={`ps-fo ${ready}`} x={x0} y={yTop} width={W} height={boxH} style={{ height: `${boxH}px` }}>
       {card}
     </foreignObject>
   );

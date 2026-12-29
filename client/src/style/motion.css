@@ -1,5 +1,27 @@
 /* Named motions per style.md §7 / VIBES.md */
 
+/* The rule and glyphs settle just before the panel edge so they clear the
+   arriving labels. The same timing folds the table back into a row. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.ps-fo, .ps-mobile).is-ready {
+    --ps-fold: 400ms ease-in-out;
+    --ps-travel: 340ms ease-in-out;
+    transition: height var(--ps-fold), y var(--ps-fold);
+  }
+  .is-ready .ps-tri { transition: transform 200ms ease, opacity 200ms ease; }
+  .is-ready .ps-body::before {
+    transition: transform var(--ps-travel), background-color var(--ps-travel);
+  }
+  .is-ready .ps-stats .stat-label svg { transition: transform var(--ps-travel); }
+  .is-ready :is(.ps-study, .ps-compact .ps-number, .ps-actions) {
+    transition: opacity 125ms ease-in-out 275ms, visibility 0ms 275ms;
+  }
+  .is-ready .ps-study[aria-hidden="true"],
+  .is-ready .ps-compact[aria-hidden="true"] :is(.ps-number, .ps-actions) {
+    transition: opacity 90ms ease-out, visibility 0ms 90ms;
+  }
+}
+
 /* Combustion — a planet dies. Flares hot, then collapses to desaturated ash.
    The rings and the flash below, and the wheel's shake (Chart.tsx), play over it. */
 @keyframes combust {

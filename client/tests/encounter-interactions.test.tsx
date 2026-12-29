@@ -4,7 +4,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EncounterRelationalScreen } from "@/screens/EncounterRelational";
-import { describeStat } from "@/copy/exposition";
+import { describeStat, PLANET_GLOSS } from "@/copy/exposition";
 import { ENCOUNTER_RULES } from "@/copy/interface";
 import { beginRelationalEncounter, encounterRuler } from "@/game/encounter";
 import { beginRun } from "@/game/run";
@@ -124,8 +124,21 @@ describe("encounter interactions", () => {
     expect(get(".ps-table th:nth-last-child(2)").textContent).toBe("Fortune");
     const row = get('[aria-label="Explain Healing"]').closest("tr")!;
     expect([...row.cells].slice(-3).map(cell => cell.textContent)).toEqual(["24", "12", String(healing + 24 + 12)]);
+  });
+
+  it("replaces the planet description with a stat explanation until deselected", () => {
+    const { prince } = setup();
+    click(moon);
+    click('[aria-label="Study Moon"]');
+    const study = get(".ps-study");
+    expect(study.textContent).toContain(PLANET_GLOSS.Moon);
     click('[aria-label="Explain Fortune"]');
-    expect(get(".ps-blurb").textContent).toBe(describeStat(prince.chart.planets.Moon, "luck"));
+    expect(study.textContent).not.toContain(PLANET_GLOSS.Moon);
+    const explanation = describeStat(prince.chart.planets.Moon, "luck");
+    expect(study.textContent).toContain(explanation);
+    click('[aria-label="Explain Fortune"]');
+    expect(study.textContent).toContain(PLANET_GLOSS.Moon);
+    expect(study.textContent).not.toContain(explanation);
   });
 
   it("keeps the selected planet and shared actions when switching to the mobile layout", () => {
