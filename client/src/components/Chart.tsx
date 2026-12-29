@@ -164,7 +164,7 @@ export interface ChartProps {
   actionPulsePlanet?: PlanetName | null;
   /** Each affected planet blooms in the color of the effect it received. */
   effectPlanets?: ReadonlyMap<PlanetName, Polarity>;
-  /** Planets combusting this beat — the glyph desaturates, ember rings and a
+  /** Planets combusting this beat — the glyph flares, ember rings and a
    *  flash spread from it, and the wheel shakes. */
   combustingPlanets?: ReadonlySet<PlanetName>;
   /** The verb and magnitude arriving at this chart, drawn at the centre. It sits
@@ -384,6 +384,7 @@ export function Chart(props: ChartProps) {
     <PlanetStatsPanel
       mobile={mobile}
       chart={chart}
+      other={side === "other"}
       planet={statsPanelPlanet}
       tension={state?.[statsPanelPlanet]?.tension ?? 0}
       cx={panelPlacement.cx}
@@ -621,25 +622,20 @@ function PlanetGlyph({
     );
   }
 
-  const saturn = point.planet === "Saturn";
   const fill = combusted ? NEUTRAL.char : PLANET_DISC[point.planet];
-  const fillOpacity = combusted ? CHART_STYLE.planet.discCombustedOpacity : CHART_STYLE.planet.discOpacity;
-  const rim = fortunate ? FORTUNE_COLOR : saturn && combusted ? NEUTRAL.mist : PLANET_SECONDARY[point.planet];
-  const rimOpacity = fortunate ? 1 : saturn && combusted
-    ? CHART_STYLE.planet.saturnCombustedRimOpacity : CHART_STYLE.planet.rimOpacity;
+  const fillOpacity = combusted ? 1 : CHART_STYLE.planet.discOpacity;
+  const rim = fortunate ? FORTUNE_COLOR : combusted ? NEUTRAL.mist : PLANET_SECONDARY[point.planet];
+  const rimOpacity = fortunate ? 1 : combusted
+    ? CHART_STYLE.planet.combustedRimOpacity : CHART_STYLE.planet.rimOpacity;
   const halo = `url(#v2-halo-${fortunate ? "Fortune" : point.planet})`;
   const { glow, glowOpacity } = CHART_STYLE.fortune;
   const rimGlow = fortunate && tuning.showGlow
     ? `drop-shadow(0 0 ${glow}px color-mix(in srgb, ${rim} ${glowOpacity * 100}%, transparent))`
     : undefined;
-  const glyphFill = fortunate || saturn ? rim : combusted ? NEUTRAL.mist : deepShade(c);
+  const glyphFill = fortunate || combusted || point.planet === "Saturn" ? rim : deepShade(c);
 
-  // Outer wrapper carries the optional action-glow pulse. The desaturation
-  // envelope (.anim-combust) lives on the inner glyph wrapper so the burst /
-  // ripple overlays don't desaturate with it.
   const epoch = animationEpoch ?? 0;
   const outerClass = actionPulse ? "anim-action-glow" : undefined;
-  const glyphClass = combusted || combusting ? "anim-combust" : undefined;
 
   const ringShown = active || selected || ((invite || focused) && interactive);
   const ringSteady = active || selected || hovered || focused;
@@ -729,7 +725,7 @@ function PlanetGlyph({
           style={{ pointerEvents: "none" }}
         />
       )}
-      <g className={glyphClass}>
+      <g className={combusting ? "anim-combust" : undefined}>
         {/* The guide measures the disc, not the group: the halo and ring
             around it breathe, and a box that breathes moves the guide's ring. */}
         <circle r={r} data-guide={guideId}

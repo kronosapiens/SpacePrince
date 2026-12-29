@@ -18,19 +18,19 @@ Each Prince keeps the same house signs and rulers across runs.
 
 - **Sign** determines the [scene](../writing/scenes.md#the-sign), including its people, place, season and manner.
 - **Ruler** means the planet that [rules the sign](../writing/planet-matrix.md#sign-matrix).
-  The client derives it with [`houseRuler`](../../client/src/game/chart.ts), even when the house is empty or the ruler is locked or dark.
+  The client derives it with [`houseRuler`](../../client/src/game/chart.ts), even when the house is empty or the ruler is unrevealed or dark.
   It supplies the colour of the visited node, house coin, chart highlight and ambient tint.
   It also determines the [chorus](../presentation/screens.md#42-nodes) and [music](../presentation/music.md).
-- **Occupants** are the unlocked planets whose natal sign matches the house’s sign.
+- **Occupants** are the revealed planets whose natal sign matches the house’s sign.
   Their combined [dignity](encounters.md#5-planets-in-the-house) weights the ordinary responses.
 
 With Aquarius rising, Cancer falls on VI (Labor).
 The Moon rules the scene and Mars can grant Joy.
-An unlocked Jupiter in Cancer adds 24 to the dignity sum through exaltation.
+Once revealed, Jupiter in Cancer adds 24 to the dignity sum through exaltation.
 
 ## 3. What the run supplies
 
-The [unlocked roster](mechanics.md#111-planet-unlock-schedule), current Health and gains from this run determine which planets can take each offer.
+The [revealed planets](mechanics.md#111-planet-reveal-schedule), current Health and gains from this run determine which planets can take each offer.
 The draw uses these [eligible selections](encounters.md#3-how-an-option-resolves).
 Light determines whether the player can pay a drawn price.
 The Joy planet’s Health matters even when another planet will receive the benefit.

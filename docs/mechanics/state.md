@@ -17,7 +17,7 @@ Because the target is onchain, structures are specified explicitly — field wid
 Prince {
   position:      Position,       -- birth lat/lon/dob; the uniqueness key (one Prince per quantized position)
   chart:         Chart,          -- memoized at mint: f(position) via compute_chart, stored to avoid re-running the ephemeris
-  numRelationalEncounters: u8,             -- cumulative lifetime relational encounters (saturating; only needs to reach 32); gates planet unlock (MECHANICS §11.1)
+  numRelationalEncounters: u8,             -- cumulative lifetime relational encounters (saturating; only needs to reach 32); determines which planets are revealed (MECHANICS §11.1)
   achievements:  u64,            -- earned marks, bit 0 for mark 1 through bit 23 for mark 24 (MECHANICS §11.2)
   runs:          Array<Run>,     -- every run this Prince has played; the star-field derives from runs[].light
   -- ERC-721 standard fields (token id, ownerOf, approvals) come from the token base and are not re-listed here.
@@ -53,7 +53,7 @@ Map {
 Encounter = Relational | Narrative -- tagged union
 
 Relational {
-  fortunate:  u7,                -- one bit per player planet for this encounter
+  fortunate:  u14,               -- one bit per planet on each chart for this encounter
   placements: u32,               -- the other chart, copied from the minted Prince picked by a VRF request on arrival (same packing as Chart)
   state:      u64,               -- the other chart's per-planet state (same shape as Run.state)
   turn:       u3,                -- turn counter, 0..6 (turns per encounter = map number = mapsCompleted + 1, MECHANICS §11)
@@ -72,6 +72,8 @@ Narrative {
 Relational and narrative resolution are deterministic.
 
 The prototype uses local seeds and records the house or the Other’s seed and ruler on the visited node.
+For a relational encounter, `encounter.fortunate` lists the player’s fortunate planets and the Other’s chart marks each fortunate placement.
+Reloading restores both sets of results without rerolling.
 For a house, the [response draw](encounters.md#5-planets-in-the-house) uses the run seed, map seed and node ID.
 The recorded house, chart and run state on arrival determine the eligible responses, weights and Joy.
 Reloading before commitment reproduces the choices.
@@ -86,11 +88,12 @@ The onchain design calls for a single source of randomness (VRF) with requests a
 - **On arrival at a house** — draw the house.
   Its sign and [scene](encounters.md#7-scene-identity-and-selection) follow from the Prince’s chart.
   The contract needs to verify which responses were drawn for that visit.
-- **On arrival at a relational encounter** — draw the ruler, Other, opening move and player’s [Fortune rolls](mechanics.md#113-fortune).
+- **On arrival at a relational encounter** — draw the ruler, the Other and independent [Fortune rolls](mechanics.md#113-fortune) for both charts.
+  Apply the Other’s bonuses before drawing its opening move from the same arrival request.
   The encounter keeps the temporary bonuses separate from the run’s stat gains.
 - **At turn resolution** — the opponent's *next* precommit (planet + verb), revealed behind the resolution animation.
   The ruler draws the move twice and keeps one (MECHANICS §11.4).
-  It reads the other chart's stored placements and state and the action in the transaction being resolved, so it stores nothing.
+  The draw uses the Other’s placements, current Health and Fortune bonuses along with the player’s action that turn.
   A relational encounter's last turn has no next precommit, so it needs no VRF request.
 
 Everything else is **pseudorandom**: a deterministic function of committed state that the client computes to render and the contract re-derives to bind, storing nothing.
@@ -123,7 +126,7 @@ Events cannot be read onchain, which is exactly why each run's `light` must stay
 ## Notes
 
 `numRelationalEncounters` is materialized on the Prince rather than derived, because per-run relational encounter counts are not recoverable from stored state once a run's maps are evented.
-It is the planet-unlock counter; a saturating `u8` is plenty, since unlock completes at 32.
+A saturating `u8` is enough because the last planet is revealed at 32 encounters.
 The prototype uses the same `numRelationalEncounters` counter and excludes narrative encounters.
 
 The Prince's `achievements` bitmap only gains bits.

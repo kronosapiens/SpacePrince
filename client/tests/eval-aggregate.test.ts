@@ -68,7 +68,7 @@ describe("balance aggregation", () => {
     expect(report).toContain("--replay <id> --starting-encounters 0");
     expect(report).toContain("Tension created by inverted Testimony");
     expect(report).toContain("| random | 18.00 | 18.00 | 0.50 | 6.00 |");
-    expect(report).toContain("Unlock rescues");
+    expect(report).toContain("Rescues by new planets");
   });
 
   it("matches a hand-calculated batch", () => {

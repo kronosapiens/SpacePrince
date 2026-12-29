@@ -4,7 +4,6 @@ import { houseRuler } from "@/game/chart";
 import { layoutNodes, eligibleNext, ROOT_NODE_ID, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { MAP_COPY } from "@/copy/interface";
 import { HouseCoin } from "@/components/HouseCoin";
-import { MapNodeCard, MapNodeCardSlot } from "@/components/MapNodeCard";
 import { NEUTRAL, PLANET_PRIMARY } from "@/svg/palette";
 import { LOT_STYLE, MAP_PADDING, NODE_GLOW, NODE_R, NODE_RING } from "@/svg/map-style";
 import { hexagramPoints } from "@/svg/geometry";
@@ -13,12 +12,7 @@ import type { Chart, MapState, PlanetName } from "@/game/types";
 interface MapDiagramProps {
   map: MapState;
   chart: Chart;
-  /** A reachable node was activated; its owner pins or unpins the node's card.
-   *  Omitted on a passive map. */
-  onSelectNode?: (nodeId: string) => void;
-  /** The reachable node whose card is pinned. */
-  pinnedNodeId?: string | null;
-  /** The pinned card's button was activated. */
+  /** Activating a reachable node enters it. Omitted on a passive map. */
   onEnterNode?: (nodeId: string) => void;
   style?: CSSProperties;
   /** When true (default), layer 1 sits at the bottom and the player walks upward. */
@@ -48,11 +42,10 @@ export function mapNodeRuler(map: MapState, id: string, chart: Chart): PlanetNam
   return node?.house ? houseRuler(chart, node.house) : null;
 }
 
-export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEnterNode, style, bottomUp = true }: MapDiagramProps) {
+export function MapDiagram({ map, chart, onEnterNode, style, bottomUp = true }: MapDiagramProps) {
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [focusedNodeId, setFocusedNodeId] = useState<string | null>(null);
-  const indicatedNodeId = onSelectNode ? hoveredNodeId ?? focusedNodeId : null;
-  const pinnedId = onSelectNode ? pinnedNodeId : null;
+  const indicatedNodeId = onEnterNode ? hoveredNodeId ?? focusedNodeId : null;
 
   const positioned = useMemo(() => {
     const raw = layoutNodes(map.graph.nodes);
@@ -83,13 +76,10 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
   const w = maxX - minX;
   const h = maxY - minY;
 
-  // The Crossing is fixed, even on maps saved with a roll at the last node.
-  const contentAt = (id: string) => id === TERMINAL_NODE_ID ? { kind: "crossing" } as const : map.rolledNodes[id];
-
   const nodeColor = (id: string) => {
     if (id === ROOT_NODE_ID || id === TERMINAL_NODE_ID) return NEUTRAL.gold;
     const r = mapNodeRuler(map, id, chart);
-    return r ? PLANET_PRIMARY[r] : NEUTRAL.bone;
+    return r ? PLANET_PRIMARY[r] : NEUTRAL.mist;
   };
 
   // Edge gradients between rulers. Lines are shortened to start/end at the
@@ -116,11 +106,9 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
     const eligibleEdge =
       (e.from === map.currentNodeId && eligible.has(e.to)) ||
       (e.to === map.currentNodeId && eligible.has(e.from));
-    // Hover, focus or a pin highlights the route to an eligible node.
+    // Hover or focus highlights the route to an eligible node.
     // At rest the nodes carry the invitation and edges stay quiet.
-    const isIndicatedEdge = eligibleEdge && [indicatedNodeId, pinnedId].some(
-      (id) => id !== null && (e.from === id || e.to === id),
-    );
+    const isIndicatedEdge = eligibleEdge && (e.from === indicatedNodeId || e.to === indicatedNodeId);
     const inReach = traversedEdge || isIndicatedEdge;
     const cA = nodeColor(e.from);
     const cB = nodeColor(e.to);
@@ -136,7 +124,7 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
     );
     // Tier:
     //   - Traversed: your committed past — gradient + TIER.traversed
-    //   - Hovered/focused/pinned: the previewed route — gradient + TIER.eligible
+    //   - Hovered/focused: the previewed route — gradient + TIER.eligible
     //   - Everything else: faint bone + TIER.background
     const tier = traversedEdge ? TIER.traversed : isIndicatedEdge ? TIER.eligible : TIER.background;
     const opacity = tier.opacity;
@@ -151,7 +139,8 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
 
   const haloDefs: JSX.Element[] = [];
   const nodeEls = positioned.map((n) => {
-    const content = contentAt(n.id);
+    // The Crossing is fixed, even on maps saved with a roll at the last node.
+    const content = n.id === TERMINAL_NODE_ID ? { kind: "crossing" } as const : map.rolledNodes[n.id];
     const isCurrent = n.id === map.currentNodeId;
     const isEligible = eligible.has(n.id);
     const visited = map.visitedNodeIds.includes(n.id);
@@ -159,14 +148,11 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
     const isDistant = !isCurrent && !isEligible && !isTraversed;
     const color = nodeColor(n.id);
     const isCrossing = content?.kind === "crossing";
-    const selectNode = onSelectNode && isEligible
-      ? () => onSelectNode(n.id)
-      : undefined;
-    const isClickable = !!selectNode;
-    const isIndicated = isClickable &&
-      (indicatedNodeId === n.id || focusedNodeId === n.id || pinnedId === n.id);
+    const enterNode = onEnterNode && isEligible ? () => onEnterNode(n.id) : undefined;
+    const isClickable = !!enterNode;
+    const isIndicated = isClickable && (hoveredNodeId === n.id || focusedNodeId === n.id);
 
-    // A reachable node comes up to full while it is hovered, focused or pinned.
+    // A reachable node comes up to full while it is hovered or focused.
     const op = isIndicated ? 1
       : isEligible ? TIER.eligible.opacity
       : isTraversed ? TIER.traversed.opacity
@@ -176,6 +162,10 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
     const isFortune = n.id === ROOT_NODE_ID;
     const isLot = isFortune || isCrossing;
     const strokeWidth = isCurrent ? 2.4 : isDistant ? TIER.background.stroke : 1.8;
+    const disc = (
+      <circle r={NODE_R} data-guide={`node-${n.id}`}
+        fill={color} stroke={color} strokeWidth={strokeWidth} />
+    );
     // Inset the black rim by one gold band plus half the rim's own stroke.
     const rimR = NODE_R + strokeWidth / 2 - LOT_STYLE.goldBand - LOT_STYLE.stroke / 2;
 
@@ -197,13 +187,12 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
         role={isClickable ? "button" : undefined}
         tabIndex={isClickable ? 0 : undefined}
         aria-label={isClickable && content ? MAP_COPY.kind[content.kind] : undefined}
-        aria-pressed={isClickable ? pinnedId === n.id : undefined}
-        onClick={selectNode ? (e) => { e.stopPropagation(); selectNode(); } : undefined}
-        onKeyDown={selectNode ? (e) => {
+        onClick={enterNode}
+        onKeyDown={enterNode ? (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             e.stopPropagation();
-            if (!e.repeat) selectNode();
+            if (!e.repeat) enterNode();
           }
         } : undefined}
         onMouseEnter={isClickable ? () => setHoveredNodeId(n.id) : undefined}
@@ -217,12 +206,12 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
         onBlur={isClickable ? () => setFocusedNodeId(null) : undefined}
         style={{ cursor: isClickable ? "pointer" : "default", color }}
       >
-        {/* Bone is state: where the player stands. */}
+        {/* The steady ring marks where the player stands. */}
         {isCurrent && (
           <circle r={NODE_RING.r} fill="none"
             stroke={NEUTRAL.bone} strokeWidth={NODE_RING.stroke} />
         )}
-        {/* Clickable nodes breathe until hover, focus or a pin makes the invitation steady. */}
+        {/* Clickable nodes breathe until hover or focus makes the invitation steady. */}
         {isClickable && (
           <>
             {/* Resting opacity comes from the class (the shared --breath clock);
@@ -235,49 +224,41 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
               style={{ color: NEUTRAL.mist, opacity: isIndicated ? 1 : undefined, pointerEvents: "none" }} />
           </>
         )}
-        {content?.kind === "narrative" ? (
-          <HouseCoin house={visited ? content.house : undefined} color={color} opacity={op}
-            fillOpacity={isCurrent ? 0.98 : op} strokeWidth={strokeWidth}
-            guideId={`node-${n.id}`} />
-        ) : (
-          <circle r={NODE_R}
-            data-guide={`node-${n.id}`}
-            fill={isLot ? color : NEUTRAL.void}
-            fillOpacity={isLot ? op : 1}
-            stroke={color}
-            strokeOpacity={op}
-            strokeWidth={strokeWidth} />
-        )}
-        {isLot && (
-          <g fill="none" stroke={NEUTRAL.void} strokeOpacity={op} strokeWidth={LOT_STYLE.stroke}
-            strokeLinecap="round" pointerEvents="none">
-            <circle r={rimR} />
-            {isFortune ? (
-              <g transform="rotate(45)">
-                <line x1={-rimR} x2={rimR} />
-                <line y1={-rimR} y2={rimR} />
-              </g>
-            ) : (
-              <>
-                <circle r={LOT_STYLE.spiritRadius} />
-                <line y1={-rimR} y2={rimR} />
-              </>
-            )}
+        {isLot ? (
+          <g fillOpacity={op} strokeOpacity={op}>
+            {disc}
+            <g fill="none" stroke={NEUTRAL.void} strokeWidth={LOT_STYLE.stroke}
+              strokeLinecap="round" pointerEvents="none">
+              <circle r={rimR} />
+              {isFortune ? (
+                <g transform="rotate(45)">
+                  <line x1={-rimR} x2={rimR} />
+                  <line y1={-rimR} y2={rimR} />
+                </g>
+              ) : (
+                <>
+                  <circle r={LOT_STYLE.spiritRadius} />
+                  <line y1={-rimR} y2={rimR} />
+                </>
+              )}
+            </g>
           </g>
-        )}
-        {content?.kind === "relational" && (
-          <g pointerEvents="none" fill={visited ? color : "none"} fillOpacity={isCurrent ? 0.85 : op * 0.78}
-            stroke={color} strokeOpacity={op} strokeLinejoin="round">
-            {ENCOUNTER_TRIANGLES.map((points, i) => <polygon key={i} points={points} />)}
+        ) : (
+          <g opacity={op}>
+            {content?.kind === "narrative" ? (
+              <HouseCoin house={visited ? content.house : undefined} radius={NODE_R} color={color}
+                fillOpacity={isCurrent ? 0.98 : 1} strokeWidth={strokeWidth} guideId={`node-${n.id}`} />
+            ) : disc}
+            {content?.kind === "relational" && (
+              <g pointerEvents="none" fill="none" stroke={NEUTRAL.void} strokeLinejoin="round">
+                {ENCOUNTER_TRIANGLES.map((points, i) => <polygon key={i} points={points} />)}
+              </g>
+            )}
           </g>
         )}
       </g>
     );
   });
-
-  // The card of the pinned node, or else of the one under the pointer or focus.
-  const cardNode = positioned.find((n) => n.id === (pinnedId ?? indicatedNodeId) && eligible.has(n.id));
-  const cardKind = cardNode && contentAt(cardNode.id)?.kind;
 
   return (
     <svg
@@ -286,22 +267,12 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
       viewBox={`${minX} ${minY} ${w} ${h}`}
       preserveAspectRatio="xMidYMid meet"
       style={{ width: "100%", height: "100%", ...style }}
-      role={onSelectNode ? "group" : "img"}
+      role={onEnterNode ? "group" : "img"}
       aria-label={MAP_COPY.title}
     >
       <defs>{edgeDefs}{haloDefs}</defs>
       {edgeEls}
       {nodeEls}
-      {onSelectNode && positioned.map((n) =>
-        eligible.has(n.id) && <MapNodeCardSlot key={`slot-${n.id}`} node={n} />)}
-      {cardNode && cardKind && (
-        <MapNodeCard
-          node={cardNode}
-          kind={cardKind}
-          color={nodeColor(cardNode.id)}
-          onEnter={onEnterNode && pinnedId === cardNode.id ? () => onEnterNode(cardNode.id) : undefined}
-        />
-      )}
     </svg>
   );
 }

@@ -1,7 +1,7 @@
 import { ELEMENT_BUFFS, MODALITY_BUFFS } from "@/game/data";
 import { FORTUNE_BONUS } from "@/game/fortune";
 import type { PlanetName, PlanetPlacement, PlanetStats } from "@/game/types";
-import { CROSSING, STAT_LABEL } from "./interface";
+import { STAT_LABEL } from "./interface";
 
 export const ABOUT = {
   title: "About",
@@ -82,7 +82,7 @@ export const GUIDE_COPY = {
     planet: {
       movePress: {
         label: "The other's action",
-        body: "Their {planet} intends to damage you. At zero Health, your planet goes dark and cannot respond.",
+        body: "Their {planet} intends to damage you. If your planet reaches zero Health, the hit stops there and your planet cannot respond.",
       },
       moveEase: {
         label: "The other's action",
@@ -100,7 +100,7 @@ export const GUIDE_COPY = {
       },
       aspects: {
         label: "The lines between planets",
-        body: "Aspects carry effects between planets. Green keeps the effect and red reverses it. Planets in the same sign share the full effect.",
+        body: "Green aspects carry effects and red ones reverse them. Planets in one sign share the full effect. A hit stops if its target goes dark.",
       },
       ruler: {
         label: "The ruling planet",
@@ -128,17 +128,7 @@ export const GUIDE_COPY = {
       },
       reachable: {
         label: "Choose your next stop",
-        body: "Choose a glowing circle. A star marks a relational encounter. A coin marks a narrative encounter.",
-      },
-    },
-    card: {
-      crossing: {
-        label: CROSSING.title,
-        body: "Spend Light to restore Health. You can also release one stat gain per planet for Light. At the last Crossing, release all gains.",
-      },
-      kind: {
-        label: "This encounter",
-        body: "Meet another to earn Light or enter a house to see what it offers. A house may cost you Health or Light.",
+        body: "Select a glowing circle to travel there. Stars mark relational encounters. Rosettes mark narrative encounters.",
       },
     },
   },
@@ -199,8 +189,8 @@ export const SCREEN_HELP: Record<HelpScreen, { title: string; paragraphs: string
     title: "The Chart",
     paragraphs: [
       "Your chart is the character sheet, the save file, and the artifact you keep — one object, and everything in the game reads from it.",
-      "Tap a planet to read it: the panel names its sign, its dignity there, and its stats — the small i opens fuller study notes. The arc around each planet shows its Health. Planets drawn as faint outlines have not yet unlocked.",
-      "Your planets keep their places in the twelve signs. The lines between them are aspects. Green lines carry the effect forward and red lines reverse it. A planet passes on even the hit that brings it to zero Health. It then goes dark and cannot act or pass on another effect until it regains Health.",
+      "Tap a planet to read it: the panel names its sign, its dignity there, and its stats — the small i opens fuller study notes. The arc around each planet shows its Health. Planets appear as faint outlines until they are revealed.",
+      "Your planets keep their places in the twelve signs. The lines between them are aspects. Green lines carry the effect forward and red lines reverse it. A hit that brings a planet to zero Health stops there. The planet goes dark and cannot act again until it regains Health.",
     ],
   },
 };
@@ -208,9 +198,7 @@ export const SCREEN_HELP: Record<HelpScreen, { title: string; paragraphs: string
 /** One grounded line per planet — its core astrological significations in a
  *  plain, textbook register (drawn from docs/writing/planets.md archetypes).
  *
- *  Two lines in the panel, so keep each under ~68 characters: the gloss sits
- *  above a fixed table in a card whose width is set by that table, and a third
- *  line pushes everything below it down. */
+ *  Aim for two lines beneath the stat table (about 68 characters). */
 export const PLANET_GLOSS: Record<PlanetName, string> = {
   Sun: "Identity and vitality — the self, the will, and the urge to lead.",
   Moon: "The emotional inner life — instinct, memory, comfort, and mood.",
@@ -227,10 +215,16 @@ export const PLANET_GLOSS: Record<PlanetName, string> = {
 
 const article = (s: string) => (/^[aeiou]/i.test(s) ? "an" : "a");
 
-/** Prose for the per-stat drop-down: the planet's innate level and the sign
- *  qualities that lift it. The stat's name is the metric's name, so there is no
- *  "expressed as" translation left to state. */
-export function describeStat(p: PlanetPlacement, key: keyof PlanetStats): string {
+export type StudyKey = keyof PlanetStats | "core" | "placement" | "gains";
+
+/** The selected row or column shares the space beneath the table with the planet's gloss. */
+export function describeStat(p: PlanetPlacement, key: StudyKey, other = false): string {
+  if (key === "core") return "This planet starts with the same Base stats in every chart.";
+  if (key === "placement") return "Place shows the bonuses from this planet’s sign and sect.";
+  if (key === "gains") return other
+    ? "Run shows the bonuses the Other receives on this map."
+    : "Run shows how houses and Crossings have changed this planet’s stats.";
+
   const word = STAT_LABEL[key];
   const core = p.base[key];
   const strong = key === "luck" ? 72 : key === "resolve" ? 48 : 36;

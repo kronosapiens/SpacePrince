@@ -97,7 +97,7 @@ The game asserts nothing about whether astrology is true, only that it is useful
 Three later readings of the same sky shape what the player sees.
 *Sefer Yetzirah* counts the world in ten numbers and twenty-two letters, the seven planets and twelve signs among them, and reads each one in the world, the year and the soul at once; the kabbalists drew that count as a tree.
 [The map](mechanics/map.md) is a tree of this kind, and once in a while the Tree itself.
-Late antiquity made the order of the spheres a road for the soul, and the [planets arrive](mechanics/mechanics.md#111-planet-unlock-schedule) in that order.
+Late antiquity made the order of the spheres a road for the soul, and the [planets arrive](mechanics/mechanics.md#111-planet-reveal-schedule) in that order.
 The [palette](presentation/style.md#planetary-palette) draws on the Golden Dawn's Queen scale for planets and King scale for elements.
 The [source notes](research/astrology/kabbalah-hermetic-notes.md) hold the passages, and say where these traditions disagree with one another.
 
@@ -181,7 +181,7 @@ The target is an average of about $0.50 of gas per run; a single long run may co
 If gas runs over, the game gets harder or shorter; the price and the paymaster stay.
 The ephemeris runs only at mint, and the Others are minted Princes.
 
-Achievements carry a Prince's progression past the planet unlocks.
+Achievements carry a Prince's progression beyond the last planet reveal.
 A free sample run stays in the browser, so it costs no gas.
 What happens if a game reaches a gas limit remains open ([#31](https://github.com/kronosapiens/SpacePrince/issues/31)).
 

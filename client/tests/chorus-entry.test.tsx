@@ -52,10 +52,8 @@ function click(selector: string) {
   if (!element) throw new Error(`Missing ${selector}`);
   act(() => element.dispatchEvent(new MouseEvent("click", { bubbles: true })));
 }
-/** Pin the node's card, then travel from its button. */
 function enter(nodeId: string) {
   click(`[data-guide="node-${nodeId}"]`);
-  click(".map-node-card .ps-action");
 }
 function current() { return loadPrince()!.runs.at(-1)!; }
 function setup(kind: "relational" | "narrative", prince = createStubPrince(), seed = 42) {

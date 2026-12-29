@@ -12,7 +12,7 @@ export const MARKS = {
 
 const ACHIEVEMENT_COPY: Record<Achievement["id"], { name: string; condition: string }> = {
   [MARK.firstSteps]: { name: "First Steps", condition: "Complete your first map." },
-  [MARK.seven]: { name: "The Seven", condition: "Unlock all seven planets." },
+  [MARK.seven]: { name: "The Seven", condition: "Reveal all seven planets." },
   [MARK.farShore]: { name: "The Far Shore", condition: "Complete a seven-map run." },
   [MARK.lastEmber]: { name: "The Last Ember", condition: "Go from seven lit planets to one, then return to seven in the same run." },
   [MARK.unscathed]: { name: "Unscathed", condition: "Complete the fourth map or a later one, meeting at least three Others without any of your planets going dark on that map." },

@@ -29,9 +29,7 @@ export const CORONA_REACH = 86;
 const ASPECT_BREADTH = 14;
 const ASPECT_OVERRUN = 4;
 
-/** The outline round a planet's panel, and round a map node's card, which
- *  wears the same card: concentric with it (the card's 14px corner plus the
- *  padding). */
+/** The outline follows the planet panel's 14px corners plus the padding. */
 const CARD_PAD = 8;
 export function cardShape(rect: GuideRect): GuideShape {
   return boxShape(rect, CARD_PAD, CARD_PAD, 14 + CARD_PAD);

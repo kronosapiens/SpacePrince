@@ -30,6 +30,9 @@
   --ps-table-heading-size: 22px;
   --ps-table-heading-tracking: 0.02em;
   --ps-table-label-width: 120px;
+  --ps-description-size: 24px;
+  --ps-health-width: 3.5em;
+  --ps-actions-margin-top: 20px;
   --ps-caret-size: 0.45em;
   --ps-caret-gap: 0.3em;
   --ps-caret-align: 0.12em;
@@ -90,7 +93,6 @@
   --turn-dot-faint-opacity: 0.35;
 
   --narrative-coin-size: clamp(80px, 12svh, 120px);
-  --narrative-heading-split: 40%;
   --narrative-heading-gap: 28px;
   --narrative-gap: 16px;
   /* Each option's padding above and below. */
@@ -142,7 +144,7 @@
 
   --tint-opacity: 0.08; /* v2 is more chromatic than v1; halved with the chart's glow ramps */
   --starfield-opacity: 0.8;
-  --dim-brightness: 0.65; /* the half of the screen the awaited click is not in (style.md §7) */
+  --dim-brightness: 0.8; /* the half of the screen the awaited click is not in (style.md §7) */
 
   --pad: 24px;
   --pad-tight: 12px;

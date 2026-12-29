@@ -39,10 +39,10 @@ describe("run gains", () => {
     expect(row).toMatchObject({ gains: -12, total: row.core + row.placement - 12 });
   });
 
-  it("keeps Fortune through turns and reloads, separate from the planet's lasting gains", () => {
+  it("keeps both charts' Fortune bonuses through turns and reloads, separate from lasting gains", () => {
     const run = gain({ ...beginRun(42, FIRST_MAP_SEED), mapsCompleted: 6 }, "Mercury", "testimony", 12);
     const entered = enterNode({
-      run, chart: prince.chart, nodeId: "2C", lifetimeRelationalEncounterCount: 1, encounterIdSeed: 2,
+      run, chart: prince.chart, nodeId: "2C", lifetimeRelationalEncounterCount: 1, encounterIdSeed: 7,
     });
     expect(entered.encounter).toMatchObject({ kind: "relational", fortunate: ["Mercury"] });
     const chart = runChart(prince.chart, entered);
@@ -55,8 +55,12 @@ describe("run gains", () => {
     expect(result.encounterEnded).toBe(false);
     expect(result.log.opponentDelta).toBe(boosted.affliction);
     expect(result.run.gains).toEqual(run.gains);
+    const otherMoon = result.encounter.opponentChart.planets.Moon;
+    expect(otherMoon.fortunate).toBe("relational");
     savePrince({ ...prince, runs: [result.run] });
     const saved = loadPrince()!.runs[0]!;
+    if (saved.encounter?.kind !== "relational") throw new Error("Expected a saved relational encounter");
+    expect(getEffectiveStats(saved.encounter.opponentChart, "Moon")).toEqual(getEffectiveStatsFromPlacement(otherMoon));
     expect(getEffectiveStats(runChart(prince.chart, saved), "Mercury")).toEqual(boosted);
     expect(getEffectiveStats(runChart(chart, { ...saved, encounter: null }), "Mercury")).toEqual(before);
   });

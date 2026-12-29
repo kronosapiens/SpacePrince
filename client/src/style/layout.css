@@ -556,6 +556,7 @@ button.invite-text:focus-visible {
 }
 .turn-dots {
   display: block;
+  margin-bottom: var(--light-stack-gap);
   width: calc(var(--turns) * (2 * var(--turn-dot-radius) + var(--turn-dot-gap)));
   height: calc(2 * var(--turn-dot-radius));
   overflow: visible;
@@ -609,32 +610,8 @@ button.invite-text:focus-visible {
   .map-content { height: auto; }
   .map-diagram-wrap { flex: none; height: min(600px, 75svh); min-height: 0; }
 }
-/* The card beside a reachable node (MapNodeCard): the planet panel's card and
-   action button (`.ps-*`, below) around its own lines. The box it sits
-   in reserves the pinned height and takes no pointer, and the card takes one
-   only once pinned, so a card under the pointer never hides the map from it. */
-.map-node-fo { overflow: visible; pointer-events: none; }
-/* The top node's card is taller than the room above its node and rises past
-   the map's edge into the page's margin, so the map does not clip. */
+/* The node glow extends beyond the map padding. */
 .map-svg { overflow: visible; }
-/* Over `.ps-card`'s full height: this card is as tall as its lines. */
-.ps-card.map-node-card { height: auto; }
-.map-node-card.is-pinned { pointer-events: auto; }
-/* Sentence case, as the panel sets its other labels: in the panel's capitals
-   the kind of encounter overruns the card. */
-.map-node-kind {
-  font-size: 22px;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-/* The panel fills an action while its effect is previewed; this button has
-   nothing to preview, so the pointer or focus fills it. */
-.map-node-card .ps-action:is(:hover, :focus-visible) {
-  background: var(--vc);
-  color: var(--void);
-  filter: drop-shadow(0 0 8px var(--vc));
-  transform: none;
-}
 
 /* ── Relational ────────────────────────────────────────────────────────────── */
 
@@ -773,18 +750,6 @@ button.invite-text:focus-visible {
    lays out the table, gridlines, spacing, and text wrapping; the card auto-sizes
    and the box height animates for the study drop-down. Sized in viewBox units
    so it scales with the chart. */
-/* No transition until `is-ready` (set after first paint), so the panel snaps
-   into being on the initial click instead of growing in. Once ready, the study
-   and stat drop-downs animate their height change. */
-.ps-fo { transition: none; }
-.ps-fo.is-ready {
-  transition:
-    height 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    y 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .ps-fo.is-ready { transition: none; }
-}
 .ps-card {
   box-sizing: border-box;
   height: 100%;
@@ -808,11 +773,12 @@ button.invite-text:focus-visible {
   margin-right: var(--ps-caret-gap);
   opacity: 0.7;
   transform: rotate(0deg);
-  transition: transform 200ms ease, opacity 200ms ease;
 }
 .is-open .ps-tri { transform: rotate(90deg); opacity: 1; }
 
 .ps-study-toggle { letter-spacing: inherit; }
+/* Balance the triangle so the name centres over the epithet. */
+.ps-name .ps-study-toggle { padding-right: calc(var(--ps-caret-size) + var(--ps-caret-gap)); }
 .ps-study-toggle:is(:hover, :focus-visible) .ps-tri { opacity: 1; }
 
 .ps-title {
@@ -824,19 +790,20 @@ button.invite-text:focus-visible {
   text-align: center;
   line-height: 1.12;
 }
-/* Keep the name and epithet together, centred beside the Health readout. */
+/* Health previews grow to the right without shifting the glyph or name. */
 .ps-head {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr var(--ps-health-width);
   align-items: center;
-  justify-content: center;
-  gap: 20px;
+  gap: 12px;
 }
+.ps-health { justify-self: start; }
 .ps-name,
 .ps-epithet { white-space: nowrap; }
 /* Epithet on its own line — the name + role together overrun the panel for the
    longest planets (Saturn, Mercury) once the disclosure triangle is added.
    Stacking reads as a name/title pair and is immune to label length. */
-.ps-epithet { display: block; font-size: 22px; }
+.ps-epithet { display: block; margin-inline: auto; font-size: 22px; letter-spacing: inherit; }
 .ps-epithet, .ps-gloss { color: var(--bone); opacity: 0.92; }
 
 .ps-fo .ps-card { background: rgba(11, 10, 15, 0.9); }
@@ -845,7 +812,7 @@ button.invite-text:focus-visible {
   display: flex;
   justify-content: center;
   gap: 22px;
-  margin-top: 12px;
+  margin-top: var(--ps-actions-margin-top);
 }
 .ps-action {
   width: 165px;
@@ -877,9 +844,37 @@ button.invite-text:focus-visible {
   filter: drop-shadow(0 0 8px var(--vc));
 }
 .ps-study-toggle:focus-visible,
+.ps-epithet:focus-visible,
 .ps-action:focus-visible {
   outline: 2px solid var(--bone);
   outline-offset: 4px;
+}
+/* The compact divider becomes the underline beneath the column headings. */
+.ps-body {
+  position: relative;
+  margin-top: 13px;
+}
+.ps-body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background-color: color-mix(in srgb, var(--mist) 24%, transparent);
+}
+.is-open .ps-body::before {
+  transform: translateY(var(--ps-rule-y));
+  background-color: color-mix(in srgb, var(--gold) 28%, transparent);
+}
+/* Keep both layouts measurable. Only the active one sizes the panel. */
+.ps-body > [aria-hidden="true"] {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+.ps-study[aria-hidden="true"],
+.ps-compact[aria-hidden="true"] :is(.ps-number, .ps-actions) {
+  visibility: hidden;
+  opacity: 0;
 }
 .ps-stats {
   container-type: inline-size;
@@ -889,9 +884,7 @@ button.invite-text:focus-visible {
   align-items: center;
   justify-content: space-evenly;
   gap: 6px;
-  border-top: 1px solid color-mix(in srgb, var(--mist) 24%, transparent);
-  margin-top: 13px;
-  padding-top: 10px;
+  padding-top: 11px;
 }
 .ps-health, .ps-stats {
   font: 500 26px/1.1 var(--serif);
@@ -906,30 +899,21 @@ button.invite-text:focus-visible {
   .ps-action { transform: none; }
 }
 
-/* Open: the symbolic gloss + the derivation table. */
-.ps-study { animation: ps-fade 220ms ease; }
-.ps-gloss {
-  font-family: var(--serif);
-  font-size: 24px;
-  line-height: 1.25;
-  text-align: center;
-  margin-top: 18px;
-}
+/* Open: derivation table and a shared space for the gloss or explanation. */
+.ps-study { padding-top: 9px; }
 .ps-table {
   font-family: var(--serif);
   width: 100%;
-  margin-top: 22px;
   border-collapse: collapse;
   table-layout: fixed;
 }
 .ps-table th,
 .ps-table td {
   text-align: center;
-  padding: 6px 6px;
+  padding: 6px 3px;
 }
 /* Reserve the stat names' width; numeric columns share the remaining room. */
 .ps-table col.c-label { width: var(--ps-table-label-width); }
-.ps-table.has-gains :is(th, td) { padding-inline: 3px; }
 .ps-table.has-bonus {
   --ps-table-heading-size: 18px;
   --ps-table-heading-tracking: 0;
@@ -952,7 +936,6 @@ button.invite-text:focus-visible {
   font-size: var(--ps-table-heading-size);
   color: var(--mist);
   letter-spacing: var(--ps-table-heading-tracking);
-  border-bottom: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
 }
 .ps-table tbody td {
   font-size: 20px;
@@ -964,27 +947,28 @@ button.invite-text:focus-visible {
   padding-inline: 0.13em 0;
   text-align: left;
 }
+button.ps-epithet:is(:hover, :focus-visible),
+.ps-table th .ps-study-toggle:hover,
 .ps-rowlabel .ps-study-toggle:is(:hover, :focus-visible, [aria-expanded=true]) .stat-label > span {
   text-decoration: underline 1px var(--gold);
   text-underline-offset: 0.17em;
 }
 
-.ps-blurb {
+/* Sharing one grid cell lets the longest description set the panel height. */
+.ps-description {
+  display: grid;
+  align-items: center;
   font-family: var(--serif);
-  font-size: 20px;
-  line-height: 1.4;
-  color: var(--bone);
-  opacity: 0.85;
-  letter-spacing: 0.01em;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+  font-size: var(--ps-description-size);
+  line-height: 1.25;
+  text-align: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--mist) 24%, transparent);
 }
-
-@keyframes ps-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+.ps-description > div { grid-area: 1 / 1; }
+.ps-description > [aria-hidden="true"] { visibility: hidden; }
+.ps-blurb { color: var(--bone); opacity: 0.85; }
 
 @media (max-width: 899px) {
   .relational-rulerbar { gap: 4px; }
@@ -1017,7 +1001,7 @@ button.invite-text:focus-visible {
 }
 .narrative-heading {
   display: grid;
-  grid-template-columns: minmax(0, calc(var(--narrative-heading-split) - var(--narrative-heading-gap) / 2)) minmax(0, 1fr);
+  grid-template-columns: var(--narrative-coin-size) minmax(0, 1fr);
   gap: var(--narrative-heading-gap);
   align-items: center;
   /* The 38-unit halo extends 10 units past the coin's 56-unit viewBox. */
@@ -1025,10 +1009,8 @@ button.invite-text:focus-visible {
 }
 .narrative-coin {
   display: block;
-  justify-self: end;
-  width: var(--narrative-coin-size);
+  width: 100%;
   height: auto;
-  max-width: 100%;
   aspect-ratio: 1;
   overflow: visible;
 }
@@ -1051,8 +1033,8 @@ button.invite-text:focus-visible {
   letter-spacing: 0.01em;
   text-align: left;
 }
+.narrative-house > span { display: inline-block; }
 .narrative-house-gloss {
-  display: block;
   color: var(--mist);
   font-weight: 400;
 }
@@ -1506,6 +1488,7 @@ button.invite-text:focus-visible {
   overflow: visible;
 }
 .ps-rowlabel .stat-label svg {
+  visibility: hidden;
   width: 1em;
   vertical-align: -0.11em;
 }
@@ -1514,6 +1497,17 @@ button.invite-text:focus-visible {
   width: 0.95em;
   margin-right: 0;
   vertical-align: -0.1em;
+}
+.ps-stats .stat-label {
+  display: inline-block;
+  vertical-align: -0.1em;
+}
+.ps-stats .stat-label svg {
+  display: block;
+  width: var(--ps-table-label-size);
+}
+.ps-compact[aria-hidden="true"] .stat-label svg {
+  transform: translate(var(--ps-offset));
 }
 
 /* Guide overlay — one translucent tracing sheet laid over the live screen.
@@ -1601,6 +1595,11 @@ button.invite-text:focus-visible {
   max-width: 240px;
   padding: 11px 18px 12px;
   text-align: center;
+}
+/* Above the house title there's room for a wider, shorter note. */
+body:has(.narrative-column) .guide-overview {
+  max-width: 440px;
+  text-wrap: balance;
 }
 .guide-controls {
   position: absolute;
@@ -2345,13 +2344,12 @@ body:has(.guide-overlay) .dev-keys { display: none; }
       max(var(--mobile-gap), env(safe-area-inset-left));
   }
   .chart-layout-chart { scroll-margin-top: calc(var(--mobile-header-height) + env(safe-area-inset-top)); }
-  .ps-mobile { margin-top: var(--mobile-gap); height: auto; }
+  .ps-mobile { margin-top: var(--mobile-gap); --ps-table-label-size: var(--mobile-panel-text-size); }
   .ps-mobile .ps-content { padding: var(--mobile-gap); }
-  .ps-mobile .ps-head { gap: 12px; flex-wrap: wrap; }
   .ps-mobile .ps-title { font-size: var(--mobile-panel-title-size); }
-  .ps-mobile :is(.ps-gloss, .ps-blurb, .ps-health, .ps-stats) { font-size: var(--mobile-panel-text-size); }
+  .ps-mobile :is(.ps-description, .ps-health, .ps-stats) { font-size: var(--mobile-panel-text-size); }
   .ps-mobile .ps-epithet { font-size: var(--mobile-panel-small-size); }
-  .ps-mobile .ps-actions { gap: 12px; margin-top: var(--mobile-gap); }
+  .ps-mobile .ps-actions { gap: 12px; }
   .ps-mobile .ps-action {
     flex: 1;
     min-width: 0;
@@ -2362,7 +2360,6 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   .ps-mobile .ps-study-toggle { min-height: var(--mobile-touch-size); }
   .ps-mobile .ps-table { table-layout: auto; }
   .ps-mobile .ps-table col { width: auto; }
-  .ps-mobile .ps-table:not(.has-bonus) :is(th, td) { padding-inline: 3px; }
   .ps-mobile .ps-table thead th { font-size: var(--mobile-panel-small-size); letter-spacing: 0; }
   .ps-mobile .ps-table tbody td,
   .ps-mobile .ps-table tbody td.ps-rowlabel { font-size: var(--mobile-panel-text-size); }

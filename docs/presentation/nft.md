@@ -97,7 +97,7 @@ The visual system mirrors the mechanical structure of the game.
 1. **Immutable Core** — derived from the chart: the wheel, the planets in their signs, the aspect web.
    Never changes.
 
-2. **Planet revelation** — planets are progressively revealed per the **Macrobian ascent** (Moon → Mercury → Venus → Sun → Mars → Jupiter → Saturn): the Moon from the start, each subsequent planet at a cumulative relational-encounter count of `2^i` for `i = 0..5` ([mechanics.md §11.1](../mechanics/mechanics.md#111-planet-unlock-schedule)).
+2. **Planet revelation** — planets are progressively revealed per the **Macrobian ascent** (Moon → Mercury → Venus → Sun → Mars → Jupiter → Saturn): the Moon from the start, each subsequent planet at a cumulative relational-encounter count of `2^i` for `i = 0..5` ([mechanics.md §11.1](../mechanics/mechanics.md#111-planet-reveal-schedule)).
    Unrevealed planets render as ghosts at hairline weight — present as potential, not yet awakened.
 
 3. **The Star-Field** — every run inscribes one star (see below).
@@ -171,7 +171,7 @@ Both use fixed bone RGB.
 
 The NFT evolves only on **meaningful state changes**:
 
-- A planet revealed by the unlock schedule
+- A newly revealed planet
 - A run's final Light (a new star)
 - A newly earned achievement mark
 

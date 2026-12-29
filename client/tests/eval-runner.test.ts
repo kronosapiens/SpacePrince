@@ -61,15 +61,14 @@ describe("seeded runner", () => {
   });
 
   it("keeps the run alive when a new planet unlocks after the last lit planet falls", () => {
-    const { steps } = runTrial(trial(2, 117), undefined, { startingLifetimeRelationalEncounterCount: 1 });
-    const [house, entered, turn, unlocked, next] = steps.slice(2);
-    expect(house).toMatchObject({ kind: "narrative", chosen: "Moon" });
-    expect(entered).toMatchObject({ kind: "enter", encounter: "relational", lifetimeRelationalEncounterCount: 1 });
-    expect(turn).toMatchObject({ kind: "turn", combusts: ["Moon", "Mercury"] });
-    expect(unlocked).toMatchObject({ kind: "unlock", planet: "Venus", lifetimeRelationalEncounterCount: 2, rescuedByUnlock: true });
-    expect(next).toMatchObject({ kind: "enter", lifetimeRelationalEncounterCount: 2 });
+    const { steps } = runTrial(trial(2, 13), undefined, { startingLifetimeRelationalEncounterCount: 0 });
+    const [entered, turn, unlocked, next] = steps.slice(1);
+    expect(entered).toMatchObject({ kind: "enter", encounter: "relational", lifetimeRelationalEncounterCount: 0 });
+    expect(turn).toMatchObject({ kind: "turn", combusts: ["Moon"] });
+    expect(unlocked).toMatchObject({ kind: "unlock", planet: "Mercury", lifetimeRelationalEncounterCount: 1, rescuedByUnlock: true });
+    expect(next).toMatchObject({ kind: "enter", lifetimeRelationalEncounterCount: 1 });
     expect(unlocked!.light).toBe(turn!.light);
-    expect(unlocked!.tension.Venus).toBe(0);
+    expect(unlocked!.tension.Mercury).toBe(0);
   });
 
   it("can start the next fresh run at the previous run's final lifetime count", () => {

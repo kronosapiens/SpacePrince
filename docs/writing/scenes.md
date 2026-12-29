@@ -117,7 +117,7 @@ Keep planet names, eligibility, numerical costs, and gains in the interface.
 The [occupants’ dignity](../mechanics/encounters.md#5-planets-in-the-house) affects which ordinary responses the player is likely to see.
 
 In the [seven houses with a joy planet](../mechanics/encounters.md#4-joy), write a seventh line for Joy.
-It appears independently of the draw when that planet is unlocked and at full Health on arrival and the offer has eligible recipients.
+It appears independently of the draw when that planet is revealed and at full Health on arrival and the offer has eligible recipients.
 The joy planet can sit out.
 The player chooses between Joy and the ordinary responses.
 

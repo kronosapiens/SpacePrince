@@ -79,16 +79,17 @@ The provider runs one effect: save the Prince when it changes, clear storage whe
 Screens never call `savePrince` or `clearPrince`; they dispatch actions, and persistence is reactive.
 The run's in-memory event log (`Run.events`) is stripped on save.
 
-Dev settings (`state/settings.ts`, key `sp:settings:v1`) are small and toggle-shaped: unlock all planets, force the next node to a narrative house or a relational encounter.
+Dev settings (`state/settings.ts`, key `sp:settings:v1`) are small and toggle-shaped: reveal all planets, force the next node to a narrative house or a relational encounter.
 
 ### Planetary chorus at encounter entry
 
 `useEnterNode` applies development overrides, samples a fresh entry seed, and commits the initialized encounter through `enterNode`.
 The map seed fixes the layout and encounter types.
-For relational encounters the entry seed selects the ruler, Other, opening move and the player's Fortune rolls.
-For houses it selects the house, whose natal sign determines the scene.
+For relational encounters the entry seed determines the ruler, the Other, both charts’ Fortune rolls and the opening move.
+The Other’s Fortune bonuses apply before it chooses that move.
+For narrative encounters the entry seed selects the house, whose natal sign determines the scene.
 The run seed, map seed and node ID reproduce the response draw from the Prince's state on arrival.
-The map records each visit so its color survives a reload or a new planet unlocking.
+The map records each visit so its color survives a reload or the reveal of a new planet.
 The player carries current Health into each encounter and the Other starts at half of its maximum Health after map bonuses.
 Tests and forecasts can inject an entry seed, while seeded evaluation retains its deterministic default draws.
 The [chorus catalogue](src/data/chorus/index.ts) imports the seven [YAML files](src/data/chorus/) through `@rollup/plugin-yaml` in both Vite and Vitest.
@@ -126,7 +127,8 @@ Adding a new `Math.random()` or `Date.now()` inside resolution-path game code is
 Key modules:
 
 - `turn.ts` shares `resolveExchange` between the preview and `resolveTurn`.
-  Each aspect carries its share of the full action even when the target goes dark.
+  A direct hit that takes its target to zero Health stops there.
+  If the target stays lit, each connection carries its share of the full action.
   The Other acts first, so a player planet that goes dark cannot reply.
 - `relational.ts` computes effective stats, the valence draw and direct exchange
 - `projections.ts` converts the exchange into preview deltas and scoring beats
@@ -188,7 +190,7 @@ Start with the [balance objectives and evaluation method](../docs/evaluation.md)
 Use `pnpm eval:goals --out eval-results/before` for routine balance comparisons on full charts.
 Each of four encounter strategies plays all combinations of Rush or Explore, Save or Restore, and Skip or Train.
 Add `--quick` for a small sample.
-Reserve `--new-prince` for a separate study of the opening and planet unlocks.
+Reserve `--new-prince` for a separate study of the opening and planet reveals.
 After a rule change, repeat with the same settings and `--out eval-results/after`.
 Run `pnpm eval:compare eval-results/before eval-results/after` to compare the saved results.
 
@@ -215,15 +217,15 @@ Planning enumerates possible future announcements without inspecting live future
 Both use the house choices and route priorities of `survival`, forecasting encounters with their own actions.
 The standard `eval:goals` study shares the Damage rule of `aggressive` and tests shortest and longest paths to each Crossing.
 
-Use `--starting-encounters 0` to evaluate a first run with actual planet unlocks, opening on the fixed first map as the game does.
+Use `--starting-encounters 0` to evaluate a first run with actual planet reveals, opening on the fixed first map as the game does.
 The count includes only resolved relational encounters.
 Each trial starts independently at the selected lifetime count.
-Omit the option to start with all seven planets unlocked.
+Omit the option to start with all seven planets revealed.
 Clearing a relational encounter advances lifetime progress before checking for failure, including a new planet rescuing an otherwise combusted roster.
 Programmatic callers can pass a run's final lifetime count into the next `runTrial` call.
 
 Outputs include configuration, source revision and working-tree patch, run summaries, and paired comparisons with intervals resampled by chart.
-The report tracks tension created and eased during turns, planet losses and unlocks.
+The report tracks tension created and eased during turns, planet losses and reveals.
 Regenerate a full record with the replay ID from the report, supplying the same starting count when used.
 
 ```sh

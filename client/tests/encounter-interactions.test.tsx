@@ -4,7 +4,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EncounterRelationalScreen } from "@/screens/EncounterRelational";
-import { describeStat } from "@/copy/exposition";
+import { describeStat, PLANET_GLOSS } from "@/copy/exposition";
 import { ENCOUNTER_RULES } from "@/copy/interface";
 import { beginRelationalEncounter, encounterRuler } from "@/game/encounter";
 import { beginRun } from "@/game/run";
@@ -50,6 +50,7 @@ const get = (selector: string) => {
   return element;
 };
 const click = (selector: string) => act(() => get(selector).dispatchEvent(new MouseEvent("click", { bubbles: true })));
+const studyText = () => get('.ps-description > [aria-hidden="false"]').textContent;
 const focus = (selector: string) => act(() => {
   const element = get(selector);
   (element.closest('[role="button"]') as HTMLElement | null ?? element as HTMLElement).focus();
@@ -75,8 +76,8 @@ function setup(devAnimationControls = false) {
   return { prince, run, encounter, onCommitTurn, render };
 }
 
-// The Moon's 24 Damage darkens their Moon and heals their Mars for 6 through a square.
-function setupSquare(sign: SignName) {
+// The Moon's 24 Damage heals their Mars for 6 through a square if their Moon survives.
+function setupSquare(sign: SignName, health: number) {
   const game = setup();
   const { prince, encounter } = game;
   const self = prince.chart.planets;
@@ -91,6 +92,7 @@ function setupSquare(sign: SignName) {
   encounter.opponentChart.ascendantSign = sign;
   encounter.opponentChart.planets.Moon.sign = "Aries";
   encounter.opponentChart.planets.Mars.sign = "Cancer";
+  encounter.opponentState.Moon.tension = getEffectiveStats(encounter.opponentChart, "Moon").resolve - health;
   encounter.opponentState.Mars.tension = 12;
   game.render();
   return game;
@@ -100,15 +102,17 @@ describe("encounter interactions", () => {
   it("marks fortunate planets before selection and distinguishes the temporary bonus from run gains", () => {
     const { prince, run, encounter, render } = setup();
     encounter.fortunate = ["Moon"];
+    encounter.opponentChart.planets.Mars.fortunate = "relational";
     run.gains.Moon.testimony = 24;
     render();
     const { testimony: healing, affliction: damage, resolve, luck } = getEffectiveStats(prince.chart, "Moon");
     const mark = get(moon).closest('[role="button"]')!;
     expect(mark.getAttribute("aria-description")).toBe("Fortune · +12 Healing +12 Damage");
-    expect(container.querySelectorAll("g[aria-description]")).toHaveLength(1);
+    expect(get('[data-guide="chart-self"]').querySelectorAll("g[aria-description]")).toHaveLength(1);
     click(moon);
     const fortune = get('.ps-stats [title="Fortune"] svg').getAttribute("stroke");
     expect(get(moon).getAttribute("stroke")).toBe(fortune);
+    expect(get('[data-guide="planet-other-mars"]').getAttribute("stroke")).toBe(fortune);
     expect(mark.querySelector("text")?.getAttribute("fill")).toBe(fortune);
     expect(mark.querySelector("text")?.hasAttribute("stroke")).toBe(false);
     expect(get("#v2-halo-Fortune stop").getAttribute("stop-color")).toBe(fortune);
@@ -124,8 +128,56 @@ describe("encounter interactions", () => {
     expect(get(".ps-table th:nth-last-child(2)").textContent).toBe("Fortune");
     const row = get('[aria-label="Explain Healing"]').closest("tr")!;
     expect([...row.cells].slice(-3).map(cell => cell.textContent)).toEqual(["24", "12", String(healing + 24 + 12)]);
+  });
+
+  it("replaces the planet description with a stat explanation until deselected", () => {
+    const { prince } = setup();
+    click(moon);
+    click('[aria-label="Study Moon"]');
+    expect(studyText()).toBe(PLANET_GLOSS.Moon);
     click('[aria-label="Explain Fortune"]');
-    expect(get(".ps-blurb").textContent).toBe(describeStat(prince.chart.planets.Moon, "luck"));
+    expect(studyText()).toBe(describeStat(prince.chart.planets.Moon, "luck"));
+    click('[aria-label="Explain Fortune"]');
+    expect(studyText()).toBe(PLANET_GLOSS.Moon);
+  });
+
+  it("restores the planet description from the title without closing the study table", () => {
+    setup();
+    click('[data-guide="planet-self-venus"]');
+    click('[aria-label="Study Venus"]');
+    click('[aria-label="Explain Healing"]');
+    expect(get(".ps-epithet").textContent).toBe("THE LOVER");
+    click(".ps-epithet");
+    expect(studyText()).toBe(PLANET_GLOSS.Venus);
+    expect(get('[aria-label="Explain Healing"]').getAttribute("aria-expanded")).toBe("false");
+    expect(get('[aria-label="Study Venus"]').getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("explains all three columns even when Run is empty", () => {
+    setup();
+    click(moon);
+    click('[aria-label="Study Moon"]');
+    const runColumn = get('[aria-label="Explain Run"]').closest("th")!.cellIndex;
+    const rows = get(".ps-table").querySelectorAll("tbody tr");
+    expect([...rows].map(row => row.children[runColumn]!.textContent)).toEqual(["", "", "", ""]);
+    click('[aria-label="Explain Healing"]');
+    click('[aria-label="Explain Base"]');
+    expect(get('[aria-label="Explain Healing"]').getAttribute("aria-expanded")).toBe("false");
+    expect(studyText()).toContain("every chart");
+    click('[aria-label="Explain Place"]');
+    expect(studyText()).toContain("sign and sect");
+    click('[aria-label="Explain Run"]');
+    expect(studyText()).toContain("house");
+  });
+
+  it("explains the Other's Run column as map bonuses", () => {
+    setup();
+    click('[data-guide="planet-other-moon"]');
+    click('[aria-label="Study Moon"]');
+    click('[aria-label="Explain Run"]');
+    expect(studyText()).toContain("map");
+    click(".ps-epithet");
+    expect(studyText()).toBe(PLANET_GLOSS.Moon);
   });
 
   it("keeps the selected planet and shared actions when switching to the mobile layout", () => {
@@ -337,9 +389,9 @@ describe("encounter interactions", () => {
   });
 
   it.each([
-    ["Aries", 24], ["Taurus", 6], ["Cancer", 30], ["Leo", 0], ["Capricorn", 36],
-  ] as const)("previews the award and applies it once when the square lands (%s rising)", (sign, gain) => {
-    const { run, render } = setupSquare(sign);
+    ["Aries", 36, 24], ["Taurus", 36, 6], ["Cancer", 36, 30], ["Leo", 36, 0], ["Capricorn", 24, 36],
+  ] as const)("previews the award and applies it once on the last hit (%s rising, %i Health)", (sign, health, gain) => {
+    const { run, render } = setupSquare(sign, health);
     run.light = 36;
     render();
     click(moon);
@@ -349,8 +401,8 @@ describe("encounter interactions", () => {
 
     const t = timings().turn;
     const otherStart = t.primaryDelay + t.primaryGlowClear + t.interPhasePause;
-    const square = otherStart + t.propagationStart + t.propagationApplyOffset;
-    act(() => vi.advanceTimersByTime(square - 1));
+    const lastHit = otherStart + (health === 24 ? t.primaryDelay : t.propagationStart + t.propagationApplyOffset);
+    act(() => vi.advanceTimersByTime(lastHit - 1));
     expect(get(".light-readout-n").textContent).toBe("36");
     expect(container.querySelector(".light-readout-flash")).toBeNull();
     act(() => vi.advanceTimersByTime(1));

@@ -22,7 +22,7 @@ export const TIMINGS = {
     /** At least `propagationTravel`, so the pulse reaches the target before
      *  its line is cleared. */
     propagationClearOffset: 500,
-    /** The JS schedule and both CSS ripples. */
+    /** The JS schedule, disc flare and both ripples. */
     combustRippleDuration: 1000,
     /** The ember flash over the wheel. */
     combustFlash: 500,
@@ -37,7 +37,6 @@ export const TIMINGS = {
     lightFlash: 500,
     lightPop: 500,
     actionGlow: 500,
-    combust: 2000,
     /** The line naming the Other's move fades in each time it shows a new turn's move. */
     announceFade: 250,
   },
@@ -107,7 +106,6 @@ export function applyTimings(): void {
     "--m-light-flash": turn.lightFlash,
     "--m-light-pop": turn.lightPop,
     "--m-planet-active": turn.actionGlow,
-    "--m-combust": turn.combust,
     "--m-announce-fade": turn.announceFade,
     "--m-framing-fade": mint.framingFade,
     "--m-title-fade": mint.titleFade,

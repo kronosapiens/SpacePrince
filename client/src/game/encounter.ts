@@ -1,4 +1,5 @@
 import { blankSideState, chartRuler, seededChart } from "./chart";
+import { rollFortune } from "./fortune";
 import { drawOpponentMove } from "./opponent-move";
 import { opponentSeedForRuler, seedRuler } from "./map-content";
 import { getEffectiveStatsFromPlacement } from "./relational";
@@ -69,10 +70,14 @@ export function beginRelationalEncounter(input: BeginRelationalInput): Relationa
     };
     opponentState[placement.planet].tension = getEffectiveStatsFromPlacement(placement).resolve / 2;
   }
+  const arrivalSeed = encounterIdSeed ?? acceptedSeed;
+  for (const planet of rollFortune(opponentChart, opponentState, roster, arrivalSeed, "other")) {
+    opponentChart.planets[planet].fortunate = "relational";
+  }
   // Mirrored matchup (MECHANICS §11.1): the opponent fields exactly the planets
   // the player has unlocked — Moon v Moon, then 2v2, up to 7v7. Turn count is
   // the map number, so a single planet may simply be sent on repeat turns.
-  const rng = mulberry32(encounterIdSeed ?? acceptedSeed);
+  const rng = mulberry32(arrivalSeed);
   const { sequence, opponentActions } = rollOpponentTurns(
     opponentChart, opponentState, roster, rng, mapNumber,
   );

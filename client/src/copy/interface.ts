@@ -7,8 +7,8 @@ export const closeCardLabel = (title: string) => `Close ${title.toLowerCase()}`;
 
 export const TITLE = {
   begin: "Begin",
-  tagline: "An astrological roguelike.",
-  desktopNote: "Best played on a desktop.",
+  tagline: "An astrological roguelike",
+  desktopNote: "Best played on a desktop",
 };
 
 export const SETTINGS = {
@@ -60,8 +60,9 @@ export const CHART_COPY = {
   label: (name: string, other: boolean) => `${name} natal chart${other ? " (other)" : ""}`,
   reroll: "Reroll chart",
   study: (planet: PlanetName) => `Study ${planet}`,
+  showDescription: "Show planet description",
   explain: (stat: string) => `Explain ${stat}`,
-  unlocked: (planet: PlanetName) => `${planet} unlocked`,
+  revealed: (planet: PlanetName) => `${planet} revealed`,
   placement: (sign: SignName) => `in ${sign}`,
 };
 
@@ -90,8 +91,7 @@ export function signedValue(value: Change["value"]): string {
 export const FORTUNE_EFFECT = `${STAT_LABEL.luck} · ` + ACTION_STATS
   .map(({ key }) => `${signedValue(FORTUNE_BONUS)} ${STAT_LABEL[key]}`).join(" ");
 
-/** Column headers of the study drop-down's stat table (PlanetStatsPanel).
- *  The gains column appears only once the run has changed one of the planet's stats. */
+/** Column headers of the planet study table. */
 export const STAT_COLUMNS = {
   core: "Base",
   placement: "Place",
@@ -153,7 +153,7 @@ export const CROSSING_PREVIEW = {
   again: "Begin again",
 };
 
-/** The map's node cards and end-of-run controls. */
+/** The map's accessible labels and end-of-run controls. */
 export const MAP_COPY = {
   title: "Map",
   newRun: "New Run",
@@ -163,11 +163,9 @@ export const MAP_COPY = {
     narrative: "Narrative encounter",
     crossing: CROSSING.title,
   },
-  enter: "Enter",
 } as const;
 
-/** A house's name, by house number less one: the scene's heading and the map's
- *  card for a reachable narrative encounter. */
+/** The scene heading by house number less one. */
 export const HOUSE_NAMES = [
   "First House", "Second House", "Third House", "Fourth House",
   "Fifth House", "Sixth House", "Seventh House", "Eighth House",

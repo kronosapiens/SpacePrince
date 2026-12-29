@@ -80,14 +80,13 @@ describe("propagation projections", () => {
     expect(computeProjectedEffects({ ...base, playerState }).other).toEqual({});
   });
 
-  it("projects the full incoming hit through a trine even when the actor loses its reply", () => {
+  it("stops an incoming hit at the planet it takes to zero Health", () => {
     const playerChart = seededChart(7);
     const opponentChart = seededChart(11);
     playerChart.planets.Sun.sign = "Aries";
     playerChart.planets.Saturn.sign = "Leo";
     const playerState = blankSideState();
     playerState.Sun.tension = getEffectiveStatsFromPlacement(playerChart.planets.Sun).resolve - 1;
-    const damage = getEffectiveStatsFromPlacement(opponentChart.planets.Saturn).affliction;
 
     const projected = computeProjectedEffects({
       playerChart, opponentChart,
@@ -98,7 +97,7 @@ describe("propagation projections", () => {
     });
 
     expect(projected.self.Sun?.delta).toBe(1);
-    expect(projected.self.Saturn?.delta).toBe(damage / 3);
+    expect(projected.self.Saturn).toBeUndefined();
     expect(projected.other).toEqual({});
     expect(playerState.Saturn.tension).toBe(0);
   });

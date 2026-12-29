@@ -57,7 +57,7 @@ Each strategy evaluates the announced move with the [game's turn resolver](../cl
 | Restore | Buy as many full restores as possible, each time choosing the planet missing the most Health. |
 
 Restore stops when the Prince cannot afford another purchase or no planet is missing at least 24 Health.
-Break ties in unlock order.
+Break ties in reveal order.
 Both rules keep all upgrades until Crossing VII, then release them all for Light.
 
 The [evaluator](../client/src/eval/play.ts) records a “revival” for each planet that goes from [zero Health to positive Health](mechanics/mechanics.md#10-health-and-recovery) during a house exchange.
@@ -74,7 +74,7 @@ Then use the following priorities in order.
 | Preserve | Maximize total remaining Health | Maximize net stat gains |
 
 **Adapt** uses Develop when the chart is above half Health on arrival and Preserve otherwise.
-Compare total current Health with half of total Stamina across all unlocked planets, including dark ones.
+Compare total current Health with half of total Stamina across all revealed planets, including dark ones.
 
 Count each point of Stamina (maximum Health), Damage, Healing and Fortune equally, subtracting any sacrifices.
 For example, giving up 12 Damage for 24 Stamina counts as a gain of 12.
@@ -147,7 +147,7 @@ For example, when Develop earns more than Preserve, check how much of the differ
 ## Running the evaluation
 
 **Use full charts for routine balance work.**
-All seven planets start unlocked and the game seed determines the opening map.
+All seven planets start revealed and the game seed determines the opening map.
 Keep early losses in these results so we can see where strategies begin to diverge.
 From `client/`, run the same sample before and after a change.
 
@@ -166,12 +166,12 @@ pnpm eval:compare eval-results/before eval-results/after
   All 48 combinations share the same starts, so an unlucky baseline can shift every mean in the same direction.
 - **First runs** — Once full-game balance settles, use `--new-prince` to study the opening separately.
   Each game starts with the Moon on the fixed opening map.
-  Unlocks apply during that run and reset for the next start.
+  Planet reveals apply during that run and reset for the next start.
 
 A matched start uses the same chart, game seed and starting roster.
 Strategies share arrival seeds at common nodes.
 Route and house draws are independent of turn tie-breaks, so taking more turns cannot shift the next route or house draw.
-Different legal choices and unlocks can still lead to different outcomes.
+Different legal choices and planet reveals can still lead to different outcomes.
 
 Each directory holds a Markdown report, `report.json` with per-start results in chart and game order, and the client changes from the recorded revision in `source.diff`.
 Keep these files local.

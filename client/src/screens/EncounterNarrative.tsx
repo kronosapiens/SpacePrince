@@ -13,7 +13,7 @@ import { HOUSE_COIN_GLOW } from "@/svg/map-style";
 import { houseVisit, narrativeContext, type Choice, type Selection } from "@/game/narrative";
 import { isOver } from "@/game/run";
 import { exchangeAside, exchangePrompt } from "@/copy/exchanges";
-import { CONTINUE, EXCHANGE, HOUSE_NAMES } from "@/copy/interface";
+import { CHART_COPY, CONTINUE, EXCHANGE, HOUSE_NAMES } from "@/copy/interface";
 import { useFirstGuide } from "@/components/useFirstGuide";
 import { remainingResolve } from "@/game/combust";
 import { projectPlanet } from "@/game/projections";
@@ -65,7 +65,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
   // Keep the original terms on screen while the chart shows the outcome.
   const [beforeCommit, setBeforeCommit] = useState<Run | null>(null);
   const offeredRun = encounter.resolved && beforeCommit ? beforeCommit : run;
-  const { text, lines } = getScenario(encounter.scenarioId);
+  const { sign, text, lines } = getScenario(encounter.scenarioId);
   const { ctx, visit } = useMemo(() => {
     const ctx = narrativeContext(prince, offeredRun, encounter.house, devUnlockAll);
     return { ctx, visit: houseVisit(offeredRun, prince, ctx) };
@@ -248,7 +248,7 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
       <div className="narrative-column anim-surface-in">
         <div className="narrative-body" data-guide="narrative-scene">
           <div className="narrative-heading">
-            <svg className="narrative-coin" data-guide="narrative-coin" viewBox="-28 -28 56 56" aria-hidden="true">
+            <svg className="narrative-coin" viewBox="-28 -28 56 56" aria-hidden="true">
               <defs>
                 <radialGradient id="narrative-coin-glow">
                   <stop offset="0%" stopColor={PLANET_PRIMARY[rulerPlanet]} stopOpacity={HOUSE_COIN_GLOW.core} />
@@ -260,8 +260,9 @@ export function EncounterNarrativeScreen(props: NarrativeScreenProps) {
               <HouseCoin house={house.num} color={PLANET_PRIMARY[rulerPlanet]} />
             </svg>
             <div className="narrative-house">
-              {HOUSE_NAMES[house.num - 1]}
-              <span className="narrative-house-gloss">{house.gloss}</span>
+              <span>{HOUSE_NAMES[house.num - 1]}</span>{" "}
+              <span>{CHART_COPY.placement(sign)}</span>
+              <div className="narrative-house-gloss">{house.gloss}</div>
             </div>
           </div>
           <p data-guide="narrative-text">{text}</p>
