@@ -1,6 +1,6 @@
 # Kabbalistic and Hermetic source notes
 
-Consulted 2026-12-28 to trace the Jewish, Hermetic and occult sources behind four parts of Space Prince: the order in which planets unlock, the Tree-shaped map, the planet and element colors, and the element signs on the four stats.
+Consulted 2026-12-28 to trace the Jewish, Hermetic and occult sources behind four parts of Space Prince: the order in which planets are revealed, the Tree-shaped map, the planet and element colors, and the element signs on the four stats.
 [astrology.md](astrology.md) places these sources in the history of astrology; these notes hold the passages, tables and locators.
 They paraphrase and quote sources; nothing here is game writing or an accepted design rule.
 These are symbolic systems used as design material, not claims about the cosmos, and not a statement of what Kabbalah teaches.
@@ -69,7 +69,7 @@ Dates given only on the strength of Wikipedia's citations are marked as such.
 - The Talmud lists the planets of the hours as Sun, Venus, Mercury, Moon, Saturn, Jupiter, Mars, the same cycle begun at the Sun ([Shabbat 156a](https://www.sefaria.org/Shabbat.156a.11), with [Rashi](https://www.sefaria.org/Rashi_on_Shabbat.156a.11.2)).
   The Short recension of Sefer Yetzirah closes its chapter on the planets with the same list ([4:12](https://www.sefaria.org/Sefer_Yetzirah.4.12)).
 
-Space Prince's [unlock order](../../mechanics/mechanics.md#111-planet-unlock-schedule) is the Chaldean order read from the Moon outward.
+Space Prince's [reveal order](../../mechanics/mechanics.md#111-planet-reveal-schedule) is the Chaldean order read from the Moon outward.
 The [strike grid](../../presentation/music.md#the-strike-grid--one-mode-per-encounter-a-degree-per-planet) uses the same order for pitch.
 
 ## The soul's journey through the spheres
@@ -92,8 +92,8 @@ The [strike grid](../../presentation/music.md#the-strike-grid--one-mode-per-enco
   Celsus, quoted by Origen, describes a ladder of seven gates with an eighth above: lead for Saturn, tin for Venus, copper for Jupiter, iron for Mercury, mixed metal for Mars, silver for the Moon, gold for the Sun (*Contra Celsum* 6.22).
   That order is the days of the week run backward from Saturday, and the metals are not the later standard set.
 
-Space Prince's docs call the unlock order the Macrobian ascent.
-Macrobius's list is a descent, and the unlock order is its exact reverse.
+Space Prince's docs call the reveal order the Macrobian ascent.
+Macrobius's list is a descent, and the reveal order is its exact reverse.
 The Poimandres is the closest ancient ascent in the game's order, and it lists what the soul surrenders, where a Prince gains a planet at each step.
 The phrase "Macrobian ascent" turned up in one book in a full-text search of archive.org, the *Cambridge History of Medieval English Literature*; it is not a set term.
 
@@ -192,8 +192,8 @@ No single assignment of the seven planets to the sefirot is standard, and the on
 - Matching the sefirot to the celestial spheres is older than all three Christian tables.
   Samuel ibn Matut (Guadalajara, 1370) calls the orbs "the astronomical sefirot … namely nine orbs and the lower world" (Chajes).
 
-On Agrippa's table the game's unlock order climbs from Yesod to Binah.
-The map does not use it: any unlocked planet can rule any node ([map.md](../../mechanics/map.md#1-scope-and-goals)).
+On Agrippa's table the game's reveal order climbs from Yesod to Binah.
+The map does not use it: any revealed planet can rule any node ([map.md](../../mechanics/map.md#1-scope-and-goals)).
 
 ## The Tree and its twenty-two channels
 
@@ -404,7 +404,7 @@ The [client palette](../../../client/src/svg/palette.ts) uses the Queen scale fo
 [The style reference](../../presentation/style.md#planetary-palette) shows how the game adapts them.
 Earth takes the olive from the four colors of row 32 bis.
 Fire shifts to apricot and Water to deep periwinkle.
-The unlock order and the rainbow are different orders.
+The reveal order and the rainbow are different orders.
 Read from Saturn, the spheres descend Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon; the ritual's rainbow runs Saturn, Jupiter, Mars, Sun, Mercury, Venus, Moon.
 Only Mercury and Venus trade places, the transposition Westcott's paper points out.
 The [Golden Dawn colors issue](https://github.com/kronosapiens/SpacePrince/issues/113) holds the palette comparisons and open tests.
@@ -423,7 +423,7 @@ The [four stats](../../presentation/style.md#elemental-glyphs) carry these trian
 
 | In the game | Source | Qualification |
 | --- | --- | --- |
-| Planets unlock Moon, Mercury, Venus, Sun, Mars, Jupiter, Saturn | The Chaldean order, read from the Moon outward | Macrobius's list of faculties runs the other way; the *Poimandres* ascent runs this way but names no planets |
+| Planet reveal order · Moon → Mercury → Venus → Sun → Mars → Jupiter → Saturn | The Chaldean order, read from the Moon outward | Macrobius's list of faculties runs the other way; the *Poimandres* ascent runs this way but names no planets |
 | Strike notes ordered Saturn low to Moon high | The same order, after Boethius ([music.md](../../presentation/music.md)) | |
 | A map of ten nodes and twenty-two edges, one pattern in thirty-two | The sefirot with the channels of Cordovero's own arrangement | Not Kircher's, so the Golden Dawn's path letters do not transfer |
 | Planet colors | Queen scale of the seven planetary paths in *777* | The spheres of Venus, Mercury and the Moon have different colors |

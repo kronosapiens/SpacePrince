@@ -18,7 +18,7 @@ export function PlanetIntroCard({ chart, planet, onClose }: PlanetIntroCardProps
   const placement = chart.planets[planet];
 
   return (
-    <InfoCard className="planet-intro-modal" ariaLabel={CHART_COPY.unlocked(planet)} onClose={onClose}>
+    <InfoCard className="planet-intro-modal" ariaLabel={CHART_COPY.revealed(planet)} onClose={onClose}>
       <div className="planet-intro" key={planet}>
         <Starfield />
         {["top-left", "top-right", "bottom-left", "bottom-right"].map((corner) => (

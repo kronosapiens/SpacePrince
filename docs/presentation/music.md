@@ -146,9 +146,9 @@ A planet's mode stays the same across its explore and battle variants as a choic
 
 This honors the caveat to carry forward: the mode serves the planet, and "7 planets = the 7 diatonic modes" must not harden into law — a planet may want harmonic minor or something non-diatonic.
 
-**A free arc from the unlock schedule.**
-The Macrobian unlock order ([mechanics.md §11.1](../mechanics/mechanics.md#111-planet-unlock-schedule): Moon → Mercury → Venus → Sun → Mars → Jupiter → Saturn) walks the ladder as Aeolian → Dorian → Mixolydian → Ionian — a dawn from lunar minor up to solar clarity — then Phrygian / Lydian / Locrian, where the transpersonal planets break the gradient: Mars stabs dark, Jupiter blazes brightest, Saturn arrives darkest as the final teacher.
-The music's emotional arc as the chart fills in is built into the unlock schedule for free.
+**A free arc from the reveal schedule.**
+The Macrobian reveal order ([mechanics.md §11.1](../mechanics/mechanics.md#111-planet-reveal-schedule): Moon → Mercury → Venus → Sun → Mars → Jupiter → Saturn) walks the ladder as Aeolian → Dorian → Mixolydian → Ionian — a dawn from lunar minor up to solar clarity — then Phrygian / Lydian / Locrian, where the transpersonal planets break the gradient: Mars stabs dark, Jupiter blazes brightest, Saturn arrives darkest as the final teacher.
+The music's emotional arc as the chart fills in is built into the reveal schedule for free.
 
 ---
 
@@ -162,7 +162,7 @@ Each planet an outcome touches rings its degree, so an outcome that touches seve
 
 Sun supplies the tonic, D5, at the middle of the seven-note arrangement.
 From low to high, the planets are Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon.
-This follows the planetary pitch order described in [Boethius, *Fundamentals of Music*, I.27](https://www.examenapium.it/cs/biblio/Godwin1993.pdf) and reverses the game's Macrobian unlock order.
+This follows the planetary pitch order described in [Boethius, *Fundamentals of Music*, I.27](https://www.examenapium.it/cs/biblio/Godwin1993.pdf) and reverses the game's Macrobian reveal order.
 The historical alignment concerns planetary ordering; the shared D tonic and seven parallel modes remain design choices.
 [Macrobius's own musical account, II.4](https://dokumen.pub/macrobius-commentary-on-the-dream-of-scipio-9780231880046.html) follows Cicero in placing the Moon lowest, so its pitch direction is opposite to ours.
 The ruler changes the mode and its intervals while the planetary ordering stays the same.

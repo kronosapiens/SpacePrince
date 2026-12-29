@@ -61,7 +61,7 @@ export const CHART_COPY = {
   reroll: "Reroll chart",
   study: (planet: PlanetName) => `Study ${planet}`,
   explain: (stat: string) => `Explain ${stat}`,
-  unlocked: (planet: PlanetName) => `${planet} unlocked`,
+  revealed: (planet: PlanetName) => `${planet} revealed`,
   placement: (sign: SignName) => `in ${sign}`,
 };
 

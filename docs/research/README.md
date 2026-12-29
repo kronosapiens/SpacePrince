@@ -16,7 +16,7 @@ The [replay](balance/historical/replay/README.md) includes group healing, while 
 
 ### Does it matter which planet you train?
 
-In the [December 17–21 study](balance/playing-to-the-ruler.md#results-with-the-merged-rules), choosing the house offer deliberately improved scores on fully unlocked charts.
+In the [December 17–21 study](balance/playing-to-the-ruler.md#results-with-the-merged-rules), choosing the house offer deliberately improved scores on fully revealed charts.
 The benefit of choosing particular planets remained uncertain.
 The [balance studies](balance/README.md) also compare following the ruler with always attacking.
 
@@ -78,11 +78,11 @@ Some repeated the same imagery or fit a different house just as well.
 The [historical sources](astrology/astrology.md#favorable-and-unfavorable-houses) distinguish a house’s prominence from its favorability.
 The [sign notes](astrology/sign-notes.md#how-a-sign-qualifies-a-house) suggest people, places and seasons for the [scene](../writing/scenes.md#the-sign).
 In [earlier trades](https://github.com/kronosapiens/SpacePrince/issues/10#issuecomment-6159675987), choosing an offer without Light could bypass a dignity penalty.
-Today the [house fixes the offers](../mechanics/houses.md#1-what-a-house-fixes) and the game weights the draw by the [combined dignity](../mechanics/encounters.md#5-planets-in-the-house) of unlocked occupants.
+Today the [house fixes the offers](../mechanics/houses.md#1-what-a-house-fixes) and the game weights the draw by the [combined dignity](../mechanics/encounters.md#5-planets-in-the-house) of revealed occupants.
 
 ### Why do the planets arrive Moon first?
 
-The [unlock order](../mechanics/mechanics.md#111-planet-unlock-schedule) is the [Chaldean order](astrology/kabbalah-hermetic-notes.md#the-order-of-the-planets) of the spheres, read outward from the Moon.
+The [reveal order](../mechanics/mechanics.md#111-planet-reveal-schedule) is the [Chaldean order](astrology/kabbalah-hermetic-notes.md#the-order-of-the-planets) of the spheres, read outward from the Moon.
 Macrobius lists what the soul acquires at each sphere on its way down, Saturn first; the Hermetic *Poimandres* lists what it gives up on the way back.
 The [notes](astrology/kabbalah-hermetic-notes.md#the-souls-journey-through-the-spheres) quote both, and show that Macrobius himself preferred a different order.
 

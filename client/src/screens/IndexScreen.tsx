@@ -55,7 +55,7 @@ export function IndexScreen() {
             <div className="index-row">
               Lifetime relational encounters: {prince.numRelationalEncounters}
               <span className="muted">
-                ({unlockedPlanets(prince.numRelationalEncounters, settings.unlockAll).length} unlocked)
+                ({unlockedPlanets(prince.numRelationalEncounters, settings.unlockAll).length} revealed)
               </span>
             </div>
             <div className="index-row">
@@ -146,7 +146,7 @@ export function IndexScreen() {
               onFocus={playFocusSound}
               onChange={(e) => update({ ...settings, unlockAll: e.target.checked })}
             />
-            Unlock all planets
+            Reveal all planets
           </label>
         </div>
         <div className="index-cheat">

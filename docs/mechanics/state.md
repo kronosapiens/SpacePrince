@@ -17,7 +17,7 @@ Because the target is onchain, structures are specified explicitly — field wid
 Prince {
   position:      Position,       -- birth lat/lon/dob; the uniqueness key (one Prince per quantized position)
   chart:         Chart,          -- memoized at mint: f(position) via compute_chart, stored to avoid re-running the ephemeris
-  numRelationalEncounters: u8,             -- cumulative lifetime relational encounters (saturating; only needs to reach 32); gates planet unlock (MECHANICS §11.1)
+  numRelationalEncounters: u8,             -- cumulative lifetime relational encounters (saturating; only needs to reach 32); determines which planets are revealed (MECHANICS §11.1)
   achievements:  u64,            -- earned marks, bit 0 for mark 1 through bit 23 for mark 24 (MECHANICS §11.2)
   runs:          Array<Run>,     -- every run this Prince has played; the star-field derives from runs[].light
   -- ERC-721 standard fields (token id, ownerOf, approvals) come from the token base and are not re-listed here.
@@ -123,7 +123,7 @@ Events cannot be read onchain, which is exactly why each run's `light` must stay
 ## Notes
 
 `numRelationalEncounters` is materialized on the Prince rather than derived, because per-run relational encounter counts are not recoverable from stored state once a run's maps are evented.
-It is the planet-unlock counter; a saturating `u8` is plenty, since unlock completes at 32.
+A saturating `u8` is enough because the last planet is revealed at 32 encounters.
 The prototype uses the same `numRelationalEncounters` counter and excludes narrative encounters.
 
 The Prince's `achievements` bitmap only gains bits.

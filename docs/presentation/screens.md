@@ -175,11 +175,11 @@ The right column shows the coin in the house ruler’s colour, the house name an
 Below the scene, the prompt names the next step and the selected planets.
 
 On arrival the game [draws up to two eligible responses](../mechanics/encounters.md#1-choosing-an-exchange) without replacement from the house’s six offers.
-It weights the draw by the combined dignity of the house’s unlocked occupants, including dark planets.
+It weights the draw by the combined dignity of the house’s revealed occupants, including dark planets.
 
 Each response has a short line above its [terms](../../client/src/copy/exchanges.ts).
 Stat and Health changes show the signed amount and glyph in the same color, with the name available on hover and to screen readers.
-If the house’s Joy planet is unlocked and at full Health, it can open an extra [Joy response](../mechanics/encounters.md#4-joy) bearing its name.
+If the house’s Joy planet is revealed and at full Health, it can open an extra [Joy response](../mechanics/encounters.md#4-joy) bearing its name.
 A response that costs more Light than the player has stays visible and disabled.
 Some responses read “No change” beneath the line.
 The screen supplies **Leave** only if neither the draw nor Joy yields a response.
@@ -215,7 +215,7 @@ This means:
 - The narrative framing of *whose* chart it is and *why* you're facing them lives in encounter setup, not in visual differentiation; today that framing is the rule and the ruler named above the wheels (§3.7).
 
 **Mirrored matchups.**
-The opponent fields exactly the planets the player has unlocked — Moon vs Moon at the first encounter, two-vs-two next, up to seven-vs-seven (per [mechanics.md §11.1](../mechanics/mechanics.md#111-planet-unlock-schedule)).
+The opponent fields exactly the planets the player has revealed — Moon vs Moon at the first encounter, two-vs-two next, up to seven-vs-seven (per [mechanics.md §11.1](../mechanics/mechanics.md#111-planet-reveal-schedule)).
 The other's chart still has its own placements; only its *fielded* roster mirrors the player's tier, so the unfielded planets render as ghosts on the opponent side too.
 This keeps early fights fair and legible — one planet read against one — and lets chart complexity grow symmetrically on both sides as the player ascends.
 Earlier drafts used asymmetric matchups, a single-planet player against a full chart, as a read-the-complexity-from-outside tutorial; mirroring replaces that in favor of accessibility, subject to balance review during playtesting.
@@ -234,7 +234,7 @@ The per-motion durations live in `client/src/svg/timings.ts`.
 
 **Narrative.**
 The chart previews changes to Health and Stamina, and the planet panel shows how much each value would change.
-If the choice would leave every unlocked planet dark, a warning under the prompt says the run will end.
+If the choice would leave every revealed planet dark, a warning under the prompt says the run will end.
 After confirmation the terms stay visible while affected planets flash and any planet going dark plays its combustion effect.
 House effects do not travel along aspects.
 
@@ -375,7 +375,7 @@ A card opens in three contexts:
   Reloading an encounter shows a newly selected passage, even after a previous dismissal.
   Passage and dismissal state live only in the UI.
 
-The first queued card is the **planet introduction**: crossing a Macrobian threshold ([mechanics.md §11.1](../mechanics/mechanics.md#111-planet-unlock-schedule)) queues the new planet's card — glyph, sign placement, dignity, role, stats, and the schedule line (the thresholds are deterministic, so the next unlock is shown — client honesty, §1.1).
+The first queued card is the **planet introduction**: crossing a Macrobian threshold ([mechanics.md §11.1](../mechanics/mechanics.md#111-planet-reveal-schedule)) queues the new planet's card — glyph, sign placement, dignity, role, stats, and the schedule line (the thresholds are deterministic, so the next reveal is shown — client honesty, §1.1).
 The card opens a moment after the map appears, and travel waits until it has.
 The Moon has no threshold to cross; its card presents at the end of the mint reveal instead (§5.2).
 The introduction celebrates the **position, not a person**: no voice line, because planets stay ambient ([intent.md](../intent.md), Audience).
@@ -475,7 +475,8 @@ Renders the Sephirot-pattern node graph from [map.md](../mechanics/map.md) again
 - **The diagram** sits beside the player's chart, with the breathing room [style.md §10](style.md#10-the-maps-visual-treatment) asks for, and a Roman numeral naming which map of the run this is.
 - **The chart** stays inspectable at full size, with Health on each arc and planets at zero dimmed (§3.5.1).
   Health carries over between maps, including any recovery bought at [The Crossing](../mechanics/mechanics.md#10-health-and-recovery).
-- **Unlock moments** land here as an interstitial: surfacing back from an encounter that crossed a Macrobian threshold (cumulative relational encounters 1, 2, 4, 8, 16, 32 — per [mechanics.md §11.1](../mechanics/mechanics.md#111-planet-unlock-schedule)) presents the new planet's introduction in the info card (§3.6.2); on dismissal the planet stands unghosted in its computed sign on the chart.
+- **Planet reveals** happen here when the player returns from an encounter that crossed a [Macrobian threshold](../mechanics/mechanics.md#111-planet-reveal-schedule).
+  Dismissing the introduction card (§3.6.2) leaves the new planet lit in its sign on the chart.
 - **Light** stands at the bottom centre, where it stands on every screen (§3.7).
 - **The Crossing** replaces the diagram at the end of each map.
   A restore shows the Health the selected planet will regain alongside the full Light price.
@@ -542,8 +543,8 @@ Activating an encounter node commits travel before the arrival draw.
 
 - A narrative encounter draws uniformly from the twelve houses.
   The sign on the house selects the scene and determines the house ruler.
-- A relational encounter draws uniformly from the [unlocked planets](../mechanics/mechanics.md#111-planet-unlock-schedule) and finds an Other with that ruler.
-  Later unlocks leave the colours of visited nodes unchanged.
+- A relational encounter draws uniformly from the [revealed planets](../mechanics/mechanics.md#111-planet-reveal-schedule) and finds an Other with that ruler.
+  Later reveals leave the colours of visited nodes unchanged.
 
 ### 4.4 Mobile (deferred)
 
@@ -600,20 +601,20 @@ Each planet appears at its computed sign placement, in its glyph and color, with
 The ceremony is intentionally long enough to mask an onchain confirmation and to give the act its weight.
 After all seven planets have appeared, the chart sits whole for a brief held moment.
 
-This is the **only time** the player sees their full chart until cumulative relational encounter 32 (Saturn, the final unlock — [mechanics.md §11.1](../mechanics/mechanics.md#111-planet-unlock-schedule)).
+This is the **only time** the player sees their full chart until cumulative relational encounter 32 (Saturn, the final planet to be revealed — [mechanics.md §11.1](../mechanics/mechanics.md#111-planet-reveal-schedule)).
 
 The chart then **dims whole**: all seven planets recede to **ghost** (hairline outline, no color), the Moon included, and the planet-colored bands down the screen edge go dark and stay dark — past the reveal they only mark planets acting in an encounter.
 After a beat, the Moon's **planet introduction** (§3.6.2) presents, and the Moon stands lit behind it in its computed sign.
 It is the same card every later planet arrives through, so the first card earned in play is one the player has already seen.
-Dismissing it leaves the chart in its starting state (per [nft.md](nft.md) and [mechanics.md §11.1](../mechanics/mechanics.md#111-planet-unlock-schedule)) and a single Continue into the first map.
+Dismissing it leaves the chart in its starting state (per [nft.md](nft.md) and [mechanics.md §11.1](../mechanics/mechanics.md#111-planet-reveal-schedule)) and a single Continue into the first map.
 
-Later unlocks arrive the same way, one card at a time *between encounters*, not in a single ceremony.
+Later planets are revealed one card at a time *between encounters*.
 The mint is the only staged unfolding in the game.
 
 ### 5.3 NFT artifact
 
-The NFT renders the player's chart at its current unlock state — Moon visible, the other six as ghosts from minute one.
-The artifact evolves alongside in-game unlocks per [nft.md](nft.md).
+The NFT initially shows the Moon and six ghost planets.
+The [artifact](nft.md) changes as each planet is revealed.
 There is no standing "preview" of the full chart in the artifact; a verification preview surface (e.g. for wallets) can be added later if needed.
 
 ### 5.4 Constraints
@@ -640,14 +641,14 @@ There is no standing "preview" of the full chart in the artifact; a verification
 A run ends when its seventh map is finished or when every fielded planet has combusted, and both endings close the same way.
 The player leaves the final encounter with Continue, and the map returns with its final chart, further travel disabled.
 A moment after the map is ready, the info card (§3.6.2) opens by itself over it, showing the Prince artifact as **Inspect Prince** does, without the star of the run that just ended, and the run's Light below the artwork.
-If that encounter also unlocked a planet, the planet's introduction opens first.
+If that encounter also revealed a planet, the planet's introduction opens first.
 A second after the card opens, the run's star fades in at its place with a thin ring around it, and the star bell sounds.
 The star looks as every star does at rest; the ring is the only added mark, and it breathes until the player closes the card.
 The card carries no other words.
 Closing it early skips what has not yet played.
 Once the card is closed, **New Run** fades in on the map.
 Reloading a map whose run is already over shows **New Run** at once, with no card.
-Starting again preserves the Prince's identity, relational encounter count, unlocks, and run records.
+Starting again preserves the Prince's identity, relational encounter count, revealed planets, and run records.
 
 ---
 
@@ -706,7 +707,7 @@ A combined lobby surface — the player's entry point, and in the intended game 
 
 ### 9.1 Layout
 
-- **The player's chart fills the left of the canvas** at full size, in its current unlock state (Moon visible early, ghosts for the rest), inspectable in place (§7).
+- **The player's chart fills the left of the canvas** at full size, in its current state (Moon visible early, ghosts for the rest), inspectable in place (§7).
   The chart is who they are; standing on the title is standing in front of yourself.
   A player with no Prince yet sees a sample chart instead, rerolled every few seconds or on a tap.
 - **Wordmark "SPACE PRINCE"** beside it, with a one-line description of the game beneath.

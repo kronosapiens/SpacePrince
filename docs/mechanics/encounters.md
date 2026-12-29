@@ -19,7 +19,7 @@ Otherwise the player chooses among the responses shown, even when every choice h
 ## 2. The twelve houses
 
 The tables follow the [offer IDs](../../client/src/data/house-offers.ts) used by the scenes.
-Unless the offer specifies a role, choose any [unlocked planet](mechanics.md#111-planet-unlock-schedule), including one at zero Health.
+Unless the offer specifies a role, choose any [revealed planet](mechanics.md#111-planet-reveal-schedule), including one at zero Health.
 A slash separates two planets in selection order.
 **Stamina** is maximum Health.
 Health costs are exact, while restores show the most a planet can regain.
@@ -64,11 +64,11 @@ Comparisons use effective stats on arrival, including gains and sacrifices from 
 
 - **III** lessons require a student first, then a teacher with strictly more of the taught stat.
   Only the student gains the stat in an ordinary lesson.
-- **IX C and XI B** restore Health to a planet with the least current Health among all unlocked planets.
+- **IX C and XI B** restore Health to a planet with the least current Health among all revealed planets.
   Ties qualify.
 - **IX** offers D through F compare Stamina, Healing and Damage on the selected planet.
   Every stat tied for lowest qualifies.
-- **X** compares the offered stat across all unlocked planets, including those at the gain limit.
+- **X** compares the offered stat across all revealed planets, including those at the gain limit.
   Each planet tied for first is a leader.
 
 **Stat changes** last for the run, subject to releases at [The Crossing](mechanics.md#10-health-and-recovery).
@@ -91,12 +91,12 @@ Houses generate no Light.
 
 The [resolver](../../client/src/game/narrative.ts) applies all effects together before checking for the end of the run.
 In XII C the last lit planet can go dark and restore another in the same exchange.
-If all unlocked planets are dark after the exchange, the run ends.
+If all revealed planets are dark after the exchange, the run ends.
 
 ## 4. Joy
 
 Seven houses have a Joy response.
-The named planet must be unlocked and at full Health on arrival.
+The named planet must be revealed and at full Health on arrival.
 The response appears if its targets are also eligible.
 The named planet can sit out or take part.
 Only choosing Joy grants its effect.
@@ -116,7 +116,7 @@ Houses have no Fortune roll.
 
 ## 5. Planets in the house
 
-Sum the dignity of all unlocked planets in the house’s sign to get `d`.
+Sum the dignity of all revealed planets in the house’s sign to get `d`.
 An empty house has `d = 0`.
 
 | Exaltation | Domicile | Neutral | Detriment | Fall |
@@ -144,7 +144,7 @@ Choosing a node commits entry before the chorus or scene appears.
 Reloading an unresolved visit reproduces the [same draw](state.md#randomness).
 Choose a response and any required planets in order.
 The [screen](../presentation/screens.md#32-narrative-layout-asymmetric) previews the result from the arrival state until **Continue** commits the choice.
-A visit resolves once and leaves the planet unlock count unchanged.
+A visit resolves once and leaves the lifetime relational encounter count unchanged.
 
 ## 7. Scene identity and selection
 

@@ -128,7 +128,7 @@ Individuals are treated as **agents entering a system**, not autonomous interior
 * The **order of the planets** — ranking the seven by the time each takes to circle the zodiac gives Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon, with the Sun in the middle.
   Ptolemy adopts this order while conceding that the distances cannot be measured ([*Almagest* IX.1](https://archive.org/details/ptolemys-almagest-toomer)), and Macrobius later calls it the **Chaldean** system, against an order that puts the Sun directly above the Moon ([*Commentary on the Dream of Scipio* I.19.2](https://webspace.science.uu.nl/~gent0113/downloads/hs2/Aratus/Stahl%20%28trans.%29%20-%20Commentary%20on%20the%20Dream%20of%20Scipio%20by%20Macrobius%20%281952%29.pdf#page=179)).
   Giving the hours of day and night to the planets in this order names the days of the week ([Cassius Dio 37.18–19](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/37*.html)).
-  Space Prince [unlocks its planets](../../mechanics/mechanics.md#111-planet-unlock-schedule) in this order from the Moon outward; see [the order of the planets](kabbalah-hermetic-notes.md#the-order-of-the-planets)
+  Space Prince [reveals its planets](../../mechanics/mechanics.md#111-planet-reveal-schedule) in this order from the Moon outward; see [the order of the planets](kabbalah-hermetic-notes.md#the-order-of-the-planets)
 * **Planetary joys** — a scheme of planet-to-*house* affinity, distinct from sign rulership.
   The usual assignments are **Mercury** in I, **Moon** in III, **Venus** in V, **Mars** in VI, **Sun** in IX, **Jupiter** in XI, and **Saturn** in XII.
   They align with **sect** (see §7): the diurnal planets' joys are above the horizon, the nocturnal planets' below, and Mercury's at the rising horizon.
@@ -241,7 +241,7 @@ Other versions disagree about both the order and what each planet gives.
 Servius has descending souls take sluggishness from Saturn, wrath from Mars, lust from Venus, greed from Mercury and the desire to rule from Jupiter.
 The Mithraic ladder that Celsus describes has seven gates of seven metals in the order of the weekdays ([Origen, *Contra Celsum* 6.22](https://www.newadvent.org/fathers/04166.htm)).
 
-Space Prince's unlock order is Macrobius's list in reverse: a Prince gains the planets in the order the Hermetic soul lets them go.
+Space Prince's reveal order is Macrobius's list in reverse: a Prince gains the planets in the order the Hermetic soul lets them go.
 The [notes](kabbalah-hermetic-notes.md#the-souls-journey-through-the-spheres) quote each passage.
 
 ### A note on the elemental framework

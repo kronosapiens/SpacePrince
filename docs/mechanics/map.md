@@ -122,14 +122,14 @@ The player commits to a node before the arrival draw selects a house or a relati
 Each house is equally likely.
 The Prince’s chart determines the house’s sign, [ruler and occupants](houses.md#2-what-the-chart-supplies).
 The [response draw](encounters.md#1-choosing-an-exchange) uses the occupants and the run state on arrival.
-In a relational encounter, each [unlocked planet](mechanics.md#111-planet-unlock-schedule) is equally likely to rule.
+In a relational encounter, each [revealed planet](mechanics.md#111-planet-reveal-schedule) is equally likely to rule.
 The map records the result on arrival.
 
 Every Prince's first run opens on the same layout (`FIRST_MAP_SEED` in `client/src/game/run.ts`).
 Its pattern is `[1, 1, 1, 2, 1, 1, 1]`.
 After two relational encounters, the player can skip the houses, visit either one or visit both in either order.
 All five routes lead through two more relational encounters to The Crossing.
-The Moon rules the first meeting because it is the only unlocked planet.
+The Moon rules the first meeting because it is the only revealed planet.
 Later meetings draw from the growing roster.
 
 Whether the chart should additionally *bias* generation (e.g. per-layer probabilities) on top of the seed remains open — see §6.

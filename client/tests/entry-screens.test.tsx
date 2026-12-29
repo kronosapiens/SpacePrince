@@ -111,7 +111,7 @@ describe("entry screens", () => {
     act(() => vi.advanceTimersByTime(TIMINGS.arrival.card - 1));
     expect(document.querySelector('[role="dialog"]')).toBeNull();
     act(() => vi.advanceTimersByTime(1));
-    expect(document.querySelector('[role="dialog"]')!.getAttribute("aria-label")).toBe("Mercury unlocked");
+    expect(document.querySelector('[role="dialog"]')!.getAttribute("aria-label")).toBe("Mercury revealed");
     click(document.querySelector(".info-card-close")!);
     click(element(node));
     expect(loadPrince()!.runs[0]!.map.currentNodeId).toBe(next);
@@ -162,7 +162,7 @@ describe("entry screens", () => {
     expect(container.querySelector(".planet-band.is-on")).toBeNull();
     expect(document.querySelector('[role="dialog"]')).toBeNull();
     act(() => vi.advanceTimersByTime(TIMINGS.mint.dimmed));
-    expect(document.querySelector('[role="dialog"]')!.getAttribute("aria-label")).toBe("Moon unlocked");
+    expect(document.querySelector('[role="dialog"]')!.getAttribute("aria-label")).toBe("Moon revealed");
     expect(container.querySelector(".begin-btn")).toBeNull();
     click(document.querySelector(".info-card-close")!);
     expect(document.querySelector('[role="dialog"]')).toBeNull();

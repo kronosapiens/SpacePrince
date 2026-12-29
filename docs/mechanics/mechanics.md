@@ -11,7 +11,7 @@ Stamina (maximum Health) is a multiple of `12` (§10).
 Fortune uses the full circle of 360 (§11.3).
 Each 12 points of Fortune adds 12 chances in 360, or 1 in 30.
 Lattice membership is an invariant: never introduce a buff, multiplier, or knob that steps off it.
-Exempt from the lattice: the planet-unlock schedule (`2^i` — temporal pacing, not an operand), the seven planets themselves, and economy numbers (Light totals, the Light a house option expends) — sums, never divided.
+Exempt from the lattice: the planet reveal schedule (`2^i` — temporal pacing, not an operand), the seven planets themselves, and economy numbers (Light totals, the Light a house option expends) — sums, never divided.
 
 ## 1. Entities
 
@@ -192,7 +192,7 @@ A planet’s **Stamina** (maximum Health) is its base Resolve plus placement bon
 The planet is dark at zero Health and lit at any positive Health.
 
 **A restore adds Health up to the planet's maximum, even from zero.**
-Any unlocked planet missing Health can receive a restore unless the offer narrows the choice.
+Any revealed planet missing Health can receive a restore unless the offer narrows the choice.
 Restoring 12 Health takes a planet from 0/48 to 12/48 or from 6/48 to 18/48.
 
 In a relational encounter, only lit planets can act or receive an action, including Heal.
@@ -200,7 +200,7 @@ The preview shows when combustion will stop a hit from spreading (§9) and when 
 Under Saturn, each of the Other's planets that goes dark awards its max Health in Light (§12).
 
 Health carries across encounters and maps.
-At The Crossing after each of the first six maps, an unlocked planet can recover up to 24 Health per purchase, even from zero.
+At The Crossing after each of the first six maps, a revealed planet can recover up to 24 Health per purchase, even from zero.
 A restore costs 48 Light after map I and rises by 12 per map to 108 after VI.
 A lit planet can release one earned 12-point gain per visit for 12 Light if it stays lit.
 The last Crossing offers one release of all positive gains, including those on dark planets.
@@ -233,7 +233,7 @@ Per encounter:
 - In a narrative encounter, the [ruler of the sign on the house](houses.md#2-what-the-chart-supplies) supplies the colour, chorus and music.
 - The player carries Health into each encounter and sees the Fortune results before the first relational turn (§11.3).
   Each of the Other's planets arrives at half its maximum Health, including map bonuses.
-- Opponent planet is drawn randomly each turn from its non-combusted **fielded** planets (the roster mirrors the player's unlock tier, §11.1), at odds the ruler sets (§11.4).
+- Opponent planet is drawn randomly each turn from its non-combusted **fielded** planets (the roster mirrors the player's revealed planets, §11.1), at odds the ruler sets (§11.4).
   The VRF request for turn N+1 happens at turn N's resolution — the encounter arrival request covers the first — so the reveal rides a transaction already in flight (§7).
 - The opponent's action verb is drawn stat-weighted and precommitted at the same time (§5, §11.4).
 - If all fielded opponent planets combust before the final turn, the encounter ends early.
@@ -242,14 +242,16 @@ Per encounter:
 A new run begins with every planet at full Health.
 Crossing to the next map leaves Health unchanged.
 
-### 11.1 Planet Unlock Schedule
+### 11.1 Planet Reveal Schedule
 
-A Prince's chart is fixed at mint, but planets are unlocked progressively as a **function of cumulative relational encounter count** across the player's lifetime — not per run.
+A Prince’s chart is fixed at mint.
+The game reveals planets as the Prince’s **lifetime count of relational encounters** grows.
 Narrative encounters do not count.
-The unlock order follows the **Macrobian ascent**: the Chaldean order of the planetary spheres from the Moon outward, the reverse of the soul's descent in [Macrobius](../research/astrology/kabbalah-hermetic-notes.md#the-souls-journey-through-the-spheres).
-The Moon is present from the first encounter; each subsequent planet unlocks at a cumulative count of `2^i` for `i = 0..5` (`UNLOCK_THRESHOLDS` in `client/src/game/data.ts`):
+The reveal order follows the **Macrobian ascent**: the Chaldean order of the planetary spheres from the Moon outward, the reverse of the soul's descent in [Macrobius](../research/astrology/kabbalah-hermetic-notes.md#the-souls-journey-through-the-spheres).
+The Moon is present from the first encounter.
+Each subsequent planet is revealed at a cumulative count of `2^i` for `i = 0..5` (`UNLOCK_THRESHOLDS` in `client/src/game/data.ts`).
 
-| Cumulative relational encounters | Unlock | Total planets |
+| Cumulative relational encounters | Planet revealed | Total planets |
 |-----|--------|---------------|
 | 0 | Moon | 1 |
 | 1 | Mercury | 2 |
@@ -262,26 +264,28 @@ The Moon is present from the first encounter; each subsequent planet unlocks at 
 The first 32 relational encounters are effectively a tutorial — the chart fills in at exponentially spaced intervals, and the player's mechanical and symbolic literacy grow alongside the chart.
 Saturn arrives last as the final teacher.
 Every route through the [opening map](map.md#4-seeding) includes four relational encounters.
-Mercury and Venus unlock after the first two, and the Sun unlocks after the fourth, just before The Crossing.
+The first encounter reveals Mercury, the second reveals Venus and the fourth reveals the Sun just before The Crossing.
 
 **Encounter length and the mirrored opponent.** Relational encounter length is the **map number**: 1 turn on map 1, 2 on map 2, up to 7 on map 7.
 Difficulty therefore ramps on two axes.
-The opponent's *roster* mirrors the player's unlock tier — Moon vs Moon at the first encounter, up to a full seven-vs-seven — so the challenge grows with the player's own chart rather than throwing a seven-planet opponent at a single-planet newcomer.
+The opponent's *roster* mirrors the player's revealed planets — Moon vs Moon at the first encounter, up to a full seven-vs-seven — so the challenge grows with the player's own chart rather than throwing a seven-planet opponent at a single-planet newcomer.
 Encounter *length* rides the run instead: one-turn encounters on the first map, full arcs on late maps.
-On a first run the unlock schedule and the map number rise roughly together, so the two ramps stay aligned; for a veteran at full roster, length reads purely as stakes.
+On a first run the reveal schedule and the map number rise roughly together, so the two ramps stay aligned; for a veteran at full roster, length reads purely as stakes.
 Both sides may send the same planet on more than one turn, so a one-planet player still plays every turn with the Moon alone.
 Only fielded planets conduct: propagation (§9) ripples through the roster's aspect web alone, so an unfielded planet takes nothing, passes nothing on, and scores nothing — the web the game resolves is the web the chart draws.
 Rejected: fixed 3-turn encounters — the final turn made damaging for setup dead and the initial tension was too deep to drain in three turns, so the first and last turns were near-forced and the build beat never became necessary; and three random draws could meet at most three planets of a seven-planet roster.
 
-Each unlock happens **between encounters**, on the Map screen: surfacing from the encounter that crossed a threshold presents the new planet's introduction card, and on dismissal the planet stands lit in its computed sign on the chart ([screens.md §3.6.2](../presentation/screens.md#362-the-info-card)).
+After the Moon, each planet is revealed **between encounters** on the Map screen.
+When the player returns to the map after crossing a threshold, the new planet’s [introduction card](../presentation/screens.md#362-the-info-card) appears.
+Dismissing the card leaves the planet lit in its sign on the chart.
 
-A planet enters the **relational-encounter ruler rotation** when it unlocks.
-The [arrival draw](../presentation/screens.md#43-node-generation) gives each unlocked planet an equal chance to rule a relational encounter, including planets at zero Health.
-Later unlocks leave the rulers of visited nodes unchanged.
+A planet enters the **relational-encounter ruler rotation** when it is revealed.
+The [arrival draw](../presentation/screens.md#43-node-generation) gives each revealed planet an equal chance to rule a relational encounter, including planets at zero Health.
+Later reveals leave the rulers of visited nodes unchanged.
 The Other is then found to fit the ruler: the client prototype generates Other charts until one has an Ascendant that planet rules.
 Onchain, the Other is a minted Prince with that ruler, picked at arrival; how the contract finds one remains unspecified.
 
-House rulers follow the Prince’s natal chart regardless of unlocks or current Health.
+House rulers follow the Prince’s natal chart regardless of which planets are revealed or lit.
 
 The Prince NFT artifact reveals planets on the same schedule: an unrevealed planet renders as a **ghost** at hairline weight (per [style.md](../presentation/style.md)), present as potential but not yet awakened.
 See [nft.md](../presentation/nft.md).
@@ -313,7 +317,7 @@ The Philosopher’s Stone counts each stat grown on a planet even if the player 
 
 ### 11.3 Fortune
 
-At the start of a relational encounter, each lit, unlocked player planet has an independent chance equal to its Fortune out of 360.
+At the start of a relational encounter, each lit, revealed player planet has an independent chance equal to its Fortune out of 360.
 Mercury starts at 96, the Moon and Jupiter at 72, the Sun at 48, and Venus, Mars and Saturn at 24.
 Air and matching sect each add 12.
 Only the player rolls, and a miss leaves the planet unchanged.
@@ -384,8 +388,8 @@ The [encounter screen](../presentation/screens.md#37-chrome) and the resolver us
 The turn log records the award in `lightGain` and the run adds it to `light`.
 On return to the map, the visited node takes the ruler's colour.
 
-Within the unlocked rotation every planet is equally likely to rule (§11.1).
-Before Mercury unlocks, every relational encounter is necessarily Moon-ruled.
+Each revealed planet is equally likely to rule a relational encounter (§11.1).
+Until Mercury is revealed, the Moon rules every relational encounter.
 
 A run's remaining **Light** is its permanent output.
 When the run ends — combustion or completion (§11) — that value shapes a star in the Prince's NFT field ([nft.md](../presentation/nft.md), "The Star-Field").

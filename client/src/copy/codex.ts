@@ -48,7 +48,7 @@ export const CODEX: CodexGroup[] = [
           "To the ancients a planet was a wandering star — any light that moves against the fixed stars. Seven can be followed with the naked eye: the Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn. Babylon named them.",
           "Each is a way of acting — a will, a mood, a kind of force.",
         ],
-        inPlay: `Your planets unlock one at a time, the Moon first. At the start of each relational encounter, every lit planet you have unlocked rolls its Fortune out of ${FORTUNE_SCALE}. On a success its symbol turns pale yellow and it gains ${FORTUNE_BONUS} Damage and Healing for the encounter.`,
+        inPlay: `Your planets are revealed one at a time, starting with the Moon. At the start of each relational encounter, every revealed planet that is lit rolls its Fortune out of ${FORTUNE_SCALE}. On a success its symbol turns pale yellow and it gains ${FORTUNE_BONUS} Damage and Healing for the encounter.`,
         see: ["natal-chart", "rulership", "sect"],
       },
       {
@@ -68,7 +68,7 @@ export const CODEX: CodexGroup[] = [
           "Houses divide a chart into twelve domains of life: self, resources, siblings, home, pleasure, labor, partners, death, far journeys, public standing, friends, and what is hidden. Where a planet falls is where it has its say.",
           "The first astrologers to use them, in the Hellenistic world, counted whole signs: the rising sign is the first house, the next sign the second, and so on around the wheel. Each of seven houses is also the joy of one planet — the place it rejoices in.",
         ],
-        inPlay: "A house may offer rest, a lasting gain, or a price you cannot avoid. Stamina sets how much Health a planet can hold. When the planet that rejoices here is unlocked and at full Health, it may open an extra Joy response.",
+        inPlay: "A house may offer rest, a lasting gain, or a price you cannot avoid. Stamina sets how much Health a planet can hold. When the planet that rejoices here is revealed and at full Health, it may open an extra Joy response.",
         see: ["ascendant", "rulership", "dignity"],
       },
       {
@@ -197,7 +197,7 @@ export const CODEX: CodexGroup[] = [
           "How well a planet can act from where it stands. In its own sign or its exaltation it is strong, like an official in their home jurisdiction; in the signs opposite those — detriment and fall — it is out of place, weakened or undermined.",
           "Medieval astrologers worked the idea into a full system of strengths and weaknesses.",
         ],
-        inPlay: "The dignities of your unlocked planets in the house shape which responses you draw. Even a dark planet has a say.",
+        inPlay: "The dignities of your revealed planets in the house shape which responses you draw. Even a dark planet has a say.",
         see: ["domicile", "exaltation", "detriment", "fall"],
       },
       {

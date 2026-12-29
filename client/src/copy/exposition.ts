@@ -189,7 +189,7 @@ export const SCREEN_HELP: Record<HelpScreen, { title: string; paragraphs: string
     title: "The Chart",
     paragraphs: [
       "Your chart is the character sheet, the save file, and the artifact you keep — one object, and everything in the game reads from it.",
-      "Tap a planet to read it: the panel names its sign, its dignity there, and its stats — the small i opens fuller study notes. The arc around each planet shows its Health. Planets drawn as faint outlines have not yet unlocked.",
+      "Tap a planet to read it: the panel names its sign, its dignity there, and its stats — the small i opens fuller study notes. The arc around each planet shows its Health. Planets appear as faint outlines until they are revealed.",
       "Your planets keep their places in the twelve signs. The lines between them are aspects. Green lines carry the effect forward and red lines reverse it. A hit that brings a planet to zero Health stops there. The planet goes dark and cannot act again until it regains Health.",
     ],
   },
