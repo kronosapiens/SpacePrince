@@ -60,6 +60,7 @@ export const CHART_COPY = {
   label: (name: string, other: boolean) => `${name} natal chart${other ? " (other)" : ""}`,
   reroll: "Reroll chart",
   study: (planet: PlanetName) => `Study ${planet}`,
+  showDescription: "Show planet description",
   explain: (stat: string) => `Explain ${stat}`,
   revealed: (planet: PlanetName) => `${planet} revealed`,
   placement: (sign: SignName) => `in ${sign}`,
@@ -90,8 +91,7 @@ export function signedValue(value: Change["value"]): string {
 export const FORTUNE_EFFECT = `${STAT_LABEL.luck} · ` + ACTION_STATS
   .map(({ key }) => `${signedValue(FORTUNE_BONUS)} ${STAT_LABEL[key]}`).join(" ");
 
-/** Column headers of the study drop-down's stat table (PlanetStatsPanel).
- *  The gains column appears only once the run has changed one of the planet's stats. */
+/** Column headers of the planet study table. */
 export const STAT_COLUMNS = {
   core: "Base",
   placement: "Place",

@@ -803,7 +803,7 @@ button.invite-text:focus-visible {
 /* Epithet on its own line — the name + role together overrun the panel for the
    longest planets (Saturn, Mercury) once the disclosure triangle is added.
    Stacking reads as a name/title pair and is immune to label length. */
-.ps-epithet { display: block; font-size: 22px; }
+.ps-epithet { display: block; margin-inline: auto; font-size: 22px; letter-spacing: inherit; }
 .ps-epithet, .ps-gloss { color: var(--bone); opacity: 0.92; }
 
 .ps-fo .ps-card { background: rgba(11, 10, 15, 0.9); }
@@ -844,6 +844,7 @@ button.invite-text:focus-visible {
   filter: drop-shadow(0 0 8px var(--vc));
 }
 .ps-study-toggle:focus-visible,
+.ps-epithet:focus-visible,
 .ps-action:focus-visible {
   outline: 2px solid var(--bone);
   outline-offset: 4px;
@@ -909,11 +910,10 @@ button.invite-text:focus-visible {
 .ps-table th,
 .ps-table td {
   text-align: center;
-  padding: 6px 6px;
+  padding: 6px 3px;
 }
 /* Reserve the stat names' width; numeric columns share the remaining room. */
 .ps-table col.c-label { width: var(--ps-table-label-width); }
-.ps-table.has-gains :is(th, td) { padding-inline: 3px; }
 .ps-table.has-bonus {
   --ps-table-heading-size: 18px;
   --ps-table-heading-tracking: 0;
@@ -947,29 +947,28 @@ button.invite-text:focus-visible {
   padding-inline: 0.13em 0;
   text-align: left;
 }
+button.ps-epithet:is(:hover, :focus-visible),
+.ps-table th .ps-study-toggle:hover,
 .ps-rowlabel .ps-study-toggle:is(:hover, :focus-visible, [aria-expanded=true]) .stat-label > span {
   text-decoration: underline 1px var(--gold);
   text-underline-offset: 0.17em;
 }
 
-.ps-gloss, .ps-blurb {
+/* Sharing one grid cell lets the longest description set the panel height. */
+.ps-description {
+  display: grid;
+  align-items: center;
   font-family: var(--serif);
+  font-size: var(--ps-description-size);
+  line-height: 1.25;
   text-align: center;
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid color-mix(in srgb, var(--mist) 24%, transparent);
 }
-.ps-gloss {
-  font-size: 24px;
-  line-height: 1.25;
-}
-.ps-blurb {
-  font-size: 20px;
-  line-height: 1.4;
-  color: var(--bone);
-  opacity: 0.85;
-  letter-spacing: 0.01em;
-}
+.ps-description > div { grid-area: 1 / 1; }
+.ps-description > [aria-hidden="true"] { visibility: hidden; }
+.ps-blurb { color: var(--bone); opacity: 0.85; }
 
 @media (max-width: 899px) {
   .relational-rulerbar { gap: 4px; }
@@ -2348,7 +2347,7 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   .ps-mobile { margin-top: var(--mobile-gap); --ps-table-label-size: var(--mobile-panel-text-size); }
   .ps-mobile .ps-content { padding: var(--mobile-gap); }
   .ps-mobile .ps-title { font-size: var(--mobile-panel-title-size); }
-  .ps-mobile :is(.ps-gloss, .ps-blurb, .ps-health, .ps-stats) { font-size: var(--mobile-panel-text-size); }
+  .ps-mobile :is(.ps-description, .ps-health, .ps-stats) { font-size: var(--mobile-panel-text-size); }
   .ps-mobile .ps-epithet { font-size: var(--mobile-panel-small-size); }
   .ps-mobile .ps-actions { gap: 12px; }
   .ps-mobile .ps-action {
@@ -2361,7 +2360,6 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   .ps-mobile .ps-study-toggle { min-height: var(--mobile-touch-size); }
   .ps-mobile .ps-table { table-layout: auto; }
   .ps-mobile .ps-table col { width: auto; }
-  .ps-mobile .ps-table:not(.has-bonus) :is(th, td) { padding-inline: 3px; }
   .ps-mobile .ps-table thead th { font-size: var(--mobile-panel-small-size); letter-spacing: 0; }
   .ps-mobile .ps-table tbody td,
   .ps-mobile .ps-table tbody td.ps-rowlabel { font-size: var(--mobile-panel-text-size); }

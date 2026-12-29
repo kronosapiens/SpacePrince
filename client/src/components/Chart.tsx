@@ -384,6 +384,7 @@ export function Chart(props: ChartProps) {
     <PlanetStatsPanel
       mobile={mobile}
       chart={chart}
+      other={side === "other"}
       planet={statsPanelPlanet}
       tension={state?.[statsPanelPlanet]?.tension ?? 0}
       cx={panelPlacement.cx}

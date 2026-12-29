@@ -2,9 +2,9 @@ import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from
 import { CHART_CENTER, OUTER_RING_R } from "@/svg/viewbox";
 import type { Chart, PlanetName, PlanetStats, Polarity } from "@/game/types";
 import { statElement } from "@/game/data";
-import { ACTION_STATS, deriveStatTable } from "@/game/relational";
+import { ACTION_STATS, deriveStatTable, STAT_KEYS } from "@/game/relational";
 import { PLANET_ROLE } from "@/copy/flavor";
-import { PLANET_GLOSS, describeStat } from "@/copy/exposition";
+import { PLANET_GLOSS, describeStat, type StudyKey } from "@/copy/exposition";
 import { TermText } from "@/components/TermText";
 import { ACTION_NAME, CHART_COPY, signedValue, STAT_COLUMNS, STAT_LABEL, UNIT_LABEL } from "@/copy/interface";
 import { ELEMENT_COLOR, FORTUNE_COLOR, HEALTH_COLOR, PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
@@ -20,6 +20,7 @@ export interface PlanetStatsActions {
 
 interface PlanetStatsPanelProps {
   chart: Chart;
+  other?: boolean;
   /** Normal document flow below the chart on narrow screens. */
   mobile?: boolean;
   planet: PlanetName;
@@ -45,6 +46,9 @@ export const PLANET_STATS_PANEL_W = 432;
 export const PLANET_STATS_PANEL_H = 152;
 export const PLANET_STATS_PANEL_ACTION_H = 232;
 const W = PLANET_STATS_PANEL_W;
+const STUDY_LABEL = { ...STAT_LABEL, ...STAT_COLUMNS };
+const STUDY_COLUMNS = ["core", "placement", "gains"] as const;
+const STUDY_KEYS = [...STUDY_COLUMNS, ...STAT_KEYS];
 
 // Measure the stationary endpoints so the rule and glyphs can reverse mid-fold.
 function measureStudyOffsets(content: HTMLElement) {
@@ -68,6 +72,7 @@ function measureStudyOffsets(content: HTMLElement) {
  *  on-chain SVG artifact, so HTML-in-SVG is fine here (see style.md). */
 export function PlanetStatsPanel({
   chart,
+  other,
   mobile = false,
   planet,
   tension,
@@ -85,9 +90,10 @@ export function PlanetStatsPanel({
     hoveredAction.current = null;
     focusedAction.current = null;
   }, [planet, study]);
-  // A stat's label toggles its explanation below the table, one at a time.
-  const [openKey, setOpenKey] = useState<keyof PlanetStats | null>(null);
-  const toggleKey = (k: keyof PlanetStats) => {
+  const table = deriveStatTable(chart.planets[planet]);
+  const hasBonus = table.rows.some((row) => row.bonus);
+  const [openKey, setOpenKey] = useState<StudyKey | null>(null);
+  const toggleKey = (k: StudyKey) => {
     playUISound(openKey === k ? "dismiss" : "select");
     setOpenKey(openKey === k ? null : k);
   };
@@ -112,7 +118,20 @@ export function PlanetStatsPanel({
     return () => ro.disconnect();
   });
 
-  const table = deriveStatTable(chart.planets[planet]);
+  const studyLabel = (key: StudyKey) => (
+    <button
+      type="button"
+      className="ps-study-toggle"
+      disabled={!study}
+      aria-label={CHART_COPY.explain(STUDY_LABEL[key])}
+      aria-expanded={openKey === key}
+      onPointerEnter={playHoverSound}
+      onFocus={playFocusSound}
+      onClick={() => toggleKey(key)}
+    >
+      <TermText text={STUDY_LABEL[key]} />
+    </button>
+  );
   const health = Math.max(0, table.totals.resolve - tension);
   const figure = (unit: keyof PlanetStats | "health", value: number, bonus = 0) => {
     const color = unit === "health" ? HEALTH_COLOR : ELEMENT_COLOR[statElement(unit)];
@@ -130,8 +149,7 @@ export function PlanetStatsPanel({
     );
   };
   const name = <span style={{ color: PLANET_PRIMARY[planet] }}>{planet.toUpperCase()}</span>;
-  const hasGains = table.rows.some((row) => row.gains);
-  const hasBonus = table.rows.some((row) => row.bonus);
+  const epithet = PLANET_ROLE[planet].toUpperCase();
   const x0 = cx - W / 2;
   // Top fixed; study grows downward — unless the grown box would run off the
   // chart's bottom edge, in which case the panel
@@ -168,7 +186,18 @@ export function PlanetStatsPanel({
                     {name}
                   </button>
                 ) : name}
-                <span className="ps-epithet">{PLANET_ROLE[planet].toUpperCase()}</span>
+                {study && openKey ? (
+                  <button
+                    type="button"
+                    className="ps-epithet"
+                    aria-description={CHART_COPY.showDescription}
+                    onPointerEnter={playHoverSound}
+                    onFocus={playFocusSound}
+                    onClick={() => toggleKey(openKey)}
+                  >
+                    {epithet}
+                  </button>
+                ) : <span className="ps-epithet">{epithet}</span>}
               </span>
               <span className="ps-health">{figure("health", health)}</span>
             </div>
@@ -176,22 +205,18 @@ export function PlanetStatsPanel({
 
           <div className="ps-body">
             <div className="ps-study" aria-hidden={!study}>
-              <table className={`ps-table ${hasGains ? "has-gains" : ""} ${hasBonus ? "has-bonus" : ""}`}>
+              <table className={hasBonus ? "ps-table has-bonus" : "ps-table"}>
                 {/* Reserve the stat-name column; numeric columns share the rest. */}
                 <colgroup>
                   <col className="c-label" />
-                  <col className="c-base" />
-                  <col className="c-place" />
-                  {hasGains && <col className="c-gains" />}
+                  <col span={STUDY_COLUMNS.length} />
                   {hasBonus && <col className="c-bonus" />}
                   <col className="c-total" />
                 </colgroup>
                 <thead>
                   <tr>
                     <th aria-hidden />
-                    <th scope="col">{STAT_COLUMNS.core}</th>
-                    <th scope="col">{STAT_COLUMNS.placement}</th>
-                    {hasGains && <th scope="col">{STAT_COLUMNS.gains}</th>}
+                    {STUDY_COLUMNS.map((key) => <th key={key} scope="col">{studyLabel(key)}</th>)}
                     {hasBonus && <th scope="col" style={{ color: FORTUNE_COLOR }}>{STAT_LABEL.luck}</th>}
                     <th scope="col">{STAT_COLUMNS.total}</th>
                   </tr>
@@ -199,39 +224,24 @@ export function PlanetStatsPanel({
                 <tbody>
                   {table.rows.map((row) => (
                     <tr key={row.key}>
-                      <td className="ps-rowlabel">
-                        <button
-                          type="button"
-                          className="ps-study-toggle"
-                          disabled={!study}
-                          aria-label={CHART_COPY.explain(STAT_LABEL[row.key])}
-                          aria-expanded={openKey === row.key}
-                          onPointerEnter={playHoverSound}
-                          onFocus={playFocusSound}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            toggleKey(row.key);
-                          }}
-                        >
-                          <TermText text={STAT_LABEL[row.key]} />
-                        </button>
-                      </td>
+                      <td className="ps-rowlabel">{studyLabel(row.key)}</td>
                       <td>{row.core}</td>
                       <td>{row.placement || ""}</td>
-                      {hasGains && <td>{row.gains < 0 ? `−${-row.gains}` : row.gains || ""}</td>}
+                      <td>{row.gains < 0 ? `−${-row.gains}` : row.gains || ""}</td>
                       {hasBonus && <td>{row.bonus || ""}</td>}
                       <td>{row.total}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              {openKey ? (
-                <div className="ps-blurb">
-                  <TermText text={describeStat(chart.planets[planet], openKey)} />
-                </div>
-              ) : (
-                <div className="ps-gloss">{PLANET_GLOSS[planet]}</div>
-              )}
+              <div className="ps-description">
+                <div className="ps-gloss" aria-hidden={openKey !== null}>{PLANET_GLOSS[planet]}</div>
+                {STUDY_KEYS.map((key) => (
+                  <div key={key} className="ps-blurb" aria-hidden={openKey !== key}>
+                    <TermText text={describeStat(chart.planets[planet], key, other)} />
+                  </div>
+                ))}
+              </div>
             </div>
             <div className="ps-compact" aria-hidden={study}>
               <div className="ps-stats">

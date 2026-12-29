@@ -50,6 +50,7 @@ const get = (selector: string) => {
   return element;
 };
 const click = (selector: string) => act(() => get(selector).dispatchEvent(new MouseEvent("click", { bubbles: true })));
+const studyText = () => get('.ps-description > [aria-hidden="false"]').textContent;
 const focus = (selector: string) => act(() => {
   const element = get(selector);
   (element.closest('[role="button"]') as HTMLElement | null ?? element as HTMLElement).focus();
@@ -133,15 +134,50 @@ describe("encounter interactions", () => {
     const { prince } = setup();
     click(moon);
     click('[aria-label="Study Moon"]');
-    const study = get(".ps-study");
-    expect(study.textContent).toContain(PLANET_GLOSS.Moon);
+    expect(studyText()).toBe(PLANET_GLOSS.Moon);
     click('[aria-label="Explain Fortune"]');
-    expect(study.textContent).not.toContain(PLANET_GLOSS.Moon);
-    const explanation = describeStat(prince.chart.planets.Moon, "luck");
-    expect(study.textContent).toContain(explanation);
+    expect(studyText()).toBe(describeStat(prince.chart.planets.Moon, "luck"));
     click('[aria-label="Explain Fortune"]');
-    expect(study.textContent).toContain(PLANET_GLOSS.Moon);
-    expect(study.textContent).not.toContain(explanation);
+    expect(studyText()).toBe(PLANET_GLOSS.Moon);
+  });
+
+  it("restores the planet description from the title without closing the study table", () => {
+    setup();
+    click('[data-guide="planet-self-venus"]');
+    click('[aria-label="Study Venus"]');
+    click('[aria-label="Explain Healing"]');
+    expect(get(".ps-epithet").textContent).toBe("THE LOVER");
+    click(".ps-epithet");
+    expect(studyText()).toBe(PLANET_GLOSS.Venus);
+    expect(get('[aria-label="Explain Healing"]').getAttribute("aria-expanded")).toBe("false");
+    expect(get('[aria-label="Study Venus"]').getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("explains all three columns even when Run is empty", () => {
+    setup();
+    click(moon);
+    click('[aria-label="Study Moon"]');
+    const runColumn = get('[aria-label="Explain Run"]').closest("th")!.cellIndex;
+    const rows = get(".ps-table").querySelectorAll("tbody tr");
+    expect([...rows].map(row => row.children[runColumn]!.textContent)).toEqual(["", "", "", ""]);
+    click('[aria-label="Explain Healing"]');
+    click('[aria-label="Explain Base"]');
+    expect(get('[aria-label="Explain Healing"]').getAttribute("aria-expanded")).toBe("false");
+    expect(studyText()).toContain("every chart");
+    click('[aria-label="Explain Place"]');
+    expect(studyText()).toContain("sign and sect");
+    click('[aria-label="Explain Run"]');
+    expect(studyText()).toContain("house");
+  });
+
+  it("explains the Other's Run column as map bonuses", () => {
+    setup();
+    click('[data-guide="planet-other-moon"]');
+    click('[aria-label="Study Moon"]');
+    click('[aria-label="Explain Run"]');
+    expect(studyText()).toContain("map");
+    click(".ps-epithet");
+    expect(studyText()).toBe(PLANET_GLOSS.Moon);
   });
 
   it("keeps the selected planet and shared actions when switching to the mobile layout", () => {

@@ -215,10 +215,16 @@ export const PLANET_GLOSS: Record<PlanetName, string> = {
 
 const article = (s: string) => (/^[aeiou]/i.test(s) ? "an" : "a");
 
-/** Prose for the per-stat drop-down: the planet's innate level and the sign
- *  qualities that lift it. The stat's name is the metric's name, so there is no
- *  "expressed as" translation left to state. */
-export function describeStat(p: PlanetPlacement, key: keyof PlanetStats): string {
+export type StudyKey = keyof PlanetStats | "core" | "placement" | "gains";
+
+/** The selected row or column shares the space beneath the table with the planet's gloss. */
+export function describeStat(p: PlanetPlacement, key: StudyKey, other = false): string {
+  if (key === "core") return "This planet starts with the same Base stats in every chart.";
+  if (key === "placement") return "Place shows the bonuses from this planet’s sign and sect.";
+  if (key === "gains") return other
+    ? "Run shows the bonuses the Other receives on this map."
+    : "Run shows how houses and Crossings have changed this planet’s stats.";
+
   const word = STAT_LABEL[key];
   const core = p.base[key];
   const strong = key === "luck" ? 72 : key === "resolve" ? 48 : 36;
