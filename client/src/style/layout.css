@@ -999,7 +999,7 @@ button.invite-text:focus-visible {
 }
 .narrative-heading {
   display: grid;
-  grid-template-columns: minmax(0, calc(var(--narrative-heading-split) - var(--narrative-heading-gap) / 2)) minmax(0, 1fr);
+  grid-template-columns: var(--narrative-coin-size) minmax(0, 1fr);
   gap: var(--narrative-heading-gap);
   align-items: center;
   /* The 38-unit halo extends 10 units past the coin's 56-unit viewBox. */
@@ -1007,10 +1007,8 @@ button.invite-text:focus-visible {
 }
 .narrative-coin {
   display: block;
-  justify-self: end;
-  width: var(--narrative-coin-size);
+  width: 100%;
   height: auto;
-  max-width: 100%;
   aspect-ratio: 1;
   overflow: visible;
 }
@@ -1033,8 +1031,8 @@ button.invite-text:focus-visible {
   letter-spacing: 0.01em;
   text-align: left;
 }
+.narrative-house > span { display: inline-block; }
 .narrative-house-gloss {
-  display: block;
   color: var(--mist);
   font-weight: 400;
 }
@@ -1595,6 +1593,11 @@ button.invite-text:focus-visible {
   max-width: 240px;
   padding: 11px 18px 12px;
   text-align: center;
+}
+/* Above the house title there's room for a wider, shorter note. */
+body:has(.narrative-column) .guide-overview {
+  max-width: 440px;
+  text-wrap: balance;
 }
 .guide-controls {
   position: absolute;

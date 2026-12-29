@@ -90,7 +90,6 @@
   --turn-dot-faint-opacity: 0.35;
 
   --narrative-coin-size: clamp(80px, 12svh, 120px);
-  --narrative-heading-split: 40%;
   --narrative-heading-gap: 28px;
   --narrative-gap: 16px;
   /* Each option's padding above and below. */

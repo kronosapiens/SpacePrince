@@ -22,27 +22,14 @@ interface NarrativeGuideProps {
 
 const COPY = GUIDE_COPY.narrative;
 
-/** The open space the overview sits in is bounded by the top of the screen,
- *  the chart's rim, the house coin and the scene's text. The box goes midway
- *  between the top of the screen and the text, and as far from the rim as from
- *  the coin. */
 function placeOverview(rects: GuideRects, size: GuideSize): GuidePoint | undefined {
-  const wheel = rects["wheel-self"];
-  const coin = rects["narrative-coin"];
-  const text = rects["narrative-text"];
-  if (!wheel?.width || !coin || !text) return undefined;
-  const y = (text.y - size.height) / 2;
-  // The box's lower-left corner is its nearest point to the rim. With the
-  // corner `dy` below the chart's centre, its gap to the rim equals the box's
-  // gap to the coin at one x: hypot(x - c.x, dy) - r = coin.x - (x + width).
-  const c = center(wheel);
-  const dy = y + size.height - c.y;
-  const a = coin.x - size.width + wheel.width / 2;
-  return { x: (a * a - c.x * c.x - dy * dy) / (2 * (a - c.x)), y };
+  const scene = rects["narrative-scene"];
+  if (!scene) return undefined;
+  return { x: center(scene).x - size.width / 2, y: (scene.y - size.height) / 2 };
 }
 
 const SHAPES: GuideShapes = {
-  measure: ["wheel-self", "narrative-coin", "narrative-text"],
+  measure: ["wheel-self", "narrative-scene"],
   shape: (id, rects) => chartShape(id, rects, () => PLANET_REACH),
 };
 

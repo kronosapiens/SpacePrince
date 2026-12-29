@@ -110,6 +110,7 @@ describe("house exchanges", () => {
       run.state.Moon.tension = getEffectiveStatsFromPlacement(prince.chart.planets.Moon).resolve;
     });
     expect(setTheme).toHaveBeenCalledWith("Moon", "narrative");
+    expect(element(".narrative-house").textContent).toContain("Sixth House in Cancer");
     expect(element(".narrative-coin stop").getAttribute("stop-color")).toBe(PLANET_PRIMARY.Moon);
     const cancer = [...document.querySelectorAll(".chart-svg text")].find((el) => el.textContent === "CAN");
     expect(cancer?.parentElement?.getAttribute("fill")).toBe(PLANET_PRIMARY.Moon);
