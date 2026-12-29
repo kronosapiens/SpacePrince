@@ -84,6 +84,8 @@ function setupSquare(sign: SignName) {
   self.Mars.sign = "Taurus";
   self.Moon.base.affliction = 24;
   self.Moon.buffs.affliction = 0;
+  // The Moon has the least Health before receiving the Other's Heal.
+  game.run.state.Moon.tension = getEffectiveStats(prince.chart, "Moon").resolve - 12;
   encounter.roster = ["Moon", "Mars"];
   encounter.opponentActions[0] = "Testimony";
   encounter.opponentChart.ascendantSign = sign;
@@ -254,20 +256,6 @@ describe("encounter interactions", () => {
     expect(onCommitTurn).not.toHaveBeenCalled();
   });
 
-  it.each([
-    ["Aries", "+18", "24 Damage · 6 Healing"],
-    ["Taurus", "+0", "24 Damage · 6 Healing"],
-    ["Capricorn", "+36", null],
-  ] as const)("previews the square's effect on Light (%s rising)", (sign, gain, effects) => {
-    setupSquare(sign);
-    click(moon);
-    hover(affliction);
-    expect(container.querySelector(".light-effects")?.textContent ?? null).toBe(effects);
-    expect(get(".light-readout-delta").textContent).toBe(gain);
-    leave(affliction);
-    expect(container.querySelector(".light-effects")).toBeNull();
-  });
-
   it("shows no amount on their chart from a planet their Damage combusts first", () => {
     const { prince, run, render } = setup();
     // Their Moon damages first, and your Moon is one point from combusting.
@@ -348,11 +336,15 @@ describe("encounter interactions", () => {
     expect(onCommitTurn).toHaveBeenCalledTimes(1);
   });
 
-  it.each([["Aries", 18], ["Taurus", 0]] as const)("shows net Light when the square lands (%s rising)", (sign, gain) => {
+  it.each([
+    ["Aries", 24], ["Taurus", 6], ["Cancer", 30], ["Leo", 0], ["Capricorn", 36],
+  ] as const)("previews the award and applies it once when the square lands (%s rising)", (sign, gain) => {
     const { run, render } = setupSquare(sign);
     run.light = 36;
     render();
     click(moon);
+    hover(affliction);
+    expect(get(".light-readout-delta").textContent).toBe(`+${gain}`);
     click(affliction);
 
     const t = timings().turn;

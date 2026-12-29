@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  logToBeats, scoreBeats, scoreBreakdown, scoringActors, scoringPolarity, turnLight,
+  logToBeats, scoreBeats, scoringActors, scoringPolarity, turnLight,
   type ScoreTurn, type ScoredBeat,
 } from "@/game/score";
 import { blankSideState, seededChart } from "@/game/chart";
@@ -35,23 +35,23 @@ const mixed = (damage: number, healing: number): ScoredBeat[] => [
 const BEATS = mixed(24, 6);
 const otherMarsResolve = getEffectiveStatsFromPlacement(other.planets.Mars).resolve;
 
-describe("net Health changes on the Other's chart", () => {
+describe("additive scoring on the Other's chart", () => {
   it.each([
-    { damage: 24, healing: 6, Moon: 18, Mercury: 18, Venus: 0, Sun: 18, Mars: 18, Jupiter: 0 },
-    { damage: 3, healing: 12, Moon: 9, Mercury: 0, Venus: 9, Sun: 9, Mars: 0, Jupiter: 9 },
-    { damage: 12, healing: 12, Moon: 0, Mercury: 0, Venus: 0, Sun: 0, Mars: 0, Jupiter: 0 },
-  ])("scores $damage Damage and $healing Healing against an announced Heal", ({ damage, healing, ...net }) => {
-    const expected = { ...net, Saturn: otherMarsResolve };
+    { damage: 24, healing: 6 },
+    { damage: 12, healing: 12 },
+  ])("scores $damage Damage and $healing Healing against an announced Heal", ({ damage, healing }) => {
+    const expected = {
+      Moon: damage + healing, Mercury: damage, Venus: healing, Sun: damage + healing,
+      Mars: damage, Jupiter: healing, Saturn: otherMarsResolve,
+    };
     for (const ruler of PLANETS) {
-      expect(scoreBreakdown(ruler, mixed(damage, healing), turn()), ruler).toEqual({
-        damage, healing, light: expected[ruler], scoresNet: ruler !== "Saturn",
-      });
+      expect(scoreBeats(ruler, mixed(damage, healing), turn()), ruler).toBe(expected[ruler]);
     }
   });
 
   it("Accord and Contrary follow the Other's announced action", () => {
-    expect(scoreBeats("Jupiter", BEATS, turn({ opponentAction: "Affliction" }))).toBe(18);
-    expect(scoreBeats("Mercury", BEATS, turn({ opponentAction: "Affliction" }))).toBe(0);
+    expect(scoreBeats("Jupiter", BEATS, turn({ opponentAction: "Affliction" }))).toBe(24);
+    expect(scoreBeats("Mercury", BEATS, turn({ opponentAction: "Affliction" }))).toBe(6);
   });
 
   it("nothing on the player's chart counts under any ruler", () => {
@@ -79,7 +79,7 @@ describe("the Moon and the Sun count the acting planet by its remaining Resolve"
     }
     return state;
   };
-  const net = 24 - 6;
+  const total = 24 + 6;
   const score = (
     ruler: "Moon" | "Sun",
     playerPlanet: PlanetName,
@@ -89,12 +89,12 @@ describe("the Moon and the Sun count the acting planet by its remaining Resolve"
 
   const spread = { Mercury: 2, Venus: 3, Mars: 5 };
 
-  it("the Moon pays the difference when the acting planet has the least", () => {
-    expect(score("Moon", "Mercury", spread)).toBe(net);
+  it("the Moon counts both effects when the acting planet has the least", () => {
+    expect(score("Moon", "Mercury", spread)).toBe(total);
   });
 
-  it("the Sun pays the difference when the acting planet has the most", () => {
-    expect(score("Sun", "Mars", spread)).toBe(net);
+  it("the Sun counts both effects when the acting planet has the most", () => {
+    expect(score("Sun", "Mars", spread)).toBe(total);
   });
 
   it("the turn generates nothing when another lit planet has less, or more", () => {
@@ -107,22 +107,22 @@ describe("the Moon and the Sun count the acting planet by its remaining Resolve"
   it("planets tied for least, or for most, all count", () => {
     const tied = { Mercury: 2, Venus: 2, Mars: 5, Jupiter: 5 };
     const roster: PlanetName[] = ["Mercury", "Venus", "Mars", "Jupiter"];
-    expect(score("Moon", "Mercury", tied, roster)).toBe(net);
-    expect(score("Moon", "Venus", tied, roster)).toBe(net);
-    expect(score("Sun", "Mars", tied, roster)).toBe(net);
-    expect(score("Sun", "Jupiter", tied, roster)).toBe(net);
+    expect(score("Moon", "Mercury", tied, roster)).toBe(total);
+    expect(score("Moon", "Venus", tied, roster)).toBe(total);
+    expect(score("Sun", "Mars", tied, roster)).toBe(total);
+    expect(score("Sun", "Jupiter", tied, roster)).toBe(total);
   });
 
   it("a combusted planet is not compared", () => {
     // The fielded Moon is combusted, with no remaining Resolve; Mercury is still the least.
-    expect(score("Moon", "Mercury", spread, ["Moon", "Mercury", "Venus", "Mars"])).toBe(net);
+    expect(score("Moon", "Mercury", spread, ["Moon", "Mercury", "Venus", "Mars"])).toBe(total);
   });
 
   it("a planet outside the roster is not compared", () => {
     // Unfielded Jupiter has less than Mercury and unfielded Saturn more than Mars.
     const left = { ...spread, Jupiter: 1, Saturn: 6 };
-    expect(score("Moon", "Mercury", left)).toBe(net);
-    expect(score("Sun", "Mars", left)).toBe(net);
+    expect(score("Moon", "Mercury", left)).toBe(total);
+    expect(score("Sun", "Mars", left)).toBe(total);
   });
 
   it("names the lit planets tied for the least, or for the most", () => {

@@ -62,14 +62,14 @@ export const GUIDE_LABEL = {
  *    encounter.verb.actions — {own} the player's chosen planet; {planet}
  *    encounter.verb.rulerTurn — {planets} the player's planets that generate
  *      Light this turn (the Moon's and the Sun's sentences); {effect} the
- *      effect that must outweigh the other (Mars, Venus, Mercury, Jupiter)
+ *      effect that earns Light (Mars, Venus, Mercury, Jupiter)
  *  `rulerTurn` is the sentence that follows the ruling planet's note, one per
  *  ruler: what its rule asks for this turn. The 30 words cover the note with
  *  any one of them.
  *  Variants are separate entries, never a conditional inside a string. */
 
-const NET_EFFECT = "Damage and Healing offset each other across their chart. Earn the difference if {effect} is greater this turn.";
-const EITHER_EFFECT = "Use {planets} to earn the difference between total Damage and Healing in either direction.";
+const FAVORED_EFFECT = "Each point of {effect} on their chart earns one Light this turn.";
+const EITHER_EFFECT = "Use {planets} to earn Light for both Damage and Healing.";
 
 export const GUIDE_COPY = {
   encounter: {
@@ -109,10 +109,10 @@ export const GUIDE_COPY = {
       rulerTurn: {
         Moon: EITHER_EFFECT,
         Sun: EITHER_EFFECT,
-        Mercury: NET_EFFECT,
-        Venus: NET_EFFECT,
-        Mars: NET_EFFECT,
-        Jupiter: NET_EFFECT,
+        Mercury: FAVORED_EFFECT,
+        Venus: FAVORED_EFFECT,
+        Mars: FAVORED_EFFECT,
+        Jupiter: FAVORED_EFFECT,
         Saturn: "Each time one of their planets goes dark, you gain its Stamina in Light.",
       } satisfies Record<PlanetName, string>,
     },

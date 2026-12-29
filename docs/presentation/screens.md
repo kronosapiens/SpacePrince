@@ -402,11 +402,9 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
   Light has no upper bound anywhere in the design, so it cannot be drawn as a fraction of anything without inventing one — and that would be the first dishonest number in the game.
   A numeral invents nothing: it has no denominator to imply and nothing to decode.
   It reads the same on every screen: centred at the bottom of the encounter, the house screen and the map, at one height, with the button row below it.
-  Once the player indicates an action (§3.6), the projected gain appears beside the total in the same pale gold.
-  The function that awards Light also computes the preview, including `+0` when the planet cannot score.
-  When Damage and Healing offset each other, the preview shows both totals on the Other above the turn dots.
-  This breakdown appears only when the acting planet can earn Light from the net change.
-  Once the last effect lands on the Other, a positive award updates the total once and pulses in the ruler's colour.
+  When the player indicates an action (§3.6), a single projected gain appears beside the total in the same pale gold.
+  The preview uses the turn's scorer to add all qualifying effects and shows `+0` if none score.
+  When the last effect lands on the Other, a positive award updates the total once and pulses in the ruler's colour.
 
   Rejected: a bar for the current doubling.
   It measured a span of *log* rather than a fraction of any maximum, but a partial bar reads as progress toward a maximum whatever it measures, which is the misread it was built to avoid.

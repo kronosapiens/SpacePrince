@@ -4,7 +4,7 @@ import { LightStack, TurnDots } from "@/components/LightStack";
 import { usePlayerChart } from "@/components/PlayerChartLayout";
 import { RelationalGuide } from "@/components/RelationalGuide";
 import {
-  ACTION_NAME, ACTION_VERB, ENCOUNTER_COPY, ENCOUNTER_RULES, MOVE_OWNER, STAT_LABEL,
+  ACTION_NAME, ACTION_VERB, ENCOUNTER_COPY, ENCOUNTER_RULES, MOVE_OWNER,
 } from "@/copy/interface";
 import { TermText } from "@/components/TermText";
 import { useFirstGuide } from "@/components/useFirstGuide";
@@ -17,7 +17,7 @@ import { PLANETS } from "@/game/data";
 import { playUISound, setTheme } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
 import { encounterRuler } from "@/game/encounter";
-import { RULER_RULES, scoreBreakdown, scoringActors, scoringPolarity } from "@/game/score";
+import { RULER_RULES, scoreBeats, scoringActors, scoringPolarity } from "@/game/score";
 import { unlockedPlanets } from "@/game/unlocks";
 import { useActivePlanet } from "@/state/ActivePlanetContext";
 import { computeProjectedEffects, type ProjectedEffect } from "@/game/projections";
@@ -153,10 +153,7 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
     setActive(ruler);
   }, [ruler, setActive]);
 
-  // What the ruler's rule asks for this turn, from the scorer and on the
-  // inputs the projected Light below is scored with: which of the player's
-  // planets earn Light under the Moon or Sun, and which net effect earns it
-  // under a ruler that favors Damage or Healing.
+  // The guide and preview use the same eligible planets and favored effect.
   const rulerTurn = useMemo(() => {
     const rule = RULER_RULES[ruler];
     return {
@@ -196,9 +193,9 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
   // like the other verb-dependent previews — nothing until a verb is indicated
   // — and shown at zero too: that a planet cannot score on this node is
   // determined information, not a blank.
-  const score =
+  const projectedLight =
     !settled && previewAction && previewPlanet && projection
-      ? scoreBreakdown(ruler, projection.beats, {
+      ? scoreBeats(ruler, projection.beats, {
           self: playerChart,
           other: encounter.opponentChart,
           selfState: run.state,
@@ -522,18 +519,9 @@ export function EncounterRelationalScreen(props: RelationalScreenProps) {
       <LightStack
         guide="turn-bar"
         light={displayedRunLight}
-        gain={score && previewAction ? score.light : null}
+        gain={projectedLight}
         pulse={animation?.lightAwarded ? { epoch: animationEpoch, color: PLANET_PRIMARY[ruler] } : null}
-        above={<>
-          {score?.scoresNet && score.damage > 0 && score.healing > 0 && (
-            <div className="light-effects" data-guide-part>
-              <span style={{ color: VALENCE_COLOR.Affliction }}>{score.damage} {STAT_LABEL.affliction}</span>
-              {" · "}
-              <span style={{ color: VALENCE_COLOR.Testimony }}>{score.healing} {STAT_LABEL.testimony}</span>
-            </div>
-          )}
-          <TurnDots turns={encounter.sequence.length} taken={displayTurnIndex} answering={!settled} />
-        </>}
+        above={<TurnDots turns={encounter.sequence.length} taken={displayTurnIndex} answering={!settled} />}
       >
         {/* The sentence is the caption that teaches the marks — the ring's
             colour and the bites on the candidates say the same thing wordlessly,

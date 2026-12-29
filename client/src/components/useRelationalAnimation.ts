@@ -387,7 +387,7 @@ function runScheduler(args: Playback & {
       }, actionRippleClearAt);
     }
 
-    // A later aspect can cancel an earlier hit. Show the committed award once.
+    // Show the turn's total award once the last effect lands on the Other.
     if (!isSelf && entry.lightGain > 0) {
       schedule(() => updateAnimation((state) => ({
         ...state,

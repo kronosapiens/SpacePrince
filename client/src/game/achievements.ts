@@ -6,7 +6,7 @@ import { encounterRuler } from "./encounter";
 import { getEffectiveStats, STAT_KEYS } from "./relational";
 import { MAPS_PER_RUN } from "./run";
 import { TREE_OF_LIFE_PATTERN } from "./map-gen";
-import { logToBeats } from "./score";
+import { beatScore, logToBeats } from "./score";
 import type { AchievementProgress, Chart, PlanetName, Prince, RelationalEncounter, Run } from "./types";
 import { unlockedPlanets } from "./unlocks";
 
@@ -68,11 +68,11 @@ function turnMarks(chart: Chart, before: Run, encounter: RelationalEncounter, pr
       marks |= achievementBit(MARK.changeOfHeart);
     }
     if (beats.length >= PLANETS.length) {
-      // All seven must contribute, including the direct target. An inverted
-      // hit offsets the direct one, so they cannot both contribute Light.
-      const scored = ruler === "Saturn" ? combusts : beats.filter(
-        (beat) => beat.kind === "hit" && beat.magnitude > 0 && beat.polarity === playerValence,
-      );
+      const turn = {
+        self, other: encounter.opponentChart, selfState: before.state, roster: encounter.roster,
+        playerPlanet, opponentAction: log.opponentValence,
+      };
+      const scored = beats.filter((beat) => beatScore(ruler, beat, turn) > 0);
       if (new Set(scored.map((beat) => beat.target)).size === PLANETS.length) marks |= achievementBit(MARK.wholeChoir);
     }
   }

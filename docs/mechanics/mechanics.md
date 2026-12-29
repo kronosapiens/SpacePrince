@@ -357,29 +357,28 @@ The rule reads the two charts as they stand and the action just resolved, and ne
 
 UI label: `Light`.
 
-Each turn, total the Damage dealt and Health restored across the Other's chart.
-Count the direct hit and each effect that travels along an aspect, after inversion and Health limits.
+On the Other's chart, score the direct hit and each propagated effect separately (§9).
+Count only the Damage dealt and Health restored after inversions and Health limits.
+Each qualifying point earns one Light, except under Saturn, which pays once per planet that goes dark.
+Add the awards for the turn.
 Changes on the Prince's chart earn no Light.
 
-Damage and Healing cancel point for point across the whole chart.
-For example, a hit that deals 24 Damage and heals another planet for 6 through a square leaves 18 net Damage.
-Mars awards 18 Light for that turn and Venus awards zero.
-If the two totals are equal, neither direction earns Light.
-The turn cannot subtract Light earned earlier.
+In the example below, the Other announces Heal.
+Your reply deals 24 Damage to a planet with 24 Health and 36 Stamina.
+That planet goes dark, and the hit travels through a square to restore 6 Health to another planet.
 
-| Ruler | What earns Light |
-|---|---|
-| Mars | Net Damage |
-| Venus | Net Healing |
-| Jupiter | Net change in the same direction as the Other's announced action (Accord) |
-| Mercury | Net change in the opposite direction (Contrary) |
-| Moon | Net change in either direction if the acting planet has the least Health |
-| Sun | Net change in either direction if the acting planet has the most Health |
-| Saturn | The maximum Health of each of the Other's planets that goes dark |
+| Ruler | What earns Light | Light in this example |
+|---|---|---:|
+| Mars | Damage | 24 |
+| Venus | Healing | 6 |
+| Jupiter | Effects matching the Other's announced action (Accord) | 6 |
+| Mercury | Effects opposite to the Other's announced action (Contrary) | 24 |
+| Moon | Both Damage and Healing if the acting planet has the least Health | 30 if eligible, otherwise 0 |
+| Sun | Both Damage and Healing if the acting planet has the most Health | 30 if eligible, otherwise 0 |
+| Saturn | The maximum Health of each of the Other's planets that goes dark | 36 |
 
 The Moon and Sun compare the Prince's lit, fielded planets before the turn.
 All planets tied for the relevant extreme qualify.
-Saturn alone ignores the net change and counts each combustion once.
 
 The [encounter screen](../presentation/screens.md#37-chrome) and the resolver use the same scorer in `client/src/game/score.ts`.
 The turn log records the award in `lightGain` and the run adds it to `light`.

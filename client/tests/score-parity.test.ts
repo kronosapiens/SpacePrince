@@ -67,10 +67,9 @@ function compare(
   expect(projection.beats).toEqual(logToBeats(result.log));
 
   // Compare the projected award to the actual change across the Other's chart.
-  const netDamage = enc.roster.reduce((sum, p) =>
-    sum + result.encounter.opponentState[p].tension - enc.opponentState[p].tension, 0);
-  expect(scoreBeats("Mars", projection.beats, turn)).toBe(Math.max(0, netDamage));
-  expect(scoreBeats("Venus", projection.beats, turn)).toBe(Math.max(0, -netDamage));
+  const changes = enc.roster.map((p) => result.encounter.opponentState[p].tension - enc.opponentState[p].tension);
+  expect(scoreBeats("Mars", projection.beats, turn)).toBe(changes.reduce((sum, d) => sum + Math.max(0, d), 0));
+  expect(scoreBeats("Venus", projection.beats, turn)).toBe(changes.reduce((sum, d) => sum + Math.max(0, -d), 0));
 
   const ruler = encounterRuler(enc);
   expect(result.log.lightGain).toBe(turnLight(result.log, ruler, before));
@@ -106,7 +105,7 @@ describe("preview and outcome score the same beats", () => {
     expect(result.log.lightGain).toBe(healing * 2);
   });
 
-  it("an opposition can turn a finishing hit into net Healing after both limits apply", () => {
+  it("Venus counts all Healing through an opposition even when the direct hit finishes its target", () => {
     const { projection, result } = compare(99, "Affliction", ({ enc }) => {
       enc.roster = ["Sun", "Saturn"];
       enc.opponentChart.ascendantSign = "Taurus";
@@ -120,7 +119,7 @@ describe("preview and outcome score the same beats", () => {
     });
     expect(projection.other.Sun?.delta).toBe(3);
     expect(projection.other.Saturn?.delta).toBe(-5);
-    expect(result.log.lightGain).toBe(2);
+    expect(result.log.lightGain).toBe(5);
   });
 
   it("a finishing hit conducts full Damage and scores what each planet takes", () => {
