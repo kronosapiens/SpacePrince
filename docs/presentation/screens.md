@@ -223,9 +223,11 @@ Earlier drafts used asymmetric matchups, a single-planet player against a full c
 ### 3.5 Visual climax
 
 **Relational.**
-The two charts resolve in sequence, the order the rules resolve them ([mechanics.md §6](../mechanics/mechanics.md#6-direct-resolution), [style.md §7](style.md#7-motion-language)): the player's chart lights up first — the other's announced action landing and propagating through its web — then, after a short pause, the other's chart resolves the player's action.
-Activation propagates within each chart along that chart's own aspect lines; there is no line drawn between the two charts.
-The connection between them is conceptual (your planet faces theirs this turn), not visual.
+The player's chart lights up first as the Other's announced action lands ([mechanics.md §6](../mechanics/mechanics.md#6-direct-resolution), [style.md §7](style.md#7-motion-language)).
+If the player's planet stays lit, the reply lands on the Other's chart after a short pause.
+On either chart, a direct hit that takes its target to zero Health ends with the combustion ripple.
+Propagation follows the lines within each chart.
+The acting planets face each other without a line connecting the two charts.
 
 A turn's playback runs a little over two seconds with no propagation and half a second more for each propagation step, intentionally long enough to mask a Starknet transaction confirmation while preserving visual energy.
 The per-motion durations live in `client/src/svg/timings.ts`.
@@ -294,7 +296,7 @@ The *defensive* read — the opponent's precommitted action — is verb-free, so
 The sentence (§3.7) carries the part of it that is planet-free: which of the other's planets acts, with which verb, and for how much.
 The *offensive* read (the effect on the opponent's chart) appears while the action is hovered or focused.
 The preview clears when neither indicates it; pointer exit preserves a preview still supplied by keyboard focus.
-Previews are exact — they model the full phase order of [mechanics.md §6](../mechanics/mechanics.md#6-direct-resolution), including preemption and the combustion propagation short-circuit (§9).
+Previews follow the same [resolution order](../mechanics/mechanics.md#6-direct-resolution) and [propagation rules](../mechanics/mechanics.md#9-aspects-and-propagation) as the committed turn.
 
 In a house, choose a response and follow its prompt.
 A response can require zero, one or two distinct planets.

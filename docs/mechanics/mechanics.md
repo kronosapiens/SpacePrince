@@ -120,12 +120,14 @@ Action is set per side:
 Resolution is **sequential**, in two phases, rather than the simultaneous trade of FTL.
 From Slay the Spire it keeps the announced intent (see [intent.md](../intent.md), Influences): the Other's action is announced, you choose, the Other's action resolves, then yours.
 
-1. **The Other's action → your chart.** The announced action lands on your acting planet and propagates through your web (§9); combustion is resolved there.
-2. **Your action → the Other's chart.** Read *after* phase 1 — so if the Other's action combusted your acting planet, your action outputs nothing; it is **preempted**.
+1. **The Other's action → your chart.**
+   The Other's announced action lands on the planet you chose.
+   If it goes dark, the hit stops there and your reply is **preempted**.
+2. **Your action → the Other's chart.**
+   If your planet stays lit, it replies at full strength after the incoming action finishes resolving.
+   The same propagation rule applies on both charts (§9).
 
-The Other's action is precommitted (§5), so you choose with full information.
-Choosing which planet acts is choosing which planet takes the announced action, and it acts only if it survives.
-Preemption only fires on combustion — a planet the announced action leaves lit acts at full stat.
+Sending a planet that will go dark can protect the rest of your chart at the cost of your reply.
 
 The magnitude of an action is the planet's effective Damage or Healing (§4), including any Fortune bonus shown before the player chooses.
 
@@ -164,22 +166,22 @@ The conjunction stands apart — union, not aspect:
 - Opposition (180°): `-1/2`
 
 An aspect is a transmission across distance — *aspectus*, beholding — so the multiplier is readable off the chart itself: the wider the arc, the stronger the effect; soft aspects transmit, hard aspects invert.
-The conjunction is classically not an aspect but **co-presence** ([astrology.md](../research/astrology/astrology.md)): planets in one sign do not behold each other across the circle — they share a place, so an action that lands on one lands on the household.
-Its `+1` is the absence of transmission, not its maximum; "wider arc, stronger effect" governs the four aspects, and the conjunction sits outside it.
+In classical astrology, a conjunction is **co-presence** ([astrology.md](../research/astrology/astrology.md)).
+Planets in one sign share a place, so when an action spreads between them it travels at full strength (`+1`).
+“Wider arc, stronger effect” governs the four aspects alone.
 The angle→effect mapping is piecewise by design: separations of 30° and 150° transmit nothing — signs that cannot see each other are in **aversion**.
 This preserves the traditional strength ordering — trine over sextile, opposition over square, the conjunction most powerful of all.
 Rejected: flat multipliers (`±0.5`, `−1`) — they left sextile and trine mechanically identical and contradicted the tradition's aspect hierarchy.
 Rejected: strict monotonicity in arc (conjunction on the same rule) — it would rank same-sign planets weakest, inverting the tradition and draining the intensity a same-sign cluster should carry.
 
-Rules:
+**A direct hit that brings a planet to zero Health stops there**, even in a conjunction.
+If the planet stays lit, the action travels one hop to each connected planet that is lit and fielded (§11.1).
+If one of those planets goes dark, the others still receive their effects.
 
-- one-hop propagation from active source to connected targets
-- magnitude: `abs(directAmount * aspectMultiplier)` — exact, since every denominator divides every effective stat (§2)
-- negative multipliers invert the valence (`Affliction <-> Testimony`)
-- propagation applies the same integer effect model as direct effects
-- combusted targets are skipped
-- unfielded targets are skipped — only the roster conducts (§11.1)
-- the hit that takes a planet to zero still propagates at full strength, including any Fortune bonus
+Each connection carries `abs(directAmount * aspectMultiplier)`, using the full action amount including any Fortune bonus (§6).
+The result is a whole number because every denominator divides every effective stat (§2).
+Negative multipliers turn Damage into Healing and Healing into Damage.
+Each planet applies its own Health limits, so even a Heal on a planet at full Health can spread.
 
 ## 10. Health and recovery
 
@@ -194,10 +196,7 @@ Any unlocked planet missing Health can receive a restore unless the offer narrow
 Restoring 12 Health takes a planet from 0/48 to 12/48 or from 6/48 to 18/48.
 
 In a relational encounter, only lit planets can act or receive an action, including Heal.
-Effects along aspects skip planets that are already dark.
-The hit that takes a planet to zero still propagates once (§9).
-If the Other's action leaves the player's planet at zero, it cannot respond (§6).
-The preview shows this before the player commits.
+The preview shows when combustion will stop a hit from spreading (§9) and when the player's planet will lose its reply (§6).
 Under Saturn, each of the Other's planets that goes dark awards its max Health in Light (§12).
 
 Health carries across encounters and maps.
@@ -363,22 +362,23 @@ Each qualifying point earns one Light, except under Saturn, which pays once per 
 Add the awards for the turn.
 Changes on the Prince's chart earn no Light.
 
-In the example below, the Other announces Heal.
-Your reply deals 24 Damage to a planet with 24 Health and 36 Stamina.
-That planet goes dark, and the hit travels through a square to restore 6 Health to another planet.
+The Other announces Heal and your reply deals 24 Damage to a planet with 36 Stamina.
+Its only connection is a square to a lit planet missing at least 6 Health.
+If the target starts at 36 Health, it survives with 12 and the square restores 6 Health to the other planet.
+If it starts at 24 Health, it goes dark and the square carries nothing.
 
-| Ruler | What earns Light | Light in this example |
-|---|---|---:|
-| Mars | Damage | 24 |
-| Venus | Healing | 6 |
-| Jupiter | Effects matching the Other's announced action (Accord) | 6 |
-| Mercury | Effects opposite to the Other's announced action (Contrary) | 24 |
-| Moon | Both Damage and Healing if the acting planet has the least Health | 30 if eligible, otherwise 0 |
-| Sun | Both Damage and Healing if the acting planet has the most Health | 30 if eligible, otherwise 0 |
-| Saturn | The maximum Health of each of the Other's planets that goes dark | 36 |
+| Ruler | What earns Light | Light (36 → 12 Health) | Light (24 → 0 Health) |
+|---|---|---:|---:|
+| Mars | Damage | 24 | 24 |
+| Venus | Healing | 6 | 0 |
+| Jupiter | Effects matching the Other's announced action (Accord) | 6 | 0 |
+| Mercury | Effects opposite to the Other's announced action (Contrary) | 24 | 24 |
+| Moon | Both Damage and Healing if the acting planet has the least Health | 30 if eligible | 24 if eligible |
+| Sun | Both Damage and Healing if the acting planet has the most Health | 30 if eligible | 24 if eligible |
+| Saturn | The maximum Health of each of the Other's planets that goes dark | 0 | 36 |
 
 The Moon and Sun compare the Prince's lit, fielded planets before the turn.
-All planets tied for the relevant extreme qualify.
+All planets tied for the relevant extreme qualify and all others earn zero Light.
 
 The [encounter screen](../presentation/screens.md#37-chrome) and the resolver use the same scorer in `client/src/game/score.ts`.
 The turn log records the award in `lightGain` and the run adds it to `light`.
