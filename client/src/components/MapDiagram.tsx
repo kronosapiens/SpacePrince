@@ -79,7 +79,7 @@ export function MapDiagram({ map, chart, onEnterNode, style, bottomUp = true }: 
   const nodeColor = (id: string) => {
     if (id === ROOT_NODE_ID || id === TERMINAL_NODE_ID) return NEUTRAL.gold;
     const r = mapNodeRuler(map, id, chart);
-    return r ? PLANET_PRIMARY[r] : NEUTRAL.bone;
+    return r ? PLANET_PRIMARY[r] : NEUTRAL.mist;
   };
 
   // Edge gradients between rulers. Lines are shortened to start/end at the

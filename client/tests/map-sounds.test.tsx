@@ -63,7 +63,7 @@ function setup() {
 const cues = () => vi.mocked(playUISound).mock.calls.map(([cue]) => cue);
 
 describe("map feedback", () => {
-  it("shows dark marks on Bone until a visit reveals the ruler's colour and house numeral", () => {
+  it("shows dark marks on Mist until a visit reveals the ruler's colour and house numeral", () => {
     const { prince, chart, map } = setup();
     map.graph = buildMapGraph(42, { forced: [2, 1, 1, 1, 1] });
     // Older saves can already carry identities for the road ahead.
@@ -88,7 +88,7 @@ describe("map feedback", () => {
     }
     act(() => root.render(<MapDiagram map={map} chart={chart} onEnterNode={vi.fn()} />));
     for (const [selector, kind] of [[left, "narrative"], [right, "relational"]] as const) {
-      expectCoin(selector, NEUTRAL.bone);
+      expectCoin(selector, NEUTRAL.mist);
       const control = get(selector).closest('[role="button"]')!;
       expect(control.getAttribute("aria-label")).toBe(MAP_COPY.kind[kind]);
     }
