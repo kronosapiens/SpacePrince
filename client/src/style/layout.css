@@ -610,15 +610,8 @@ button.invite-text:focus-visible {
   .map-content { height: auto; }
   .map-diagram-wrap { flex: none; height: min(600px, 75svh); min-height: 0; }
 }
-/* A reachable node's preview can extend past the sides of the map. */
+/* The node glow extends beyond the map padding. */
 .map-svg { overflow: visible; }
-.ps-title.map-node-card {
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
 
 /* ── Relational ────────────────────────────────────────────────────────────── */
 

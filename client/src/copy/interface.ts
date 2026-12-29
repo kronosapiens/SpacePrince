@@ -153,7 +153,7 @@ export const CROSSING_PREVIEW = {
   again: "Begin again",
 };
 
-/** The map's node cards and end-of-run controls. */
+/** The map's accessible labels and end-of-run controls. */
 export const MAP_COPY = {
   title: "Map",
   newRun: "New Run",

@@ -47,16 +47,3 @@ export const LOT_STYLE = {
   goldBand: 3.75,
   spiritRadius: NODE_R / 2,
 } as const;
-
-// The card beside a reachable node (MapNodeCard). It wears the planet panel's
-// type, which is sized in chart units, and a map unit renders larger than a
-// chart unit, so `scale` brings the card's type to the panel's size at
-// 1440×900. `width` and `height` are in the card's own units, before the
-// scale; `gap` is map units from the disc's rim to the card's near edge, clear of
-// the ring the map guide draws round a node.
-export const NODE_CARD = {
-  scale: 0.88,
-  width: 276,
-  gap: 20,
-  height: 64,
-} as const;

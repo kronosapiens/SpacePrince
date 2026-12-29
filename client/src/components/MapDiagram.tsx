@@ -4,7 +4,6 @@ import { houseRuler } from "@/game/chart";
 import { layoutNodes, eligibleNext, ROOT_NODE_ID, TERMINAL_NODE_ID } from "@/game/map-gen";
 import { MAP_COPY } from "@/copy/interface";
 import { HouseCoin } from "@/components/HouseCoin";
-import { MapNodeCard } from "@/components/MapNodeCard";
 import { NEUTRAL, PLANET_PRIMARY } from "@/svg/palette";
 import { LOT_STYLE, MAP_PADDING, NODE_GLOW, NODE_R, NODE_RING } from "@/svg/map-style";
 import { hexagramPoints } from "@/svg/geometry";
@@ -77,9 +76,6 @@ export function MapDiagram({ map, chart, onEnterNode, style, bottomUp = true }: 
   const w = maxX - minX;
   const h = maxY - minY;
 
-  // The Crossing is fixed, even on maps saved with a roll at the last node.
-  const contentAt = (id: string) => id === TERMINAL_NODE_ID ? { kind: "crossing" } as const : map.rolledNodes[id];
-
   const nodeColor = (id: string) => {
     if (id === ROOT_NODE_ID || id === TERMINAL_NODE_ID) return NEUTRAL.gold;
     const r = mapNodeRuler(map, id, chart);
@@ -143,7 +139,8 @@ export function MapDiagram({ map, chart, onEnterNode, style, bottomUp = true }: 
 
   const haloDefs: JSX.Element[] = [];
   const nodeEls = positioned.map((n) => {
-    const content = contentAt(n.id);
+    // The Crossing is fixed, even on maps saved with a roll at the last node.
+    const content = n.id === TERMINAL_NODE_ID ? { kind: "crossing" } as const : map.rolledNodes[n.id];
     const isCurrent = n.id === map.currentNodeId;
     const isEligible = eligible.has(n.id);
     const visited = map.visitedNodeIds.includes(n.id);
@@ -276,9 +273,6 @@ export function MapDiagram({ map, chart, onEnterNode, style, bottomUp = true }: 
       <defs>{edgeDefs}{haloDefs}</defs>
       {edgeEls}
       {nodeEls}
-      {onEnterNode && positioned.map((n) => eligible.has(n.id) && (
-        <MapNodeCard key={n.id} node={n} kind={n.id === indicatedNodeId ? contentAt(n.id)?.kind : undefined} />
-      ))}
     </svg>
   );
 }

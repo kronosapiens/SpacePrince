@@ -91,8 +91,6 @@ describe("map feedback", () => {
       expectCoin(selector, NEUTRAL.bone);
       const control = get(selector).closest('[role="button"]')!;
       expect(control.getAttribute("aria-label")).toBe(MAP_COPY.kind[kind]);
-      act(() => control.dispatchEvent(new FocusEvent("focusin", { bubbles: true })));
-      expect(get(".map-node-card").textContent).toBe(MAP_COPY.kind[kind]);
     }
     expect(houseCircles()).toHaveLength(6);
     for (const circle of houseCircles()) expect(innerRadius(circle)).toBeCloseTo(0);
@@ -111,7 +109,7 @@ describe("map feedback", () => {
     expectCoin(right, PLANET_PRIMARY.Mars);
   });
 
-  it.each(["new", "legacy"])("previews and enters The Crossing on a %s map", (version) => {
+  it.each(["new", "legacy"])("labels and enters The Crossing on a %s map", (version) => {
     const { map, chart } = setup();
     // With no intermediate centre node, the root links straight to The Crossing.
     map.graph = buildMapGraph(42, { forced: [2, 2, 2, 2, 2] });
@@ -122,7 +120,6 @@ describe("map feedback", () => {
     const node = '[role="button"][aria-label="The Crossing"]';
     expect(get(`[data-guide="node-${TERMINAL_NODE_ID}"]`).getAttribute("stroke")).toBe(NEUTRAL.gold);
     act(() => get(node).dispatchEvent(new FocusEvent("focusin", { bubbles: true })));
-    expect(get(".map-node-card").textContent).toBe("The Crossing");
     expect(onEnterNode).not.toHaveBeenCalled();
     press(node, "Enter");
     expect(onEnterNode).toHaveBeenCalledWith(TERMINAL_NODE_ID);
@@ -158,7 +155,7 @@ describe("map feedback", () => {
     expect(loadPrince()!.numRelationalEncounters).toBe(0);
   });
 
-  it("previews a route and the node's card on hover or focus, preserving focus when the pointer leaves", () => {
+  it("highlights the route on hover or focus and keeps it lit when the pointer leaves a focused node", () => {
     const { map, chart } = setup();
     map.graph = buildMapGraph(42, { forced: [2, 1, 1, 1, 1] });
     map.rolledNodes["2L"] = { kind: "narrative" };
@@ -171,7 +168,7 @@ describe("map feedback", () => {
     expect(previewedRoute()).toBeNull();
     act(() => control.dispatchEvent(new MouseEvent("mouseover", { bubbles: true })));
     expect(previewedRoute()).not.toBeNull();
-    expect(get(".map-node-card").textContent).toBe(MAP_COPY.kind.narrative);
+    expect(container.textContent).not.toContain(MAP_COPY.kind.narrative);
     expect(ring().classList.contains("anim-invite-ring")).toBe(false);
     act(() => control.dispatchEvent(new MouseEvent("mouseout", { bubbles: true })));
     expect(previewedRoute()).toBeNull();
@@ -187,7 +184,6 @@ describe("map feedback", () => {
     act(() => other.dispatchEvent(new MouseEvent("mouseout", { bubbles: true })));
     act(() => control.dispatchEvent(new FocusEvent("focusout", { bubbles: true })));
     expect(previewedRoute()).toBeNull();
-    expect(container.querySelector(".map-node-card")).toBeNull();
     expect(ring().classList.contains("anim-invite-ring")).toBe(true);
     expect(onEnterNode).not.toHaveBeenCalled();
   });
