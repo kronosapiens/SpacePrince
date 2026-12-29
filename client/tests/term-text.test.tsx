@@ -49,3 +49,9 @@ it("colours action verbs, Health and Light while leaving aspects in the text col
   expect(container.querySelector<HTMLElement>(".stat-label")?.style.color).toBe(css(HEALTH_COLOR));
   expect(container.querySelector(".stat-label svg")?.getAttribute("stroke")).toBe(HEALTH_COLOR);
 });
+
+it("includes the quantity in the Light glow in prose", () => {
+  const container = document.createElement("div");
+  container.innerHTML = renderToStaticMarkup(<TermText text="Restore 12 Health for 24 Light." />);
+  expect(container.querySelector(".light-text")?.textContent).toBe("24 Light");
+});

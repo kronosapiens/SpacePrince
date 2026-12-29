@@ -79,6 +79,9 @@
   /* Light and the button row under it (`.light-stack`): how far the stack's
      bottom sits below the wheels' bottom edge, the gap between its rows, the
      button row's height whether or not it holds a button, and the turn dots. */
+  --light-glow:
+    0 0 0.22em color-mix(in srgb, var(--gold) 46%, transparent),
+    0 0 0.65em color-mix(in srgb, var(--gold) 62%, transparent);
   --light-stack-offset: 51px;
   --light-stack-gap: 9px;
   --light-stack-row-height: 44px;

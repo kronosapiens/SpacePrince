@@ -759,9 +759,14 @@ button.invite-text:focus-visible {
   letter-spacing: 0.02em;
   font-feature-settings: "tnum";
 }
+.light-text,
 .light-readout-v,
+.light-readout-delta,
 .prince-light-v,
-.prince-light .eyebrow { color: var(--gold); }
+.prince-light .eyebrow {
+  color: var(--gold);
+  text-shadow: var(--light-glow);
+}
 
 /* Stats panel — an HTML card inside an SVG <foreignObject> (client study chrome,
    not the on-chain artifact, so HTML-in-SVG is fine; see style.md). The browser
