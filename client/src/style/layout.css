@@ -777,6 +777,8 @@ button.invite-text:focus-visible {
 .is-open .ps-tri { transform: rotate(90deg); opacity: 1; }
 
 .ps-study-toggle { letter-spacing: inherit; }
+/* Balance the triangle so the name centres over the epithet. */
+.ps-name .ps-study-toggle { padding-right: calc(var(--ps-caret-size) + var(--ps-caret-gap)); }
 .ps-study-toggle:is(:hover, :focus-visible) .ps-tri { opacity: 1; }
 
 .ps-title {
@@ -788,13 +790,14 @@ button.invite-text:focus-visible {
   text-align: center;
   line-height: 1.12;
 }
-/* Keep the name and epithet together, centred beside the Health readout. */
+/* Health previews grow to the right without shifting the glyph or name. */
 .ps-head {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr var(--ps-health-width);
   align-items: center;
-  justify-content: center;
-  gap: 20px;
+  gap: 12px;
 }
+.ps-health { justify-self: start; }
 .ps-name,
 .ps-epithet { white-space: nowrap; }
 /* Epithet on its own line — the name + role together overrun the panel for the
@@ -2344,7 +2347,6 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   .chart-layout-chart { scroll-margin-top: calc(var(--mobile-header-height) + env(safe-area-inset-top)); }
   .ps-mobile { margin-top: var(--mobile-gap); --ps-table-label-size: var(--mobile-panel-text-size); }
   .ps-mobile .ps-content { padding: var(--mobile-gap); }
-  .ps-mobile .ps-head { gap: 12px; flex-wrap: wrap; }
   .ps-mobile .ps-title { font-size: var(--mobile-panel-title-size); }
   .ps-mobile :is(.ps-gloss, .ps-blurb, .ps-health, .ps-stats) { font-size: var(--mobile-panel-text-size); }
   .ps-mobile .ps-epithet { font-size: var(--mobile-panel-small-size); }
