@@ -1,10 +1,11 @@
-import { HOUSE_NUMERAL, HOUSE_VESICA, NODE_R } from "@/svg/map-style";
+import { HOUSE_COIN_R, HOUSE_NUMERAL, HOUSE_VESICA } from "@/svg/map-style";
 import { NEUTRAL } from "@/svg/palette";
 import { useTuning } from "@/svg/tuning";
 
 interface HouseCoinProps {
   /** The numeral appears on arrival. */
   house?: number;
+  radius?: number;
   color: string;
   fillOpacity?: number;
   strokeWidth?: number;
@@ -12,20 +13,21 @@ interface HouseCoinProps {
 }
 
 /** Shared SVG geometry, centered at the origin in map units. */
-export function HouseCoin({ house, color, fillOpacity = 1, strokeWidth = 1.8, guideId }: HouseCoinProps) {
+export function HouseCoin({ house, radius = HOUSE_COIN_R, color, fillOpacity = 1, strokeWidth = 1.8, guideId }: HouseCoinProps) {
   const { houseVesicaCircleCount: count, houseVesicaOffset, houseVesicaStroke } = useTuning();
+  const rimR = radius - HOUSE_VESICA.rimInset;
   // At half the rim radius each circle passes through the centre of the coin.
-  const offset = house ? houseVesicaOffset : HOUSE_VESICA.rimR / 2;
+  const offset = house ? houseVesicaOffset : rimR / 2;
   const stroke = house ? houseVesicaStroke : HOUSE_VESICA.rosetteStroke;
   return (
     <>
-      <circle r={NODE_R} data-guide={guideId}
+      <circle r={radius} data-guide={guideId}
         fill={color} fillOpacity={fillOpacity} stroke={color} strokeWidth={strokeWidth} />
       {/* The first circle sits straight up, so any count stays upright. */}
       <g fill="none" stroke={NEUTRAL.void} strokeWidth={stroke} style={{ pointerEvents: "none" }}>
         {Array.from({ length: count }, (_, i) => {
           const angle = (i / count) * 2 * Math.PI;
-          return <circle key={i} r={HOUSE_VESICA.rimR - offset}
+          return <circle key={i} r={rimR - offset}
             cx={offset * Math.sin(angle)} cy={-offset * Math.cos(angle)} />;
         })}
       </g>

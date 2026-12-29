@@ -1,7 +1,7 @@
 // In map viewBox units; room round the outermost nodes for a ring and its glow.
 export const MAP_PADDING = 60;
 
-export const NODE_R = 26;
+export const NODE_R = 28;
 
 // The ring round a node in play: steady bone on the current node, breathing
 // mist on each one that can be chosen. The stroke is the chart's heavy
@@ -18,10 +18,13 @@ export const NODE_GLOW = {
   core: 1,
 } as const;
 
+// The encounter and gallery use the standalone coin size.
+export const HOUSE_COIN_R = 26;
+
 // The six circles always touch the rim. On arrival they expand to leave
 // a clear centre of radius `rimR - 2 * offset` for the numeral.
 export const HOUSE_VESICA = {
-  rimR: 24,
+  rimInset: 2,
   circleCount: 6,
   rosetteStroke: 0.9,
   offset: 4,
@@ -42,7 +45,7 @@ export const HOUSE_COIN_GLOW = {
 export const LOT_STYLE = {
   stroke: 2.5,
   goldBand: 3.75,
-  spiritRadius: 13,
+  spiritRadius: NODE_R / 2,
 } as const;
 
 // The card beside a reachable node (MapNodeCard). It wears the planet panel's

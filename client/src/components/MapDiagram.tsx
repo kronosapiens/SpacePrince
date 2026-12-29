@@ -249,7 +249,7 @@ export function MapDiagram({ map, chart, onEnterNode, style, bottomUp = true }: 
         ) : (
           <g opacity={op}>
             {content?.kind === "narrative" ? (
-              <HouseCoin house={visited ? content.house : undefined} color={color}
+              <HouseCoin house={visited ? content.house : undefined} radius={NODE_R} color={color}
                 fillOpacity={isCurrent ? 0.98 : 1} strokeWidth={strokeWidth} guideId={`node-${n.id}`} />
             ) : disc}
             {content?.kind === "relational" && (

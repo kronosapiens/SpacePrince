@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { HOUSE_VESICA } from "@/svg/map-style";
+import { HOUSE_COIN_R, HOUSE_VESICA } from "@/svg/map-style";
 
 /**
  * Live overrides for the knobs that can only be judged in motion — radii that
@@ -84,7 +84,7 @@ export const TUNING_KNOBS: ReadonlyArray<{
   { key: "crossingDurationScale", label: "Crossing durations ×", min: 0.25, max: 3, step: 0.05 },
   { key: "runEndDurationScale", label: "Run's end durations ×", min: 0.25, max: 3, step: 0.05 },
   { key: "houseVesicaCircleCount", label: "House coin circles", min: 0, max: 12, step: 1 },
-  { key: "houseVesicaOffset", label: "Revealed house circle offset", min: 0, max: HOUSE_VESICA.rimR / 2, step: 0.5 },
+  { key: "houseVesicaOffset", label: "Revealed house circle offset", min: 0, max: (HOUSE_COIN_R - HOUSE_VESICA.rimInset) / 2, step: 0.5 },
   { key: "houseVesicaStroke", label: "Revealed house circle stroke", min: 0.2, max: 1.5, step: 0.1 },
 ];
 
