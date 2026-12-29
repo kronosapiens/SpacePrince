@@ -141,7 +141,7 @@
 
   --tint-opacity: 0.08; /* v2 is more chromatic than v1; halved with the chart's glow ramps */
   --starfield-opacity: 0.8;
-  --dim-brightness: 0.65; /* the half of the screen the awaited click is not in (style.md §7) */
+  --dim-brightness: 0.8; /* the half of the screen the awaited click is not in (style.md §7) */
 
   --pad: 24px;
   --pad-tight: 12px;
