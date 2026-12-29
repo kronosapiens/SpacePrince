@@ -38,7 +38,7 @@ export function Amount({ unit, value }: Change) {
   const name = UNIT_LABEL[unit];
   const mark = unit === "light" ? null : unit === "health" ? "arc" : statElement(unit);
   return (
-    <span className="amount" style={{ color: mark ? markColor(mark) : LIGHT_COLOR }}>
+    <span className={mark ? "amount" : "amount light-text"} style={{ color: mark ? markColor(mark) : LIGHT_COLOR }}>
       {signedValue(value)} {mark ? <StatLabel name={name} mark={mark} /> : name}
     </span>
   );
@@ -74,15 +74,20 @@ function emphasis(text: string): ReactNode {
   );
 }
 
+/** Keep a Light quantity together when it appears in prose. */
+const WORD_RE = new RegExp(`\\b(\\d+ ${UNIT_LABEL.light}|\\w+)\\b`);
+
 function accentTerms(text: string): ReactNode {
-  return text.split(/\b/).map((part, i) => {
+  return text.split(WORD_RE).map((part, i) => {
     if (Object.hasOwn(PLANET_PRIMARY, part)) {
       return <Fragment key={i}>{planetName(part as PlanetName)}</Fragment>;
     }
     const mark = part === HEALTH ? "arc" : statElements.get(part);
     if (mark) return <StatLabel key={i} name={part} mark={mark} />;
-    const color = part === UNIT_LABEL.light ? LIGHT_COLOR
-      : DAMAGE_RE.test(part) ? VALENCE_COLOR.Affliction
+    if (part === UNIT_LABEL.light || part.endsWith(` ${UNIT_LABEL.light}`)) {
+      return <span key={i} className="term light-text" style={{ color: LIGHT_COLOR }}>{part}</span>;
+    }
+    const color = DAMAGE_RE.test(part) ? VALENCE_COLOR.Affliction
       : HEAL_RE.test(part) ? VALENCE_COLOR.Testimony : undefined;
     return color ? <span key={i} className="term" style={{ color }}>{part}</span> : part;
   });
