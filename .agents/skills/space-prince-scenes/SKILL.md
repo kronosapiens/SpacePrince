@@ -83,7 +83,10 @@ Listen for the word you want to leave in the air.
 ## Read the opening cold
 
 Give the reader the opening alone.
+Ask for their first impulse before asking them to explain the scene.
 
+- What do you feel like doing or saying first?
+  What, if anything, might stop you?
 - Who is where, doing what, and what do you expect to decide?
 - What do you imagine happened before this, and what does each person want?
   What gave you that impression?
@@ -92,6 +95,10 @@ Give the reader the opening alone.
   Where are you guessing?
 
 Compare the answers with the intended situation.
+Distinguish what readers enjoy imagining from what they have to invent to follow the action.
+If your sister is reading your old letters to your father, a reader might wonder what you told him about her.
+Let the player ask for the letters back without deciding what’s in them.
+
 Notice any job, custom or obligation the reader had to invent to make the circumstances plausible.
 A reader can picture a sister prompting an actor for thirty years and still wonder why she spent her career doing it.
 An unusual gesture can make perfect sense.
@@ -112,6 +119,24 @@ Preserve the user's chosen language through later passes.
 Write one brief action for each of the six ordinary responses, keyed A through F.
 The player sees up to two of them in draw order, so each needs to make sense with the opening alone.
 Write what the Prince does and leave the motive open.
+Check the ordinary responses against the reader’s first impulse.
+If they already see a way to act on it, trust the gesture.
+If the move is missing, try giving it to them.
+Look for a second move in what made them hesitate.
+
+> You’ve told just one friend what you see when you close your eyes.
+> At dusk they deal you a hand of cards and ask, “How long till sunrise?”
+
+- Sink back in your chair and let them do all the shuffling.
+- Pour tea for two and ask, “You’ll really stay that long?”
+
+Two readers wanted to hear the friend say yes.
+Both could also imagine picking up the cards without asking.
+One feared they’d misunderstood the offer.
+The other thought they might cry.
+The actions leave both reasons open.
+
+Leave room for an answer the reader didn’t think of.
 
 > Your pen pal turns up at your door with a sack of letters.
 > “I’ve been trying to work out which of us proposed.”
@@ -217,6 +242,12 @@ Before revising, identify the detail a reader would remember and the choices the
 Keep those through mechanical revisions.
 Padding a strap with your scarf tells us something about you that easing the strap alone loses.
 Avoid adding a last coin or an extra hardship just to explain a cost.
+
+When a better line of dialogue suggests a promise, check what the speaker has agreed to do and who else has a say.
+A parent growling “Wherever you go” can reassure a child tonight.
+Taking over the bedtime game in both homes asks something of both parents tomorrow.
+If readers love the answer but doubt the arrangement, revisit what the parents can offer.
+
 Test changed lines in context with fresh readers who haven’t seen the earlier version.
 
 ## Compare existing work blind
