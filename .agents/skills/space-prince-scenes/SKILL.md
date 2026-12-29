@@ -5,6 +5,9 @@ description: Draft and review Space Prince house encounters, including sign vari
 
 # Space Prince house scenes
 
+Let the player glimpse a life in a gesture and decide how to answer it.
+Would you still want to choose if you hid the numbers?
+
 Keep one author through revision.
 Use a fresh subagent for each reading of the opening, the human consequences and the mechanics.
 Start each reader without inherited conversation.
@@ -20,18 +23,62 @@ For a small edit, repeat only the affected passes.
 
 In the Space Prince checkout, read `docs/writing/README.md` and `docs/writing/scenes.md`.
 Consult the relevant sections of `docs/writing/house-matrix.md`, `docs/writing/house-planet-matrix.md` and, as useful, `docs/research/astrology/sign-notes.md`.
-Read the house’s offers in `client/src/data/house-offers.ts` alongside the scene for the chosen sign in `client/src/data/narrative/house-NN.ts`.
+Read the house’s offers in `client/src/data/house-offers.ts`.
+Check the scenes for the chosen sign in `client/src/data/narrative/house-NN.ts` for overlap once you have your own ideas.
 All twelve signs share the house’s offers.
 Check eligibility, costs and gains in `docs/mechanics/encounters.md`.
 
 Start with something people might do even if there were no choice to offer the player.
 Use the house for the human situation and one aspect of the sign’s temperament for the circumstances.
 Leave the Prince’s temperament open.
-Privately identify the largest sacrifices and the hardest pair to distinguish.
-Can the same moment support them?
+
+Try different situations in a few words each.
+For each, imagine what someone was doing a moment ago, what they want now and what the Prince might want for quite a different reason.
+Which small thing gives it away?
+
+> You’ve moved the bed three times tonight.
+> Your husband opens one eye in a stripe of moonlight and says, “Just a little farther.”
+
+“Three times” lets us catch the couple in a familiar arrangement.
+“One eye” tells us who’s moving the bed.
+Take those details out and the room is just as bright, but “Give him your side” becomes an easier offer.
+“Lie side by side and wait for the moon to move” lets the player make the joke.
+
+Try taking the striking detail out of your own opening.
+What would the reader lose about these people or the pleasure of choosing?
+Even a solitary moment can hold a surprise.
+With just enough food for a day in the hills, the first glimpse of mountains can change how far you want to go.
+Use whatever the scene offers, including appetite, mischief or simple delight.
+Leave the reader free to discover it without a sentence explaining what it means.
+
+## Try the decision before writing six responses
+
+Try two tempting ordinary responses to each promising opening.
+Finish “I want to … but then …” in the player’s voice, with the numbers hidden.
+What would you miss by choosing one over the other?
+
+> Your oldest friend calls to you from across the river.
+> “Why am I always the one who gets wet?”
+
+You could meet in the middle or wade all the way across.
+Meeting halfway sounds fair until you hear “always.”
+Now you might want your friend to stay dry for once.
+Try changing that one word.
+Does it change which action you want to take?
+
+Favor the situation where the same detail gives you good reasons to go either way.
+Let a small pleasure be reason enough.
+Check that the moment can also carry the largest sacrifice and the hardest pair of offers to distinguish.
+If the appealing idea runs out after one good line, try another situation before polishing it.
 
 Draft the opening in plain contemporary English, second person and present tense, within two sentences and 172 characters.
-Keep a batch varied in mood, relationships and setting.
+Name a relationship when it changes how we read a gesture.
+Leave gender open by default.
+Where someone wants something from you, try letting them ask in their own words.
+Cut dialogue that explains what a gesture has already given away.
+Choose details that could belong to many centuries.
+Read aloud to the pause before the choices.
+Listen for the word you want to leave in the air.
 
 ## Read the opening cold
 
@@ -39,6 +86,7 @@ Give the reader the opening alone.
 
 - Who is where, doing what, and what do you expect to decide?
 - What do you imagine happened before this, and what does each person want?
+  What gave you that impression?
 - What caught your attention?
   What, if anything, doesn’t make sense?
   Where are you guessing?
@@ -63,6 +111,23 @@ Preserve the user's chosen language through later passes.
 
 Write one brief action for each of the six ordinary responses, keyed A through F.
 The player sees up to two of them in draw order, so each needs to make sense with the opening alone.
+Write what the Prince does and leave the motive open.
+Try the draw you would feel least excited to see, without Joy.
+Can you still do something you care about here?
+
+> Your pen pal turns up at your door with a sack of letters.
+> “I’ve been trying to work out which of us proposed.”
+
+- Read every letter aloud and let them stop you at the spot.
+- Write a fresh proposal and dare them to sign it.
+
+One choice tries to settle a question about the past.
+The other risks asking it now.
+Even putting the kettle on matters when someone is waiting at the door.
+If you could move several actions unchanged to another encounter, look again at what someone just did or said.
+For a wonder, follow the person who made it matter.
+If your date paints you with wings, what becomes of the date when you fly away?
+
 Let the action suggest the size of a sacrifice, who benefits, and whether they get relief now or learn something for later.
 Give even a response that leaves the chart unchanged a gesture of its own.
 The screen supplies Leave only when the visit offers no responses.
@@ -72,12 +137,21 @@ Where the house offers Joy, write a separate `joy` line.
 It can appear alongside any draw when the house’s joy planet is unlocked and at full Health and the offer has eligible recipients.
 Find something already in the opening that the ordinary responses overlook.
 
+> The best dancer in town is teaching you a dance.
+> She keeps the step you got wrong.
+>
+> Get another step wrong on purpose.
+
+Joy lets you discover what she might do a second time.
+In the empty theater above, the sister has already taken her bow.
+
 > ♄ Applaud from the darkness.
 
 ## Read the human consequences
 
 Give the reader the opening and one action at a time, without game terminology.
 Ask what happens next, what each person gives up or gains, and which words suggest it.
+Ask what, if anything, makes them want to take that action.
 After testing each action alone, give a fresh reader the closest pair together.
 Ask what difference the choice makes for each person.
 
@@ -106,6 +180,7 @@ Allow uncertainty and no change.
 Compare the readings with the opening, all choices and actual effects.
 If the user requested a separate editor, give them that full context and keep revisions with the author.
 Give the most weight to whether the reader understood the situation, then the human consequences, then the stats.
+Keep an unexpected reading when the words support it and it makes a choice more interesting.
 A confident prediction of the opposite effect deserves a closer look.
 If the reader sees who shoulders the effort and who shares it, a missed stat alone is little reason to rewrite.
 
@@ -124,11 +199,43 @@ Keep the original alongside the draft.
 After the separate readings, show fresh readers both versions without labels, effects or rationale.
 Vary which comes first and show corresponding actions in the same order.
 Ask which they’d rather encounter, which feels more believable, which detail they expect to remember and which offers the more interesting decision.
+Ask which two actions, if any, pull them in different directions and why.
 Allow ties and ask what each version would lose.
 
 Weigh the reasons behind the answers.
+If people would rather visit one scene but would rather choose in the other, look for what made them hesitate.
+If they remember one clever move, try changing the circumstances so another move becomes equally tempting.
+
+Take a bowl made of bread with a bite missing from the rim.
+When the ladle comes back, you can tilt the bowl to get seconds.
+What else would you want to do?
+Try changing who sees you do it.
+
+> The baker serves soup in hollow loaves.
+> Your little sister copies the bite you take out of the rim of yours, and here comes the ladle again.
+
+- Tilt your bowl so the bite is at the top and wait for her to catch on.
+- Look her in the eye and eat the bottom.
+
+One reader wanted both to save her soup and to make her laugh.
+The useful change is that a single fact, “copies,” makes both actions more tempting.
+Try the same test with a place, a habit or a promise before adding a character.
+Check the new consequences too.
+Another reader pictured the sister spilling hot soup on herself.
+
 Keep the original, take the draft or combine the strongest parts and check the result again.
-Read a batch together for repeated gestures, changes in voice and a setting that feels tied to one period.
+
+## Work in batches
+
+Take a few contrasting scenes through the whole process before drafting the rest.
+Check whether a lesson from one scene helps a scene with a different mood.
+Vary mood, relationships, setting, who acts first and what the player gets to discover.
+Read across a house and down a sign for repeated situations, sentence rhythms, gestures and details that add up to one historical period.
+If two variants invite the same response for the same reason, change the situation in one.
+
+Track readings for every opening, each ordinary action and Joy, each closest pair and each comparison with existing work.
+Count a line as reviewed only after its current wording has had the relevant readings.
+Report any gaps explicitly.
 
 Present the scene before explaining it.
 For discussion, start with one encounter and keep the rest available.

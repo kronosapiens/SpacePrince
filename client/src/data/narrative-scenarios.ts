@@ -26,12 +26,15 @@ export interface NarrativeScenario extends SceneText {
   sign: SignName;
 }
 
-const sceneId = (house: number, sign: SignName) =>
-  `house-${String(house).padStart(2, "0")}-${sign.toLowerCase()}`;
+// Keep the original ID for the first scene so saved visits still open it.
+const sceneId = (house: number, sign: SignName, index: number) =>
+  `house-${String(house).padStart(2, "0")}-${sign.toLowerCase()}${index ? `-${index + 1}` : ""}`;
 
-export const NARRATIVE_SCENARIOS: NarrativeScenario[] = HOUSE_SCENES.flatMap((scenes, i) => SIGNS.map((sign) => ({
-  scenarioId: sceneId(i + 1, sign), house: i + 1, sign, ...scenes[sign],
-})));
+export const NARRATIVE_SCENARIOS: NarrativeScenario[] = HOUSE_SCENES.flatMap((scenes, i) =>
+  SIGNS.flatMap((sign) => scenes[sign].map((scene, index) => ({
+    scenarioId: sceneId(i + 1, sign, index), house: i + 1, sign, ...scene,
+  }))),
+);
 
 const SCENARIOS_BY_ID = new Map(NARRATIVE_SCENARIOS.map((scenario) => [scenario.scenarioId, scenario]));
 
@@ -41,6 +44,7 @@ export function getScenario(scenarioId: string): NarrativeScenario {
   return scenario;
 }
 
-export function pickScenario(house: number, sign: SignName): NarrativeScenario {
-  return getScenario(sceneId(house, sign));
+export function pickScenario(house: number, sign: SignName, rng: () => number): NarrativeScenario {
+  const count = HOUSE_SCENES[house - 1]![sign].length;
+  return getScenario(sceneId(house, sign, Math.floor(rng() * count)));
 }

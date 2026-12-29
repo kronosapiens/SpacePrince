@@ -9,21 +9,25 @@ import {
 } from "./narrative-catalogue-fixtures";
 
 describe("narrative catalogue", () => {
-  it("holds one scene per house and sign with a line for each response, including Joy where available", () => {
-    expect(NARRATIVE_SCENARIOS).toHaveLength(144);
+  it("holds three scenes per house and sign with a line for each response, including Joy where available", () => {
+    expect(NARRATIVE_SCENARIOS).toHaveLength(432);
     for (const { num, joy } of HOUSES) {
       const row = HOUSE_OFFERS[num - 1]!;
       expect(!!row.joy).toBe(!!joy);
       expect(Object.keys(row.offers)).toEqual(RESPONSES);
       for (const sign of SIGNS) {
-        const scene = pickScenario(num, sign);
-        const id = `house-${String(num).padStart(2, "0")}-${sign.toLowerCase()}`;
-        expect(getScenario(id)).toBe(scene);
-        expect(scene).toMatchObject({ house: num, sign, scenarioId: id });
-        expect(scene.text.trim(), id).not.toBe("");
-        expect(scene.text.length, id).toBeLessThanOrEqual(172);
-        expect(Object.keys(scene.lines).sort(), id).toEqual(joy ? [...RESPONSES, "joy"] : RESPONSES);
-        for (const line of Object.values(scene.lines)) expect(line.trim(), id).not.toBe("");
+        const scenes = [0, 1 / 3, 2 / 3].map((roll) => pickScenario(num, sign, () => roll));
+        expect(new Set(scenes.map((scene) => scene.text)).size).toBe(3);
+        expect(scenes[0]).toBe(getScenario(`house-${String(num).padStart(2, "0")}-${sign.toLowerCase()}`));
+        for (const scene of scenes) {
+          const id = scene.scenarioId;
+          expect(getScenario(id)).toBe(scene);
+          expect(scene).toMatchObject({ house: num, sign });
+          expect(scene.text.trim(), id).not.toBe("");
+          expect(scene.text.length, id).toBeLessThanOrEqual(172);
+          expect(Object.keys(scene.lines).sort(), id).toEqual(joy ? [...RESPONSES, "joy"] : RESPONSES);
+          for (const line of Object.values(scene.lines)) expect(line.trim(), id).not.toBe("");
+        }
       }
     }
   });

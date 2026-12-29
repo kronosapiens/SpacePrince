@@ -1,7 +1,7 @@
 import type { HouseScenes } from "./shared";
 
 export const HOUSE_09_SCENES: HouseScenes = {
-  Aries: {
+  Aries: [{
     text: "At the end of your journey everyone leaps the spring fire. You land in the ashes beside a very old traveler who offers to teach you.",
     lines: {
       A: "Warm your hands together.",
@@ -12,8 +12,30 @@ export const HOUSE_09_SCENES: HouseScenes = {
       F: "Try the running start that clears the highest flames.",
       joy: "Jump hand in hand with your teacher.",
     },
-  },
-  Taurus: {
+  }, {
+    text: "At the falls you’ve come so far to see, the other travelers are already halfway through the curtain of water. A hand sticks out to pull you in.",
+    lines: {
+      A: "Sit together with your feet in the spray.",
+      B: "Let the falls pound the knots out of your back.",
+      C: "Pull the straggler gasping in the spray into shelter.",
+      D: "Plant your feet against the rush.",
+      E: "Try guiding someone through with a hand on their back.",
+      F: "See if you can shout over the falls.",
+      joy: "Turn your face up and drink from the sky.",
+    },
+  }, {
+    text: "The first person to greet you on this shore is a child with a stick. “Draw your world before the tide comes in.”",
+    lines: {
+      A: "Trade sticks and sit back to admire each other’s work.",
+      B: "Stretch out in the warm sand to make a continent.",
+      C: "Give the sleepy child a soft lap for a pillow.",
+      D: "Try to finish a whole coastline in one breath.",
+      E: "Show the child a safe harbor for a little boat.",
+      F: "Carve a channel to let the sea in early.",
+      joy: "Put a dot where you stood looking up at this beach.",
+    },
+  }],
+  Taurus: [{
     text: "You’ve crossed half the sky for another taste of the bread your mother learned to bake here. Her old teacher hands you the flour.",
     lines: {
       A: "Share the first warm loaf.",
@@ -24,8 +46,30 @@ export const HOUSE_09_SCENES: HouseScenes = {
       F: "Punch the dough down with a single blow.",
       joy: "Shape the scraps into the little birds your mother made.",
     },
-  },
-  Gemini: {
+  }, {
+    text: "You arrive at a feast in a country where everyone eats with their hands. Your host rolls a ball of rice that holds an entire spoonful of soup.",
+    lines: {
+      A: "Share a bowl and lick your fingers.",
+      B: "Let your host feed you till you’re full.",
+      C: "Offer the first bite to the guest with shaking hands.",
+      D: "Practice keeping the rice together in your palm.",
+      E: "Learn to cool the middle for a tender mouth.",
+      F: "Try the pepper that makes the whole table sneeze.",
+      joy: "Catch a drop of soup on the way down your wrist.",
+    },
+  }, {
+    text: "After a winter without sunlight you reach the valley where they grow oranges. You had no idea the flowers were so sweet.",
+    lines: {
+      A: "Split a juicy orange with a picker.",
+      B: "Sleep in the shade with a flower behind each ear.",
+      C: "Peel an orange for the traveler too tired to eat.",
+      D: "Carry a full basket on your head without spilling.",
+      E: "Learn to draw a thorn from a picker’s thumb.",
+      F: "Twist a stubborn orange free with one hand.",
+      joy: "Stand in the sun till you smell of orange blossoms.",
+    },
+  }],
+  Gemini: [{
     text: "Here the same word means both “welcome” and “get out,” depending on which way you tip your head. You’ve had a hard morning.",
     lines: {
       A: "Laugh it off with the next person you meet.",
@@ -36,8 +80,30 @@ export const HOUSE_09_SCENES: HouseScenes = {
       F: "Try the tilt that empties a room.",
       joy: "Say it standing on your head.",
     },
-  },
-  Cancer: {
+  }, {
+    text: "You try asking for a room in your hosts’ language. By the way they’re looking at the sky, you’ve asked for the moon.",
+    lines: {
+      A: "Laugh with your host over a drink.",
+      B: "Let them tuck you in under the stars.",
+      C: "Find a bed for the guest asleep on the stairs.",
+      D: "Try saying the longer word without a pause.",
+      E: "Ask how to put a homesick guest at ease.",
+      F: "Learn the phrase that starts a good argument.",
+      joy: "Ask for a room with a view of what you ordered.",
+    },
+  }, {
+    text: "On this road the singers at either end of a caravan pass news back and forth in rhyme. You hear a verse about your hat.",
+    lines: {
+      A: "Take a breather beside the nearest singer.",
+      B: "Let the rhymes rock you to sleep in the wagon.",
+      C: "Lend your hat to the singer wilting in the sun.",
+      D: "See how far you can sing on a single breath.",
+      E: "Try a verse to cheer a lonely walker.",
+      F: "Find a rhyme that’ll make the lead singer blush.",
+      joy: "Lift your hat to the applause at the other end.",
+    },
+  }],
+  Cancer: [{
     text: "In the fog on your grandmother’s island, everyone finds their way back to shore by ear. Your cousin stops rowing and all you hear is waves.",
     lines: {
       A: "Split the last orange with your cousin.",
@@ -48,8 +114,30 @@ export const HOUSE_09_SCENES: HouseScenes = {
       F: "Practice driving the bow through a breaking wave.",
       joy: "Close your eyes and listen for your grandmother.",
     },
-  },
-  Leo: {
+  }, {
+    text: "You bring your baby to the island where you were born. You’ve forgotten the words of the song that used to put you to sleep, but the boatman hasn’t.",
+    lines: {
+      A: "Rock together in the boat till the song is done.",
+      B: "Let him take the baby while you nap.",
+      C: "Rock the overtired baby into a deep sleep.",
+      D: "Keep the tune going through a long stretch of open sea.",
+      E: "Learn the verse for when the first tooth comes in.",
+      F: "Try the great booming voice that scares off bad dreams.",
+      joy: "Fall asleep before the baby does.",
+    },
+  }, {
+    text: "For years your mother has described the well in her old village. The water tastes just as she said, but you have to get past the geese.",
+    lines: {
+      A: "Pass a dipper back and forth with a local child.",
+      B: "Drink your fill in the cool shade of the well.",
+      C: "Bring water out to the traveler slumped at the gate.",
+      D: "Balance a brimming jug on your hip all the way back.",
+      E: "Learn the clucking sound that settles the flock.",
+      F: "Try hissing back.",
+      joy: "Fill a bottle and write your mother’s name on it.",
+    },
+  }],
+  Leo: [{
     text: "You’ve come all this way to see the eclipse and the trees are in the way. A stranger at the back of the crowd points to a hundred little suns on the ground.",
     lines: {
       A: "Count the little suns together.",
@@ -60,8 +148,30 @@ export const HOUSE_09_SCENES: HouseScenes = {
       F: "Poke a hole in a leaf to make one more sun.",
       joy: "Let the little suns turn to crescents on your arms.",
     },
-  },
-  Virgo: {
+  }, {
+    text: "On this world the sun comes up to a fanfare. You’ve traveled all night to hear it, and someone’s just put a horn in your hands.",
+    lines: {
+      A: "Warm your hands with a player by the fire.",
+      B: "Curl up inside the biggest horn and sleep.",
+      C: "Let the player nodding off lean on your shoulder.",
+      D: "See how long you can keep a single note going.",
+      E: "Find the note that softens a shrill chord.",
+      F: "Try the blast that wakes the soundest sleepers.",
+      joy: "Play the first note with the sun in your eyes.",
+    },
+  }, {
+    text: "You’ve come to study with the greatest actor alive. On your first morning she lies down on the floor and asks you to make her believe you’re a tree.",
+    lines: {
+      A: "Lie beside her in a patch of sun.",
+      B: "Spend the morning asleep as a seed.",
+      C: "Spread a cool canopy over your weary teacher.",
+      D: "Balance on one root while she counts to a hundred.",
+      E: "Try rustling a frightened bird to sleep.",
+      F: "Come crashing down on the house.",
+      joy: "Feel the sun reach your fingertips first.",
+    },
+  }],
+  Virgo: [{
     text: "An old traveler tells you the name of every flower on the mountain. By the time you reach the top you remember one.",
     lines: {
       A: "Rest among the flowers together.",
@@ -72,8 +182,30 @@ export const HOUSE_09_SCENES: HouseScenes = {
       F: "Dig for the roots that split the rocks.",
       joy: "Find the one flower you know and call it by name.",
     },
-  },
-  Libra: {
+  }, {
+    text: "On the salt flats your guide can tell which way is home from the taste of a grain. So far you can tell it’s salt.",
+    lines: {
+      A: "Sit in the shade and compare notes over lunch.",
+      B: "Rinse your mouth with a long drink of cold water.",
+      C: "Lead a lost traveler back to camp for the night.",
+      D: "Learn to ration a mouthful of water over a mile.",
+      E: "Practice wrapping a blister where the salt gets in.",
+      F: "Strike the crust to hear where it’s hollow.",
+      joy: "Find your way to supper by smell.",
+    },
+  }, {
+    text: "On your first day studying the stars here, your teacher puts a bowl of water on the ground. Even your eyelashes make the stars tremble.",
+    lines: {
+      A: "Kneel together on a folded quilt.",
+      B: "Rest your eyes till morning.",
+      C: "Bring a pillow to the watcher asleep on the stones.",
+      D: "Hold still till you can count a cluster.",
+      E: "Learn to steady the bowl with a little sand.",
+      F: "Tap the rim to set the stars spinning.",
+      joy: "Find your own star between your lashes.",
+    },
+  }],
+  Libra: [{
     text: "Your first night abroad, two brothers want you to decide who gets the last slice of pie. Each makes an excellent case for the other.",
     lines: {
       A: "Split the slice between them.",
@@ -84,8 +216,30 @@ export const HOUSE_09_SCENES: HouseScenes = {
       F: "Practice getting in the last word.",
       joy: "Ask for the recipe.",
     },
-  },
-  Scorpio: {
+  }, {
+    text: "In the old orchard you’ve come to visit, a swing hangs between a peach tree and a plum tree. A stranger scoots over to make room.",
+    lines: {
+      A: "Rock together in the dappled shade.",
+      B: "Stretch out for a nap when the seat is free.",
+      C: "Help a limping visitor into the best seat in the garden.",
+      D: "Try to keep the swing level as the branches bend.",
+      E: "Learn to slow the swing for a nervous rider.",
+      F: "Kick off hard enough to rattle both trees.",
+      joy: "Swing till you’ve had a taste of fruit from each tree.",
+    },
+  }, {
+    text: "You arrive in a city where a public argument ends when the speakers can make each other laugh. Two old friends have been at it since dawn.",
+    lines: {
+      A: "Pass them a pot of tea.",
+      B: "Put your feet up and enjoy the show.",
+      C: "Lend the hoarser speaker your voice for a while.",
+      D: "Try keeping a straight face through both speeches.",
+      E: "Learn to make a joke at your own expense.",
+      F: "Try a wicked impression of the louder friend.",
+      joy: "Ask them to explain the joke you missed.",
+    },
+  }],
+  Scorpio: [{
     text: "You’ve come to see the black lake at the bottom of a cave. At the first bend a child slips a hand into yours and blows out your candle.",
     lines: {
       A: "Sit down together till your eyes adjust.",
@@ -96,8 +250,30 @@ export const HOUSE_09_SCENES: HouseScenes = {
       F: "Practice throwing your voice clear across the lake.",
       joy: "Tell the child what you can see with your eyes closed.",
     },
-  },
-  Sagittarius: {
+  }, {
+    text: "You reach the pool where people come to wash away a secret. A stranger at the water’s edge is holding both hands over their ears.",
+    lines: {
+      A: "Sit back to back and soak your feet.",
+      B: "Go under till the world falls quiet.",
+      C: "Wrap the shivering stranger in a warm towel.",
+      D: "Practice holding your breath at the bottom.",
+      E: "Learn to listen without asking for a name.",
+      F: "Say it loud enough to start an echo.",
+      joy: "Whisper into the warmth of your cupped hands.",
+    },
+  }, {
+    text: "Across the desert you find the one person who knows why your mutual friend never came home. They set out food for three.",
+    lines: {
+      A: "Split a warm loaf between you.",
+      B: "Eat a full meal before you ask.",
+      C: "Serve your host first and let them rest their feet.",
+      D: "Try sitting with the silence until the lamps burn low.",
+      E: "Find a way to ask that leaves room for tears.",
+      F: "Ask the question you’re most afraid to hear answered.",
+      joy: "Say your friend’s name as you fill the third cup.",
+    },
+  }],
+  Sagittarius: [{
     text: "You’ve come a thousand miles to ride in the great race. At the starting line your horse lies down.",
     lines: {
       A: "Share an apple with your horse.",
@@ -108,8 +284,30 @@ export const HOUSE_09_SCENES: HouseScenes = {
       F: "Try the whistle that sends the other horses galloping.",
       joy: "Watch the race from between her ears.",
     },
-  },
-  Capricorn: {
+  }, {
+    text: "You meant to follow the great herds for one afternoon. On the third morning your guide points out the calf you saw being born.",
+    lines: {
+      A: "Share breakfast on a warm rock.",
+      B: "Sleep in the shade till the herd has crossed the river.",
+      C: "Help the smallest calf up the muddy bank.",
+      D: "Follow the herd without letting your stride falter.",
+      E: "Learn the low call that settles a frightened calf.",
+      F: "Give a warning cry that sets the herd running.",
+      joy: "Take your first steps of the day beside the calf.",
+    },
+  }, {
+    text: "You’ve come to learn how to read the wind. Your teacher on the cliff has just waved goodbye to the hat you borrowed from her.",
+    lines: {
+      A: "Laugh together in the shelter of a rock.",
+      B: "Lie down in the warm grass out of the wind.",
+      C: "Lead the walker bent double in the gale to shelter.",
+      D: "Lean out till the wind can hold you.",
+      E: "Find the gentle current that lifts a tired bird.",
+      F: "See what it takes to shout a gull off course.",
+      joy: "Follow the hat as far as you can see.",
+    },
+  }],
+  Capricorn: [{
     text: "You reach the foot of the mountain everyone dreams of climbing. A goat watches you slide back down the first few feet.",
     lines: {
       A: "Share your lunch with the goat.",
@@ -120,8 +318,30 @@ export const HOUSE_09_SCENES: HouseScenes = {
       F: "Practice kicking loose stones out of the way.",
       joy: "Tell the goat, “I’ll see you at the top.”",
     },
-  },
-  Aquarius: {
+  }, {
+    text: "Generations of travelers have worn a hollow into each step of the long stair. Near the top you meet someone climbing on their knees.",
+    lines: {
+      A: "Sit side by side with your feet in the hollows.",
+      B: "Sleep on the broad landing in the sun.",
+      C: "Fold your coat under the climber’s raw knees.",
+      D: "Finish the climb at the same slow pace.",
+      E: "Learn how to ease a knot in a calf.",
+      F: "Try bounding up three steps at once.",
+      joy: "Turn around and let the sun warm your face.",
+    },
+  }, {
+    text: "You’ve spent half your life studying a book that ends in the middle of a sentence. Here in its author’s garden a child recites the next few words.",
+    lines: {
+      A: "Share an apple and a good laugh with the child.",
+      B: "Sleep under the tree with the book on your chest.",
+      C: "Rest the sleepy child’s head on your lap and read on.",
+      D: "Commit the whole passage to memory.",
+      E: "Try explaining the hardest line to a younger reader.",
+      F: "Argue for an ending of your own.",
+      joy: "Close the book and let the child go on.",
+    },
+  }],
+  Aquarius: [{
     text: "At the lake where travelers come to bathe in winter, an old couple is chatting in a hole in the ice. You’ve managed one foot.",
     lines: {
       A: "Trade stories with the old couple from the edge.",
@@ -132,8 +352,30 @@ export const HOUSE_09_SCENES: HouseScenes = {
       F: "Break the ice with your heel to make more room.",
       joy: "Put the other foot in and ask how they met.",
     },
-  },
-  Pisces: {
+  }, {
+    text: "The school you’ve crossed the sea to attend lets the youngest pupil choose the first lesson. Everyone is taking off their shoes to learn to walk on their hands.",
+    lines: {
+      A: "Sit back to back with a classmate between attempts.",
+      B: "Sprawl on the warm floor and catch your breath.",
+      C: "Give the pupil with the sorest wrists a long massage.",
+      D: "Stay upside down for a few extra breaths.",
+      E: "Practice catching a classmate by the ankles.",
+      F: "Kick up hard enough to scatter the onlookers.",
+      joy: "See the sea standing on its head.",
+    },
+  }, {
+    text: "On this island, anyone may name a road by walking it with a new sign. Your guide shows you the start of Please Turn Back.",
+    lines: {
+      A: "Rest with your guide under the sign.",
+      B: "Lie down where the path widens into a meadow.",
+      C: "Walk a weary traveler home the short way.",
+      D: "Carry a new name the whole length of the road.",
+      E: "Try a name that helps a lost child find the way.",
+      F: "Plant a sign that dares people to keep going.",
+      joy: "Walk it backward to see what you’ve been missing.",
+    },
+  }],
+  Pisces: [{
     text: "On your lover’s world the dead come back in dreams. You’ve been trying to fall asleep since you got here.",
     lines: {
       A: "Share a pot of tea with another sleepless visitor.",
@@ -144,5 +386,27 @@ export const HOUSE_09_SCENES: HouseScenes = {
       F: "Rehearse the argument you never finished.",
       joy: "Leave the other half of the bed free.",
     },
-  },
+  }, {
+    text: "All the way to the far north you’ve dreamed of the lights that dance in the sky. Your guide wakes you in the snow and asks if you can hear them.",
+    lines: {
+      A: "Huddle with your guide in a single blanket.",
+      B: "Sink back into the warmth of sleep.",
+      C: "Lend your bed to the one who kept watch all night.",
+      D: "Listen until you can pick out your own heartbeat.",
+      E: "Try humming your guide to sleep under the lights.",
+      F: "Call out to make the lights change direction.",
+      joy: "Let the first green light wash over your face.",
+    },
+  }, {
+    text: "At the river mouth you watch a woman send a letter out to sea. It washes back against your bare ankle.",
+    lines: {
+      A: "Sit with her in the sun and dry the page.",
+      B: "Float in the shallows with your eyes closed.",
+      C: "Fetch the letter for her so she can rest on the bank.",
+      D: "Learn to fold a boat that survives the breakers.",
+      E: "Find words for a reply that might ease a heart.",
+      F: "Hurl the letter over the breaking waves.",
+      joy: "Turn the page over to see what the sea wrote back.",
+    },
+  }],
 };

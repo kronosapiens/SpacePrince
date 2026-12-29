@@ -16,7 +16,7 @@ The house’s group determines how its occupants affect the draw.
 In whole-sign houses, the Ascendant’s sign occupies I and each following sign occupies the next house.
 Each Prince keeps the same house signs and rulers across runs.
 
-- **Sign** determines the [scene](../writing/scenes.md#the-sign), including its people, place, season and manner.
+- **Sign** determines which three [scenes](../writing/scenes.md#the-sign) can appear.
 - **Ruler** means the planet that [rules the sign](../writing/planet-matrix.md#sign-matrix).
   The client derives it with [`houseRuler`](../../client/src/game/chart.ts), even when the house is empty or the ruler is locked or dark.
   It supplies the colour of the visited node, house coin, chart highlight and ambient tint.

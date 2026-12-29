@@ -1,7 +1,7 @@
 import type { HouseScenes } from "./shared";
 
 export const HOUSE_12_SCENES: HouseScenes = {
-  Aries: {
+  Aries: [{
     text: "Your little brother’s hand shot up when they asked who’d hold the flag at the far turn of the race. Alone on the hill, he’s running in place.",
     lines: {
       A: "Run up to give him a hug and back down to the start.",
@@ -12,8 +12,30 @@ export const HOUSE_12_SCENES: HouseScenes = {
       F: "Send up your hat and your water.",
       joy: "Catch his eye and run in place too.",
     },
-  },
-  Taurus: {
+  }, {
+    text: "The whole street is out looking for the child who ran away this morning. From the branches above your head comes a small, fierce “Go away.”",
+    lines: {
+      A: "Run to tell the neighbors to stop looking.",
+      B: "Spend the whole night in the branches if it takes that.",
+      C: "Face the whole street and say it was your idea.",
+      D: "Climb halfway up to practice asking for a little space.",
+      E: "Walk on.",
+      F: "Leave your picnic in the fork of the tree.",
+      joy: "Ask the tree if it minds you sitting in its shade.",
+    },
+  }, {
+    text: "Your friend dashes into the sea ahead of everyone and stops waist deep. You’re the only one close enough to hear “I can’t swim.”",
+    lines: {
+      A: "Swim a worried circle around them.",
+      B: "Stay in the shallows with them for the whole summer.",
+      C: "Tow them all the way back round the point, out of sight.",
+      D: "Hold them up till they learn to float.",
+      E: "Keep their secret.",
+      F: "Give them your place in the little boat.",
+      joy: "Plant both feet on the bottom and walk beside them.",
+    },
+  }],
+  Taurus: [{
     text: "The dancing starts downstairs. Your partner sways to the music with your sleeping baby.",
     lines: {
       A: "Spend the next dance shushing guests on the stairs.",
@@ -24,8 +46,30 @@ export const HOUSE_12_SCENES: HouseScenes = {
       F: "Bring your partner your slice of cake.",
       joy: "Slip your arms around them both.",
     },
-  },
-  Gemini: {
+  }, {
+    text: "You find your lover asleep on the cool floor of the pantry, a spoon still in their hand. Through the wall you hear the guests calling for dessert.",
+    lines: {
+      A: "Haul the bowls out one by one.",
+      B: "Lock the door behind you and miss your own party.",
+      C: "Serve every guest and wash up while your lover sleeps.",
+      D: "Wake them gently and practice saying “Help yourselves.”",
+      E: "Close the door softly.",
+      F: "Leave them your share of the cream.",
+      joy: "Lie down to see how cool it is.",
+    },
+  }, {
+    text: "All winter your neighbor has kept to her hot spring high in the hills. You’ve come to walk her home and she’s dressed, with one toe still in the water.",
+    lines: {
+      A: "Climb down to check the path for ice.",
+      B: "Stay up here till the snow melts.",
+      C: "Carry her all the way down the icy path.",
+      D: "Wade in to show her how to ease a stiff knee.",
+      E: "Test the water with a finger.",
+      F: "Kneel and pull your own warm boots onto her feet.",
+      joy: "Take your boots off one at a time.",
+    },
+  }],
+  Gemini: [{
     text: "Your twin has been sent to their room without dinner. Each time you pass the door, the story of how the window broke gets better.",
     lines: {
       A: "Sweep up the broken glass.",
@@ -36,8 +80,30 @@ export const HOUSE_12_SCENES: HouseScenes = {
       F: "Sneak them your dinner.",
       joy: "Tell them the window’s side of the story.",
     },
-  },
-  Cancer: {
+  }, {
+    text: "You’re slipping out of a long speech when a hand pulls you behind the curtain. Your friend is there learning the next speech.",
+    lines: {
+      A: "Run back for a glass of water.",
+      B: "Hide with them till the last guest goes home.",
+      C: "Go out and give the speech in their place.",
+      D: "Whisper it with them till their breathing slows.",
+      E: "Read the last line over their shoulder.",
+      F: "Give them the joke you’ve been saving for your turn.",
+      joy: "Ask for the version you can’t give in public.",
+    },
+  }, {
+    text: "You’ve been reading aloud to your sick brother through a closed door. Tonight he answers in such a good imitation of your voice you drop the book.",
+    lines: {
+      A: "Read a chapter in a squeak he can’t match.",
+      B: "Stay outside his door till he’s well enough to come out.",
+      C: "Read him the whole book in one sitting so he can rest.",
+      D: "Practice a softer voice with him till his throat eases.",
+      E: "Turn the page.",
+      F: "Slide your only copy under the door.",
+      joy: "Ask him to do you dropping the book.",
+    },
+  }],
+  Cancer: [{
     text: "The last boat before winter is waiting below your father’s lighthouse. He packs you a lunch and still cuts the crusts off your sandwiches.",
     lines: {
       A: "Climb back up for another goodbye.",
@@ -48,8 +114,30 @@ export const HOUSE_12_SCENES: HouseScenes = {
       F: "Leave your father your warmest coat.",
       joy: "Sit on your bag and share the sandwiches.",
     },
-  },
-  Leo: {
+  }, {
+    text: "Your daughter has made herself a house under the table since the new baby came. You’re allowed in if you can fit through the door.",
+    lines: {
+      A: "Crawl in on your elbows.",
+      B: "Move in under the table for as long as she’ll have you.",
+      C: "Take every night with the baby so your daughter can sleep.",
+      D: "Squeeze inside and show her how to hold the baby.",
+      E: "Knock.",
+      F: "Offer your best quilt for the roof.",
+      joy: "Ask where to leave your shoes.",
+    },
+  }, {
+    text: "At low tide you can walk to the empty house where your mother grew up. The water’s at your ankles when you see her spreading a cloth for tea.",
+    lines: {
+      A: "Wade back to fetch her.",
+      B: "Stay for high tide in the little room upstairs.",
+      C: "Carry her over the rising water all the way to shore.",
+      D: "Wade back to teach her how to feel for firm sand.",
+      E: "Call from the shore.",
+      F: "Hire a boat to bring her home.",
+      joy: "Hold down the corner that keeps blowing up.",
+    },
+  }],
+  Leo: [{
     text: "Your sister wrote the song that made you famous. Before your show, you catch her bowing to an empty theater.",
     lines: {
       A: "Keep the audience waiting a little longer.",
@@ -60,8 +148,30 @@ export const HOUSE_12_SCENES: HouseScenes = {
       F: "Tell the audience who wrote the song.",
       joy: "Applaud from the darkness.",
     },
-  },
-  Virgo: {
+  }, {
+    text: "For once you’ve come to watch your own play. In the dark beside you the actor who lost the lead mouths every word.",
+    lines: {
+      A: "Crouch in the aisle to watch without being seen.",
+      B: "Stay in the dark even when they call for the author.",
+      C: "Give them your place at the curtain call and go home.",
+      D: "Mouth the hard parts together till they can smile.",
+      E: "Watch the stage.",
+      F: "Buy them the best seat in the house.",
+      joy: "Watch their face for the ending.",
+    },
+  }, {
+    text: "Before the parade you catch the tallest dancer hiding behind a hedge. Without the stilts they barely come up to your waist.",
+    lines: {
+      A: "Drag the stilts out of sight.",
+      B: "Let the whole parade go by without you.",
+      C: "Strap on the stilts and dance the whole route for them.",
+      D: "Brace the stilts while they practice getting down.",
+      E: "Look the other way.",
+      F: "Pay for a ride home in a covered cart.",
+      joy: "Lie flat and ask what the weather’s like up there.",
+    },
+  }],
+  Virgo: [{
     text: "Your grandfather hasn’t taken the boat out since his hands began to shake. He sits on the dock trying to thread a hook.",
     lines: {
       A: "Dig for worms under the dock.",
@@ -72,8 +182,30 @@ export const HOUSE_12_SCENES: HouseScenes = {
       F: "Leave him your rod, all ready to cast.",
       joy: "Hold the hook still for him.",
     },
-  },
-  Libra: {
+  }, {
+    text: "The music starts at your wedding and your father is still hiding behind the cake he made. He’s trying to put a petal back on a sugar rose.",
+    lines: {
+      A: "Crawl under the table for the crumbs.",
+      B: "Miss every dance to stand guard over the cake.",
+      C: "Send him out to dance while you remake every flower.",
+      D: "Steady his hand till he learns how little to press.",
+      E: "Leave the gap in the rose.",
+      F: "Give him the real rose from your collar.",
+      joy: "Open your mouth for the broken petal.",
+    },
+  }, {
+    text: "On the first day of swimming lessons you line up with the other beginners. An old man is practicing alone in the shadow of the pier.",
+    lines: {
+      A: "Run over to ask him to join in.",
+      B: "Spend the summer learning alone under the pier.",
+      C: "Give him your place in the class and sit out the summer.",
+      D: "Stretch with him till he can roll his shoulders freely.",
+      E: "Wait your turn.",
+      F: "Give him your season’s pass to the warm baths.",
+      joy: "Line up behind him in the shade.",
+    },
+  }],
+  Libra: [{
     text: "Since the breakup your friends have been careful to invite only one of you at a time. In the middle of dinner you hear that knock you know by heart.",
     lines: {
       A: "Slip out and walk your ex home.",
@@ -84,8 +216,30 @@ export const HOUSE_12_SCENES: HouseScenes = {
       F: "Open the door and pull up a chair beside yours.",
       joy: "Go to the door and knock back.",
     },
-  },
-  Scorpio: {
+  }, {
+    text: "Your parents have agreed to take turns at your bedside. In the middle of the night you hear them outside arguing over whose turn it is to sleep.",
+    lines: {
+      A: "Get up and open the door.",
+      B: "Send them both home and spend the night alone.",
+      C: "Sit up all night with one so the other can sleep.",
+      D: "Sit up to show them how you like the pillows arranged.",
+      E: "Pull the sheets over your ears.",
+      F: "Pay someone to sit up so they can both sleep.",
+      joy: "Call them in to settle it with a coin.",
+    },
+  }, {
+    text: "Two of you have made it to the last round. Your opponent takes you aside and shows you the blister where the bowstring catches.",
+    lines: {
+      A: "Go back out to ask for a pause.",
+      B: "Lower your bow and stand beside them till you both lose.",
+      C: "Concede the match.",
+      D: "Unstring your bow to teach them a gentler grip.",
+      E: "Wait for the signal.",
+      F: "Give them your leather glove.",
+      joy: "Compare thumbs.",
+    },
+  }],
+  Scorpio: [{
     text: "Your brother hasn’t spoken to you in years. As mourners fill your mother’s house, you find him crying in your old hiding place under the stairs.",
     lines: {
       A: "Tell anyone who asks that you haven’t seen him.",
@@ -96,8 +250,30 @@ export const HOUSE_12_SCENES: HouseScenes = {
       F: "Slip your mother’s ring off your finger and into his hand.",
       joy: "Tap the first half of your secret knock.",
     },
-  },
-  Sagittarius: {
+  }, {
+    text: "You have a berth for the winter voyage and your secret love has a spot on deck. In the crush at the gangplank their hand finds yours inside your pocket.",
+    lines: {
+      A: "Fight your way to the rail for a little air.",
+      B: "Stay behind alone and wait out the winter.",
+      C: "Give them your berth and spend the winter voyage on deck.",
+      D: "Rehearse a casual greeting till they can say it easily.",
+      E: "Keep your hand where it is.",
+      F: "Buy a private cabin for the two of you.",
+      joy: "Turn the pocket inside out.",
+    },
+  }, {
+    text: "You’re the only one your cousin lets into the room where she’s spent the week since calling off the wedding. Today she wants to hear every scrap of gossip.",
+    lines: {
+      A: "Go downstairs to collect the latest.",
+      B: "Shut yourself in with her till the talk dies down.",
+      C: "Give the neighbors a scandal of your own to talk about.",
+      D: "Rehearse a few answers with her till she stops shaking.",
+      E: "Tell her who ate the cake.",
+      F: "Buy two tickets out of town.",
+      joy: "Ask what she’s heard about you.",
+    },
+  }],
+  Sagittarius: [{
     text: "Your host has found a bed for everyone caught in the storm. Out in the stable you find her fluffing up a handful of straw.",
     lines: {
       A: "Carry in another armful of straw.",
@@ -108,8 +284,30 @@ export const HOUSE_12_SCENES: HouseScenes = {
       F: "Bring her the quilt from your bed.",
       joy: "Ask if there’s room for one more.",
     },
-  },
-  Capricorn: {
+  }, {
+    text: "You’ve reached the end of the world with a dozen other travelers. Just below the edge your guide is sitting on a ledge with both hands over his eyes.",
+    lines: {
+      A: "Scramble down to see what he sees.",
+      B: "Stay on the ledge long after the others have gone home.",
+      C: "Lead the others all the way back without him.",
+      D: "Climb down and teach him how to breathe through the fear.",
+      E: "Look out instead of down.",
+      F: "Give him your fare for a ride home.",
+      joy: "Dangle your feet where he can see them.",
+    },
+  }, {
+    text: "You meant to lend your friend a room for a night. A year later they’ve covered the walls with drawings of the world outside the window.",
+    lines: {
+      A: "Climb onto the roof to pose.",
+      B: "Move into the room and spend a year drawing the sky.",
+      C: "Give them the house and set off with what you can carry.",
+      D: "Sit for them till they learn to draw a smile.",
+      E: "Admire the view.",
+      F: "Pay their way to a window on another world.",
+      joy: "Ask to see the view from their chair.",
+    },
+  }],
+  Capricorn: [{
     text: "Your sister has fallen asleep on the roof charting the stars. In her oldest notebook you find the page where your mother’s handwriting gives way to a child’s.",
     lines: {
       A: "Carry her notebooks downstairs.",
@@ -120,8 +318,30 @@ export const HOUSE_12_SCENES: HouseScenes = {
       F: "Bring up your pillow and tuck it under her head.",
       joy: "Find the first star she drew.",
     },
-  },
-  Aquarius: {
+  }, {
+    text: "For thirty summers your father has lived alone on the hill watching for fires. You arrive to take him home and find him trying to roll up his bed.",
+    lines: {
+      A: "Shoulder his pack for the walk down.",
+      B: "Stay on the empty hill through the winter.",
+      C: "Take his place on the hill for the next thirty summers.",
+      D: "Kneel in the dust to show him an easier way to roll it.",
+      E: "Wait at the foot of the hill.",
+      F: "Hire a cart to carry him home with his bed intact.",
+      joy: "Ask him where the morning light fell.",
+    },
+  }, {
+    text: "Each winter your friend climbs to the top of the ski jump and waits for the crowd to leave. This year you wait too.",
+    lines: {
+      A: "Climb to the top for a word with them.",
+      B: "Spend the winter learning to jump alone in the dark.",
+      C: "Spend the season keeping the curious away for them.",
+      D: "Climb up to practice a soft landing with them.",
+      E: "Look up at the jump.",
+      F: "Book the whole hill for a day of private practice.",
+      joy: "Turn your back and listen for the landing.",
+    },
+  }],
+  Aquarius: [{
     text: "Everyone laughed when your friend said the Swan had lost a star. Now it’s just the two of you, a blank page and their map face down in the grass.",
     lines: {
       A: "Count the stars in both wings twice.",
@@ -132,8 +352,30 @@ export const HOUSE_12_SCENES: HouseScenes = {
       F: "Add your name to their map.",
       joy: "Draw the Swan before you look at their map.",
     },
-  },
-  Pisces: {
+  }, {
+    text: "The children have built a town of snow with rules against grownups. You find the oldest child outside the gate blowing out birthday candles.",
+    lines: {
+      A: "Dig out a seat beside them.",
+      B: "Stay outside till the last wall melts.",
+      C: "Build them a whole new town by hand.",
+      D: "Help them practice welcoming other outcasts.",
+      E: "Read the rules.",
+      F: "Trade your sled for a pass to let them in.",
+      joy: "Ask how old you have to be to sit out here.",
+    },
+  }, {
+    text: "Your neighbor moved into a cave to get away from people. When you come to visit you find a line of people waiting to ask him how he did it.",
+    lines: {
+      A: "Go down the line asking everyone to whisper.",
+      B: "Take up residence in the next cave.",
+      C: "Sit at the entrance and answer every question for him.",
+      D: "Stay to teach him how to turn people away kindly.",
+      E: "Join the line.",
+      F: "Give him the key to your empty house.",
+      joy: "Go round to the back and enjoy the quiet.",
+    },
+  }],
+  Pisces: [{
     text: "Halfway across the desert, you go to wake your friend. They’re dreaming of the sea, and you feel a wave break across your toes.",
     lines: {
       A: "Brush the sand from their face.",
@@ -144,5 +386,27 @@ export const HOUSE_12_SCENES: HouseScenes = {
       F: "Pour a little of your water over their feet.",
       joy: "Take off your sandals for the next one.",
     },
-  },
+  }, {
+    text: "Your friend’s shadow slips out from under the door of the room where they’ve been crying. It lays its head in your lap.",
+    lines: {
+      A: "Sit still till your legs go numb.",
+      B: "Keep the shadow company till the long night ends.",
+      C: "Trade shadows and spend the night crying in their place.",
+      D: "Rock it till it learns the motion to take back inside.",
+      E: "Let it lie.",
+      F: "Send in your softest quilt, still warm from your bed.",
+      joy: "Put your shadow’s hand on its head.",
+    },
+  }, {
+    text: "In the fog you find the little island where your grandmother goes when she’s tired of remembering. She asks if you know the way back.",
+    lines: {
+      A: "Row a circle looking for the shore.",
+      B: "Pull your boat up beside hers and wait out the season.",
+      C: "Row her home against the current without stopping.",
+      D: "Row out to teach her which way the waves run.",
+      E: "Tell her your name.",
+      F: "Give her your compass and your boat.",
+      joy: "Ask her to show you around.",
+    },
+  }],
 };

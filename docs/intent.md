@@ -13,7 +13,7 @@ The chart is the character sheet, the save file, and the artifact the player own
 
 Play is a journey of encounters, with other charts and with the houses of the player's own, informed by Siddhartha's attention to lived experience (below).
 When two charts meet, the player chooses which planet answers and how, and the chart’s aspects carry the consequences.
-When the Prince returns to a house, the scene stays the same and the possible responses can change.
+When the Prince returns to a house, its sign stays the same and both the scene and the responses can change.
 The Prince generates **Light** by responding skillfully to each circumstance: energy gathered across the journey and expended to restore the chart, with what is left at a journey's end becoming one star in the Prince's sky.
 Health wears down, planets combust and return, and a run ends by completion or by every planet going dark.
 Either way the world records the Light that remains.
@@ -53,7 +53,7 @@ The client holds to a few qualities in service of that:
 
 - **Never rush.** Transitions and text have pacing, and silence is a design tool.
 - **Never flatten the mystery.** Even at full progression the chart should feel partially opaque, not because information is hidden but because symbolic meaning is inexhaustible.
-- **Never generate text.** Every line the player reads is authored; composing a surface from authored lines (the 144 house scenes, the seven encounter openings) honors this.
+- **Never generate text.** Every line the player reads is authored; composing a surface from authored lines (the 432 house scenes, the seven encounter openings) honors this.
 - **Client honesty.** Anything derivable from public state is shown, and nothing determined is framed as a gamble ([screens.md §1.1](presentation/screens.md#11-client-honesty)).
 - **Failure is canonical.** Combusting out is acknowledgment, not punishment; the star is the same kind of mark either way.
 

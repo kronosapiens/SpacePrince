@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { beginRun, enterNode, isOver, newMapState, rolloverMap, isAtCrossing, FIRST_MAP_SEED, MAPS_PER_RUN } from "@/game/run";
+import { houseVisit } from "@/game/narrative";
 import { houseSign, runChart } from "@/game/chart";
 import { isCombusted } from "@/game/combust";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
@@ -230,6 +231,21 @@ describe("Shared run transitions", () => {
     expect(new Set(houses).size).toBeGreaterThan(1);
     expect(run.map.rolledNodes[nodeId]).toEqual({ kind: "narrative" });
     expect(enter(run, nodeId, 1).map.rolledNodes[nodeId]).toEqual({ kind: "narrative", house: houses[1] });
+  });
+
+  it("varies the scene on arrival without changing the house offers", () => {
+    const nodeId = nodeOf("narrative");
+    const visit = (encounterIdSeed: number) => enterNode({
+      run, chart: prince.chart, nodeId, forceNarrativeHouse: 3, encounterIdSeed,
+      lifetimeRelationalEncounterCount: prince.numRelationalEncounters,
+    });
+    const draws = [0, 2, 4].map(visit);
+    const ids = draws.map((draw) => (draw.encounter as NarrativeEncounter).scenarioId);
+    expect(new Set(ids).size).toBe(3);
+    expect(visit(0).encounter).toMatchObject({ scenarioId: ids[0] });
+    const options = draws.map((draw) => houseVisit(draw, prince)!.options);
+    expect(options[1]).toEqual(options[0]);
+    expect(options[2]).toEqual(options[0]);
   });
 
   it("rolls Fortune on relational entry for lit, unlocked player planets with their current stats", () => {

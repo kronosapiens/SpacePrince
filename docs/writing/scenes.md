@@ -8,7 +8,7 @@ On each visit the game [draws up to two](../mechanics/encounters.md#1-choosing-a
 Seven houses also have a separate response for [Joy](#the-planets).
 **Each line needs to work with the opening alone.**
 
-Read the [scene for the sign](../../client/src/data/narrative/) alongside the house’s offers.
+Read the [scenes for the sign](../../client/src/data/narrative/) alongside the house’s offers.
 [House Encounters](../mechanics/encounters.md) gives the costs, gains and eligible planets.
 
 ## One decision, two worlds
@@ -79,8 +79,8 @@ What would the player see someone do differently?
 ### The sign
 
 A Prince meets the same sign in a house on every visit.
-The [catalogue](../../client/src/data/narrative-scenarios.ts) holds twelve scenes per house, one for each sign.
-All twelve share the same offers.
+The [catalogue](../../client/src/data/narrative-scenarios.ts) holds three scenes per sign in each house.
+All 36 scenes in a house share the same offers.
 The player can return to the same opening and see different responses.
 
 Let the sign shape what brings people together, what they want, or how they ask.
@@ -207,7 +207,7 @@ If the answer involves inventing a job or a custom, try changing the situation b
    Who pays, who recovers Health and who gains a stat?
    Read a possible draw in both orders, with and without Joy where it applies.
    Check the text on screen at 1440×900 and for clipping at 1280×720.
-3. Read the twelve scenes in one house together, then the twelve for one sign.
+3. Read the scenes in one house together, then the scenes for one sign across houses.
    Look for repeated situations, an unintended historical setting, or a string of speakers all giving advice.
 4. When a question remains, show two versions without a rationale.
    Ask which detail mattered, allowing both or neither.

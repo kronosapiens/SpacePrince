@@ -32,8 +32,8 @@ The [October studies](balance/README.md#what-did-the-october-2026-simulations-te
 
 The [September 2026 survey](game-design/survey.md) contrasts hidden risks in [FTL](game-design/ftl.md) with visible costs that last the rest of the run in [Slay the Spire](game-design/sts.md).
 The version of Space Prince described there had 24 scenes and recurring Necessity.
-The [current catalogue](../mechanics/encounters.md#7-scene-identity-and-selection) has 144 scenes, one per house and sign.
-Each Prince meets the same scene in a given house and [draws responses](../mechanics/encounters.md#1-choosing-an-exchange) on each visit.
+The [current catalogue](../mechanics/encounters.md#7-scene-identity-and-selection) has 432 scenes, three per house and sign.
+Each Prince can encounter any of the three scenes and [draws responses](../mechanics/encounters.md#1-choosing-an-exchange) on each visit.
 The player sees the cost and outcome before committing.
 [#75](https://github.com/kronosapiens/SpacePrince/issues/75) asks what additional scenes would offer.
 

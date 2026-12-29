@@ -77,7 +77,7 @@ export function enterNode(input: EnterNodeInput): Run {
     ? { kind: "narrative" as const, house: input.forceNarrativeHouse }
     : rollArrival(input.forceRelational ? "relational" : node.kind, arrivalSeed);
   entered.map.rolledNodes = { ...run.map.rolledNodes, [nodeId]: content };
-  if (content.kind === "narrative") return enterHouse(entered, chart, content.house);
+  if (content.kind === "narrative") return enterHouse(entered, chart, content.house, arrivalSeed);
   const encounter = beginRelationalEncounter({
     run: entered,
     opponentSeed: content.opponentSeed,
@@ -90,8 +90,9 @@ export function enterNode(input: EnterNodeInput): Run {
   return { ...entered, encounter: { ...encounter, fortunate } };
 }
 
-export function enterHouse(run: Run, chart: Chart, house: number): Run {
-  const { scenarioId } = pickScenario(house, houseSign(chart, house));
+export function enterHouse(run: Run, chart: Chart, house: number, arrivalSeed = run.seed): Run {
+  const rng = mulberry32(hashString(`scene_${arrivalSeed}`));
+  const { scenarioId } = pickScenario(house, houseSign(chart, house), rng);
   return { ...run, encounter: beginNarrativeEncounter({ run, house, scenarioId }) };
 }
 

@@ -141,7 +141,8 @@ Fresh randomness enters only where the game is already pausing to reveal somethi
 
 - **Map creation.** The map seed determines the [layout and encounter types](map.md#4-seeding).
 - **Encounter arrival.** A relational encounter draws the ruler, Other and opening move, with a separate stream for the player’s Fortune rolls (§11.3).
-  A narrative encounter draws the house, then [responses](encounters.md#1-choosing-an-exchange) for the scene the Prince’s chart determines.
+  A narrative encounter draws the house and [responses](encounters.md#1-choosing-an-exchange).
+  The client independently picks one of three stories for that house and sign.
 - **Turn boundaries.** The transaction that resolves turn N also draws the opponent's next precommit — planet and verb (§5, §11.4).
   By the time the resolution animation finishes, the next move has landed.
   Randomness in relational encounters is not knowing what comes next — never not knowing what your committed action will do.
