@@ -85,8 +85,9 @@ Dev settings (`state/settings.ts`, key `sp:settings:v1`) are small and toggle-sh
 
 `useEnterNode` applies development overrides, samples a fresh entry seed, and commits the initialized encounter through `enterNode`.
 The map seed fixes the layout and encounter types.
-For relational encounters the entry seed selects the ruler, Other, opening move and the player's Fortune rolls.
-For houses it selects the house, whose natal sign determines the scene.
+For relational encounters the entry seed determines the ruler, the Other, both charts’ Fortune rolls and the opening move.
+The Other’s Fortune bonuses apply before it chooses that move.
+For narrative encounters the entry seed selects the house, whose natal sign determines the scene.
 The run seed, map seed and node ID reproduce the response draw from the Prince's state on arrival.
 The map records each visit so its color survives a reload or the reveal of a new planet.
 The player carries current Health into each encounter and the Other starts at half of its maximum Health after map bonuses.

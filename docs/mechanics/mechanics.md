@@ -142,7 +142,8 @@ There are no crits and no hidden rolls: anything derivable before commitment is 
 Fresh randomness enters only where the game is already pausing to reveal something new, and every reveal rides a transaction the player is already waiting on:
 
 - **Map creation.** The map seed determines the [layout and encounter types](map.md#4-seeding).
-- **Encounter arrival.** A relational encounter draws the ruler, Other and opening move, with a separate stream for the player’s Fortune rolls (§11.3).
+- **Encounter arrival.** A relational encounter draws the ruler, the Other and the opening move.
+  Each chart uses its own random stream for Fortune rolls (§11.3), separate from the opening draw.
   A narrative encounter draws the house, then [responses](encounters.md#1-choosing-an-exchange) for the scene the Prince’s chart determines.
 - **Turn boundaries.** The transaction that resolves turn N also draws the opponent's next precommit — planet and verb (§5, §11.4).
   By the time the resolution animation finishes, the next move has landed.
@@ -231,7 +232,7 @@ Per encounter:
   The Other is then a chart whose Ascendant that planet rules (`RULERSHIP` in `client/src/game/data.ts`, `chartRuler` in `chart.ts`).
   One planet drives three surfaces: the node's colour on the map, the relational theme ([music.md](../presentation/music.md)), and the encounter's scoring rule (§12).
 - In a narrative encounter, the [ruler of the sign on the house](houses.md#2-what-the-chart-supplies) supplies the colour, chorus and music.
-- The player carries Health into each encounter and sees the Fortune results before the first relational turn (§11.3).
+- The player carries Health into each encounter and sees both charts’ Fortune results before the first relational turn (§11.3).
   Each of the Other's planets arrives at half its maximum Health, including map bonuses.
 - Opponent planet is drawn randomly each turn from its non-combusted **fielded** planets (the roster mirrors the player's revealed planets, §11.1), at odds the ruler sets (§11.4).
   The VRF request for turn N+1 happens at turn N's resolution — the encounter arrival request covers the first — so the reveal rides a transaction already in flight (§7).
@@ -317,13 +318,15 @@ The Philosopher’s Stone counts each stat grown on a planet even if the player 
 
 ### 11.3 Fortune
 
-At the start of a relational encounter, each lit, revealed player planet has an independent chance equal to its Fortune out of 360.
+At the start of each relational encounter, every lit, revealed planet on both charts makes one independent Fortune roll.
+Its chance of success is its Fortune out of 360.
 Mercury starts at 96, the Moon and Jupiter at 72, the Sun at 48, and Venus, Mars and Saturn at 24.
 Air and matching sect each add 12.
-Only the player rolls, and a miss leaves the planet unchanged.
+A miss leaves the planet unchanged.
 
 On a success the planet's symbol takes the color of Fortune before the first choice.
-The planet gains 12 Damage and 12 Healing on every turn of that encounter.
+The planet gains 12 Damage and 12 Healing for the encounter.
+From the opening move onward, the bonuses affect which planet the Other chooses under Mars or Venus and the odds of Damage or Healing under every ruler (§11.4).
 The result stays the same through the encounter, including on reload.
 Leaving clears the bonus.
 Houses and The Crossing have no Fortune roll.
