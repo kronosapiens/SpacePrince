@@ -112,8 +112,6 @@ Preserve the user's chosen language through later passes.
 Write one brief action for each of the six ordinary responses, keyed A through F.
 The player sees up to two of them in draw order, so each needs to make sense with the opening alone.
 Write what the Prince does and leave the motive open.
-Try the draw you would feel least excited to see, without Joy.
-Can you still do something you care about here?
 
 > Your pen pal turns up at your door with a sack of letters.
 > “I’ve been trying to work out which of us proposed.”
@@ -147,13 +145,41 @@ In the empty theater above, the sister has already taken her bow.
 
 > ♄ Applaud from the darkness.
 
+## Try a draw without your favorite lines
+
+Set aside Joy and your two favorite ordinary responses.
+Deal the other four into two pairs and read each with the opening.
+What would make you hesitate?
+
+If two actions seem alike, ask who gets to do what.
+Shield a friend's kindling from the rain and they get to finish what they started.
+Teach them to coax a spark to life and they can do it again tomorrow.
+
+If one action feels automatic, give the other a pleasure of its own.
+In a cherry orchard, try giving the player a reason to hang from a branch.
+
+- Stretch out in the fork of the tree and eat every cherry within reach.
+- Hang by your knees and see how many cherries you can pick with your teeth.
+
+If both sound fun but you could toss a coin, keep the actions fixed and try changing what brought you here.
+
+> You’ve walked all day to show your daughter the cherry tree you used to sleep in.
+> She’s already hanging upside down from your old branch.
+
+Now you can rest where you used to sleep or join your daughter in her game.
+The walk makes you tired.
+“Already” gives her a head start on a childhood of her own.
+Look for the smallest change that gives both actions a reason to matter here.
+Check every other response against the new circumstances before keeping the change.
+
 ## Read the human consequences
 
 Give the reader the opening and one action at a time, without game terminology.
 Ask what happens next, what each person gives up or gains, and which words suggest it.
 Ask what, if anything, makes them want to take that action.
-After testing each action alone, give a fresh reader the closest pair together.
-Ask what difference the choice makes for each person.
+After testing each action alone, give a fresh reader the opening with the closest pair, without Joy.
+Ask what difference the choice makes for each person, which they would choose and what they would miss.
+Notice when they care about the same detail for two different reasons.
 
 Check what the reader had to supply.
 “Keep filling the moat as your cousin digs it” works even when the player never sees a choice about a sandcastle.
@@ -198,6 +224,10 @@ Test changed lines in context with fresh readers who haven’t seen the earlier 
 Keep the original alongside the draft.
 After the separate readings, show fresh readers both versions without labels, effects or rationale.
 Vary which comes first and show corresponding actions in the same order.
+For a question about a particular draw, show just that draw in both versions to a separate reader.
+When testing a change to the actions, try keeping the opening fixed.
+Record preferences for a draw separately from preferences for the full scene.
+Check whether a favorite line or Joy carried the full scene and what remained when it was absent.
 Ask which they’d rather encounter, which feels more believable, which detail they expect to remember and which offers the more interesting decision.
 Ask which two actions, if any, pull them in different directions and why.
 Allow ties and ask what each version would lose.
