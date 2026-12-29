@@ -362,17 +362,18 @@ According to Howe, Mathers "made his own synthesis from many different sources" 
 | 32 bis | Earth | Tau | Citrine, olive, russet, and black | Amber |
 | 31 bis | Spirit | Shin | White merging into grey | Deep purple, nearly black |
 
-Each planet appears twice in the table, as a sphere and as a path, with different colors.
+Each planet appears twice in the table, as a sphere and as a path.
+In the Queen scale the distinction matters most for Venus, Mercury and the Moon.
 
-| Planet | Sphere | King | Queen | Path | King |
-| --- | --- | --- | --- | --- | --- |
-| Saturn | 3, Binah | Crimson | Black | 32 | Indigo |
-| Jupiter | 4, Chesed | Deep violet | Blue | 21 | Violet |
-| Mars | 5, Geburah | Orange | Scarlet red | 27 | Scarlet |
-| Sun | 6, Tiphareth | Clear pink rose | Yellow (gold) | 30 | Orange |
-| Venus | 7, Netzach | Amber | Emerald | 14 | Emerald green |
-| Mercury | 8, Hod | Violet purple | Orange | 12 | Yellow |
-| Moon | 9, Yesod | Indigo | Violet | 13 | Blue |
+| Planet | Sphere | King | Queen | Path | King | Queen |
+| --- | --- | --- | --- | --- | --- | --- |
+| Saturn | 3, Binah | Crimson | Black | 32 | Indigo | Black |
+| Jupiter | 4, Chesed | Deep violet | Blue | 21 | Violet | Blue |
+| Mars | 5, Geburah | Orange | Scarlet red | 27 | Scarlet | Red |
+| Sun | 6, Tiphareth | Clear pink rose | Yellow (gold) | 30 | Orange | Gold yellow |
+| Venus | 7, Netzach | Amber | Emerald | 14 | Emerald green | Sky blue |
+| Mercury | 8, Hod | Violet purple | Orange | 12 | Yellow | Purple |
+| Moon | 9, Yesod | Indigo | Violet | 13 | Blue | Silver |
 
 The twelve zodiacal paths run round the color wheel in the King scale: Aries scarlet, Taurus red orange, Gemini orange, Cancer amber, Leo "yellow, greenish", Virgo "green, yellowish", Libra emerald green, Scorpio green blue, Sagittarius blue, Capricornus indigo, Aquarius violet, Pisces "crimson (ultra violet)".
 Malkuth's Queen color is the same four as Earth's King color, and the note to that cell assigns them to the four elements (*777* p. 39).
@@ -393,10 +394,16 @@ The older lists are the Tikkunei Zohar, the *Picatrix*, Ficino and Agrippa, quot
 The Queen scale keeps the older color for Saturn, Jupiter, Mars, the Sun and the Moon.
 The King scale keeps it for Mars and Venus.
 
+Heraldry offers a closer parallel.
+The planetary names for heraldic colors in [Chambers's *Cyclopaedia* (1728), “Colour, in Heraldry”](https://en.wikisource.org/wiki/Page:Cyclopaedia,_Chambers_-_Volume_1.djvu/415) match six of the seven Queen paths, including purple for Mercury.
+Only Venus differs, with green in heraldry and sky blue in the Queen scale.
+The resemblance alone cannot tell us whether the Golden Dawn drew on heraldry.
+
 **The palette.**
-[`PLANET_PRIMARY` and `ELEMENT_COLOR`](../../../client/src/svg/palette.ts) start from the King colors of the paths and soften them; [style.md](../../presentation/style.md#planetary-palette) describes the result.
+The [client palette](../../../client/src/svg/palette.ts) uses the Queen scale for planetary paths and the King scale for elemental paths.
+[The style reference](../../presentation/style.md#planetary-palette) shows how the game adapts them.
 Earth takes the olive from the four colors of row 32 bis.
-Fire and Water are then moved to apricot and sky blue, opposite hues, so that Damage stays distinct from the red aspect lines and the ember warning.
+Fire shifts to apricot and Water to deep periwinkle.
 The unlock order and the rainbow are different orders.
 Read from Saturn, the spheres descend Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon; the ritual's rainbow runs Saturn, Jupiter, Mars, Sun, Mercury, Venus, Moon.
 Only Mercury and Venus trade places, the transposition Westcott's paper points out.
@@ -419,9 +426,9 @@ The [four stats](../../presentation/style.md#elemental-glyphs) carry these trian
 | Planets unlock Moon, Mercury, Venus, Sun, Mars, Jupiter, Saturn | The Chaldean order, read from the Moon outward | Macrobius's list of faculties runs the other way; the *Poimandres* ascent runs this way but names no planets |
 | Strike notes ordered Saturn low to Moon high | The same order, after Boethius ([music.md](../../presentation/music.md)) | |
 | A map of ten nodes and twenty-two edges, one pattern in thirty-two | The sefirot with the channels of Cordovero's own arrangement | Not Kircher's, so the Golden Dawn's path letters do not transfer |
-| Planet colors | King scale of the seven planetary paths, as printed in *777* | A Golden Dawn synthesis of the 1890s; the sphere colors differ |
-| Element colors on the four stats | King scale of rows 31, 23, 11 and 32 bis | The link from element to stat is the game's own; Fire and Water are shifted to apricot and sky blue for legibility |
+| Planet colors | Queen scale of the seven planetary paths in *777* | The spheres of Venus, Mercury and the Moon have different colors |
+| Element colors on the four stats | King scale of rows 31, 23, 11 and 32 bis | The link from element to stat is the game's own |
 | Triangles for the four stats | Seventeenth-century chymical characters | |
 | Four elements, three signs each | Greek triplicities ([astrology.md §3](astrology.md#a-note-on-the-elemental-framework)) | Sefer Yetzirah has three elemental letters |
 
-Not used: the Hebrew letters, the Tarot attributions, the decans, the planetary rulers of the sefirot, and the Queen, Emperor and Empress scales.
+The game leaves out the Hebrew letters, the Tarot attributions, the decans, the planetary rulers of the sefirot, and the Emperor and Empress scales.

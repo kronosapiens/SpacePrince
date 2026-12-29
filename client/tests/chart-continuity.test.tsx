@@ -11,6 +11,7 @@ import { loadPrince, savePrince } from "@/state/prince";
 import { loadDevSettings, saveDevSettings } from "@/state/settings";
 import { createStubPrince } from "./fixtures";
 import { GameTest } from "./game-layout";
+import { NEUTRAL, PLANET_DISC, PLANET_PRIMARY } from "@/svg/palette";
 import { RESOLVE_ARC_R } from "@/svg/viewbox";
 import { TIMINGS } from "@/svg/timings";
 import { GUIDE_COPY } from "@/copy/exposition";
@@ -68,6 +69,22 @@ function planetPositions() {
 }
 
 describe("shared player chart", () => {
+  it("distinguishes Saturn's black disc from a planet that has gone dark", () => {
+    const chart = createStubPrince().chart;
+    const saturn = '[data-guide="planet-self-saturn"]';
+    act(() => root.render(<Chart chart={chart} side="self" />));
+    expect(element(saturn).getAttribute("fill")).toBe(PLANET_DISC.Saturn);
+    expect(element(saturn).getAttribute("stroke")).toBe(PLANET_PRIMARY.Saturn);
+    expect(element(`${saturn} + text`).getAttribute("fill")).toBe(PLANET_PRIMARY.Saturn);
+    const rimOpacity = Number(element(saturn).getAttribute("stroke-opacity"));
+
+    const tension = getEffectiveStatsFromPlacement(chart.planets.Saturn).resolve;
+    act(() => root.render(<Chart chart={chart} side="self" state={{ Saturn: { tension } }} />));
+    expect(element(saturn).getAttribute("fill")).toBe(NEUTRAL.char);
+    expect(element(`${saturn} + text`).getAttribute("fill")).toBe(NEUTRAL.mist);
+    expect(Number(element(saturn).getAttribute("stroke-opacity"))).toBeLessThan(rimOpacity);
+  });
+
   it("keeps the same wheel through first guides, relational, narrative choices, and both returns to Map", () => {
     vi.spyOn(rng, "randomSeed").mockReturnValue(2);
     const prince = createStubPrince();

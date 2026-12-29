@@ -94,7 +94,7 @@ The reference image `img/tree-bahir.svg` copies a figure from Aryeh Kaplan's 197
 
 ### Where do the planet and element colors come from?
 
-The [palette](../presentation/style.md#planetary-palette) starts from the Golden Dawn's [King scale](astrology/kabbalah-hermetic-notes.md#colors), a synthesis of the 1890s first printed in Crowley's *Liber 777* (1909).
+The [palette](../presentation/style.md#planetary-palette) draws on the Golden Dawn's [Queen scale for planets and King scale for elements](astrology/kabbalah-hermetic-notes.md#colors), first printed in Crowley's *Liber 777* (1909).
 Older lists in the Tikkunei Zohar, the *Picatrix*, Ficino and Agrippa give the planets other colors, and none is a spectrum.
 The [Golden Dawn colors issue](https://github.com/kronosapiens/SpacePrince/issues/113) holds the palette comparisons and the tests still open.
 [astrology.md](astrology/astrology.md#the-occult-revival-18th19th-c) places the Order in the history of astrology.

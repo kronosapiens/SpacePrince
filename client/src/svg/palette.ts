@@ -13,10 +13,10 @@ export const NEUTRAL = {
   char: "#3B2F2F",   // combusted planet disc — burnt-out, off the live palette
 } as const;
 
-const FRESCO_AT = 50;
+const ADJUSTED_AT = 50;
 const EARTH_AIR_AT = 60;
-/** 0–100. At 0 each color is its King-scale swatch. */
-export const PASTEL_SOFTNESS = FRESCO_AT;
+/** 0–100. At 0 planets use Queen-scale swatches and elements use King-scale swatches. */
+export const PASTEL_SOFTNESS = ADJUSTED_AT;
 
 /** Interpolate to the chosen OKLCH swatch, then fade toward a pale ground. */
 function pastel(hex: string, target: number, lightness: number, chroma: number, hue?: number): string {
@@ -32,28 +32,29 @@ function pastel(hex: string, target: number, lightness: number, chroma: number, 
   return "#" + clip(rgb).map(v => Math.round(v * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
 }
 
-/** Planetary paths in Liber 777, Table I, column XV: the Golden Dawn's King
- *  scale (docs/research/astrology/kabbalah-hermetic-notes.md, "Colors"). */
+/** Planetary paths in Liber 777, Table I, column XVI (Queen scale).
+ *  Saturn's black disc takes a pewter accent so its marks stay visible on Void. */
 export const PLANET_PRIMARY: Record<PlanetName, string> = {
-  Sun:     pastel("#FF963C", FRESCO_AT, 0.804, 0.079, 63),
-  Moon:    pastel("#478FFF", FRESCO_AT, 0.770, 0.078, 252),
-  Mercury: pastel("#FFE24C", FRESCO_AT, 0.884, 0.089, 98),
-  Venus:   pastel("#28C787", FRESCO_AT, 0.772, 0.059, 145),
-  Mars:    pastel("#F24A41", FRESCO_AT, 0.713, 0.112, 23),
-  Jupiter: pastel("#B276F4", FRESCO_AT, 0.752, 0.083, 308),
-  Saturn:  pastel("#736DD1", FRESCO_AT, 0.657, 0.074, 280),
+  Sun:     pastel("#FFD149", ADJUSTED_AT, 0.810, 0.131, 85),
+  Moon:    pastel("#D8DDE7", ADJUSTED_AT, 0.818, 0.016, 265),
+  Mercury: pastel("#BB7EDF", ADJUSTED_AT, 0.722, 0.115, 310),
+  Venus:   pastel("#7ECDF6", ADJUSTED_AT, 0.823, 0.082, 227),
+  Mars:    pastel("#ED444B", ADJUSTED_AT, 0.697, 0.140, 19),
+  Jupiter: pastel("#528CEC", ADJUSTED_AT, 0.650, 0.131, 263),
+  Saturn:  "#B2B2C4",
 };
 
+export const PLANET_DISC = { ...PLANET_PRIMARY, Saturn: "#09090D" };
+
 export const PLANET_SECONDARY = Object.fromEntries(
-  Object.entries(PLANET_PRIMARY).map(([planet, color]) => [planet, `color-mix(in srgb, ${color} 56%, white)`]),
+  Object.entries(PLANET_PRIMARY).map(([planet, color]) => [
+    planet, planet === "Saturn" ? color : `color-mix(in srgb, ${color} 56%, white)`,
+  ]),
 ) as Record<PlanetName, string>;
 
-// Apricot and sky share lightness and chroma at opposite OKLCH hues.
-const ACTION_TONE = [0.782, 0.108] as const;
-const APRICOT_HUE = 51;
 export const ELEMENT_COLOR: Record<ElementType, string> = {
-  Fire:  pastel("#FF633C", FRESCO_AT, ...ACTION_TONE, APRICOT_HUE),
-  Water: pastel("#436DE1", FRESCO_AT, ...ACTION_TONE, APRICOT_HUE + 180),
+  Fire:  pastel("#FF633C", ADJUSTED_AT, 0.782, 0.108, 51),
+  Water: pastel("#436DE1", ADJUSTED_AT, 0.710, 0.154, 280),
   Air:   pastel("#FFF1A0", EARTH_AIR_AT, 0.932, 0.083),
   Earth: pastel("#94A257", EARTH_AIR_AT, 0.703, 0.087), // Olive quarter of Earth (32 bis).
 };

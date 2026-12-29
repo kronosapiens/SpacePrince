@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { PLANET_PRIMARY, PLANET_SECONDARY } from "@/svg/palette";
+import { PLANET_DISC, PLANET_PRIMARY, PLANET_SECONDARY } from "@/svg/palette";
 import { PLANET_GLYPH } from "@/svg/glyphs";
 import { KANDINSKY_STYLE } from "@/svg/kandinsky-style";
 import type { PlanetName } from "@/game/types";
@@ -50,7 +50,9 @@ export function KandinskyComposition({ planet, size = 540 }: KandinskyCompositio
       {/* Concentric circles */}
       <circle cx={cx} cy={cy} r={KANDINSKY_STYLE.outerOrbitRadius} fill="none" stroke={c} strokeOpacity="0.4" strokeWidth={1} />
       <circle cx={cx} cy={cy} r={KANDINSKY_STYLE.innerOrbitRadius} fill="none" stroke={sec} strokeOpacity="0.6" strokeWidth={1} />
-      <circle cx={cx} cy={cy} r={KANDINSKY_STYLE.planetRadius} fill={c} fillOpacity="0.18" stroke={c} strokeOpacity="0.9" strokeWidth={1.5} />
+      <circle cx={cx} cy={cy} r={KANDINSKY_STYLE.planetRadius}
+        fill={PLANET_DISC[planet]} fillOpacity={planet === "Saturn" ? 1 : 0.18}
+        stroke={c} strokeOpacity="0.9" strokeWidth={1.5} />
       {/* Small planet details stay between the glyph disc and the inner ring. */}
       <g transform={`translate(${cx} ${cy}) scale(${KANDINSKY_STYLE.accentScale})`}
         fill="none" stroke={c} opacity={KANDINSKY_STYLE.accentOpacity} strokeWidth={1}>
