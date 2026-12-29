@@ -484,12 +484,12 @@ Renders the Sephirot-pattern node graph from [map.md](../mechanics/map.md) again
 
 The map shows every route, the kind of encounter at each node and The Crossing.
 Entry and The Crossing are gold.
-Unvisited encounters are outlined in bone.
+Unvisited encounters show dark lines on a Bone disc.
 
 - A twelve-pointed star marks a relational encounter.
-  On arrival it takes the encounter ruler’s colour.
+  On arrival the fill takes the encounter ruler’s colour.
 - A coin marks a narrative encounter.
-  On arrival it takes the colour of the Prince’s house ruler (§4.5) and displays the house’s Roman numeral.
+  On arrival the fill takes the colour of the Prince’s house ruler (§4.5) and the house’s Roman numeral appears.
 
 Each node also has one of four **temporal states** relative to the player's current position.
 Together with content type, the state determines what's rendered:
@@ -499,14 +499,13 @@ Together with content type, the state determines what's rendered:
   There is exactly one current node per map.
 - **Eligible-next** — every node **one edge away** from current that the player hasn't already visited and isn't behind them in the topology.
   Includes forward-layer neighbors *and* same-layer (horizontal) siblings, so a "sidestep" along the current layer is allowed.
-  Hover, focus or a pin brings the outline to full opacity.
+  Hover, focus or a pin brings the node from 80% to full opacity.
   The eligible set surfaces a soft pulse on entry (the map-node arrival motion, `client/src/style/motion.css`).
   Backtracking is still impossible — once visited, a node is locked out, so a sidestep is a one-way street.
 - **Traversed (past)** — nodes on the player's walk-path so far, excluding current.
   Full content at **full opacity** — the solid, committed past.
   What marks it as memory rather than action is stillness: no halo, no ring, no pulse.
-- **Distant** — every other node.
-  The outline remains visible at the faintest opacity.
+- **Distant** — every other node, shown at 60% opacity.
 
 Hover or keyboard focus highlights an eligible node and its incoming route, and opens a card beside the node.
 The card names the encounter type or The Crossing.

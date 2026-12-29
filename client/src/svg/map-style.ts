@@ -18,25 +18,19 @@ export const NODE_GLOW = {
   core: 1,
 } as const;
 
-// Inner ring inside the house node's 26-unit disc.
-export const HOUSE_BORDER = {
-  rimR: 24,
-  stroke: 1,
-} as const;
-
-// The vesica of the chart's ground, engraved on the house coin. Each circle's
-// far edge lands on `HOUSE_BORDER.rimR`, so the offset alone sets the width of
-// the band and the clear centre it leaves the numeral (`rimR - 2 * offset`).
-// 3.5 is the widest band the widest numeral, VIII, still sits inside.
+// The six circles always touch the rim. On arrival they expand to leave
+// a clear centre of radius `rimR - 2 * offset` for the numeral.
 export const HOUSE_VESICA = {
+  rimR: 24,
   circleCount: 6,
-  offset: 3.5,
+  rosetteStroke: 0.9,
+  offset: 4,
   stroke: 0.5,
 } as const;
 
 // The house's Roman numeral on the coin.
 export const HOUSE_NUMERAL = {
-  size: 19,
+  size: 15,
 } as const;
 
 export const HOUSE_COIN_GLOW = {

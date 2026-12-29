@@ -176,6 +176,10 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
     const isFortune = n.id === ROOT_NODE_ID;
     const isLot = isFortune || isCrossing;
     const strokeWidth = isCurrent ? 2.4 : isDistant ? TIER.background.stroke : 1.8;
+    const disc = (
+      <circle r={NODE_R} data-guide={`node-${n.id}`}
+        fill={color} stroke={color} strokeWidth={strokeWidth} />
+    );
     // Inset the black rim by one gold band plus half the rim's own stroke.
     const rimR = NODE_R + strokeWidth / 2 - LOT_STYLE.goldBand - LOT_STYLE.stroke / 2;
 
@@ -217,7 +221,7 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
         onBlur={isClickable ? () => setFocusedNodeId(null) : undefined}
         style={{ cursor: isClickable ? "pointer" : "default", color }}
       >
-        {/* Bone is state: where the player stands. */}
+        {/* The steady ring marks where the player stands. */}
         {isCurrent && (
           <circle r={NODE_RING.r} fill="none"
             stroke={NEUTRAL.bone} strokeWidth={NODE_RING.stroke} />
@@ -235,40 +239,36 @@ export function MapDiagram({ map, chart, onSelectNode, pinnedNodeId = null, onEn
               style={{ color: NEUTRAL.mist, opacity: isIndicated ? 1 : undefined, pointerEvents: "none" }} />
           </>
         )}
-        {content?.kind === "narrative" ? (
-          <HouseCoin house={visited ? content.house : undefined} color={color} opacity={op}
-            fillOpacity={isCurrent ? 0.98 : op} strokeWidth={strokeWidth}
-            guideId={`node-${n.id}`} />
-        ) : (
-          <circle r={NODE_R}
-            data-guide={`node-${n.id}`}
-            fill={isLot ? color : NEUTRAL.void}
-            fillOpacity={isLot ? op : 1}
-            stroke={color}
-            strokeOpacity={op}
-            strokeWidth={strokeWidth} />
-        )}
-        {isLot && (
-          <g fill="none" stroke={NEUTRAL.void} strokeOpacity={op} strokeWidth={LOT_STYLE.stroke}
-            strokeLinecap="round" pointerEvents="none">
-            <circle r={rimR} />
-            {isFortune ? (
-              <g transform="rotate(45)">
-                <line x1={-rimR} x2={rimR} />
-                <line y1={-rimR} y2={rimR} />
-              </g>
-            ) : (
-              <>
-                <circle r={LOT_STYLE.spiritRadius} />
-                <line y1={-rimR} y2={rimR} />
-              </>
-            )}
+        {isLot ? (
+          <g fillOpacity={op} strokeOpacity={op}>
+            {disc}
+            <g fill="none" stroke={NEUTRAL.void} strokeWidth={LOT_STYLE.stroke}
+              strokeLinecap="round" pointerEvents="none">
+              <circle r={rimR} />
+              {isFortune ? (
+                <g transform="rotate(45)">
+                  <line x1={-rimR} x2={rimR} />
+                  <line y1={-rimR} y2={rimR} />
+                </g>
+              ) : (
+                <>
+                  <circle r={LOT_STYLE.spiritRadius} />
+                  <line y1={-rimR} y2={rimR} />
+                </>
+              )}
+            </g>
           </g>
-        )}
-        {content?.kind === "relational" && (
-          <g pointerEvents="none" fill={visited ? color : "none"} fillOpacity={isCurrent ? 0.85 : op * 0.78}
-            stroke={color} strokeOpacity={op} strokeLinejoin="round">
-            {ENCOUNTER_TRIANGLES.map((points, i) => <polygon key={i} points={points} />)}
+        ) : (
+          <g opacity={op}>
+            {content?.kind === "narrative" ? (
+              <HouseCoin house={visited ? content.house : undefined} color={color}
+                fillOpacity={isCurrent ? 0.98 : 1} strokeWidth={strokeWidth} guideId={`node-${n.id}`} />
+            ) : disc}
+            {content?.kind === "relational" && (
+              <g pointerEvents="none" fill="none" stroke={NEUTRAL.void} strokeLinejoin="round">
+                {ENCOUNTER_TRIANGLES.map((points, i) => <polygon key={i} points={points} />)}
+              </g>
+            )}
           </g>
         )}
       </g>

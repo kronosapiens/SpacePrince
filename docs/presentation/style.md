@@ -493,7 +493,8 @@ Occasionally the generation produces something very close to the actual Sephirot
 
 - Nodes are circles at planet-glyph proportions, drawn at Regular weight.
 - Edges are Light weight at rest, Medium when traversed, Hairline when out of reach.
-- Encounter nodes start as bone outlines and take their ruler's primary color on arrival.
+- Draw the twelve-pointed star and the house coin’s rings in Void on a Bone disc.
+  On arrival the disc takes the ruler’s primary color while the lines stay Void.
 - The map is centered and never fills its container — at least 15% of the container's width is margin on each side.
 - The pattern's symmetry (or asymmetry) is preserved by the rendering.
   We do not "compose" the layout post-generation.

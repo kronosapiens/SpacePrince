@@ -63,7 +63,7 @@ function setup() {
 const cues = () => vi.mocked(playUISound).mock.calls.map(([cue]) => cue);
 
 describe("map feedback", () => {
-  it("shows only the kind until a visit, then colours the house and map tint by the Prince's house ruler", () => {
+  it("shows dark marks on Bone until a visit reveals the ruler's colour and house numeral", () => {
     const { prince, chart, map } = setup();
     map.graph = buildMapGraph(42, { forced: [2, 1, 1, 1, 1] });
     // Older saves can already carry identities for the road ahead.
@@ -71,15 +71,31 @@ describe("map feedback", () => {
     map.rolledNodes["2R"] = { kind: "relational", opponentSeed: 99, ruler: "Mars" };
     const left = '[data-guide="node-2L"]';
     const right = '[data-guide="node-2R"]';
+    function houseCircles() {
+      return get(`${left} + g`).querySelectorAll("circle");
+    }
+    function innerRadius(circle: SVGCircleElement) {
+      const offset = Math.hypot(Number(circle.getAttribute("cx")), Number(circle.getAttribute("cy")));
+      return Number(circle.getAttribute("r")) - offset;
+    }
+    function expectCoin(selector: string, color: string) {
+      const face = get(selector);
+      expect(face.getAttribute("fill")).toBe(color);
+      expect(face.getAttribute("stroke")).toBe(color);
+      const marks = get(`${selector} + g`);
+      expect(marks.getAttribute("stroke")).toBe(NEUTRAL.void);
+      expect(marks.getAttribute("fill")).toBe("none");
+    }
     act(() => root.render(<MapDiagram map={map} chart={chart} onSelectNode={vi.fn()} />));
     for (const [selector, kind] of [[left, "narrative"], [right, "relational"]] as const) {
-      const node = get(selector);
-      const control = node.closest('[role="button"]')!;
-      expect(node.getAttribute("stroke")).toBe(NEUTRAL.bone);
+      expectCoin(selector, NEUTRAL.bone);
+      const control = get(selector).closest('[role="button"]')!;
       expect(control.getAttribute("aria-label")).toBe(MAP_COPY.kind[kind]);
       act(() => control.dispatchEvent(new FocusEvent("focusin", { bubbles: true })));
       expect(get(".map-node-card").textContent).toBe(MAP_COPY.kind[kind]);
     }
+    expect(houseCircles()).toHaveLength(6);
+    for (const circle of houseCircles()) expect(innerRadius(circle)).toBeCloseTo(0);
     expect(get(left).parentElement!.querySelector("text")).toBeNull();
     map.currentNodeId = "2L";
     map.visitedNodeIds.push("2R", "2L");
@@ -87,10 +103,12 @@ describe("map feedback", () => {
     act(() => root.render(
       <ActivePlanetProvider><ActivePlanetTint /><GameTest path="/play" /></ActivePlanetProvider>
     ));
-    expect(get(left).getAttribute("stroke")).toBe(PLANET_PRIMARY.Moon);
+    expectCoin(left, PLANET_PRIMARY.Moon);
+    expect(houseCircles()).toHaveLength(6);
+    for (const circle of houseCircles()) expect(innerRadius(circle)).toBeGreaterThan(0);
     expect(get(left).parentElement!.querySelector("text")?.textContent).toBe("VI");
     expect(container.querySelector<HTMLElement>(".tint-overlay")!.style.getPropertyValue("--tint-color")).toBe(PLANET_PRIMARY.Moon);
-    expect(get(right).getAttribute("stroke")).toBe(PLANET_PRIMARY.Mars);
+    expectCoin(right, PLANET_PRIMARY.Mars);
   });
 
   it.each(["new", "legacy"])("previews and enters The Crossing on a %s map", (version) => {
