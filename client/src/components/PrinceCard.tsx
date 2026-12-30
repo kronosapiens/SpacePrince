@@ -13,7 +13,7 @@ import { PRINCE_COPY, UNIT_LABEL } from "@/copy/interface";
 import { withArticle } from "@/copy/placements";
 import { playStar, playUISound } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
-import { isOver, MAPS_PER_RUN } from "@/game/run";
+import { hasLiveRun, MAPS_PER_RUN } from "@/game/run";
 import type { PlanetName, Prince } from "@/game/types";
 import { usePrinceDispatch } from "@/state/PrinceStore";
 import { downloadPrince, type PrinceFormat } from "@/svg/download-prince";
@@ -31,8 +31,8 @@ export function PrinceCard({ prince, arrivingRunId, onClose }: {
   const dispatch = usePrinceDispatch();
   const run = prince.runs.at(-1);
   const stale = !!arrivingRunId && arrivingRunId !== run?.id;
-  const ended = !!run && isOver(run, prince.chart, prince.numRelationalEncounters);
-  const star = !!arrivingRunId && ended;
+  const live = hasLiveRun(prince);
+  const star = !!arrivingRunId && !live;
   const marks = arrivingRunId ? run?.pendingAchievements : undefined;
 
   useEffect(() => {
@@ -122,7 +122,7 @@ export function PrinceCard({ prince, arrivingRunId, onClose }: {
     return (
       <InfoCard ariaLabel={copy.name} className="achievement-modal" onClose={dismiss}>
         <AchievementCard achievement={achievement} earned={earned} {...copy}
-          run={ended ? undefined : run} renderPlanet={renderPlanet} />
+          run={live ? run : undefined} renderPlanet={renderPlanet} />
       </InfoCard>
     );
   }

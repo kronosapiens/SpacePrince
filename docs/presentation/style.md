@@ -230,7 +230,7 @@ They never compete.
   On a successful [Fortune](../mechanics/mechanics.md#113-fortune) roll, the rim, halo and glyph take the same pale yellow as Fortune's Air triangle.
   The disc keeps its own color.
   The pulse behind a planet taking a hit uses the color of Fire or Water.
-  NFT stars use bone for both their solid cores and fading glows ([nft.md](nft.md), "Radius and brightness").
+  [NFT stars](nft.md#radius-and-brightness) have warm white cores and soft bone halos.
 - **Linear gradients** are forbidden.
   They read as digital and break the painterly register.
 - **Mesh gradients** (SVG2) are forbidden until SVG2 support is universal.

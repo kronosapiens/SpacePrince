@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "@/routes";
-import { usePrince, useActiveRun } from "@/state/PrinceStore";
+import { usePrince } from "@/state/PrinceStore";
 import { useStartRun } from "@/state/store-actions";
 import { playUISound, setTheme } from "@/audio/engine";
-import { isOver } from "@/game/run";
+import { hasLiveRun } from "@/game/run";
 import { useActivePlanet } from "@/state/ActivePlanetContext";
 import { BeginButton } from "@/components/BeginButton";
 import { WordmarkGlow } from "@/components/WordmarkGlow";
@@ -14,7 +14,6 @@ import { CONTINUE, TITLE } from "@/copy/interface";
 export function TitleScreen() {
   const navigate = useNavigate();
   const prince = usePrince();
-  const run = useActiveRun();
   const startRun = useStartRun();
   const [leaving, setLeaving] = useState(false);
   const { setActive } = useActivePlanet();
@@ -33,17 +32,13 @@ export function TitleScreen() {
     return () => window.clearTimeout(timer);
   }, [leaving, navigate]);
 
-  // Continue resumes a live (non-over) run; Begin starts a new run on the same
-  // Prince — identity persists, the lifetime layer accumulates (SCREENS §9.2).
-  // A player with no Prince falls through to the mint at /play; wiping identity
-  // is dev-only (DevConsole). Which surface /play shows is derived from run
-  // state by PlaySurface — the Title just routes there.
-  const hasLiveRun = !!(prince && run && !isOver(run, prince.chart, prince.numRelationalEncounters));
-  const label = hasLiveRun ? CONTINUE : TITLE.begin;
+  // PlaySurface resumes the current encounter or map, or opens the mint for a new player.
+  const resume = prince && hasLiveRun(prince);
+  const label = resume ? CONTINUE : TITLE.begin;
   const handleBegin = () => {
     if (leaving) return;
-    if (prince && !hasLiveRun) startRun();
-    playUISound(prince && !hasLiveRun ? "commit" : "select");
+    if (prince && !resume) startRun();
+    playUISound(prince && !resume ? "commit" : "select");
     setLeaving(true);
   };
 

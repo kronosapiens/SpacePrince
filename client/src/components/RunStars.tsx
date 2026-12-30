@@ -1,7 +1,7 @@
 import { useId, useState, type MouseEvent, type PointerEvent } from "react";
 import { playHoverSound } from "@/audio/interaction";
 import { hashString, mulberry32 } from "@/game/rng";
-import { isOver } from "@/game/run";
+import { hasLiveRun } from "@/game/run";
 import type { Prince } from "@/game/types";
 import { NEUTRAL, STAR_CORE } from "@/svg/palette";
 import { STAR_RECTANGLES, STAR_STYLE as STYLE } from "@/svg/prince-style";
@@ -85,9 +85,8 @@ export function RunStars({ prince, arrivingRunId, onInspect }: {
   const bloomId = useId();
   const [hovered, setHovered] = useState<number>();
   // Earlier runs are already finished, including combustions at a lower unlock tier.
-  const stars = prince.runs.filter((run, index) =>
-    index < prince.runs.length - 1 || isOver(run, prince.chart, prince.numRelationalEncounters),
-  ).map((run, index) => {
+  const finished = hasLiveRun(prince) ? prince.runs.slice(0, -1) : prince.runs;
+  const stars = finished.map((run, index) => {
     const rng = mulberry32(hashString(`${prince.id}_star_${index}`));
     // Equal areas give each rectangle equal probability, with three draws per star.
     const rectangle = STAR_RECTANGLES[Math.floor(rng() * STAR_RECTANGLES.length)]!;

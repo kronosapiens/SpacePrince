@@ -120,17 +120,16 @@ The controls, inspection highlights, gold bloom and arrival ring stay out of the
 ### The Star-Field
 
 Every finished run inscribes one **star** into the space above the chart wheel.
-The active run has no star until it ends.
+**Continue** adds the star when it completes the seventh Crossing or clears an encounter with every revealed planet still dark ([mechanics.md §11](../mechanics/mechanics.md#11-encounter--map--run-flow)).
+If **Continue** reveals a planet that keeps the run alive, the sky stays unchanged in both **Inspect Chart** and the downloads.
 
-When a run ends — whether by completing its seven maps or by full combustion before then ([mechanics.md §11](../mechanics/mechanics.md#11-encounter--map--run-flow)) — its remaining **Light** ([mechanics.md §12](../mechanics/mechanics.md#12-scoring-light)) determines the star's radius and opacity.
+Final [Light](../mechanics/mechanics.md#12-scoring-light) determines the star's size and brightness.
 Position is deterministic and pseudorandom, seeded by Prince identity and run index independently of score.
-Stars use the same neutral bone color as the client's ornamental stars.
-
-Run count gives the sky density; higher scores give it larger, brighter stars.
-The visual emphasis favors exceptional runs over accumulating many mediocre ones.
 Each star keeps its position and appearance as later runs are added.
-Its SVG title gives the run number and final Light.
 The [arrival bloom](screens.md#6-end-of-run) helps the player find the newest star while the end-of-run card is open.
+
+In **Inspect Chart**, hover or keyboard focus draws a gold ring around a star.
+Selecting it opens the [Journey reading](screens.md#73-whats-shown) with an enlarged star, Journey number, final Light, completion date when recorded and a line about the ending.
 
 There are **no scars and no entropy-darkening.**
 A run that ends in full combustion keeps its star and every mark it earned.
@@ -158,27 +157,24 @@ The prototype constrains star centres only, without clearance for their radii or
 
 #### Radius and brightness
 
-For final Light `L`, the current mapping in `client/src/svg/prince-style.ts` and `client/src/components/RunStars.tsx` is:
+Each star has a warm white core (`#FFF8E8`) over two soft bone halos (`#E8E2D4`).
+For final Light `L`, [RunStars](../../client/src/components/RunStars.tsx) uses the following radii in artwork units and opacities from [STAR_STYLE](../../client/src/svg/prince-style.ts).
 
 ```text
-q           = L / (L + 256)
-coreRadius  = 1
-haloRadius  = max(0.75, sqrt(L / 256))
-coreOpacity = 0.1 + 0.9 × q
-haloOpacity = q²
+s                = sqrt(L / 256)
+q                = L / (L + 256)
+coreRadius       = sqrt(1.4² + (0.38 × s)²)
+outerRadius      = 2 + 6 × s
+innerRadius      = 0.45 × outerRadius
+groupOpacity     = 0.1 + 0.9 × q
+outerFillOpacity = q² / groupOpacity
+innerFillOpacity = 0.48 × outerFillOpacity
 ```
 
-Every star has a crisp bone core 2 SVG units across, with score controlling its opacity and the surrounding halo.
-The halo's outer radius is in NFT artwork units: 256 Light gives radius 1, and 1,024 Light gives radius 2.
-Above the minimum radius, the outer disc's area is proportional to score.
-The squared halo response suppresses glows around ordinary runs while giving high scores more surrounding light.
-Zero Light leaves a faint core with no halo.
-Core opacity and halo strength approach 1 as score increases; halo radius currently has no upper cap.
-Each star draws a glow circle using a shared radial gradient, then a fixed-size core circle above it.
-The gradient fades from 0.5 opacity at its centre to 0.14 at half its radius and zero at the edge, multiplied by `haloOpacity`.
-The group uses `coreOpacity`; the halo's fill opacity compensates for that group opacity so its final strength follows `q²` independently.
-The solid core covers the underlying halo before group compositing, keeping the core's apparent opacity independent of halo strength.
-Both use fixed bone RGB.
+At zero Light only a faint core remains.
+The outer halo reaches a radius of 8 at 256 Light and 14 at 1,024 Light.
+Both halos use the same radial gradient, fading to transparent at the edge.
+Dividing the fill opacity by the group opacity lets the glow brighten more gradually than the core.
 
 ### Evolution Rules
 

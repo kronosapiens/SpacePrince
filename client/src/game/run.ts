@@ -7,7 +7,7 @@ import { rollArrival, rollNodeContent } from "./map-content";
 import { buildMapGraph, ROOT_NODE_ID, TERMINAL_NODE_ID } from "./map-gen";
 import { hashString, mulberry32, randomSeed } from "./rng";
 import { unlockedPlanets } from "./unlocks";
-import type { Chart, MapState, NodeContent, Run } from "./types";
+import type { Chart, MapState, NodeContent, Prince, Run } from "./types";
 
 /** A run spans up to seven maps; the seventh's completion ends it (MECHANICS §11). */
 export const MAPS_PER_RUN = 7;
@@ -101,6 +101,12 @@ export function isOver(run: Run, chart: Chart, numRelationalEncounters: number):
   const tier = unlockedPlanets(numRelationalEncounters);
   const planets = runChart(chart, run).planets;
   return tier.length > 0 && tier.every((p) => isCombusted(planets[p], run.state[p]));
+}
+
+/** Continue can reveal a planet that keeps the run alive even after the last one goes dark. */
+export function hasLiveRun(prince: Prince): boolean {
+  const run = prince.runs.at(-1);
+  return !!run && (!!run.encounter || !isOver(run, prince.chart, prince.numRelationalEncounters));
 }
 
 /** The Crossing waits for Continue, including on the seventh map. */

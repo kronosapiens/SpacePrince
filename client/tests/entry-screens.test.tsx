@@ -63,6 +63,12 @@ function click(target: Element) {
   act(() => target.dispatchEvent(new MouseEvent("click", { bubbles: true })));
 }
 
+function inspectChart() {
+  click(element('[aria-label="Open settings"]'));
+  click([...document.querySelectorAll(".settings-menu-button")].find((button) => button.textContent === "Inspect Chart")!);
+  return document.querySelector(".prince-modal")!;
+}
+
 function input(selector: string, value: string) {
   act(() => {
     const control = element(selector) as HTMLInputElement;
@@ -201,6 +207,31 @@ describe("entry screens", () => {
     act(() => vi.advanceTimersByTime(TIMINGS.mint.titleFade));
     expect(element(".map-screen .chart-svg")).toBe(chart);
     expect(element(".ps-name").textContent).toContain("MOON");
+  });
+
+  it("offers Continue and shows only past stars while a planet reveal is pending", () => {
+    const prince = createStubPrince({ numRelationalEncounters: 31 });
+    const run = beginRun(42);
+    run.mapsCompleted = 1;
+    const encounter = beginRelationalEncounter({ run, opponentSeed: 99, lifetimeRelationalEncounterCount: prince.numRelationalEncounters });
+    run.encounter = { ...encounter, resolved: true, turnIndex: 1 };
+    for (const planet of encounter.roster) {
+      run.state[planet].tension = getEffectiveStatsFromPlacement(prince.chart.planets[planet]).resolve;
+    }
+    prince.runs = [{ ...beginRun(41), mapsCompleted: MAPS_PER_RUN }, run];
+    savePrince(prince);
+    act(() => root.render(<GameTest />));
+
+    const card = inspectChart();
+    expect(card.querySelectorAll('[aria-label="Past journeys"] > g')).toHaveLength(1);
+    click(card.querySelector(".info-card-close")!);
+    expect(element(".begin-btn").textContent).toBe("Continue");
+    click(element(".begin-btn"));
+    act(() => vi.advanceTimersByTime(TIMINGS.mint.titleFade));
+    click(element(".relational-continue"));
+    const resumed = loadPrince()!;
+    expect(resumed.runs.at(-1)).toMatchObject({ id: run.id, encounter: null });
+    expect(resumed.numRelationalEncounters).toBe(32);
   });
 
   it("selects Main on Title and keeps that selection through Prince creation", () => {
@@ -393,9 +424,7 @@ describe("entry screens", () => {
     expect(playStar).toHaveBeenCalledTimes(1);
 
     click(document.querySelector(".info-card-close")!);
-    click(element('[aria-label="Open settings"]'));
-    click([...document.querySelectorAll(".settings-menu-button")].find((button) => button.textContent === "Inspect Chart")!);
-    const inspected = document.querySelector(".prince-modal")!;
+    const inspected = inspectChart();
     expect(inspected.querySelectorAll('[aria-label="Past journeys"] > g')).toHaveLength(1);
     expect(inspected.querySelector(".run-star-arrive, .run-star-ring")).toBeNull();
     expect([...inspected.querySelectorAll(".prince-download")].map((button) => button.textContent)).toEqual(["svg", "png"]);

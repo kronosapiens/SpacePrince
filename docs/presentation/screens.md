@@ -639,8 +639,9 @@ There is no standing "preview" of the full chart in the artifact; a verification
 
 ## 6. End of Run
 
-A run ends when its seventh map is finished or when every fielded planet has combusted, and both endings close the same way.
-The player leaves the final encounter with Continue, and the map returns with its final chart, further travel disabled.
+**Continue** ends the run at the seventh Crossing or when every fielded planet is still dark after leaving an encounter.
+A planet revealed on that step can keep the run alive.
+When the run ends, the map returns with its final chart and further travel disabled.
 The final Light total stays on the map.
 The same Prince card available through **Inspect Chart** (§7) opens over it, after any new planet introduction.
 The player can explore the chart and download the artwork here too.
@@ -668,13 +669,14 @@ The chart on the title and map shows the planets in their current state.
   Select it again or select elsewhere to clear it.
 - In Settings, **Inspect Chart** opens the artwork with the star-field above the wheel and achievement marks below it.
   The menu item is disabled until the player creates a Prince.
-- Within the artwork, a planet, sign or achievement mark opens a reading.
+- Within the artwork, a planet, sign, star or achievement mark opens a reading.
   Select another planet’s name to open its reading in the same card.
   Closing the reading returns to the artwork and restores focus to the original selection.
 
 ### 7.2 Inspection grammar
 
 Hover or keyboard focus highlights the planet and its aspects, the sign or the achievement ring.
+Stars gain a gold ring, with the nearest star selected where targets overlap.
 Click, tap or press Enter or Space to open the reading.
 Linked planet names keep their planetary colours and gain a gold underline on hover or keyboard focus.
 Moving between readings uses a short crossfade where supported and switches immediately under reduced motion.
@@ -696,6 +698,8 @@ The Prince artwork uses the natal chart, with the following readings.
   Select the house name to read its meaning, beginning with the same phrase used in the house encounter.
   Where a planet has its [Joy](../mechanics/encounters.md#4-joy), the reading names it and explains when it can offer an additional response.
   Select the sign name or the house name to return to the sign reading.
+- **Stars** open a Journey reading with the enlarged star, Journey number, final Light and local completion date when available.
+  It records either completion of all seven maps or the map where the chart went dark, naming the last relational encounter’s ruler when recorded.
 - **Achievement marks** show the condition, earned status and any [collection progress](nft.md#placement) for the current run.
   The Tree of Life remains hidden until earned.
 
@@ -745,7 +749,7 @@ A combined lobby surface — the player's entry point, and in the intended game 
 
 The affordance's meaning depends on game state:
 
-- **If a run is in progress** (the run has not ended), the button reads **Continue** — drops the player back at the Map (their last surface in that run).
+- **If a run is in progress**, **Continue** resumes the current map or encounter, including a resolved encounter the player has yet to leave.
 - **If no run is in progress** (the previous run ended, or no run has begun), the button reads **Begin** — generates a fresh starting map and begins.
 
 The world tells the player which they did, by where they land.
