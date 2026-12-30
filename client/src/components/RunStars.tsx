@@ -6,10 +6,10 @@ import { NEUTRAL } from "@/svg/palette";
 import { STAR_RECTANGLES, STAR_STYLE as STYLE } from "@/svg/prince-style";
 import { PRINCE_COPY } from "@/copy/interface";
 
-/** `arrivingRunId` names the run that just ended: its star fades in after a
- *  moment, with a ring around it. */
+/** Only the star of the run that just ended blooms on the Prince card. */
 export function RunStars({ prince, arrivingRunId }: { prince: Prince; arrivingRunId?: string }) {
   const glowId = useId();
+  const bloomId = useId();
   // Earlier runs are already finished, including combustions at a lower unlock tier.
   const completed = prince.runs.filter((run, index) =>
     index < prince.runs.length - 1 || isOver(run, prince.chart, prince.numRelationalEncounters),
@@ -34,7 +34,8 @@ export function RunStars({ prince, arrivingRunId }: { prince: Prince; arrivingRu
         const brightness = run.light / (run.light + STYLE.lightScale);
         const coreOpacity = STYLE.minOpacity + brightness * (1 - STYLE.minOpacity);
         const haloOpacity = brightness * brightness;
-        const radius = Math.max(STYLE.minRadius, Math.sqrt(run.light / STYLE.lightScale));
+        const size = Math.sqrt(run.light / STYLE.lightScale);
+        const radius = Math.max(STYLE.minRadius, size);
         const star = (
           <g key={run.id} opacity={coreOpacity}>
             <title>{PRINCE_COPY.star(index + 1, run.light)}</title>
@@ -54,16 +55,23 @@ export function RunStars({ prince, arrivingRunId }: { prince: Prince; arrivingRu
         return (
           <g key={run.id} className="run-star-arrive">
             {star}
-            <circle
-              className="run-star-ring"
-              cx={x}
-              cy={y}
-              r={STYLE.ring.radius}
-              fill="none"
-              stroke={NEUTRAL.bone}
-              strokeWidth={STYLE.ring.stroke}
-              vectorEffect="non-scaling-stroke"
-            />
+            <g data-arrival="" transform={`translate(${x} ${y})`} pointerEvents="none" aria-hidden="true">
+              <defs>
+                <radialGradient id={bloomId}>
+                  <stop offset="0%" stopColor={NEUTRAL.gold} />
+                  <stop offset="13%" stopColor={NEUTRAL.gold} stopOpacity="0.6" />
+                  <stop offset="30%" stopColor={NEUTRAL.gold} stopOpacity="0.28" />
+                  <stop offset="52%" stopColor={NEUTRAL.gold} stopOpacity="0.12" />
+                  <stop offset="100%" stopColor={NEUTRAL.gold} stopOpacity="0" />
+                </radialGradient>
+              </defs>
+              <g className="run-star-bloom">
+                <circle r={STYLE.bloom.radius + size * STYLE.bloom.growth} fill={`url(#${bloomId})`} />
+                <circle r={STYLE.bloom.coreRadius + size * STYLE.bloom.coreGrowth} />
+              </g>
+              <circle className="run-star-ring" r={STYLE.ring.radius} fill="none" stroke={NEUTRAL.bone}
+                strokeWidth={STYLE.ring.stroke} vectorEffect="non-scaling-stroke" />
+            </g>
           </g>
         );
       })}

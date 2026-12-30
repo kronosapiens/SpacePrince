@@ -96,7 +96,7 @@ describe("run stars", () => {
     expect(stars(prince).slice(0, 2).map((star) => star.outerHTML)).toEqual(original);
   });
 
-  it("rings only the arriving run's star and draws every star as it is drawn without one arriving", () => {
+  it("keeps the arriving star's bloom and ring separate from the permanent artwork", () => {
     const prince = createStubPrince();
     prince.runs = [1, 2, 3].map((seed) => ({
       ...beginRun(seed), light: 512, mapsCompleted: MAPS_PER_RUN,
@@ -106,7 +106,8 @@ describe("run stars", () => {
     expect([first!.outerHTML, last!.outerHTML]).toEqual([plain[0], plain[2]]);
     expect(arriving!.getAttribute("class")).toBe("run-star-arrive");
     expect(arriving!.firstElementChild!.outerHTML).toBe(plain[1]);
-    expect(arriving!.querySelectorAll(".run-star-ring")).toHaveLength(1);
+    expect(arriving!.querySelector("[data-arrival] .run-star-bloom")).not.toBeNull();
+    expect(arriving!.querySelector("[data-arrival] .run-star-ring")).not.toBeNull();
     expect(plain.join("")).not.toContain("run-star");
   });
 });

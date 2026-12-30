@@ -64,12 +64,12 @@ export const TIMINGS = {
     close: 500,
     arrive: 1000,
   },
-  /** The card that opens when a run ends shows the artifact without that run's
-   *  star, then the star and its ring fade in as the star bell sounds. */
+  /** The bell, gold bloom and any new marks arrive together on the Prince. */
   runEnd: {
     /** How long the artifact is seen without the star. */
     starDelay: 1000,
-    starFade: 1000,
+    markFade: 1000,
+    starBloom: 1500,
   },
 } as const;
 
@@ -112,7 +112,8 @@ export function applyTimings(): void {
     "--m-crossing-close": crossing.close,
     "--m-crossing-arrive": crossing.arrive,
     "--m-run-end-star-delay": runEnd.starDelay,
-    "--m-run-end-star-fade": runEnd.starFade,
+    "--m-run-end-mark-fade": runEnd.markFade,
+    "--m-run-end-star-bloom": runEnd.starBloom,
   };
   for (const [prop, ms] of Object.entries(durations)) {
     document.documentElement.style.setProperty(prop, `${ms}ms`);

@@ -726,8 +726,7 @@ button.invite-text:focus-visible {
 }
 /* Readouts share a type scale and tabular figures as their values change. */
 .light-readout-v,
-.relational-ruler-v,
-.prince-light-v {
+.relational-ruler-v {
   font-family: var(--serif);
   font-size: var(--readout-size);
   font-weight: 500;
@@ -738,9 +737,7 @@ button.invite-text:focus-visible {
 }
 .light-text,
 .light-readout-v,
-.light-readout-delta,
-.prince-light-v,
-.prince-light .eyebrow {
+.light-readout-delta {
   color: var(--gold);
   text-shadow: var(--light-glow);
 }
@@ -975,8 +972,7 @@ button.ps-epithet:is(:hover, :focus-visible),
   .light-readout,
   .relational-ruler { gap: 6px; }
   .light-readout-v,
-  .relational-ruler-v,
-  .prince-light-v { font-size: var(--mobile-readout-size); }
+  .relational-ruler-v { font-size: var(--mobile-readout-size); }
   .relational-rule { font-size: 19px; }
   .relational-opening { font-size: 19px; }
 }
@@ -1204,46 +1200,40 @@ button.ps-epithet:is(:hover, :focus-visible),
   justify-content: center;
 }
 .info-card-stage:focus { outline: none; }
-.info-card-close,
-.info-card-help {
+.info-card-close {
   position: absolute;
   top: 12px;
   right: 12px;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
-  background: transparent;
-  border: 1px solid var(--smoke);
   color: var(--mist);
-  font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 300;
-  line-height: 1;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
+}
+/* Keep the full button target around the smaller circle. */
+.info-card-close,
+.guide-close {
+  display: grid;
+  place-items: center;
+  outline: none;
+}
+.close-icon {
+  width: var(--close-icon-size);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--smoke);
+  border-radius: 50%;
+  font: calc(var(--close-icon-size) * 0.45) / 1 var(--sans);
   transition: background 220ms ease, border-color 220ms ease, color 220ms ease;
 }
-.info-card-close:hover,
-.info-card-help:hover {
+.info-card-close:hover .close-icon {
   background: var(--bone);
   color: var(--void);
   border-color: var(--bone);
 }
-.info-card-close:focus-visible,
-.info-card-help:focus-visible {
+.info-card-close:focus-visible .close-icon,
+.guide-close:focus-visible .close-icon {
   outline: 1px solid var(--gold);
   outline-offset: 2px;
-}
-/* In-card help toggle — sits beside the ✕; gold while the help is showing. */
-.info-card-help {
-  right: 52px;
-}
-.info-card-help[aria-pressed="true"] {
-  border-color: var(--gold);
-  color: var(--gold);
 }
 
 @keyframes info-card-fade {
@@ -1440,17 +1430,37 @@ button.ps-epithet:is(:hover, :focus-visible),
   top: var(--prince-close-inset);
   right: var(--prince-close-inset);
 }
-/* The ended run's Light, centred in the stage's margin below the artwork, so
-   the artwork keeps the box Inspect Prince gives it. */
-.prince-light {
+.prince-downloads {
   position: absolute;
-  inset: auto 0 0;
-  height: calc(var(--prince-artwork-inset) / var(--prince-aspect-ratio));
+  bottom: 0;
+  height: max(var(--mobile-touch-size), var(--prince-artwork-inset) / var(--prince-aspect-ratio));
   display: grid;
-  grid-auto-flow: column;
-  place-content: center;
-  align-items: baseline;
-  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+  color: var(--mist);
+  font: var(--settings-label-size) var(--chrome);
+}
+.prince-downloads::after {
+  content: "";
+  position: absolute;
+  place-self: center;
+  height: 0.85em;
+  border-left: 1px solid currentColor;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.prince-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding-inline: 14px;
+}
+.prince-download:is(:hover, :focus-visible) {
+  color: var(--bone);
+}
+.prince-download:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -4px;
 }
 .screen-help {
   display: flex;
@@ -1613,31 +1623,21 @@ body:has(.narrative-column) .guide-overview {
   top: 20px;
   left: 24px;
   display: flex;
-  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-  border-radius: 999px;
-  background: rgba(11, 10, 15, 0.9);
   outline: none; /* takes focus on open so the button wears no ring until Tab */
   pointer-events: auto;
 }
 .guide-close {
-  width: 32px;
-  height: 32px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
+  width: 34px;
+  height: 34px;
   color: var(--gold);
-  font-family: var(--sans);
-  font-size: 18px;
-  line-height: 1;
-  transition: background 160ms ease, color 160ms ease;
 }
-.guide-close:hover {
+.guide-close .close-icon {
+  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+  background: rgba(11, 10, 15, 0.9);
+}
+.guide-close:hover .close-icon {
   background: var(--gold);
   color: var(--void);
-}
-.guide-close:focus-visible {
-  outline: 1px solid currentColor;
-  outline-offset: -3px;
 }
 .guide-mobile-card {
   display: none;
@@ -2402,11 +2402,9 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   .info-card-overlay .info-card-stage {
     max-height: calc(100dvh - max(16px, env(safe-area-inset-top)) - max(16px, env(safe-area-inset-bottom)));
   }
-  .info-card-close, .info-card-help, .city-compass {
+  .info-card-close, .guide-close, .city-compass {
     width: var(--mobile-touch-size);
     height: var(--mobile-touch-size);
   }
-  .info-card-help { right: 64px; }
   .city-row { min-height: var(--mobile-touch-size); }
-  .guide-close { min-width: var(--mobile-touch-size); min-height: var(--mobile-touch-size); }
 }

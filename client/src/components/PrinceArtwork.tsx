@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import { Chart } from "./Chart";
 import { AchievementMarks } from "./AchievementMarks";
 import { RunStars } from "./RunStars";
@@ -9,14 +10,15 @@ import { PRINCE_CHART_INSET } from "@/svg/viewbox";
 import { SPANDREL_PATH, STAR_RECTANGLES } from "@/svg/prince-style";
 import { PRINCE_COPY } from "@/copy/interface";
 
-export function PrinceArtwork({ prince, arrivingMarks, arrivingRunId, onInspectMark }: {
+export function PrinceArtwork({ prince, arrivingMarks, arrivingRunId, onInspectMark, svgRef }: {
   prince: Prince;
   arrivingMarks?: number;
   arrivingRunId?: string;
   onInspectMark?: (achievement: Achievement) => void;
+  svgRef?: Ref<SVGSVGElement>;
 }) {
   return (
-    <svg className="prince-artwork" viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg" aria-label={PRINCE_COPY.artwork(prince.chart.name)}>
+    <svg ref={svgRef} className="prince-artwork" viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg" aria-label={PRINCE_COPY.artwork(prince.chart.name)}>
       <rect width="800" height="1000" fill={NEUTRAL.void} />
       <RunStars prince={prince} arrivingRunId={arrivingRunId} />
       <svg

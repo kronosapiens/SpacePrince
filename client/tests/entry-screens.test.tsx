@@ -14,11 +14,13 @@ import { createStubPrince } from "./fixtures";
 import type { Prince } from "@/game/types";
 import { PRIMER_FRAMING } from "@/copy/flavor";
 import { playStar, playUISound, setTheme } from "@/audio/engine";
+import { downloadPrince } from "@/svg/download-prince";
 import { TIMINGS } from "@/svg/timings";
 
 vi.hoisted(() => { HTMLCanvasElement.prototype.getContext = () => null; });
 vi.mock("@/audio/engine", () => ({ setTheme: vi.fn(), playUISound: vi.fn(), playStar: vi.fn() }));
 vi.mock("@/components/AudioControls", () => ({ AudioControls: () => null }));
+vi.mock("@/svg/download-prince", () => ({ downloadPrince: vi.fn(async () => {}) }));
 
 let root: Root;
 let container: HTMLDivElement;
@@ -254,7 +256,7 @@ describe("entry screens", () => {
     expect(run.encounter).not.toBeNull();
   });
 
-  it("keeps a combusted run inspectable on a passive map and starts again on the same Prince", () => {
+  it("returns from a combusted run to the title and waits for Begin to start the next run", () => {
     const prince = createStubPrince();
     const run = beginRun(42);
     for (const planet of PLANETS) {
@@ -267,7 +269,7 @@ describe("entry screens", () => {
     act(() => root.render(<GameTest path="/play" />));
 
     expect(element(".map-screen .chart-svg").getAttribute("aria-label")).toBe("Stub natal chart");
-    expect(element(".begin-btn").textContent).toBe("New Run");
+    expect(element(".begin-btn").textContent).toBe("Title Screen");
     const map = element('[data-guide="map"]');
     expect(map.querySelector('[role="button"]')).toBeNull();
     expect(map.querySelector(".invite-ring")).toBeNull();
@@ -279,7 +281,12 @@ describe("entry screens", () => {
 
     vi.mocked(playUISound).mockClear();
     click(element(".begin-btn"));
-    expect(vi.mocked(playUISound).mock.calls).toEqual([["commit"]]);
+    expect(vi.mocked(playUISound).mock.calls).toEqual([["select"]]);
+    expect(element(".title-content .begin-btn").textContent).toBe("Begin");
+    expect(loadPrince()).toEqual(prince);
+
+    click(element(".begin-btn"));
+    act(() => vi.advanceTimersByTime(TIMINGS.mint.titleFade));
     const restarted = loadPrince()!;
     expect({ ...restarted, runs: prince.runs }).toEqual(prince);
     expect(restarted.runs).toHaveLength(2);
@@ -307,7 +314,7 @@ describe("entry screens", () => {
     expect(document.querySelectorAll(".prince-modal")).toHaveLength(1);
     expect(document.querySelectorAll(".mark-arrive")).toHaveLength(2);
     expect(document.querySelectorAll(".mark-arrive[role=button]")).toHaveLength(2);
-    expect(document.querySelector(".run-star-arrive, .prince-light")).toBeNull();
+    expect(document.querySelector(".run-star-arrive")).toBeNull();
     act(() => vi.advanceTimersByTime(TIMINGS.runEnd.starDelay));
     expect(playStar).not.toHaveBeenCalled();
     click(document.querySelector(".info-card-close")!);
@@ -339,7 +346,8 @@ describe("entry screens", () => {
     expect(document.querySelector('[role="dialog"]')!.classList).toContain("prince-modal");
     expect(container.querySelector(".begin-btn")).toBeNull();
     click(document.querySelector(".info-card-close")!);
-    expect(element(".begin-btn").textContent).toBe("New Run");
+    expect(element(".begin-btn").textContent).toBe("Title Screen");
+    expect(document.activeElement).toBe(element(".begin-btn"));
     act(() => vi.advanceTimersByTime(60_000));
     expect(document.querySelector('[role="dialog"]')).toBeNull();
 
@@ -348,12 +356,12 @@ describe("entry screens", () => {
     act(() => root.render(<GameTest path="/play" />));
     expect(loadPrince()).toEqual({ ...completed, runs: [{ ...completed.runs[0], pendingAchievements: undefined }] });
     expect(element(".map-index-v").textContent).toBe("VII");
-    expect(element(".begin-btn").textContent).toBe("New Run");
+    expect(element(".begin-btn").textContent).toBe("Title Screen");
     act(() => vi.advanceTimersByTime(60_000));
     expect(document.querySelector('[role="dialog"]')).toBeNull();
   });
 
-  it("scores Release all once on the final star and shows its Light only on arrival", () => {
+  it("scores Release all once and offers the artwork on arrival and on inspection", () => {
     const { prince, run } = atCrossing(MAPS_PER_RUN - 1);
     run.light = 12;
     run.gains.Moon.affliction = 12;
@@ -371,7 +379,12 @@ describe("entry screens", () => {
     const card = document.querySelector(".prince-modal")!;
     expect(card.querySelectorAll(".run-star-arrive .run-star-ring")).toHaveLength(1);
     expect(card.querySelector('.mark-arrive[aria-label="The Far Shore"]')).not.toBeNull();
-    expect(card.querySelector(".prince-light")!.textContent).toBe("Light24");
+    expect(card.querySelector(".run-star-arrive title")!.textContent).toContain("24 Light");
+    expect(card.textContent).not.toContain("Light24");
+    const artwork = card.querySelector(".prince-artwork");
+    click(card.querySelector('button[aria-label="Download chart as SVG"]')!);
+    click(card.querySelector('button[aria-label="Download chart as PNG"]')!);
+    expect(vi.mocked(downloadPrince).mock.calls).toEqual([[artwork, "svg"], [artwork, "png"]]);
     act(() => vi.advanceTimersByTime(TIMINGS.runEnd.starDelay - 1));
     expect(playStar).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
@@ -382,7 +395,8 @@ describe("entry screens", () => {
     click([...document.querySelectorAll(".settings-menu-button")].find((button) => button.textContent === "Inspect Prince")!);
     const inspected = document.querySelector(".prince-modal")!;
     expect(inspected.querySelectorAll('[aria-label="Past runs"] > g')).toHaveLength(1);
-    expect(inspected.querySelector(".run-star-arrive, .run-star-ring, .prince-light")).toBeNull();
+    expect(inspected.querySelector(".run-star-arrive, .run-star-ring")).toBeNull();
+    expect([...inspected.querySelectorAll(".prince-download")].map((button) => button.textContent)).toEqual(["svg", "png"]);
   });
 
   it("saves arrival at The Crossing and carries only confirmed trades onto the next map", () => {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useOutletContext } from "react-router-dom";
+import { useNavigate, useOutletContext } from "react-router-dom";
 import type { GameLayoutContext } from "./GameLayout";
 import { Crossing } from "./Crossing";
 import { BeginButton } from "@/components/BeginButton";
@@ -11,7 +11,8 @@ import { useFirstGuide } from "@/components/useFirstGuide";
 import { usePrince, useActiveRun } from "@/state/PrinceStore";
 import { playUISound, setTheme } from "@/audio/engine";
 import { isOver, MAPS_PER_RUN } from "@/game/run";
-import { useEnterNode, useRolloverMap, useStartRun } from "@/state/store-actions";
+import { ROUTES } from "@/routes";
+import { useEnterNode, useRolloverMap } from "@/state/store-actions";
 import { loadDevSettings } from "@/state/settings";
 import { useActivePlanet } from "@/state/ActivePlanetContext";
 import { useInfoCards } from "@/state/InfoCardContext";
@@ -28,7 +29,7 @@ export function MapScreen() {
   const run = useActiveRun();
   const enterNode = useEnterNode();
   const rolloverMap = useRolloverMap();
-  const startRun = useStartRun();
+  const navigate = useNavigate();
   const { setActive } = useActivePlanet();
   const { guideOpen, setGuideOpen, cardWaiting, atCrossing } = useOutletContext<GameLayoutContext>();
   const { current: card, enqueueCard } = useInfoCards();
@@ -86,9 +87,9 @@ export function MapScreen() {
     enterNode(nodeId);
     playUISound("commit");
   };
-  const beginNew = () => {
-    startRun();
-    playUISound("commit");
+  const returnToTitle = () => {
+    playUISound("select");
+    navigate(ROUTES.title);
   };
   const motion = crossing === "arrive" ? "anim-crossing-arrive" : "anim-surface-in";
 
@@ -116,9 +117,8 @@ export function MapScreen() {
         </div>
       </div>
       <LightStack className="anim-surface-in" light={run.light}>
-        {/* New Run waits until every queued card, the run's star among them, has closed. */}
         {runOver && !card && (
-          <BeginButton className="anim-announce-in" onClick={beginNew}>{MAP_COPY.newRun}</BeginButton>
+          <BeginButton className="anim-announce-in" autoFocus onClick={returnToTitle}>{MAP_COPY.titleScreen}</BeginButton>
         )}
       </LightStack>
     </>

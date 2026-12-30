@@ -134,6 +134,10 @@ const light = (amount: number) => `${amount} Light`;
 
 export const PRINCE_COPY = {
   artwork: (name: string) => `${name} Prince artwork`,
+  formats: ["svg", "png"] as const,
+  downloadLabel: (format: string, retry: boolean) =>
+    `${retry ? "Retry downloading" : "Download"} chart as ${format.toUpperCase()}`,
+  retry: (format: string) => `Retry ${format}`,
   pastRuns: "Past runs",
   star: (run: number, score: number) => `Run ${run} · ${light(score)}`,
 };
@@ -142,7 +146,6 @@ export const CROSSING = {
   title: "The Crossing",
   instruction: "Select a planet to effect it",
   resetAll: "Reset all",
-  light,
   releaseAll: "Release all",
 } as const;
 
@@ -150,14 +153,12 @@ export const CROSSING_PREVIEW = {
   gallery: "Gallery",
   title: "The Crossing · Preview",
   visit: (numeral: string) => `Start at crossing ${numeral}`,
-  again: "Begin again",
 };
 
 /** The map's accessible labels and end-of-run controls. */
 export const MAP_COPY = {
   title: "Map",
-  newRun: "New Run",
-  light: UNIT_LABEL.light,
+  titleScreen: "Title Screen",
   kind: {
     relational: "Relational encounter",
     narrative: "Narrative encounter",
