@@ -132,19 +132,19 @@ describe("encounter interactions", () => {
     expect(studyText()).toBe("The Moon has gained 24 Healing this run.");
     click('[aria-label="Explain Fortune Healing 12"]');
     expect(studyText()).toBe("Fortune adds 12 Healing for this encounter.");
-    click('[aria-label="Explain Fortune Healing 12"]');
+    click(".ps-epithet");
     expect(studyText()).toBe(PLANET_GLOSS.Moon);
   });
 
-  it("replaces the planet description with a stat explanation until deselected", () => {
+  it("keeps the active stat as plain text until another label is selected", () => {
     setup();
     click(moon);
     click('[aria-label="Study Moon"]');
     expect(studyText()).toBe(PLANET_GLOSS.Moon);
     click('[aria-label="Explain Fortune"]');
+    expect(container.querySelector('[aria-label="Explain Fortune"]')).toBeNull();
+    click('.ps-rowlabel [title="Fortune"]');
     expect(studyText()).toBe("Fortune sets the chance of a bonus to Healing and Damage.");
-    click('[aria-label="Explain Fortune"]');
-    expect(studyText()).toBe(PLANET_GLOSS.Moon);
   });
 
   it("restores the planet description from the title without closing the study table", () => {
@@ -155,7 +155,7 @@ describe("encounter interactions", () => {
     expect(get(".ps-epithet").textContent).toBe("THE LOVER");
     click(".ps-epithet");
     expect(studyText()).toBe(PLANET_GLOSS.Venus);
-    expect(get('[aria-label="Explain Healing"]').getAttribute("aria-expanded")).toBe("false");
+    expect(get('[aria-label="Explain Healing"]').textContent).toBe("Healing");
     expect(get('[aria-label="Study Venus"]').getAttribute("aria-expanded")).toBe("true");
   });
 
@@ -169,7 +169,7 @@ describe("encounter interactions", () => {
     expect([...rows].some(row => row.children[runColumn]!.querySelector("button"))).toBe(false);
     click('[aria-label="Explain Healing"]');
     click('[aria-label="Explain Base"]');
-    expect(get('[aria-label="Explain Healing"]').getAttribute("aria-expanded")).toBe("false");
+    expect(get('[aria-label="Explain Healing"]').textContent).toBe("Healing");
     expect(studyText()).toContain("every chart");
     click('[aria-label="Explain Place"]');
     expect(studyText()).toContain("sign and sect");

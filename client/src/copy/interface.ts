@@ -154,6 +154,7 @@ export function romanNumeral(number: number): string {
 
 export const PRINCE_COPY = {
   artwork: (name: string) => `${name} Prince artwork`,
+  unrevealed: "Unrevealed",
   revealCondition: (count: number) => `Revealed after ${count} relational encounter${count === 1 ? "" : "s"}.`,
   formats: ["svg", "png"] as const,
   downloadLabel: (format: string, retry: boolean) =>

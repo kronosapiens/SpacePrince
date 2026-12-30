@@ -340,7 +340,7 @@ The panel expands downward, replacing the glyph row and buttons with the planet�
 - **Symbolic gloss** — one evocative line naming what the planet is *about* (e.g. *"Mars — the drive to act, to cut, to assert"*), drawn from the planetary archetypes ([planets.md](../writing/planets.md)); it names the symbol plainly.
   The [planet descriptions](../../client/src/copy/exposition.ts) are written individually.
 - **Stat table** — rows follow the order of the glyphs.
-  Each stat keeps its glyph when selected, with an underline marking the open row.
+  Each stat keeps its glyph when selected.
   **Base** shows innate values, **Place** shows placement bonuses and **Total** shows the effective value.
   **Run** shows changes from houses and Crossings on the player’s chart and bonuses for the current map on the Other’s chart.
   The column stays visible, with blank cells for unchanged stats.
@@ -355,7 +355,8 @@ Run values explain gains and losses or the Other’s map bonus, and Fortune valu
 Blank cells and **Total** are plain text.
 
 Explanations share the space beneath the table so the panel stays still as the player switches topics.
-Selecting the same topic again or selecting the planet’s epithet restores the description.
+The current topic appears as plain text.
+Select the planet’s epithet to restore its description.
 The natal reading in **Inspect Chart** (§7) uses the same table with just Base, Place and Total.
 
 ### 3.6.2 The info card
@@ -678,7 +679,9 @@ The chart on the title and map shows the planets in their current state.
 Hover or keyboard focus highlights the planet and its aspects, the sign or the achievement ring.
 Stars gain a gold ring, with the nearest star selected where targets overlap.
 Click, tap or press Enter or Space to open the reading.
-Linked planet names keep their planetary colours and gain a gold underline on hover or keyboard focus.
+Clickable labels gain a gold underline on hover or keyboard focus.
+The label for the current reading is plain text and stays inactive until another topic is selected.
+Linked planet names keep their planetary colours.
 Moving between readings uses a short crossfade where supported and switches immediately under reduced motion.
 Opening a reading leaves the run untouched.
 
@@ -688,16 +691,18 @@ The in-game panel shows current Health and run effects (§3.6.1).
 The Prince artwork uses the natal chart, with the following readings.
 
 - **Revealed planets** open with their glyph, name, epithet and a portrait of the planet in its sign.
-  Select the name to expand the natal stat table.
+  Select the triangle in the upper-left corner to expand the natal stat table.
+  Select the epithet to return to the planet’s portrait.
   Select the sign to read about its qualities and ruler.
   Dignity explains how the placement shifts the odds of different [house responses](../mechanics/encounters.md#5-planets-in-the-house).
   Neutral placements omit the dignity label.
   Sect explains whether the planet matches the day or night chart and gains 12 Fortune.
 - **Unrevealed planets** show their sign and reveal threshold, including when reached through a link in another reading.
+  Select **Unrevealed** to return from the sign description to the reveal threshold.
 - **Signs** name their modality, element, ruler and any planets present.
   Select the house name to read its meaning, beginning with the same phrase used in the house encounter.
   Where a planet has its [Joy](../mechanics/encounters.md#4-joy), the reading names it and explains when it can offer an additional response.
-  Select the sign name or the house name to return to the sign reading.
+  Select the sign name to return to the sign reading.
 - **Stars** open a Journey reading with the enlarged star, Journey number, final Light and local completion date when available.
   It records either completion of all seven maps or the map where the chart went dark, naming the last relational encounter’s ruler when recorded.
 - **Achievement marks** show the condition, earned status and any [collection progress](nft.md#placement) for the current run.

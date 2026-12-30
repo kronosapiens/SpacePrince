@@ -774,6 +774,7 @@ button.invite-text:focus-visible {
 .is-open .ps-tri { transform: rotate(90deg); opacity: 1; }
 
 .ps-study-toggle { letter-spacing: inherit; }
+span.ps-study-toggle { display: inline-grid; align-items: center; }
 /* Balance the inline triangle so the name centres over the epithet. */
 .ps-head .ps-study-toggle { padding-right: calc(var(--ps-caret-size) + var(--ps-caret-gap)); }
 .ps-study-toggle:is(:hover, :focus-visible) .ps-tri { opacity: 1; }
@@ -950,13 +951,7 @@ button.invite-text:focus-visible {
   font-variant-numeric: inherit;
   outline-offset: 0;
 }
-button.ps-epithet:is(:hover, :focus-visible),
-.prince-planet-link:is(:hover, :focus-visible),
-.prince-sign-modal .ps-title button:is(:hover, :focus-visible),
-.prince-reading .eyebrow button:is(:hover, :focus-visible, [aria-expanded=true]),
-.ps-table th .ps-study-toggle:hover,
-.ps-table td:not(.ps-rowlabel) .ps-study-toggle:is(:hover, :focus-visible, [aria-expanded=true]),
-.ps-rowlabel .ps-study-toggle:is(:hover, :focus-visible, [aria-expanded=true]) .stat-label > span {
+:is(.ps-study-toggle, .ps-epithet, .prince-planet-link, .prince-download):enabled:is(:hover, :focus-visible) {
   text-decoration: underline 1px var(--gold);
   text-underline-offset: 0.17em;
 }
@@ -1248,14 +1243,13 @@ button.ps-epithet:is(:hover, :focus-visible),
 }
 .study-icon polygon { transform: translateX(1px); }
 .info-card-close:hover .close-icon,
-.ps-study-toggle:hover .study-icon {
+.info-card-study:hover .study-icon {
   background: var(--bone);
   color: var(--void);
   border-color: var(--bone);
 }
-.prince-planet-modal .ps-name .ps-study-toggle { outline: none; }
 .info-card-close:focus-visible .close-icon,
-.ps-study-toggle:focus-visible .study-icon,
+.info-card-study:focus-visible .study-icon,
 .guide-close:focus-visible .close-icon {
   outline: 1px solid var(--gold);
   outline-offset: 2px;
@@ -1459,7 +1453,7 @@ button.ps-epithet:is(:hover, :focus-visible),
 .prince-star-modal .ps-title { font-size: var(--title-size-medium); }
 .achievement-modal h2 { margin: 0; font-size: var(--title-size-medium); font-weight: 400; }
 .prince-sign-modal .ps-title button { text-transform: inherit; }
-.prince-planet-modal .eyebrow:has(button:nth-child(3)) {
+.prince-planet-modal .eyebrow:has(> :nth-child(3)) {
   font-size: clamp(var(--mobile-panel-small-size), 4vw, var(--settings-label-size));
 }
 @media (max-width: 350px) {

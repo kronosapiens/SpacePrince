@@ -20,9 +20,9 @@ export function PrinceSignCard({ prince, sign, renderPlanet }: {
   const color = PLANET_PRIMARY[RULERSHIP[sign]];
   const house = houseForSign(prince.chart, sign);
 
-  function toggleHouse() {
-    playUISound(showHouse ? "dismiss" : "select");
-    setShowHouse(!showHouse);
+  function selectHouse(selected: boolean) {
+    playUISound(selected ? "select" : "dismiss");
+    setShowHouse(selected);
   }
 
   return (
@@ -36,14 +36,14 @@ export function PrinceSignCard({ prince, sign, renderPlanet }: {
             aria-description={CHART_COPY.showSignDescription}
             onPointerEnter={playHoverSound}
             onFocus={playFocusSound}
-            onClick={toggleHouse}
+            onClick={() => selectHouse(false)}
           >
             {sign}
           </button>
         ) : sign}
       </ReadingTitle>
       <div className="eyebrow">
-        <ExplainButton label={HOUSE_NAMES[house.num - 1]!} open={showHouse} onClick={toggleHouse} />
+        <ExplainButton label={HOUSE_NAMES[house.num - 1]!} active={showHouse} onClick={() => selectHouse(true)} />
       </div>
       <div className="ps-description">
         <div className="ps-gloss" aria-hidden={showHouse}>

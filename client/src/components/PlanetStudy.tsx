@@ -4,7 +4,7 @@ import { deriveStatTable, type StatRow } from "@/game/relational";
 import { PLANET_ROLE } from "@/copy/flavor";
 import { PLANET_INTRODUCTIONS } from "@/copy/planets";
 import { PLANET_GLOSS, describeStat, describeStatValue, type StudyKey } from "@/copy/exposition";
-import { CHART_COPY, STAT_COLUMNS, STAT_LABEL, signedValue, statValueLabel, type StatColumn } from "@/copy/interface";
+import { CHART_COPY, PRINCE_COPY, STAT_COLUMNS, STAT_LABEL, signedValue, statValueLabel, type StatColumn } from "@/copy/interface";
 import { FORTUNE_COLOR, PLANET_PRIMARY } from "@/svg/palette";
 import { playUISound } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
@@ -33,25 +33,26 @@ export function ReadingTitle({ color, glyph, children }: { color: string; glyph:
   );
 }
 
-export function ExplainButton({ label, text = label, open, disabled, onClick }: {
+export function ExplainButton({ label, text = label, active, disabled, onClick }: {
   label: string;
   text?: string;
-  open: boolean;
+  active: boolean;
   disabled?: boolean;
   onClick: () => void;
 }) {
+  const content = <TermText text={text} />;
+  if (active) return <span className="ps-study-toggle" aria-current="true">{content}</span>;
   return (
     <button
       type="button"
       className="ps-study-toggle"
       disabled={disabled}
       aria-label={CHART_COPY.explain(label)}
-      aria-expanded={open}
       onPointerEnter={playHoverSound}
       onFocus={playFocusSound}
       onClick={onClick}
     >
-      <TermText text={text} />
+      {content}
     </button>
   );
 }
@@ -76,17 +77,17 @@ export function usePlanetStudy(placement: PlanetPlacement, study: boolean, conte
   const [selected, setSelected] = useState<Topic | null>(null);
   const placementOpen = selected === "sign" || selected === "dignity" || selected === "sect";
   const openKey = selected && (placementOpen || (study && selected in notes)) ? selected : null;
-  const toggleKey = (k: Topic) => {
-    playUISound(openKey === k ? "dismiss" : "select");
-    setSelected(openKey === k ? null : k);
+  const selectTopic = (key: Topic | null) => {
+    playUISound(key === null ? "dismiss" : "select");
+    setSelected(key);
   };
   const explain = (key: Topic, label: string, text?: string) => (
     <ExplainButton
       label={label}
       text={text}
       disabled={!study && key in notes}
-      open={openKey === key}
-      onClick={() => toggleKey(key)}
+      active={openKey === key}
+      onClick={() => selectTopic(key)}
     />
   );
   const description = context === "natal"
@@ -94,17 +95,18 @@ export function usePlanetStudy(placement: PlanetPlacement, study: boolean, conte
     : PLANET_GLOSS[placement.planet];
   return {
     placement, context, study, columns, valueColumns, description, table, notes,
-    openKey, toggleKey, explain,
+    openKey, selectTopic, explain,
   };
 }
 
 type Study = ReturnType<typeof usePlanetStudy>;
 
 export function PlanetStudyHeading({
-  placement: { planet }, context, study, onToggleStudy, openKey, toggleKey,
-}: Study & { onToggleStudy?: () => void }) {
+  placement: { planet }, context, study, onToggleStudy, openKey, selectTopic, revealCondition,
+}: Study & { onToggleStudy?: () => void; revealCondition?: string }) {
+  const corner = context === "natal";
   const name = <span style={{ color: PLANET_PRIMARY[planet] }}>{planet.toUpperCase()}</span>;
-  const epithet = PLANET_ROLE[planet].toUpperCase();
+  const epithet = (revealCondition ? PRINCE_COPY.unrevealed : PLANET_ROLE[planet]).toUpperCase();
   const triangle = (
     <svg className="ps-tri" viewBox="0 0 10 10" aria-hidden="true">
       <polygon points="0.67,0 9.33,5 0.67,10" fill="currentColor" />
@@ -112,30 +114,28 @@ export function PlanetStudyHeading({
   );
   return (
     <span className="ps-name">
-      {onToggleStudy ? (
+      {onToggleStudy && (
         <button
           type="button"
-          className="ps-study-toggle"
+          className={corner ? "info-card-study" : "ps-study-toggle"}
           aria-label={CHART_COPY.study(planet)}
           aria-expanded={study}
           onPointerEnter={playHoverSound}
           onFocus={playFocusSound}
           onClick={(e) => { e.stopPropagation(); onToggleStudy(); }}
         >
-          {context === "natal" ? (
-            <span className="info-card-study"><span className="study-icon">{triangle}</span></span>
-          ) : triangle}
-          {name}
+          {corner ? <span className="study-icon">{triangle}</span> : <>{triangle}{name}</>}
         </button>
-      ) : name}
+      )}
+      {(corner || !onToggleStudy) && name}
       {openKey ? (
         <button
           type="button"
           className="ps-epithet"
-          aria-description={CHART_COPY.showDescription}
+          aria-description={revealCondition ?? CHART_COPY.showDescription}
           onPointerEnter={playHoverSound}
           onFocus={playFocusSound}
-          onClick={() => toggleKey(openKey)}
+          onClick={() => selectTopic(null)}
         >
           {epithet}
         </button>

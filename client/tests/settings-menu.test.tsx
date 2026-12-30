@@ -195,6 +195,8 @@ describe("settings menu", () => {
     expect(reading.textContent).toContain(PLANET_INTRODUCTIONS.Moon[prince.chart.planets.Moon.sign]);
     expect(reading.querySelector(".ps-health")).toBeNull();
     const toggle = get('[aria-label="Study Moon"]');
+    const name = [...reading.querySelectorAll("span")].find((span) => span.textContent === "MOON")!;
+    act(() => name.click());
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
     click(".prince-planet-modal .info-card-study");
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
@@ -214,8 +216,10 @@ describe("settings menu", () => {
     const text = () => get('.prince-planet-modal .ps-description > [aria-hidden="false"]').textContent;
     const reading = text();
     expect(get(".prince-planet-modal").textContent).not.toContain("Third House");
+    expect(document.querySelector("button.ps-epithet")).toBeNull();
     click('[aria-label="Explain Capricorn"]');
     expect(text()).toContain("Cardinal Earth sign ruled by Saturn");
+    expect(document.querySelector('[aria-label="Explain Capricorn"]')).toBeNull();
     click('[aria-label="Explain Detriment"]');
     const detriment = text();
     expect(detriment).toContain("The Moon is in detriment in Capricorn");
@@ -224,6 +228,7 @@ describe("settings menu", () => {
     click('[aria-label="Study Moon"]');
     click('[aria-label="Explain Base"]');
     expect(text()).toContain("Base stats");
+    expect(document.querySelector('[aria-label="Explain Base"]')).toBeNull();
     click('[aria-label="Explain Detriment"]');
     expect(text()).toBe(detriment);
     click(".prince-planet-modal button.ps-epithet");
@@ -246,6 +251,7 @@ describe("settings menu", () => {
     expect(text()).toBe("Venus's Stamina is strong by nature.");
     click('[aria-label="Explain Place Stamina 12"]');
     expect(text()).toBe("Leo, a Fixed sign, lifts it.");
+    expect(document.querySelector('[aria-label="Explain Place Stamina 12"]')).toBeNull();
     const total = get('[aria-label="Explain Stamina"]').closest("tr")!.lastElementChild!;
     expect(total.textContent).toBe("60");
     expect(total.querySelector("button")).toBeNull();
@@ -293,16 +299,16 @@ describe("settings menu", () => {
     expect(get(".prince-sign-modal").querySelector(".narrative-house-gloss")).toBeNull();
     expect(reading).toContain("Cardinal Earth sign ruled by Saturn");
     expect(reading).toContain("Moon and Venus");
+    expect(document.querySelector(".prince-sign-modal .ps-title button")).toBeNull();
     click('[aria-label="Explain Third House"]');
+    expect(document.querySelector(".prince-sign-modal .eyebrow button")).toBeNull();
+    click(".prince-sign-modal .eyebrow");
     expect(text()).toMatch(/^The third house concerns siblings and short trips\./);
     expect(text()).not.toContain("Saturn");
     expect(text()).toContain("The Moon has its Joy here. At full Health, it can offer an additional response.");
     click(".prince-sign-modal .ps-title button");
     expect(text()).toBe(reading);
-    expect(get('[aria-label="Explain Third House"]').getAttribute("aria-expanded")).toBe("false");
-    click('[aria-label="Explain Third House"]');
-    click('[aria-label="Explain Third House"]');
-    expect(text()).toBe(reading);
+    expect(get('[aria-label="Explain Third House"]').textContent).toBe("Third House");
     act(() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })));
     expect(document.activeElement).toBe(capricorn);
     clickArtwork("Aries");
@@ -361,7 +367,8 @@ describe("settings menu", () => {
     expect(get('.ps-description > [aria-hidden="false"]').textContent).toContain("ruled by");
     expect(preview.textContent).not.toContain(PLANET_INTRODUCTIONS.Mercury[sign]);
     expect(preview.querySelector('table, [aria-label="Study Mercury"], [aria-label$="Sect"]')).toBeNull();
-    click(`[aria-label="Explain ${sign}"]`);
+    expect(get(".prince-planet-modal .ps-epithet").textContent).toBe("UNREVEALED");
+    click(".prince-planet-modal button.ps-epithet");
     expect(get('.ps-description > [aria-hidden="false"]').textContent).toContain("Revealed after 1 relational encounter.");
   });
 

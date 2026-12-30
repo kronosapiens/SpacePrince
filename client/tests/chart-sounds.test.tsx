@@ -94,7 +94,7 @@ describe("chart feedback", () => {
     click('[aria-label="Study Moon"]');
     expect(get('[aria-label="Study Moon"]').getAttribute("aria-expanded")).toBe("true");
     click('[aria-label="Explain Stamina"]');
-    click('[aria-label="Explain Stamina"]');
+    click(".ps-epithet");
     click(".chart-inspection");
     expect(cues()).toEqual(["select", "select", "select", "dismiss", "dismiss"]);
     expect(container.querySelector(".ps-card")).toBeNull();

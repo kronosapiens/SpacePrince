@@ -395,7 +395,7 @@ The dimmed half stays dimmed under the pointer, and returns to full under keyboa
 Nothing dims while no click is waited on, and the chrome above and below the charts never dims.
 
 Hover and keyboard focus carry previews, and focus remains visible.
-On the Prince card, a gold underline identifies a linked planet name on hover or focus.
+On the Prince card and in the planet panel, a gold underline identifies clickable text on hover or keyboard focus.
 Cards and guides use a 22px close circle with a 44px touch target on mobile.
 
 ### Relational turn composition

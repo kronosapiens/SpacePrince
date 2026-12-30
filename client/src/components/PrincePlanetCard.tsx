@@ -20,6 +20,7 @@ export function PrincePlanetCard({ prince, planet, renderPlanet }: {
   const { sign, dignity } = placement;
   const threshold = UNLOCK_THRESHOLDS[PLANETS.indexOf(planet)]!;
   const revealed = prince.numRelationalEncounters >= threshold;
+  const revealCondition = revealed ? undefined : PRINCE_COPY.revealCondition(threshold);
   const showDignity = revealed && dignity !== "Neutral";
   const sect = revealed && describeSect(placement, prince.chart.isDiurnal);
 
@@ -31,7 +32,11 @@ export function PrincePlanetCard({ prince, planet, renderPlanet }: {
   return (
     <article className={study ? "is-open" : undefined}>
       <ReadingTitle color={PLANET_PRIMARY[planet]} glyph={PLANET_GLYPH[planet]}>
-        {revealed ? <PlanetStudyHeading {...inspection} onToggleStudy={toggleStudy} /> : planet}
+        <PlanetStudyHeading
+          {...inspection}
+          onToggleStudy={revealed ? toggleStudy : undefined}
+          revealCondition={revealCondition}
+        />
       </ReadingTitle>
       <div className="eyebrow">
         {explain("sign", sign, CHART_COPY.placement(sign))}
@@ -46,7 +51,7 @@ export function PrincePlanetCard({ prince, planet, renderPlanet }: {
       <PlanetStudyDescription
         {...inspection}
         renderPlanet={renderPlanet}
-        revealCondition={revealed ? undefined : PRINCE_COPY.revealCondition(threshold)}
+        revealCondition={revealCondition}
         details={{
           sign: describeSign(sign),
           ...(showDignity && { dignity: describeDignity(placement, prince.chart) }),
