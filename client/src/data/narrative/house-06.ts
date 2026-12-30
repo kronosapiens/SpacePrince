@@ -17,7 +17,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     lines: {
       A: "Cut a narrow path around the edge.",
       B: "Pay the children to trample it flat.",
-      C: "Shovel from corner to corner till the stones are bare.",
+      C: "Shovel the square bare except for a little island under that boot.",
       D: "Clear a path to the bakery and send your rival in to thaw.",
       E: "Sit on your shovel and turn your face to the sun.",
       F: "Lift one boot.",
@@ -26,7 +26,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
   }, {
     text: "Your wife’s well enough for one short walk today. You find her in her nightgown splitting the winter firewood.",
     lines: {
-      A: "Split one knotty log.",
+      A: "Stack the logs as fast as she can split them.",
       B: "Order a load of wood already cut to size.",
       C: "Chop through the whole pile, switching hands as you go.",
       D: "Carry her back to bed and tuck in her cold feet.",
@@ -62,7 +62,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     lines: {
       A: "Lift one muddy paw over the rim.",
       B: "Lure him in with your share of the roast.",
-      C: "Wrestle him in and scrub him clean to the skin.",
+      C: "Climb in and scrub him all over, then get to work on the tub.",
       D: "Run down for the next few buckets and give her a break.",
       E: "Sink into the lovely hot water.",
       F: "Tell him the water’s fine.",
@@ -85,7 +85,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     lines: {
       A: "Climb the next flight for a new version.",
       B: "Buy a round of drinks for the couple’s old friends.",
-      C: "Go back over the whole route to get both sides.",
+      C: "Walk the whole route again to tell everyone your favorite version.",
       D: "Take the hilltop houses and leave your cousin to tea and gossip.",
       E: "Accept the next offer of tea.",
       F: "Tell the next guest you introduced them.",
@@ -131,7 +131,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
       A: "Wedge your fingers under the wood and pull.",
       B: "Pay to have the whole doorway delivered.",
       C: "Take the frame apart and lug it home on your back.",
-      D: "Pry it loose for him while he soaks his hands.",
+      D: "Work the nails loose while he stretches out in his old room.",
       E: "Rest your cheek against the mark with your name on it.",
       F: "Stand back to back for one more measurement.",
       joy: "Kick the frame loose right where you turned seven.",
@@ -156,7 +156,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
       C: "Scrub away a lifetime of heel marks on your knees.",
       D: "Take both brooms and send your partner out for a bow.",
       E: "Sit on the edge of the stage and enjoy the applause.",
-      F: "Hand your partner a broom.",
+      F: "Offer your partner the other end of your broom.",
       joy: "Take the broom for a wild spin around the stage.",
     },
   }, {
@@ -164,7 +164,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     lines: {
       A: "Buff away a little nose print.",
       B: "Spend your wages on a little mirror for the nursery.",
-      C: "Go back up the ladder and polish every pane to the very top.",
+      C: "Polish every inch of every mirror except the kisses.",
       D: "Carry your little helper home for a nap.",
       E: "Sink into an armchair and watch the procession.",
       F: "Introduce yourself to the child in the glass.",
@@ -185,7 +185,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
   }, {
     text: "Your neighbor is on hands and knees picking slivers of glass out of the sand. You were just about to take off your shoes.",
     lines: {
-      A: "Pick out the green bits.",
+      A: "Pick the sand clean just ahead of your neighbor’s knees.",
       B: "Give up your fine sieve to the sand.",
       C: "Sift the beach from the steps to the waterline.",
       D: "Trade places and send your neighbor in for a swim.",
@@ -200,7 +200,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
       B: "Use your good sealing wax on that one.",
       C: "Carry the whole batch down to the cellar, an armful at a time.",
       D: "Scrub the pot while your friend licks the spoon.",
-      E: "Spread the warm scrapings on toast.",
+      E: "Open a jar for breakfast and label it “For today.”",
       F: "Cross out “snow” and write “rain.”",
       joy: "Sift flour over your friend’s head and pop the lid.",
     },
@@ -219,7 +219,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
   }, {
     text: "You’ve been hauling firewood up the hill all morning, your friend riding the empty sled down. At the top they rub their frozen ears and offer to trade.",
     lines: {
-      A: "Trudge back down for the next load.",
+      A: "Push them off and race them down on foot.",
       B: "Hire a strong pony for the uphill run.",
       C: "Double the load and find a pace you can keep to the top.",
       D: "Make the next round trip alone while your friend warms up.",
@@ -230,7 +230,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
   }, {
     text: "All afternoon you’ve been trying to fit two beds in your daughters’ room. Both girls want the patch of sun the cat is in.",
     lines: {
-      A: "Drag the smaller bed into the light.",
+      A: "Slide one mattress onto the floor for all three of them.",
       B: "Order one enormous bed.",
       C: "Rearrange the whole room to fit both pillows in the sun.",
       D: "Shift the dresser alone so the girls can go out to play.",
@@ -253,7 +253,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
   }, {
     text: "You’re helping your best friend strip the old wallpaper. Under the roses someone has drawn the two of you kissing.",
     lines: {
-      A: "Scrape away a few more roses.",
+      A: "Paste the roses back over your mouths.",
       B: "Pay to have the drawing framed in gold.",
       C: "Strip all four walls to see what else you’ve been up to.",
       D: "Finish the wall yourself while your friend cools off outside.",
@@ -267,7 +267,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
       A: "Hold the lamp a little higher.",
       B: "Pour in the oil you saved for the journey home.",
       C: "Dig up the whole bed and replant it before daylight.",
-      D: "Take the shovel so she can catch her breath.",
+      D: "Take the shovel and let her rest in the dark.",
       E: "Lean against the cool garden wall.",
       F: "Snuff the lamp.",
       joy: "Plunge the shovel in and shout when you strike wood.",
@@ -287,7 +287,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
   }, {
     text: "You’ve promised to row your grandfather out to scatter your grandmother’s ashes. On the dock he says, “She did love the open sea.”",
     lines: {
-      A: "Row just far enough to clear the point.",
+      A: "Row along the shore and let him pick the spot.",
       B: "Pay for two berths on a ship bound west.",
       C: "Settle into a long, even stroke till the land disappears.",
       D: "Take both oars and settle him on a cushion in the bow.",
@@ -298,7 +298,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
   }, {
     text: "You’re making kites with a friend, one for every wedding guest. They take the whole bunch out for a test flight and their heels leave the grass.",
     lines: {
-      A: "Grab a handful of strings and pull.",
+      A: "Run along below them with your arms out.",
       B: "Offer your piece of wedding cake to whoever gets them down.",
       C: "Catch them by the ankles and haul them all the way back upwind.",
       D: "Take the strain and let your friend fall back on the grass.",
@@ -355,7 +355,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
   }, {
     text: "The children have voted to leave the daisies standing. You and the other grass cutters stoop to trim around the first of several thousand.",
     lines: {
-      A: "Cut a little circle around one.",
+      A: "Cut one big circle around the lot of them.",
       B: "Give the children your good scissors.",
       C: "Crawl the length of the meadow trimming by hand.",
       D: "Take the steep bank so the others can have a lie down.",
@@ -366,10 +366,10 @@ export const HOUSE_06_SCENES: HouseScenes = {
   }, {
     text: "Your friend has taught the crows to bring you litter from the beach. You’re sorting through today’s haul when a crow lands with your house key.",
     lines: {
-      A: "Lug a sack to the bins.",
+      A: "Tip out your sack and dig for anything else of yours.",
       B: "Trade your silver ring for the key.",
       C: "Comb the whole shore for things people might want back.",
-      D: "Send your friend swimming and sort the rest alone.",
+      D: "Pocket the key and sort alone while your friend goes for a swim.",
       E: "Lie down and listen to the waves.",
       F: "Check your pockets.",
       joy: "Scold the thief in your loudest crow voice.",
@@ -391,7 +391,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     lines: {
       A: "Get down on your knees for a better look.",
       B: "Give him the long blue plume from your hat.",
-      C: "Move all the furniture and sweep every room in the house.",
+      C: "Spend the day sewing the little ones into a pair of wings.",
       D: "Brush the down out of his hair and rock him back to sleep.",
       E: "Pull the covers up and drift off beside him.",
       F: "Ask if he could see the house from up there.",
@@ -402,7 +402,7 @@ export const HOUSE_06_SCENES: HouseScenes = {
     lines: {
       A: "Scrub at a stubborn streak of gray.",
       B: "Give up your blue ink to brighten the rain.",
-      C: "Wring out a whole storm until your wrists go limp.",
+      C: "Wring out enough rain to hide both your faces.",
       D: "Take the gray one and send your neighbor into the sun.",
       E: "Turn your face up to the cool rain.",
       F: "Let a little gray drift past.",

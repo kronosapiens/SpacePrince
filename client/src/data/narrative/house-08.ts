@@ -16,7 +16,7 @@ export const HOUSE_08_SCENES: HouseScenes = {
     lines: {
       A: "Rush out waist deep to fetch more ammunition.",
       B: "Build a seawall around your sandcastle with your share of the stones.",
-      C: "Take their whole pile for a path across the hot sand.",
+      C: "Lay a path out to sea with their stones and go over to the enemy.",
       D: "Offer the sea your silver anklet in exchange for peace.",
       E: "Ask who started it.",
       F: "Show them how to hit the sea seven times with one stone.",
@@ -25,7 +25,7 @@ export const HOUSE_08_SCENES: HouseScenes = {
     text: "Your daughter wants your place on the wrestling team. Before you can say yes or no, you’re looking up at the clouds.",
     lines: {
       A: "Get to your feet for another fall.",
-      B: "Give up trying to throw her and practice keeping your footing.",
+      B: "Give her your place and ask her how to stay on your feet.",
       C: "Teach her the way out of your best hold.",
       D: "Pay her entry fee.",
       E: "Point out a cloud that looks like an elephant.",
@@ -46,7 +46,7 @@ export const HOUSE_08_SCENES: HouseScenes = {
     text: "The bull your uncle left you used to chase you clear across the pasture. You’ve come to sell him and now he’s asleep with his chin on your knee.",
     lines: {
       A: "Stay put till your leg goes numb.",
-      B: "Hang up your switch and learn to ride him bareback.",
+      B: "Keep him and learn to ride him back the way you used to run.",
       C: "Trade the old charger for a pair of steady plow oxen.",
       D: "Buy him the pasture too.",
       E: "Scratch the curls between his horns.",
@@ -80,7 +80,7 @@ export const HOUSE_08_SCENES: HouseScenes = {
       B: "Cross out the worst thing you said before you sign.",
       C: "Ask them to take back one line in front of everyone.",
       D: "Buy a copy for every friend you lost.",
-      E: "Turn to the first page.",
+      E: "Ask to read their side aloud.",
       F: "Write your own ending in the margin.",
     },
   }, {
@@ -117,11 +117,11 @@ export const HOUSE_08_SCENES: HouseScenes = {
   }, {
     text: "Your brother is moving away and wants the quilt you used to fight over. There’s still a rip down the middle where you both held on.",
     lines: {
-      A: "Stay up late picking the old stitches out.",
+      A: "Stay up stitching the rip shut in bright red thread.",
       B: "Give up the fight and learn to sleep in the cold.",
       C: "Let him yield and stitch the quilt up for yourself.",
       D: "Send your winter blanket with him too.",
-      E: "Fold it along the tear.",
+      E: "Hand him one end and hold on to yours.",
       F: "Pull the rip all the way to the edge.",
     },
   }],
@@ -148,7 +148,7 @@ export const HOUSE_08_SCENES: HouseScenes = {
   }, {
     text: "You’re handing down the sun costume to the next dancer. Under the weight of all those golden rays, they sink into a magnificent bow.",
     lines: {
-      A: "Hold up the sun for the length of the dance.",
+      A: "Crouch behind them through the dance, holding up every ray.",
       B: "Trade the part of the sun for a long, slow orbit in the chorus.",
       C: "Cut your rays in half so they can dance all afternoon.",
       D: "Buy them the soft shoes you always wanted.",
@@ -173,7 +173,7 @@ export const HOUSE_08_SCENES: HouseScenes = {
       B: "Trade your carving knife for a shovel and dig yourself a cellar in the flesh.",
       C: "Prune back his sprawling vine to make room for your winter garden.",
       D: "Hire a wagon for every slice.",
-      E: "Knock and put your ear to the rind.",
+      E: "Knock twice and wait for someone to answer.",
       F: "Challenge the neighbors to grow a bigger one.",
     },
   }, {
@@ -182,9 +182,9 @@ export const HOUSE_08_SCENES: HouseScenes = {
       A: "Walk a few miles to break them in all over again.",
       B: "Stop kicking doors and make the boots last another ten years.",
       C: "Beat her iron toe caps flat for a pair of heel plates.",
-      D: "Pay to have them mended with the finest leather.",
+      D: "Pay a smith to hammer out the dent.",
       E: "Wiggle the toe in question.",
-      F: "Put a point on the dented toe.",
+      F: "Try the boots on your front door.",
     },
   }],
   Libra: [{
@@ -200,19 +200,19 @@ export const HOUSE_08_SCENES: HouseScenes = {
   }, {
     text: "You and your ex have divided everything except the bed. From either end of the narrow stair you can hear each other starting to laugh.",
     lines: {
-      A: "Take another run at the stairs.",
+      A: "Laugh till your ribs hurt and take another run at the stairs.",
       B: "Drop your claim and get used to sleeping on the floor.",
       C: "Let them give in and carry the bed back to your room.",
       D: "Hire someone to take it apart.",
-      E: "Sit down on your end.",
+      E: "Ask how the two of you ever got it in.",
       F: "Kick out the footboard.",
     },
   }, {
     text: "Your parents have died and left you and your sister the land they spent a lifetime arguing over. There’s a plum tree right on the line.",
     lines: {
       A: "Count every plum.",
-      B: "Give up your right to cut it down and keep the shade.",
-      C: "Ask her to put down the axe and let the tree spread.",
+      B: "Give her the tree for the right to nap in its shade.",
+      C: "Ask her to give the tree a strip of her land all to itself.",
       D: "Buy her half.",
       E: "Wait for a plum to drop.",
       F: "Move the line while she’s away.",
@@ -244,7 +244,7 @@ export const HOUSE_08_SCENES: HouseScenes = {
       A: "Follow him home on foot.",
       B: "Swallow the question and take your place beside him through the service.",
       C: "Ask him to take off his hat and stand with you for a family portrait.",
-      D: "Pay for his supper at the inn.",
+      D: "Pay for supper for two and let him keep his hat on.",
       E: "Tuck your hair behind your ears.",
       F: "Call him Dad and see who turns around.",
     },
@@ -273,8 +273,8 @@ export const HOUSE_08_SCENES: HouseScenes = {
     text: "You’re seeing your sister off on a trip round the world in the boat you built together. She’s packed her fishing spear and yours but no spare oar.",
     lines: {
       A: "Run back to the house and search the shed.",
-      B: "Turn your old spear into an oar for the long crossing.",
-      C: "Ask for her spear to turn into a walking stick.",
+      B: "Climb aboard and fit an oar blade to your spear.",
+      C: "Make her a spare oar from her spear and wave her off.",
       D: "Send your compass with her.",
       E: "Wish her a good wind.",
       F: "Show her how to strike with both spears at once.",
@@ -295,7 +295,7 @@ export const HOUSE_08_SCENES: HouseScenes = {
     lines: {
       A: "Roll a snowball big enough to need it.",
       B: "Settle for second place and pack yours thick enough to last till spring.",
-      C: "Take her ladder for a backbone to keep yours standing in the thaw.",
+      C: "Borrow his ladder for the backbone of a snowman lying down.",
       D: "Bring her the two fine lumps of coal you’d saved for eyes.",
       E: "Hold the ladder steady for her.",
       F: "Put your snowman on the roof.",
@@ -304,8 +304,8 @@ export const HOUSE_08_SCENES: HouseScenes = {
     text: "At his retirement dinner your old teacher reads aloud the promises he made you keep. In your pocket is the list of promises he broke.",
     lines: {
       A: "Stand through the whole long list.",
-      B: "Tear up your list and sit through the rest in silence.",
-      C: "Take his list away and finish the speech for him.",
+      B: "Tear your list into confetti and shower him with it.",
+      C: "Ask him to put his list away and tell them what you were like.",
       D: "Buy everyone another round.",
       E: "Fold your list twice more.",
       F: "Get up and read your list.",
@@ -324,7 +324,7 @@ export const HOUSE_08_SCENES: HouseScenes = {
   }, {
     text: "Now that the prison is empty your neighbors want to make it a garden. You still have the key to your cell and the guard still has his.",
     lines: {
-      A: "Pull weeds between the stones.",
+      A: "Unlock your cell yourself and dig up the floor.",
       B: "Melt your key down for a hinge on the garden gate.",
       C: "Have the guard turn his key into a hook for your hammock.",
       D: "Give the garden your savings for seed.",
@@ -334,7 +334,7 @@ export const HOUSE_08_SCENES: HouseScenes = {
   }, {
     text: "The town has voted to let the roosters sleep in. Your father hands you the horn he used to blow to wake them up.",
     lines: {
-      A: "Make the rounds at sunrise, whispering.",
+      A: "Walk your father’s whole route on tiptoe.",
       B: "Give up the morning blast and fit the horn to your ear.",
       C: "Hang his horn from the eaves as a nest for the wrens.",
       D: "Treat your father to breakfast in bed.",
@@ -356,8 +356,8 @@ export const HOUSE_08_SCENES: HouseScenes = {
     text: "Since your love left, you’ve had the same dream every night. You’re a little rain cloud following their ship and they’ve put out a cup.",
     lines: {
       A: "Rain until you’re hardly there.",
-      B: "Let the lightning go and grow big enough to shade the whole ship.",
-      C: "Let them catch your fiercest gust in their sails.",
+      B: "Put away your lightning and grow big enough to shade the whole ship.",
+      C: "Spend your last gust filling their sails.",
       D: "Tear off a strip of your silver lining for the cup.",
       E: "Hover just above the rim.",
       F: "Learn to say their name in thunder.",
@@ -366,8 +366,8 @@ export const HOUSE_08_SCENES: HouseScenes = {
     text: "On your first trip out since your friend drowned you bring both harpoons, yours and theirs. Two shadows lean over the side of the boat.",
     lines: {
       A: "Row till the other shadow tires of you.",
-      B: "Lash your harpoon to the tiller for a steadier grip.",
-      C: "Use your friend’s harpoon to brace the mast.",
+      B: "Make a paddle of your harpoon and match the other shadow stroke for stroke.",
+      C: "Lower their harpoon on a line till you feel the bottom.",
       D: "Drop the pearl they gave you overboard.",
       E: "Make room beside you.",
       F: "Throw your harpoon through both shadows.",

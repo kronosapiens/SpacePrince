@@ -15,7 +15,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
   }, {
     text: "At dawn you tell a friend you’re thinking of leaving town. By breakfast your bags are packed and they’re at the door with a wheelbarrow.",
     lines: {
-      A: "Let them take the bags.",
+      A: "Let your bags go on ahead while you finish breakfast.",
       B: "Climb in on top and sleep all the way to the hills.",
       C: "Sit on the bags together and have breakfast.",
       D: "Try balancing the load over the wheel.",
@@ -30,7 +30,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
       B: "Tell them it’s been days and let them take you in their arms.",
       C: "Ask if they’ve ever cried over a haircut and swap stories.",
       D: "Practice keeping still for the snip by your ear.",
-      E: "Practice saying what’s wrong without blaming the haircut.",
+      E: "Find a gentle way to say, “Please stop.”",
       F: "Take the shears and cut the other braid yourself.",
       joy: "Hold the braid under your nose like a mustache.",
     },
@@ -49,8 +49,8 @@ export const HOUSE_11_SCENES: HouseScenes = {
   }, {
     text: "After three days of eating dust on the road, you smell hot butter. Your friends have come to meet you with a stack of pancakes under a hat.",
     lines: {
-      A: "Eat the whole top layer with your fingers.",
-      B: "Let them feed you till you can’t move.",
+      A: "Eat the first pancake with your fingers, standing in the road.",
+      B: "Sit down and let them feed you the whole stack.",
       C: "Roll one up and share it with a friend.",
       D: "Find out how to keep a stack warm for miles.",
       E: "Try a dab of butter on your cracked lips.",
@@ -63,7 +63,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
       A: "Stretch out and eat all the berries within reach.",
       B: "Call for the friend who’s been picking since dawn to take a long nap here.",
       C: "Lie head to toe with a friend and pass the berries down.",
-      D: "Try keeping the hammock going with one big toe.",
+      D: "Keep the hammock swinging with one toe till you reach the next berry.",
       E: "Work out how to lower a sleeper without a jolt.",
       F: "Give a kick that’ll send you up among the apples.",
       joy: "Hold out a berry and wait for a bird to take it.",
@@ -86,7 +86,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
       A: "Sit down and listen to the two of you having fun.",
       B: "Whistle for the bird to lead you all the way back to your friend.",
       C: "Split your lunch with the bird on your shoulder.",
-      D: "Keep pace with the bird from tree to tree.",
+      D: "See how long you can keep the bird laughing.",
       E: "Teach the bird to say, “I’m safe.”",
       F: "Try a shriek that’ll bring the whole flock down.",
       joy: "Ask what your friend says about you when you’re away.",
@@ -96,7 +96,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     lines: {
       A: "Take a quiet minute before the first knock.",
       B: "Hand over the keys and go to bed.",
-      C: "Split a drink with your friend on the doorstep.",
+      C: "Share a drink on the doorstep with the first stranger to arrive.",
       D: "Practice remembering a roomful of names.",
       E: "Ask how to rescue a guest from a bore.",
       F: "Rehearse a toast that’ll get you talked about.",
@@ -133,7 +133,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
       C: "Sit in the dark together and hum.",
       D: "Try a hold that saves your back.",
       E: "Learn which little pat brings up a burp.",
-      F: "See if you can outsing the baby.",
+      F: "Try to hit the baby’s opening note a minute early.",
       joy: "See how much trouble you can get into in a minute.",
     },
   }],
@@ -155,7 +155,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
       B: "Let them carry you on a lap of honor.",
       C: "Tie the ribbon round two waists and stroll home.",
       D: "Ask how to save some breath for the finish.",
-      E: "Learn a stretch for the backs of your legs.",
+      E: "Find a stretch for arms that have held up a ribbon that long.",
       F: "Practice bursting through the ribbon at a sprint.",
       joy: "Run through it backwards and take a bow.",
     },
@@ -163,7 +163,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     text: "Halfway through your first solo your voice breaks. A familiar voice in the front row takes the high note and holds it out for you.",
     lines: {
       A: "Mouth the words for a verse.",
-      B: "Let your friend sing you through to the end.",
+      B: "Trade places and let them sing the rest to you.",
       C: "Meet in the middle for a harmony.",
       D: "Take a breath that will last the length of a verse.",
       E: "Try sliding gently down from their note.",
@@ -185,7 +185,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
   }, {
     text: "You come out of the brambles with an empty basket and a head full of burrs. Your friend sorts them into two piles, the ones you swore at and the ones you didn’t.",
     lines: {
-      A: "Lay your head in their lap for the rest.",
+      A: "Put your head in their lap and let them keep score.",
       B: "Give up on picking and let them wash and comb your hair back home.",
       C: "Pause for a handful each from your friend’s basket.",
       D: "Have them braid your hair tight enough for another thicket.",
@@ -196,7 +196,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
   }, {
     text: "You’re limping by the end of the dance lesson. Kneeling at your feet, your friend finds a nail sticking up inside your shoe.",
     lines: {
-      A: "Kick off the shoe and sit down.",
+      A: "Sit down and let your friend look at the sole of your foot.",
       B: "Let them carry you home with both shoes in one hand.",
       C: "Slip off your shoes and dance barefoot together.",
       D: "Try the step that keeps your weight off that heel.",
@@ -220,17 +220,17 @@ export const HOUSE_11_SCENES: HouseScenes = {
     text: "All morning you’ve been walking in the shade of your tall friend. At noon they look down at your little patch of shadow and say, “My turn.”",
     lines: {
       A: "Cool off in what’s left of their shadow.",
-      B: "Find a tree where your sunburnt friend can sleep through the heat.",
+      B: "Offer your little patch of shadow as a pillow for a long nap.",
       C: "Sit facing each other and fan one another with your hats.",
       D: "Work out a pace you can keep in the heat.",
-      E: "Practice draping a cool wet cloth over burnt shoulders.",
+      E: "See how wide a shadow you can make with your shirt.",
       F: "Challenge them to step on your shadow before you step on theirs.",
       joy: "Climb onto their shoulders and spread your arms.",
     },
   }, {
     text: "The loser owes the winner a back rub. Your friend looks at the way you’re sitting over the board and moves their last piece straight into your jaws.",
     lines: {
-      A: "Take the piece and stretch out on your belly.",
+      A: "Take the piece with a flourish and point to the spot on your back.",
       B: "Confess you’ve barely slept for the pain and let them work till you do.",
       C: "Call it a draw and trade shoulder rubs.",
       D: "Try sitting through another game with your back straight.",
@@ -253,7 +253,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
   }, {
     text: "For years you and your best friend have known where to find each other after a fight. Tonight you’re both at the well with red eyes.",
     lines: {
-      A: "Take a long cool drink.",
+      A: "Bury your face in the bucket till your eyes cool.",
       B: "Let your friend wash your face and hold you till dawn.",
       C: "Sit on the rim with your shoulders touching.",
       D: "See how long you can meet their eyes.",
@@ -267,7 +267,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
       A: "Put your head down on the cover for a minute.",
       B: "Get a promise of silence and go back to bed till supper.",
       C: "Agree to a truce for as long as it takes you both to eat.",
-      D: "Hold their gaze while they tell you what they read.",
+      D: "Hold their gaze till they tell you which thing.",
       E: "Try writing the apology you’d like to hear.",
       F: "Open to a fresh page and read aloud as you write.",
       joy: "Hand them the pen.",
@@ -300,7 +300,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     lines: {
       A: "Sit on the bottom step and ask them to describe the view.",
       B: "Show them your swollen feet and let them carry you home.",
-      C: "Share a cool drink on the steps with your guide.",
+      C: "Share the top step with your friend and trace the day’s walk in the air.",
       D: "Have your friend set an easy pace up to the lookout.",
       E: "Ask how they talk a dizzy guest down from a height.",
       F: "See if you can make yourself heard from one end of town to the other.",
@@ -321,7 +321,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
   }, {
     text: "Your friends have met at the same bend in the river every spring since you were children. This year they bring a chair for you.",
     lines: {
-      A: "Take the chair and enjoy the view.",
+      A: "Take off your shoes and set the chair in the shallows.",
       B: "Let them tuck you in with your feet up till sunset.",
       C: "Make room on your lap for an old friend.",
       D: "Try standing up without using your hands.",
@@ -334,7 +334,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     lines: {
       A: "Lay your tools down and listen to them work.",
       B: "Knock back that you’re spent and leave the last stretch to them.",
-      C: "Tap out the signal for a break on both sides.",
+      C: "Tap back, “Lunch?”",
       D: "Match your swings to the rhythm they can keep for hours.",
       E: "Try tapping out a tune to keep a lonely digger company.",
       F: "Drive a wedge into the first crack you find.",
@@ -355,8 +355,8 @@ export const HOUSE_11_SCENES: HouseScenes = {
   }, {
     text: "Your friends are going sledding and your leg is in a cast. Outside your window they’re lashing runners to an armchair.",
     lines: {
-      A: "Sink back into the cushions.",
-      B: "Let them pull you all the way up and down the hill.",
+      A: "Settle into the cushions and yell, “Let go!”",
+      B: "Let them tow you down the gentlest slope at a walk.",
       C: "Take a passenger on your good knee.",
       D: "Learn to brace for the bumps.",
       E: "Try packing the cushions round a sore spot.",
@@ -368,7 +368,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
     lines: {
       A: "Take a seat where the floorboards hum.",
       B: "Let the beat rock you to sleep.",
-      C: "Rest your hands beside a friend’s on the drumskin.",
+      C: "Sing with a friend, your hand on their back and theirs on yours.",
       D: "Practice keeping time with your feet.",
       E: "Try tapping out a slow heartbeat.",
       F: "Strike a note that rattles the windows.",
@@ -392,7 +392,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
       A: "Go up on deck for a quiet hour.",
       B: "Take the bunk at the far end of the ship and sleep till noon.",
       C: "Make room in your bunk for a friend who likes a lullaby.",
-      D: "See how long you can hold the lowest note.",
+      D: "Keep the song going while they come up for air.",
       E: "Hum the part that sounds most like a mother to her calf.",
       F: "Try the high call that makes the boards jump.",
       joy: "Hang your head over the side so they can see you.",
@@ -400,7 +400,7 @@ export const HOUSE_11_SCENES: HouseScenes = {
   }, {
     text: "You’ve been crying so hard on your friend’s shoulder that a little fish swims out of their collar. Your friend cups both hands under your chin.",
     lines: {
-      A: "Bury your face in the dry shoulder.",
+      A: "Rest your chin in their hands and watch for another fish.",
       B: "Let them hold you till the tide goes out.",
       C: "Giggle together at the tickle of the tail.",
       D: "Learn to breathe between sobs.",

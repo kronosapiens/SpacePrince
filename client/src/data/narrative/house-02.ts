@@ -14,7 +14,7 @@ export const HOUSE_02_SCENES: HouseScenes = {
   }, {
     text: "Before you can spread a blanket for your things, a child at the market asks how much you want for the blanket.",
     lines: {
-      A: "Spend the morning holding up your wares.",
+      A: "Hold up your wares all morning and let the child name the prices.",
       B: "Stitch pockets into the blanket and wear your shop home.",
       C: "Sell it for a hot lunch and a seat by the fire.",
       D: "Wrap the child in it for free.",
@@ -24,12 +24,12 @@ export const HOUSE_02_SCENES: HouseScenes = {
   }, {
     text: "The fish are jumping right into your boat. Your cousin has already thrown back three for being too small.",
     lines: {
-      A: "Leap after one that got away.",
+      A: "Race your cousin to throw the little ones back.",
       B: "Stay up salting fish till your fingers sting.",
       C: "Fry up the fish you meant to dry for winter.",
       D: "Hand your cousin the fattest fish.",
       E: "See if one will jump clear over you.",
-      F: "Set a few aside for bait.",
+      F: "Keep the next little one for bait.",
     },
   }],
   Taurus: [{
@@ -50,12 +50,12 @@ export const HOUSE_02_SCENES: HouseScenes = {
       C: "Melt the lot over a mountain of hot potatoes.",
       D: "Send the butter home with them.",
       E: "Smell the knife.",
-      F: "Put a pat away for the morning.",
+      F: "Save the curl on the knife for tomorrow’s toast.",
     },
   }, {
     text: "You’ve been saving up to buy a bed. The one you like best has a sleeping dog on it, paws running flat out.",
     lines: {
-      A: "Try to lift the dog off.",
+      A: "Lie down beside the dog and run just as hard.",
       B: "Lug the heavy bed home, dog and all.",
       C: "Spend the money on a week of sleeping late by the sea.",
       D: "Buy the dog a cushion of its own.",
@@ -76,7 +76,7 @@ export const HOUSE_02_SCENES: HouseScenes = {
   }, {
     text: "You pay for the crossing by telling the rowers a story. Halfway across they offer you a ride back to hear the other ending.",
     lines: {
-      A: "Shout the ending over the wind.",
+      A: "Take the oars and tell it on the way back.",
       B: "Tell stories all day to earn a month of crossings.",
       C: "Ask for a hot meal in place of the ride back.",
       D: "Pay your fare and tell it anyway.",
@@ -88,7 +88,7 @@ export const HOUSE_02_SCENES: HouseScenes = {
     lines: {
       A: "Dig through all the baskets looking for KISS.",
       B: "Stay up carving stamps for every verb you can think of.",
-      C: "Fill a bowl with hot broth and eat your way through tomorrow’s words.",
+      C: "Dip MARRY in your soup and eat it before they see it.",
       D: "Slip a free YES into their bag.",
       E: "Meet their eyes over the gap.",
       F: "Keep an extra LOVE under the counter.",
@@ -118,11 +118,11 @@ export const HOUSE_02_SCENES: HouseScenes = {
     text: "When your sister moved away she left you her strawberry patch. Today her children arrive with red mouths to ask if you’ve picked any yet.",
     lines: {
       A: "Chase them down the rows.",
-      B: "Dig a new bed for all the runners.",
+      B: "Dig the children a patch of their own beside yours.",
       C: "Eat the berries you meant to put up for winter.",
       D: "Give the children the baskets you meant to sell.",
       E: "Stick out your tongue to show them.",
-      F: "Pin a runner down to start a new plant.",
+      F: "Mark the spot where they missed a whole ripe bunch.",
     },
   }],
   Leo: [{
@@ -143,7 +143,7 @@ export const HOUSE_02_SCENES: HouseScenes = {
       C: "Sell the prize for a long holiday at the shore.",
       D: "Give the white horse to the runner who came last.",
       E: "Ask your pony where you’re to put a horse.",
-      F: "Ride the winner and give the pony a rest.",
+      F: "Give your pony the apple and save the white horse for race day.",
     },
   }, {
     text: "Everyone wants a portrait in the blue that made you famous. There’s a pinch of powder left in the jar and a line out the door.",
@@ -170,11 +170,11 @@ export const HOUSE_02_SCENES: HouseScenes = {
     text: "Your friend has sewn a pocket in your apron for every knife in your kitchen. Even the little one you lost years ago has a place.",
     lines: {
       A: "Pull the stove out from the wall to look for it.",
-      B: "Stay at the grindstone till even the dullest blade can split a hair.",
+      B: "Spend the evening copying every pocket onto your other apron.",
       C: "Spend the money for a new knife on a feast cooked by someone else.",
       D: "Buy your friend a pair of scissors as sharp as your knives.",
       E: "Put a finger in the empty pocket.",
-      F: "Slip a spare blade into the empty pocket.",
+      F: "Tuck a clove of garlic in the little pocket for supper.",
     },
   }, {
     text: "You mark the level of oil in your lamp each night to see how much you’ll need this winter. The longer you read to your child, the closer they sit.",
@@ -184,7 +184,7 @@ export const HOUSE_02_SCENES: HouseScenes = {
       C: "Turn up the wick and bask in a week’s light with your child on your knee.",
       D: "Give your child the lamp you bought for your own bedside.",
       E: "Let the flame go out and see how much they know by heart.",
-      F: "Trim the wick to make the oil last.",
+      F: "Blow out the lamp as soon as their head rests on your shoulder.",
     },
   }],
   Libra: [{
@@ -203,8 +203,8 @@ export const HOUSE_02_SCENES: HouseScenes = {
       A: "Paddle him home against the wind.",
       B: "Hollow out a second canoe with your own hands.",
       C: "Sell him your half and take a long, lazy trip.",
-      D: "Buy his children a pair of paddles.",
-      E: "Ask who gets the cloudy days.",
+      D: "Buy him a broad hat for all that sun.",
+      E: "Ask who gets the rainbow.",
       F: "Claim half the summer in one stretch.",
     },
   }, {
@@ -214,8 +214,8 @@ export const HOUSE_02_SCENES: HouseScenes = {
       B: "Stay up stitching two snug vests from the great wide coat.",
       C: "Take your coat money next door for a steaming pot of tea and a hot pie.",
       D: "Pay for the whole coat and button your twin into it.",
-      E: "Ask the tailor for a mirror.",
-      F: "Claim it for the cold early walk to work.",
+      E: "Squeeze their hand once for yes.",
+      F: "Ask for the mornings and offer them the nights.",
     },
   }],
   Scorpio: [{
@@ -236,12 +236,12 @@ export const HOUSE_02_SCENES: HouseScenes = {
       C: "Spend a purse full of wishes on a soft bed far from home.",
       D: "Drop your own ring beside it.",
       E: "Turn it over to read the inscription.",
-      F: "Tuck the ring away in case you need to sell it.",
+      F: "Slip it onto the same finger as yours.",
     },
   }, {
     text: "You were the only one your aunt ever told where to dig for truffles. This morning her dog leads you there and sits down on the spot.",
     lines: {
-      A: "Try to push the dog aside.",
+      A: "Dig between the dog’s front paws.",
       B: "Search the woods till dark for more trees like this.",
       C: "Shave the whole haul over a plate of eggs.",
       D: "Leave the dog your lunch.",
@@ -262,7 +262,7 @@ export const HOUSE_02_SCENES: HouseScenes = {
   }, {
     text: "Your pumpkin vine has gone over the wall, down the lane and into the schoolyard. Three children are knocking on the biggest pumpkin to see if anyone’s home.",
     lines: {
-      A: "Climb up the pumpkin to knock on the roof.",
+      A: "Climb up to see if there’s smoke coming out of the stem.",
       B: "Hollow out a snug little shed and put in shelves for winter stores.",
       C: "Bake a winter’s worth of pumpkin into one splendid pie and eat till you doze off.",
       D: "Give the children the pumpkin for a clubhouse.",
@@ -293,7 +293,7 @@ export const HOUSE_02_SCENES: HouseScenes = {
   }, {
     text: "You’ve put away a bottle of wine each year since your daughter was born. Home from her first voyage, she goes looking for the year she learned to swim.",
     lines: {
-      A: "Hurry down to the cellar to beat her to the bottle.",
+      A: "Carry up an armful of years and let her pick.",
       B: "Dig a deeper cellar with room for a lifetime of voyages.",
       C: "Spend a long evening drinking your way through her first few summers.",
       D: "Give her the year she was born to take back to sea.",
@@ -308,7 +308,7 @@ export const HOUSE_02_SCENES: HouseScenes = {
       C: "Take a week off on the money you’ve set aside for repairs.",
       D: "Pay a mason to carve a little pool at the top.",
       E: "Bow to the first customer of the day.",
-      F: "Lay a spare board over the deepest hollow.",
+      F: "Start wearing a new path up the dry edges.",
     },
   }],
   Aquarius: [{
@@ -324,7 +324,7 @@ export const HOUSE_02_SCENES: HouseScenes = {
   }, {
     text: "You’ve earned enough hours at the market to buy a warm coat. A stall you’ve never seen before is selling afternoons from your childhood.",
     lines: {
-      A: "Work another hour while you try to pick a day.",
+      A: "Stand there till your feet go numb trying to pick a day.",
       B: "Take the night shift too and earn enough for a whole winter wardrobe.",
       C: "Spend your coat money on a long nap in your mother’s lap.",
       D: "Buy your brother the day he learned to fly.",
@@ -337,7 +337,7 @@ export const HOUSE_02_SCENES: HouseScenes = {
       A: "Climb to the crown for a better look.",
       B: "Spend the day letting out every seam to fit you again.",
       C: "Trade the suit for a night in the honeymoon room.",
-      D: "Hang up your silk scarf beside it.",
+      D: "Pin your best brooch to the lapel for the next wedding.",
       E: "Check the pockets for confetti.",
       F: "Keep the jacket for chilly evenings.",
     },
@@ -366,7 +366,7 @@ export const HOUSE_02_SCENES: HouseScenes = {
     text: "You’re trying to sell the oranges you brought back from home. A stranger buries their face in the basket and says the name of your street.",
     lines: {
       A: "Hoist the basket onto your head and walk them home.",
-      B: "Work till dark packing the best fruit to sell door to door in their neighborhood.",
+      B: "Stay up making marmalade and put your street on every jar.",
       C: "Squeeze a day’s earnings into a pitcher and drink it down in the shade.",
       D: "Fill their arms with oranges.",
       E: "Say your house number.",

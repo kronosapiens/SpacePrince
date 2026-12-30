@@ -14,7 +14,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
   }, {
     text: "On your first day as captain your little brother reaches past you for the tiller. “I can get us home by supper.”",
     lines: {
-      A: "Take the long way and brace his arm through the rough stretch.",
+      A: "Stand watch at his elbow till he gets you home, however late.",
       B: "Order him to peel the potatoes.",
       C: "Make room for his hand under yours.",
       D: "Keep the boat on course with the heel of one hand.",
@@ -24,7 +24,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
   }, {
     text: "Before you can finish asking who’ll help you teach the children to wrestle, your father has you flat on your back. “What now?”",
     lines: {
-      A: "Make him hold you down while you work an inch at a time.",
+      A: "Make him hold you down while you try every suggestion the children shout.",
       B: "Flip him over your head.",
       C: "Kiss the tip of his nose.",
       D: "Arch your back and take his weight on your shoulders.",
@@ -60,7 +60,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
       C: "Tuck in a cold foot.",
       D: "Lie across the foot of the bed to test the seams.",
       E: "Sit with each guest to fit a pillow to their neck.",
-      F: "Get the crowd to beat the lumps out of a bale of wool.",
+      F: "Take on the whole sleepy crowd in a pillow fight.",
     },
   }],
   Gemini: [{
@@ -91,7 +91,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
       C: "Ask what would make them smile.",
       D: "Stand still and wait for the child to speak first.",
       E: "Gently talk the child through every turn of the key.",
-      F: "Coach them till their orders carry over the crowd.",
+      F: "Break out and show the child how to lock you in properly.",
     },
   }],
   Cancer: [{
@@ -108,7 +108,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
     text: "You’ve pinned the veil on every bride in the family. Your daughter sits down in front of the mirror and asks, “How long can you make this take?”",
     lines: {
       A: "Stand behind her and hold the veil up as long as she likes.",
-      B: "Call out, “We’re ready!”",
+      B: "Tell the guests to start dancing without you.",
       C: "Put the pins back in the box.",
       D: "Set a single pin to hold through a whole night of dancing.",
       E: "Undo her hair and work out a looser braid together.",
@@ -122,7 +122,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
       C: "Fold your scarf into a little platform for his heels.",
       D: "Set your back against the other post and draw yourself up.",
       E: "Kneel with him and rub wax into the faintest marks.",
-      F: "Put your hand over his and cut his line deep into the oak.",
+      F: "Pass the knife back and forth till there’s a crown above his mark.",
     },
   }],
   Leo: [{
@@ -138,7 +138,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
   }, {
     text: "They’ve asked you to choose who’ll play you in the story of your life. Up on stage your first love is doing your walk.",
     lines: {
-      A: "Match them stride for stride through every year of your life.",
+      A: "Show them, step by step, how you used to practice that walk for them.",
       B: "Give them the part of your first love.",
       C: "Blow them a kiss.",
       D: "Keep a straight face all the way through your awkward years.",
@@ -153,7 +153,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
       C: "Kiss the hand that caught you.",
       D: "Stand aside and hold the curtain high.",
       E: "Rehearse the catch together until the landing feels soft.",
-      F: "Rattle the rafters together with a dozen stomping bows.",
+      F: "Trade falls and catches all the way across the stage.",
     },
   }],
   Virgo: [{
@@ -179,7 +179,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
   }, {
     text: "Everyone brings you jars they can’t open. A neighbor brings one with a tiny spoon tied to it and something tapping on the glass.",
     lines: {
-      A: "Take the first long turn with the lid and pass it back.",
+      A: "Take turns twisting the lid till something twists back.",
       B: "Crack the lid with the heel of your hand.",
       C: "Tap back with the spoon.",
       D: "Set the jar between your knees and keep a steady grip.",
@@ -210,7 +210,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
   }, {
     text: "You’re famous for bringing old enemies together over dinner. The only seat left at your table is next to your ex.",
     lines: {
-      A: "Prop each other up through every toast to friendship.",
+      A: "Share a single glass through every toast to friendship.",
       B: "Ask who arranged the seating.",
       C: "Pass the salt before they ask.",
       D: "Sit through the whole meal without turning your head.",
@@ -232,11 +232,11 @@ export const HOUSE_10_SCENES: HouseScenes = {
     text: "You’re the best diver in the family. The cousin who pushed you in as a child has just lost a ring over the side.",
     lines: {
       A: "Dive again and again with them till you find it.",
-      B: "Slice through the water with a sharp kick.",
+      B: "Stand at the edge and demand a push.",
       C: "Tell them the story of your first swim.",
       D: "Hold your breath all the way to the bottom.",
       E: "Spend the morning teaching them to float.",
-      F: "Drive down together and wrench the ring from the rocks.",
+      F: "Grab them by the belt and take them in with you.",
     },
   }, {
     text: "No one can hide a thing from you at cards. Across the table the person who taught you has begun to cry, and everyone is waiting for you to call their bluff.",
@@ -245,7 +245,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
       B: "Call the bluff.",
       C: "Slide them a handkerchief under the table.",
       D: "Hold their gaze without blinking.",
-      E: "Spend the night teaching them to lose with a smile.",
+      E: "Fold and let them talk you through your mistakes on the long walk home.",
       F: "Clear the table together with one sweep of your arms.",
     },
   }],
@@ -264,7 +264,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
     lines: {
       A: "Shoulder the roll and hike the length of the coast with them.",
       B: "Draw a great whirlpool at the edge of the world.",
-      C: "Draw a safe little harbor in the hem.",
+      C: "Draw a little boat with your pupil’s name on it.",
       D: "Reinforce the seam with a double row of stitches.",
       E: "Sit up with them stitching a way home from every island.",
       F: "Arm yourselves with red chalk and fill the sea with monsters.",
@@ -298,7 +298,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
       C: "Set out lunch on the landing.",
       D: "Climb down their side and come back up without stopping.",
       E: "Get down on your knees together to smooth the join.",
-      F: "Swing your hammers in turn till the two stairways meet.",
+      F: "Chisel your names side by side into the summit.",
     },
   }, {
     text: "For forty winters you’ve kept the pond smooth for the skaters. An early riser is carving a trail of wobbly hearts straight toward you.",
@@ -307,7 +307,7 @@ export const HOUSE_10_SCENES: HouseScenes = {
       B: "Skate an arrow through the lot.",
       C: "Leave the smallest heart untouched.",
       D: "Make your usual slow circuit with the scraper.",
-      E: "Show them how to fill the grooves before the others come.",
+      E: "Kneel beside them and help fill in just the wobbles.",
       F: "Take both their hands and spin a deep circle round you both.",
     },
   }],
@@ -334,8 +334,8 @@ export const HOUSE_10_SCENES: HouseScenes = {
   }, {
     text: "You talked the whole street into pulling down the garden fences. A cow puts her head through your kitchen window and licks the jam off your toast.",
     lines: {
-      A: "Take a neighbor along to walk her back across town.",
-      B: "Put up a sign offering free milk.",
+      A: "Walk her back along her hoofprints with a neighbor.",
+      B: "Call down the street, “Whose cow owes me breakfast?”",
       C: "Turn the toast over for her.",
       D: "Brace your shutters with a length of old fence.",
       E: "Help a neighbor coax her out of the garden, rose by rose.",
@@ -359,16 +359,16 @@ export const HOUSE_10_SCENES: HouseScenes = {
       B: "Pull them in.",
       C: "Give the hand a little squeeze under the waves.",
       D: "Stay under till the curtain falls.",
-      E: "Coach them through the slow work of bringing you back to life.",
+      E: "Slip under the silk together and show them how to breathe down there.",
       F: "Haul them up and whip the silk into a storm together.",
     },
   }, {
     text: "They send for you every year to play the flute and melt the snow. At your feet a child is buttoning a coat on a snowman.",
     lines: {
       A: "Help the child roll him uphill to the snow in the high passes.",
-      B: "Play one high note straight at his heart.",
+      B: "Send the snow sliding off every roof with one shrill note.",
       C: "Turn your back and play to the seeds.",
-      D: "Play the tune from memory without a pause.",
+      D: "Hold your breath till the child does up the last button.",
       E: "Kneel in the slush and help the child hum a soft goodbye.",
       F: "Teach the child to blow a blast that brings the river roaring back.",
     },

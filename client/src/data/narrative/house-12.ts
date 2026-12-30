@@ -18,7 +18,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
       A: "Run to tell the neighbors to stop looking.",
       B: "Spend the whole night in the branches if it takes that.",
       C: "Face the whole street and say it was your idea.",
-      D: "Climb halfway up to practice asking for a little space.",
+      D: "Climb one branch and teach the child a whistle for “Come back.”",
       E: "Walk on.",
       F: "Leave your picnic in the fork of the tree.",
       joy: "Ask the tree if it minds you sitting in its shade.",
@@ -49,7 +49,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
   }, {
     text: "You find your donkey at her mate’s grave again, still carrying the load you packed at sunrise. She’s worn a neat path all the way around him.",
     lines: {
-      A: "Try to lead her back to the road.",
+      A: "Unstrap the load and set it down beside him.",
       B: "Pitch your tent beside the grave for the winter.",
       C: "Take the whole load to market on your own back.",
       D: "Walk a few turns with her till she can settle into a gentler pace.",
@@ -60,7 +60,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
   }, {
     text: "You’ve gone to live alone in the woods. On the third morning you hear your lover panting up the path, dragging your bed.",
     lines: {
-      A: "Run down and take the heavy end.",
+      A: "Take the heavy end and turn the bed downhill.",
       B: "Set off for a place they can’t drag a bed to.",
       C: "Settle them on the mattress and haul them the rest of the way.",
       D: "Work the knots out of one calf and show them how to do the other.",
@@ -84,11 +84,11 @@ export const HOUSE_12_SCENES: HouseScenes = {
     text: "Through a crack in your cell wall a stranger has been describing the sea, right down to the taste. Tonight they ask, “Have I got it right?”",
     lines: {
       A: "Try to shout above an imaginary gale.",
-      B: "Spend your sentence learning every sound the sea makes.",
+      B: "Spend your sentence drawing their sea on your side of the wall.",
       C: "Rock them to sleep with the sound of surf and keep it up till morning.",
       D: "Hiss through your teeth till they can make their own waves.",
       E: "Tell them about the first mouthful you swallowed.",
-      F: "Work your picture of the coast through the crack and let them keep it.",
+      F: "Trade your supper for a pinch of salt and pass it through.",
       joy: "Put your ear to the wall like a shell.",
     },
   }, {
@@ -128,10 +128,10 @@ export const HOUSE_12_SCENES: HouseScenes = {
   }, {
     text: "At low tide you can walk to the empty house where your mother grew up. The water’s at your ankles when you see her spreading a cloth for tea.",
     lines: {
-      A: "Wade back to fetch her.",
+      A: "Race the tide to the table.",
       B: "Stay for high tide in the little room upstairs.",
       C: "Carry her over the rising water all the way to shore.",
-      D: "Wade back to teach her how to feel for firm sand.",
+      D: "Wade across and practice saying goodbye with her over tea.",
       E: "Call from the shore.",
       F: "Hire a boat to bring her home.",
       joy: "Hold down the corner that keeps blowing up.",
@@ -163,7 +163,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     text: "Every child in town can do the old lion’s roar. Deep in the woods you hear him trying to clear his throat.",
     lines: {
       A: "Scramble up a tree for a look.",
-      B: "Go deep into the woods to grow a roar of your own.",
+      B: "Stay in the woods till you can give the children a new roar to learn.",
       C: "Roar for him all night so he can save his voice.",
       D: "Hum low and long till he finds a note that doesn’t hurt.",
       E: "Listen for the roar.",
@@ -185,7 +185,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
   }, {
     text: "The music starts at your wedding and your father is still hiding behind the cake he made. He’s trying to put a petal back on a sugar rose.",
     lines: {
-      A: "Crawl under the table for the crumbs.",
+      A: "Crouch beside him and ask him to hide you too.",
       B: "Miss every dance to stand guard over the cake.",
       C: "Send him out to dance while you remake every flower.",
       D: "Steady his hand till he learns how little to press.",
@@ -197,8 +197,8 @@ export const HOUSE_12_SCENES: HouseScenes = {
     text: "You leave a pear outside the room where your friend is learning to eat with the other hand. Out comes the peel in one long curl.",
     lines: {
       A: "Run to the orchard for a harder one.",
-      B: "Pick the whole orchard with your other hand.",
-      C: "Take on their share of the picking so they can rest that hand.",
+      B: "Peel pears with your other hand till you can send a curl back.",
+      C: "Spend the night stewing pears they can eat with a spoon.",
       D: "Rub their palm till they can feel where to press when it cramps.",
       E: "Hold the curl up to the light.",
       F: "Send in the little silver knife that fits in your palm.",
@@ -220,7 +220,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     text: "You and your love have agreed to spend a month apart. By noon you’ve bumped into each other three times in the woods.",
     lines: {
       A: "Climb a tree to check which way they’re going.",
-      B: "Strike out alone for the far edge of the forest.",
+      B: "Walk this very path every day for a month.",
       C: "Give them the valley and spend your month up in the snow.",
       D: "Walk a mile with them and work out a way to say goodbye that hurts less.",
       E: "Say good afternoon.",
@@ -230,8 +230,8 @@ export const HOUSE_12_SCENES: HouseScenes = {
   }, {
     text: "Nobody on your bank of the river speaks to anyone on the other. A little girl crosses the bridge to ask you which house is her grandmother’s.",
     lines: {
-      A: "Run back and ask who’s expecting a visitor.",
-      B: "Cross over and make a life for yourself on the other bank.",
+      A: "Run up your bank calling, “Whose granddaughter is this?”",
+      B: "Walk her to her grandmother’s and back every week for years.",
       C: "Knock on every door in town while she rests on the bridge.",
       D: "Risk a few stares to teach her the greeting on your side.",
       E: "Ask what her grandmother’s name is.",
@@ -254,7 +254,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     text: "You have a berth for the winter voyage and your secret love has a spot on deck. In the crush at the gangplank their hand finds yours inside your pocket.",
     lines: {
       A: "Fight your way to the rail for a little air.",
-      B: "Stay behind alone and wait out the winter.",
+      B: "Spend the whole crossing on deck sharing that pocket.",
       C: "Give them your berth and spend the winter voyage on deck.",
       D: "Rehearse a casual greeting till they can say it easily.",
       E: "Keep your hand where it is.",
@@ -265,7 +265,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     text: "You sneak out to the well to fish for the ring you flung in last night. There’s your wife with a line of her own.",
     lines: {
       A: "Cast your line across hers.",
-      B: "Lower yourself into the dark and search every inch of the bottom.",
+      B: "Have her hold the rope as you climb down into the well.",
       C: "Send her home to sleep and haul up the water bucket by bucket.",
       D: "Unsnarl her line and teach her how to ease out the kinks.",
       E: "Ask what’s biting.",
@@ -287,12 +287,12 @@ export const HOUSE_12_SCENES: HouseScenes = {
   }, {
     text: "You’ve reached the end of the world with a dozen other travelers. Just below the edge your guide is sitting on a ledge with both hands over his eyes.",
     lines: {
-      A: "Scramble down to see what he sees.",
+      A: "Scramble down and take one look between your fingers.",
       B: "Stay on the ledge long after the others have gone home.",
       C: "Lead the others all the way back without him.",
       D: "Climb down and teach him how to breathe through the fear.",
       E: "Look out instead of down.",
-      F: "Give him your fare for a ride home.",
+      F: "Leave him your blanket and the food you packed for the way back.",
       joy: "Dangle your feet where he can see them.",
     },
   }, {
@@ -321,7 +321,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
   }, {
     text: "Each winter your grandfather cuts one more step down the cliff from his hut. Halfway up the climb you find him carving a seat.",
     lines: {
-      A: "Carry the chips to the edge.",
+      A: "Chip out a place for your feet just below his seat.",
       B: "Start at the foot of the cliff and cut your way up to meet him.",
       C: "Take the chisel and carve him a bench with a back and arms.",
       D: "Climb a stretch twice to show him where he can rest his weight.",
@@ -332,7 +332,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
   }, {
     text: "After thirty years in the same bed your lover wants a room of their own. By bedtime they’ve moved one pillow.",
     lines: {
-      A: "Haul your half of the bedclothes down the hall.",
+      A: "Carry the other pillow down the hall and set it beside the first.",
       B: "Pack up and try living on your own for a year.",
       C: "Give them this room and spend the night making yourself a bed.",
       D: "Talk late into the night about what helps you sleep alone.",
@@ -356,9 +356,9 @@ export const HOUSE_12_SCENES: HouseScenes = {
     text: "The children have built a town of snow with rules against grownups. You find the oldest child outside the gate blowing out birthday candles.",
     lines: {
       A: "Dig out a seat beside them.",
-      B: "Stay outside till the last wall melts.",
+      B: "Spend the winter tunneling under the wall.",
       C: "Build them a whole new town by hand.",
-      D: "Help them practice welcoming other outcasts.",
+      D: "Kneel in the snow and help them write a law for birthdays.",
       E: "Read the rules.",
       F: "Trade your sled for a pass to let them in.",
       joy: "Ask how old you have to be to sit out here.",
@@ -367,7 +367,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     text: "Your neighbor moved into a cave to get away from people. When you come to visit you find a line of people waiting to ask him how he did it.",
     lines: {
       A: "Go down the line asking everyone to whisper.",
-      B: "Take up residence in the next cave.",
+      B: "Set off up the mountain to find a cave nobody knows about.",
       C: "Sit at the entrance and answer every question for him.",
       D: "Stay to teach him how to turn people away kindly.",
       E: "Join the line.",
@@ -390,7 +390,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     text: "Your friend’s shadow slips out from under the door of the room where they’ve been crying. It lays its head in your lap.",
     lines: {
       A: "Sit still till your legs go numb.",
-      B: "Keep the shadow company till the long night ends.",
+      B: "Stay up all night telling the shadow things you’ve told no one.",
       C: "Trade shadows and spend the night crying in their place.",
       D: "Rock it till it learns the motion to take back inside.",
       E: "Let it lie.",
@@ -401,7 +401,7 @@ export const HOUSE_12_SCENES: HouseScenes = {
     text: "In the fog you find the little island where your grandmother goes when she’s tired of remembering. She asks if you know the way back.",
     lines: {
       A: "Row a circle looking for the shore.",
-      B: "Pull your boat up beside hers and wait out the season.",
+      B: "Haul your boat above the tide and spend the winter forgetting with her.",
       C: "Row her home against the current without stopping.",
       D: "Row out to teach her which way the waves run.",
       E: "Tell her your name.",

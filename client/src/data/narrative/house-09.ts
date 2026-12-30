@@ -17,7 +17,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     lines: {
       A: "Meet them halfway down the gangplank and split a peach.",
       B: "Eat your fill and lick the juice off your wrists.",
-      C: "Set your seasick shipmate down on solid ground with a peach.",
+      C: "Lift the basket off their arm and kiss the dent the handle left.",
       D: "See if you can hold a kiss as long as one of their sentences.",
       E: "Try asking for a little time without letting go of their hand.",
       F: "Call back, “How many people did you write to?”",
@@ -26,9 +26,9 @@ export const HOUSE_09_SCENES: HouseScenes = {
   }, {
     text: "The first person to greet you on this shore is a child with a stick. “Draw your world before the tide comes in.”",
     lines: {
-      A: "Trade sticks and sit back to admire each other’s work.",
+      A: "Sit side by side and draw a bridge between your worlds.",
       B: "Stretch out in the warm sand to make a continent.",
-      C: "Give the sleepy child a soft lap for a pillow.",
+      C: "Draw your old bed in the sand and tuck the child in.",
       D: "Try to finish a whole coastline in one breath.",
       E: "Show the child a safe harbor for a little boat.",
       F: "Carve a channel to let the sea in early.",
@@ -62,9 +62,9 @@ export const HOUSE_09_SCENES: HouseScenes = {
     lines: {
       A: "Pour tea for two and sit on the floor together.",
       B: "Fill your cup to the brim and settle in for a long drink.",
-      C: "Slide a cushion under your weary teacher and offer to clean the wheel.",
+      C: "Bring your teacher tea right where they sit.",
       D: "Hold your thumbs steady through one more turn of the wheel.",
-      E: "Learn to mend a hairline crack before it spreads.",
+      E: "Ask how to mend a cup without the mend showing through.",
       F: "Sit on one of your teacher’s cups.",
       joy: "Ask for a saucer big enough to dance on.",
     },
@@ -119,7 +119,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     lines: {
       A: "Lie cheek to cheek and take turns making it morning.",
       B: "Ask her to put you back to sleep with a story about home.",
-      C: "Tuck your bleary little stargazer in for the rest of the night.",
+      C: "Tuck her in with both thumbs under the blanket.",
       D: "Try holding your own thumb steady as home slips across the sky.",
       E: "Show her where your shadow falls when you hold your thumb up to a lamp.",
       F: "Make a wolf with your hands big enough to swallow home.",
@@ -151,9 +151,9 @@ export const HOUSE_09_SCENES: HouseScenes = {
   }, {
     text: "On this world the sun comes up to a fanfare. You’ve traveled all night to hear it, and someone’s just put a horn in your hands.",
     lines: {
-      A: "Warm your hands with a player by the fire.",
+      A: "Sit back to back with another player and listen for your cue.",
       B: "Curl up inside the biggest horn and sleep.",
-      C: "Let the player nodding off lean on your shoulder.",
+      C: "Give the sleepiest player your lap and listen for two.",
       D: "See how long you can keep a single note going.",
       E: "Find the note that softens a shrill chord.",
       F: "Try the blast that wakes the soundest sleepers.",
@@ -162,7 +162,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
   }, {
     text: "You’ve come to study with the greatest actor alive. On your first morning she lies down on the floor and asks you to make her believe you’re a tree.",
     lines: {
-      A: "Lie beside her in a patch of sun.",
+      A: "Lie beside her and tangle your roots with hers.",
       B: "Spend the morning asleep as a seed.",
       C: "Spread a cool canopy over your weary teacher.",
       D: "Balance on one root while she counts to a hundred.",
@@ -187,7 +187,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     lines: {
       A: "Sit in the shade and compare notes over lunch.",
       B: "Rinse your mouth with a long drink of cold water.",
-      C: "Lead a lost traveler back to camp for the night.",
+      C: "Give your guide a long drink and see if they can still find home.",
       D: "Learn to ration a mouthful of water over a mile.",
       E: "Practice wrapping a blister where the salt gets in.",
       F: "Strike the crust to hear where it’s hollow.",
@@ -221,7 +221,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     lines: {
       A: "Meet at the narrow spot and touch toes in the cool stream.",
       B: "Sit on a rock and let the current knead your calves.",
-      C: "Offer your arm and a soft seat to the bride limping off the grass.",
+      C: "Wade over and offer your partner a ride across on your back.",
       D: "Keep pace with your partner over the uneven stones.",
       E: "Guide your partner around a slippery patch with a little bow.",
       F: "Dance straight into the stream and kick up a spray.",
@@ -230,7 +230,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
   }, {
     text: "You arrive in a city where a public argument ends when the speakers can make each other laugh. Two old friends have been at it since dawn.",
     lines: {
-      A: "Pass them a pot of tea.",
+      A: "Hand them each a cup of water and wait for the first mouthful.",
       B: "Put your feet up and enjoy the show.",
       C: "Lend the hoarser speaker your voice for a while.",
       D: "Try keeping a straight face through both speeches.",
@@ -254,7 +254,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
     text: "At the shrine where people come to forgive their enemies, you hang up your coat. You know the one beside it by the crooked stitches you put in the sleeve.",
     lines: {
       A: "Take two cups of tea inside and sit down beside the owner.",
-      B: "Slip into a quiet corner and let the familiar prayers wash over you.",
+      B: "Rest your cheek against the sleeve for a while.",
       C: "Spread both coats over the figure asleep on the cold floor.",
       D: "Stay on your knees through the whole prayer with your eyes shut.",
       E: "Practice an apology that ends before the word “but.”",
@@ -264,8 +264,8 @@ export const HOUSE_09_SCENES: HouseScenes = {
   }, {
     text: "Across the desert you find the one person who knows why your mutual friend never came home. They set out food for three.",
     lines: {
-      A: "Split a warm loaf between you.",
-      B: "Eat a full meal before you ask.",
+      A: "Break the bread in three and pass your host a piece.",
+      B: "Take your second helping from the third plate.",
       C: "Serve your host first and let them rest their feet.",
       D: "Try sitting with the silence until the lamps burn low.",
       E: "Find a way to ask that leaves room for tears.",
@@ -302,7 +302,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
       B: "Have your fill of the fruit while it’s still within reach.",
       C: "Take the spade from the one rubbing a sore back and send them in for a bath.",
       D: "Find a grip that lets you carry your end of the tree for miles.",
-      E: "Ask how to keep the fine roots alive all the way home.",
+      E: "Ask how to take just one branch home and make it grow.",
       F: "Plant a spade in front of the next tree and say, “I meant for lunch.”",
       joy: "Pick out a branch for your swing.",
     },
@@ -323,9 +323,9 @@ export const HOUSE_09_SCENES: HouseScenes = {
     lines: {
       A: "Take a break on either side of the table and split a hot roll.",
       B: "Look for your own place and help yourself to supper.",
-      C: "Tie on her apron and send your aunt to bed to rest her swollen feet.",
+      C: "Sit your aunt down at her own place and serve her first.",
       D: "See how far you can carry a stack of bowls balanced on your head.",
-      E: "Work out how to seat two old rivals just far enough apart.",
+      E: "Ask your aunt which two would be glad to share a plate.",
       F: "Ask how many of them are still alive.",
       joy: "Turn your hat upside down and set one more place.",
     },
@@ -333,8 +333,8 @@ export const HOUSE_09_SCENES: HouseScenes = {
     text: "You’ve spent half your life studying a book that ends in the middle of a sentence. Here in its author’s garden a child recites the next few words.",
     lines: {
       A: "Share an apple and a good laugh with the child.",
-      B: "Sleep under the tree with the book on your chest.",
-      C: "Rest the sleepy child’s head on your lap and read on.",
+      B: "Lie back in the grass and let the new words sink in.",
+      C: "Settle the child in your lap and read from the beginning.",
       D: "Commit the whole passage to memory.",
       E: "Try explaining the hardest line to a younger reader.",
       F: "Argue for an ending of your own.",
@@ -369,7 +369,7 @@ export const HOUSE_09_SCENES: HouseScenes = {
       A: "Settle together on a bench and take the first page slowly.",
       B: "Find a long book willing to read you to sleep.",
       C: "Find the old man a soft chair and read to him for a change.",
-      D: "See how many pages you can carry in your head on the walk back.",
+      D: "Learn him by heart before you get to the end of the street.",
       E: "Practice prompting the old man without losing the rhythm of his story.",
       F: "Ask to skip to the part where someone dies.",
       joy: "Offer him a chapter of your own.",
@@ -403,8 +403,8 @@ export const HOUSE_09_SCENES: HouseScenes = {
       A: "Sit down for lunch together just outside the garden gate.",
       B: "Slip off your shoes and lie in the grass you can almost feel.",
       C: "Lead your stumbling guide into the shade of your tent for the hot hours.",
-      D: "Follow the winding paths without setting foot in a flower bed.",
-      E: "See if a question about the roses will bring your guide back to you.",
+      D: "Match your guide step for step all the way through the garden.",
+      E: "Ask where to pour a little water from your flask.",
       F: "Throw the gate open and call in a herd of imaginary goats.",
       joy: "Cup a rose in your hands and breathe in.",
     },

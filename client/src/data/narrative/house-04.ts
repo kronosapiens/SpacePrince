@@ -16,7 +16,7 @@ export const HOUSE_04_SCENES: HouseScenes = {
     lines: {
       A: "Leave her the bed for the night.",
       B: "Build a kennel big enough for seven before dark.",
-      C: "Put a pillow on the floor and lie down beside her.",
+      C: "Curl up at the foot of your bed and count noses till you doze off.",
       D: "Nap with a puppy under your chin.",
       E: "Dig a den under the porch with her.",
       F: "Let her sleep and pick out a puppy to keep.",
@@ -50,7 +50,7 @@ export const HOUSE_04_SCENES: HouseScenes = {
       C: "Hang your hammock within reach of the figs and settle in.",
       D: "Lie down alongside her and ask if there’s room.",
       E: "Haul a bench out together and set it facing the house.",
-      F: "Feed her a ripe fig and mark out a spot of your own.",
+      F: "Give her a ripe fig and take a cutting for the front yard.",
     },
   }, {
     text: "The bed in your new room is so soft you sink out of sight. A voice from deep in the feathers asks if you could scoot over.",
@@ -58,7 +58,7 @@ export const HOUSE_04_SCENES: HouseScenes = {
       A: "Let yourself sink to the bottom.",
       B: "Claw your way out and string up a hammock instead.",
       C: "Roll a ridge of feathers under your back and settle in.",
-      D: "Make a hollow just big enough for two.",
+      D: "Scoot over till your backs just touch.",
       E: "Burrow in opposite directions till you each have a nest.",
       F: "Fluff their pillow and claim the firm edge.",
     },
@@ -81,14 +81,14 @@ export const HOUSE_04_SCENES: HouseScenes = {
       C: "Take a cool drink and try out a name you like better.",
       D: "Call down your aunt’s name and listen cheek to cheek.",
       E: "Shout down the whole family tree together, one branch at a time.",
-      F: "Draw your aunt a drink and learn her nickname.",
+      F: "Draw her a drink and ask what she used to call him.",
     },
   }, {
     text: "When your parents split up, they promise you a room in each house. From your new window you can see yourself unpacking across the street.",
     lines: {
       A: "Pull the curtains and sleep the whole day away.",
       B: "Carry everything you own across the street and move in with yourself.",
-      C: "Put your pillow in the window seat and watch yourself work.",
+      C: "Put your pillow on the sill and wait for yourself to wave first.",
       D: "Wave yourself over for a nap.",
       E: "Mirror each other as you heave your beds up to the windows.",
       F: "Blow yourself a kiss and copy the way you hang the curtains.",
@@ -109,7 +109,7 @@ export const HOUSE_04_SCENES: HouseScenes = {
     lines: {
       A: "Let her work her fingers into your scalp for as long as she likes.",
       B: "Send her to bed and spend the night picking out every knot.",
-      C: "Sink into the warm water and practice floating your hair out in a fan.",
+      C: "Peek through your lashes for the whole warm rinse.",
       D: "Touch your wet nose to hers before she opens her eyes.",
       E: "Sit knee to knee and braid each other’s hair right down to the ends.",
       F: "Let her rest her arms and work out how she ties the towel.",
@@ -122,7 +122,7 @@ export const HOUSE_04_SCENES: HouseScenes = {
       C: "Warm your feet in the sand and tuck a little into each shoe.",
       D: "Lie back and let the tide tickle your toes and his.",
       E: "See how big a sack of sand you can carry between you.",
-      F: "Make him a bed in the warm sand and save a shell for your windowsill.",
+      F: "Rest his head in your lap and learn the sound of the waves by heart.",
     },
   }],
   Leo: [{
@@ -143,14 +143,14 @@ export const HOUSE_04_SCENES: HouseScenes = {
       C: "Find a hiding place of your own and doze till you hear the trumpet.",
       D: "Lie down nose to nose and see who gets the bigger surprise.",
       E: "Sneak him out and practice his fanfare with you on the high notes.",
-      F: "Pillow his head on your bag and try the fingering in the air.",
+      F: "Slip your bag under his head and practice looking surprised.",
     },
   }, {
     text: "As your family gathers for dinner, you find a crown of flowers on the chair at the head of the table. Your youngest cousin is guarding it.",
     lines: {
       A: "Take the seat and let dinner come to you.",
       B: "Weave a crown for every head before you eat.",
-      C: "Pin a flower to your shirt and help yourself to dinner.",
+      C: "Take your plate to the foot of the table and see who gets crowned.",
       D: "Squeeze into the chair together.",
       E: "Go out together and gather enough for two more crowns.",
       F: "Crown your cousin and tuck a sprig behind your ear.",
@@ -174,7 +174,7 @@ export const HOUSE_04_SCENES: HouseScenes = {
       C: "Take a biscuit back to bed and tuck two under your pillow.",
       D: "Sit on the last chalk mark and share a biscuit.",
       E: "Tiptoe back and forth together till you’ve mapped a route to the milk.",
-      F: "Send her to bed with a biscuit and memorize the way.",
+      F: "Hand her the tin and try the path from memory.",
     },
   }, {
     text: "Every night you angle your reading lamp away from your lover’s eyes. Tonight the shadow of a rabbit hops across the page and nibbles at your thumb.",
@@ -182,7 +182,7 @@ export const HOUSE_04_SCENES: HouseScenes = {
       A: "Let the rabbit have the book and drift off to sleep.",
       B: "Stay up till you can make a fox quick enough to catch it.",
       C: "Get comfortable and see how much you can read between hops.",
-      D: "Rest your head against theirs and stroke the rabbit’s ears.",
+      D: "Turn out the lamp and find those fingers in the dark.",
       E: "Practice jumping your rabbits over each other without tangling fingers.",
       F: "Lend your shoulder to prop up their arm and learn to twitch one ear.",
     },
@@ -210,7 +210,7 @@ export const HOUSE_04_SCENES: HouseScenes = {
   }, {
     text: "You and your love finally have a place with two rooms. You’ve each brought a bed and put it in the same room.",
     lines: {
-      A: "Sleep alone across both beds.",
+      A: "Push the beds together and fall asleep in the middle.",
       B: "Take both beds apart and build one wide enough for two.",
       C: "Claim the empty room for yourself and enjoy the quiet.",
       D: "Spend the night together in the narrower bed.",
@@ -241,7 +241,7 @@ export const HOUSE_04_SCENES: HouseScenes = {
   }, {
     text: "You used to climb a vine to your lover’s window where no one could see you. Tonight they open the front door and leave it wide.",
     lines: {
-      A: "Walk in and let them take you in their arms.",
+      A: "Climb the vine one last time and fall asleep in their arms.",
       B: "Stay up till dawn telling your family where you’ve been.",
       C: "Hang your coat in the hall and sit down to supper.",
       D: "Kiss in the doorway.",
@@ -267,12 +267,12 @@ export const HOUSE_04_SCENES: HouseScenes = {
       C: "Hang a thick curtain round your bed and get some sleep.",
       D: "Share your soup with the traveler on the step.",
       E: "Haul in firewood together till the stack hits the ceiling.",
-      F: "Warm their hands and pick up a greeting in their tongue.",
+      F: "Warm their hands and learn to say “Come in.”",
     },
   }, {
     text: "You’ve barely come home from a trip around the world when your son shows you his route. It starts at his bed and ends at yours.",
     lines: {
-      A: "Go straight to bed.",
+      A: "Fall asleep at the finish with room for one more.",
       B: "Spend the night making a mountain range out of furniture.",
       C: "Pitch a tent in the hall and turn in early.",
       D: "Take the short way under the covers together.",
@@ -295,7 +295,7 @@ export const HOUSE_04_SCENES: HouseScenes = {
     lines: {
       A: "Breathe in the pines and take the whole morning off.",
       B: "Fell the first great pine and cut the beams for your roof.",
-      C: "Pile up a couch of pine needles and try it out.",
+      C: "Pick a tree for your bedroom and doze beneath it.",
       D: "Kiss behind the biggest tree.",
       E: "Pace out a room apiece and clear the ground together.",
       F: "Give your sweetheart your coat to lie on and scout a spot for the door.",
@@ -305,7 +305,7 @@ export const HOUSE_04_SCENES: HouseScenes = {
     lines: {
       A: "Settle your heel in its hollow and sit out the afternoon.",
       B: "Take a chisel to the step and carve your whole family into it.",
-      C: "Chalk your name in your hollow and sit back to admire it.",
+      C: "Rest your heel in Grandpa’s hollow and give her yours to work on.",
       D: "Fit her heels into the hollows and rock her on your knees.",
       E: "Fetch another spoon and see who can wear the date into the stone first.",
       F: "Put a cushion under her knees and trace the shape of her foot.",
@@ -325,7 +325,7 @@ export const HOUSE_04_SCENES: HouseScenes = {
     text: "The first time you leave your new house alone, it follows you. Now the two of you are standing at the edge of a lake.",
     lines: {
       A: "Peel off your clothes on the doorstep and dive in.",
-      B: "Swim all the way across and back to see how far it’ll go.",
+      B: "Swim backward all the way across, calling, “Here, house!”",
       C: "Moor it to a willow and cool your feet off the porch.",
       D: "Wade in together up to the windowsills.",
       E: "Race it round the lake till you both know the way.",
@@ -336,7 +336,7 @@ export const HOUSE_04_SCENES: HouseScenes = {
     lines: {
       A: "Lie back and let her try to make it rain in your mouth.",
       B: "Spend the afternoon moving the fence back, just in case.",
-      C: "Stake out a patch of shade and stretch out in it.",
+      C: "Nap with just enough shade to cover your eyes.",
       D: "Cool your feet together in a puddle.",
       E: "Race each other round the yard trying to tire it out.",
       F: "Let her dance in the rain and catch a bucketful for later.",
@@ -356,7 +356,7 @@ export const HOUSE_04_SCENES: HouseScenes = {
     text: "At low tide you can still see the village where you grew up. Your friend floats over the kitchen and asks where you used to sit.",
     lines: {
       A: "Roll over and let the sea hold you till the tide turns.",
-      B: "Dive again and again till you’ve found your way through every room.",
+      B: "Dive again and again till you know the way to your chair by touch.",
       C: "Tie a float above your place and lean your chin on it.",
       D: "Float across from each other and ask for the salt.",
       E: "Dive together and see how many places you can set with shells.",
@@ -366,10 +366,10 @@ export const HOUSE_04_SCENES: HouseScenes = {
     text: "The moon follows you home and gets caught in the branches outside your window. Your little sister takes a comb out of her hair.",
     lines: {
       A: "Fall asleep in the light.",
-      B: "Climb the tree and comb the tangles out till sunrise.",
+      B: "Spend the night weaving the branches into a cradle for the moon.",
       C: "Catch a little light in a jar and read in bed.",
       D: "Cuddle up together and count the little craters.",
-      E: "Work from opposite sides till you’ve freed every twig.",
+      E: "Climb up together and hold the branches apart while she combs.",
       F: "Tuck your sister in and try the comb on a low branch.",
     },
   }],

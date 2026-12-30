@@ -15,8 +15,8 @@ export const HOUSE_01_SCENES: HouseScenes = {
   }, {
     text: "You’ve been looking for a private place to share your first kiss. Halfway through a hedge your date says, “Here.”",
     lines: {
-      A: "Brace a foot against a root.",
-      B: "Burst out the other side and pull them after you.",
+      A: "Brace a foot against a root and let them come the last inch.",
+      B: "Crash through the hedge and kiss them in plain sight.",
       C: "Work every thorn out of their hair before you kiss them.",
       D: "Hold the branches apart with your back for a good long kiss.",
       E: "Brush a leaf from their lips.",
@@ -27,7 +27,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     text: "The band lets you sit in on drums. Before you can ask what they’re playing, the fiddler takes off at a gallop.",
     lines: {
       A: "Find a beat you can keep with one foot.",
-      B: "Drive the whole band faster and faster.",
+      B: "Hammer out a gallop the fiddler has to chase.",
       C: "Play a long solo to give the fiddler a breather.",
       D: "Match every stroke of the bow right through the set.",
       E: "Come in softly under the fiddle.",
@@ -49,7 +49,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
   }, {
     text: "You’re meeting your sweetheart’s parents over dinner. Their old dog has fallen asleep across your lap and you can just reach the salt.",
     lines: {
-      A: "Shift the weight onto both knees.",
+      A: "Sit up straight and ask, “Will somebody feed me?”",
       B: "Leap up at the first snore and send the plates rattling.",
       C: "Carry the dog to bed and rub those stiff legs loose.",
       D: "Eat the whole meal leaning over the dog.",
@@ -64,7 +64,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
       B: "Race her barefoot up the bank for both pairs.",
       C: "Work the stiff leather soft around her widest toe.",
       D: "Walk barefoot around the stony rim of the spring.",
-      E: "Loosen the laces for her.",
+      E: "Tell her who made your shoes.",
       F: "Ask how far she meant to go in them.",
       joy: "Set your soles against hers for a proper measurement.",
     },
@@ -83,7 +83,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
   }, {
     text: "You know just enough of the language here to catch one word as your guide introduces you to the village. “Giant.”",
     lines: {
-      A: "Rise to your full height.",
+      A: "Stand back to back with your guide.",
       B: "Yank a young tree out by the roots.",
       C: "Get down on all fours and give the little ones rides.",
       D: "Walk the length of the village on tiptoe.",
@@ -94,7 +94,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
   }, {
     text: "You’re unpacking in your new room when the voice next door starts up a very rude song you know by heart. They get stuck just before the best bit.",
     lines: {
-      A: "Fit the whole line into one quiet breath.",
+      A: "Bite your lip and give them a moment.",
       B: "Belt out the verse that got you sent home from school.",
       C: "Sing them through the tricky bits as often as they like.",
       D: "Sing it from the beginning without a pause for breath.",
@@ -119,7 +119,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     lines: {
       A: "Pull on a thick pair of socks.",
       B: "Kick both feet through the worn end.",
-      C: "Unpick the wide hem and sew it back with her an inch from the edge.",
+      C: "Sit up late with her letting out the hem inch by inch.",
       D: "Spend the night curled up the way you used to sleep.",
       E: "Pat the bed beside you.",
       F: "Pull the quilt back up to your chin.",
@@ -132,7 +132,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
       B: "Rattle the gate till the whole house comes out.",
       C: "Kneel in the mud till he knows every inch of you.",
       D: "Wait outside in the rain as long as it takes.",
-      E: "Let him smell your hand.",
+      E: "Call him by his puppy name.",
       F: "Growl back.",
       joy: "Make the little yip he used to make in his sleep.",
     },
@@ -151,7 +151,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
   }, {
     text: "In your first play you die very early on. From the front row your little sister whispers, “Get up.”",
     lines: {
-      A: "Let your weight sink into the boards.",
+      A: "Hide your grin against the boards.",
       B: "Rise with a howl and chase the murderer off the stage.",
       C: "Crawl out under the curtain and hold her through the scary bits.",
       D: "Lie there through two more acts without a twitch.",
@@ -162,10 +162,10 @@ export const HOUSE_01_SCENES: HouseScenes = {
   }, {
     text: "Sunlight pours off your new gold coat. Across the square a beautiful stranger shields their eyes, smiling.",
     lines: {
-      A: "Roll up your sleeves against the heat.",
+      A: "Stand your ground and let them come to you.",
       B: "Spin through the square in a blaze of light.",
       C: "Hold the coat over the two of you for shade while you get acquainted.",
-      D: "Take a long turn round the square in the full heat of noon.",
+      D: "Cross the baking square as slowly as you dare.",
       E: "Turn the dull lining out.",
       F: "Flash a little more light at them with one cuff.",
       joy: "Shield your eyes from their smile.",
@@ -189,7 +189,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
       B: "Burst the seams with one enormous shrug.",
       C: "Spend the fitting rubbing the kink out of their neck.",
       D: "Hold both arms out until the coat is finished.",
-      E: "Offer them a little stool.",
+      E: "Tilt your head to match theirs.",
       F: "Raise the high one higher.",
       joy: "Ask for a sloping hat.",
     },
@@ -198,7 +198,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     lines: {
       A: "Hold your breath.",
       B: "Sneeze hard enough to clear the floor of hair.",
-      C: "Spend the next hour picking hair out of her eyes.",
+      C: "Sneeze into your lap and sit for a second haircut.",
       D: "Keep still through every last snip.",
       E: "Guide the scissors away from your ear.",
       F: "Let out a little warning squeak.",
@@ -253,10 +253,10 @@ export const HOUSE_01_SCENES: HouseScenes = {
   }, {
     text: "You haven’t spoken to your oldest friend since the quarrel. Halfway through a dance you feel your old secret knock between your shoulder blades.",
     lines: {
-      A: "Take a steadying breath in time to the music.",
+      A: "Tap out the answer with your heels.",
       B: "Wheel round and lead them into a furious spin.",
       C: "Walk them around the block as many times as it takes to say you’re sorry.",
-      D: "Finish the dance without once looking round.",
+      D: "Dance the rest of the night as if you hadn’t felt a thing.",
       E: "Reach back for their hand.",
       F: "Turn and say, “Nobody home.”",
       joy: "Open an imaginary door a crack.",
@@ -264,7 +264,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
   }, {
     text: "You take your lover deeper into your old hiding place than you ever went alone. Here in the dark of the cave your bones shine through your skin.",
     lines: {
-      A: "Let your eyes get used to the light.",
+      A: "Hold your breath and count your ribs.",
       B: "Leap out from behind a rock with your jaws wide open.",
       C: "Go back and forth over the rough places to light each foothold for them.",
       D: "Crawl deeper till even your toes shine.",
@@ -288,7 +288,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     text: "On this little world you can kick a ball clean over the horizon. Yours comes back with a love letter tied to it.",
     lines: {
       A: "Cushion the ball against your chest.",
-      B: "Kick it back so hard the string snaps.",
+      B: "Write your name all over the ball and boot it over the hills.",
       C: "Carry your reply over the hills to deliver it in person.",
       D: "Kick it high and race it round the world.",
       E: "Tuck a flower under the string.",
@@ -298,7 +298,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
   }, {
     text: "You offer a stranger a taste of the soup you grew up on. They come back with a dozen cousins, each with a spoon, and a ladle for themselves.",
     lines: {
-      A: "Brace the heavy pot against your hip.",
+      A: "Brace the pot against your hip and let the ladle in.",
       B: "Pound in enough hot peppers to make the whole family weep.",
       C: "Stoke the fire and stretch the soup to feed them all.",
       D: "Lift the pot high and pour a thin stream into each spoon.",
@@ -333,7 +333,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     text: "The day you take over your teacher’s workshop you find a little wooden box under the workbench. You used to stand on it.",
     lines: {
       A: "Plant your feet where the box used to go.",
-      B: "Split the box into kindling with one blow.",
+      B: "Pry the lid off and make a sign for your workshop.",
       C: "Sand off the splinters and fit a handrail for the next small apprentice.",
       D: "Build a new bench to suit your height.",
       E: "Rub a little oil into the old wood.",
@@ -368,7 +368,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
     lines: {
       A: "Hook a foot over the line.",
       B: "Kick off the nearest wall and send the two of you over the rooftops.",
-      C: "Tow them back to the nearest balcony against the wind.",
+      C: "Hook your knees over the line and lower them to a balcony.",
       D: "Pull yourself along the line hand over hand to the far end.",
       E: "Free their head from a pillowcase.",
       F: "Give their hand another shake.",
@@ -403,7 +403,7 @@ export const HOUSE_01_SCENES: HouseScenes = {
       A: "Slow your breathing.",
       B: "Spring to your feet with a great cry.",
       C: "Lie in the dew till the little wings dry out.",
-      D: "Raise your head an inch and hold it till sunrise.",
+      D: "Hold your head up just high enough to count a hundred tiny breaths.",
       E: "Cup a hand over it for warmth.",
       F: "Clear your throat.",
       joy: "Try to hum along with its heartbeat.",
