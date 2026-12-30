@@ -210,9 +210,15 @@ If something feels arranged just to create a choice, ask which words made the re
    Check the text on screen at 1440×900 and for clipping at 1280×720.
 3. Read the scenes in one house together, then the scenes for one sign across houses.
    Look for repeated situations, an unintended historical setting, or a string of speakers all giving advice.
-4. Compare two versions blind in both orders, with the full scene and with an ordinary draw without Joy.
+4. Give each complete draft a [separate revision pass](../../.agents/skills/space-prince-scenes/SKILL.md#revise-the-decision).
+   Save the draft and pick the ordinary pair that gave readers the least reason to hesitate.
+   Keep the same offers and try changing one or both actions, leaving the opening and other lines in place at first.
+   Check the replacements against the other choices and repeat the affected readings with fresh readers.
+5. Compare the draft and revision blind in both orders, with the full scene and with that same pair without Joy.
    Ask separately which one readers would rather visit and which gives them a more interesting decision.
-   Allow ties and ask which detail mattered.
+   For each version, ask what they would choose and what, if anything, tempted them away.
+   Allow ties and keep the first draft if it serves the scene better.
+   When replacing existing text, compare the preferred version with the one in the game too.
    Try the lesson on a fresh scene with a different mood before applying it to the rest.
 
 [Earlier reader comparisons](../research/writing/narrative-voice.md#scene-development-feedback) show how a change in the situation can matter more than a change in phrasing.

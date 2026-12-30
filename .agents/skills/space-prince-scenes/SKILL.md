@@ -1,6 +1,6 @@
 ---
 name: space-prince-scenes
-description: Draft and review Space Prince house encounters, including sign variations, ordinary responses and planetary Joy.
+description: Draft, revise and review Space Prince house encounters, including sign variations, ordinary responses and planetary Joy.
 ---
 
 # Space Prince house scenes
@@ -18,6 +18,8 @@ Would you whisper goodnight if you heard a yawn deep inside your pillow just as 
 Whether they can hear you back is part of the pleasure of trying.
 
 Keep one author through revision.
+Give every complete scene a [separate revision pass](#revise-the-decision) after the first readings.
+Save the first draft so fresh readers can compare it with the revision.
 Use a fresh subagent for each reading of the opening, the human consequences and the mechanics.
 Start each reader without inherited conversation.
 Use Sol (`gpt-6.2-sol`) as a second independent reader alongside the current model for openings and comparisons when available.
@@ -79,6 +81,26 @@ Does it change which action you want to take?
 
 Favor the situation where the same detail gives you good reasons to go either way.
 Let a small pleasure be reason enough.
+
+When you love the visit but could take either action, ask what the other person has already started.
+What could they finish if you let them?
+What might you want to do for them that gets in the way?
+
+> Your daughter says the grownups ought to have a bedtime too.
+> At eight sharp she takes the book out of your hands and starts sounding out the words.
+
+- Fall asleep halfway through a very long word.
+- Stay up after she’s gone and write her a book she can read by herself.
+
+Falling asleep lets her put you to bed.
+Writing the book means breaking her rule for her sake.
+Both are ways of taking her seriously.
+Try playing each action through to the next moment.
+Whose turn is it now?
+What might you never get to hear or see if you act first?
+Leave that discovery to the player.
+Sometimes the whole pleasure is finding out how long someone can keep a straight face.
+
 Check that the moment can also carry the largest sacrifice and the hardest pair of offers to distinguish.
 If the appealing idea runs out after one good line, try another situation before polishing it.
 
@@ -305,7 +327,31 @@ Ask who pays or benefits, which stats rise or fall, and how large the change fee
 Ask which words suggested the prediction and how confident the reader is.
 Allow uncertainty and no change.
 
-## Compare and revise
+## Revise the decision
+
+Return to the first draft with the readers’ answers in hand.
+Choose the ordinary pair that gave readers the least reason to hesitate.
+Look for two gestures that did the same thing, a tempting action with no rival or a draw that fell flat without Joy.
+If the readings leave you unsure, try the closest pair and the draws you dealt without your favorite lines.
+What would you hate to lose from this visit?
+
+Read just the opening and that pair.
+Keep the offers fixed and try a second version of one or both actions.
+Start with the same opening and leave the other responses alone.
+
+> Your friend has painted a tiny eye on a pebble for you.
+> Turn it over and the eye is closed.
+
+You can scare away the flies so it can sleep or teach it a glare that can split a mountain.
+What else could you do with the two sides of a gift from this friend?
+
+- Close its eye and whisper what you can’t tell your friend.
+- Leave it wide awake on your pillow to stare down bad dreams.
+
+One reader wanted to tell the secret because it felt so close to telling the friend.
+They’d miss having a tiny guard on the pillow.
+
+### Check the revision
 
 Compare the readings with the opening, all choices and actual effects.
 If the user requested a separate editor, give them that full context and keep revisions with the author.
@@ -324,9 +370,8 @@ Look for an easier move that the scene itself makes available.
 “Tuck them into your bed and fold yourself into one of theirs” lets you feel the cost in your knees.
 
 Flag duplicate gestures, an unearned gain or sacrifice, or a lesson the recipient hardly needs.
-Revisit the premise if several lines need the same excuse.
-Before revising, identify the detail a reader would remember and the choices the player would miss.
-Keep those through mechanical revisions.
+Revisit the premise if several lines need the same excuse or the pair still gives you little reason to choose.
+Keep the details and gestures readers would miss through mechanical revisions.
 Padding a strap with your scarf tells us something about you that easing the strap alone loses.
 Avoid adding a last coin or an extra hardship just to explain a cost.
 
@@ -335,25 +380,32 @@ A parent growling “Wherever you go” can reassure a child tonight.
 Taking over the bedtime game in both homes asks something of both parents tomorrow.
 If readers love the answer but doubt the arrangement, revisit what the parents can offer.
 
-Test changed lines in context with fresh readers who haven’t seen the earlier version.
+Read each replacement alongside the remaining actions to catch a new overlap.
+Have fresh readers repeat the human and mechanics readings for each changed line and try the closest pair again.
+If the opening changes, read it cold again and retest every response, including Joy where available.
 
-## Compare existing work blind
+## Compare the versions blind
 
-Keep the original alongside the draft.
-After the separate readings, show fresh readers both versions without labels, effects or rationale.
-Test both orders with fresh readers and show corresponding actions in the same order.
-Also compare an ordinary two-action draw without Joy, using the same offers in both versions and separate readers.
-When testing a change to the actions, try keeping the opening fixed.
+Compare the revision with the first draft, even for a new scene.
+Show fresh readers both full scenes without labels, effects or rationale.
+Give separate readers just the openings and the exact ordinary pair you set out to improve, without Joy.
+For each comparison, test both orders with fresh readers and show corresponding actions in the same order.
 Record preferences for a draw separately from preferences for the full scene.
 Check whether a favorite line or Joy carried the full scene and what remained when it was absent.
 Ask which they’d rather visit, which detail they expect to remember and which offers the more interesting decision.
-Ask which two actions, if any, pull them in different directions and why.
+For each version, ask which action they would take and what, if anything, tempted them away from it.
+Let them say the choice was easy or neither action appealed.
 Allow ties and ask what each version would lose.
 Ask about contrivance in either passage using the same request for evidence as in the separate readings.
 Avoid ranking scenes by believability.
 A familiar situation can win that comparison even when readers follow every gesture in the stranger one and prefer to visit it.
 
 Weigh the reasons behind the answers.
+Someone can prefer a pair for the sake of a single irresistible line.
+Check whether they wanted the other action too, and what they would miss about it.
+If only one gesture draws them in, keep it and try giving the other person a different part to play in the second.
+An easy choice can still be a delight.
+Record that separately from a decision that pulled the reader both ways.
 Check whether readers who paused at the same scene actually stumbled over the same words.
 If people would rather visit one scene but would rather choose in the other, look for what made them hesitate.
 If they remember one clever move, try changing the circumstances so another move becomes equally tempting.
@@ -376,6 +428,7 @@ Check the new consequences too.
 Another reader pictured the sister spilling hot soup on herself.
 
 Keep the original, take the draft or combine the strongest parts and check the result again.
+When replacing a scene in the game, also compare the preferred version with the existing text.
 
 ## Work in batches
 
@@ -392,7 +445,8 @@ Even the choice that costs nothing can become a habit if the Prince always asks 
 Keep the lines people would miss.
 For the rest, go back to what the Prince was about to do when the scene began.
 
-Track readings for every opening, each ordinary action and Joy, each closest pair and each comparison with existing work.
+Track readings for every opening, each ordinary action and Joy, each closest pair and each blind comparison.
+For each revision, record the pair, what readers would miss and which version you kept.
 Count a line as reviewed only after its current wording has had the relevant readings.
 Report any gaps explicitly.
 

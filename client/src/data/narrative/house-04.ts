@@ -334,8 +334,8 @@ export const HOUSE_04_SCENES: HouseScenes = {
   }, {
     text: "When your daughter asked if she could have a pet you said anything that would fit in the yard. She’s brought home a very small cloud.",
     lines: {
-      A: "Let it rain all over you.",
-      B: "Dig a pond deep enough for a whole summer of rain.",
+      A: "Lie back and let her try to make it rain in your mouth.",
+      B: "Spend the afternoon moving the fence back, just in case.",
       C: "Stake out a patch of shade and stretch out in it.",
       D: "Cool your feet together in a puddle.",
       E: "Race each other round the yard trying to tire it out.",
