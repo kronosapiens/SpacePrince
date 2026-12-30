@@ -93,7 +93,7 @@ export function usePlanetStudy(placement: PlanetPlacement, study: boolean, conte
     ? PLANET_INTRODUCTIONS[placement.planet][placement.sign]
     : PLANET_GLOSS[placement.planet];
   return {
-    placement, study, columns, valueColumns, description, table, notes,
+    placement, context, study, columns, valueColumns, description, table, notes,
     openKey, toggleKey, explain,
   };
 }
@@ -101,10 +101,15 @@ export function usePlanetStudy(placement: PlanetPlacement, study: boolean, conte
 type Study = ReturnType<typeof usePlanetStudy>;
 
 export function PlanetStudyHeading({
-  placement: { planet }, study, onToggleStudy, openKey, toggleKey,
+  placement: { planet }, context, study, onToggleStudy, openKey, toggleKey,
 }: Study & { onToggleStudy?: () => void }) {
   const name = <span style={{ color: PLANET_PRIMARY[planet] }}>{planet.toUpperCase()}</span>;
   const epithet = PLANET_ROLE[planet].toUpperCase();
+  const triangle = (
+    <svg className="ps-tri" viewBox="0 0 10 10" aria-hidden="true">
+      <polygon points="0.67,0 9.33,5 0.67,10" fill="currentColor" />
+    </svg>
+  );
   return (
     <span className="ps-name">
       {onToggleStudy ? (
@@ -117,9 +122,9 @@ export function PlanetStudyHeading({
           onFocus={playFocusSound}
           onClick={(e) => { e.stopPropagation(); onToggleStudy(); }}
         >
-          <svg className="ps-tri" viewBox="0 0 10 10" aria-hidden="true">
-            <polygon points="0.67,0 9.33,5 0.67,10" fill="currentColor" />
-          </svg>
+          {context === "natal" ? (
+            <span className="info-card-study"><span className="study-icon">{triangle}</span></span>
+          ) : triangle}
           {name}
         </button>
       ) : name}

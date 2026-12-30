@@ -196,7 +196,7 @@ describe("settings menu", () => {
     expect(reading.querySelector(".ps-health")).toBeNull();
     const toggle = get('[aria-label="Study Moon"]');
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
-    act(() => toggle.click());
+    click(".prince-planet-modal .info-card-study");
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     expect([...reading.querySelectorAll("th[scope=col]")].map((th) => th.textContent)).toEqual(["Base", "Place", "Total"]);
     expect(reading.querySelector("tbody tr td:last-child")?.textContent).toBe(String(getEffectiveStats(prince.chart, "Moon").testimony));
