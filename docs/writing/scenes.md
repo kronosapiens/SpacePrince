@@ -194,8 +194,9 @@ The sandwiches [tell us something about your father](README.md#could-you-draw-th
 
 The [Space Prince scenes skill](../../.agents/skills/space-prince-scenes/SKILL.md) uses separate readers for the opening, the consequences of each choice and the likely effects on the chart.
 Give the reader the opening alone first.
-Ask what they had to assume to believe these people would be here, doing this, for this long.
-If the answer involves inventing a job or a custom, try changing the situation before adding an explanation.
+Would they want to stay even if they had nothing to decide?
+Let the image be strange.
+If something feels arranged just to create a choice, ask which words made the reader supply a missing fact or ignore an easier way out.
 
 1. Read the opening aloud with each response in turn, hiding the heading, numbers and other choices.
    [Could you draw the scene?](README.md#could-you-draw-the-scene)
@@ -209,8 +210,9 @@ If the answer involves inventing a job or a custom, try changing the situation b
    Check the text on screen at 1440×900 and for clipping at 1280×720.
 3. Read the scenes in one house together, then the scenes for one sign across houses.
    Look for repeated situations, an unintended historical setting, or a string of speakers all giving advice.
-4. When a question remains, show two versions without a rationale.
-   Ask which detail mattered, allowing both or neither.
+4. Compare two versions blind in both orders, with the full scene and with an ordinary draw without Joy.
+   Ask separately which one readers would rather visit and which gives them a more interesting decision.
+   Allow ties and ask which detail mattered.
    Try the lesson on a fresh scene with a different mood before applying it to the rest.
 
 [Earlier reader comparisons](../research/writing/narrative-voice.md#scene-development-feedback) show how a change in the situation can matter more than a change in phrasing.

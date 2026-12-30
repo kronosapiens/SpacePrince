@@ -6,11 +6,22 @@ description: Draft and review Space Prince house encounters, including sign vari
 # Space Prince house scenes
 
 Let the player glimpse a life in a gesture and decide how to answer it.
-Would you still want to choose if you hid the numbers?
+Keep three questions separate when drafting and reading with the numbers hidden.
+
+- **Appeal.** Would I want to visit this moment even if I could do nothing?
+- **Agency.** Which actions pull me in different directions, and what would I miss?
+- **Contrivance.** Does anything feel arranged solely to manufacture the choice?
+
+Make room for mischief, tenderness and the occasional impossible thing.
+Let the reader see exactly what happens and wonder what it means.
+Would you whisper goodnight if you heard a yawn deep inside your pillow just as your love was going to bed on the other side of the world?
+Whether they can hear you back is part of the pleasure of trying.
 
 Keep one author through revision.
 Use a fresh subagent for each reading of the opening, the human consequences and the mechanics.
 Start each reader without inherited conversation.
+Use Sol (`gpt-6.2-sol`) as a second independent reader alongside the current model for openings and comparisons when available.
+Give both the same anonymous passages and questions.
 Keep readers away from repository research and other readers’ work.
 For a large batch, they can read their own prepared passages and save their answers separately.
 Send only the text and questions for that pass, omitting house, sign, offer IDs, intended effects and earlier readings.
@@ -104,6 +115,8 @@ Ask for their first impulse before asking them to explain the scene.
 
 - What do you feel like doing or saying first?
   What, if anything, might stop you?
+- Would you stay here a while?
+  What draws you in or puts you off?
 - Who is where, doing what, and what do you expect to decide?
 - What do you imagine happened before this, and what does each person want?
   What gave you that impression?
@@ -120,19 +133,38 @@ When a reader pauses, find out whether they lost track of the scene or started p
 Try changing just the words they stumbled over.
 Ask what became clearer and what the reader stopped imagining.
 
+> You’ve laced your father into the hind legs of the dragon costume since you were tall enough to reach.
+> Today he asks, “What does it look like when we fly?”
+
+Without “costume,” one reader pictured a performance and another couldn’t tell what was being laced into what.
+One word lets them see the same dance.
+Take his place and he can finally see the dragon fly, though he’ll still never see his own feet in the air.
+
 > You and your lover float on your backs in the shallows, making islands of your knees.
 > A tiny boat sets out from theirs.
 
 Try “From theirs they launch a tiny boat of folded leaves.”
-Two readers found that more believable.
-Both missed the boat setting out on its own.
+Two readers missed the boat setting out on its own.
 
 Notice any job, custom or obligation the reader had to invent to make the circumstances plausible.
 A reader can picture a sister prompting an actor for thirty years and still wonder why she spent her career doing it.
 Try playing a repeated gesture through twice.
 Two people can walk each other home three times just to make the evening last.
 If a dog brings your missing brother’s shoe to your bed every night, who puts it back each morning?
-If the answer interests you, it might be the scene.
+Try giving that part to the Prince.
+
+> Since the search for your brother ended, you’ve put his shoe by the front door every morning.
+> Every night his dog noses your door open and drops it beside your bed.
+
+One reader wanted to pull on their boots and follow her tonight just to break the habit.
+Another wondered if they could bear to leave the shoe upstairs tomorrow.
+
+Before filling a gap, ask which choice the gap makes tempting.
+Your friend counts cranes all night, but where the tally should be, they’ve drawn a sleeping bird.
+Did your friend fall asleep?
+Adding a count of one beside the drawing cleared up the tally.
+Both readers felt more inclined to take over the night watch when the count was missing.
+
 Keep uncertainty about feelings when the physical action and the circumstances make sense.
 If the people seem arranged to make the choices work, change the premise.
 If a relationship, time or place is missing, try a few words that do several jobs.
@@ -246,6 +278,9 @@ Check every other response against the new circumstances before keeping the chan
 Give the reader the opening and one action at a time, without game terminology.
 Ask what happens next, what each person gives up or gains, and which words suggest it.
 Ask what, if anything, makes them want to take that action.
+Ask whether anything seems arranged just to make that choice possible.
+Allow no issue, magic and unfamiliar customs.
+For a concern, ask for the exact words and what the reader had to invent or ignore.
 After testing each action alone, give a fresh reader the opening with the closest pair, without Joy.
 Ask what difference the choice makes for each person, which they would choose and what they would miss.
 Notice when they care about the same detail for two different reasons.
@@ -279,7 +314,15 @@ Keep an unexpected reading when the words support it and it makes a choice more 
 A confident prediction of the opposite effect deserves a closer look.
 If the reader sees who shoulders the effort and who shares it, a missed stat alone is little reason to rewrite.
 
-Check plausible behavior again, especially after a premise changes.
+Check the opening and each response separately for contrivance.
+Look for an easier move that the scene itself makes available.
+
+> Your twins have begged for rooms of their own all year.
+> Tonight you find them asleep in the hall between the two doors, holding hands.
+
+“Give them your bed for the night and take the floor” made a reader wonder about the two empty beds.
+“Tuck them into your bed and fold yourself into one of theirs” lets you feel the cost in your knees.
+
 Flag duplicate gestures, an unearned gain or sacrifice, or a lesson the recipient hardly needs.
 Revisit the premise if several lines need the same excuse.
 Before revising, identify the detail a reader would remember and the choices the player would miss.
@@ -298,16 +341,20 @@ Test changed lines in context with fresh readers who haven’t seen the earlier 
 
 Keep the original alongside the draft.
 After the separate readings, show fresh readers both versions without labels, effects or rationale.
-Vary which comes first and show corresponding actions in the same order.
-For a question about a particular draw, show just that draw in both versions to a separate reader.
+Test both orders with fresh readers and show corresponding actions in the same order.
+Also compare an ordinary two-action draw without Joy, using the same offers in both versions and separate readers.
 When testing a change to the actions, try keeping the opening fixed.
 Record preferences for a draw separately from preferences for the full scene.
 Check whether a favorite line or Joy carried the full scene and what remained when it was absent.
-Ask which they’d rather encounter, which feels more believable, which detail they expect to remember and which offers the more interesting decision.
+Ask which they’d rather visit, which detail they expect to remember and which offers the more interesting decision.
 Ask which two actions, if any, pull them in different directions and why.
 Allow ties and ask what each version would lose.
+Ask about contrivance in either passage using the same request for evidence as in the separate readings.
+Avoid ranking scenes by believability.
+A familiar situation can win that comparison even when readers follow every gesture in the stranger one and prefer to visit it.
 
 Weigh the reasons behind the answers.
+Check whether readers who paused at the same scene actually stumbled over the same words.
 If people would rather visit one scene but would rather choose in the other, look for what made them hesitate.
 If they remember one clever move, try changing the circumstances so another move becomes equally tempting.
 
