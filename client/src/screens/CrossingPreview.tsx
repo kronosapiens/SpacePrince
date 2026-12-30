@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { playStar, setTheme } from "@/audio/engine";
-import { BeginButton } from "@/components/BeginButton";
-import { romanHouse } from "@/components/HouseCoin";
+import { setTheme } from "@/audio/engine";
 import { PlayerChartLayout } from "@/components/PlayerChartLayout";
-import { PrinceArtwork } from "@/components/PrinceArtwork";
-import { CROSSING, CROSSING_PREVIEW as copy } from "@/copy/interface";
+import { PrinceCard } from "@/components/PrinceCard";
+import { CROSSING_PREVIEW as copy, romanNumeral } from "@/copy/interface";
 import { chartRuler, runChart, seededChart } from "@/game/chart";
 import { PLANETS, UNLOCK_THRESHOLDS } from "@/game/data";
 import { getEffectiveStats } from "@/game/relational";
-import { beginRun, MAPS_PER_RUN, rolloverMap } from "@/game/run";
+import { beginRun, MAPS_PER_RUN } from "@/game/run";
+import { finishCrossing } from "@/state/store-actions";
 import type { Prince, Run } from "@/game/types";
 import { ROUTES } from "@/routes";
 import { Crossing } from "./Crossing";
@@ -52,10 +51,6 @@ export default function CrossingPreview() {
     setTheme(chartRuler(prince.chart), "map");
     return () => setTheme(null);
   }, []);
-  const cross = (next: Run) => {
-    if (map === MAPS_PER_RUN) playStar();
-    setRun(rolloverMap(next));
-  };
 
   return (
     <main className="crossing-preview">
@@ -64,7 +59,7 @@ export default function CrossingPreview() {
         <div>
           {Array.from({ length: MAPS_PER_RUN }, (_, i) => {
             const step = i + 1;
-            const numeral = romanHouse(step);
+            const numeral = romanNumeral(step);
             return (
               <button key={step} aria-label={copy.visit(numeral)} aria-current={step === map ? "step" : undefined}
                 onClick={() => setRun(sample(step))}>{numeral}</button>
@@ -73,15 +68,12 @@ export default function CrossingPreview() {
         </div>
       </nav>
       {finished ? (
-        <div className="crossing-finish anim-surface-in">
-          <PrinceArtwork prince={{ ...prince, runs: [run] }} arrivingRunId={run.id} />
-          <span className="eyebrow light-text">{CROSSING.light(run.light)}</span>
-          <BeginButton onClick={() => setRun(sample(1))}>{copy.again}</BeginButton>
-        </div>
+        <PrinceCard prince={{ ...prince, runs: [run] }} arrivingRunId={run.id} onClose={() => setRun(sample(1))} />
       ) : (
         <PlayerChartLayout className="crossing" chart={chart} state={run.state}
           unlockedPlanets={PLANETS} disabled>
-          <Crossing key={`${run.id}-${map}`} prince={prince} arrival={run} planets={PLANETS} onContinue={cross} />
+          <Crossing key={`${run.id}-${map}`} prince={prince} arrival={run} planets={PLANETS}
+            onContinue={(next) => setRun(finishCrossing(next))} />
         </PlayerChartLayout>
       )}
     </main>

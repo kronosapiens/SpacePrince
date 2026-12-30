@@ -73,7 +73,7 @@ export function eligibleResponses(house: HouseOffers, ctx: NarrativeContext) {
 }
 
 // On the 12-lattice: a response starts at 60, a sixth of 360, and each step of dignity moves it by 12.
-const DIGNITY = { Exaltation: 24, Domicile: 12, Neutral: 0, Detriment: -12, Fall: -24 };
+export const DIGNITY = { Exaltation: 24, Domicile: 12, Neutral: 0, Detriment: -12, Fall: -24 };
 
 export function responseWeights(house: HouseOffers, ctx: NarrativeContext, first?: Response) {
   const weights: Partial<Record<Response, number>> = {};

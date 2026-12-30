@@ -16,6 +16,9 @@
   --eyebrow-size: 22px;
   --eyebrow-tracking: 0.04em;
   --readout-size: 24px;
+  --title-size-small: 24px;
+  --title-size-medium: 28px;
+  --title-size-large: 32px;
   --title-wordmark-size: clamp(22px, 9cqi, 64px);
   --title-tagline-size: 20px;
   --wordmark-glow-width: 120%;
@@ -36,6 +39,7 @@
   --ps-caret-size: 0.45em;
   --ps-caret-gap: 0.3em;
   --ps-caret-align: 0.12em;
+  --close-icon-size: 22px;
   --prince-aspect-ratio: 0.8;
   --prince-artwork-inset: 35px;
   --prince-close-inset: 8px;
@@ -53,7 +57,7 @@
 
   --mobile-touch-size: 44px;
   --mobile-gap: 16px;
-  --mobile-panel-title-size: 22px;
+  --mobile-panel-action-size: 22px;
   --mobile-panel-text-size: 18px;
   --mobile-panel-small-size: 14px;
   --mobile-readout-size: clamp(18px, 5vw, 22px);
@@ -106,7 +110,6 @@
   --mint-framing-leading: 1.45;
   --mint-framing-gap: 20px;
   --mint-framing-button-margin: 8px;
-  --mint-caption-size: 28px;
   --mint-pip-size: clamp(32px, 8cqi, 44px);
   --mint-progress-gap: clamp(12px, 5cqi, 32px);
   --mint-form-width: 560px;

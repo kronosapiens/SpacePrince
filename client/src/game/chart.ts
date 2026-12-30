@@ -1,3 +1,4 @@
+import { HOUSES } from "@/data/houses";
 import {
   ELEMENT_BUFFS,
   EXALTATIONS,
@@ -32,6 +33,10 @@ export function chartRuler(chart: Chart): PlanetName {
 /** The sign a house holds under whole-sign houses: house 1 is the Ascendant's sign. */
 export function houseSign(chart: Chart, house: number): SignName {
   return SIGNS[(SIGNS.indexOf(chart.ascendantSign) + house - 1) % 12]!;
+}
+
+export function houseForSign(chart: Chart, sign: SignName) {
+  return HOUSES.find(({ num }) => houseSign(chart, num) === sign)!;
 }
 
 export function houseRuler(chart: Chart, house: number): PlanetName {
@@ -121,6 +126,11 @@ function resolvePlanetSect(planet: PlanetName, longitude: number, sunLong: numbe
   if (base !== "Flexible") return base;
   const delta = normalizeLongitude(longitude - sunLong);
   return delta > 180 ? "Day" : "Night";
+}
+
+/** Saved charts retain the sect bonus, including Mercury's, but omit longitudes. */
+export function isInSect({ buffs, element, modality }: PlanetPlacement): boolean {
+  return buffs.luck > ELEMENT_BUFFS[element].luck + MODALITY_BUFFS[modality].luck;
 }
 
 export function signFromLongitude(longitude: number): SignName {

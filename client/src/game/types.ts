@@ -217,6 +217,8 @@ export interface Run {
   state: SideState;
   /** Cumulative Light — this run's score, its permanent record. */
   light: number;
+  /** Unix seconds at either ending. Older runs have no recorded date. */
+  completedAt?: number;
   /** Per-planet stat changes from narrative choices; they last the rest of the
    *  run and reset at run start. Read through `runChart` (chart.ts). A negative
    *  value is a stat given up, which never takes the stat below 12. */

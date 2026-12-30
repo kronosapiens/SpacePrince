@@ -1,3 +1,4 @@
+import { romanNumeral } from "@/copy/interface";
 import { HOUSE_COIN_R, HOUSE_NUMERAL, HOUSE_VESICA } from "@/svg/map-style";
 import { NEUTRAL } from "@/svg/palette";
 import { useTuning } from "@/svg/tuning";
@@ -35,13 +36,8 @@ export function HouseCoin({ house, radius = HOUSE_COIN_R, color, fillOpacity = 1
         fontSize={HOUSE_NUMERAL.size} fill={NEUTRAL.void}
         fontFamily="'Cormorant Garamond', Garamond, serif" fontWeight={700}
         style={{ pointerEvents: "none", userSelect: "none" }}>
-        {romanHouse(house)}
+        {romanNumeral(house)}
       </text>}
     </>
   );
-}
-
-export function romanHouse(house: number): string {
-  const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
-  return numerals[house - 1] ?? String(house);
 }

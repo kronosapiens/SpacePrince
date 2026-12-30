@@ -39,18 +39,6 @@
   }
 }
 
-.crossing-finish {
-  position: relative;
-  min-height: 100svh;
-  padding: 64px 1rem 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  gap: 12px;
-}
-.crossing-finish .prince-artwork { width: min(100%, (100svh - 220px) * var(--prince-aspect-ratio)); }
 @media (max-width: 899px) {
   .preview-controls { inset-inline: var(--mobile-gap); }
   .house-preview .preview-controls { grid-template-columns: auto 1fr; }

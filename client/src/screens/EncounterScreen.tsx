@@ -1,6 +1,6 @@
 import { usePrince, usePrinceDispatch, useActiveRun, useRunChart } from "@/state/PrinceStore";
 import { useInfoCards } from "@/state/InfoCardContext";
-import { useCommitTurn } from "@/state/store-actions";
+import { recordRunEnd, useCommitTurn } from "@/state/store-actions";
 import { loadDevSettings } from "@/state/settings";
 import { thresholdCrossedBy } from "@/game/unlocks";
 import { isOver } from "@/game/run";
@@ -39,8 +39,9 @@ export function EncounterScreen() {
       dispatch({ kind: "incrementRelationalEncounters" });
     }
     // Judged at the new count: a planet unlocked here can keep the run going.
-    if (isOver(cleared, prince.chart, count)) enqueueCard({ kind: "prince", runId: run.id });
-    dispatch({ kind: "commitRun", run: cleared });
+    const ended = isOver(cleared, prince.chart, count);
+    if (ended) enqueueCard({ kind: "prince", runId: run.id });
+    dispatch({ kind: "commitRun", run: ended ? recordRunEnd(cleared) : cleared });
   };
 
   if (enc.kind === "relational") {

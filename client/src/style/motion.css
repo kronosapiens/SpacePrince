@@ -3,12 +3,15 @@
 /* The rule and glyphs settle just before the panel edge so they clear the
    arriving labels. The same timing folds the table back into a row. */
 @media (prefers-reduced-motion: no-preference) {
-  :is(.ps-fo, .ps-mobile).is-ready {
+  :is(.ps-fo, .ps-mobile).is-ready, .prince-planet-stats {
     --ps-fold: 400ms ease-in-out;
+  }
+  .prince-planet-stats { transition: grid-template-rows var(--ps-fold), opacity var(--ps-fold); }
+  :is(.ps-fo, .ps-mobile).is-ready {
     --ps-travel: 340ms ease-in-out;
     transition: height var(--ps-fold), y var(--ps-fold);
   }
-  .is-ready .ps-tri { transition: transform 200ms ease, opacity 200ms ease; }
+  :is(.is-ready, .prince-planet-modal) .ps-tri { transition: transform 200ms ease, opacity 200ms ease; }
   .is-ready .ps-body::before {
     transition: transform var(--ps-travel), background-color var(--ps-travel);
   }
@@ -265,7 +268,7 @@
 /* Secondary text controls share the steady glow without pulsing at rest. */
 :is(.invite-text, .settings-menu-button, .settings-toggle, .codex-index-term,
     .codex-see-term, .about-credits, .credits a, .title-second, .index-link,
-    .token-controls button):not(:disabled):is(:hover, :focus-visible) {
+    .token-controls button, .prince-download):not(:disabled):is(:hover, :focus-visible) {
   text-shadow: 0 0 var(--invite-glow-blur) currentColor;
 }
 
@@ -313,13 +316,24 @@
 @keyframes surface-fade-out { from { opacity: 1; } to { opacity: 0; } }
 .anim-crossing-close { animation: surface-fade-out var(--m-crossing-close) ease forwards; }
 .anim-crossing-arrive { animation: surface-fade-in var(--m-crossing-arrive) var(--ease-out) both; }
-/* The run that just ended: its star and ring are unseen for a moment after the
-   card opens, then fade in together. The ring then breathes on the shared clock,
-   in brightness only, since a ring that also breathes in size marks a choice. */
-.run-star-arrive {
-  animation: surface-fade-in var(--m-run-end-star-fade) var(--ease-out) var(--m-run-end-star-delay) both;
+/* Gold blooms once on the bell and settles to a quiet ring around the star. */
+@keyframes run-star-bloom {
+  0%   { opacity: 0; transform: scale(0.15); }
+  20%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.12; transform: scale(0.38); }
 }
-.run-star-ring { opacity: calc(0.6 + 0.4 * var(--breath)); }
+@keyframes run-star-ring {
+  0%, 8% { opacity: 0; stroke: var(--gold); }
+  32%    { opacity: 0.93; stroke: var(--gold); }
+}
+.run-star-ring { opacity: 0.72; }
+.run-star-bloom {
+  opacity: 0;
+  fill: color-mix(in srgb, var(--gold) 24%, white);
+}
+@media (max-width: 600px) {
+  .run-star-bloom { scale: 1.65; }
+}
 
 /* Trace each new ring, then bring up its glyph with the arriving star. */
 @keyframes inscribe-mark {
@@ -328,12 +342,21 @@
 }
 @keyframes mark-fade-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
+  .run-star-arrive {
+    animation: surface-fade-in calc(var(--m-run-end-star-bloom) / 4) ease-out var(--m-run-end-star-delay) both;
+  }
+  .run-star-bloom {
+    animation: run-star-bloom var(--m-run-end-star-bloom) ease-out var(--m-run-end-star-delay) both;
+  }
+  .run-star-ring {
+    animation: run-star-ring var(--m-run-end-star-bloom) ease-in-out var(--m-run-end-star-delay) backwards;
+  }
   .mark-arrive > .mark-ring {
     stroke-dasharray: 1;
-    animation: inscribe-mark var(--m-run-end-star-fade) ease-in-out var(--m-run-end-star-delay) backwards;
+    animation: inscribe-mark var(--m-run-end-mark-fade) ease-in-out var(--m-run-end-star-delay) backwards;
   }
   .mark-arrive > g {
-    animation: mark-fade-in var(--m-run-end-star-fade) ease-in var(--m-run-end-star-delay) backwards;
+    animation: mark-fade-in var(--m-run-end-mark-fade) ease-in var(--m-run-end-star-delay) backwards;
   }
 }
 
@@ -360,8 +383,8 @@
   .anim-surface-in,
   .anim-announce-in,
   .anim-crossing-close,
-  .anim-crossing-arrive,
-  .run-star-arrive { animation: none; }
+  .anim-crossing-arrive { animation: none; }
+  .run-star-ring { stroke: var(--gold); }
   /* Still the breath clock, holding it mid-inhale so everything deriving from it
      keeps a tuned still-state (invite glow ~0.36, invite ring ~0.84, active halo
      ~0.75). .anim-active-halo isn't listed above because it no longer runs an

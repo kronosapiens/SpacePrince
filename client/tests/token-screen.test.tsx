@@ -35,9 +35,9 @@ it("keeps a preview stable until reroll or remount, without replacing the saved 
   try {
     render();
     const first = artwork();
-    const firstStars = container.querySelectorAll('[aria-label="Past runs"] > g').length;
+    const firstStars = container.querySelectorAll('[aria-label="Past journeys"] > g').length;
     const firstAchievements = container.querySelectorAll('[aria-label="Achievements"] > g > g').length;
-    expect(container.querySelector('[aria-label="Past runs"] > g')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Past journeys"] > g')).not.toBeNull();
     render();
     expect(artwork()).toBe(first);
     expect(seed).toHaveBeenCalledTimes(1);
@@ -45,7 +45,7 @@ it("keeps a preview stable until reroll or remount, without replacing the saved 
     act(() => container.querySelector<HTMLButtonElement>(".token-controls button")!.click());
     const second = artwork();
     expect(second).not.toBe(first);
-    expect(container.querySelectorAll('[aria-label="Past runs"] > g').length).not.toBe(firstStars);
+    expect(container.querySelectorAll('[aria-label="Past journeys"] > g').length).not.toBe(firstStars);
     expect(container.querySelectorAll('[aria-label="Achievements"] > g > g').length).not.toBe(firstAchievements);
     expect(seed).toHaveBeenCalledTimes(2);
     expect(loadPrince()).toEqual(saved);

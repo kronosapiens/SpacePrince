@@ -1,5 +1,5 @@
 import { FORTUNE_BONUS } from "@/game/fortune";
-import { ACTION_STATS } from "@/game/relational";
+import { ACTION_STATS, type StatRow } from "@/game/relational";
 import type { PlanetName, PlanetStats, Polarity, SignName } from "@/game/types";
 
 export const CONTINUE = "Continue";
@@ -20,8 +20,8 @@ export const SETTINGS = {
   volume: (label: string) => `${label} volume`,
   muted: "Muted",
   codex: "Astral Codex",
-  inspectPrince: "Inspect Prince",
-  inspectPrinceHint: "Create a Prince to inspect it here.",
+  inspectChart: "Inspect Chart",
+  inspectChartHint: "Create a Prince to inspect your chart here.",
   devMode: "Dev mode",
   version: (commit: string) => `Alpha · ${commit}`,
 };
@@ -61,7 +61,8 @@ export const CHART_COPY = {
   reroll: "Reroll chart",
   study: (planet: PlanetName) => `Study ${planet}`,
   showDescription: "Show planet description",
-  explain: (stat: string) => `Explain ${stat}`,
+  showSignDescription: "Show sign description",
+  explain: (term: string) => `Explain ${term}`,
   revealed: (planet: PlanetName) => `${planet} revealed`,
   placement: (sign: SignName) => `in ${sign}`,
 };
@@ -96,8 +97,15 @@ export const STAT_COLUMNS = {
   core: "Base",
   placement: "Place",
   gains: "Run",
+  bonus: STAT_LABEL.luck,
   total: "Total",
 } as const;
+
+export type StatColumn = Exclude<keyof typeof STAT_COLUMNS, "total">;
+
+export function statValueLabel(row: StatRow, column: StatColumn): string {
+  return `${STAT_COLUMNS[column]} ${STAT_LABEL[row.key]} ${row[column]}`;
+}
 
 export const ENCOUNTER_COPY = {
   self: "Self",
@@ -132,17 +140,38 @@ export const ENCOUNTER_RULES: Record<PlanetName, { lead: string; rule: string }>
 
 const light = (amount: number) => `${amount} Light`;
 
+export function romanNumeral(number: number): string {
+  let numeral = "";
+  for (const [value, symbol] of [
+    [1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"],
+    [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"],
+  ] as const) {
+    numeral += symbol.repeat(Math.floor(number / value));
+    number %= value;
+  }
+  return numeral;
+}
+
 export const PRINCE_COPY = {
   artwork: (name: string) => `${name} Prince artwork`,
-  pastRuns: "Past runs",
-  star: (run: number, score: number) => `Run ${run} · ${light(score)}`,
+  unrevealed: "Unrevealed",
+  revealCondition: (count: number) => `Revealed after ${count} relational encounter${count === 1 ? "" : "s"}.`,
+  formats: ["svg", "png"] as const,
+  downloadLabel: (format: string, retry: boolean) =>
+    `${retry ? "Retry downloading" : "Download"} chart as ${format.toUpperCase()}`,
+  retry: (format: string) => `Retry ${format}`,
+  pastRuns: "Past journeys",
+  star: (run: number, score: number) => `Journey ${run} · ${light(score)}`,
+  runTitle: (run: number) => `Journey ${romanNumeral(run)}`,
+  completed: "You completed all seven maps.",
+  wentDark: (map: number, ruler?: string) =>
+    `Your chart went dark on Map ${romanNumeral(map)}${ruler ? ` under ${ruler}` : ""}.`,
 };
 
 export const CROSSING = {
   title: "The Crossing",
   instruction: "Select a planet to effect it",
   resetAll: "Reset all",
-  light,
   releaseAll: "Release all",
 } as const;
 
@@ -150,14 +179,12 @@ export const CROSSING_PREVIEW = {
   gallery: "Gallery",
   title: "The Crossing · Preview",
   visit: (numeral: string) => `Start at crossing ${numeral}`,
-  again: "Begin again",
 };
 
 /** The map's accessible labels and end-of-run controls. */
 export const MAP_COPY = {
   title: "Map",
-  newRun: "New Run",
-  light: UNIT_LABEL.light,
+  titleScreen: "Title Screen",
   kind: {
     relational: "Relational encounter",
     narrative: "Narrative encounter",

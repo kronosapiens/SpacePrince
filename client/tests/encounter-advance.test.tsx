@@ -118,6 +118,7 @@ describe("encounter advancement", () => {
     expect(after.runs[0]!.encounter).toBeNull();
     expect(after.runs[0]!.light).toBe(96);
     expect(after.runs[0]!.state.Saturn.tension).toBe(0);
+    expect(after.runs[0]!.completedAt).toBeUndefined();
     expect(isOver(after.runs[0]!, after.chart, after.numRelationalEncounters)).toBe(false);
     expect(container.querySelector('[data-screen="map"]')).not.toBeNull();
     advanceTime(TIMINGS.arrival.card);
@@ -140,6 +141,7 @@ describe("encounter advancement", () => {
     expect(after.numRelationalEncounters).toBe(65);
     expect(after.runs[0]!.encounter).toBeNull();
     expect(after.runs[0]!.light).toBe(96);
+    expect(after.runs[0]!.completedAt).toBe(Math.floor(Date.now() / 1000));
     expect(isOver(after.runs[0]!, after.chart, after.numRelationalEncounters)).toBe(true);
     expect(container.querySelector('[data-screen="map"]')).not.toBeNull();
     expect(container.querySelector("[data-card]")).toBeNull();

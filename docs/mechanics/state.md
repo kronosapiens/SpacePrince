@@ -110,13 +110,14 @@ Three tiers, separated by who needs to read the data.
 **Derived** — computed at read time, never written:
 
 - The star-field derives from completed runs: Prince identity and original run index seed position, while final `light` determines radius and opacity ([nft.md](../presentation/nft.md), "The Star-Field").
-  All earlier runs are finished; the tail contributes only after it ends.
+  All earlier runs are finished.
+  The latest run contributes only once **Continue** clears its final encounter or completes the seventh Crossing.
   No separate star array or stored coordinates are needed.
 - A planet is **dark** when `tension >= resolve`, using its effective Resolve (Stamina).
   [Restoring Health](mechanics.md#10-health-and-recovery) reduces tension, down to a minimum of zero.
   In a house, a change in Stamina moves tension by the same amount before any Health payment or restoration.
-- A run is **over** when `mapsCompleted == 7` or every fielded planet is at zero Health.
-  At most one run is not-over: the active one, always at the tail of `runs`.
+- A run is **over** when `mapsCompleted == 7` or every fielded planet is at zero Health after any planet reveal.
+  An encounter awaiting **Continue** remains resumable even if all current planets are dark.
 - Map layout and node types derive from the current map seed.
 
 **Evented** — client/indexer-readable only, never contract-readable:
@@ -137,8 +138,10 @@ The sets of planets that acted and that generated Light on the current map reset
 The prototype also keeps a pending bitmap for the next inscription on the Prince artwork.
 Dismissing the inscription leaves earned marks intact.
 
-Only the tail run carries live state; earlier runs are inert apart from `light`.
-Whether to physically prune a finished run's other fields or keep the full struct is an implementation choice — conceptually the array's payload is the Light values.
+Only the latest run can be active.
+The onchain star-field needs each completed run’s `light` and index.
+The prototype’s [Journey reading](../presentation/screens.md#73-whats-shown) also uses `mapsCompleted`, the final node’s ruler for a relational encounter and the optional `completedAt` timestamp in Unix seconds.
+Older runs without a timestamp still have stars and omit the date.
 
 The packing of `Gains` remains open.
 Stamina can grow by twelve steps, Damage can fall below its starting value and [Joy](encounters.md#4-joy) can grant Fortune repeatedly.

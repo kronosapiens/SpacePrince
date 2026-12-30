@@ -14,7 +14,7 @@
 .token-header p,
 .token-header h1,
 .token-controls p { margin: 0; }
-.token-header h1 { font-size: 32px; font-weight: 400; }
+.token-header h1 { font-size: var(--title-size-large); font-weight: 400; }
 
 .token-artwork {
   width: min(100%, calc((100svh - 240px) * var(--prince-aspect-ratio)));

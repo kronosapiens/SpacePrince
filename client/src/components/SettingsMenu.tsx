@@ -131,6 +131,18 @@ export function SettingsMenu() {
             <button
               type="button"
               className="settings-menu-button"
+              disabled={!prince}
+              onPointerEnter={playHoverSound}
+              onFocus={playFocusSound}
+              onClick={() => openView("prince")}
+            >
+              <span>{SETTINGS.inspectChart}</span>
+              {arrow}
+            </button>
+            {!prince && <p>{SETTINGS.inspectChartHint}</p>}
+            <button
+              type="button"
+              className="settings-menu-button"
               onPointerEnter={playHoverSound}
               onFocus={playFocusSound}
               onClick={() => openView("codex")}
@@ -138,18 +150,6 @@ export function SettingsMenu() {
               <span>{SETTINGS.codex}</span>
               {arrow}
             </button>
-            <button
-              type="button"
-              className="settings-menu-button"
-              disabled={!prince}
-              onPointerEnter={playHoverSound}
-              onFocus={playFocusSound}
-              onClick={() => openView("prince")}
-            >
-              <span>{SETTINGS.inspectPrince}</span>
-              {arrow}
-            </button>
-            {!prince && <p>{SETTINGS.inspectPrinceHint}</p>}
             <button
               type="button"
               className="settings-menu-button"

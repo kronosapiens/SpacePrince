@@ -82,7 +82,7 @@ export function InfoCard({ ariaLabel, className = "", onClose, children, restore
           onFocus={playFocusSound}
           aria-label={closeCardLabel(ariaLabel)}
         >
-          ✕
+          <span className="close-icon" aria-hidden="true">✕</span>
         </button>
         {children}
       </div>

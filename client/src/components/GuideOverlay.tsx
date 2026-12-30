@@ -720,7 +720,7 @@ export function GuideOverlay({
         {/* Where the `?` was: the way out. */}
         <div className="guide-bar" ref={barRef} tabIndex={-1}>
           <button type="button" className="guide-close" onClick={close} onPointerEnter={playHoverSound} onFocus={playFocusSound} aria-label={closeLabel}>
-            ×
+            <span className="close-icon" aria-hidden="true">✕</span>
           </button>
         </div>
 

@@ -93,7 +93,7 @@ export const CODEX: CodexGroup[] = [
           "Each sign belongs to one of four elements, three signs apiece, spaced evenly around the circle. Fire: Aries, Leo, Sagittarius. Earth: Taurus, Virgo, Capricorn. Air: Gemini, Libra, Aquarius. Water: Cancer, Scorpio, Pisces.",
           "The signs are older than the scheme laid over them. It became systematic in the 2nd century, when Ptolemy fitted astrology to Aristotle's physics of hot and cold, wet and dry.",
         ],
-        inPlay: "Fire adds 12 Damage, water adds 12 Healing, earth adds 12 Stamina and air adds 12 Fortune.",
+        inPlay: "Fire adds 12 Damage, Water adds 12 Healing, Earth adds 12 Stamina and Air adds 12 Fortune.",
         see: ["modality", "trine", "sextile"],
       },
       {
@@ -103,7 +103,7 @@ export const CODEX: CodexGroup[] = [
           "Each season holds three signs. Cardinal signs open it and begin things: Aries, Cancer, Libra, Capricorn. Fixed signs hold its middle and sustain: Taurus, Leo, Scorpio, Aquarius. Mutable signs close it and turn toward what comes next: Gemini, Virgo, Sagittarius, Pisces.",
           "A Greek innovation. The Babylonians had the twelve signs but not this seasonal logic, which works only because the zodiac is fixed to the solstices and equinoxes.",
         ],
-        inPlay: "Cardinal signs lift Damage, mutable signs lift Healing and fixed signs lift Stamina. Modality leaves Fortune unchanged.",
+        inPlay: "Cardinal signs lift Damage, Mutable signs lift Healing and Fixed signs lift Stamina. Modality leaves Fortune unchanged.",
         see: ["element", "square"],
       },
     ],
@@ -134,7 +134,7 @@ export const CODEX: CodexGroup[] = [
         id: "sextile",
         term: "Sextile",
         paragraphs: [
-          "Two signs apart: 60°, a sixth of the circle. The lesser soft aspect, joining signs of friendly elements — fire with air, earth with water.",
+          "Two signs apart: 60°, a sixth of the circle. The lesser soft aspect, joining signs of friendly elements — Fire with Air, Earth with Water.",
         ],
         inPlay: "Carries a sixth of an effect onward, in kind.",
         see: ["aspect", "trine"],

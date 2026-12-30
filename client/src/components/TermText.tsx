@@ -53,13 +53,19 @@ const VAR_RE = /\{(\w+)\}/;
 /** `**…**` marks a run of free emphasis (the mint framing's register). */
 const BOLD_RE = /\*\*(.+?)\*\*/;
 
+export type PlanetRenderer = typeof planetName;
+
 /** Marks stats and named terms in plain copy, with `**…**` for emphasis and
  *  `{name}` slots for caller-supplied values. */
-export function TermText({ text, vars }: { text: string; vars?: Record<string, ReactNode> }): ReactNode {
+export function TermText({ text, vars, renderPlanet = planetName }: {
+  text: string;
+  vars?: Record<string, ReactNode>;
+  renderPlanet?: PlanetRenderer;
+}): ReactNode {
   // Placeholders first: a filled value is already a node, so only the prose
   // runs around it go through the markup passes.
   return text.split(VAR_RE).map((part, i) => (
-    <Fragment key={i}>{i % 2 === 1 ? vars?.[part] : emphasis(part)}</Fragment>
+    <Fragment key={i}>{i % 2 === 1 ? vars?.[part] : emphasis(part, renderPlanet)}</Fragment>
   ));
 }
 
@@ -68,19 +74,20 @@ export function planetName(planet: PlanetName): ReactNode {
   return <span style={{ color: PLANET_PRIMARY[planet] }}>{planet}</span>;
 }
 
-function emphasis(text: string): ReactNode {
-  return text.split(BOLD_RE).map((part, i) =>
-    i % 2 === 1 ? <strong key={i}>{accentTerms(part)}</strong> : <Fragment key={i}>{accentTerms(part)}</Fragment>,
-  );
+function emphasis(text: string, renderPlanet: PlanetRenderer): ReactNode {
+  return text.split(BOLD_RE).map((part, i) => {
+    const content = accentTerms(part, renderPlanet);
+    return i % 2 === 1 ? <strong key={i}>{content}</strong> : <Fragment key={i}>{content}</Fragment>;
+  });
 }
 
 /** Keep a Light quantity together when it appears in prose. */
 const WORD_RE = new RegExp(`\\b(\\d+ ${UNIT_LABEL.light}|\\w+)\\b`);
 
-function accentTerms(text: string): ReactNode {
+function accentTerms(text: string, renderPlanet: PlanetRenderer): ReactNode {
   return text.split(WORD_RE).map((part, i) => {
     if (Object.hasOwn(PLANET_PRIMARY, part)) {
-      return <Fragment key={i}>{planetName(part as PlanetName)}</Fragment>;
+      return <Fragment key={i}>{renderPlanet(part as PlanetName)}</Fragment>;
     }
     const mark = part === HEALTH ? "arc" : statElements.get(part);
     if (mark) return <StatLabel key={i} name={part} mark={mark} />;

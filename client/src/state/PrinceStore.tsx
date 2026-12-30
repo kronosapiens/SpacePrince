@@ -44,9 +44,7 @@ export function usePrinceDispatch(): Dispatch<PrinceAction> {
   return dispatch;
 }
 
-/** The active (tail) run, or null if the Prince has none yet. Callers check
- *  `isOver(run, prince.chart, prince.numRelationalEncounters)` to tell an in-progress
- *  run from a just-finished one. */
+/** The latest run, even if finished. Use `hasLiveRun(prince)` to check whether it can resume. */
 export function useActiveRun(): Run | null {
   const prince = usePrince();
   return prince?.runs.at(-1) ?? null;

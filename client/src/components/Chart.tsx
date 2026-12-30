@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
-import { PLANETS, SIGNS } from "@/game/data";
+import { PLANETS, RULERSHIP, SIGNS } from "@/game/data";
 import { getAspects } from "@/game/aspects";
-import { houseRuler, houseSign } from "@/game/chart";
+import { houseSign } from "@/game/chart";
 import { isCombusted } from "@/game/combust";
 import type { ProjectedEffect } from "@/game/projections";
 import { getEffectiveStatsFromPlacement } from "@/game/relational";
@@ -16,6 +16,7 @@ import {
 import { PropagationLine } from "@/components/PropagationLine";
 import { useMobileLayout } from "@/components/useMobileLayout";
 import { SvgRotation } from "@/components/SvgRotation";
+import { svgDialogTrigger } from "@/components/svgDialogTrigger";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
 import {
   RESOLVE_ARC_ANCHOR_DEG, RESOLVE_ARC_R,
@@ -142,6 +143,9 @@ export interface ChartProps {
   side?: "self" | "other";
   onPlanetClick?: (p: PlanetName) => void;
   onPlanetHover?: (p: PlanetName | null) => void;
+  onSignClick?: (sign: SignName) => void;
+  /** The Prince opens a reading for every planet, including unrevealed ones. */
+  planetDialog?: boolean;
   /** When true, the player's tappable planets carry a quiet breathing ring
    *  inviting a choice — the relational decision phase. Off everywhere else. */
   inviteInteraction?: boolean;
@@ -209,6 +213,8 @@ export function Chart(props: ChartProps) {
     side,
     onPlanetClick,
     onPlanetHover,
+    onSignClick,
+    planetDialog = false,
     inviteInteraction = false,
     interactionPlanets,
     ringVerb,
@@ -333,6 +339,7 @@ export function Chart(props: ChartProps) {
         const rb = to.glyphR + 4;
         return (
           <line key={aspectKey(a.from, a.to)}
+            data-inspection={planetDialog && isActive ? "aspect" : undefined}
             data-guide={side ? `aspect-${side}-${a.from.toLowerCase()}-${a.to.toLowerCase()}` : undefined}
             x1={from.cx + ux * ra} y1={from.cy + uy * ra}
             x2={to.cx - ux * rb} y2={to.cy - uy * rb}
@@ -367,6 +374,7 @@ export function Chart(props: ChartProps) {
     : null;
 
   const handleClick = passive ? undefined : onPlanetClick;
+  const handleSignClick = passive ? undefined : onSignClick;
   // A new hover or focus supplies the preview; leaving restores the other input.
   const handleHover = canPreview ? (planet: PlanetName | null) => {
     pointerPlanet.current = planet;
@@ -406,7 +414,7 @@ export function Chart(props: ChartProps) {
       className={["chart-svg", tuning.showGlow ? "" : "no-glow", className ?? ""].filter(Boolean).join(" ")}
       style={style}
       data-guide={side ? `wheel-${side}` : undefined}
-      role={handleClick ? "group" : "img"}
+      role={handleClick || handleSignClick ? "group" : "img"}
       aria-label={CHART_COPY.label(chart.name, side === "other")}
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -459,7 +467,8 @@ export function Chart(props: ChartProps) {
       <circle cx={CHART_CENTER} cy={CHART_CENTER} r={INNER_RING_R}
         fill="none" stroke={NEUTRAL.gold} strokeOpacity={CHART_STYLE.ring.inner.opacity} strokeWidth={CHART_STYLE.ring.inner.stroke} />
       <SignTicks />
-      <SignLabels chart={chart} activeHouse={tuning.showHouseHighlight ? activeHouse : undefined} showGlow={tuning.showGlow} />
+      <SignLabels chart={chart} activeHouse={tuning.showHouseHighlight ? activeHouse : undefined}
+        showGlow={tuning.showGlow} onSignClick={handleSignClick} />
       {aspectLines}
       {propagationLines}
 
@@ -478,7 +487,7 @@ export function Chart(props: ChartProps) {
             key={p.planet}
             tuning={tuning}
             point={p}
-            hitRadius={mobile ? Math.min(MOBILE_PLANET_HIT_R, ...points
+            hitRadius={mobile || planetDialog ? Math.min(MOBILE_PLANET_HIT_R, ...points
               .filter((other) => other !== p)
               .map((other) => (Math.hypot(p.cx - other.cx, p.cy - other.cy) - MOBILE_PLANET_HIT_GAP) / 2)) : undefined}
             combusted={combusted}
@@ -490,6 +499,7 @@ export function Chart(props: ChartProps) {
             onClick={handleClick}
             onHover={handleHover}
             onFocus={handleFocus}
+            dialog={planetDialog}
             passive={passive}
             eligible={interactionPlanets ? interactionPlanets.has(p.planet) : !combusted}
             invite={inviteInteraction && (!selectedPlanet || partnerPlanet === null)}
@@ -563,7 +573,7 @@ function PlanetGlyph({
   tuning,
   point, hitRadius, combusted, fortunate, ghost,
   selected, active, hovered,
-  onClick, onHover, onFocus, passive, eligible, invite, ringVerb,
+  onClick, onHover, onFocus, dialog, passive, eligible, invite, ringVerb,
   actionPulse, combusting,
   effectPolarity,
   animationEpoch,
@@ -581,6 +591,7 @@ function PlanetGlyph({
   onClick?: (p: PlanetName) => void;
   onHover?: (p: PlanetName | null) => void;
   onFocus?: (p: PlanetName | null) => void;
+  dialog: boolean;
   passive: boolean;
   eligible: boolean;
   invite: boolean;
@@ -594,33 +605,18 @@ function PlanetGlyph({
   const c = PLANET_PRIMARY[point.planet];
   // Active state is carried by the ring, not glyph size.
   const r = point.glyphR;
-  const interactive = !passive && (!!onClick || !!onHover) && eligible && !ghost;
+  const interactive = !passive && (!!onClick || !!onHover) && eligible && (!ghost || dialog);
   const [focused, setFocused] = useState(false);
 
   const handleClick = onClick && interactive
-    ? (e: MouseEvent) => { e.stopPropagation(); onClick(point.planet); }
+    ? (e: MouseEvent<SVGGElement>) => {
+        e.stopPropagation();
+        if (dialog) e.currentTarget.focus();
+        onClick(point.planet);
+      }
     : undefined;
   const handleEnter = onHover && interactive ? () => onHover(point.planet) : undefined;
   const handleLeave = onHover && interactive ? () => onHover(null) : undefined;
-
-  if (ghost) {
-    // Same shape, ghostly.
-    return (
-      <g transform={`translate(${point.cx}, ${point.cy})`}>
-        <circle r={point.glyphR} fill="none"
-          stroke={c} strokeOpacity={CHART_STYLE.ghost.outlineOpacity}
-          strokeWidth={Math.max(CHART_STYLE.planet.rimStrokeMin, point.glyphR * CHART_STYLE.planet.rimStrokeRatio)}
-          strokeDasharray={CHART_STYLE.ghost.dash} />
-        <text textAnchor="middle" dominantBaseline="central"
-          fontSize={Math.round(point.glyphR * CHART_STYLE.planet.symbolRatio)} fill={c} fillOpacity={CHART_STYLE.ghost.glyphOpacity}
-          fontFamily="'Cormorant Garamond', 'Noto Sans Symbols 2', 'Apple Symbols', serif"
-          fontWeight={600}
-          style={{ pointerEvents: "none", userSelect: "none" }}>
-          {PLANET_GLYPH[point.planet]}
-        </text>
-      </g>
-    );
-  }
 
   const fill = combusted ? NEUTRAL.char : PLANET_DISC[point.planet];
   const fillOpacity = combusted ? 1 : CHART_STYLE.planet.discOpacity;
@@ -637,7 +633,7 @@ function PlanetGlyph({
   const epoch = animationEpoch ?? 0;
   const outerClass = actionPulse ? "anim-action-glow" : undefined;
 
-  const ringShown = active || selected || ((invite || focused) && interactive);
+  const ringShown = dialog ? interactive && hovered : active || selected || ((invite || focused) && interactive);
   const ringSteady = active || selected || hovered || focused;
   // Mist keeps the interaction ring distinct from the brighter Health arc
   // just inside it. Once a verb is known, the ring shows its colour.
@@ -652,7 +648,8 @@ function PlanetGlyph({
       tabIndex={handleClick ? 0 : undefined}
       aria-label={handleClick ? point.planet : undefined}
       aria-description={fortunate && FORTUNE_EFFECT}
-      aria-pressed={handleClick ? selected : undefined}
+      aria-pressed={handleClick && !dialog ? selected : undefined}
+      aria-haspopup={handleClick && dialog ? "dialog" : undefined}
       onKeyDown={handleClick ? (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -672,7 +669,7 @@ function PlanetGlyph({
         setFocused(false);
         if (interactive) onFocus?.(null);
       }}
-      style={{ cursor: interactive ? "pointer" : "default", color: c }}
+      style={{ cursor: dialog ? undefined : interactive ? "pointer" : "default", color: c }}
       className={outerClass}
     >
       {handleClick && hitRadius != null && (
@@ -696,12 +693,14 @@ function PlanetGlyph({
           with it, so a committed choice can't read dimmer than a hovered one. */}
       {ringShown && !active && tuning.showGlow && (
         <circle r={INVITE_HALO_R}
+          data-inspection={dialog ? "ring" : undefined}
           fill={halo}
           className={ringSteady ? undefined : "anim-invite-glow"}
           style={{ opacity: ringSteady ? CHART_STYLE.invite.halo.steady : undefined, pointerEvents: "none" }} />
       )}
       {ringShown && (
         <circle r={INTERACTION_RING_R} fill="none"
+          data-inspection={dialog ? "ring" : undefined}
           stroke={ringColor} strokeWidth={CHART_STYLE.interactionRing.stroke}
           className={ringSteady ? "invite-ring" : "invite-ring anim-invite-ring"}
           style={{
@@ -728,14 +727,15 @@ function PlanetGlyph({
       <g className={combusting ? "anim-combust" : undefined}>
         {/* The guide measures the disc, not the group: the halo and ring
             around it breathe, and a box that breathes moves the guide's ring. */}
-        <circle r={r} data-guide={guideId}
-          fill={fill} fillOpacity={fillOpacity}
-          stroke={rim} strokeOpacity={rimOpacity}
+        <circle r={r} data-guide={ghost ? undefined : guideId}
+          fill={ghost ? "none" : fill} fillOpacity={fillOpacity}
+          stroke={ghost ? c : rim} strokeOpacity={ghost ? CHART_STYLE.ghost.outlineOpacity : rimOpacity}
+          strokeDasharray={ghost ? CHART_STYLE.ghost.dash : undefined}
           strokeWidth={fortunate ? CHART_STYLE.fortune.stroke : Math.max(CHART_STYLE.planet.rimStrokeMin, r * CHART_STYLE.planet.rimStrokeRatio)}
           style={{ filter: rimGlow }} />
         <text textAnchor="middle" dominantBaseline="central"
           fontSize={Math.round(r * CHART_STYLE.planet.symbolRatio)}
-          fill={glyphFill}
+          fill={ghost ? c : glyphFill} fillOpacity={ghost ? CHART_STYLE.ghost.glyphOpacity : undefined}
           fontFamily="'Cormorant Garamond', 'Noto Sans Symbols 2', 'Apple Symbols', serif"
           fontWeight={600}
           style={{ pointerEvents: "none", userSelect: "none" }}>
@@ -883,14 +883,15 @@ function ArcStroke({
     strokeWidth: width,
   };
   if (to - from >= 360) return <circle r={r} {...shared} />;
+  return <path d={arcPath(r, from, to)} strokeLinecap="round" {...shared} />;
+}
+
+function arcPath(r: number, from: number, to: number) {
   const a = polar(0, 0, r, from);
   const b = polar(0, 0, r, to);
   const large = to - from > 180 ? 1 : 0;
   // sweep-flag 0 draws counterclockwise on screen (SVG's y axis points down).
-  return (
-    <path d={`M ${a.x} ${a.y} A ${r} ${r} 0 ${large} 0 ${b.x} ${b.y}`}
-      strokeLinecap="round" {...shared} />
-  );
+  return `M ${a.x} ${a.y} A ${r} ${r} 0 ${large} 0 ${b.x} ${b.y}`;
 }
 
 /**
@@ -986,22 +987,34 @@ function SignTicks() {
   return <g>{lines}</g>;
 }
 
-function SignLabels({ chart, activeHouse, showGlow }: Pick<ChartProps, "chart" | "activeHouse"> & { showGlow: boolean }) {
+function SignLabels({
+  chart, activeHouse, showGlow, onSignClick,
+}: Pick<ChartProps, "chart" | "activeHouse" | "onSignClick"> & { showGlow: boolean }) {
   const ascSignIdx = SIGNS.indexOf(chart.ascendantSign);
   const activeSign = activeHouse ? houseSign(chart, activeHouse) : undefined;
-  const activeColor = activeHouse ? PLANET_PRIMARY[houseRuler(chart, activeHouse)] : undefined;
+  const hitArc = onSignClick && arcPath(SIGN_LABEL_R, -15, 15);
   const out = [];
   for (let i = 0; i < 12; i++) {
     const sign = SIGNS[i]!;
     const active = sign === activeSign;
-    const offset = (i - ascSignIdx + 12) % 12;
-    const ang = 180 + offset * 30 + 15;
+    const color = PLANET_PRIMARY[RULERSHIP[sign]];
+    const ang = signMidDeg(i, ascSignIdx);
     const p = polar(CHART_CENTER, CHART_CENTER, SIGN_LABEL_R, ang);
     out.push(
       <g key={`sl_${i}`} transform={`translate(${p.x}, ${p.y})`}
-        fill={active ? activeColor : NEUTRAL.bone}
+        {...onSignClick && svgDialogTrigger(sign, () => onSignClick(sign))}
+        className={onSignClick && "sign-label"}
+        color={onSignClick && color}
+        fill={active ? color : NEUTRAL.bone}
         fillOpacity={active ? CHART_STYLE.signLabel.activeOpacity : CHART_STYLE.signLabel.opacity}
-        style={active && showGlow ? { filter: `drop-shadow(0 0 ${CHART_STYLE.signLabel.glow}px ${activeColor})` } : undefined}>
+        style={{
+          filter: active && showGlow ? `drop-shadow(0 0 ${CHART_STYLE.signLabel.glow}px ${color})` : undefined,
+          "--sign-glow": onSignClick && `${showGlow ? CHART_STYLE.signLabel.glow : 0}px`,
+        } as CSSProperties}>
+        {hitArc && (
+          <path data-inspection="sign" d={hitArc} transform={`rotate(${-ang}) translate(${-SIGN_LABEL_R} 0)`}
+            fill="none" stroke="transparent" strokeWidth={OUTER_RING_R - INNER_RING_R} />
+        )}
         <text textAnchor="middle" dominantBaseline="central" y={-12}
           fontSize={20}
           letterSpacing="2"
