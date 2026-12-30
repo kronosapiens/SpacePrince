@@ -47,7 +47,7 @@ export async function downloadPrince(artwork: SVGSVGElement, format: PrinceForma
   svg.querySelector(".chart-svg")?.setAttribute("role", "img");
   svg.querySelectorAll(".run-star-arrive, .mark-arrive").forEach((node) => node.removeAttribute("class"));
   svg.querySelectorAll('[role="button"]').forEach((node) => {
-    for (const attribute of ["role", "tabindex", "aria-haspopup"]) node.removeAttribute(attribute);
+    for (const attribute of ["role", "tabindex", "aria-haspopup", "data-hovered"]) node.removeAttribute(attribute);
   });
   if (format === "png") {
     svg.setAttribute("width", String(2 * artwork.viewBox.baseVal.width));

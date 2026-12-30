@@ -41,17 +41,21 @@ export const STAR_RECTANGLES = (() => {
 })();
 
 export const STAR_STYLE = {
-  minRadius: 0.75,
-  coreRadius: 1,
   minOpacity: 0.1,
   lightScale: 256,
-  glow: { core: 0.5, mid: 0.14 },
+  core: { radius: 1.4, growth: 0.38 },
+  glow: {
+    radius: 2, growth: 6, innerScale: 0.45, innerOpacity: 0.48,
+    stops: [
+      [0, 1], [0.09, 0.81], [0.18, 0.51], [0.3, 0.265],
+      [0.46, 0.112], [0.68, 0.034], [0.85, 0.008], [1, 0],
+    ],
+  },
+  inspectionScale: 2.05,
   /** The arrival starts with a visible point even at zero Light. */
   bloom: { radius: 23, growth: 10, coreRadius: 2.25, coreGrowth: 0.6 },
-  /** Around the star of the run that just ended, on the card that opens then.
-   *  Stars sit at least 16 units inside the artwork's edge, so the radius
-   *  stays at or under 16. The stroke is in screen pixels. */
-  ring: { radius: 14, stroke: 1 },
+  /** Stars sit at least 16 units inside the artwork. Both strokes use screen pixels. */
+  ring: { radius: 14, stroke: 1, hitStroke: 24 },
 } as const;
 
 /** Prince artwork units (800 × 1000), separate from the chart's stroke scale. */

@@ -10,7 +10,7 @@ import { PRINCE_CHART_INSET } from "@/svg/viewbox";
 import { SPANDREL_PATH, STAR_RECTANGLES } from "@/svg/prince-style";
 import { PRINCE_COPY } from "@/copy/interface";
 
-export type PrinceSelection = { planet: PlanetName } | { sign: SignName } | { achievement: Achievement };
+export type PrinceSelection = { planet: PlanetName } | { sign: SignName } | { achievement: Achievement } | { runIndex: number };
 
 export function PrinceArtwork({ prince, arrivingMarks, arrivingRunId, onInspect, svgRef }: {
   prince: Prince;
@@ -23,7 +23,8 @@ export function PrinceArtwork({ prince, arrivingMarks, arrivingRunId, onInspect,
   return (
     <svg ref={svgRef} className="prince-artwork" viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg" aria-label={PRINCE_COPY.artwork(prince.chart.name)}>
       <rect width="800" height="1000" fill={NEUTRAL.void} />
-      <RunStars prince={prince} arrivingRunId={arrivingRunId} />
+      <RunStars prince={prince} arrivingRunId={arrivingRunId}
+        onInspect={onInspect && ((runIndex) => onInspect({ runIndex }))} />
       <svg
         x={PRINCE_CHART_INSET}
         y={100 + PRINCE_CHART_INSET}

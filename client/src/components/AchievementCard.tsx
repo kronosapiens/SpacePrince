@@ -1,10 +1,9 @@
 import { MARKS } from "@/copy/achievements";
 import { MARK, type Achievement } from "@/data/achievements";
 import { PLANETS } from "@/game/data";
-import { STAT_LABEL } from "@/copy/interface";
+import { romanNumeral, STAT_LABEL } from "@/copy/interface";
 import type { Run } from "@/game/types";
 import { AchievementMark } from "./AchievementMarks";
-import { romanHouse } from "./HouseCoin";
 import { TermText, type PlanetRenderer } from "./TermText";
 
 function progressFor(id: Achievement["id"], run?: Run) {
@@ -12,9 +11,9 @@ function progressFor(id: Achievement["id"], run?: Run) {
   if (!progress) return;
   switch (id) {
     case MARK.sevenVoices: return progress.voices.join(", ");
-    case MARK.zodiac: return progress.houses.map(romanHouse).join(", ");
+    case MARK.zodiac: return progress.houses.map(romanNumeral).join(", ");
     case MARK.musicOfTheSpheres: return progress.rulers.join(", ");
-    case MARK.festival: return progress.joys.map(romanHouse).join(", ");
+    case MARK.festival: return progress.joys.map(romanNumeral).join(", ");
     case MARK.philosophersStone: return PLANETS.flatMap((planet) => {
       const stats = progress.grown[planet];
       return stats?.length ? [`${planet} · ${stats.map((key) => STAT_LABEL[key]).join(", ")}`] : [];

@@ -6,7 +6,7 @@ import { BeginButton } from "@/components/BeginButton";
 import { LightStack } from "@/components/LightStack";
 import { MapDiagram, mapNodeRuler } from "@/components/MapDiagram";
 import { MapGuide } from "@/components/MapGuide";
-import { MAP_COPY } from "@/copy/interface";
+import { MAP_COPY, romanNumeral } from "@/copy/interface";
 import { useFirstGuide } from "@/components/useFirstGuide";
 import { usePrince, useActiveRun } from "@/state/PrinceStore";
 import { playUISound, setTheme } from "@/audio/engine";
@@ -20,9 +20,6 @@ import { unlockedPlanets } from "@/game/unlocks";
 import { chartRuler } from "@/game/chart";
 import { timings } from "@/svg/timings";
 import type { Run } from "@/game/types";
-
-/** Roman numerals for the current map. */
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
 
 export function MapScreen() {
   const prince = usePrince();
@@ -81,7 +78,7 @@ export function MapScreen() {
       closing={!!crossing && crossing !== "arrive"} onContinue={setCrossing} />;
   }
 
-  const mapIndex = Math.min(run.mapsCompleted, MAPS_PER_RUN - 1);
+  const mapNumber = Math.min(run.mapsCompleted + 1, MAPS_PER_RUN);
   const handleNodeEnter = (nodeId: string) => {
     setGuideOpen(false);
     enterNode(nodeId);
@@ -113,7 +110,7 @@ export function MapScreen() {
           />
         </div>
         <div className="map-index">
-          <span className="map-index-v">{ROMAN[mapIndex]}</span>
+          <span className="map-index-v">{romanNumeral(mapNumber)}</span>
         </div>
       </div>
       <LightStack className="anim-surface-in" light={run.light}>

@@ -140,6 +140,18 @@ export const ENCOUNTER_RULES: Record<PlanetName, { lead: string; rule: string }>
 
 const light = (amount: number) => `${amount} Light`;
 
+export function romanNumeral(number: number): string {
+  let numeral = "";
+  for (const [value, symbol] of [
+    [1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"],
+    [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"],
+  ] as const) {
+    numeral += symbol.repeat(Math.floor(number / value));
+    number %= value;
+  }
+  return numeral;
+}
+
 export const PRINCE_COPY = {
   artwork: (name: string) => `${name} Prince artwork`,
   revealCondition: (count: number) => `Revealed after ${count} relational encounter${count === 1 ? "" : "s"}.`,
@@ -147,8 +159,12 @@ export const PRINCE_COPY = {
   downloadLabel: (format: string, retry: boolean) =>
     `${retry ? "Retry downloading" : "Download"} chart as ${format.toUpperCase()}`,
   retry: (format: string) => `Retry ${format}`,
-  pastRuns: "Past runs",
-  star: (run: number, score: number) => `Run ${run} · ${light(score)}`,
+  pastRuns: "Past journeys",
+  star: (run: number, score: number) => `Journey ${run} · ${light(score)}`,
+  runTitle: (run: number) => `Journey ${romanNumeral(run)}`,
+  completed: "You completed all seven maps.",
+  wentDark: (map: number, ruler?: string) =>
+    `Your chart went dark on Map ${romanNumeral(map)}${ruler ? ` under ${ruler}` : ""}.`,
 };
 
 export const CROSSING = {

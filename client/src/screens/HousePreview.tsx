@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { setTheme } from "@/audio/engine";
-import { romanHouse } from "@/components/HouseCoin";
 import { PlayerChartLayout } from "@/components/PlayerChartLayout";
-import { HOUSE_PREVIEW as copy } from "@/copy/interface";
+import { HOUSE_PREVIEW as copy, romanNumeral } from "@/copy/interface";
 import { HOUSES } from "@/data/houses";
 import { houseSign, runChart, seededChart } from "@/game/chart";
 import { PLANETS, SIGNS, UNLOCK_THRESHOLDS } from "@/game/data";
@@ -92,7 +91,7 @@ export default function HousePreview() {
         <div>
           {HOUSES.map(({ num, name }) => (
             <button key={num} type="button" aria-label={name} aria-current={num === house ? "step" : undefined}
-              onClick={() => start({ house: num })}>{romanHouse(num)}</button>
+              onClick={() => start({ house: num })}>{romanNumeral(num)}</button>
           ))}
         </div>
         <span>

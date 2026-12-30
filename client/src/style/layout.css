@@ -1423,6 +1423,10 @@ button.ps-epithet:is(:hover, :focus-visible),
   stroke-width: var(--stroke-heavy);
   opacity: 1;
 }
+.prince-artwork [aria-haspopup="dialog"]:is([data-hovered], :focus-visible) :is(.run-star-ring, .star-highlight) {
+  stroke: var(--gold);
+  opacity: 1;
+}
 :is(.achievement-modal, .prince-reading) .info-card-stage {
   width: min(480px, 100%);
   aspect-ratio: auto;
@@ -1462,6 +1466,13 @@ button.ps-epithet:is(:hover, :focus-visible),
   .prince-reading .ps-title { font-size: var(--readout-size); }
   .prince-planet-modal .ps-epithet { font-size: var(--settings-label-size); }
 }
+.prince-star-modal .info-card-stage { width: fit-content; min-width: min(400px, 100%); padding-top: 0; }
+/* Keep the space above the halo inside the article's scroll area. */
+.prince-star-modal article { padding-top: var(--pad); }
+.prince-star-modal article > svg { width: 90px; margin-bottom: 6px; overflow: visible; }
+.prince-star-modal time { display: block; color: var(--mist); }
+.prince-star-modal .light-readout { justify-content: center; }
+.prince-star-modal .ps-description { display: block; margin-bottom: 0; text-wrap: balance; }
 .achievement-modal h2 { margin: 0; font-weight: 400; }
 .achievement-modal p { margin: var(--pad-tight) 0 0; }
 .achievement-progress {

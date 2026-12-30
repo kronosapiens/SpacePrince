@@ -336,7 +336,9 @@ describe("entry screens", () => {
     click(element(".begin-btn"));
     act(() => vi.advanceTimersByTime(TIMINGS.crossing.close));
     const completed = loadPrince()!;
-    expect(completed.runs[0]).toMatchObject({ ...run, mapsCompleted: MAPS_PER_RUN });
+    expect(completed.runs[0]).toMatchObject({
+      ...run, mapsCompleted: MAPS_PER_RUN, completedAt: Math.floor(Date.now() / 1000),
+    });
     expect(completed.runs[0]!.pendingAchievements).toBeFalsy();
     expect(element(".map-index-v").textContent).toBe("VII");
     expect(container.querySelector(".begin-btn")).toBeNull();
@@ -379,7 +381,7 @@ describe("entry screens", () => {
     const card = document.querySelector(".prince-modal")!;
     expect(card.querySelectorAll(".run-star-arrive .run-star-ring")).toHaveLength(1);
     expect(card.querySelector('.mark-arrive[aria-label="The Far Shore"]')).not.toBeNull();
-    expect(card.querySelector(".run-star-arrive title")!.textContent).toContain("24 Light");
+    expect(card.querySelector('[aria-label="Past journeys"] [role="button"]')!.getAttribute("aria-label")).toContain("24 Light");
     expect(card.textContent).not.toContain("Light24");
     const artwork = card.querySelector(".prince-artwork");
     click(card.querySelector('button[aria-label="Download chart as SVG"]')!);
@@ -394,7 +396,7 @@ describe("entry screens", () => {
     click(element('[aria-label="Open settings"]'));
     click([...document.querySelectorAll(".settings-menu-button")].find((button) => button.textContent === "Inspect Chart")!);
     const inspected = document.querySelector(".prince-modal")!;
-    expect(inspected.querySelectorAll('[aria-label="Past runs"] > g')).toHaveLength(1);
+    expect(inspected.querySelectorAll('[aria-label="Past journeys"] > g')).toHaveLength(1);
     expect(inspected.querySelector(".run-star-arrive, .run-star-ring")).toBeNull();
     expect([...inspected.querySelectorAll(".prince-download")].map((button) => button.textContent)).toEqual(["svg", "png"]);
   });
@@ -458,6 +460,7 @@ describe("entry screens", () => {
     act(() => vi.advanceTimersByTime(1));
     const crossed = loadPrince()!.runs[0]!;
     expect(crossed.mapsCompleted).toBe(1);
+    expect(crossed.completedAt).toBeUndefined();
     expect(crossed.map.id).not.toBe(run.map.id);
     expect(crossed.state).toEqual(run.state);
     expect(element(".map-index-v").textContent).toBe("II");

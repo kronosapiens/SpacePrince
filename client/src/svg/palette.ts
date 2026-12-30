@@ -60,6 +60,7 @@ export const ELEMENT_COLOR: Record<ElementType, string> = {
 };
 
 export const LIGHT_COLOR = NEUTRAL.gold;
+export const STAR_CORE = "#FFF8E8";
 export const HEALTH_COLOR = "#EAF0FE"; // Silver
 export const FORTUNE_COLOR = ELEMENT_COLOR[statElement("luck")];
 

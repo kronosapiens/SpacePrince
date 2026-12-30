@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { useActiveRun, usePrince, usePrinceDispatch } from "./PrinceStore";
 import { resolveTurn, type TurnResult } from "@/game/turn";
-import { beginRun, enterNode, FIRST_MAP_SEED, isOver, rolloverMap as rolloverMapFn } from "@/game/run";
+import { beginRun, enterNode, FIRST_MAP_SEED, isOver, MAPS_PER_RUN, rolloverMap } from "@/game/run";
 import { randomSeed } from "@/game/rng";
 import { loadDevSettings } from "./settings";
 import { TERMINAL_NODE_ID } from "@/game/map-gen";
@@ -74,12 +74,22 @@ export function useCommitTurn() {
   );
 }
 
+/** Called when leaving a fatal encounter or completing the last Crossing. */
+export function recordRunEnd(run: Run): Run {
+  return { ...run, completedAt: Math.floor(Date.now() / 1000) };
+}
+
+export function finishCrossing(draft: Run, seed?: number): Run {
+  const crossed = rolloverMap(draft, seed);
+  return crossed.mapsCompleted === MAPS_PER_RUN ? recordRunEnd(crossed) : crossed;
+}
+
 /** Commit the Crossing's trades and map completion together on Continue. */
 export function useRolloverMap() {
   const dispatch = usePrinceDispatch();
   return useCallback(
     (draft: Run, seed?: number): Run => {
-      const nextRun = rolloverMapFn(draft, seed);
+      const nextRun = finishCrossing(draft, seed);
       dispatch({ kind: "commitRun", run: nextRun });
       return nextRun;
     },

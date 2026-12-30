@@ -6,12 +6,14 @@ import { InfoCard } from "./InfoCard";
 import { PrinceArtwork, type PrinceSelection } from "./PrinceArtwork";
 import { PrincePlanetCard } from "./PrincePlanetCard";
 import { PrinceSignCard } from "./PrinceSignCard";
-import { planetName } from "./TermText";
+import { JourneyStar } from "./RunStars";
+import { planetName, TermText } from "./TermText";
 import { achievementCopy, MARKS } from "@/copy/achievements";
-import { PRINCE_COPY } from "@/copy/interface";
+import { PRINCE_COPY, UNIT_LABEL } from "@/copy/interface";
+import { withArticle } from "@/copy/placements";
 import { playStar, playUISound } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
-import { isOver } from "@/game/run";
+import { isOver, MAPS_PER_RUN } from "@/game/run";
 import type { PlanetName, Prince } from "@/game/types";
 import { usePrinceDispatch } from "@/state/PrinceStore";
 import { downloadPrince, type PrinceFormat } from "@/svg/download-prince";
@@ -86,6 +88,31 @@ export function PrinceCard({ prince, arrivingRunId, onClose }: {
       return (
         <InfoCard ariaLabel={selection.sign} className="prince-sign-modal prince-reading" onClose={dismiss}>
           <PrinceSignCard prince={prince} sign={selection.sign} renderPlanet={renderPlanet} />
+        </InfoCard>
+      );
+    }
+    if ("runIndex" in selection) {
+      const { light, completedAt, mapsCompleted, map } = prince.runs[selection.runIndex]!;
+      const last = map.rolledNodes[map.currentNodeId];
+      const ruler = last?.kind === "relational" && last.ruler ? withArticle(last.ruler) : undefined;
+      const title = PRINCE_COPY.runTitle(selection.runIndex + 1);
+      const date = completedAt === undefined ? null : new Date(completedAt * 1000);
+      return (
+        <InfoCard ariaLabel={title} className="prince-star-modal prince-reading" onClose={dismiss}>
+          <article>
+            <JourneyStar light={light} />
+            <h2 className="ps-title">{title}</h2>
+            {date && <time dateTime={date.toISOString()}>{date.toLocaleDateString("en-US", { dateStyle: "long" })}</time>}
+            <div className="light-readout">
+              <span className="eyebrow"><TermText text={UNIT_LABEL.light} /></span>{" "}
+              <span className="light-readout-v">{light.toLocaleString("en-US")}</span>
+            </div>
+            <p className="ps-description">
+              {mapsCompleted >= MAPS_PER_RUN ? PRINCE_COPY.completed : (
+                <TermText text={PRINCE_COPY.wentDark(mapsCompleted + 1, ruler)} renderPlanet={renderPlanet} />
+              )}
+            </p>
+          </article>
         </InfoCard>
       );
     }

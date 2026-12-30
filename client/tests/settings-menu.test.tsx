@@ -9,7 +9,7 @@ import { loadPrince, savePrince } from "@/state/prince";
 import { getMusicVolume, getSoundVolume, setMusicVolume, setSoundVolume } from "@/audio/engine";
 import { createStubPrince } from "./fixtures";
 import { derivePlacements } from "@/game/chart";
-import { beginRun } from "@/game/run";
+import { beginRun, MAPS_PER_RUN } from "@/game/run";
 import { getEffectiveStats } from "@/game/relational";
 import { PLANET_INTRODUCTIONS } from "@/copy/planets";
 import { MARK, achievementBit } from "@/data/achievements";
@@ -83,7 +83,7 @@ describe("settings menu", () => {
     expect(rerolled.numRelationalEncounters).toBe(prince.numRelationalEncounters);
     expect(get(".prince-modal")).toBe(preview);
     expect(get("[data-location]").textContent).toBe(path);
-    expect(preview.querySelectorAll('[aria-label="Past runs"] > g')).toHaveLength(rerolled.runs.length - 1);
+    expect(preview.querySelectorAll('[aria-label="Past journeys"] > g')).toHaveLength(rerolled.runs.length - 1);
   });
 
   it("adjusts independent saved audio levels and reflects changes made outside the menu", () => {
@@ -143,6 +143,42 @@ describe("settings menu", () => {
     expect(document.querySelector('[role="dialog"]')).toBeNull();
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
     expect(loadPrince()).toEqual(prince);
+  });
+
+  it("shows each star’s ending and only displays a date when the run recorded one", () => {
+    const old = { ...beginRun(1), mapsCompleted: 3 };
+    const node = Object.keys(old.map.rolledNodes)[0]!;
+    old.map.currentNodeId = node;
+    old.map.visitedNodeIds.push(node);
+    old.map.rolledNodes[node] = { kind: "relational", ruler: "Saturn" };
+    const date = new Date(2026, 11, 30, 23, 30);
+    const latest = { ...beginRun(2), mapsCompleted: MAPS_PER_RUN, light: 1699, completedAt: date.getTime() / 1000 };
+    savePrince(createStubPrince({ runs: [old, latest, beginRun(3)] }));
+    mount();
+    inspect();
+    const stars = document.querySelectorAll<SVGGElement>('[aria-label="Past journeys"] [role="button"]');
+    expect(stars).toHaveLength(2);
+    const haloRadius = (element: Element) => element.querySelector("circle")!.getAttribute("r");
+    clickArtwork("Journey 2 · 1699 Light");
+    const card = get('.prince-star-modal[aria-label="Journey II"]');
+    expect(haloRadius(card)).toBe(haloRadius(stars[1]!));
+    expect(card.querySelector("time")?.textContent).toBe("December 30, 2026");
+    expect(card.textContent).toContain("Light 1,699");
+    expect(card.textContent).toContain("You completed all seven maps.");
+    click(".prince-star-modal .info-card-close");
+    expect(document.activeElement).toBe(stars[1]);
+
+    act(() => {
+      stars[0]!.focus();
+      stars[0]!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    });
+    const earlier = get('.prince-star-modal[aria-label="Journey I"]');
+    expect(haloRadius(earlier)).toBe(haloRadius(stars[0]!));
+    expect(earlier.querySelector("time")).toBeNull();
+    expect(earlier.textContent).toContain("Light 0");
+    expect(earlier.textContent).toContain("Your chart went dark on Map IV under Saturn.");
+    click(".prince-star-modal .prince-planet-link");
+    expect(get('.prince-planet-modal[aria-label="Saturn"]')).toBeTruthy();
   });
 
   it("reads a revealed planet from the natal chart, including when the run has changed its stats", () => {
