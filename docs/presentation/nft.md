@@ -2,7 +2,8 @@
 
 The artifact reference: what the Prince NFT is, what it shows, and how it is drawn.
 Identity and chart construction are in [chart.md](../mechanics/chart.md); what the token stores is in [state.md](../mechanics/state.md); the visual vocabulary it shares with the client is in [style.md](style.md).
-The client renders the same artifact today as **Inspect Prince** ([screens.md §7](screens.md#7-chart-study-screen)) from `client/src/components/PrinceArtwork.tsx`; the onchain renderer does not exist yet.
+The client renders the [Prince artwork](../../client/src/components/PrinceArtwork.tsx) in [**Inspect Chart**](screens.md#7-chart-study-screen) and at the end of a run.
+The onchain renderer is still planned.
 
 ## Overview
 
@@ -106,6 +107,16 @@ The visual system mirrors the mechanical structure of the game.
 4. **Achievement marks** — fixed slots below the wheel that fill as marks are earned (see Placement).
    The Prince keeps each mark from the moment it is earned ([mechanics.md §11.2](../mechanics/mechanics.md#112-achievements)).
 
+### Downloads
+
+The player can save the artwork from **Inspect Chart** or the card that opens at the end of a run.
+Both [download formats](../../client/src/svg/download-prince.ts) include the wheel, permanent stars and achievement marks, even during an arrival animation.
+The controls, inspection highlights, gold bloom and arrival ring stay out of the file.
+
+- **SVG** embeds the chart fonts for offline viewing and preserves the glow gradients and two slow rotations in opposite directions.
+  Saving with reduced motion enabled omits the rotations.
+- **PNG** is a still image at 1600 × 2000 pixels.
+
 ### The Star-Field
 
 Every finished run inscribes one **star** into the space above the chart wheel.
@@ -118,6 +129,8 @@ Stars use the same neutral bone color as the client's ornamental stars.
 Run count gives the sky density; higher scores give it larger, brighter stars.
 The visual emphasis favors exceptional runs over accumulating many mediocre ones.
 Each star keeps its position and appearance as later runs are added.
+Its SVG title gives the run number and final Light.
+The [arrival bloom](screens.md#6-end-of-run) helps the player find the newest star while the end-of-run card is open.
 
 There are **no scars and no entropy-darkening.**
 A run that ends in full combustion keeps its star and every mark it earned.

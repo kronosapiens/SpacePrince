@@ -392,7 +392,7 @@ describe("entry screens", () => {
 
     click(document.querySelector(".info-card-close")!);
     click(element('[aria-label="Open settings"]'));
-    click([...document.querySelectorAll(".settings-menu-button")].find((button) => button.textContent === "Inspect Prince")!);
+    click([...document.querySelectorAll(".settings-menu-button")].find((button) => button.textContent === "Inspect Chart")!);
     const inspected = document.querySelector(".prince-modal")!;
     expect(inspected.querySelectorAll('[aria-label="Past runs"] > g')).toHaveLength(1);
     expect(inspected.querySelector(".run-star-arrive, .run-star-ring")).toBeNull();

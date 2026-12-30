@@ -2,13 +2,11 @@ import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from
 import { CHART_CENTER, OUTER_RING_R } from "@/svg/viewbox";
 import type { Chart, PlanetName, PlanetStats, Polarity } from "@/game/types";
 import { statElement } from "@/game/data";
-import { ACTION_STATS, deriveStatTable, STAT_KEYS } from "@/game/relational";
-import { PLANET_ROLE } from "@/copy/flavor";
-import { PLANET_GLOSS, describeStat, type StudyKey } from "@/copy/exposition";
+import { ACTION_STATS } from "@/game/relational";
+import { PlanetStudyDescription, PlanetStudyHeading, PlanetStudyTable, usePlanetStudy } from "./PlanetStudy";
 import { TermText } from "@/components/TermText";
-import { ACTION_NAME, CHART_COPY, signedValue, STAT_COLUMNS, STAT_LABEL, UNIT_LABEL } from "@/copy/interface";
-import { ELEMENT_COLOR, FORTUNE_COLOR, HEALTH_COLOR, PLANET_PRIMARY, VALENCE_COLOR } from "@/svg/palette";
-import { playUISound } from "@/audio/engine";
+import { ACTION_NAME, signedValue, STAT_LABEL, UNIT_LABEL } from "@/copy/interface";
+import { ELEMENT_COLOR, FORTUNE_COLOR, HEALTH_COLOR, VALENCE_COLOR } from "@/svg/palette";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
 
 /** The panel owns action layout; the encounter owns preview and commit. */
@@ -46,9 +44,6 @@ export const PLANET_STATS_PANEL_W = 432;
 export const PLANET_STATS_PANEL_H = 152;
 export const PLANET_STATS_PANEL_ACTION_H = 232;
 const W = PLANET_STATS_PANEL_W;
-const STUDY_LABEL = { ...STAT_LABEL, ...STAT_COLUMNS };
-const STUDY_COLUMNS = ["core", "placement", "gains"] as const;
-const STUDY_KEYS = [...STUDY_COLUMNS, ...STAT_KEYS];
 
 // Measure the stationary endpoints so the rule and glyphs can reverse mid-fold.
 function measureStudyOffsets(content: HTMLElement) {
@@ -90,13 +85,8 @@ export function PlanetStatsPanel({
     hoveredAction.current = null;
     focusedAction.current = null;
   }, [planet, study]);
-  const table = deriveStatTable(chart.planets[planet]);
-  const hasBonus = table.rows.some((row) => row.bonus);
-  const [openKey, setOpenKey] = useState<StudyKey | null>(null);
-  const toggleKey = (k: StudyKey) => {
-    playUISound(openKey === k ? "dismiss" : "select");
-    setOpenKey(openKey === k ? null : k);
-  };
+  const inspection = usePlanetStudy(chart.planets[planet], study, "run", other);
+  const { table } = inspection;
   const contentRef = useRef<HTMLDivElement>(null);
   const [boxH, setBoxH] = useState(height);
   // Opening an inspection or switching planets lands immediately.
@@ -118,20 +108,6 @@ export function PlanetStatsPanel({
     return () => ro.disconnect();
   });
 
-  const studyLabel = (key: StudyKey) => (
-    <button
-      type="button"
-      className="ps-study-toggle"
-      disabled={!study}
-      aria-label={CHART_COPY.explain(STUDY_LABEL[key])}
-      aria-expanded={openKey === key}
-      onPointerEnter={playHoverSound}
-      onFocus={playFocusSound}
-      onClick={() => toggleKey(key)}
-    >
-      <TermText text={STUDY_LABEL[key]} />
-    </button>
-  );
   const health = Math.max(0, table.totals.resolve - tension);
   const figure = (unit: keyof PlanetStats | "health", value: number, bonus = 0) => {
     const color = unit === "health" ? HEALTH_COLOR : ELEMENT_COLOR[statElement(unit)];
@@ -148,8 +124,6 @@ export function PlanetStatsPanel({
       </span>
     );
   };
-  const name = <span style={{ color: PLANET_PRIMARY[planet] }}>{planet.toUpperCase()}</span>;
-  const epithet = PLANET_ROLE[planet].toUpperCase();
   const x0 = cx - W / 2;
   // Top fixed; study grows downward — unless the grown box would run off the
   // chart's bottom edge, in which case the panel
@@ -169,79 +143,15 @@ export function PlanetStatsPanel({
         <div className={`ps-content ${study ? "is-open" : ""}`} ref={contentRef}>
           <div className="ps-title">
             <div className="ps-head">
-              <span className="ps-name">
-                {onToggleStudy ? (
-                  <button
-                    type="button"
-                    className="ps-study-toggle"
-                    aria-label={CHART_COPY.study(planet)}
-                    aria-expanded={study}
-                    onPointerEnter={playHoverSound}
-                    onFocus={playFocusSound}
-                    onClick={(e) => { e.stopPropagation(); onToggleStudy(); }}
-                  >
-                    <svg className="ps-tri" viewBox="0 0 10 10" aria-hidden="true">
-                      <polygon points="0.67,0 9.33,5 0.67,10" fill="currentColor" />
-                    </svg>
-                    {name}
-                  </button>
-                ) : name}
-                {study && openKey ? (
-                  <button
-                    type="button"
-                    className="ps-epithet"
-                    aria-description={CHART_COPY.showDescription}
-                    onPointerEnter={playHoverSound}
-                    onFocus={playFocusSound}
-                    onClick={() => toggleKey(openKey)}
-                  >
-                    {epithet}
-                  </button>
-                ) : <span className="ps-epithet">{epithet}</span>}
-              </span>
+              <PlanetStudyHeading {...inspection} onToggleStudy={onToggleStudy} />
               <span className="ps-health">{figure("health", health)}</span>
             </div>
           </div>
 
           <div className="ps-body">
             <div className="ps-study" aria-hidden={!study}>
-              <table className={hasBonus ? "ps-table has-bonus" : "ps-table"}>
-                {/* Reserve the stat-name column; numeric columns share the rest. */}
-                <colgroup>
-                  <col className="c-label" />
-                  <col span={STUDY_COLUMNS.length} />
-                  {hasBonus && <col className="c-bonus" />}
-                  <col className="c-total" />
-                </colgroup>
-                <thead>
-                  <tr>
-                    <th aria-hidden />
-                    {STUDY_COLUMNS.map((key) => <th key={key} scope="col">{studyLabel(key)}</th>)}
-                    {hasBonus && <th scope="col" style={{ color: FORTUNE_COLOR }}>{STAT_LABEL.luck}</th>}
-                    <th scope="col">{STAT_COLUMNS.total}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {table.rows.map((row) => (
-                    <tr key={row.key}>
-                      <td className="ps-rowlabel">{studyLabel(row.key)}</td>
-                      <td>{row.core}</td>
-                      <td>{row.placement || ""}</td>
-                      <td>{row.gains < 0 ? `−${-row.gains}` : row.gains || ""}</td>
-                      {hasBonus && <td>{row.bonus || ""}</td>}
-                      <td>{row.total}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <div className="ps-description">
-                <div className="ps-gloss" aria-hidden={openKey !== null}>{PLANET_GLOSS[planet]}</div>
-                {STUDY_KEYS.map((key) => (
-                  <div key={key} className="ps-blurb" aria-hidden={openKey !== key}>
-                    <TermText text={describeStat(chart.planets[planet], key, other)} />
-                  </div>
-                ))}
-              </div>
+              <PlanetStudyTable {...inspection} />
+              <PlanetStudyDescription {...inspection} />
             </div>
             <div className="ps-compact" aria-hidden={study}>
               <div className="ps-stats">

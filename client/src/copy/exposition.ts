@@ -1,7 +1,10 @@
+import { isInSect } from "@/game/chart";
 import { ELEMENT_BUFFS, MODALITY_BUFFS } from "@/game/data";
 import { FORTUNE_BONUS } from "@/game/fortune";
+import type { StatRow } from "@/game/relational";
 import type { PlanetName, PlanetPlacement, PlanetStats } from "@/game/types";
-import { STAT_LABEL } from "./interface";
+import { STAT_LABEL, type StatColumn } from "./interface";
+import { withArticle } from "./placements";
 
 export const ABOUT = {
   title: "About",
@@ -209,43 +212,52 @@ export const PLANET_GLOSS: Record<PlanetName, string> = {
   Saturn: "Limit and structure — time, discipline, boundaries, and endurance.",
 };
 
-// Per-stat provenance copy — the astrology behind a single number, so a tap
-// teaches which sign quality lifts a stat (mechanics.md §4: each element/
-// modality "expresses" one stat). Composed, never hand-authored per combination.
+const STUDY_DESCRIPTION = {
+  testimony: "Healing determines how much Health a planet can restore.",
+  affliction: "Damage determines how much Health a planet can take away.",
+  resolve: "Stamina sets a planet’s maximum Health.",
+  luck: "Fortune sets the chance of a bonus to Healing and Damage.",
+  core: "This planet starts with the same Base stats in every chart.",
+  placement: "Place shows the bonuses from this planet’s sign and sect.",
+  gains: "Run shows how houses and Crossings have changed this planet’s stats.",
+};
 
-const article = (s: string) => (/^[aeiou]/i.test(s) ? "an" : "a");
+export type StudyKey = keyof typeof STUDY_DESCRIPTION;
 
-export type StudyKey = keyof PlanetStats | "core" | "placement" | "gains";
+export function describeStat(key: StudyKey, other = false): string {
+  if (key === "gains" && other) return "Run shows the bonuses the Other receives on this map.";
+  return STUDY_DESCRIPTION[key];
+}
 
-/** The selected row or column shares the space beneath the table with the planet's gloss. */
-export function describeStat(p: PlanetPlacement, key: StudyKey, other = false): string {
-  if (key === "core") return "This planet starts with the same Base stats in every chart.";
-  if (key === "placement") return "Place shows the bonuses from this planet’s sign and sect.";
-  if (key === "gains") return other
-    ? "Run shows the bonuses the Other receives on this map."
-    : "Run shows how houses and Crossings have changed this planet’s stats.";
+/** Name only the qualities that contribute to this Place value. */
+function describePlace(p: PlanetPlacement, key: keyof PlanetStats): string {
+  const modality = MODALITY_BUFFS[p.modality][key] ? p.modality : "";
+  const element = ELEMENT_BUFFS[p.element][key] ? p.element : "";
+  const factors = [modality, element].filter(Boolean).join(" ");
+  if (!factors) return "Being in sect lifts it.";
+  const article = /^[aeiou]/i.test(factors) ? "an" : "a";
+  const sign = `${p.sign}, ${article} ${factors} sign, lifts it.`;
+  return key === "luck" && isInSect(p) ? `${sign} Being in sect lifts it further.` : sign;
+}
 
-  const word = STAT_LABEL[key];
-  const core = p.base[key];
-  const strong = key === "luck" ? 72 : key === "resolve" ? 48 : 36;
-  const slight = key === "resolve" || key === "luck" ? 24 : 12;
-  const coreQual = core >= strong ? "strong" : core <= slight ? "slight" : "modest";
-  // Qualitative only — the numbers sit in the table right above this prose.
-  const parts = [`${p.planet}'s ${word} is ${coreQual} by nature.`];
-
-  const el = ELEMENT_BUFFS[p.element][key];
-  const mod = MODALITY_BUFFS[p.modality][key];
-  const sect =
-    key === "luck" ? p.buffs.luck - ELEMENT_BUFFS[p.element].luck - MODALITY_BUFFS[p.modality].luck : 0;
-
-  if (el + mod > 0) {
-    // Name only the contributing qualities (modality before element, the way
-    // signs are spoken — "a Cardinal Fire sign").
-    const factors = [mod ? p.modality : "", el ? p.element : ""].filter(Boolean).join(" ");
-    parts.push(`${p.sign}, ${article(factors)} ${factors} sign, lifts it.`);
+export function describeStatValue(p: PlanetPlacement, row: StatRow, column: StatColumn, other = false): string {
+  const { key, core, gains } = row;
+  const stat = STAT_LABEL[key];
+  const name = withArticle(p.planet, "The");
+  switch (column) {
+    case "core": {
+      const strong = key === "luck" ? 72 : key === "resolve" ? 48 : 36;
+      const slight = key === "resolve" || key === "luck" ? 24 : 12;
+      const quality = core >= strong ? "strong" : core <= slight ? "slight" : "modest";
+      return `${name}'s ${stat} is ${quality} by nature.`;
+    }
+    case "placement":
+      return describePlace(p, key);
+    case "gains":
+      return other
+        ? `This map gives the Other’s ${p.planet} ${gains} extra ${stat}.`
+        : `${name} has ${gains > 0 ? "gained" : "lost"} ${Math.abs(gains)} ${stat} this run.`;
+    case "bonus":
+      return `Fortune adds ${row.bonus} ${stat} for this encounter.`;
   }
-  if (sect > 0) {
-    parts.push(el + mod > 0 ? "Sect lifts it further." : "Sect lifts it.");
-  }
-  return parts.join(" ");
 }

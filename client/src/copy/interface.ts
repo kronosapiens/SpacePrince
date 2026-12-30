@@ -1,5 +1,5 @@
 import { FORTUNE_BONUS } from "@/game/fortune";
-import { ACTION_STATS } from "@/game/relational";
+import { ACTION_STATS, type StatRow } from "@/game/relational";
 import type { PlanetName, PlanetStats, Polarity, SignName } from "@/game/types";
 
 export const CONTINUE = "Continue";
@@ -20,8 +20,8 @@ export const SETTINGS = {
   volume: (label: string) => `${label} volume`,
   muted: "Muted",
   codex: "Astral Codex",
-  inspectPrince: "Inspect Prince",
-  inspectPrinceHint: "Create a Prince to inspect it here.",
+  inspectChart: "Inspect Chart",
+  inspectChartHint: "Create a Prince to inspect your chart here.",
   devMode: "Dev mode",
   version: (commit: string) => `Alpha · ${commit}`,
 };
@@ -61,7 +61,8 @@ export const CHART_COPY = {
   reroll: "Reroll chart",
   study: (planet: PlanetName) => `Study ${planet}`,
   showDescription: "Show planet description",
-  explain: (stat: string) => `Explain ${stat}`,
+  showSignDescription: "Show sign description",
+  explain: (term: string) => `Explain ${term}`,
   revealed: (planet: PlanetName) => `${planet} revealed`,
   placement: (sign: SignName) => `in ${sign}`,
 };
@@ -96,8 +97,15 @@ export const STAT_COLUMNS = {
   core: "Base",
   placement: "Place",
   gains: "Run",
+  bonus: STAT_LABEL.luck,
   total: "Total",
 } as const;
+
+export type StatColumn = Exclude<keyof typeof STAT_COLUMNS, "total">;
+
+export function statValueLabel(row: StatRow, column: StatColumn): string {
+  return `${STAT_COLUMNS[column]} ${STAT_LABEL[row.key]} ${row[column]}`;
+}
 
 export const ENCOUNTER_COPY = {
   self: "Self",
@@ -134,6 +142,7 @@ const light = (amount: number) => `${amount} Light`;
 
 export const PRINCE_COPY = {
   artwork: (name: string) => `${name} Prince artwork`,
+  revealCondition: (count: number) => `Revealed after ${count} relational encounter${count === 1 ? "" : "s"}.`,
   formats: ["svg", "png"] as const,
   downloadLabel: (format: string, retry: boolean) =>
     `${retry ? "Retry downloading" : "Download"} chart as ${format.toUpperCase()}`,

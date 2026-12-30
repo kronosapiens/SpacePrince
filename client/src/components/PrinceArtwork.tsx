@@ -1,22 +1,25 @@
-import type { Ref } from "react";
+import { useState, type Ref } from "react";
 import { Chart } from "./Chart";
 import { AchievementMarks } from "./AchievementMarks";
 import { RunStars } from "./RunStars";
 import type { Achievement } from "@/data/achievements";
-import type { Prince } from "@/game/types";
+import type { PlanetName, Prince, SignName } from "@/game/types";
 import { unlockedPlanets } from "@/game/unlocks";
 import { NEUTRAL } from "@/svg/palette";
 import { PRINCE_CHART_INSET } from "@/svg/viewbox";
 import { SPANDREL_PATH, STAR_RECTANGLES } from "@/svg/prince-style";
 import { PRINCE_COPY } from "@/copy/interface";
 
-export function PrinceArtwork({ prince, arrivingMarks, arrivingRunId, onInspectMark, svgRef }: {
+export type PrinceSelection = { planet: PlanetName } | { sign: SignName } | { achievement: Achievement };
+
+export function PrinceArtwork({ prince, arrivingMarks, arrivingRunId, onInspect, svgRef }: {
   prince: Prince;
   arrivingMarks?: number;
   arrivingRunId?: string;
-  onInspectMark?: (achievement: Achievement) => void;
+  onInspect?: (selection: PrinceSelection) => void;
   svgRef?: Ref<SVGSVGElement>;
 }) {
+  const [hovered, setHovered] = useState<PlanetName | null>(null);
   return (
     <svg ref={svgRef} className="prince-artwork" viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg" aria-label={PRINCE_COPY.artwork(prince.chart.name)}>
       <rect width="800" height="1000" fill={NEUTRAL.void} />
@@ -31,11 +34,16 @@ export function PrinceArtwork({ prince, arrivingMarks, arrivingRunId, onInspectM
         <Chart
           chart={prince.chart}
           unlockedPlanets={unlockedPlanets(prince.numRelationalEncounters)}
-          passive
+          planetDialog={!!onInspect}
+          hoveredPlanet={hovered}
+          onPlanetHover={onInspect && setHovered}
+          onPlanetClick={onInspect && ((planet) => onInspect({ planet }))}
+          onSignClick={onInspect && ((sign) => onInspect({ sign }))}
           hideResolveArc
         />
       </svg>
-      <AchievementMarks achievements={prince.achievements} arriving={arrivingMarks} onInspect={onInspectMark} />
+      <AchievementMarks achievements={prince.achievements} arriving={arrivingMarks}
+        onInspect={onInspect && ((achievement) => onInspect({ achievement }))} />
       <g fill="none" pointerEvents="none" aria-hidden="true">
         {STAR_RECTANGLES.map((rectangle) => (
           <rect key={rectangle.x} {...rectangle} data-dev-grid="shape" />

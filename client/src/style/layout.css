@@ -841,6 +841,7 @@ button.invite-text:focus-visible {
   filter: drop-shadow(0 0 8px var(--vc));
 }
 .ps-study-toggle:focus-visible,
+.prince-planet-link:focus-visible,
 .ps-epithet:focus-visible,
 .ps-action:focus-visible {
   outline: 2px solid var(--bone);
@@ -944,8 +945,17 @@ button.invite-text:focus-visible {
   padding-inline: 0.13em 0;
   text-align: left;
 }
+.ps-table td:not(.ps-rowlabel) .ps-study-toggle {
+  width: 100%;
+  font-variant-numeric: inherit;
+  outline-offset: 0;
+}
 button.ps-epithet:is(:hover, :focus-visible),
+.prince-planet-link:is(:hover, :focus-visible),
+.prince-sign-modal .ps-title button:is(:hover, :focus-visible),
+.prince-reading .eyebrow button:is(:hover, :focus-visible, [aria-expanded=true]),
 .ps-table th .ps-study-toggle:hover,
+.ps-table td:not(.ps-rowlabel) .ps-study-toggle:is(:hover, :focus-visible, [aria-expanded=true]),
 .ps-rowlabel .ps-study-toggle:is(:hover, :focus-visible, [aria-expanded=true]) .stat-label > span {
   text-decoration: underline 1px var(--gold);
   text-underline-offset: 0.17em;
@@ -1402,13 +1412,18 @@ button.ps-epithet:is(:hover, :focus-visible),
   width: calc(100% - 2 * var(--prince-artwork-inset));
   height: auto;
 }
+.prince-artwork .sign-label:is(:hover, :focus-visible) {
+  fill: currentColor;
+  fill-opacity: 1;
+  filter: drop-shadow(0 0 var(--sign-glow) currentColor);
+}
 .prince-artwork [aria-haspopup="dialog"] { cursor: pointer; outline: none; }
 .prince-artwork [aria-haspopup="dialog"]:is(:hover, :focus-visible) .mark-ring {
   stroke: var(--gold);
   stroke-width: var(--stroke-heavy);
   opacity: 1;
 }
-.achievement-modal .info-card-stage {
+:is(.achievement-modal, .prince-reading) .info-card-stage {
   width: min(480px, 100%);
   aspect-ratio: auto;
   padding: 40px;
@@ -1416,9 +1431,37 @@ button.ps-epithet:is(:hover, :focus-visible),
   text-align: center;
   font-size: var(--settings-label-size);
 }
-.achievement-modal article { max-height: calc(100svh - 132px); overflow-y: auto; }
-.achievement-modal svg { display: block; margin-inline: auto; }
-.achievement-modal .eyebrow { margin-top: var(--pad-tight); font-size: inherit; }
+:is(.achievement-modal, .prince-reading) article { max-height: calc(100svh - 132px); overflow-y: auto; }
+:is(.achievement-modal, .prince-reading) article > svg { display: block; margin-inline: auto; }
+:is(.achievement-modal, .prince-reading) .eyebrow { margin-top: var(--pad-tight); font-size: inherit; }
+.prince-reading .info-card-stage { padding-inline: clamp(16px, 5vw, 40px); }
+.prince-reading article { width: 100%; }
+.prince-reading .ps-title { margin: 0; text-transform: uppercase; }
+.prince-sign-modal .ps-title button { text-transform: inherit; }
+.prince-planet-modal .eyebrow:has(button:nth-child(3)) {
+  font-size: clamp(var(--mobile-panel-small-size), 4vw, var(--settings-label-size));
+}
+@media (max-width: 350px) {
+  .prince-planet-modal .eyebrow { letter-spacing: normal; }
+}
+.prince-reading .ps-description { font-size: inherit; line-height: 1.4; text-wrap: pretty; }
+.prince-planet-stats { display: grid; grid-template-rows: 1fr; }
+.prince-planet-stats[aria-hidden="true"] { grid-template-rows: 0fr; opacity: 0; }
+.prince-planet-stats > div { overflow: hidden; }
+.prince-planet-modal .ps-table {
+  margin-top: 9px;
+  --ps-table-label-size: var(--settings-label-size);
+  --ps-table-label-width: 96px;
+  --ps-table-heading-size: var(--settings-label-size);
+}
+.prince-planet-modal .ps-table thead { border-bottom: 1px solid color-mix(in srgb, var(--gold) 28%, transparent); }
+@media (max-height: 700px) {
+  .prince-reading .info-card-stage { padding-block: var(--pad); }
+  .prince-reading article { max-height: calc(100svh - 100px); }
+  .prince-reading article > svg { width: 48px; }
+  .prince-reading .ps-title { font-size: var(--readout-size); }
+  .prince-planet-modal .ps-epithet { font-size: var(--settings-label-size); }
+}
 .achievement-modal h2 { margin: 0; font-weight: 400; }
 .achievement-modal p { margin: var(--pad-tight) 0 0; }
 .achievement-progress {
@@ -1497,8 +1540,8 @@ button.ps-epithet:is(:hover, :focus-visible),
   vertical-align: -0.06em;
   overflow: visible;
 }
+.ps-body .ps-rowlabel .stat-label svg { visibility: hidden; }
 .ps-rowlabel .stat-label svg {
-  visibility: hidden;
   width: 1em;
   vertical-align: -0.11em;
 }

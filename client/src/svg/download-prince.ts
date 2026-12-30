@@ -1,3 +1,5 @@
+import { CHART_STYLE } from "./chart-style";
+
 export type PrinceFormat = "svg" | "png";
 
 // Embed the chart fonts so the saved artwork also works offline.
@@ -32,7 +34,17 @@ async function renderPng(xml: string): Promise<Blob> {
 export async function downloadPrince(artwork: SVGSVGElement, format: PrinceFormat) {
   // Keep the viewBox, gradients and native rotations. Strip the card's controls and reveal.
   const svg = artwork.cloneNode(true) as SVGSVGElement;
-  svg.querySelectorAll('[data-arrival], [data-dev-grid], circle[fill="transparent"]').forEach((node) => node.remove());
+  svg.querySelectorAll(
+    '[data-arrival], [data-dev-grid], [data-inspection="ring"], [data-inspection="sign"], circle[fill="transparent"]',
+  ).forEach((node) => node.remove());
+  svg.querySelectorAll('[data-inspection="aspect"]').forEach((node) => {
+    node.setAttribute("stroke-width", String(CHART_STYLE.aspect.restStroke));
+    node.removeAttribute("data-inspection");
+  });
+  svg.querySelectorAll(".sign-label").forEach((node) => {
+    for (const attribute of ["class", "color", "style", "aria-label"]) node.removeAttribute(attribute);
+  });
+  svg.querySelector(".chart-svg")?.setAttribute("role", "img");
   svg.querySelectorAll(".run-star-arrive, .mark-arrive").forEach((node) => node.removeAttribute("class"));
   svg.querySelectorAll('[role="button"]').forEach((node) => {
     for (const attribute of ["role", "tabindex", "aria-haspopup"]) node.removeAttribute(attribute);

@@ -4,7 +4,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EncounterRelationalScreen } from "@/screens/EncounterRelational";
-import { describeStat, PLANET_GLOSS } from "@/copy/exposition";
+import { PLANET_GLOSS } from "@/copy/exposition";
 import { ENCOUNTER_RULES } from "@/copy/interface";
 import { beginRelationalEncounter, encounterRuler } from "@/game/encounter";
 import { beginRun } from "@/game/run";
@@ -128,15 +128,21 @@ describe("encounter interactions", () => {
     expect(get(".ps-table th:nth-last-child(2)").textContent).toBe("Fortune");
     const row = get('[aria-label="Explain Healing"]').closest("tr")!;
     expect([...row.cells].slice(-3).map(cell => cell.textContent)).toEqual(["24", "12", String(healing + 24 + 12)]);
+    click('[aria-label="Explain Run Healing 24"]');
+    expect(studyText()).toBe("The Moon has gained 24 Healing this run.");
+    click('[aria-label="Explain Fortune Healing 12"]');
+    expect(studyText()).toBe("Fortune adds 12 Healing for this encounter.");
+    click('[aria-label="Explain Fortune Healing 12"]');
+    expect(studyText()).toBe(PLANET_GLOSS.Moon);
   });
 
   it("replaces the planet description with a stat explanation until deselected", () => {
-    const { prince } = setup();
+    setup();
     click(moon);
     click('[aria-label="Study Moon"]');
     expect(studyText()).toBe(PLANET_GLOSS.Moon);
     click('[aria-label="Explain Fortune"]');
-    expect(studyText()).toBe(describeStat(prince.chart.planets.Moon, "luck"));
+    expect(studyText()).toBe("Fortune sets the chance of a bonus to Healing and Damage.");
     click('[aria-label="Explain Fortune"]');
     expect(studyText()).toBe(PLANET_GLOSS.Moon);
   });
@@ -160,6 +166,7 @@ describe("encounter interactions", () => {
     const runColumn = get('[aria-label="Explain Run"]').closest("th")!.cellIndex;
     const rows = get(".ps-table").querySelectorAll("tbody tr");
     expect([...rows].map(row => row.children[runColumn]!.textContent)).toEqual(["", "", "", ""]);
+    expect([...rows].some(row => row.children[runColumn]!.querySelector("button"))).toBe(false);
     click('[aria-label="Explain Healing"]');
     click('[aria-label="Explain Base"]');
     expect(get('[aria-label="Explain Healing"]').getAttribute("aria-expanded")).toBe("false");

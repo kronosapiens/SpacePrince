@@ -347,27 +347,27 @@ The panel expands downward, replacing the glyph row and buttons with the planet�
   The **Fortune** column shows temporary Healing and Damage bonuses during relational encounters.
   Dignity affects the house draw (§3.2) and has no row in the stat table.
 
-Depth scales inversely with how often a thing is needed.
-Tapping a stat name explains how the planet's nature and placement contribute to its value.
-A basic explanation three taps deep is acceptable.
+Selecting a stat name explains what the stat does.
+The **Base**, **Place** and **Run** headings explain the columns.
+Select a number to learn where that part of the stat comes from.
+For Venus in Leo, **Stamina** explains maximum Health, **48** under Base describes Venus’s natural strength, and **12** under Place explains the contribution of a Fixed sign.
+Run values explain gains and losses or the Other’s map bonus, and Fortune values explain the temporary bonus.
+Blank cells and **Total** are plain text.
 
-**Scope.**
-Annotation covers the seven planets, where the blocked decision lives, and the inspected planet's aspects by name, each opening a gloss.
-Signs and houses extend the same mechanism later.
-
-**Relationship to inspection outside encounters (§7).**
-Same teaching impulse, different moment: study annotations serve the player mid-encounter at the point of decision, while inspection on the title and map is the between-runs contemplative surface.
-They share a register and the same panel.
+Explanations share the space beneath the table so the panel stays still as the player switches topics.
+Selecting the same topic again or selecting the planet’s epithet restores the description.
+The natal reading in **Inspect Chart** (§7) uses the same table with just Base, Place and Total.
 
 ### 3.6.2 The info card
 
-One modal frame — full-viewport backdrop, bordered square stage, close button (`InfoCard`) — hosts standalone study content: the Prince artifact, the Astral Codex, the About text, planet introductions, and future tooltip or tutorial cards.
-Content differs; the frame, entrance, and dismissal grammar (backdrop tap, ✕, or ESC) never do.
+The shared [info card](../../client/src/components/InfoCard.tsx) displays the Prince artwork, chart readings, the Astral Codex, About and planet introductions.
+The frame fits the content, with a full-screen backdrop and a close button.
+Tap the backdrop, select ✕ or press Escape to dismiss the top card.
 The primer keeps its own gated flow (§9.6) for now; whether it ever presents inside this frame is an open question.
 
 A card opens in three contexts:
 
-- **Summoned** — the player asks for it: **Inspect Prince**, the **Astral Codex**, and **About** from the settings menu (§9.5).
+- **Summoned** — the player chooses **Inspect Chart**, **Astral Codex** or **About** from the settings menu (§9.1).
 - **Queued** — gameplay earns it (`InfoCardContext`): a queued card presents on returning to the map, one at a time, never over a running encounter.
 - **Encounter entry** — when enabled, the planetary chorus appears after node entry is committed, before the encounter mounts.
   It defaults to off in production and on in development and tests.
@@ -377,7 +377,7 @@ A card opens in three contexts:
   Reloading an encounter shows a newly selected passage, even after a previous dismissal.
   Passage and dismissal state live only in the UI.
 
-The first queued card is the **planet introduction**: crossing a Macrobian threshold ([mechanics.md §11.1](../mechanics/mechanics.md#111-planet-reveal-schedule)) queues the new planet's card — glyph, sign placement, dignity, role, stats, and the schedule line (the thresholds are deterministic, so the next reveal is shown — client honesty, §1.1).
+Crossing a [planet reveal threshold](../mechanics/mechanics.md#111-planet-reveal-schedule) queues the **planet introduction** with its illustration, name, sign, epithet and [placement reading](../../client/src/copy/planets.ts).
 The card opens a moment after the map appears, and travel waits until it has.
 The Moon has no threshold to cross; its card presents at the end of the mint reveal instead (§5.2).
 The introduction celebrates the **position, not a person**: no voice line, because planets stay ambient ([intent.md](../intent.md), Audience).
@@ -448,8 +448,8 @@ Below: the turn dots, Light, then the sentence naming the other's move — the t
   The arc around each planet shows its Health against its Stamina (§3.5.1).
   Light, which has no ceiling to fill against, is a numeral rather than any kind of bar.
 - Always-visible logs of past turns (those are dev-only).
-- Run-management affordances inside an active run.
-  There is no in-game "abandon" or "new run" while a run is in progress; runs continue until they end regardless of session breaks, and **New Run** appears on the map only once the run is over (§6).
+- Run-management controls inside an active run.
+  Runs continue across sessions until they end (§6).
 
 ### 3.8 Mode and scene transitions
 
@@ -483,7 +483,7 @@ Renders the Sephirot-pattern node graph from [map.md](../mechanics/map.md) again
 - **The Crossing** replaces the diagram at the end of each map.
   A restore shows the Health the selected planet will regain alongside the full Light price.
   **Continue** below Light confirms the trades and advances to the next map or ends the run after map VII.
-- **New Run** appears in that row once the run is over and its star's card has closed (§6).
+- **Title Screen** appears in that row once the run is over and the player closes the Prince card (§6).
 
 ### 4.2 Nodes
 
@@ -641,42 +641,63 @@ There is no standing "preview" of the full chart in the artifact; a verification
 
 A run ends when its seventh map is finished or when every fielded planet has combusted, and both endings close the same way.
 The player leaves the final encounter with Continue, and the map returns with its final chart, further travel disabled.
-A moment after the map is ready, the info card (§3.6.2) opens by itself over it, showing the Prince artifact as **Inspect Prince** does, without the star of the run that just ended, and the run's Light below the artwork.
-If that encounter also revealed a planet, the planet's introduction opens first.
-A second after the card opens, the run's star fades in at its place with a thin ring around it, and the star bell sounds.
-The star looks as every star does at rest; the ring is the only added mark, and it breathes until the player closes the card.
-The card carries no other words.
-Closing it early skips what has not yet played.
-Once the card is closed, **New Run** fades in on the map.
-Reloading a map whose run is already over shows **New Run** at once, with no card.
-Starting again preserves the Prince's identity, relational encounter count, revealed planets, and run records.
+The final Light total stays on the map.
+The same Prince card available through **Inspect Chart** (§7) opens over it, after any new planet introduction.
+The player can explore the chart and download the artwork here too.
+
+After a second, the bell sounds, the new star blooms gold at its permanent position, and any newly earned marks appear.
+The bloom grows with final Light and remains visible even when the run ends with zero Light.
+It settles to a thin ring that identifies the star until the card closes.
+With reduced motion, the star, ring and marks appear immediately.
+Closing the card early skips the remaining animation and preserves the record.
+
+**Title Screen** then fades in below Light on the finished map.
+Returning to the title preserves the Prince, revealed planets, marks and run history.
+**Begin** starts the next run.
 
 ---
 
 ## 7. Chart Study Screen
 
-There is no separate study screen.
-Sitting with one's chart happens in place: the chart the layout keeps on the title and the map is inspectable there with the same grammar as relational encounters, and the Prince artifact opens from the settings menu as **Inspect Prince** (§3.6.2).
+The chart on the title and map shows the planets in their current state.
+**Inspect Chart** opens the Prince’s natal chart and the record of play it carries.
 
 ### 7.1 Entry and exit
 
-- On the title or the map, activate a planet to inspect it; activate elsewhere, or the same planet again, to clear.
-- **Inspect Prince** opens the artifact — chart, star-field, achievement marks — in the info card; backdrop, ✕, or ESC closes it.
+- On the title or map, select a planet to inspect it.
+  Select it again or select elsewhere to clear it.
+- In Settings, **Inspect Chart** opens the artwork with the star-field above the wheel and achievement marks below it.
+  The menu item is disabled until the player creates a Prince.
+- Within the artwork, a planet, sign or achievement mark opens a reading.
+  Select another planet’s name to open its reading in the same card.
+  Closing the reading returns to the artwork and restores focus to the original selection.
 
 ### 7.2 Inspection grammar
 
-Inspection supports the same previews as relational encounters (per §3.6):
-
-- Activate a planet → its aspect lines highlight, the planet receives its inspection ring, and the stats panel opens with the study toggle (§3.6.1).
-- Hover or keyboard focus → ambient preview, same surface.
-- Click elsewhere → inspection clears.
-
-There is no commit.
-The point is to look at the web, not to act on it.
+Hover or keyboard focus highlights the planet and its aspects, the sign or the achievement ring.
+Click, tap or press Enter or Space to open the reading.
+Linked planet names keep their planetary colours and gain a gold underline on hover or keyboard focus.
+Moving between readings uses a short crossfade where supported and switches immediately under reduced motion.
+Opening a reading leaves the run untouched.
 
 ### 7.3 What's shown
 
-The chart at full size, in its current state — combusts grayed, Health visible per the chart-rendering rules in [style.md §11](style.md#11-the-charts-visual-treatment); the title hides it, since nothing is at stake there.
+The in-game panel shows current Health and run effects (§3.6.1).
+The Prince artwork uses the natal chart, with the following readings.
+
+- **Revealed planets** open with their glyph, name, epithet and a portrait of the planet in its sign.
+  Select the name to expand the natal stat table.
+  Select the sign to read about its qualities and ruler.
+  Dignity explains how the placement shifts the odds of different [house responses](../mechanics/encounters.md#5-planets-in-the-house).
+  Neutral placements omit the dignity label.
+  Sect explains whether the planet matches the day or night chart and gains 12 Fortune.
+- **Unrevealed planets** show their sign and reveal threshold, including when reached through a link in another reading.
+- **Signs** name their modality, element, ruler and any planets present.
+  Select the house name to read its meaning, beginning with the same phrase used in the house encounter.
+  Where a planet has its [Joy](../mechanics/encounters.md#4-joy), the reading names it and explains when it can offer an additional response.
+  Select the sign name or the house name to return to the sign reading.
+- **Achievement marks** show the condition, earned status and any [collection progress](nft.md#placement) for the current run.
+  The Tree of Life remains hidden until earned.
 
 ### 7.4 Earned layers (deferred)
 
@@ -684,8 +705,9 @@ Annotation earned through play — propagated aspects brighter at rest, encounte
 
 ### 7.5 Relationship to NFT
 
-**Inspect Prince** renders the **same artifact** the NFT will (per [nft.md](nft.md)), from the same state.
-Future annotations would be in-app overlays, not modifications to the canonical on-chain artifact.
+**Inspect Chart** renders the [Prince artwork](nft.md) from the same state intended for the NFT.
+The **SVG** and **PNG** links beneath the wheel save the [permanent artwork](nft.md#downloads).
+Inspection controls and temporary highlights stay in the client.
 
 ---
 
@@ -715,7 +737,7 @@ A combined lobby surface — the player's entry point, and in the intended game 
   This is the only screen where the wordmark exists.
   On a phone, a note under Begin says the game is best played on a desktop.
 - **One primary affordance:** **Begin** or **Continue** (see §9.2).
-- **The settings menu** (the corner gear, present on every surface) holds audio controls, the **Astral Codex** glossary (§9.6), **Inspect Prince** (§7), **About**, a [short account of the game](../../client/src/copy/exposition.ts), the **Dev mode** switch (§8), and the alpha's build commit.
+- **The settings menu** (the corner gear, present on every surface) holds audio controls, **Inspect Chart** (§7), the **Astral Codex** glossary (§9.6), **About**, the **Dev mode** switch (§8), and the alpha's build commit.
   About ends with a link to the **[Credits](../../client/src/data/chorus/index.ts)**, which list the work and translator of every chorus passage by author.
   Always available, never demanded.
 
@@ -775,7 +797,8 @@ This is *front-load intent, not information* made literal ([intent.md](../intent
 ## 10. Navigation
 
 The play loop alternates between Map and Encounter, generating a new map after each non-final L7 completion.
-When a run ends, the final chart and map remain visible; the run's star arrives in the artifact over them, and New Run follows (§6).
+When a run ends, the star arrives on the Prince card over the final map.
+Closing the card reveals **Title Screen** (§6).
 On first arrival the framing (§9.6) precedes Mint.
 The codex and inspection are reachable from the settings menu on every surface.
 
@@ -816,5 +839,5 @@ The player knows where they are because the screen tells them by being itself.
 - [houses.md](../mechanics/houses.md) — what each house fixes and what the chart and run supply.
 - [encounters.md](../mechanics/encounters.md) — the house encounter's options, eligibility, and resolution.
 - [mechanics.md](../mechanics/mechanics.md) — relational resolution.
-- [nft.md](nft.md) — the on-chain SVG chart artifact (what Inspect Prince renders).
+- [nft.md](nft.md) — the artwork shown in **Inspect Chart** and its onchain rendering plan.
 - [planets.md](../writing/planets.md) — the planetary archetypes the study glosses and introductions draw on.

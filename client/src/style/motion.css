@@ -3,12 +3,15 @@
 /* The rule and glyphs settle just before the panel edge so they clear the
    arriving labels. The same timing folds the table back into a row. */
 @media (prefers-reduced-motion: no-preference) {
-  :is(.ps-fo, .ps-mobile).is-ready {
+  :is(.ps-fo, .ps-mobile).is-ready, .prince-planet-stats {
     --ps-fold: 400ms ease-in-out;
+  }
+  .prince-planet-stats { transition: grid-template-rows var(--ps-fold), opacity var(--ps-fold); }
+  :is(.ps-fo, .ps-mobile).is-ready {
     --ps-travel: 340ms ease-in-out;
     transition: height var(--ps-fold), y var(--ps-fold);
   }
-  .is-ready .ps-tri { transition: transform 200ms ease, opacity 200ms ease; }
+  :is(.is-ready, .prince-planet-modal) .ps-tri { transition: transform 200ms ease, opacity 200ms ease; }
   .is-ready .ps-body::before {
     transition: transform var(--ps-travel), background-color var(--ps-travel);
   }

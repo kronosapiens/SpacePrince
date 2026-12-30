@@ -1,25 +1,29 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { AchievementCard } from "./AchievementCard";
-import { achievementBit, type Achievement } from "@/data/achievements";
+import { achievementBit } from "@/data/achievements";
 import { InfoCard } from "./InfoCard";
-import { PrinceArtwork } from "./PrinceArtwork";
-import { MARKS } from "@/copy/achievements";
+import { PrinceArtwork, type PrinceSelection } from "./PrinceArtwork";
+import { PrincePlanetCard } from "./PrincePlanetCard";
+import { PrinceSignCard } from "./PrinceSignCard";
+import { planetName } from "./TermText";
+import { achievementCopy, MARKS } from "@/copy/achievements";
 import { PRINCE_COPY } from "@/copy/interface";
 import { playStar, playUISound } from "@/audio/engine";
 import { playFocusSound, playHoverSound } from "@/audio/interaction";
 import { isOver } from "@/game/run";
-import type { Prince } from "@/game/types";
+import type { PlanetName, Prince } from "@/game/types";
 import { usePrinceDispatch } from "@/state/PrinceStore";
 import { downloadPrince, type PrinceFormat } from "@/svg/download-prince";
 import { timings } from "@/svg/timings";
 
-/** Inspect Prince, or the same artifact with new marks and the run's star on arrival. */
+/** Inspect Chart, or the same artifact with new marks and the run's star on arrival. */
 export function PrinceCard({ prince, arrivingRunId, onClose }: {
   prince: Prince;
   arrivingRunId?: string;
   onClose: () => void;
 }) {
-  const [selected, setSelected] = useState<Achievement | null>(null);
+  const [selected, setSelected] = useState<PrinceSelection | null>(null);
   const artwork = useRef<SVGSVGElement>(null);
   const [failed, setFailed] = useState<PrinceFormat | null>(null);
   const dispatch = usePrinceDispatch();
@@ -46,6 +50,56 @@ export function PrinceCard({ prince, arrivingRunId, onClose }: {
     onClose();
   }
 
+  function inspect(selection: PrinceSelection) {
+    playUISound("select");
+    if (selected && document.startViewTransition && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      document.startViewTransition(() => flushSync(() => setSelected(selection)));
+    } else {
+      setSelected(selection);
+    }
+  }
+
+  function dismiss() {
+    setSelected(null);
+  }
+
+  function renderPlanet(planet: PlanetName) {
+    if (selected && "planet" in selected && selected.planet === planet) return planetName(planet);
+    return (
+      <button type="button" className="prince-planet-link" onClick={() => inspect({ planet })}
+        onPointerEnter={playHoverSound} onFocus={playFocusSound}>
+        {planetName(planet)}
+      </button>
+    );
+  }
+
+  // Keep the same dialog open so closing it returns focus to the original chart mark.
+  function renderInspection(selection: PrinceSelection) {
+    if ("planet" in selection) {
+      return (
+        <InfoCard ariaLabel={selection.planet} className="prince-planet-modal prince-reading" onClose={dismiss}>
+          <PrincePlanetCard key={selection.planet} prince={prince} planet={selection.planet} renderPlanet={renderPlanet} />
+        </InfoCard>
+      );
+    }
+    if ("sign" in selection) {
+      return (
+        <InfoCard ariaLabel={selection.sign} className="prince-sign-modal prince-reading" onClose={dismiss}>
+          <PrinceSignCard prince={prince} sign={selection.sign} renderPlanet={renderPlanet} />
+        </InfoCard>
+      );
+    }
+    const { achievement } = selection;
+    const earned = !!(prince.achievements & achievementBit(achievement.id));
+    const copy = achievementCopy(achievement.id, earned);
+    return (
+      <InfoCard ariaLabel={copy.name} className="achievement-modal" onClose={dismiss}>
+        <AchievementCard achievement={achievement} earned={earned} {...copy}
+          run={ended ? undefined : run} renderPlanet={renderPlanet} />
+      </InfoCard>
+    );
+  }
+
   function download(format: PrinceFormat) {
     if (!artwork.current) return;
     playUISound("select");
@@ -57,7 +111,7 @@ export function PrinceCard({ prince, arrivingRunId, onClose }: {
     <>
       <InfoCard ariaLabel={MARKS.prince} className="prince-modal" onClose={close} covered={!!selected}>
         <PrinceArtwork svgRef={artwork} prince={prince} arrivingMarks={marks} arrivingRunId={star ? arrivingRunId : undefined}
-          onInspectMark={setSelected} />
+          onInspect={inspect} />
         <div className="prince-downloads">
           {PRINCE_COPY.formats.map((format) => {
             const label = PRINCE_COPY.downloadLabel(format, failed === format);
@@ -74,8 +128,7 @@ export function PrinceCard({ prince, arrivingRunId, onClose }: {
           })}
         </div>
       </InfoCard>
-      {selected && <AchievementCard achievement={selected} earned={!!(prince.achievements & achievementBit(selected.id))}
-        run={ended ? undefined : run} onClose={() => setSelected(null)} />}
+      {selected && renderInspection(selected)}
     </>
   );
 }

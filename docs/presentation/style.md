@@ -321,7 +321,7 @@ No face is loaded in italic, and the client does not synthesize a slant.
 ### Prose and buttons: Alegreya
 
 For the moments where the world is speaking: the encounter openings, the narrative scenes, the primer and the codex, the planet introductions.
-Also the instruction line, the figures in the readouts, the buttons (Begin, Continue, New Run, Heal, Damage), the headings on the guide's notes, and the sign names around the chart.
+Also the instruction line, the figures in the readouts, the buttons (Begin, Continue, Title Screen, Heal, Damage), the headings on the guide's notes, and the sign names around the chart.
 
 - **Weight:** 400 (Regular) for body; 500 (Medium) and 600 (SemiBold) for headings and readouts.
   The file carries every weight from 400 to 900.
@@ -394,8 +394,9 @@ While a click is waited on, the half of the screen it is not in sits at reduced 
 The dimmed half stays dimmed under the pointer, and returns to full under keyboard focus.
 Nothing dims while no click is waited on, and the chrome above and below the charts never dims.
 
-Desktop interaction takes priority: hover and keyboard focus carry previews, and focus remains visible.
-Mobile adaptation is deferred; it does not require extra desktop confirmation.
+Hover and keyboard focus carry previews, and focus remains visible.
+On the Prince card, a gold underline identifies a linked planet name on hover or focus.
+Cards and guides use a 22px close circle with a 44px touch target on mobile.
 
 ### Relational turn composition
 

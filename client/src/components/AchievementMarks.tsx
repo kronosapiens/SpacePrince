@@ -1,5 +1,4 @@
-import { playUISound } from "@/audio/engine";
-import { playFocusSound, playHoverSound } from "@/audio/interaction";
+import { svgDialogTrigger } from "./svgDialogTrigger";
 import { achievementCopy, MARKS } from "@/copy/achievements";
 import { ACHIEVEMENTS, achievementBit, type Achievement } from "@/data/achievements";
 import { NEUTRAL } from "@/svg/palette";
@@ -47,26 +46,12 @@ export function AchievementMarks({ achievements, arriving = 0, onInspect }: {
         const [x, y] = ACHIEVEMENT_SLOTS[id - 1]!;
         const bit = achievementBit(id);
         const earned = !!(achievements & bit);
-        const inspect = onInspect && (() => {
-          playUISound("select");
-          onInspect(achievement);
-        });
+        const trigger = onInspect && svgDialogTrigger(achievementCopy(id, earned).name, () => onInspect(achievement));
         return (
           <g key={id} transform={`translate(${x} ${y}) scale(${STYLE.scale})`}
             className={arriving & bit ? "mark-arrive" : undefined}
-            role={inspect ? "button" : undefined}
-            tabIndex={inspect ? 0 : undefined}
-            aria-haspopup={inspect ? "dialog" : undefined}
-            aria-label={inspect ? achievementCopy(id, earned).name : undefined}
-            onPointerEnter={inspect && playHoverSound}
-            onFocus={inspect && playFocusSound}
-            onClick={inspect && ((event) => { event.currentTarget.focus(); inspect(); })}
-            onKeyDown={inspect && ((event) => {
-              if (event.key !== "Enter" && event.key !== " ") return;
-              event.preventDefault();
-              if (!event.repeat) inspect();
-            })}>
-            {inspect && <circle r={STYLE.hitRadius} fill="transparent" />}
+            {...trigger}>
+            {trigger && <circle r={STYLE.hitRadius} fill="transparent" />}
             <AchievementMark index={id - 1} earned={earned} />
           </g>
         );
