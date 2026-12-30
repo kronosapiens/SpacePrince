@@ -345,7 +345,7 @@ button.invite-text:focus-visible {
 
 .mint-caption {
   font-family: var(--serif);
-  font-size: var(--mint-caption-size);
+  font-size: var(--title-size-medium);
   color: var(--bone);
   letter-spacing: 0.01em;
   text-align: center;
@@ -596,7 +596,7 @@ button.invite-text:focus-visible {
 }
 .map-index-v {
   font-family: var(--serif);
-  font-size: 28px;
+  font-size: var(--title-size-medium);
   letter-spacing: 0.04em;
   color: var(--bone);
 }
@@ -780,7 +780,7 @@ button.invite-text:focus-visible {
 
 .ps-title {
   font-family: var(--serif);
-  font-size: 32px;
+  font-size: var(--title-size-large);
   font-weight: 500;
   color: var(--bone);
   letter-spacing: 0.08em;
@@ -1033,7 +1033,7 @@ button.ps-epithet:is(:hover, :focus-visible),
 .narrative-body p { margin: 0; }
 .narrative-house {
   font-family: var(--serif);
-  font-size: 26px;
+  font-size: var(--title-size-medium);
   font-weight: 500;
   color: var(--bone);
   letter-spacing: 0.01em;
@@ -1142,6 +1142,7 @@ button.ps-epithet:is(:hover, :focus-visible),
     padding-inline: 0;
     overflow: visible;
   }
+  .narrative-house { font-size: var(--title-size-small); }
 }
 
 /* ── Chart Study ───────────────────────────────────────────────────────── */
@@ -1170,7 +1171,7 @@ button.ps-epithet:is(:hover, :focus-visible),
 }
 .study-name {
   font-family: var(--serif);
-  font-size: 26px;
+  font-size: var(--title-size-medium);
   color: var(--bone);
 }
 .study-meta {
@@ -1310,7 +1311,7 @@ button.ps-epithet:is(:hover, :focus-visible),
 .settings-content h2 {
   margin: 0;
   color: var(--bone);
-  font: 400 28px / 1.1 var(--chrome);
+  font: 400 var(--title-size-medium) / 1.1 var(--chrome);
 }
 .audio-controls { display: grid; gap: var(--settings-option-gap); }
 .audio-control { display: grid; gap: 8px; }
@@ -1441,6 +1442,8 @@ button.ps-epithet:is(:hover, :focus-visible),
 .prince-reading .info-card-stage { padding-inline: clamp(16px, 5vw, 40px); }
 .prince-reading article { width: 100%; }
 .prince-reading .ps-title { margin: 0; text-transform: uppercase; }
+.prince-star-modal .ps-title { font-size: var(--title-size-medium); }
+.achievement-modal h2 { margin: 0; font-size: var(--title-size-medium); font-weight: 400; }
 .prince-sign-modal .ps-title button { text-transform: inherit; }
 .prince-planet-modal .eyebrow:has(button:nth-child(3)) {
   font-size: clamp(var(--mobile-panel-small-size), 4vw, var(--settings-label-size));
@@ -1463,7 +1466,8 @@ button.ps-epithet:is(:hover, :focus-visible),
   .prince-reading .info-card-stage { padding-block: var(--pad); }
   .prince-reading article { max-height: calc(100svh - 100px); }
   .prince-reading article > svg { width: 48px; }
-  .prince-reading .ps-title { font-size: var(--readout-size); }
+  .prince-reading .ps-title,
+  .achievement-modal h2 { font-size: var(--title-size-small); }
   .prince-planet-modal .ps-epithet { font-size: var(--settings-label-size); }
 }
 .prince-star-modal .info-card-stage { width: fit-content; min-width: min(400px, 100%); padding-top: 0; }
@@ -1473,7 +1477,6 @@ button.ps-epithet:is(:hover, :focus-visible),
 .prince-star-modal time { display: block; color: var(--mist); }
 .prince-star-modal .light-readout { justify-content: center; }
 .prince-star-modal .ps-description { display: block; margin-bottom: 0; text-wrap: balance; }
-.achievement-modal h2 { margin: 0; font-weight: 400; }
 .achievement-modal p { margin: var(--pad-tight) 0 0; }
 .achievement-progress {
   margin-top: var(--pad);
@@ -1533,8 +1536,7 @@ button.ps-epithet:is(:hover, :focus-visible),
   color: var(--bone);
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  /* A proper heading against the 18px body, not a micro-label. */
-  font-size: 24px;
+  font-size: var(--title-size-small);
   text-align: center;
   margin-bottom: 6px;
 }
@@ -1815,7 +1817,7 @@ body:has(.narrative-column) .guide-overview {
 .codex-entry h2,
 .about h2 {
   margin: 0 0 20px;
-  font: 400 clamp(32px, 5vw, 44px) / 1.1 var(--serif);
+  font: 400 var(--title-size-large) / 1.1 var(--serif);
 }
 .codex-entry p,
 .about p {
@@ -1946,7 +1948,7 @@ body:has(.narrative-column) .guide-overview {
   margin: 0;
   color: var(--bone);
   font-family: var(--serif);
-  font-size: clamp(48px, 7vw, 68px);
+  font-size: var(--title-size-large);
   font-weight: 400;
   line-height: 1.1;
 }
@@ -2330,7 +2332,7 @@ body:has(.guide-overlay) .dev-keys { display: none; }
 .index-screen h1 {
   font-family: var(--serif);
   font-weight: 600;
-  font-size: 26px;
+  font-size: var(--title-size-medium);
   margin: 0 0 8px;
 }
 .index-row {
@@ -2400,7 +2402,7 @@ body:has(.guide-overlay) .dev-keys { display: none; }
   .chart-layout-chart { scroll-margin-top: calc(var(--mobile-header-height) + env(safe-area-inset-top)); }
   .ps-mobile { margin-top: var(--mobile-gap); --ps-table-label-size: var(--mobile-panel-text-size); }
   .ps-mobile .ps-content { padding: var(--mobile-gap); }
-  .ps-mobile .ps-title { font-size: var(--mobile-panel-title-size); }
+  .ps-mobile .ps-title { font-size: var(--title-size-small); }
   .ps-mobile :is(.ps-description, .ps-health, .ps-stats) { font-size: var(--mobile-panel-text-size); }
   .ps-mobile .ps-epithet { font-size: var(--mobile-panel-small-size); }
   .ps-mobile .ps-actions { gap: 12px; }
@@ -2408,7 +2410,7 @@ body:has(.guide-overlay) .dev-keys { display: none; }
     flex: 1;
     min-width: 0;
     min-height: var(--mobile-touch-size);
-    font-size: var(--mobile-panel-title-size);
+    font-size: var(--mobile-panel-action-size);
     transform: none;
   }
   .ps-mobile .ps-study-toggle { min-height: var(--mobile-touch-size); }

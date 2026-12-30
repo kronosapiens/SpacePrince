@@ -13,7 +13,7 @@
 .crossing-heading h1 {
   margin: 4px 0 0;
   text-align: center;
-  font: 400 clamp(32px, 4.4svh, 42px) / 1.1 var(--chrome);
+  font: 400 var(--title-size-large) / 1.1 var(--chrome);
   letter-spacing: .04em;
 }
 .crossing-note { margin: 4px 0 0; color: var(--mist); font-size: 20px; text-align: center; }
