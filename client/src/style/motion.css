@@ -335,12 +335,14 @@
   .run-star-bloom { scale: 1.65; }
 }
 
-/* Trace each new ring, then bring up its glyph with the arriving star. */
+/* Trace the triangle as its engraving brightens. */
 @keyframes inscribe-mark {
-  from { stroke-dashoffset: 1; opacity: 1; }
+  from { stroke-dashoffset: 1; fill-opacity: 0; opacity: 1; }
   to { stroke-dashoffset: 0; }
 }
-@keyframes mark-fade-in { from { opacity: 0; } }
+@keyframes illuminate-mark {
+  from { color: var(--mist); opacity: var(--engraved-opacity); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .run-star-arrive {
     animation: surface-fade-in calc(var(--m-run-end-star-bloom) / 4) ease-out var(--m-run-end-star-delay) both;
@@ -351,12 +353,12 @@
   .run-star-ring {
     animation: run-star-ring var(--m-run-end-star-bloom) ease-in-out var(--m-run-end-star-delay) backwards;
   }
-  .mark-arrive > .mark-ring {
+  .mark-arrive > .mark-tile {
     stroke-dasharray: 1;
     animation: inscribe-mark var(--m-run-end-mark-fade) ease-in-out var(--m-run-end-star-delay) backwards;
   }
   .mark-arrive > g {
-    animation: mark-fade-in var(--m-run-end-mark-fade) ease-in var(--m-run-end-star-delay) backwards;
+    animation: illuminate-mark var(--m-run-end-mark-fade) ease-in var(--m-run-end-star-delay) backwards;
   }
 }
 

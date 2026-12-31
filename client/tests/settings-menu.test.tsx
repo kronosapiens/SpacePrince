@@ -12,8 +12,9 @@ import { derivePlacements } from "@/game/chart";
 import { beginRun, MAPS_PER_RUN } from "@/game/run";
 import { getEffectiveStats } from "@/game/relational";
 import { PLANET_INTRODUCTIONS } from "@/copy/planets";
-import { MARK, achievementBit } from "@/data/achievements";
-import { ACHIEVEMENT_SLOTS } from "@/svg/prince-style";
+import { ACHIEVEMENTS, MARK, achievementBit } from "@/data/achievements";
+import { NEUTRAL } from "@/svg/palette";
+import { ACHIEVEMENT_SLOTS, ACHIEVEMENT_STYLE } from "@/svg/prince-style";
 
 vi.hoisted(() => { HTMLCanvasElement.prototype.getContext = () => null; });
 
@@ -124,16 +125,18 @@ describe("settings menu", () => {
     act(() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })));
     expect(document.querySelector(".achievement-modal")).toBeNull();
     expect(document.activeElement).toBe(marks[0]);
-    const hidden = marks[MARK.treeOfLife - 1]!;
+    const tree = marks[MARK.treeOfLife - 1]!;
+    expect(tree.getAttribute("aria-label")).toBe("The Tree of Life");
     act(() => {
-      hidden.focus();
-      hidden.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+      tree.focus();
+      tree.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     });
-    expect(get(".achievement-modal").textContent).toContain("???");
-    expect(get(".achievement-modal").textContent).not.toContain("The Tree of Life");
-    expect(get(".achievement-modal").textContent).not.toContain("Kabbalistic tree");
+    expect(get(".achievement-modal").textContent).toContain("Exploration · Unearned");
+    expect(get(".achievement-modal h2").textContent).toBe("The Tree of Life");
+    expect(get(".achievement-modal").textContent).toContain("Kabbalistic tree");
+    expect(get(".achievement-modal .mark-tile + g").getAttribute("color")).toBe(NEUTRAL.mist);
     click(".achievement-modal .info-card-close");
-    expect(document.activeElement).toBe(hidden);
+    expect(document.activeElement).toBe(tree);
     click('[aria-label="Close prince"]');
     expect(document.querySelector('[role="dialog"]')).toBeNull();
     expect(document.activeElement).toBe(trigger);
@@ -372,8 +375,20 @@ describe("settings menu", () => {
     expect(get('.ps-description > [aria-hidden="false"]').textContent).toContain("Revealed after 1 relational encounter.");
   });
 
-  it("reveals earned marks including the hidden one and lists the stats grown this run", () => {
-    const prince = createStubPrince({ numRelationalEncounters: 1, achievements: achievementBit(MARK.treeOfLife) });
+  it("engraves every achievement with a distinct glyph before it is earned", () => {
+    savePrince(createStubPrince({ numRelationalEncounters: 0 }));
+    mount();
+    inspect();
+    const glyphs = Array.from(document.querySelectorAll('[aria-label="Achievements"] .mark-tile + g'));
+    expect(new Set(glyphs.map(glyph => glyph.innerHTML)).size).toBe(ACHIEVEMENTS.length);
+    for (const glyph of glyphs) {
+      expect(glyph.getAttribute("color")).toBe(NEUTRAL.mist);
+      expect(Number(glyph.getAttribute("opacity"))).toBe(ACHIEVEMENT_STYLE.engravedOpacity);
+    }
+  });
+
+  it("shows the achievement condition and earned status without listing progress from the current run", () => {
+    const prince = createStubPrince({ achievements: achievementBit(MARK.treeOfLife) | achievementBit(MARK.philosophersStone) });
     const run = beginRun(42);
     run.achievementProgress = {
       houses: [2, 6], joys: [], rulers: [], grown: { Mercury: ["affliction", "resolve"] },
@@ -383,16 +398,15 @@ describe("settings menu", () => {
     savePrince(prince);
     mount();
     inspect();
-    expect(document.querySelectorAll('[aria-label="Achievements"] > g > g')).toHaveLength(1);
+    expect(get('[aria-label="The Tree of Life"] .mark-tile + g').getAttribute("color")).toBe(NEUTRAL.bone);
     clickArtwork("The Tree of Life");
     expect(get(".achievement-modal .earned").textContent).toContain("The Tree of Life");
     expect(get(".achievement-modal .earned").textContent).toContain("Kabbalistic tree");
     click(".achievement-modal .info-card-close");
     clickArtwork("The Philosopher’s Stone");
-    expect(get(".achievement-progress").textContent).toContain("Mercury · Damage, Stamina");
-    click(".achievement-progress .prince-planet-link");
-    expect(get('.prince-planet-modal[aria-label="Mercury"]').textContent)
-      .toContain(PLANET_INTRODUCTIONS.Mercury[prince.chart.planets.Mercury.sign]);
+    const stone = get(".achievement-modal .earned");
+    expect(stone.textContent).toContain("Grow all four stats of a single planet in one run.");
+    expect(stone.textContent).not.toContain("Mercury");
   });
 
   it("opens the codex without a Prince and follows index and related-term links", () => {

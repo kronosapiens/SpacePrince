@@ -22,14 +22,12 @@ function valueKey(row: StatRow, column: StatColumn) {
 
 export function ReadingTitle({ color, glyph, children }: { color: string; glyph: string; children: ReactNode }) {
   return (
-    <>
-      <svg viewBox="-32 -32 64 64" width="64" aria-hidden="true">
-        <text textAnchor="middle" dominantBaseline="central" fontSize="48" fill={color}>{glyph}</text>
+    <h2 className="ps-title">
+      <svg viewBox="-32 -32 64 64" width="1em" aria-hidden="true">
+        <text textAnchor="middle" dominantBaseline="central" fontSize="64" fill={color}>{glyph}</text>
       </svg>
-      <h2 className="ps-title">
-        {typeof children === "string" ? <span style={{ color }}>{children}</span> : children}
-      </h2>
-    </>
+      {typeof children === "string" ? <span style={{ color }}>{children}</span> : children}
+    </h2>
   );
 }
 

@@ -31,12 +31,13 @@ it("keeps a preview stable until reroll or remount, without replacing the saved 
     </MemoryRouter>,
   ));
   const artwork = () => container.querySelector(".prince-artwork")!.innerHTML;
+  const marks = () => container.querySelector('[aria-label="Achievements"]')!.innerHTML;
 
   try {
     render();
     const first = artwork();
     const firstStars = container.querySelectorAll('[aria-label="Past journeys"] > g').length;
-    const firstAchievements = container.querySelectorAll('[aria-label="Achievements"] > g > g').length;
+    const firstAchievements = marks();
     expect(container.querySelector('[aria-label="Past journeys"] > g')).not.toBeNull();
     render();
     expect(artwork()).toBe(first);
@@ -46,7 +47,7 @@ it("keeps a preview stable until reroll or remount, without replacing the saved 
     const second = artwork();
     expect(second).not.toBe(first);
     expect(container.querySelectorAll('[aria-label="Past journeys"] > g').length).not.toBe(firstStars);
-    expect(container.querySelectorAll('[aria-label="Achievements"] > g > g').length).not.toBe(firstAchievements);
+    expect(marks()).not.toBe(firstAchievements);
     expect(seed).toHaveBeenCalledTimes(2);
     expect(loadPrince()).toEqual(saved);
 

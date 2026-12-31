@@ -60,26 +60,27 @@ export const STAR_STYLE = {
 
 /** Prince artwork units (800 × 1000), separate from the chart's stroke scale. */
 export const ACHIEVEMENT_STYLE = {
-  scale: 0.55,
-  radius: 21,
-  hitRadius: 48,
-  stroke: 1.6,
-  outlineOpacity: 0.5,
-  markOpacity: 0.6,
-  emptyOpacity: 0.35,
+  side: 72,
+  unearnedStroke: 1.18,
+  unearnedOpacity: 0.31,
+  outlineStroke: 1.22,
+  outlineOpacity: 0.56,
+  fillOpacity: 0.062,
+  glyphStroke: 2,
+  glyphScale: 0.97,
+  engravedOpacity: 0.4,
+  markOpacity: 0.92,
 } as const;
 
-// Hex-packed courses clipped by the wheel: a full bottom row of twelve, then
-// four per side in the staggered row above, overhanging the bottom row toward
-// the frame, and two per side above that. Columns 58 apart, rows 50; the
-// bottom row starts 81 in from the frame corner so the overhang clears it.
-// Slots come in four runs of six, one per category: left bottom row, left
-// upper courses, then the same on the right, each run ordered from the outer
-// end inward and upward.
-export const ACHIEVEMENT_SLOTS: readonly (readonly [x: number, y: number])[] = [
-  [81, 954], [139, 954], [197, 954], [255, 954], [313, 954], [371, 954],
-  [52, 904], [110, 904], [168, 904], [226, 904], [81, 854], [139, 854],
-  [719, 954], [661, 954], [603, 954], [545, 954], [487, 954], [429, 954],
-  [748, 904], [690, 904], [632, 904], [574, 904], [719, 854], [661, 854],
+// Triangle centroids and tip directions, in achievement ID order.
+export const ACHIEVEMENT_SLOTS: readonly (readonly [x: number, y: number, tip: "up" | "down"])[] = [
+  [112, 935.4308, "down"], [148, 956.2154, "up"], [184, 935.4308, "down"],
+  [220, 956.2154, "up"], [76, 873.077, "down"], [292, 956.2154, "up"],
+  [328, 935.4308, "down"], [364, 956.2154, "up"], [76, 831.5077, "up"],
+  [112, 893.8616, "up"], [76, 956.2154, "up"], [256, 935.4308, "down"],
+  [688, 935.4308, "down"], [652, 956.2154, "up"], [616, 935.4308, "down"],
+  [580, 956.2154, "up"], [544, 935.4308, "down"], [508, 956.2154, "up"],
+  [472, 935.4308, "down"], [724, 873.077, "down"], [724, 956.2154, "up"],
+  [688, 893.8616, "up"], [724, 831.5077, "up"], [436, 956.2154, "up"],
 ];
 

@@ -1427,9 +1427,9 @@ span.ps-study-toggle { display: inline-grid; align-items: center; }
   filter: drop-shadow(0 0 var(--sign-glow) currentColor);
 }
 .prince-artwork [aria-haspopup="dialog"] { cursor: pointer; outline: none; }
-.prince-artwork [aria-haspopup="dialog"]:is(:hover, :focus-visible) .mark-ring {
+.prince-artwork [aria-haspopup="dialog"]:is(:hover, :focus-visible) .mark-tile {
   stroke: var(--gold);
-  stroke-width: var(--stroke-heavy);
+  stroke-width: var(--stroke-medium);
   opacity: 1;
 }
 .prince-artwork [aria-haspopup="dialog"]:is([data-hovered], :focus-visible) :is(.run-star-ring, .star-highlight) {
@@ -1450,6 +1450,12 @@ span.ps-study-toggle { display: inline-grid; align-items: center; }
 .prince-reading .info-card-stage { padding-inline: clamp(16px, 5vw, 40px); }
 .prince-reading article { width: 100%; }
 .prince-reading .ps-title { margin: 0; text-transform: uppercase; }
+.prince-reading .ps-title > svg {
+  display: inline-block;
+  vertical-align: -0.16em;
+  margin-right: 0.2em;
+  letter-spacing: normal;
+}
 .prince-star-modal .ps-title { font-size: var(--title-size-medium); }
 .achievement-modal h2 { margin: 0; font-size: var(--title-size-medium); font-weight: 400; }
 .prince-sign-modal .ps-title button { text-transform: inherit; }
@@ -1457,6 +1463,7 @@ span.ps-study-toggle { display: inline-grid; align-items: center; }
   font-size: clamp(var(--mobile-panel-small-size), 4vw, var(--settings-label-size));
 }
 @media (max-width: 350px) {
+  .prince-reading .ps-title { font-size: var(--title-size-medium); }
   .prince-planet-modal .eyebrow { letter-spacing: normal; }
 }
 .prince-reading .ps-description { font-size: inherit; line-height: 1.4; text-wrap: pretty; }
@@ -1473,10 +1480,13 @@ span.ps-study-toggle { display: inline-grid; align-items: center; }
 @media (max-height: 700px) {
   .prince-reading .info-card-stage { padding-block: var(--pad); }
   .prince-reading article { max-height: calc(100svh - 100px); }
-  .prince-reading article > svg { width: 48px; }
   .prince-reading .ps-title,
   .achievement-modal h2 { font-size: var(--title-size-small); }
   .prince-planet-modal .ps-epithet { font-size: var(--settings-label-size); }
+}
+/* Keep long sign names clear of the close button's tap area. */
+@media (max-width: 410px) {
+  .prince-sign-modal .info-card-stage { padding-top: calc(var(--mobile-touch-size) + var(--pad-tight)); }
 }
 .prince-star-modal .info-card-stage { width: fit-content; min-width: min(400px, 100%); padding-top: 0; }
 /* Keep the space above the halo inside the article's scroll area. */
@@ -1486,11 +1496,6 @@ span.ps-study-toggle { display: inline-grid; align-items: center; }
 .prince-star-modal .light-readout { justify-content: center; }
 .prince-star-modal .ps-description { display: block; margin-bottom: 0; text-wrap: balance; }
 .achievement-modal p { margin: var(--pad-tight) 0 0; }
-.achievement-progress {
-  margin-top: var(--pad);
-  border-top: 1px solid var(--smoke);
-  white-space: pre-line;
-}
 .prince-modal .info-card-close {
   top: var(--prince-close-inset);
   right: var(--prince-close-inset);

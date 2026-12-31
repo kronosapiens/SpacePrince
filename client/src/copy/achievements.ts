@@ -5,12 +5,9 @@ export const MARKS = {
   prince: "Prince",
   earned: "Earned",
   unearned: "Unearned",
-  hidden: "???",
-  run: "This run",
-  map: "This map",
 };
 
-const ACHIEVEMENT_COPY: Record<Achievement["id"], { name: string; condition: string }> = {
+export const ACHIEVEMENT_COPY: Record<Achievement["id"], { name: string; condition: string }> = {
   [MARK.firstSteps]: { name: "First Steps", condition: "Complete your first map." },
   [MARK.seven]: { name: "The Seven", condition: "Reveal all seven planets." },
   [MARK.farShore]: { name: "The Far Shore", condition: "Complete a seven-map run." },
@@ -42,7 +39,3 @@ const ACHIEVEMENT_COPY: Record<Achievement["id"], { name: string; condition: str
   [MARK.devotee]: { name: "The Devotee", condition: "Complete the fourth map or a later one, meeting at least three Others and using the same planet for every turn on that map." },
   [MARK.shepherd]: { name: "The Shepherd", condition: "Complete a seven-map run with all seven planets lit at the end." },
 };
-
-export function achievementCopy(id: Achievement["id"], earned: boolean) {
-  return id === MARK.treeOfLife && !earned ? { name: MARKS.hidden, condition: "" } : ACHIEVEMENT_COPY[id];
-}
