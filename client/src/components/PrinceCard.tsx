@@ -8,7 +8,7 @@ import { PrincePlanetCard } from "./PrincePlanetCard";
 import { PrinceSignCard } from "./PrinceSignCard";
 import { JourneyStar } from "./RunStars";
 import { planetName, TermText } from "./TermText";
-import { achievementCopy, MARKS } from "@/copy/achievements";
+import { ACHIEVEMENT_COPY, MARKS } from "@/copy/achievements";
 import { PRINCE_COPY, UNIT_LABEL } from "@/copy/interface";
 import { withArticle } from "@/copy/placements";
 import { playStar, playUISound } from "@/audio/engine";
@@ -31,8 +31,7 @@ export function PrinceCard({ prince, arrivingRunId, onClose }: {
   const dispatch = usePrinceDispatch();
   const run = prince.runs.at(-1);
   const stale = !!arrivingRunId && arrivingRunId !== run?.id;
-  const live = hasLiveRun(prince);
-  const star = !!arrivingRunId && !live;
+  const star = !!arrivingRunId && !hasLiveRun(prince);
   const marks = arrivingRunId ? run?.pendingAchievements : undefined;
 
   useEffect(() => {
@@ -118,11 +117,10 @@ export function PrinceCard({ prince, arrivingRunId, onClose }: {
     }
     const { achievement } = selection;
     const earned = !!(prince.achievements & achievementBit(achievement.id));
-    const copy = achievementCopy(achievement.id, earned);
+    const copy = ACHIEVEMENT_COPY[achievement.id];
     return (
       <InfoCard ariaLabel={copy.name} className="achievement-modal" onClose={dismiss}>
-        <AchievementCard achievement={achievement} earned={earned} {...copy}
-          run={live ? run : undefined} renderPlanet={renderPlanet} />
+        <AchievementCard achievement={achievement} earned={earned} {...copy} renderPlanet={renderPlanet} />
       </InfoCard>
     );
   }

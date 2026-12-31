@@ -259,5 +259,7 @@ Each starting count has a run log with route alternatives, a report and house vi
 - Play through Title → cast a chart → Map → Encounter (relational and narrative) → end of run → Title Screen → Begin.
 - From Settings → Inspect Chart, open a sign, select its house and follow a planet name.
   Close the reading and check that focus returns to the sign.
+  Hover over an unearned triangle and check that only its outline lights up.
+  Select it to see its glyph, name, category, condition and earned status.
   Save an SVG and a PNG and compare them with the [artwork](../docs/presentation/nft.md#downloads).
 - The dev index's reset clears the store; refresh during an encounter resumes from the same state

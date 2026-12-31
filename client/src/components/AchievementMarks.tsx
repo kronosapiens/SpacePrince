@@ -1,37 +1,41 @@
+import type { CSSProperties } from "react";
 import { svgDialogTrigger } from "./svgDialogTrigger";
-import { achievementCopy, MARKS } from "@/copy/achievements";
+import { AchievementGlyph } from "./AchievementGlyph";
+import { ACHIEVEMENT_COPY, MARKS } from "@/copy/achievements";
 import { ACHIEVEMENTS, achievementBit, type Achievement } from "@/data/achievements";
 import { NEUTRAL } from "@/svg/palette";
 import { ACHIEVEMENT_SLOTS, ACHIEVEMENT_STYLE as STYLE } from "@/svg/prince-style";
 
-/** Circular placeholders with geometric glyphs. */
-function AchievementGlyph({ variant }: { variant: number }) {
-  variant %= 5;
-  return (
-    <g fill="none" stroke={NEUTRAL.bone} strokeWidth={STYLE.stroke} strokeLinecap="round" strokeLinejoin="round" opacity={STYLE.markOpacity}>
-      {variant === 0 && <circle r="3" fill={NEUTRAL.bone} stroke="none" />}
-      {variant === 1 && <><path d="M0 -10V10" /><circle cy="-10" r="2.5" fill={NEUTRAL.void} /><circle cy="10" r="2.5" fill={NEUTRAL.void} /></>}
-      {variant === 2 && <><path d="M-9 5.2 0 -10.4 9 5.2Z" /><circle r="2" fill={NEUTRAL.bone} stroke="none" /></>}
-      {variant === 3 && <><path d="M-8 -8 8 8M-8 8 8 -8" /><circle r="4" fill={NEUTRAL.void} /></>}
-      {variant === 4 && <><circle r="7" /><path d="M0 -14V-10M0 10V14M-14 0H-10M10 0H14" /></>}
-    </g>
-  );
-}
+const half = STYLE.side / 2;
+const height = half * Math.sqrt(3);
 
-export function AchievementMark({ index, earned }: { index: number; earned: boolean }) {
-  return (
+export function AchievementMark({ id, earned, standalone }: {
+  id: Achievement["id"];
+  earned: boolean;
+  standalone?: boolean;
+}) {
+  const base = ACHIEVEMENT_SLOTS[id - 1]![2] === "up" ? height / 3 : -height / 3;
+  const tile = (
     <>
-      <circle
-        className="mark-ring"
-        r={STYLE.radius}
+      <polygon
+        className="mark-tile"
+        points={`0,${-2 * base} ${-half},${base} ${half},${base}`}
         pathLength="1"
+        pointerEvents="fill"
+        fill={earned ? NEUTRAL.gold : "none"}
+        fillOpacity={STYLE.fillOpacity}
         stroke={earned ? NEUTRAL.gold : NEUTRAL.mist}
-        strokeWidth={STYLE.stroke}
-        opacity={earned ? STYLE.outlineOpacity : STYLE.emptyOpacity}
+        strokeWidth={earned ? STYLE.outlineStroke : STYLE.unearnedStroke}
+        strokeLinejoin="round"
+        opacity={earned ? STYLE.outlineOpacity : STYLE.unearnedOpacity}
       />
-      {earned && <AchievementGlyph variant={index} />}
+      <AchievementGlyph id={id} earned={earned} />
     </>
   );
+  if (!standalone) return tile;
+  const pad = 4;
+  const viewBox = `${-half - pad} ${Math.min(base, -2 * base) - pad} ${STYLE.side + 2 * pad} ${height + 2 * pad}`;
+  return <svg viewBox={viewBox} width={STYLE.side + 2 * pad} aria-hidden="true">{tile}</svg>;
 }
 
 export function AchievementMarks({ achievements, arriving = 0, onInspect }: {
@@ -40,19 +44,18 @@ export function AchievementMarks({ achievements, arriving = 0, onInspect }: {
   onInspect?: (achievement: Achievement) => void;
 }) {
   return (
-    <g fill="none" aria-label={MARKS.title}>
+    <g fill="none" aria-label={MARKS.title} style={{ "--engraved-opacity": STYLE.engravedOpacity } as CSSProperties}>
       {ACHIEVEMENTS.map((achievement) => {
         const { id } = achievement;
         const [x, y] = ACHIEVEMENT_SLOTS[id - 1]!;
         const bit = achievementBit(id);
         const earned = !!(achievements & bit);
-        const trigger = onInspect && svgDialogTrigger(achievementCopy(id, earned).name, () => onInspect(achievement));
+        const trigger = onInspect && svgDialogTrigger(ACHIEVEMENT_COPY[id].name, () => onInspect(achievement));
         return (
-          <g key={id} transform={`translate(${x} ${y}) scale(${STYLE.scale})`}
+          <g key={id} transform={`translate(${x} ${y})`}
             className={arriving & bit ? "mark-arrive" : undefined}
             {...trigger}>
-            {trigger && <circle r={STYLE.hitRadius} fill="transparent" />}
-            <AchievementMark index={id - 1} earned={earned} />
+            <AchievementMark id={id} earned={earned} />
           </g>
         );
       })}

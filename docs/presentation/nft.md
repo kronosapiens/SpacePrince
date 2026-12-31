@@ -104,7 +104,7 @@ The visual system mirrors the mechanical structure of the game.
 3. **The Star-Field** — every run inscribes one star (see below).
    The permanent, accumulating record of play.
 
-4. **Achievement marks** — fixed slots below the wheel that fill as marks are earned (see Placement).
+4. **[Achievement marks](#achievement-marks)** — 24 engraved triangles form a base beneath the wheel.
    The Prince keeps each mark from the moment it is earned ([mechanics.md §11.2](../mechanics/mechanics.md#112-achievements)).
 
 ### Downloads
@@ -116,6 +116,17 @@ The controls, inspection highlights, gold bloom and arrival ring stay out of the
 - **SVG** embeds the chart fonts for offline viewing and preserves the glow gradients and two slow rotations in opposite directions.
   Saving with reduced motion enabled omits the rotations.
 - **PNG** is a still image at 1600 × 2000 pixels.
+
+### Achievement marks
+
+Two mirrored groups of twelve equilateral triangles follow the lower curve of the wheel.
+Each achievement has a [distinct glyph](../../client/src/components/AchievementGlyph.tsx) and a [fixed position and orientation](../../client/src/svg/prince-style.ts) keyed by its ID.
+Unearned marks appear as faint mist engravings.
+Earned marks have a bone glyph, a gold outline and a light gold wash.
+
+When the player returns to the map, the artwork traces all newly earned triangles in gold as their glyphs brighten.
+At run end, the same animation accompanies the new star.
+With reduced motion, the marks appear in their earned state immediately.
 
 ### The Star-Field
 
@@ -137,15 +148,6 @@ A run that ends in full combustion keeps its star and every mark it earned.
 #### Placement
 
 Stars occupy the upper **spandrel**, the space between the inset frame bounds and the curve above the wheel.
-The corresponding lower space holds the achievement marks in horizontal courses clipped by the wheel, a full row of twelve with six more stepping in above on each side, at fixed slot positions (`ACHIEVEMENT_SLOTS` in `client/src/svg/prince-style.ts`).
-Every slot draws: a gold ring with the achievement's bone glyph once earned, an empty mist ring until then, so the base keeps its shape and fills in with play.
-
-The 24 slots follow the catalogue in groups of six, in order of Milestones, Mastery, Exploration and Commitments.
-Selecting a ring on the Prince opens a modal with the mark’s name, category, condition, earned status and any current collection progress.
-The Tree of Life stays unidentified until earned.
-On returning to the map, the player sees a single inscription on the Prince artwork for all new marks.
-At run end the same inscription accompanies the new star on the run's card.
-
 The prototype divides the upper spandrel into **44 equal-area rectangles**, 22 on each side mirrored about the centre.
 They are wide and shallow near the centre, narrow and tall toward the edges, with their lower inner corners touching the curve.
 Fractional boundaries allow equal areas and curve contact; the stepped edges leave small gaps beside the curve.

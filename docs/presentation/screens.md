@@ -676,9 +676,9 @@ The chart on the title and map shows the planets in their current state.
 
 ### 7.2 Inspection grammar
 
-Hover or keyboard focus highlights the planet and its aspects, the sign or the achievement ring.
+Hover or keyboard focus highlights the planet and its aspects, the sign or the achievement triangle.
 Stars gain a gold ring, with the nearest star selected where targets overlap.
-Click, tap or press Enter or Space to open the reading.
+Click, tap or press Enter or Space to open the reading in the centre of the chart.
 Clickable labels gain a gold underline on hover or keyboard focus.
 The label for the current reading is plain text and stays inactive until another topic is selected.
 Linked planet names keep their planetary colours.
@@ -688,7 +688,8 @@ Opening a reading leaves the run untouched.
 ### 7.3 What's shown
 
 The in-game panel shows current Health and run effects (§3.6.1).
-The Prince artwork uses the natal chart, with the following readings.
+The Prince artwork uses the natal chart.
+Planet and sign readings centre the glyph and name together on one line, with the glyph on the left.
 
 - **Revealed planets** open with their glyph, name, epithet and a portrait of the planet in its sign.
   Select the triangle in the upper-left corner to expand the natal stat table.
@@ -705,8 +706,8 @@ The Prince artwork uses the natal chart, with the following readings.
   Select the sign name to return to the sign reading.
 - **Stars** open a Journey reading with the enlarged star, Journey number, final Light and local completion date when available.
   It records either completion of all seven maps or the map where the chart went dark, naming the last relational encounter’s ruler when recorded.
-- **Achievement marks** show the condition, earned status and any [collection progress](nft.md#placement) for the current run.
-  The Tree of Life remains hidden until earned.
+- **[Achievement marks](nft.md#achievement-marks)** show the glyph, category, name, condition and earned status.
+  Players can inspect all 24 marks from the start, including the Tree of Life.
 
 ### 7.4 Earned layers (deferred)
 
